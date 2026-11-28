@@ -140,6 +140,10 @@ through a carrier-specific adapter and calibrated control model. The Seed3 Euror
 experiments; use the actual conditioned interfaces, mux/pin map and independently measured ADC/DAC
 calibration. Signal names and units are defined in [interfaces](interfaces.md); exact pins remain #5.
 
+The [initial selector/capacity study](preset-capacity-and-selection.md) compares pot/encoder usability,
+current software limits, example flash capacity and per-GiB SD estimates. Its 64-slot storage target
+and encoder/banking alternatives are proposals; the accepted pot/CV interface has not changed.
+
 Choose `N` together with CV resolution/noise, quantization stability, display capacity, storage space,
 load latency and supported stereo profiles. More SD capacity alone does not make more slots usable.
 Handle malformed banks, missing assets, incompatible versions, empty slots, and interrupted loads
