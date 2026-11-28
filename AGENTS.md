@@ -90,6 +90,13 @@
   rules in the roadmap's status-maintenance section; verify status writes by reading them back.
 - Work in the personal fork, `tahoma/t3k-diy-pedal`; `origin` is the fork and `upstream` preserves
   `tone-3000/t3k-diy-pedal`. Use the repository's `tahoma/` branch prefix for new branches.
+- Preserve upstream intake points with immutable annotated tags named
+  `upstream/main/YYYY-MM-DD-<short-upstream-sha>`. After each successful integration of a new
+  `upstream/main` revision, tag that exact upstream source commit, record the full source SHA and
+  integration PR/commit in the annotation, and push the tag explicitly to `origin`. Verify that
+  the source is an ancestor of the merged fork and that the remote tag resolves correctly. A fetch
+  alone is not an integration; never move published intake tags or use the `v*` release namespace.
+  Follow [upstream sync procedures](docs/development.md#upstream-baselines-and-syncs).
 - Check branch, HEAD, staged/unstaged state, and relevant files before changing or reusing work.
   Preserve unrelated user or concurrent-session edits.
 - Keep the `libDaisy`, `embedded`, and `daisyConvol` submodule pins unless the issue explicitly
