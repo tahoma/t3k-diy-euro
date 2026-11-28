@@ -72,6 +72,19 @@ sh hardware/panel/concept/render.sh
 The separate [mono diagnostics](../../hardware/panel/concept/mono/diagnostics.json) retain each
 conflict and source hash. The historical stereo studies and their counts remain unchanged.
 
+## Internal MIDI expansion allowance
+
+[ADR 0004](decisions/0004-midi-expansion-reservation.md) reserves a future RX-only internal connection,
+with a total 10 × 8 mm carrier connector/conditioning zone and provisional 10 mm free outward Z
+for the actual mated connector, extraction and wire path. #20 must place/validate that reservation
+with the Seed/header, power ribbon, USB cable, display and optional SD before accepting a width.
+[#55](https://github.com/tahoma/t3k-diy-euro/issues/55) owns its carrier provision/review.
+
+This adds no front MIDI jack or indicator. The existing stereo and mono SVG/PNG studies remain
+front-interface comparisons; they do not yet place this internal connector or prove its 3D fit.
+The connector is DNP in v1 by default; later assembly/access requires removing the module.
+MIDI receiver/control operation remains deferred to the later optional contract in #56.
+
 ## Updated service-access decision
 
 [ADR 0003](decisions/0003-front-usb-updates-and-service-recovery.md) requires routine preset updates

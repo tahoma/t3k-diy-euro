@@ -392,7 +392,8 @@
         18,
         19,
         21,
-        20
+        20,
+        55
       ]
     },
     {
@@ -505,6 +506,31 @@
       "optional": false,
       "blocked_by": [
         6
+      ]
+    },
+    {
+      "key": "midi-expansion-hardware",
+      "number": 55,
+      "title": "Provide and review the RX-only internal MIDI expansion connection",
+      "url": "https://github.com/tahoma/t3k-diy-euro/issues/55",
+      "area": "hardware",
+      "optional": false,
+      "blocked_by": [
+        5,
+        14,
+        20
+      ]
+    },
+    {
+      "key": "midi-expansion-contract",
+      "number": 56,
+      "title": "Define the optional UART MIDI expansion control contract after v1",
+      "url": "https://github.com/tahoma/t3k-diy-euro/issues/56",
+      "area": "decision",
+      "optional": true,
+      "blocked_by": [
+        40,
+        55
       ]
     }
   ],

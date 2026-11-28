@@ -226,6 +226,7 @@ See [Seed3 specifications](https://docs.daisy.audio/hardware/Seed3/) and the `pi
 | Preset display | Current indicator is four LEDs. | Technology, digits, bus, addressing/chip-select, scan/refresh timing, GPIO and current budget: TBD. |
 | Bypass L/R | One current switch and LED. | Two conditioned gate inputs and two toggles/LEDs. Accepted source priority, voltage bounds and response targets apply; #5/#18 allocate pins, conditioned polarity, exact trip points and source-detection/normaling resources; #29 verifies behavior. |
 | Front USB-C | Extend the existing on-Seed device port; the running application can request Daisy DFU over USB serial. | Verify routine preset/firmware updates while mounted, cable/data/shield and VBUS coexistence. Forced BOOT/RESET recovery may use a removed module; front REC/PRESET push is optional under [ADR 0003](decisions/0003-front-usb-updates-and-service-recovery.md). Do not reserve unrelated GPIO/USB peripheral pins without a reason. |
+| Internal MIDI expansion | [ADR 0004](decisions/0004-midi-expansion-reservation.md) reserves USART1 RX on PB7 / D14 / physical header 15, `MIDI_RX_EXP`, `+3V3_EXP` and `DGND`; no TX. | #55 provides/reviews a DNP keyed 3-pin connector, conditioning and keepouts before #34; #5 must preserve this peripheral/pin while allocating display/SD/controls. #14 budgets 10 mA at digital 3.3 V; #20 validates the 10 × 8 mm PCB zone and 10 mm free Z target. MIDI operation is deferred to #56 and later accepted implementation work. |
 | Front SD | The Seed3 provides an SD interface, not the proposed front socket. | New carrier socket/access, power/protection, detection policy and routing: TBD if included. |
 | Rack power | New carrier uses rack +/-12 V with a locally generated digital supply; rack +5 V is not required. | Connector/polarity, regulation/protection/current/inrush/heat and USB interaction: TBD. |
 | Panel | Seven shared pots, thirteen signal jacks, two toggles/LEDs, indication and USB; SD optional. | HP, depth, component/plug clearance, stack, mounting and cable paths: TBD. Forced recovery may require removal; a front recovery control is not part of the required inventory. |
@@ -235,6 +236,35 @@ table reverses the DATA0–DATA3 physical-pin associations relative to Figure 5.
 Figure 5.1 and pinned [`sdmmc.h`](https://github.com/electro-smith/libDaisy/blob/08087203debc646d3710ec8caa35bac6cf20ab5e/src/per/sdmmc.h) agree on PC8/9/10/11 as
 DATA0/1/2/3 (logical D4/3/2/1, physical 5/4/3/2). Do not copy the conflicting table into a netlist;
 check the actual Seed3 schematic/pinout and record the resolved mapping and trace-length evidence.
+
+## Internal UART expansion connection
+
+Follow [ADR 0004](decisions/0004-midi-expansion-reservation.md) for the accepted future-only
+reservation. This is an internal 3.3 V logic/power connection; it is not a rack or MIDI current-loop
+input and has no ±15 V external-jack fault guarantee.
+
+| Expansion contact | Net | Direction / boundary |
+| --- | --- | --- |
+| 1 | `DGND` | Digital return to the add-on's logic/output side; not a raw MIDI cable-shield connection. |
+| 2 | `MIDI_RX_EXP` | Into USART1 RX / PB7 / `seed::D14` / physical Seed header 15 through the #55 conditioning path. Future intent is idle HIGH, 31,250 baud, 8N1. |
+| 3 | `+3V3_EXP` | Nominal digital 3.3 V, 10 mA allocation target. #14 selects/qualifies the source and total current; do not use `3V3A` or assume spare Seed-regulator capacity. |
+
+Reserve USART1 for this protocol and PB7 from competing functions, including alternate I2C use.
+PB6/`D13` remains free for GPIO/other peripherals; no TX contact or signal is promised. The pinned
+MIDI helper defaults to TX_RX, so future firmware must explicitly use an RX-only adaptation.
+
+The first PCB retains the keyed connector footprint, routing, conditioning provision and keepouts;
+the connector is DNP by default. The JST SH BM03B-SRSS-TB / SHR-03V-S candidate sets an initial
+8 × 6 mm connector zone within a total 10 × 8 mm connector/conditioning zone. A minimum 10 mm
+free outward Z target covers mating/extraction/wiring only provisionally; #20 verifies the actual
+part, harness, adjacent bodies and access before freeze. Check contact numbering from both mating
+views. No front-panel MIDI hole is allocated, including in the mono studies.
+
+Connect only with power off and use no independently powered add-on. #55 defines idle bias,
+conditioning, power/injection limits and the prototype check plan; #39 tests continuity, unloaded
+idle and loaded rail/powered-off backfeed on the actual carrier. The future add-on must provide
+isolated/protected TRS MIDI circuitry; raw rack signals or 5 V logic must not reach this header.
+No MIDI event/control priority or shipping support is introduced by this reservation.
 
 ## Signal and behavior implementation ledger
 
