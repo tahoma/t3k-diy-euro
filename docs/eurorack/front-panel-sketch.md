@@ -1,0 +1,101 @@
+# Working compact front-panel sketch
+
+Owning issue: [#44](https://github.com/tahoma/t3k-diy-pedal/issues/44).
+Mechanical integration: [#20](https://github.com/tahoma/t3k-diy-pedal/issues/20).
+
+This is the evolving spatial reference for the module. The user prefers a tight **4-6 HP** layout,
+with **8 HP** as a fallback to investigate. The first revision compares the same complete interface
+at those widths, making component assumptions and crowding visible before final parts are selected.
+
+## First sketches
+
+![6 HP dense packing study](../../hardware/panel/concept/6hp-packing.png)
+
+![8 HP compact fallback concept](../../hardware/panel/concept/8hp-compact.png)
+
+The [4 HP pressure study](../../hardware/panel/concept/4hp-overflow.png) retains the same inventory
+and exposes clashes/overflow under the stated envelopes. It is not a claim that every possible
+custom 4 HP construction is impossible.
+
+The compact 6 HP arrangement separates a two-column pot grid from a three-column jack matrix.
+Matching labels preserve each pot/CV association, with more visual lookup than the 8 HP arrangement.
+The 8 HP version gives the main parameter knobs and their CVs matching columns. These are starting
+layouts to revise, not a selected width.
+
+## Edit and regenerate
+
+The editable source is under [hardware/panel/concept](../../hardware/panel/concept/):
+[layout.json](../../hardware/panel/concept/layout.json) owns the millimetre positions/envelopes;
+[generate.py](../../hardware/panel/concept/generate.py) produces the vector sketches and diagnostics.
+
+```sh
+python3 hardware/panel/concept/generate.py
+for sketch in 4hp-overflow 6hp-packing 8hp-compact; do
+  rsvg-convert --zoom 3 "hardware/panel/concept/$sketch.svg" \
+    -o "hardware/panel/concept/$sketch.png"
+done
+```
+
+Render a generated SVG with `rsvg-convert` for a raster preview. `layout.json` remains the layout
+authority; generated SVGs preserve the drawing scale. Change the source positions/envelopes and
+regenerate rather than editing only a preview.
+The [diagnostics](../../hardware/panel/concept/diagnostics.json) record inventory checks,
+front/mounting/rear/access/cable intersections and illustrative rail-band intrusions separately.
+Touching edges count as zero overlap, not as a validated assembly clearance.
+
+## Inventory and labels
+
+The required inventory is **26 logical elements**: seven pots, thirteen signal jacks, two maintained
+bypass toggles, two processing LEDs, one preset display, and one front USB-C connection. Optional SD
+and unresolved recovery access need additional reservations; mount hardware is counted separately.
+
+| Sketch label | Accepted interface |
+| --- | --- |
+| DRIVE | INPUT GAIN pot/CV; DSP drive after ADC |
+| LEVEL | OUTPUT pot/CV; affects processed audio, while dry ignores it |
+| BASS, MID, TREBLE | Shared bipolar EQ pot/CV pairs; 0 V is flat |
+| NG THR | Shared noise-gate-threshold pot/CV, distinct from bypass gates |
+| PRESET | Shared selector pot/CV; display digits/capacity remain #7/#8 |
+| IN L/MONO, IN R, OUT L, OUT R | Two separate audio paths, with accepted LEFT-to-RIGHT input normaling |
+| BYP L, BYP R | Independent held-gate bypass inputs and maintained toggles |
+| PROC / FX LED | Lit while the corresponding channel processes; off for dry/bypass |
+
+See [ADR 0001](decisions/0001-stereo-ux-contract.md) and
+[ADR 0002](decisions/0002-electrical-interface-contract.md) for behavior and electrical targets.
+Labels are provisional artwork; abbreviated names must keep pot/CV associations and channel identity clear.
+
+## Envelope assumptions and source references
+
+[Doepfer's mechanical reference](https://doepfer.de/a100_man/a100m_e.htm) specifies a 128.5 mm
+front-panel height and 5.08 mm per HP, with finished widths slightly below the nominal pitch.
+The sketches state their illustrative width clearance; actual manufacturing dimensions remain #20.
+
+Small part examples inform the study, without selecting a BOM:
+
+- [Thonk Micro T18 knob](https://www.thonk.co.uk/shop/micro-knobs/): 7.7 mm face diameter.
+- [Paired Alpha pot drawing](https://www.thonk.co.uk/wp-content/uploads/2017/12/Alpha-9mm-Vertical-T18-RD901F-40-15K-B50K-0057.pdf):
+  the complete mounting/rear envelope is larger than the knob, including the 12 mm washer and support tabs.
+- [Thonkiconn jack drawing](https://www.thonk.co.uk/wp-content/uploads/2018/07/Thonkiconn_Jack_Datasheet-new.jpg):
+  9 by 10.5 mm rear projection, offset relative to the jack axis.
+- [Small Kingbright display example](https://www.kingbrightusa.com/images/catalog/SPEC/ACDC02-41SYKWA-F01.pdf):
+  a compact two-digit package illustrates scale; the module's digit count is still open.
+
+Front knobs/nuts, rear bodies, actuator sweep, cable boots, fingers, mounting rails, USB extender
+hardware, and SD insertion/removal can require different envelopes. Compare them separately.
+Any diagnostic overlap is a specific issue for #20 to resolve; a clear 2D drawing is not a 3D fit test.
+
+The [Seed3 technical drawing, page 8](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Daisy_Seed3_datasheet.pdf)
+gives an **18 by 51 mm** board. With its long axis vertical behind the panel, its body is narrower
+than either a roughly 30 mm 6 HP or 40 mm 8 HP panel: about 12 or 22 mm gross width remains in total.
+This is dimensional arithmetic, not a carrier-fit result. The present front-panel model does not
+include a placed Seed3, its sockets, carrier margin, board separation or USB plug/bend envelope.
+Putting the 51 mm axis across the module would exceed both widths; putting it into rack depth
+would require a different board arrangement. #20 must compare orientations and the complete 3D
+stack before choosing HP. Seed3 body width alone does not establish a need for 8 HP.
+
+## Evolving the sketch
+
+When a decision changes a part, display, SD treatment, service access or physical control, update the
+source geometry and its assumptions or explicitly record the follow-up in #20. Keep all required
+elements in the inventory when comparing widths. Final panel CAD and the 1:1 ergonomic prototype in
+#20 consume this sketch; no cutout or drill coordinate here is a fabrication release.

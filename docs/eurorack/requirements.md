@@ -26,11 +26,13 @@ The current sources still implement the original pedal unless an implementation 
 | UX-15 | Preset handoff | Keep the active preset committed and recoverable; prefer continuing its processing where safe. Required exclusive preparation or activation may use bounded temporary dry routing rather than intentional silence, using the parameter-independent dry path. Publish the latest candidate or restore the prior good preset on failure, without assuming memory for two engines. Safe synchronization and measured bounds belong to [#27](https://github.com/tahoma/t3k-diy-pedal/issues/27); the pedal's fixed delay is not adopted as synchronization. |
 | UX-16 | Electrical/control targets | Follow [ADR 0002](decisions/0002-electrical-interface-contract.md): EQ CV -5/+5 V with 0 V flat; other CV 0/+5 V; retained initial musical ranges; 10 Vpp nominal/clean 20 Vpp audio; specified dry quality/loading and +/-15 V input fault tolerance. These are circuit acceptance targets requiring validation. |
 | UX-17 | Sequencer/control response | INPUT/OUTPUT 95% settling <=10 ms; EQ/noise-gate-threshold <=20 ms. Capture bypass high/low intervals >=1 ms; audible response starts <=2 ms when the requested route is available. Keep commands live during preset-induced dry fallback. Test preset sequencing at 16 stable steps/s (62.5 ms holds) as an R&D objective, publishing qualified rates/latency/dry/dwell per profile. |
+| UX-18 | Compact panel preference | Aim for 4-6 HP and investigate an 8 HP fallback while preserving the full control inventory. Start with an evolving [working sketch](front-panel-sketch.md) in #44; #20 validates final width, component fit and ergonomics. A sketch width is provisional until those checks pass. |
 
 The minimum accepted control inventory is seven shared pots, seven CV inputs, four audio jacks,
 and two bypass gate jacks, plus two bypass toggles/LEDs, preset indication, and front USB.
 That is thirteen signal-input/output jacks before optional SD and recovery hardware. Panel width,
-depth, hand/patch access, board stack, and connector placement are not yet selected.
+depth, hand/patch access, board stack, and connector placement are not yet selected. The user's
+preferred width target is 4-6 HP, with an 8 HP fallback to investigate before proposing a wider module.
 
 ## Decisions to settle
 
@@ -122,6 +124,12 @@ or require its complete feature set. Product/docs and the linked Rev3 release we
 
 The [reference audit](seed3-reference-audit.md) records verified circuit values and transfer
 calculations used in #6. The dev kit is also a candidate [R&D carrier](hardware-compatibility.md).
+
+The official [Daisy Patch documentation](https://docs.daisy.audio/product/Daisy-Patch/) adds
+audio I/O, CV/gate conditioning and rack-power circuit examples in its
+[Rev8 schematic](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/patch/ES_Daisy_Patch_Rev8.pdf).
+Its assets also include a BOM, [EAGLE design files](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/patch/Patch-Design-Files-EAGLE.zip),
+and front-panel design files. The documentation and linked Rev8 schematic were checked on 2026-11-28.
 
 [Doepfer's A-100 technical details](https://www.doepfer.de/a100_man/a100t_e.htm)
 describe its rack power and differing audio/CV/trigger conventions, rather than one universal CV range.

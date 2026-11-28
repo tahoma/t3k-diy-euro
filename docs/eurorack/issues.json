@@ -217,7 +217,8 @@
         15,
         17,
         18,
-        19
+        19,
+        44
       ]
     },
     {
@@ -469,6 +470,18 @@
         11,
         12,
         10
+      ]
+    },
+    {
+      "key": "panel-sketch",
+      "number": 44,
+      "title": "Create the first evolving compact front-panel sketch",
+      "url": "https://github.com/tahoma/t3k-diy-pedal/issues/44",
+      "area": "mechanical",
+      "optional": false,
+      "blocked_by": [
+        2,
+        6
       ]
     }
   ],
