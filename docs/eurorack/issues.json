@@ -32,7 +32,8 @@
       "optional": false,
       "blocked_by": [
         2,
-        3
+        3,
+        6
       ]
     },
     {
@@ -65,7 +66,8 @@
       "area": "decision",
       "optional": false,
       "blocked_by": [
-        4
+        4,
+        6
       ]
     },
     {

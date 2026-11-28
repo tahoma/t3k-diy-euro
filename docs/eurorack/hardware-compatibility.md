@@ -1,7 +1,7 @@
 # Development hardware compatibility
 
-The product target is **Seed3 on the new Eurorack carrier**. Owned older hardware can support
-early DSP and control experiments without changing that target. Results must name the board,
+The product target is **Seed3 on the new Eurorack carrier**. Development carriers and owned older
+hardware can support early DSP and control experiments. Results must name the board,
 carrier, clock, codec and firmware profile that produced them; an older development platform
 cannot establish final Seed3 electrical or mechanical acceptance.
 
@@ -13,8 +13,9 @@ deciding that an additional development board is needed.
 
 ## Useful development targets
 
-| Available hardware | Useful early work | Required adaptation and remaining limits |
+| Development hardware | Useful early work | Required adaptation and remaining limits |
 | --- | --- | --- |
+| Seed3 Eurorack Dev Kit | Stereo DSP/firmware, preset and control experiments with actual Seed3 and conditioned rack I/O; reusable circuit-block reference | Map the development BSP, pin map and ADC multiplexer. Its eight pots, four CV inputs, two gate inputs, stereo audio I/O and carrier microSD provide a useful fixture; prototype extra control cells as needed for the module's full control/jack inventory. |
 | Original Kickstarter Seed / Rev4 | Mono/stereo DSP, callback and memory profiling, preset-loader experiments, ADC/control logic with a suitable fixture | Identify the revision and use safe audio/control wiring. Its AK4556 codec and micro-USB connector differ from Seed3. Final codec noise/headroom, calibration, USB-C fit and carrier-power checks remain Seed3 work. |
 | Seed 1.1 / Rev5 (WM8731) | DSP, stereo-routing, control and preset-loader experiments | Supported by the pinned library's codec detection. Record the actual board/carrier and rebuild its profile; analog calibration and micro-USB geometry differ from Seed3. |
 | Seed 1.2 / Rev7 (PCM3060) | DSP, stereo-routing, control and preset-loader experiments | Supported by the pinned library's codec detection. Preserve board-specific calibration and USB/mechanical limits rather than assuming Seed3 equivalence. |
@@ -23,10 +24,14 @@ deciding that an additional development board is needed.
 | Seed2 DFM-based hardware | Portable DSP and supported carrier experiments | Software compatibility does not imply physical interchangeability: Seed2 DFM is a low-profile manufacturing module with differential audio outputs and additional ADC/GPIO resources. Identify the carrier before applying a Seed pin map. |
 | Seed3 on the new carrier | Final supported-profile timing, calibration, CV, power, display, storage and front-USB acceptance | Qualification still requires the actual carrier and its measured electrical/mechanical behavior. A bare Seed3 cannot validate circuits that have not been built. |
 
+Development hardware/profile qualification remains open in [#3](https://github.com/tahoma/t3k-diy-pedal/issues/3),
+including any Seed3 Eurorack Dev Kit used as an R&D carrier.
+
 The original 40-pin Seed has stereo audio and twelve ADC inputs; it is not limited to mono DSP.
 The accepted module UX remains six shared parameter pot/CV pairs plus one shared preset pair,
-with independent left/right DSP state and two bypass paths. A development carrier's available
-controls may require a limited test mapping; that does not redefine the product interface.
+with independent left/right NAM/EQ/convolver state, a linked noise-gate detector/envelope across
+currently processing channels, and two bypass paths. A development carrier's available controls
+may require a limited test mapping; that does not redefine the product interface.
 
 ## Firmware and bootloader compatibility
 
@@ -60,8 +65,9 @@ qualified before its timing results can support the final Seed3 processing decis
   initialization and safe stereo pass-through before testing the NAM/IR chain.
 - Report actual clock, bootloader, sample/block rates, memory placement and callback deadlines.
   Label measurements from legacy hardware as development evidence rather than final Seed3 signoff.
-- Exercise left-only/right-only input, independent channel state, bounded control traffic and
-  preset transitions. Record which physical controls and interfaces the fixture can actually test.
+- Exercise left-only/right-only input, independent NAM/EQ/convolver state, linked noise-gate
+  behavior, bounded control traffic and preset transitions. Record which physical controls and
+  interfaces the fixture can actually test.
 - Keep final Seed3 carrier power, analog transfer/calibration, protection, noise, thermal,
   front USB/recovery and optional SD acceptance pending until representative hardware is available.
 
@@ -71,6 +77,8 @@ qualified before its timing results can support the final Seed3 processing decis
   [datasheet with hardware revision history](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed/Daisy_Seed_datasheet.pdf).
 - [Seed3 documentation](https://docs.daisy.audio/hardware/Seed3/) and
   [Seed3 datasheet v2.1.0](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Daisy_Seed3_datasheet.pdf).
+- [Seed3 Eurorack Dev Kit product](https://daisy.audio/products/seed-3-eurorack-dev-kit) and
+  [official documentation, pinout and design assets](https://docs.daisy.audio/product/Seed3-Euro-Dev-Kit/).
 - [Seed2 DFM documentation](https://docs.daisy.audio/hardware/Seed2-DFM/),
   [Patch documentation](https://docs.daisy.audio/product/Daisy-Patch/) and
   [Patch SM documentation](https://docs.daisy.audio/hardware/PatchSM/).
