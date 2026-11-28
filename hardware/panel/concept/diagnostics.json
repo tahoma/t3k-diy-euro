@@ -3043,7 +3043,7 @@
     }
   ],
   "method": "2D envelope intersection; zero-clearance touching is not overlap; no z/depth fit proof.",
-  "model_sha256": "7a3f7d7a3da1acce6a7a11dc43e8b071d2845c87ce994750ebe255c90da68646",
+  "model_sha256": "6677c277ef454db29c6428314beebfe3dfde3d24448a4c987791380db68b2362",
   "schema_version": 1,
   "units": "mm"
 }

@@ -349,7 +349,7 @@
     {
       "id": "led_l",
       "kind": "led",
-      "label": "PROC L",
+      "label": "FX L",
       "channel": "l"
     },
     {
@@ -367,7 +367,7 @@
     {
       "id": "led_r",
       "kind": "led",
-      "label": "PROC R",
+      "label": "FX R",
       "channel": "r"
     },
     {
@@ -613,7 +613,7 @@
         {
           "x_mm": 13.67,
           "y_mm": 107.25,
-          "text": "PROC",
+          "text": "FX",
           "size_mm": 1.0,
           "rotation_deg": -90
         }
@@ -840,7 +840,7 @@
         {
           "x_mm": 20.6,
           "y_mm": 107.25,
-          "text": "PROC",
+          "text": "FX",
           "size_mm": 1.0,
           "rotation_deg": -90
         }
@@ -1062,7 +1062,7 @@
         {
           "x_mm": 20.17,
           "y_mm": 72.2,
-          "text": "PROC",
+          "text": "FX",
           "size_mm": 1.2
         }
       ]

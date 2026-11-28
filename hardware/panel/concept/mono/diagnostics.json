@@ -15,7 +15,7 @@
     "The optional SD reservation deliberately retains the earlier conflicted position; it is not a fitted socket.",
     "The 4 HP study uses offset pot/CV columns but cannot fit the required mounting/rear hardware with inherited envelopes; lower pairs conflict at their washers and the lower gate enters the mounting/rail area."
   ],
-  "base_model_sha256": "7a3f7d7a3da1acce6a7a11dc43e8b071d2845c87ce994750ebe255c90da68646",
+  "base_model_sha256": "6677c277ef454db29c6428314beebfe3dfde3d24448a4c987791380db68b2362",
   "layouts": [
     {
       "depth_cable_routing_verified": false,
