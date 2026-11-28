@@ -35,7 +35,7 @@ The [Seed3 datasheet](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/see
 pinout and pinned `seed::D14` definition identify **PB7 / USART1 RX / physical header 15**.
 It avoids the direct ADC pool (`D15`–`D25`, `D28`) and SDMMC (`D1`–`D6`), but PB7's I2C alternate
 function cannot also be assigned to a display/control bus. USART1 is reserved for future receive;
-PB6/`D13` TX is not reserved and may serve another GPIO/peripheral function. #5 reconciles the
+PB6/`D13` is not reserved for TX; #5 now reserves it as noise-gate CV presence. #5 reconciles the
 remaining display/SD/control choices; it must not count a pin twice or silently use the MIDI
 helper's TX default. Seven pot/CV pairs, stereo I/O and both bypass interfaces remain mandatory.
 
@@ -88,6 +88,24 @@ specification. Running status/USB transport may change traffic, not preset activ
 | Startup/disconnect/manual return | Startup remains live pot/CV and current gate/toggle. Ordinary UART/TRS disconnection is not reliably detectable, and the 3-pin header has no presence signal. Define an explicit return-to-panel gesture/source indication; do not promise an unplug reset or arbitrary inactivity timeout. |
 | Preset publication | All requests use the same latest-stable selection, coherent stereo transaction, dry fallback and last-working recovery rules. MIDI cannot bypass asset validation or make bank upload a live operation. |
 | Work bounds | Parse/dispatch outside the audio callback; explicitly bound service work, queue occupancy, overflow reporting and parameter/preset coalescing. Preserve required bypass transitions rather than indiscriminately coalescing events. Qualify CPU/RAM/control timing under sustained traffic. |
+
+### Future source-presence reservation
+
+The user subsequently requested retaining seven CV-presence and two bypass-gate-presence inputs
+for a possible MIDI-capable Rev 2 front end. [ADR 0005](decisions/0005-seed3-resource-allocation.md)
+and [interfaces](interfaces.md#reserved-source-presence-interface-for-future-midi) reserve the Seed
+pads, nine inter-board contacts and processor-board routes, alongside an analog front-end ID.
+V1 hardware normaling still selects pot/CV and toggle/gate without consulting those flags; no v1
+sensing circuits or MIDI control firmware are adopted. The active-HIGH 3.3 V internal flags have
+core-side inactive LOW bias and are ignored by v1. Raw rack signals must not reach them.
+
+Later #56 must prove patched-0 V insertion detection and enable arbitration only for a recognized,
+qualified sensing-capable profile from the analog ID table. A default LOW on an unsensed v1 front
+end is not proof that a jack is unpatched. #20/#34 must budget and route the contacts in the first
+processing-board design so a future front-end revision can be evaluated without losing those Seed
+resources. Connector fit, actual detector circuits, MIDI receiver/ownership and future release scope
+remain unproven. This reservation, including eight ADC scan channels (seven controls plus ID), uses
+all 31 exposed GPIO pads; it does not provide a spare pad for another optional control.
 
 MIDI OUT/THRU, notes/clock sync, SysEx bank transfer, USB audio and MIDI 2.0 are outside this
 reservation. Later behavior and receiver requirements have a separate optional decision issue after

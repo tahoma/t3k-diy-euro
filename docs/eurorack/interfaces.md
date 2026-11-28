@@ -258,11 +258,11 @@ optional/future feature without asserting a populated circuit. Status here is no
 | 26 | D19 | PA6 | A4 / 4 | TREBLE (/TREBLE) | TREBLE pot/CV selected value (`CONTROL_TREBLE_ADC`) | required | — |
 | 27 | D20 | PC1 | A5 / 5 | NOISE_GATE_THRESHOLD (/NOISE_GATE) | NOISE GATE pot/CV selected value (`CONTROL_NOISE_GATE_ADC`) | required | — |
 | 28 | D21 | PC4 | A6 / 6 | Unassigned | PRESET pot/CV selected value (`CONTROL_PRESET_ADC`) | required | — |
-| 29 | D22 | PA5 | — | Unassigned | PRESET CV presence (`CV_PRESET_PRESENT`) | reserved | — |
+| 29 | D22 | PA5 | A7 / 7 | Unassigned | Startup-latched resistor-coded frontend ID (`FRONTEND_ID_ADC`) | required | — |
 | 30 | D23 | PA4 | — | FOOTSWITCH (/FTSW) | Left effective toggle/gate command (`BYPASS_EFFECTIVE_L`) | required | EXTI4 |
 | 31 | D24 | PA1 | — | LED_PRESET_1 (/LED1) | Right effective toggle/gate command (`BYPASS_EFFECTIVE_R`) | required | EXTI1 |
 | 32 | D25 | PA0 | — | LED_PRESET_2 (/LED2) | Optional SD socket card detect (`SD_CARD_DETECT`) | reserved | — |
-| 33 | D26 | PD11 | — | LED_PRESET_3 (/LED3) | Spare GPIO (`unassigned`) | spare | — |
+| 33 | D26 | PD11 | — | LED_PRESET_3 (/LED3) | PRESET CV presence (`CV_PRESET_PRESENT`) | reserved | — |
 | 34 | D27 | PG9 | — | LED_PRESET_4 (/LED4) | Right FX processing indicator (`PROCESS_LED_R`) | required | — |
 | 35 | D28 | PA2 | — | LED_STATUS (/LED5) | Left FX processing indicator (`PROCESS_LED_L`) | required | — |
 | 36 | D29 | PB14 | — | Unassigned | Left bypass-gate presence (`BYPASS_GATE_PRESENT_L`) | reserved | — |
@@ -281,29 +281,100 @@ optional/future feature without asserting a populated circuit. Status here is no
 | 40 | `DGND` | Digital ground | ground |
 <!-- RESOURCE_ALLOCATION_END -->
 
-The table's analog alias/index columns describe active control ADC assignments, not every alternate
-function. A7–A11 pads are assigned digitally, leaving **no spare ADC input pads**; D26 is the one
-unallocated GPIO and is not ADC-capable. A GPIO has one chosen role at a time: I2C, SPI, USB, SAI2,
-DAC and ADC capability labels in the vendor diagram cannot all be enabled together.
+The table's analog alias/index columns describe active ADC assignments, not every alternate
+function. A0–A6 retain the seven shared controls and A7/D22 adds the front-end ID at ADC-array index 7.
+A8–A11 are assigned digitally. With nine presence signals reserved for future MIDI, **all 31 GPIO
+pads are assigned or reserved: 14 required and 17 reserved, with no spare GPIO or ADC pad**.
+A GPIO has one chosen role at a time; capability labels cannot all be enabled together.
 
-The proposed internal boundaries are `CONTROL_*_ADC` (one selected/conditioned source per control,
-protected ADC-domain voltage), `CV_*_PRESENT` and `BYPASS_GATE_PRESENT_*` (qualified boolean presence,
-raw polarity/circuit pending #15/#18), and `BYPASS_EFFECTIVE_*` (qualified current toggle-or-gate
-request). Existing `PROCESS_LED_*` electrical names remain; the faceplate legend is **FX**.
-A normal contact selects the signal but does not by itself establish independent cable detection.
-Unpopulated presence flags must be biased inactive/ignored, and cannot support future MIDI priority
-or an indication claiming a patched cable. Normalled v1 source replacement must work without them.
+### Hardware pot/CV selection
 
-Do not apply mechanical-switch debounce to effective gate inputs. Use upstream toggle-only hardware
-debounce or separately proven presence classification. D29/D30 are proposed presence inputs, so
-initializing external USB conflicts; onboard USB uses separate PA11/PA12. D26 is not an adopted
-PRESET push control, and BOOT/RESET are not on the 40-pin header.
+`CONTROL_*_ADC` carries one selected, conditioned source per control at a protected ADC-domain
+voltage. A switched CV jack selects the buffered/range-matched pot while unplugged and external CV
+while patched, then the common protection/scaling path feeds one ADC. A patched 0 V still owns the
+control; unplugging restores the current pot, with firmware smoothing. V1 source replacement works
+independently of all reserved presence signals.
+
+Pot and CV sources are compatible after range and impedance matching. For normaling before a common
+conditioner, the pot source must span the equivalent external range: -5 to +5 V for EQ, 0 to +5 V
+for the other controls. Do not feed a raw 0–3.3 V pot through a bipolar CV conditioner and assume
+matching travel. Separately conditioning pot and CV into the ADC domain before local analog switching
+is another circuit option. #15 owns the protected cell, buffering, source loading, switching transients
+and validation; a local switch-control detector would not itself require a Seed GPIO.
+
+`BYPASS_EFFECTIVE_*` carries each qualified current toggle-or-gate request. Debounce the manual toggle
+before hardware source selection; never apply mechanical-switch debounce to the combined fast gate
+input. This preserves short external HIGH and LOW intervals without consulting bypass-presence flags.
+Existing `PROCESS_LED_*` electrical names remain; the faceplate legend is **FX**.
+
+### Reserved source-presence interface for future MIDI
+
+The user requested retaining seven `CV_*_PRESENT` and two `BYPASS_GATE_PRESENT_*` signals so a future
+front-end revision can report source ownership for MIDI arbitration. Reserve both their Seed pads
+and **nine dedicated inter-board connector contacts and processor-board routes**, in addition to
+the A7/D22 variant-ID contact. #20 budgets the complete connector/return/keepout envelope and #34 assigns
+actual connector contact numbers and routes; no particular connector has been selected.
+
+| Reserved signal | Logical / MCU / physical Seed header |
+| --- | --- |
+| `CV_INPUT_GAIN_PRESENT` | D0 / PB12 / 1 |
+| `CV_OUTPUT_PRESENT` | D7 / PG10 / 8 |
+| `CV_BASS_PRESENT` | D8 / PG11 / 9 |
+| `CV_MID_PRESENT` | D9 / PB4 / 10 |
+| `CV_TREBLE_PRESENT` | D10 / PB5 / 11 |
+| `CV_NOISE_GATE_PRESENT` | D13 / PB6 / 14 |
+| `CV_PRESET_PRESENT` | D26 / PD11 / 33 |
+| `BYPASS_GATE_PRESENT_L` | D29 / PB14 / 36 |
+| `BYPASS_GATE_PRESENT_R` | D30 / PB15 / 37 |
+
+The proposed internal contract is qualified **3.3 V digital, active HIGH**, with a core-side inactive
+LOW bias when undriven. Raw rack CV/gates must never reach these lines. #20/#34 specify pull-downs,
+connector orientation, safe powered/unpowered behavior and routing details. V1 front ends need not
+populate sensing circuits, and v1 firmware ignores these flags. The inactive bias is a defined
+unused-input state, **not evidence that a legacy front end has no CV cables patched**.
+
+[#56](https://github.com/tahoma/t3k-diy-euro/issues/56) must define how firmware knows sensing is
+implemented and qualified before enabling source-aware MIDI behavior. A recognized analog ID code
+may select a qualified capability profile; an unassigned code conveys no sensing support. Detection
+must distinguish patched 0 V from unplugged;
+a normal contact or signal-voltage heuristic alone does not establish an independent insertion flag.
+Receiver circuitry, arbitration policy and any Rev 2 front-end implementation remain future work.
+This allocation reserves capacity without committing to shipping MIDI or sensing in v1.
+
+### Analog front-end identification
+
+The user accepted a single firmware image with an analog resistor-divider ID to distinguish more
+than two front-end variants. Assign **A7 / D22 / PA5 / physical Seed header 29**, net `FRONTEND_ID_ADC`,
+as ADC-array index **7**. Move the reserved `CV_PRESET_PRESENT` input to **D26 / PD11 / header 33**.
+The original seven control ADC indices 0–6 remain unchanged; there are eight scan channels total.
+The ID can remain in the scan after startup, but its selected profile is latched for the boot.
+
+Use a core-side resistor to the qualified ADC-reference-domain rail and a front-end coding resistor
+to analog return. Evaluate the result ratiometrically against the ADC reference. A table of known,
+non-overlapping voltage windows identifies mono/stereo and front-end revision/capabilities, allowing
+later expansion without another ID wire. Leave tolerance/noise guard bands between codes and reserve
+near-zero/near-full-scale readings for short/open or invalid configurations. Do not guess a profile
+from an unsupported or unstable reading.
+
+#14/#20/#34 select the divider rail, resistor values, connector contact/return and tolerance budget;
+#24 checks ADC source impedance/acquisition settling, implements the fixed supported-code windows
+and explicit invalid-ID behavior, and samples/latches a stable supported identity before audio startup.
+The [permanent 16-code map](frontend-identification.md) assigns `0x0` to mono v1 and `0x1` to stereo v1,
+both without sensing; `0x2`–`0xF` stay unassigned. Resistor values and tolerance qualification remain
+design work. A future profile must explicitly state qualified presence support before #56 uses it.
+Front-board exchange is power-off only. One image selects the mono left-channel or independent stereo
+left/right profile, with the seven shared pot/CV mappings unchanged. Identity does not establish
+measured stereo DSP capacity or sensing reliability. See [ADR 0005](decisions/0005-seed3-resource-allocation.md).
+
+D29/D30 are reserved presence inputs; initializing secondary USB on them would conflict. Onboard
+USB uses separate PA11/PA12. No additional USB port is reserved. A PRESET push control remains
+optional/unallocated, and BOOT/RESET are not on the 40-pin header.
 
 ## Peripheral and physical resource ledger
 
 | Interface | Verified starting point | Required decision / future assignment |
 | --- | --- | --- |
-| Shared analog control | Six current A0–A5 reads; ADC/GPIO share pins. | Seven channel assignments and any jack-detect resources remain #5; #15/#24 implement conditioning/calibration/filtering within the accepted mapping and response bounds. |
+| Shared analog control | Six current A0–A5 reads; ADC/GPIO share pins. | Proposed A0–A6 hardware-normalled paths operate without source flags; nine separate presence signals/connector contacts are reserved for future MIDI. #15/#24 implement v1 conditioning/calibration/filtering. |
 | Optional SDMMC | Pinned libDaisy uses logical D1–D6; only D1–D4 overlap the old rotary. D5 is PD2 and D6 is PC12. | SD inclusion, width/clock/socket, pin conflicts and signal integrity: TBD. Reconcile exact signal-to-pin mapping with board schematic before layout. |
 | Preset display | Current indicator is four LEDs. | Technology, digits, bus, addressing/chip-select, scan/refresh timing, GPIO and current budget: TBD. |
 | Bypass L/R | One current switch and LED. | Two conditioned gate inputs and two toggles/LEDs. Accepted source priority, voltage bounds and response targets apply; #5/#18 allocate pins, conditioned polarity, exact trip points and source-detection/normaling resources; #29 verifies behavior. |
@@ -336,8 +407,9 @@ input and has no ±15 V external-jack fault guarantee.
 | 3 | `+3V3_EXP` | Nominal digital 3.3 V, 10 mA allocation target. #14 selects/qualifies the source and total current; do not use `3V3A` or assume spare Seed-regulator capacity. |
 
 Reserve USART1 for this protocol and PB7 from competing functions, including alternate I2C use.
-PB6/`D13` remains free for GPIO/other peripherals; no TX contact or signal is promised. The pinned
-MIDI helper defaults to TX_RX, so future firmware must explicitly use an RX-only adaptation.
+PB6/`D13` is reserved for noise-gate CV presence by the proposed resource map; no TX contact or
+signal is promised. The pinned MIDI helper defaults to TX_RX, so future firmware must explicitly
+use an RX-only adaptation.
 
 The first PCB retains the keyed connector footprint, routing, conditioning provision and keepouts;
 the connector is DNP by default. The JST SH BM03B-SRSS-TB / SHR-03V-S candidate sets an initial

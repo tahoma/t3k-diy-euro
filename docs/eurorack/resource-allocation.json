@@ -7,7 +7,7 @@
     "physical": "1-based header position",
     "logical": "Daisy seed::Dn alias",
     "analog": "active seed::An alias, not ADC-array index",
-    "adc_index": "array ordinal for seven selected control paths"
+    "adc_index": "scan-array ordinal: controls 0-6, startup-latched frontend ID 7"
   },
   "evidence": {
     "libdaisy_commit": "08087203debc646d3710ec8caa35bac6cf20ab5e",
@@ -35,18 +35,15 @@
     "pedal_reference_commit": "14fe64fd85b2ea644d2a51442739a7dbb7c0a676"
   },
   "architecture": {
-    "analog_channels": 7,
+    "analog_channels": 8,
     "pot_cv_topology": "hardware_normalled_replacement",
     "bypass_topology": "hardware_normalled_toggle_gate",
     "mux": false,
     "external_adc": false,
     "gpio_expander": false,
-    "presence_population": "reserved; not implemented or qualified by allocating GPIO",
-    "unpopulated_presence_policy": "Bias inactive and disable source-aware features; never infer cable presence from signal voltage. V1 MIDI remains disabled.",
     "midi_operation": "deferred",
     "display_i2c_hz": 400000,
     "adc_aliases_used_digitally": [
-      "A7",
       "A8",
       "A9",
       "A10",
@@ -59,7 +56,295 @@
       "D28/PA2 former status LED reused for left FX.",
       "D27/PG9 retired preset LED4 reused for right FX."
     ],
-    "scope_limit": "Pin-role reuse does not validate the old pedal carrier for rack levels, stereo processing or new GPIO directions."
+    "scope_limit": "Pin-role reuse does not validate the old pedal carrier for rack levels, stereo processing or new GPIO directions.",
+    "bypass_debounce": "toggle_only_before_hardware_normaling",
+    "spare_adc_aliases": [],
+    "frontend_variant": {
+      "net": "FRONTEND_ID_ADC",
+      "method": "resistor_divider",
+      "interpretation": "ratiometric_voltage_bands",
+      "sampling": "stable_sample_latch_before_audio_startup",
+      "adc_scan_after_latch": "allowed_without_profile_reselection",
+      "profile_table": "explicit_qualified_table",
+      "profile_table_fields": [
+        "channel_mode",
+        "revision",
+        "capabilities"
+      ],
+      "channel_modes": [
+        "mono",
+        "stereo"
+      ],
+      "guard_bands_required": true,
+      "near_zero": "invalid",
+      "near_full_scale": "invalid",
+      "unknown_code": "invalid",
+      "open_short": "must_land_in_invalid_bands",
+      "hot_swap": false,
+      "adc_source_impedance_issues": [
+        24,
+        14
+      ],
+      "resistor_implementation_issues": [
+        20,
+        34,
+        24
+      ],
+      "invalid_code_diagnostic": "does_not_identify_physical_fault_cause",
+      "code_bands": {
+        "raw_bits": 16,
+        "normalization": "raw/65536",
+        "normalization_denominator": 65536,
+        "raw_domain_min_inclusive": 0,
+        "raw_domain_max_exclusive": 65536,
+        "boundaries": "inclusive_min_exclusive_max",
+        "band_map_policy": "permanent",
+        "assigned_code_reuse": "forbidden",
+        "reserved_codes": "reject_no_default_no_auto_enable",
+        "future_assignment_requires": [
+          "explicit_qualified_profile_and_capability_entry",
+          "firmware_support"
+        ],
+        "gaps": "invalid",
+        "low_rail_invalid": {
+          "min_inclusive": 0,
+          "max_exclusive": 1024
+        },
+        "high_rail_invalid": {
+          "min_inclusive": 64512,
+          "max_exclusive": 65536
+        },
+        "codes": [
+          {
+            "code": "0x0",
+            "center_raw": 2048,
+            "min_inclusive": 1024,
+            "max_exclusive": 3072,
+            "center_fraction": "1/32",
+            "min_fraction": "1/64",
+            "max_fraction": "3/64",
+            "status": "assigned",
+            "assignment": "mono_v1",
+            "channels": 1,
+            "presence_sensing": false
+          },
+          {
+            "code": "0x1",
+            "center_raw": 6144,
+            "min_inclusive": 5120,
+            "max_exclusive": 7168,
+            "center_fraction": "3/32",
+            "min_fraction": "5/64",
+            "max_fraction": "7/64",
+            "status": "assigned",
+            "assignment": "stereo_v1",
+            "channels": 2,
+            "presence_sensing": false
+          },
+          {
+            "code": "0x2",
+            "center_raw": 10240,
+            "min_inclusive": 9216,
+            "max_exclusive": 11264,
+            "center_fraction": "5/32",
+            "min_fraction": "9/64",
+            "max_fraction": "11/64",
+            "status": "reserved",
+            "assignment": null,
+            "channels": null,
+            "presence_sensing": null
+          },
+          {
+            "code": "0x3",
+            "center_raw": 14336,
+            "min_inclusive": 13312,
+            "max_exclusive": 15360,
+            "center_fraction": "7/32",
+            "min_fraction": "13/64",
+            "max_fraction": "15/64",
+            "status": "reserved",
+            "assignment": null,
+            "channels": null,
+            "presence_sensing": null
+          },
+          {
+            "code": "0x4",
+            "center_raw": 18432,
+            "min_inclusive": 17408,
+            "max_exclusive": 19456,
+            "center_fraction": "9/32",
+            "min_fraction": "17/64",
+            "max_fraction": "19/64",
+            "status": "reserved",
+            "assignment": null,
+            "channels": null,
+            "presence_sensing": null
+          },
+          {
+            "code": "0x5",
+            "center_raw": 22528,
+            "min_inclusive": 21504,
+            "max_exclusive": 23552,
+            "center_fraction": "11/32",
+            "min_fraction": "21/64",
+            "max_fraction": "23/64",
+            "status": "reserved",
+            "assignment": null,
+            "channels": null,
+            "presence_sensing": null
+          },
+          {
+            "code": "0x6",
+            "center_raw": 26624,
+            "min_inclusive": 25600,
+            "max_exclusive": 27648,
+            "center_fraction": "13/32",
+            "min_fraction": "25/64",
+            "max_fraction": "27/64",
+            "status": "reserved",
+            "assignment": null,
+            "channels": null,
+            "presence_sensing": null
+          },
+          {
+            "code": "0x7",
+            "center_raw": 30720,
+            "min_inclusive": 29696,
+            "max_exclusive": 31744,
+            "center_fraction": "15/32",
+            "min_fraction": "29/64",
+            "max_fraction": "31/64",
+            "status": "reserved",
+            "assignment": null,
+            "channels": null,
+            "presence_sensing": null
+          },
+          {
+            "code": "0x8",
+            "center_raw": 34816,
+            "min_inclusive": 33792,
+            "max_exclusive": 35840,
+            "center_fraction": "17/32",
+            "min_fraction": "33/64",
+            "max_fraction": "35/64",
+            "status": "reserved",
+            "assignment": null,
+            "channels": null,
+            "presence_sensing": null
+          },
+          {
+            "code": "0x9",
+            "center_raw": 38912,
+            "min_inclusive": 37888,
+            "max_exclusive": 39936,
+            "center_fraction": "19/32",
+            "min_fraction": "37/64",
+            "max_fraction": "39/64",
+            "status": "reserved",
+            "assignment": null,
+            "channels": null,
+            "presence_sensing": null
+          },
+          {
+            "code": "0xA",
+            "center_raw": 43008,
+            "min_inclusive": 41984,
+            "max_exclusive": 44032,
+            "center_fraction": "21/32",
+            "min_fraction": "41/64",
+            "max_fraction": "43/64",
+            "status": "reserved",
+            "assignment": null,
+            "channels": null,
+            "presence_sensing": null
+          },
+          {
+            "code": "0xB",
+            "center_raw": 47104,
+            "min_inclusive": 46080,
+            "max_exclusive": 48128,
+            "center_fraction": "23/32",
+            "min_fraction": "45/64",
+            "max_fraction": "47/64",
+            "status": "reserved",
+            "assignment": null,
+            "channels": null,
+            "presence_sensing": null
+          },
+          {
+            "code": "0xC",
+            "center_raw": 51200,
+            "min_inclusive": 50176,
+            "max_exclusive": 52224,
+            "center_fraction": "25/32",
+            "min_fraction": "49/64",
+            "max_fraction": "51/64",
+            "status": "reserved",
+            "assignment": null,
+            "channels": null,
+            "presence_sensing": null
+          },
+          {
+            "code": "0xD",
+            "center_raw": 55296,
+            "min_inclusive": 54272,
+            "max_exclusive": 56320,
+            "center_fraction": "27/32",
+            "min_fraction": "53/64",
+            "max_fraction": "55/64",
+            "status": "reserved",
+            "assignment": null,
+            "channels": null,
+            "presence_sensing": null
+          },
+          {
+            "code": "0xE",
+            "center_raw": 59392,
+            "min_inclusive": 58368,
+            "max_exclusive": 60416,
+            "center_fraction": "29/32",
+            "min_fraction": "57/64",
+            "max_fraction": "59/64",
+            "status": "reserved",
+            "assignment": null,
+            "channels": null,
+            "presence_sensing": null
+          },
+          {
+            "code": "0xF",
+            "center_raw": 63488,
+            "min_inclusive": 62464,
+            "max_exclusive": 64512,
+            "center_fraction": "31/32",
+            "min_fraction": "61/64",
+            "max_fraction": "63/64",
+            "status": "reserved",
+            "assignment": null,
+            "channels": null,
+            "presence_sensing": null
+          }
+        ]
+      }
+    },
+    "source_presence": "future_midi_only",
+    "presence_interface": {
+      "reserved_interboard_contacts": 9,
+      "reserved_interboard_routes": 9,
+      "logic_voltage_v": 3.3,
+      "active_level": "high",
+      "core_default_level": "low",
+      "v1_usage": "ignored",
+      "hardware_normaling_independent": true,
+      "sensing_qualified": false,
+      "capability_enablement": "qualified_profile_table_in_issue_56",
+      "unequipped_low_meaning": "unknown_not_unpatched",
+      "parts_connector_issues": [
+        20,
+        34
+      ],
+      "capability_source": "qualified_frontend_profile_table"
+    },
+    "control_adc_channels": 7
   },
   "gpio": [
     {
@@ -76,7 +361,7 @@
       "exti": null,
       "pedal_function": null,
       "pedal_net": null,
-      "notes": "Population/zero-safe detection qualification remain #15. Poll; do not infer cable presence from voltage. Disabled/biased inactive if unpopulated."
+      "notes": "Reserve Seed GPIO plus inter-PCB contact and route for future MIDI/source arbitration; v1 ignores this signal and hardware normaling works independently. Proposed active-high 3.3 V with core default-low bias. Parts/connector remain #20/#34; zero-safe sensing and capability/revision enablement remain #56. LOW on an unequipped frontend does not mean unpatched."
     },
     {
       "logical": "D1",
@@ -188,7 +473,7 @@
       "exti": null,
       "pedal_function": null,
       "pedal_net": null,
-      "notes": "Population/zero-safe detection qualification remain #15. Poll; do not infer cable presence from voltage. Disabled/biased inactive if unpopulated."
+      "notes": "Reserve Seed GPIO plus inter-PCB contact and route for future MIDI/source arbitration; v1 ignores this signal and hardware normaling works independently. Proposed active-high 3.3 V with core default-low bias. Parts/connector remain #20/#34; zero-safe sensing and capability/revision enablement remain #56. LOW on an unequipped frontend does not mean unpatched."
     },
     {
       "logical": "D8",
@@ -204,7 +489,7 @@
       "exti": null,
       "pedal_function": null,
       "pedal_net": null,
-      "notes": "Population/zero-safe detection qualification remain #15. Poll; do not infer cable presence from voltage. Disabled/biased inactive if unpopulated."
+      "notes": "Reserve Seed GPIO plus inter-PCB contact and route for future MIDI/source arbitration; v1 ignores this signal and hardware normaling works independently. Proposed active-high 3.3 V with core default-low bias. Parts/connector remain #20/#34; zero-safe sensing and capability/revision enablement remain #56. LOW on an unequipped frontend does not mean unpatched."
     },
     {
       "logical": "D9",
@@ -220,7 +505,7 @@
       "exti": null,
       "pedal_function": null,
       "pedal_net": null,
-      "notes": "Population/zero-safe detection qualification remain #15. Poll; do not infer cable presence from voltage. Disabled/biased inactive if unpopulated."
+      "notes": "Reserve Seed GPIO plus inter-PCB contact and route for future MIDI/source arbitration; v1 ignores this signal and hardware normaling works independently. Proposed active-high 3.3 V with core default-low bias. Parts/connector remain #20/#34; zero-safe sensing and capability/revision enablement remain #56. LOW on an unequipped frontend does not mean unpatched."
     },
     {
       "logical": "D10",
@@ -236,7 +521,7 @@
       "exti": null,
       "pedal_function": null,
       "pedal_net": null,
-      "notes": "Population/zero-safe detection qualification remain #15. Poll; do not infer cable presence from voltage. Disabled/biased inactive if unpopulated."
+      "notes": "Reserve Seed GPIO plus inter-PCB contact and route for future MIDI/source arbitration; v1 ignores this signal and hardware normaling works independently. Proposed active-high 3.3 V with core default-low bias. Parts/connector remain #20/#34; zero-safe sensing and capability/revision enablement remain #56. LOW on an unequipped frontend does not mean unpatched."
     },
     {
       "logical": "D11",
@@ -284,7 +569,7 @@
       "exti": null,
       "pedal_function": null,
       "pedal_net": null,
-      "notes": "Population/zero-safe detection qualification remain #15. Poll; do not infer cable presence from voltage. Disabled/biased inactive if unpopulated."
+      "notes": "Reserve Seed GPIO plus inter-PCB contact and route for future MIDI/source arbitration; v1 ignores this signal and hardware normaling works independently. Proposed active-high 3.3 V with core default-low bias. Parts/connector remain #20/#34; zero-safe sensing and capability/revision enablement remain #56. LOW on an unequipped frontend does not mean unpatched."
     },
     {
       "logical": "D14",
@@ -418,17 +703,17 @@
       "logical": "D22",
       "physical": 29,
       "mcu": "PA5",
-      "analog": null,
-      "adc_index": null,
-      "net": "CV_PRESET_PRESENT",
-      "function": "PRESET CV presence",
-      "role": "cv_presence",
-      "direction": "digital_in",
-      "status": "reserved",
+      "analog": "A7",
+      "adc_index": 7,
+      "net": "FRONTEND_ID_ADC",
+      "function": "Startup-latched resistor-coded frontend ID",
+      "role": "adc_frontend_id",
+      "direction": "analog_in",
+      "status": "required",
       "exti": null,
       "pedal_function": null,
       "pedal_net": null,
-      "notes": "Population/zero-safe detection qualification remain #15. Poll; do not infer cable presence from voltage. Disabled/biased inactive if unpopulated."
+      "notes": "Ratiometric resistor-divider ID on A7, ADC scan index 7 after the seven unchanged controls. Stabilize and latch a qualified profile before audio startup; later ADC scans must not reselect it. Permanent 16-code windows are in frontend_variant.code_bands: 0x0 mono_v1, 0x1 stereo_v1; 0x2-0xF unassigned. Guard/rail/unknown codes are invalid without identifying a physical fault cause. Resistor implementation remains #20/#34/#24; source impedance/loading remain #24/#14. No hot swap."
     },
     {
       "logical": "D23",
@@ -444,7 +729,7 @@
       "exti": 4,
       "pedal_function": "FOOTSWITCH",
       "pedal_net": "/FTSW",
-      "notes": "Hardware normaling selects current toggle when unpatched. Preserve fast external gates; separate toggle debounce before selection or by qualified source flag."
+      "notes": "Hardware normaling selects the current toggle when unpatched. Debounce only the manual toggle upstream of normaling; preserve fast external gates without mechanical-switch debounce."
     },
     {
       "logical": "D24",
@@ -460,7 +745,7 @@
       "exti": 1,
       "pedal_function": "LED_PRESET_1",
       "pedal_net": "/LED1",
-      "notes": "Same priority/timing as left. Explicit EXTI/HAL or bounded timer capture remains #18/#29; not mechanical Switch debounce."
+      "notes": "Same normaling and upstream toggle-only debounce as left. Explicit EXTI/HAL or bounded timer capture remains #18/#29; do not mechanically debounce the effective gate input."
     },
     {
       "logical": "D25",
@@ -484,15 +769,15 @@
       "mcu": "PD11",
       "analog": null,
       "adc_index": null,
-      "net": null,
-      "function": "Spare GPIO",
-      "role": "spare",
-      "direction": "unassigned",
-      "status": "spare",
+      "net": "CV_PRESET_PRESENT",
+      "function": "PRESET CV presence",
+      "role": "cv_presence",
+      "direction": "digital_in",
+      "status": "reserved",
       "exti": null,
       "pedal_function": "LED_PRESET_3",
       "pedal_net": "/LED3",
-      "notes": "Not ADC-capable. PRESET push is optional and not selected/reserved; BOOT/RESET are not standard header signals."
+      "notes": "Reserve Seed GPIO plus inter-PCB contact and route for future MIDI/source arbitration; v1 ignores this signal and hardware normaling works independently. Proposed active-high 3.3 V with core default-low bias. Parts/connector remain #20/#34; zero-safe sensing and capability enablement through the qualified frontend profile table remain #56. LOW on an unequipped frontend does not mean unpatched."
     },
     {
       "logical": "D27",
@@ -540,7 +825,7 @@
       "exti": null,
       "pedal_function": null,
       "pedal_net": null,
-      "notes": "Population/zero-safe detection qualification remain #18. Poll; no extra USB port is reserved on these dual-use pads."
+      "notes": "Reserve Seed GPIO plus inter-PCB contact and route for future MIDI/source arbitration; v1 ignores this signal and hardware normaling works independently. Proposed active-high 3.3 V with core default-low bias. Parts/connector remain #20/#34; zero-safe sensing and capability/revision enablement remain #56. LOW on an unequipped frontend does not mean unpatched."
     },
     {
       "logical": "D30",
@@ -556,7 +841,7 @@
       "exti": null,
       "pedal_function": null,
       "pedal_net": null,
-      "notes": "Population/zero-safe detection qualification remain #18. Poll; no extra USB port is reserved on these dual-use pads."
+      "notes": "Reserve Seed GPIO plus inter-PCB contact and route for future MIDI/source arbitration; v1 ignores this signal and hardware normaling works independently. Proposed active-high 3.3 V with core default-low bias. Parts/connector remain #20/#34; zero-safe sensing and capability/revision enablement remain #56. LOW on an unequipped frontend does not mean unpatched."
     }
   ],
   "fixed": [

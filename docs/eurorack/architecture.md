@@ -32,6 +32,30 @@ Daisy bootloader uses STM32 ROM DFU instead. [ADR 0003](decisions/0003-front-usb
 records the code evidence and permits module removal for that exceptional service operation;
 live CV preset selection remains the separate transaction path below.
 
+## Common firmware and front-end profile
+
+The user accepted a single firmware image with a startup-latched analog resistor-divider ID for
+mono, stereo and potential future front-end revisions. Assign `FRONTEND_ID_ADC` to A7/D22/PA5/header
+29 at ADC-array index 7; move reserved `CV_PRESET_PRESENT` to D26/PD11/header33. Keep the seven control
+indices 0–6 unchanged. Eight channels may remain in the ADC scan, but profile identity is latched
+before audio startup rather than changed live. Front-board exchange is power-off only.
+
+The core/reference-side resistor and front-end coding resistor produce ratiometric voltage bands.
+The [permanent 16-code map](frontend-identification.md) defines fixed guarded windows: `0x0` is mono
+v1, `0x1` is stereo v1, and `0x2`–`0xF` remain unassigned. Both initial profiles lack presence sensing.
+Reject rail-zone, ambiguous or unsupported readings. #14/#20/#34 choose rail, parts and connector/return
+details; #24 qualifies acquisition and implements startup identification, thresholds and invalid-ID behavior.
+The code can identify channel count and revision/capabilities, but future sensing is usable only
+when that exact profile and its detector implementation have been qualified.
+
+The mono profile processes the left path with the shared seven controls; stereo retains independent
+left/right state and the accepted linked-gate behavior. Do not allocate a second active DSP chain
+merely to keep the firmware binary common. Supported profiles still require measured resource and
+timing budgets. This decision does not freeze the proposed two-board construction, panel widths,
+release order or unused-channel analog termination. See
+[interfaces](interfaces.md#analog-front-end-identification) and
+[ADR 0005](decisions/0005-seed3-resource-allocation.md).
+
 ## Future MIDI expansion boundary
 
 [ADR 0004](decisions/0004-midi-expansion-reservation.md) reserves an RX-only internal UART connection
@@ -46,6 +70,20 @@ catalog addressing, bounded event/overflow handling and receiver requirements. E
 dry, startup and latest-request rules remain authoritative. An eventual MIDI transport feeds that
 same control/preset boundary outside the callback; it cannot bypass it. See the
 [MIDI comparison](midi-evaluation.md) for pinned-library evidence and untested USB alternatives.
+
+For a possible Rev 2 front end, reserve nine qualified source-presence inputs (seven CV and two
+bypass gates) on their Seed pads and on the inter-board connector/processor routing, alongside the
+A7/D22 analog front-end ID. These flags would let a future MIDI resolver distinguish patched 0 V from an
+unpatched pot/toggle source. They do not select the analog source: v1 hardware normaling and gate
+priority work without them, and v1 firmware ignores them. See the
+[reserved signal contract](interfaces.md#reserved-source-presence-interface-for-future-midi).
+
+The proposed sense lines are active-HIGH 3.3 V digital inputs with core-side inactive LOW bias;
+actual sensing circuits are deferred. #20/#34 include the contacts, routes, safe defaults and space
+in the first processing-board design. #56 must define both zero-safe detection and a capability/enable
+mechanism through the qualified front-end profile table; a biased LOW on a v1 front end cannot
+establish that no CV is patched. Reserving the interfaces permits later evaluation without adopting MIDI or
+Rev 2 detector implementation now. All 31 exposed GPIO pads are consequently required or reserved.
 
 ## Feasibility before promising processing combinations
 
