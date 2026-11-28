@@ -122,7 +122,7 @@ The 6 HP port is drawn vertically in the spare pot-grid cell; that orientation m
 against the selected extender and cable. Matching repeated names link the separated pot and CV
 grids; their differing column counts are an ergonomic tradeoff, not different control associations.
 The 8 HP sketch groups the processing LEDs below the preset row, with L on the left and R on the
-right under a shared PROC label. This frees the audio/bypass rows from LED-body near contacts;
+right under a shared FX label. This frees the audio/bypass rows from LED-body near contacts;
 remaining depth, hand/plug and cable warnings still need the checks above.
 
 ## Read the labels

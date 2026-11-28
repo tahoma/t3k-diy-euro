@@ -140,12 +140,14 @@ hardware is counted separately.
 | PRESET | Shared selector pot/CV; display digits/capacity remain #7/#8 |
 | IN L/MONO, IN R, OUT L, OUT R | Two separate audio paths, with accepted LEFT-to-RIGHT input normaling |
 | BYP L, BYP R | Independent held-gate bypass inputs and maintained toggles |
-| PROC / FX LED | Lit while the corresponding channel processes; off for dry/bypass |
+| FX LED | Lit while the corresponding channel processes; off for dry/bypass |
 | REC | Earlier recovery-access placeholder; not an LED or a required front control under ADR 0003 |
 
 See [ADR 0001](decisions/0001-stereo-ux-contract.md) and
 [ADR 0002](decisions/0002-electrical-interface-contract.md) for behavior and electrical targets.
-Labels are provisional artwork; abbreviated names must keep pot/CV associations and channel identity clear.
+Use **FX** for the processing-LED legend in both mono and stereo sketches; retain L/R identity
+for the stereo pair. Lit means effect processing, and off means dry/bypassed. Other labels remain
+provisional artwork; abbreviated names must keep pot/CV associations and channel identity clear.
 
 ## Envelope assumptions and source references
 

@@ -45,7 +45,8 @@
   request wins: superseded loads cannot publish, and returning to the active preset cancels pending
   work without unnecessary reload. Publish the shared preset coherently to both channels while
   retaining each channel's bypass commands.
-- A bypass LED is lit while its channel is processing and off while dry/bypassed, including the
+- Label the processing LEDs **FX** in both mono and stereo panel designs, retaining L/R identity
+  for the stereo pair. A bypass LED is lit while its channel is processing and off while dry/bypassed, including the
   initial fallback; processing silence does not extinguish it. Use a linked noise-gate decision/
   gain envelope across currently processing channels; exclude bypassed channels from the detector
   and leave their dry audio ungated.
