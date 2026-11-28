@@ -27,6 +27,51 @@ CV bank. Moving them away from the lower audio/bypass rows removes the first dra
 rear-body clearances of 0.5 mm or less under the stated envelopes. Clear L/R processing labels retain
 channel identity. This improves packing without resolving USB routing, hand access or the 3D stack.
 
+## Mono-only width comparison
+
+The requested mono alternative explores one audio input/output and one bypass path, like the
+original pedal, while retaining all seven pot/CV pairs. It is a comparison for
+[#20](https://github.com/tahoma/t3k-diy-euro/issues/20), not a replacement for the accepted stereo
+contract or a selected product variant.
+
+![4 HP mono pressure study](../../hardware/panel/concept/mono/4hp-mono.png)
+
+![6 HP mono compact concept](../../hardware/panel/concept/mono/6hp-mono.png)
+
+Both mono studies have **21 required elements**: seven pots, ten signal jacks (seven CV, two audio
+and one bypass gate), one maintained bypass toggle, one processing LED, one preset display and
+front USB-C. They omit the earlier REC placeholder under ADR 0003. Optional SD remains a conflicted
+reservation; no TRS MIDI jack is reserved while [#52](https://github.com/tahoma/t3k-diy-euro/issues/52)
+evaluates MIDI. The FX LED retains lit = processing, off = dry/bypassed.
+
+[mono-layout.json](../../hardware/panel/concept/mono-layout.json) inherits the same provisional
+component envelopes from [layout.json](../../hardware/panel/concept/layout.json). The narrower study
+does not shrink the knobs, washers, jacks, display or USB extender to imply a fit.
+
+| Mono study | Front overlaps | Faces + mounting overlaps | Rear-body overlaps | Interpretation |
+| --- | --- | --- | --- | --- |
+| [4 HP](../../hardware/panel/concept/mono/4hp-mono.svg) | 0 | 6 | 21 | Offset pot/CV columns preserve the controls, but mounting/rear hardware conflicts; the USB rear projection exceeds the width and the bottom bypass gate enters the illustrative rail/mounting area. |
+| [6 HP](../../hardware/panel/concept/mono/6hp-mono.svg) | 0 | 0 | 0 | A plausible dense concept under the stated 2D body envelopes; three jack columns and separate pot/CV grids still need physical access review. |
+
+The 6 HP mono layout has 21 required hand/plug-envelope overlaps and 13 such envelopes extending
+past the panel boundary. Its USB cable projection intersects three required rear bodies. These
+access projections flag crowding rather than proving a solid-body collision; rear bodies alone
+also do not establish a finished fit. SD, actual USB cable routing, tolerances, Seed3/carrier stack
+and a patched 1:1 ergonomic review remain open. The 4 HP sketch requires different hardware or
+construction before it can become a viable proposal.
+
+Regenerate the mono outputs and all PNG previews from the repository root:
+
+```sh
+python3 hardware/panel/concept/generate.py \
+  --model hardware/panel/concept/mono-layout.json \
+  --output-dir hardware/panel/concept/mono
+sh hardware/panel/concept/render.sh
+```
+
+The separate [mono diagnostics](../../hardware/panel/concept/mono/diagnostics.json) retain each
+conflict and source hash. The historical stereo studies and their counts remain unchanged.
+
 ## Updated service-access decision
 
 [ADR 0003](decisions/0003-front-usb-updates-and-service-recovery.md) requires routine preset updates
