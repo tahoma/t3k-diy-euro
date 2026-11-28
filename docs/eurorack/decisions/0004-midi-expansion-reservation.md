@@ -14,8 +14,8 @@ changes, and introduces another control owner. The user selected **future expans
 need not ship in v1**, then explicitly selected **an internal UART expansion reservation** rather
 than deferral with no hardware reservation.
 
-The accepted stereo/CV interface and compact-panel preference remain in force. The mono sketches
-are comparisons, not a change to that contract. Normal front-USB updates remain on the existing
+At the original UART decision, the accepted stereo/CV interface remained in force and the mono
+sketches were comparisons. Subsequent common-firmware/front-end provisions are recorded in ADR 0005. Normal front-USB updates remain on the existing
 T3K/Daisy path in ADR 0003.
 
 ## Decision and rationale
@@ -27,7 +27,7 @@ front TRS jack, second USB connector, MIDI OUT, or a promise that MIDI is alread
 | Reservation | Contract for downstream owners |
 | --- | --- |
 | Peripheral and signal | Reserve **USART1 RX, PB7, logical `seed::D14`, physical Seed header position 15**, as `MIDI_RX_EXP` into the MCU. Reserve USART1's configuration for that future receive protocol. PB7 cannot simultaneously serve an I2C/display/control function. |
-| TX | No TX signal, header contact or PB6/`D13` reservation. That pin remains available for GPIO/other peripheral functions; this does not permit sharing USART1 with an unrelated baud/protocol. |
+| TX | No UART TX signal/contact or PB6/`D13` TX reservation. ADR 0005 now reserves D13 for noise-gate CV presence. USART1 cannot be shared with an unrelated baud/protocol. |
 | Connector contacts | Pin 1 `DGND`; pin 2 `MIDI_RX_EXP`; pin 3 `+3V3_EXP`. Check symbol/footprint/mating-view numbering explicitly; wire colors are not a pinout. |
 | Connector reference | Keyed 3-pin, 1.00 mm JST SH **BM03B-SRSS-TB**, mating **SHR-03V-S**, is the layout candidate. Use the reviewed footprint and actual mating assembly before freezing parts. |
 | Population | Connector **DNP by default for v1**. First-PCB pads, net routing, conditioning provision and keepouts are required. Later fitting requires module removal and assembly work; it is not an externally accessible plug-in feature. |
@@ -85,3 +85,14 @@ physical behaviors.
 - Reconsider this reservation before freeze if #5/#14/#20 cannot meet it. Record an explicit change
   to this decision and its native gates; do not silently drop the header, move RX, borrow TX or
   claim the provision as a shipping MIDI feature.
+
+## Source-sensing reservation addendum — 2026-11-28
+
+During #5 planning, the user also requested reserving seven CV-presence and two bypass-presence
+Seed inputs plus dedicated inter-board contacts/processor routes for a possible MIDI-capable Rev 2
+front end. [ADR 0005](0005-seed3-resource-allocation.md) and the
+[interface contract](../interfaces.md#reserved-source-presence-interface-for-future-midi) own those
+allocations and the analog front-end ID. This extends the future hardware provision without
+adopting sensing circuits or MIDI operation in v1. Hardware-normalled source selection remains
+independent of the flags. #20/#34 retain the contacts/routes; #56 must qualify patched-0 V sensing,
+explicit profile/capability enablement and control arbitration before using them.

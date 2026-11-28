@@ -128,6 +128,20 @@
   firmware or a frozen netlist. Run `python3 tools/check_eurorack_resources.py --self-test --check`
   after changing the machine map, and regenerate its marked table with the checker's `--table` output.
 
+- Use hardware-normalled pot/CV replacement with one selected/conditioned ADC source per control;
+  match pot/CV ranges in #15. Debounce only the manual bypass toggle before source selection,
+  preserving external fast gates. Retain the nine reserved CV/gate-presence Seed inputs and their
+  inter-board contacts/processor routes for future MIDI, independently of analog source selection.
+  V1 ignores these proposed active-HIGH 3.3 V flags, biased inactive LOW on the core. #56 must prove
+  zero-safe detection and enable sensing only for a qualified front-end profile; a default LOW on
+  a v1 front end cannot establish that no cable is patched.
+- Preserve one firmware image with startup-latched analog `FRONTEND_ID_ADC` on A7/D22/PA5/physical
+  header 29 at ADC-array index 7; keep seven control indices 0–6 unchanged. Reserved PRESET presence
+  moves to D26/PD11/header33. Use a ratiometric divider/profile table with tolerance guard bands and
+  invalid rail bands from [the fixed 16-code map](docs/eurorack/frontend-identification.md). Preserve
+  assigned codes and guard windows; resistor/tolerance qualification remains open. Do not switch profiles
+  live, hot-swap front boards or infer unqualified sensing/DSP support from an ID code.
+
 - Keep the interface document authoritative for pin allocation, signal units/ranges, jack normaling,
   and control priority; update schematic/net names and firmware mappings together when they change.
 - Always distinguish physical Seed header numbers, logical Daisy `seed::D*` pins, analog `seed::A*`

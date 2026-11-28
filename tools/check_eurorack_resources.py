@@ -12,13 +12,18 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 MODEL = ROOT / 'docs/eurorack/resource-allocation.json'
 START, END = '<!-- RESOURCE_ALLOCATION_START -->', '<!-- RESOURCE_ALLOCATION_END -->'
+BANDS_START, BANDS_END = '<!-- FRONTEND_ID_BANDS_START -->', '<!-- FRONTEND_ID_BANDS_END -->'
 FIXED = {16: ('SEED_AUDIO_IN_L', 'analog_in'), 17: ('SEED_AUDIO_IN_R', 'analog_in'),
          18: ('SEED_AUDIO_OUT_L', 'analog_out'), 19: ('SEED_AUDIO_OUT_R', 'analog_out'),
          20: ('AGND', 'ground'), 21: ('SEED_3V3A', 'power_out'),
          38: ('SEED_3V3D', 'power_out'), 39: ('SEED_VIN', 'power_in'), 40: ('DGND', 'ground')}
 ROLES = {'adc_control': 7, 'cv_presence': 7, 'bypass_presence': 2,
          'bypass_effective': 2, 'fx_led': 2, 'display_i2c': 2, 'sdmmc': 6,
-         'sd_detect': 1, 'midi_rx': 1, 'spare': 1}
+         'sd_detect': 1, 'midi_rx': 1, 'adc_frontend_id': 1}
+PRESENCE = {'CV_INPUT_GAIN_PRESENT': 'D0', 'CV_OUTPUT_PRESENT': 'D7',
+            'CV_BASS_PRESENT': 'D8', 'CV_MID_PRESENT': 'D9', 'CV_TREBLE_PRESENT': 'D10',
+            'CV_NOISE_GATE_PRESENT': 'D13', 'CV_PRESET_PRESENT': 'D26',
+            'BYPASS_GATE_PRESENT_L': 'D29', 'BYPASS_GATE_PRESENT_R': 'D30'}
 
 
 def need(condition, message):
@@ -89,37 +94,38 @@ def validate(data, source):
     need(not any('TX' in (r['net'] or '') or r['role'] == 'midi_tx' for r in rows),
          'MIDI TX is not reserved by ADR0004')
     need(collections.Counter(r['role'] for r in rows) == ROLES, 'Unexpected role/count budget')
-    need(collections.Counter(r['status'] for r in rows) == {'required': 13, 'reserved': 17, 'spare': 1},
-         'Expected 30 assigned/reserved GPIOs and one spare')
+    need(collections.Counter(r['status'] for r in rows) == {'required': 14, 'reserved': 17},
+         'Expected 31 assigned/reserved GPIOs and no spares')
     net_rows = {r['net']: r for r in rows if r['net'] is not None}
-    need(len(net_rows) == 30, 'Duplicate or missing allocated net')
+    need(len(net_rows) == 31, 'Duplicate or missing allocated net')
     need({r['net']: r['logical'] for r in rows if r['role'] == 'display_i2c'}
          == {'DISPLAY_SCL': 'D11', 'DISPLAY_SDA': 'D12'},
          'Display must retain exactly SCL/D11 and SDA/D12, not two clocks or alternate pins')
-    adc_rows, fast = [], []
+    adc_rows, id_rows, fast = [], [], []
     for row in rows:
         d = row['logical']; n = int(d[1:])
         need(row['physical'] == n + (1 if n <= 14 else 7), f'{d}: wrong physical header')
         need(row['mcu'] == pins[d], f'{d}: MCU pin differs from pinned SDK')
         need((row['pedal_function'], row['pedal_net']) == pedal.get(d, (None, None)),
              f'{d}: original pedal assignment/net differs')
-        required = {'adc_control', 'bypass_effective', 'fx_led', 'display_i2c'}
-        status = 'required' if row['role'] in required else ('spare' if row['role'] == 'spare' else 'reserved')
+        required = {'adc_control', 'bypass_effective', 'fx_led', 'display_i2c', 'adc_frontend_id'}
+        status = 'required' if row['role'] in required else 'reserved'
         need(row['status'] == status, f'{d}: role/status mismatch')
-        directions = {'adc_control': 'analog_in', 'fx_led': 'digital_out',
-                      'display_i2c': 'bidirectional', 'spare': 'unassigned'}
+        directions = {'adc_control': 'analog_in', 'adc_frontend_id': 'analog_in',
+                      'fx_led': 'digital_out',
+                      'display_i2c': 'bidirectional'}
         direction = directions.get(row['role'], 'digital_in')
         if row['role'] == 'sdmmc': direction = 'digital_out' if row['net'] == 'SDMMC_CK' else 'bidirectional'
         need(row['direction'] == direction, f'{d}: unsafe or inconsistent GPIO direction')
-        if row['role'] == 'adc_control':
+        if row['role'] in {'adc_control', 'adc_frontend_id'}:
             need(row['analog'] in analog and analog[row['analog']] == d and row['mcu'] in adc,
                  f'{d}: invalid or unavailable ADC alias')
             need(row['direction'] == 'analog_in', f'{d}: ADC direction is not analog input')
-            adc_rows.append(row)
+            (adc_rows if row['role'] == 'adc_control' else id_rows).append(row)
         else:
             need(row['analog'] is None and row['adc_index'] is None, f'{d}: GPIO claims active ADC')
         if row['exti'] is not None:
-            need(row['role'] == 'bypass_effective', f'{d}: presence/display pin must not claim EXTI')
+            need(row['role'] == 'bypass_effective', f'{d}: only effective bypass inputs may claim EXTI')
             need(row['exti'] == int(re.search(r'\d+$', row['mcu']).group()), f'{d}: wrong EXTI line')
             fast.append(row['exti'])
         if row['role'] == 'sdmmc':
@@ -131,19 +137,99 @@ def validate(data, source):
     need({r['analog'] for r in adc_rows} == {f'A{i}' for i in range(7)}, 'Expected active A0-A6')
     need({r['net']: (r['logical'], r['analog'], r['adc_index']) for r in adc_rows} == controls,
          'Control net/ADC-array index/pin assignment loses pedal overlap or new PRESET slot6')
+    need(len(id_rows) == 1 and (id_rows[0]['net'], id_rows[0]['logical'],
+         id_rows[0]['analog'], id_rows[0]['adc_index']) == ('FRONTEND_ID_ADC', 'D22', 'A7', 7),
+         'Frontend ID must use required A7/D22/PA5/header29 at ADC scan index7')
+    need({r['adc_index'] for r in adc_rows + id_rows} == set(range(8)),
+         'Expected eight ADC scan slots: seven controls then frontend ID')
     need(sorted(fast) == [1, 4], 'Fast gate EXTI lines must be distinct EXTI1 and EXTI4')
     need(net_rows['MIDI_RX_EXP']['mcu'] == rx == 'PB7', 'USART1 RX must retain PB7/D14')
     need(net_rows['BYPASS_EFFECTIVE_L']['logical'] == 'D23', 'Retain left pedal footswitch GPIO')
     need(net_rows['PROCESS_LED_L']['logical'] == 'D28', 'Retain left pedal status-LED GPIO')
     need(net_rows['PROCESS_LED_R']['logical'] == 'D27', 'Right FX must reuse retired preset LED4 GPIO')
-    spare = next(r for r in rows if r['role'] == 'spare')
-    need(spare['logical'] == 'D26' and spare['net'] is None, 'Only D26/PD11 is spare')
+    need({r['net']: r['logical'] for r in rows
+          if r['role'] in {'cv_presence', 'bypass_presence'}} == PRESENCE,
+         'Retain all nine future presence inputs on their reserved Seed GPIOs')
+    need(all(r['role'] == ('cv_presence' if net.startswith('CV_') else 'bypass_presence')
+             for net, r in net_rows.items() if net in PRESENCE),
+         'CV and bypass presence reservations have inconsistent roles')
     arch = data['architecture']
-    need(arch['analog_channels'] == 7 and not any(arch[k] for k in ['mux', 'external_adc', 'gpio_expander']),
-         'This allocation selects seven direct ADC paths, not implicit expansion hardware')
-    need(arch['spare_adc_inputs'] == 0 and arch['adc_aliases_used_digitally'] == ['A7', 'A8', 'A9', 'A10', 'A11'],
-         'Unused ADC capabilities are digitally assigned, not spare analog pins')
+    need(arch['analog_channels'] == 8 and arch['control_adc_channels'] == 7 and not any(arch[k] for k in ['mux', 'external_adc', 'gpio_expander']),
+         'This allocation selects seven control ADC paths plus frontend ID, without expansion hardware')
+    need(arch['pot_cv_topology'] == 'hardware_normalled_replacement'
+         and arch['bypass_topology'] == 'hardware_normalled_toggle_gate'
+         and arch['bypass_debounce'] == 'toggle_only_before_hardware_normaling',
+         'Hardware normaling must select sources with toggle-only debounce upstream')
+    need(arch['spare_adc_inputs'] == 0 and arch['spare_adc_aliases'] == []
+         and arch['adc_aliases_used_digitally'] == ['A8', 'A9', 'A10', 'A11'],
+         'A0-A7 are scanned and A8-A11 digitally allocated; there are no spare ADC-capable pads')
+    need(arch['source_presence'] == 'future_midi_only' and arch['presence_interface'] == {
+        'reserved_interboard_contacts': 9, 'reserved_interboard_routes': 9,
+        'logic_voltage_v': 3.3, 'active_level': 'high', 'core_default_level': 'low',
+        'v1_usage': 'ignored', 'hardware_normaling_independent': True,
+        'sensing_qualified': False, 'capability_enablement': 'qualified_profile_table_in_issue_56',
+        'capability_source': 'qualified_frontend_profile_table',
+        'unequipped_low_meaning': 'unknown_not_unpatched',
+        'parts_connector_issues': [20, 34]},
+        'Reserve future presence GPIO/contact/routes; v1 ignores unqualified sensing until #56 enables it')
+    frontend = arch['frontend_variant']
+    need({k: v for k, v in frontend.items() if k != 'code_bands'} == {
+        'net': 'FRONTEND_ID_ADC', 'method': 'resistor_divider',
+        'interpretation': 'ratiometric_voltage_bands',
+        'sampling': 'stable_sample_latch_before_audio_startup',
+        'adc_scan_after_latch': 'allowed_without_profile_reselection',
+        'profile_table': 'explicit_qualified_table',
+        'profile_table_fields': ['channel_mode', 'revision', 'capabilities'],
+        'channel_modes': ['mono', 'stereo'], 'guard_bands_required': True,
+        'near_zero': 'invalid', 'near_full_scale': 'invalid', 'unknown_code': 'invalid',
+        'open_short': 'must_land_in_invalid_bands', 'hot_swap': False,
+        'resistor_implementation_issues': [20, 34, 24],
+        'invalid_code_diagnostic': 'does_not_identify_physical_fault_cause',
+        'adc_source_impedance_issues': [24, 14]},
+        'Frontend ID must latch a guarded ratiometric profile before audio; invalid codes do not diagnose faults')
+    validate_frontend_bands(frontend['code_bands'])
     need(arch['midi_operation'] == 'deferred', 'Reservation is not a shipping MIDI feature')
+
+
+def validate_frontend_bands(bands):
+    need({k: v for k, v in bands.items() if k != 'codes'} == {
+        'raw_bits': 16, 'normalization': 'raw/65536', 'normalization_denominator': 65536,
+        'raw_domain_min_inclusive': 0, 'raw_domain_max_exclusive': 65536,
+        'boundaries': 'inclusive_min_exclusive_max', 'band_map_policy': 'permanent',
+        'assigned_code_reuse': 'forbidden', 'reserved_codes': 'reject_no_default_no_auto_enable',
+        'future_assignment_requires': ['explicit_qualified_profile_and_capability_entry', 'firmware_support'],
+        'gaps': 'invalid', 'low_rail_invalid': {'min_inclusive': 0, 'max_exclusive': 1024},
+        'high_rail_invalid': {'min_inclusive': 64512, 'max_exclusive': 65536}},
+        'Frontend code convention, permanent assignment policy or invalid rail bands changed')
+    codes = bands['codes']
+    need(len(codes) == 16, 'Define every frontend ID code 0x0-0xF, including unassigned codes')
+    for n, code in enumerate(codes):
+        need(code == {
+            'code': f'0x{n:X}', 'center_raw': 2048 + 4096 * n,
+            'min_inclusive': 1024 + 4096 * n, 'max_exclusive': 3072 + 4096 * n,
+            'center_fraction': f'{2 * n + 1}/32',
+            'min_fraction': f'{4 * n + 1}/64', 'max_fraction': f'{4 * n + 3}/64',
+            'status': 'assigned' if n < 2 else 'reserved',
+            'assignment': ('mono_v1', 'stereo_v1')[n] if n < 2 else None,
+            'channels': n + 1 if n < 2 else None,
+            'presence_sensing': False if n < 2 else None},
+            f'Frontend code 0x{n:X}: permanent window or explicit profile/capabilities changed')
+        if n:
+            need(codes[n - 1]['max_exclusive'] < code['min_inclusive'],
+                 'Frontend bands must not overlap or eliminate their invalid guard gaps')
+
+
+def frontend_id_table(data):
+    bands = data['architecture']['frontend_variant']['code_bands']
+    lines = ['| Code | Nominal (% Vref) | 16-bit raw accepted [min, max) | Assignment |',
+             '| --- | --- | --- | --- |']
+    for code in bands['codes']:
+        center = f"{100 * code['center_raw'] / bands['normalization_denominator']:.4f}".rstrip('0').rstrip('.')
+        channel_label = 'channel' if code['channels'] == 1 else 'channels'
+        assignment = (f"`{code['assignment']}`; {code['channels']} {channel_label}; presence sensing disabled"
+                      if code['status'] == 'assigned' else 'Reserved; unassigned')
+        lines.append(f"| `{code['code']}` | {center}% | `[{code['min_inclusive']}, {code['max_exclusive']})` | {assignment} |")
+    return '\n'.join(lines)
 
 
 def table(data):
@@ -172,10 +258,10 @@ def self_test(data, source):
     bad['gpio'][1]['net'], bad['gpio'][4]['net'] = bad['gpio'][4]['net'], bad['gpio'][1]['net']
     case('claim MIDI TX')['gpio'][13]['net'] = 'MIDI_TX_EXP'
     case('wrong ground pin')['fixed'][-1]['net'] = 'PG3'
-    case('presence steals EXTI4')['gpio'][9]['exti'] = 4
+    case('presence PB4 steals EXTI4')['gpio'][9]['exti'] = 4
     case('duplicate ADC index')['gpio'][15]['adc_index'] = 6
     case('DFM-only GPIO')['gpio'][30]['logical'] = 'D31'
-    case('CV presence driven as output')['gpio'][0]['direction'] = 'digital_out'
+    case('presence GPIO driven as output')['gpio'][0]['direction'] = 'digital_out'
     case('reversed pedal rotary net')['gpio'][1]['pedal_net'] = '/ROTARY1'
     for field in ['adc_index', 'net']:
         bad = case(f'swapped control {field}')
@@ -188,6 +274,22 @@ def self_test(data, source):
     bad = case('alternate I2C clock steals presence reservation')
     bad['gpio'][11].update(role='cv_presence', net='CV_NOISE_GATE_PRESENT', direction='digital_in', status='reserved')
     bad['gpio'][13].update(role='display_i2c', net='DISPLAY_SCL', direction='bidirectional', status='required')
+    case('frontend ID claims wrong ADC alias')['gpio'][22]['analog'] = 'A8'
+    case('frontend ID steals preset ADC slot')['gpio'][22]['adc_index'] = 6
+    case('frontend ID switches profiles during live audio')['architecture']['frontend_variant']['adc_scan_after_latch'] = 'reselect_profile'
+    case('frontend ID lacks guard bands')['architecture']['frontend_variant']['guard_bands_required'] = False
+    case('frontend ID accepts rail fault as mono')['architecture']['frontend_variant']['near_zero'] = 'mono'
+    bad = case('swapped future presence GPIOs')
+    bad['gpio'][0]['net'], bad['gpio'][7]['net'] = bad['gpio'][7]['net'], bad['gpio'][0]['net']
+    case('missing future presence connector contact')['architecture']['presence_interface']['reserved_interboard_contacts'] = 8
+    case('v1 depends on future presence hardware')['architecture']['presence_interface']['hardware_normaling_independent'] = False
+    case('variant ID enables unqualified sensing')['architecture']['presence_interface']['capability_source'] = 'any_detected_frontend'
+    bad = case('frontend ID accepted edges overlap')
+    bad['architecture']['frontend_variant']['code_bands']['codes'][0]['max_exclusive'] = 5121
+    case('frontend ID changes code identity')['architecture']['frontend_variant']['code_bands']['codes'][0]['code'] = '0x2'
+    case('known frontend wrongly enables sensing')['architecture']['frontend_variant']['code_bands']['codes'][1]['presence_sensing'] = True
+    case('reserved frontend acquires a default')['architecture']['frontend_variant']['code_bands']['codes'][2]['assignment'] = 'mono_v1'
+    case('frontend normalization uses 65535')['architecture']['frontend_variant']['code_bands']['normalization_denominator'] = 65535
     for name, changed in cases.items():
         try: validate(changed, source)
         except ValueError: continue
@@ -198,8 +300,10 @@ def self_test(data, source):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--allocation', type=Path, default=MODEL)
-    parser.add_argument('--table', action='store_true', help='Print stable Markdown tables')
-    parser.add_argument('--check', action='store_true', help='Check generated table block in interfaces.md')
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument('--table', action='store_true', help='Print stable GPIO Markdown tables')
+    output.add_argument('--frontend-id-table', action='store_true', help='Print permanent frontend ID code bands')
+    parser.add_argument('--check', action='store_true', help='Check generated GPIO and frontend ID documentation tables')
     parser.add_argument('--self-test', action='store_true', help='Reject deliberate collision/mapping mistakes')
     args = parser.parse_args()
     try:
@@ -208,12 +312,16 @@ def main():
         if args.self_test: self_test(data, source)
         rendered = table(data)
         if args.check:
-            doc = (ROOT / 'docs/eurorack/interfaces.md').read_text()
-            need(doc.count(START) == doc.count(END) == 1, 'Missing/duplicate resource table markers')
-            actual = doc.split(START, 1)[1].split(END, 1)[0].strip()
-            need(actual == rendered, 'Resource table differs; regenerate with --table')
+            for name, start, end, expected, flag in [
+                ('interfaces.md', START, END, rendered, '--table'),
+                ('frontend-identification.md', BANDS_START, BANDS_END, frontend_id_table(data), '--frontend-id-table')]:
+                doc = (ROOT / 'docs/eurorack' / name).read_text()
+                need(doc.count(start) == doc.count(end) == 1, f'{name}: missing/duplicate table markers')
+                actual = doc.split(start, 1)[1].split(end, 1)[0].strip()
+                need(actual == expected, f'{name}: table differs; regenerate with {flag}')
         if args.table: print(rendered)
-        else: print('PASS: 31 GPIOs / 9 fixed pins; 7 ADC paths; 30 assigned + 1 spare; source contract checked')
+        elif args.frontend_id_table: print(frontend_id_table(data))
+        else: print('PASS: 31 GPIOs / 9 fixed pins; 8 ADC paths (7 controls + frontend ID); 31 assigned/reserved + 0 spare; source contract checked')
         return 0
     except (ValueError, KeyError, OSError, subprocess.CalledProcessError) as error:
         print(f'FAIL: {error}', file=sys.stderr)
