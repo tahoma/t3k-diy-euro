@@ -39,6 +39,16 @@ PB6/`D13` TX is not reserved and may serve another GPIO/peripheral function. #5 
 remaining display/SD/control choices; it must not count a pin twice or silently use the MIDI
 helper's TX default. Seven pot/CV pairs, stereo I/O and both bypass interfaces remain mandatory.
 
+An unselected external TRS cost reference is the Same Sky **SJ1-3523N** ([manufacturer datasheet](https://www.sameskydevices.com/product/resource/sj1-352xn.pdf),
+[manufacturer-authored mirror](https://www.mouser.com/datasheet/2/1628/sj1_352xn-3510807.pdf)). The installed
+`Connector_Audio:Jack_3.5mm_CUI_SJ1-3523N_Horizontal` footprint has a **12 × 11 mm body**, **12 × 14 mm
+overall projection including the nose**, and **12.5 × 14.5 mm courtyard**. Its horizontal mounting,
+plug/cable space and insulating retention differ from the vertical TS jacks in the panel studies.
+This is not a selected, optimized or rack-mispatch-qualified module part. The metal bushing has no
+explicit sleeve-isolation guarantee; leaving the sleeve pad unconnected alone does not prove MIDI
+input isolation from the panel/receiver ground. Check manufacturer contacts 1/2/3 against footprint
+pads S/T/R explicitly. No such jack or footprint is reserved on the v1 panel/carrier.
+
 The **10 mA / 3.3 V / 33 mW** allowance is a project allocation, not measured spare Seed current.
 #14 supplies a digital rail with adequate headroom; `3V3A`, raw rack rails and USB-host power are
 excluded. The connection is internal 3.3 V logic and power-off mating only. #55 derives conditioning,
