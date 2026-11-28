@@ -1,6 +1,6 @@
 # Eurorack roadmap
 
-The [roadmap issue](https://github.com/tahoma/t3k-diy-pedal/issues/1) tracks **39 bounded work items** for the shared-control stereo module. Each is a native sub-issue of that roadmap; prerequisites are stored as native GitHub **blocked by / blocking** relationships and mirrored below. Native issue state is authoritative for progress. Keep this index and the native links consistent when dependencies change.
+The [roadmap issue](https://github.com/tahoma/t3k-diy-pedal/issues/1) tracks **40 bounded work items** for the shared-control stereo module. Each is a native sub-issue of that roadmap; prerequisites are stored as native GitHub **blocked by / blocking** relationships and mirrored below. Native issue state is authoritative for progress. Every new issue must also be added to the roadmap issue's description and this index; native relationships do not replace the description entry. Keep this index and the native links consistent when dependencies change.
 
 Read [requirements](requirements.md), [architecture](architecture.md), [interfaces](interfaces.md), [hardware compatibility](hardware-compatibility.md), [development procedures](../development.md), and [AGENTS.md](../../AGENTS.md) before starting related work. The original pedal remains the implemented baseline; planning does not claim the Eurorack hardware exists.
 
@@ -65,15 +65,21 @@ If SD is selected for the first PCB, add [#22](https://github.com/tahoma/t3k-diy
 
 ## Electrical blocks and front-panel packaging
 
+[#44](https://github.com/tahoma/t3k-diy-pedal/issues/44) creates an evolving front-panel sketch now,
+using the completed UX/electrical contracts. The user prefers a tight 4-6 HP module with an 8 HP
+fallback to investigate. The sketch records assumed envelopes and packing limits while display,
+SD and real component choices remain open; #20 later validates final panel/board mechanics.
+
 | Issue | Outcome | Blocked by |
 | --- | --- | --- |
+| [#44](https://github.com/tahoma/t3k-diy-pedal/issues/44) | Create the first evolving compact front-panel sketch | [#2](https://github.com/tahoma/t3k-diy-pedal/issues/2), [#6](https://github.com/tahoma/t3k-diy-pedal/issues/6) |
 | [#14](https://github.com/tahoma/t3k-diy-pedal/issues/14) | Design and validate the Eurorack power subsystem | [#5](https://github.com/tahoma/t3k-diy-pedal/issues/5), [#6](https://github.com/tahoma/t3k-diy-pedal/issues/6), [#8](https://github.com/tahoma/t3k-diy-pedal/issues/8) |
 | [#15](https://github.com/tahoma/t3k-diy-pedal/issues/15) | Design and prototype one protected pot/CV override channel | [#6](https://github.com/tahoma/t3k-diy-pedal/issues/6), [#5](https://github.com/tahoma/t3k-diy-pedal/issues/5), [#14](https://github.com/tahoma/t3k-diy-pedal/issues/14) |
 | [#16](https://github.com/tahoma/t3k-diy-pedal/issues/16) | Apply the validated pot/CV circuit to all parameter and preset controls | [#15](https://github.com/tahoma/t3k-diy-pedal/issues/15) |
 | [#17](https://github.com/tahoma/t3k-diy-pedal/issues/17) | Design two independent Eurorack audio input and output paths | [#6](https://github.com/tahoma/t3k-diy-pedal/issues/6), [#14](https://github.com/tahoma/t3k-diy-pedal/issues/14) |
 | [#18](https://github.com/tahoma/t3k-diy-pedal/issues/18) | Design the two bypass toggle, LED and gate interfaces | [#6](https://github.com/tahoma/t3k-diy-pedal/issues/6), [#5](https://github.com/tahoma/t3k-diy-pedal/issues/5), [#14](https://github.com/tahoma/t3k-diy-pedal/issues/14) |
 | [#19](https://github.com/tahoma/t3k-diy-pedal/issues/19) | Implement the selected preset display hardware interface | [#8](https://github.com/tahoma/t3k-diy-pedal/issues/8), [#14](https://github.com/tahoma/t3k-diy-pedal/issues/14) |
-| [#20](https://github.com/tahoma/t3k-diy-pedal/issues/20) | Prototype the Eurorack front panel and board packaging | [#8](https://github.com/tahoma/t3k-diy-pedal/issues/8), [#9](https://github.com/tahoma/t3k-diy-pedal/issues/9), [#15](https://github.com/tahoma/t3k-diy-pedal/issues/15), [#17](https://github.com/tahoma/t3k-diy-pedal/issues/17), [#18](https://github.com/tahoma/t3k-diy-pedal/issues/18), [#19](https://github.com/tahoma/t3k-diy-pedal/issues/19) |
+| [#20](https://github.com/tahoma/t3k-diy-pedal/issues/20) | Prototype the Eurorack front panel and board packaging | [#8](https://github.com/tahoma/t3k-diy-pedal/issues/8), [#9](https://github.com/tahoma/t3k-diy-pedal/issues/9), [#15](https://github.com/tahoma/t3k-diy-pedal/issues/15), [#17](https://github.com/tahoma/t3k-diy-pedal/issues/17), [#18](https://github.com/tahoma/t3k-diy-pedal/issues/18), [#19](https://github.com/tahoma/t3k-diy-pedal/issues/19), [#44](https://github.com/tahoma/t3k-diy-pedal/issues/44) |
 | [#21](https://github.com/tahoma/t3k-diy-pedal/issues/21) | Expose the Seed3 programming USB-C port and recovery controls at the panel | [#14](https://github.com/tahoma/t3k-diy-pedal/issues/14), [#5](https://github.com/tahoma/t3k-diy-pedal/issues/5), [#20](https://github.com/tahoma/t3k-diy-pedal/issues/20) |
 | [#22](https://github.com/tahoma/t3k-diy-pedal/issues/22) (optional) | Implement the selected optional front-panel microSD hardware | [#9](https://github.com/tahoma/t3k-diy-pedal/issues/9), [#14](https://github.com/tahoma/t3k-diy-pedal/issues/14) |
 

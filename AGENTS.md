@@ -58,6 +58,10 @@
 - Expose the Seed USB-C connection at the panel and account for firmware recovery access.
 - Front-accessible SD is optional and requires a carrier/socket interface; do not assume an on-Seed slot.
 - Power must follow the agreed Eurorack electrical interface and measured power budget.
+- The user prefers a tight 4-6 HP panel, with an 8 HP fallback to investigate. Use the evolving
+  [front-panel sketch](docs/eurorack/front-panel-sketch.md) to discuss layout early and update it as
+  component/display/SD decisions develop. Keep assumed envelopes and packing conflicts visible;
+  #20 owns final component, cable/hand clearance, board-stack and manufactured-width validation.
 - Follow ADR 0002's retained musical transfer functions, gate LOW/HIGH bounds, loading, +/-15 V
   input fault envelope and dry-audio quality targets. Component-dependent trip points, calibration,
   power budgets, measured preset-handoff bounds, display and storage remain with their named owners.
@@ -67,6 +71,11 @@
 
 ## Repository and ownership
 
+- Immediately after creating a GitHub issue in this repository, add its number, linked title, bounded
+  outcome and dependencies to [roadmap issue #1](https://github.com/tahoma/t3k-diy-pedal/issues/1)'s
+  **description as part of the same task**. A native sub-issue relationship does not replace that
+  description entry. Keep `docs/eurorack/roadmap.md` and `docs/eurorack/issues.json` synchronized,
+  and add the appropriate native sub-issue and blocked-by relationships as well.
 - Work in the personal fork, `tahoma/t3k-diy-pedal`; `origin` is the fork and `upstream` preserves
   `tone-3000/t3k-diy-pedal`. Use the repository's `tahoma/` branch prefix for new branches.
 - Check branch, HEAD, staged/unstaged state, and relevant files before changing or reusing work.
