@@ -22,6 +22,11 @@ Matching labels preserve each pot/CV association, with more visual lookup than t
 The 8 HP version gives the main parameter knobs and their CVs matching columns. These are starting
 layouts to revise, not a selected width.
 
+In the 8 HP revision, the two processing LEDs form a central L/R pair below PRESET and above the
+CV bank. Moving them away from the lower audio/bypass rows removes the first draft's four required
+rear-body clearances of 0.5 mm or less under the stated envelopes. Clear L/R processing labels retain
+channel identity. This improves packing without resolving USB routing, hand access or the 3D stack.
+
 ## Edit and regenerate
 
 The editable source is under [hardware/panel/concept](../../hardware/panel/concept/):

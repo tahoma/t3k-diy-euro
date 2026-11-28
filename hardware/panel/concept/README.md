@@ -50,7 +50,7 @@ No component is shrunk to make 4 HP fit; only the placement centers are compress
 | --- | --- | --- | --- |
 | [4 HP](4hp-overflow.svg) | 15 | 25 | Deliberate overflow assessment; hardware also exceeds the panel edges. |
 | [6 HP](6hp-packing.svg) | 0 | 10 | Genuine dense attempt with two pot columns and a lower 3 x 5 matrix. LED/recovery projections conflict; jack rows have zero rear clearance. |
-| [8 HP](8hp-compact.svg) | 0 | 0 | More promising front/body packing, but four required rear pairs have <=0.5 mm clearance, including touching bodies. |
+| [8 HP](8hp-compact.svg) | 0 | 0 | Central processing LEDs remove the former touching/near-touching body pairs; no required rear pair has <=0.5 mm clearance. |
 
 These counts exclude optional SD, which has additional conflicts. Both compact studies also have
 hand/plug-envelope interference and required USB cable-projection conflicts. A zero overlap count
@@ -72,6 +72,9 @@ provisional. The numeric `- - -` graphic does not select a digit count or displa
 The 6 HP port is drawn vertically in the spare pot-grid cell; that orientation must be checked
 against the selected extender and cable. Matching repeated names link the separated pot and CV
 grids; their differing column counts are an ergonomic tradeoff, not different control associations.
+The 8 HP sketch groups the processing LEDs below the preset row, with L on the left and R on the
+right under a shared PROC label. This frees the audio/bypass rows from LED-body near contacts;
+remaining depth, hand/plug and cable warnings still need the checks above.
 
 ## Read the labels
 
