@@ -37,7 +37,8 @@ The main interface goals are:
   recovery may require removing the module to reach the Seed's BOOT/RESET buttons.
 - Eurorack ±12 V power with locally generated digital supplies and no rack +5 V requirement.
 - One firmware image for mono and stereo front-end profiles, identified at startup through the
-  [analog front-end ID contract](docs/eurorack/frontend-identification.md).
+  [analog front-end ID contract](docs/eurorack/frontend-identification.md). The map also reserves
+  Dev v1 for the initial development board; its operational capabilities remain to be specified.
 
 The compact studies include **6 HP mono** and **8 HP stereo** concepts. Panel width, selected parts,
 board stack, connector clearances and ergonomics are provisional; mono-first release order is not

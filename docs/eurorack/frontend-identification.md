@@ -29,17 +29,25 @@ For code `n` from 0 to 15:
 ## Permanent code map
 
 The following table is generated from [resource-allocation.json](resource-allocation.json).
-Codes `0x0` and `0x1` are the initial mono/stereo v1 assignments. Both have **no qualified presence
-sensing**, and v1 firmware ignores all nine reserved presence inputs. Codes `0x2`–`0xF` are reserved
-without an assigned front-end identity or capabilities; a decoder may recognize their voltage band,
-but firmware must reject them as unsupported until an explicit assignment is adopted.
+Code `0x0` is **Dev v1**, the initial development-board identity for the modules. Its channel count
+and sensing capabilities remain to be defined; assigning its identity does not qualify an operational
+profile or enable MIDI. Codes `0x1` and `0x2` identify **mono v1** and **stereo v1**, respectively.
+Those module profiles have no qualified presence sensing, and v1 firmware ignores all nine reserved
+presence inputs. Codes `0x3`–`0xF` remain reserved without an assigned identity or capabilities; a
+decoder may recognize their voltage band, but firmware must reject them as unsupported until an
+explicit assignment is adopted.
+
+On 2026-11-28, the user revised the initial planning map to insert Dev v1 at `0x0`, shifting mono v1
+from `0x0` to `0x1` and stereo v1 from `0x1` to `0x2`. All sixteen voltage windows remain unchanged.
+This correction precedes the front-end ID firmware implementation; future assignments retain the
+stable-code policy below.
 
 <!-- FRONTEND_ID_BANDS_START -->
 | Code | Nominal (% Vref) | 16-bit raw accepted [min, max) | Assignment |
 | --- | --- | --- | --- |
-| `0x0` | 3.125% | `[1024, 3072)` | `mono_v1`; 1 channel; presence sensing disabled |
-| `0x1` | 9.375% | `[5120, 7168)` | `stereo_v1`; 2 channels; presence sensing disabled |
-| `0x2` | 15.625% | `[9216, 11264)` | Reserved; unassigned |
+| `0x0` | 3.125% | `[1024, 3072)` | `dev_v1`; capabilities TBD; no automatic profile enablement |
+| `0x1` | 9.375% | `[5120, 7168)` | `mono_v1`; 1 channel; presence sensing disabled |
+| `0x2` | 15.625% | `[9216, 11264)` | `stereo_v1`; 2 channels; presence sensing disabled |
 | `0x3` | 21.875% | `[13312, 15360)` | Reserved; unassigned |
 | `0x4` | 28.125% | `[17408, 19456)` | Reserved; unassigned |
 | `0x5` | 34.375% | `[21504, 23552)` | Reserved; unassigned |

@@ -52,8 +52,11 @@ parts remain #15/#14 choices. No extra ADC or scan mux may appear silently in im
   GPIO and no optional front push switch is selected.
 - Require **FRONTEND_ID_ADC on A7/D22/PA5/header contact 29**, ADC-array index **7**. A ratiometric
   resistor divider uses the fixed sixteen-code map in the
-  [front-end identification contract](../frontend-identification.md): code 0 is `mono_v1` without
-  sensing, code 1 is `stereo_v1` without sensing, and codes 2–F are reserved. The contract defines
+  [front-end identification contract](../frontend-identification.md): code 0 is `dev_v1` for the
+  initial development board (channel count/capabilities not yet specified), code 1 is `mono_v1`
+  without sensing, code 2 is `stereo_v1` without sensing, and codes 3–F are reserved. The user-directed
+  initial planning correction shifted the module assignments before ID firmware implementation;
+  all voltage windows remain unchanged. The contract defines
   every center, valid window and invalid guard band now; assigned codes must never be reassigned.
   Accept only a stable known code before audio startup and latch the profile for that boot. Do not
   hot-swap front ends. Invalid rail/guard readings are not a guaranteed diagnosis of an open or

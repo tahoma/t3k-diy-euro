@@ -41,8 +41,10 @@ indices 0–6 unchanged. Eight channels may remain in the ADC scan, but profile 
 before audio startup rather than changed live. Front-board exchange is power-off only.
 
 The core/reference-side resistor and front-end coding resistor produce ratiometric voltage bands.
-The [permanent 16-code map](frontend-identification.md) defines fixed guarded windows: `0x0` is mono
-v1, `0x1` is stereo v1, and `0x2`–`0xF` remain unassigned. Both initial profiles lack presence sensing.
+The [permanent 16-code map](frontend-identification.md) defines fixed guarded windows: `0x0` is
+Dev v1 for the initial development board, `0x1` is mono v1, `0x2` is stereo v1, and `0x3`–`0xF` remain
+unassigned. Dev v1's operational capabilities remain unspecified; both module profiles lack
+qualified presence sensing.
 Reject rail-zone, ambiguous or unsupported readings. #14/#20/#34 choose rail, parts and connector/return
 details; #24 qualifies acquisition and implements startup identification, thresholds and invalid-ID behavior.
 The code can identify channel count and revision/capabilities, but future sensing is usable only

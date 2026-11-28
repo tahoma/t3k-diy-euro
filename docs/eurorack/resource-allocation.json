@@ -124,9 +124,9 @@
             "min_fraction": "1/64",
             "max_fraction": "3/64",
             "status": "assigned",
-            "assignment": "mono_v1",
-            "channels": 1,
-            "presence_sensing": false
+            "assignment": "dev_v1",
+            "channels": null,
+            "presence_sensing": null
           },
           {
             "code": "0x1",
@@ -137,8 +137,8 @@
             "min_fraction": "5/64",
             "max_fraction": "7/64",
             "status": "assigned",
-            "assignment": "stereo_v1",
-            "channels": 2,
+            "assignment": "mono_v1",
+            "channels": 1,
             "presence_sensing": false
           },
           {
@@ -149,10 +149,10 @@
             "center_fraction": "5/32",
             "min_fraction": "9/64",
             "max_fraction": "11/64",
-            "status": "reserved",
-            "assignment": null,
-            "channels": null,
-            "presence_sensing": null
+            "status": "assigned",
+            "assignment": "stereo_v1",
+            "channels": 2,
+            "presence_sensing": false
           },
           {
             "code": "0x3",
@@ -323,7 +323,8 @@
             "channels": null,
             "presence_sensing": null
           }
-        ]
+        ],
+        "initial_assignment_revision": "dev_v1_inserted_before_hardware_and_firmware_2026_11_28"
       }
     },
     "source_presence": "future_midi_only",
@@ -713,7 +714,7 @@
       "exti": null,
       "pedal_function": null,
       "pedal_net": null,
-      "notes": "Ratiometric resistor-divider ID on A7, ADC scan index 7 after the seven unchanged controls. Stabilize and latch a qualified profile before audio startup; later ADC scans must not reselect it. Permanent 16-code windows are in frontend_variant.code_bands: 0x0 mono_v1, 0x1 stereo_v1; 0x2-0xF unassigned. Guard/rail/unknown codes are invalid without identifying a physical fault cause. Resistor implementation remains #20/#34/#24; source impedance/loading remain #24/#14. No hot swap."
+      "notes": "Ratiometric resistor-divider ID on A7, ADC scan index 7 after the seven unchanged controls. Stabilize and latch a qualified profile before audio startup; later ADC scans must not reselect it. Permanent 16-code windows are in frontend_variant.code_bands: 0x0 dev_v1 (capabilities TBD), 0x1 mono_v1, 0x2 stereo_v1; 0x3-0xF unassigned. Dev identity alone must not enable an undefined audio or sensing profile. Guard/rail/unknown codes are invalid without identifying a physical fault cause. Resistor implementation remains #20/#34/#24; source impedance/loading remain #24/#14. No hot swap."
     },
     {
       "logical": "D23",
