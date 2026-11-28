@@ -104,6 +104,9 @@
   rules in the roadmap's status-maintenance section; verify status writes by reading them back.
 - Work in the personal fork, `tahoma/t3k-diy-euro`; `origin` is the fork and `upstream` preserves
   `tone-3000/t3k-diy-pedal`. Use the repository's `tahoma/` branch prefix for new branches.
+- Keep the shared overview in `README.md`, inherited pedal documentation in `README-pedal.md`,
+  and Eurorack entry documentation in `README-eurorack.md`. During upstream syncs, apply upstream
+  `README.md` changes to the pedal README while preserving the fork's shared/variant navigation.
 - Preserve upstream intake points with immutable annotated tags named
   `upstream/main/YYYY-MM-DD-<short-upstream-sha>`. After each successful integration of a new
   `upstream/main` revision, tag that exact upstream source commit, record the full source SHA and

@@ -1,0 +1,93 @@
+# T3K Eurorack
+
+A Seed3-based Eurorack adaptation of the TONE3000 IR/NAM pedal, developed in
+[tahoma/t3k-diy-euro](https://github.com/tahoma/t3k-diy-euro).
+
+[Shared project overview](README.md) · [Original pedal documentation](README-pedal.md)
+
+## Project status
+
+The Eurorack variant is in planning and R&D. The firmware, companion app and pedal hardware
+sources currently implement the original pedal; the Eurorack interface and carrier are being
+designed through [roadmap issue #1](https://github.com/tahoma/t3k-diy-euro/issues/1).
+Build results and design sketches do not establish a working or electrically qualified module.
+
+Seed3 is the product target. Qualified older Daisy boards may support specific experiments under
+the [hardware compatibility guide](docs/eurorack/hardware-compatibility.md), with final acceptance
+on the actual Seed3/carrier assembly. The
+[baseline](docs/eurorack/baseline.md) records what has been verified and what remains untested.
+
+## Intended module
+
+The [requirements](docs/eurorack/requirements.md) and
+[decision records](docs/eurorack/decisions/README.md) distinguish accepted behavior from proposals.
+The main interface goals are:
+
+- Six shared parameter controls—INPUT, OUTPUT, BASS, MID, TREBLE and GATE threshold—plus one shared
+  PRESET selector, each with overriding CV. Patched CV replaces the pot; unplugging returns to its
+  current position with smoothing. A possible encoder and performance-bank arrangement remains
+  under evaluation; the accepted pot/CV contract has not changed.
+- True left/right processing in the stereo front end, with separate mutable DSP state, shared
+  parameters/preset and linked noise gating across processing channels. LEFT/MONO normaling and
+  per-channel bypass behavior have explicit contracts.
+- One maintained bypass toggle, overriding gate input and **FX** indicator per audio channel.
+  Patched gate HIGH requests dry bypass; LOW requests processing. Dry routing ignores the user
+  parameter stages, including OUTPUT. FX is lit for processing and off for dry/bypassed audio.
+- Front USB-C access for routine preset uploads and software-triggered firmware updates. Forced
+  recovery may require removing the module to reach the Seed's BOOT/RESET buttons.
+- Eurorack ±12 V power with locally generated digital supplies and no rack +5 V requirement.
+- One firmware image for mono and stereo front-end profiles, identified at startup through the
+  [analog front-end ID contract](docs/eurorack/frontend-identification.md).
+
+The compact studies include **6 HP mono** and **8 HP stereo** concepts. Panel width, selected parts,
+board stack, connector clearances and ergonomics are provisional; mono-first release order is not
+an accepted schedule. See the [working front-panel sketch](docs/eurorack/front-panel-sketch.md).
+A common processing board and alternative front ends require full mechanical/interface validation.
+Supported processing combinations and preset-switching rates also require target measurements.
+
+## Presets and future options
+
+The [preset selection and capacity study](docs/eurorack/preset-capacity-and-selection.md) compares
+pot/encoder usability, inherited software limits, example flash capacity and per-GiB SD estimates.
+Stored library capacity, reliably selectable slots and qualified activation rate are separate limits.
+Larger catalog support is planned; the current app and pedal selector still expose four presets.
+
+Front-accessible SD is optional and needs a carrier socket and a defined storage policy; there is
+no on-Seed slot to extend. The required USB/QSPI workflow must remain usable without a card.
+
+MIDI need not ship in v1. The accepted provision reserves an internal RX-only UART connection for
+later development, plus CV/gate-presence inputs and inter-board connections for possible future
+front ends. V1 normalled source selection works without those presence flags and ignores them.
+Receiver circuitry, qualified sensing, control arbitration and MIDI firmware remain future work.
+See the [MIDI evaluation](docs/eurorack/midi-evaluation.md) and
+[interface contract](docs/eurorack/interfaces.md).
+
+## Documentation map
+
+| Document | Purpose |
+| --- | --- |
+| [Requirements](docs/eurorack/requirements.md) | Accepted product intent and remaining decisions. |
+| [Architecture](docs/eurorack/architecture.md) | Inherited behavior, subsystem boundaries and feasibility gates. |
+| [Interfaces](docs/eurorack/interfaces.md) | Electrical/control contracts and proposed resource allocation. |
+| [Decisions](docs/eurorack/decisions/README.md) | Accepted choices, proposals, evidence and consequences. |
+| [Roadmap](docs/eurorack/roadmap.md) | Issue scopes, status snapshots and dependencies; coordinated in [#1](https://github.com/tahoma/t3k-diy-euro/issues/1). |
+| [Front-panel studies](docs/eurorack/front-panel-sketch.md) | Editable concepts, assumed envelopes and unresolved fit/access questions. |
+| [Front-end identification](docs/eurorack/frontend-identification.md) | Fixed analog ID bands and profile assignments. |
+| [Selector/capacity study](docs/eurorack/preset-capacity-and-selection.md) | Pot/CV/encoder tradeoffs and source-backed storage calculations. |
+| [Hardware compatibility](docs/eurorack/hardware-compatibility.md) | Qualified R&D boards and limits of legacy-hardware evidence. |
+| [Development procedures](docs/development.md) | Component build/verification procedures and upstream sync workflow. |
+| [Baseline](docs/eurorack/baseline.md) | Recorded build/tool checks and inherited findings. |
+
+## Working on this variant
+
+Read [AGENTS.md](AGENTS.md), the assigned issue and its blockers before making changes. Keep accepted
+contracts separate from proposals, update the owning documentation with interface changes, and
+report the source/hardware revision and checks actually performed.
+
+Use the [development procedures](docs/development.md) for builds. Existing build/flash instructions
+in the [pedal README](README-pedal.md) describe that implementation; they do not turn the original
+pedal PCB or firmware into a Eurorack-compatible design. Hardware source changes belong in KiCad
+and other native design assets, with derived outputs regenerated through the documented tools.
+
+This variant builds on the original TONE3000 × Daisy DIY Pedal. Shared source, dependency and
+license information is in the [project overview](README.md); see [LICENSE](LICENSE).

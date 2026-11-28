@@ -87,7 +87,7 @@ Rev 2 detector implementation now. All 31 exposed GPIO pads are consequently req
 
 ## Feasibility before promising processing combinations
 
-The upstream [performance table](../../README.md#performance) reports mono callback usage near
+The upstream [performance table](../../README-pedal.md#performance) reports mono callback usage near
 42% for A2-Lite, 54% for NAM plus 4,096-tap IR, and 83% for two serial A2-Lite models at
 48 frames/48 kHz and 480 MHz. These were not remeasured on a physical device in the initial baseline.
 Naively doubling those percentages is only a warning about feasibility, not a stereo measurement.
