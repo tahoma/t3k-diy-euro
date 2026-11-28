@@ -483,6 +483,17 @@
         2,
         6
       ]
+    },
+    {
+      "key": "audio-rate-cv",
+      "number": 47,
+      "title": "Investigate audio-rate CV modulation of continuous parameters",
+      "url": "https://github.com/tahoma/t3k-diy-pedal/issues/47",
+      "area": "decision",
+      "optional": false,
+      "blocked_by": [
+        40
+      ]
     }
   ],
   "conditional_dependencies": [
