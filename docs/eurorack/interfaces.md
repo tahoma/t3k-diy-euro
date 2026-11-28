@@ -239,9 +239,9 @@ optional/future feature without asserting a populated circuit. Status here is no
 | 1 | D0 | PB12 | — | Unassigned | INPUT GAIN CV presence (`CV_INPUT_GAIN_PRESENT`) | reserved | — |
 | 2 | D1 | PC11 | — | ROTARY_1 (/ROTARY4) | Spare GPIO (`unassigned`) | spare | — |
 | 3 | D2 | PC10 | — | ROTARY_2 (/ROTARY3) | Spare GPIO (`unassigned`) | spare | — |
-| 4 | D3 | PC9 | — | ROTARY_3 (/ROTARY2) | Spare GPIO (`unassigned`) | spare | — |
-| 5 | D4 | PC8 | — | ROTARY_4 (/ROTARY1) | Spare GPIO (`unassigned`) | spare | — |
-| 6 | D5 | PD2 | — | Unassigned | Spare GPIO (`unassigned`) | spare | — |
+| 4 | D3 | PC9 | — | ROTARY_3 (/ROTARY2) | PRESET encoder phase A option (`PRESET_ENCODER_A`) | reserved | — |
+| 5 | D4 | PC8 | — | ROTARY_4 (/ROTARY1) | PRESET encoder phase B option (`PRESET_ENCODER_B`) | reserved | — |
+| 6 | D5 | PD2 | — | Unassigned | PRESET encoder push option (`PRESET_ENCODER_PUSH`) | reserved | — |
 | 7 | D6 | PC12 | — | Unassigned | Spare GPIO (`unassigned`) | spare | — |
 | 8 | D7 | PG10 | — | Unassigned | OUTPUT CV presence (`CV_OUTPUT_PRESENT`) | reserved | — |
 | 9 | D8 | PG11 | — | Unassigned | BASS CV presence (`CV_BASS_PRESENT`) | reserved | — |
@@ -283,10 +283,12 @@ optional/future feature without asserting a populated circuit. Status here is no
 
 The table's analog alias/index columns describe active ADC assignments, not every alternate
 function. A0–A6 retain the seven shared controls and A7/D22 adds the front-end ID at ADC-array index 7.
-A8/A9/A11 are assigned digitally; **A10/D25 is spare and ADC-capable**. Under
-[ADR 0006](decisions/0006-defer-sd-expansion.md), D1–D6/D25 and all SD inter-board reservations are
-released: **14 required + 10 reserved = 24 held GPIO pads, with seven spare**. The nine future MIDI
-presence inputs and RX-only UART reservation remain intact.
+A8/A9/A11 are assigned digitally; **A10/D25 is spare and ADC-capable**.
+[ADR 0006](decisions/0006-defer-sd-expansion.md) released D1–D6/D25 and all SD-specific reservations.
+[ADR 0007](decisions/0007-encoder-option-and-spi-pin-preference.md) subsequently reserves D3/D4/D5
+for the encoder option: **14 required + 13 reserved = 27 held GPIO pads, with four functionally spare**
+(D1/D2/D6/D25). Those four have internal connector/routes but no assigned peripheral function.
+The nine future MIDI presence inputs and RX-only UART reservation remain intact.
 A GPIO has one chosen role at a time; capability labels cannot all be enabled together.
 
 ### Hardware pot/CV selection
@@ -372,15 +374,55 @@ left/right profile, with the seven shared pot/CV mappings unchanged. Identity do
 measured stereo DSP capacity or sensing reliability. See [ADR 0005](decisions/0005-seed3-resource-allocation.md).
 
 D29/D30 are reserved presence inputs; initializing secondary USB on them would conflict. Onboard
-USB uses separate PA11/PA12. No additional USB port is reserved. A PRESET push control remains
-optional/unallocated, and BOOT/RESET are not on the 40-pin header.
+USB uses separate PA11/PA12. No additional USB port is reserved. PRESET push behavior/population remains
+optional, with D5 held only for the encoder option under ADR 0007. BOOT/RESET are not on the 40-pin header.
+
+## Encoder option and internal spare-GPIO connector
+
+Reserve the following encoder option while #7/#20 settle the actual selector/part. The current
+pot/CV behavior remains authoritative; reserving pins is not firmware enablement. PRESET CV retains
+A6/D21, and using an encoder later requires qualified insertion detection, including patched 0 V.
+
+| Option signal | Seed logical / MCU / physical header | Status |
+| --- | --- | --- |
+| `PRESET_ENCODER_A` | D3 / PC9 / 4 | Reserved encoder option |
+| `PRESET_ENCODER_B` | D4 / PC8 / 5 | Reserved encoder option |
+| `PRESET_ENCODER_PUSH` | D5 / PD2 / 6 | Reserved encoder option |
+
+The user requested **internal** processing-to-front-PCB access to the four remaining spare GPIOs.
+Provide four dedicated signal contacts/routes and nearby DGND return contact(s). #20/#34 choose the
+actual connector/contact numbers; these Seed header numbers are not inter-board contact numbers.
+The aliases below name the physical exposure nets without assigning a firmware/peripheral owner.
+
+| Exposure net | Seed logical / MCU / physical header | Preferred later use |
+| --- | --- | --- |
+| `EXP_GPIO_D1` | D1 / PC11 / 2 | SPI3 MISO |
+| `EXP_GPIO_D2` | D2 / PC10 / 3 | SPI3 SCLK |
+| `EXP_GPIO_D6` | D6 / PC12 / 7 | SPI3 MOSI |
+| `EXP_GPIO_D25` | D25 / PA0 / 32 | Software-controlled CS; alternatively spare A10 after explicit reallocation |
+
+These pads remain functionally spare, rather than reserved to a SPI peripheral/device. Use software
+NSS if SPI3 is adopted: hardware NSS PA4/D23 is already the left bypass input. A preferred SPI role
+cannot simultaneously be an ADC or another GPIO function. Native SDMMC DAT0/CMD use D4/D5 and are
+not retained alongside this encoder option; SD-over-SPI needs a later storage backend and qualification.
+
+This is internal 3.3 V logic access, with no external user port, raw rack/5 V tolerance, hot-plug or
+power contact/allowance promised. Mate boards with power off and review unpowered pin injection.
+Optional local test pads or a six-pin 2×3 DNP R&D header (four signals/two DGND/no power) may be added
+if #20 validates fit; no part, footprint or header numbering is selected. Keep clock branches and
+unused stubs short, and qualify actual bus speed/loading when a peripheral is adopted.
+
+Pinned SD teardown resets PC8–PC12 even in 1-bit mode, and SPI teardown resets all configured pins
+regardless of software NSS/direction. Any later backend must clean up only owned pins and preserve
+the encoder/bypass controls. SPI DMA2 streams 2/3 do not collide with the current DMA1 ledger, but
+future bus/IRQ scheduling and worst-case timing still need qualification. See ADR 0007 for evidence.
 
 ## Peripheral and physical resource ledger
 
 | Interface | Verified starting point | Required decision / future assignment |
 | --- | --- | --- |
 | Shared analog control | Six current A0–A5 reads; ADC/GPIO share pins. | Proposed A0–A6 hardware-normalled paths operate without source flags; nine separate presence signals/connector contacts are reserved for future MIDI. #15/#24 implement v1 conditioning/calibration/filtering. |
-| Deferred SDMMC | Pinned libDaisy's D1–D6 mapping is historical reference; those pads and D25 are spare in v1. | No v1 bus, detect signal or inter-board contact/route reservation. Later #22 requires fresh resource, power, connector and signal-integrity review under ADR 0006. |
+| Deferred SDMMC | Historical D1–D6 mapping; D3/D4/D5 now hold the encoder option and D1/D2/D6/D25 remain generic spares. | No v1 bus, detect signal or inter-board contact/route reservation. Later #22 requires fresh resource, power, connector and signal-integrity review under ADR 0006. |
 | Preset display | Current indicator is four LEDs. | Technology, digits, bus, addressing/chip-select, scan/refresh timing, GPIO and current budget: TBD. |
 | Bypass L/R | One current switch and LED. | Two conditioned gate inputs and two toggles/LEDs. Accepted source priority, voltage bounds and response targets apply; #5/#18 allocate pins, conditioned polarity, exact trip points and source-detection/normaling resources; #29 verifies behavior. |
 | Front USB-C | Extend the existing on-Seed device port; the running application can request Daisy DFU over USB serial. | Verify routine preset/firmware updates while mounted, cable/data/shield and VBUS coexistence. Forced BOOT/RESET recovery may use a removed module; front REC/PRESET push is optional under [ADR 0003](decisions/0003-front-usb-updates-and-service-recovery.md). Do not reserve unrelated GPIO/USB peripheral pins without a reason. |

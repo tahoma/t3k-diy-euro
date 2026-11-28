@@ -56,9 +56,10 @@ An encoder changes the interface contract:
   turning while CV is patched, unplug return, persistence and optional push/confirmation need a
   recorded decision replacing the relevant parts of [ADR 0001](decisions/0001-stereo-ux-contract.md).
 - PRESET CV still needs A6/D21. A normal quadrature encoder adds two digital inputs, plus a third
-  for an optional push. [SD deferral](decisions/0006-defer-sd-expansion.md) releases seven header pads,
-  so direct inputs are now possible through an explicit allocation. A bus-connected interface is
-  another option; a shared I2C bus also needs budget review.
+  for an optional push. The later [pin plan](decisions/0007-encoder-option-and-spi-pin-preference.md)
+  reserves D3/D4/D5 for that option, leaving D1/D2/D6/D25 spare with internal exposure and preferred
+  SPI3 roles. This reservation does not adopt encoder UX or enable it. A bus-connected interface
+  remains another option; a shared I2C bus would also need budget review.
 - CV replacement through firmware needs qualified insertion detection or another reviewed source
   selection scheme. Reserved D26/PRESET-presence is not yet implemented or qualified, and valid 0 V
   must retain CV ownership. A plain normalled jack cannot turn encoder events into an analog pot voltage.

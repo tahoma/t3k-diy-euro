@@ -4,7 +4,7 @@
 - Owning issue: [#5](https://github.com/tahoma/t3k-diy-euro/issues/5)
 - Date: 2026-11-28
 - Prepared for: Tahoma
-- Preserves: [ADR 0001](0001-stereo-ux-contract.md), [0002](0002-electrical-interface-contract.md), [0003](0003-front-usb-updates-and-service-recovery.md), [0004](0004-midi-expansion-reservation.md), [0006](0006-defer-sd-expansion.md)
+- Preserves: [ADR 0001](0001-stereo-ux-contract.md), [0002](0002-electrical-interface-contract.md), [0003](0003-front-usb-updates-and-service-recovery.md), [0004](0004-midi-expansion-reservation.md), [0006](0006-defer-sd-expansion.md), [0007](0007-encoder-option-and-spi-pin-preference.md)
 
 ## Goals and pedal overlap
 
@@ -46,10 +46,11 @@ parts remain #15/#14 choices. No extra ADC or scan mux may appear silently in im
 
 ## Reservations and limits
 
-- **24 GPIO pads held: 14 required and 10 reserved; seven spare.** A0–A7 are active ADC inputs;
-  A8/A9/A11 are digital, while **A10/D25 is spare and ADC-capable**. The spare pads are D1–D6 and
-  D25, released by ADR 0006. They are not assigned to an encoder or other optional control.
-  BOOT/RESET are not header GPIO and no optional front push switch is selected.
+- **27 GPIO pads held: 14 required and 13 reserved; four functionally spare.** A0–A7 are active ADC
+  inputs; A8/A9/A11 are digital, while **A10/D25 remains spare and ADC-capable**. ADR 0007 reserves
+  encoder-option A/B/push on D3/D4/D5; the four spare pads are D1/D2/D6/D25, exposed through generic
+  internal front-PCB contacts/routes with DGND. Their preferred SPI3 roles do not reserve a peripheral.
+  BOOT/RESET are not header GPIO; encoder/part/behavior selection remains with #7/#20.
 - Require **FRONTEND_ID_ADC on A7/D22/PA5/header contact 29**, ADC-array index **7**. A ratiometric
   resistor divider uses the fixed sixteen-code map in the
   [front-end identification contract](../frontend-identification.md): code 0 is `dev_v1` for the
@@ -84,6 +85,21 @@ parts remain #15/#14 choices. No extra ADC or scan mux may appear silently in im
   capability but are reserved for presence; no additional USB port or peripheral is reserved.
 - FX uses the existing **PROCESS_LED_L/R** electrical names, with **FX L/R** front-panel legends.
   LED resistors/driver polarity/current remain #18/#14; GPIO assignment is not a current-drive rating.
+
+## Encoder option and SPI-capable internal spares
+
+[ADR 0007](0007-encoder-option-and-spi-pin-preference.md) records the conditional encoder A/B/push
+reservation and internal exposure of the remaining four spares. Prefer SPI3 SCLK D2/PC10, MISO
+D1/PC11, MOSI D6/PC12 and software CS D25/PA0; hardware NSS PA4/D23 remains bypass. #20/#34 must
+include four dedicated signal contacts/routes and nearby DGND in the internal inter-board design.
+Optional local test pads or a 4-signal/2-ground/no-power DNP header are space-permitting, not a
+selected part or mandatory additional header zone. No SPI device, driver, peripheral or power
+budget is selected; raw GPIO roles remain unassigned on the four exposure nets.
+
+The current pot/CV contract, eight ADC paths, fixed ID bands and D26 sensing status are unchanged.
+A later encoder decision must establish its CV ownership/detection/startup behavior. Native SDMMC
+is not retained alongside D4/D5 encoder inputs; later SD could use SPI with a new backend. Neither
+pin-count feasibility nor DMA2-stream availability proves bus speed, software lifecycle or physical fit.
 
 ## Future MIDI and source-presence provision
 

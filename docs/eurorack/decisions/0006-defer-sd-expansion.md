@@ -43,7 +43,10 @@ hardware may still use its existing card interface for experiments; that does no
 resource map, without dedicated SD inter-board contacts or processor-board routes. No SD-specific
 connector/return, routing or keepout provision is required in the first processing board.
 
-The proposed allocation consequently has **14 required GPIOs, 10 reserved GPIOs and 7 spare GPIOs**.
+At this deferral decision, the proposed allocation had **14 required GPIOs, 10 reserved GPIOs and
+7 spare GPIOs**. The later [ADR 0007](0007-encoder-option-and-spi-pin-preference.md) reserves three
+of those pads for the encoder option and exposes the remaining four as generic internal GPIOs;
+that subsequent plan restores no SD-specific reservation.
 **A10/D25 is one spare ADC-capable pad**; A8, A9 and A11 remain assigned digitally. No replacement
 function is assigned to the released pads by this decision. A new use still needs an explicit
 resource-map and interface update.

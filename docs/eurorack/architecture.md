@@ -85,17 +85,38 @@ actual sensing circuits are deferred. #20/#34 include the contacts, routes, safe
 in the first processing-board design. #56 must define both zero-safe detection and a capability/enable
 mechanism through the qualified front-end profile table; a biased LOW on a v1 front end cannot
 establish that no CV is patched. Reserving the interfaces permits later evaluation without adopting MIDI or
-Rev 2 detector implementation now. With SD released, 24 GPIO pads are held and seven are spare,
-including ADC-capable A10/D25.
+Rev 2 detector implementation now. With the later encoder-option reservation, 27 GPIO pads are held
+and four are spare: D1/D2/D6/D25, including ADC-capable A10/D25.
 
 ## V1 storage boundary
 
 [ADR 0006](decisions/0006-defer-sd-expansion.md) defers SD beyond v1 and releases D1–D6/D25 plus all
 SD inter-board contacts/routes. V1 has no SD socket/pads, panel cutout/card keepouts, media supply
 allocation, driver or filesystem/backend. Front USB/QSPI remains the loading path. The released
-pads are spare; the open preset-selector decision does not automatically assign them to an encoder.
-Later SD hardware/backend work follows #40 through #22/#33 and may require board/connector revisions.
+pads were released without a replacement assignment by that decision. The later ADR 0007 reserves
+D3/D4/D5 for the encoder option and exposes the other four as generic internal spare connections.
+Later SD hardware/backend work follows #40 through #22/#33; SD-over-SPI needs a backend and native
+SDMMC would need pin reallocation alongside the encoder option.
 Archive capacity and convenient offline bank exchange do not remove selector or activation limits.
+
+## Encoder option and internal expansion access
+
+[ADR 0007](decisions/0007-encoder-option-and-spi-pin-preference.md) reserves encoder-option A/B/push
+on D3/D4/D5. It preserves SPI3-capable spares D2=SCLK, D1=MISO, D6=MOSI and D25=software CS.
+The user favors general SPI flexibility over native SDMMC; the latter needs D4/D5/D6 and conflicts
+with this encoder placement. SD in SPI mode remains a later possibility, not an implemented backend.
+
+Expose the four spare pads as EXP_GPIO_D1/D2/D6/D25 through dedicated internal processing/front-PCB
+contacts and routes, with nearby DGND returns. #20/#34 assign actual contact numbers and validate
+connector/routing fit. These are internal 3.3 V logic connections; no external panel port, SPI
+peripheral/driver/device or add-on power is selected. Local test pads or a small DNP header with four
+signals/two grounds/no power are optional if they fit; later signal integrity and unpowered behavior
+still need review. Extra CS, IRQ, reset or power-enable needs may consume additional resources.
+
+The current seven pot/CV ADC paths and D26's unqualified future presence status remain unchanged.
+#7 must explicitly accept the selector/source-ownership/startup behavior before enabling encoder
+operation. Browse-and-confirm is a candidate; #20 verifies a real encoder footprint/push support.
+No phase of this pin plan frees PRESET CV's ADC or accepts a speculative detection circuit.
 
 ## Feasibility before promising processing combinations
 

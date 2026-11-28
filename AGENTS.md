@@ -72,8 +72,14 @@
   Do not initialize the pinned TX_RX MIDI default or replace USB CDC as an incidental change.
 - Follow [ADR 0006](docs/eurorack/decisions/0006-defer-sd-expansion.md): SD is deferred beyond v1.
   Release D1–D6 and D25 plus SD inter-board contacts/routes; omit the socket, panel opening, card
-  keepouts, media-power allowance and backend. These seven pads are spare, not an encoder assignment.
-  Later SD work follows #40 through #22/#33 and may require a processor-board/connector revision.
+  keepouts, media-power allowance and backend. Later SD work follows #40 through #22/#33 and may
+  require a processor-board/connector revision. The later ADR 0007 pin plan below uses released pads.
+- Follow [ADR 0007](docs/eurorack/decisions/0007-encoder-option-and-spi-pin-preference.md): reserve
+  D3/D4/D5 for the encoder A/B/push option while #7/#20 settle selector UX and the actual part.
+  Keep D1/D2/D6/D25 functionally spare, with internal EXP_GPIO_D* contacts/routes to the front PCB
+  and nearby DGND. Their preferred SPI3 roles are MISO/SCLK/MOSI/software-CS respectively; no SPI
+  peripheral/device or power is selected. Local test pads or a 4-signal/2-ground DNP header are
+  optional if they fit. Preserve the current pot/CV contract until an explicit selector decision.
 - Power must follow the agreed Eurorack electrical interface and measured power budget.
 - The user prefers a tight 4-6 HP panel, with an 8 HP fallback to investigate. Use the evolving
   [front-panel sketch](docs/eurorack/front-panel-sketch.md) to discuss layout early and update it as

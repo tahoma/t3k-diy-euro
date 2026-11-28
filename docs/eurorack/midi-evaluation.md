@@ -105,8 +105,10 @@ end is not proof that a jack is unpatched. #20/#34 must budget and route the con
 processing-board design so a future front-end revision can be evaluated without losing those Seed
 resources. Connector fit, actual detector circuits, MIDI receiver/ownership and future release scope
 remain unproven. With [SD deferred](decisions/0006-defer-sd-expansion.md), eight ADC scan channels (seven controls
-plus ID) and the retained MIDI/presence resources hold 24 GPIO pads. D1–D6/D25 are seven spares,
-including ADC-capable A10/D25; another optional control still needs an explicit allocation decision.
+plus ID), retained MIDI/presence resources and the later encoder-option reservation hold 27 GPIO
+pads. D1/D2/D6/D25 remain functionally spare, including A10/D25, with internal front-PCB exposure
+under [ADR 0007](decisions/0007-encoder-option-and-spi-pin-preference.md). Their preferred SPI3 roles
+select no peripheral/device or power; actual new use still needs an explicit allocation decision.
 
 MIDI OUT/THRU, notes/clock sync, SysEx bank transfer, USB audio and MIDI 2.0 are outside this
 reservation. Later behavior and receiver requirements have a separate optional decision issue after
