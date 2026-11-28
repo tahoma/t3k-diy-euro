@@ -24,7 +24,7 @@ deciding that an additional development board is needed.
 | Seed2 DFM-based hardware | Portable DSP and supported carrier experiments | Software compatibility does not imply physical interchangeability: Seed2 DFM is a low-profile manufacturing module with differential audio outputs and additional ADC/GPIO resources. Identify the carrier before applying a Seed pin map. |
 | Seed3 on the new carrier | Final supported-profile timing, calibration, CV, power, display, storage and front-USB acceptance | Qualification still requires the actual carrier and its measured electrical/mechanical behavior. A bare Seed3 cannot validate circuits that have not been built. |
 
-Development hardware/profile qualification remains open in [#3](https://github.com/tahoma/t3k-diy-pedal/issues/3),
+Development hardware/profile qualification remains open in [#3](https://github.com/tahoma/t3k-diy-euro/issues/3),
 including any Seed3 Eurorack Dev Kit used as an R&D carrier.
 
 The original 40-pin Seed has stereo audio and twelve ADC inputs; it is not limited to mono DSP.

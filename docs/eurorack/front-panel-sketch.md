@@ -1,7 +1,7 @@
 # Working compact front-panel sketch
 
-Owning issue: [#44](https://github.com/tahoma/t3k-diy-pedal/issues/44).
-Mechanical integration: [#20](https://github.com/tahoma/t3k-diy-pedal/issues/20).
+Owning issue: [#44](https://github.com/tahoma/t3k-diy-euro/issues/44).
+Mechanical integration: [#20](https://github.com/tahoma/t3k-diy-euro/issues/20).
 
 This is the evolving spatial reference for the module. The user prefers a tight **4-6 HP** layout,
 with **8 HP** as a fallback to investigate. The first revision compares the same complete interface

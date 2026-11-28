@@ -1,4 +1,5 @@
-This personal fork is planning a **Seed3 Eurorack variant** with shared pot/CV controls and true
+This personal fork, [t3k-diy-euro](https://github.com/tahoma/t3k-diy-euro), is planning a
+**Seed3 Eurorack variant** with shared pot/CV controls and true
 left/right audio. Start with the [requirements](docs/eurorack/requirements.md),
 [issue roadmap](docs/eurorack/roadmap.md), and [agent guidance](AGENTS.md). These are planned
 changes; the documentation and implementation below describe the original pedal.

@@ -1,7 +1,7 @@
 # Eurorack electrical and control interface contract
 
 - Status: Accepted; downstream engineering allocations and unmeasured targets are identified below.
-- Owning issue: [#6](https://github.com/tahoma/t3k-diy-pedal/issues/6)
+- Owning issue: [#6](https://github.com/tahoma/t3k-diy-euro/issues/6)
 - Date: 2026-11-28
 - Decision owner: Tahoma
 - Builds on: [ADR 0001: stereo UX](0001-stereo-ux-contract.md)

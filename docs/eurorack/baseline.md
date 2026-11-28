@@ -1,7 +1,7 @@
 # Initial pedal build baseline
 
 The initial verification on **2026-11-28** established that the unmodified pedal sources at
-[`f11d98a394d652addf27da0475e19d5ae410d32e`](https://github.com/tahoma/t3k-diy-pedal/tree/f11d98a394d652addf27da0475e19d5ae410d32e)
+[`f11d98a394d652addf27da0475e19d5ae410d32e`](https://github.com/tahoma/t3k-diy-euro/tree/f11d98a394d652addf27da0475e19d5ae410d32e)
 can build locally. This is the starting point for the Eurorack work, not evidence that the proposed
 stereo, CV, power, or storage changes have been implemented or validated on hardware.
 No tracked files changed during verification. All submodules remained at their recorded pins.
