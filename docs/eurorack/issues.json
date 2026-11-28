@@ -44,7 +44,8 @@
       "area": "hardware",
       "optional": false,
       "blocked_by": [
-        2
+        2,
+        52
       ]
     },
     {
@@ -493,6 +494,17 @@
       "optional": false,
       "blocked_by": [
         40
+      ]
+    },
+    {
+      "key": "midi-decision",
+      "number": 52,
+      "title": "Evaluate MIDI support and decide TRS/USB hardware before PCB freeze",
+      "url": "https://github.com/tahoma/t3k-diy-euro/issues/52",
+      "area": "decision",
+      "optional": false,
+      "blocked_by": [
+        6
       ]
     }
   ],
