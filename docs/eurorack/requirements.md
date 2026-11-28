@@ -17,13 +17,15 @@ The current sources still implement the original pedal unless an implementation 
 | UX-06 | Numeric preset indication | Replace the four preset LEDs with an indication suitable for the larger preset range. The proposed multi-digit segment display is a candidate, not a selected part or interface. |
 | UX-07 | Larger preset library | Support more than the pedal's four user-selectable slots, with a finite supported count `N` justified by selection stability, indication, storage, and processing profiles. |
 | UX-08 | Optional front SD | Investigate a front-accessible SD loading path. This requires a new carrier/socket interface; the Seed3's controller capability is not an existing on-Seed socket. The core module must have a defined USB/QSPI path without optional SD. |
-| UX-09 | Eurorack power | Replace the pedal power interface with an appropriate rack connector, protection, regulation, grounding, and published current/thermal budget. |
+| UX-09 | Eurorack power | Use rack +12 V, ground and -12 V with locally generated digital power and no rack +5 V requirement. Provide protection, regulation, grounding and a published current/thermal budget. |
 | UX-10 | Seed3 product target | Final electrical/mechanical acceptance uses Seed3 on the new carrier. Qualified older Seed hardware may supply explicitly identified R&D evidence without changing the target. |
-| UX-11 | Dry bypass independence | Dry bypass skips INPUT GAIN, noise gate, EQ, NAM, IR and the OUTPUT pot/CV. Processed OUTPUT at zero must not mute bypass. Analog transfer and fixed calibration/unity details remain electrical work in [#6](https://github.com/tahoma/t3k-diy-pedal/issues/6). |
+| UX-11 | Dry bypass independence | Dry bypass skips INPUT GAIN, noise gate, EQ, NAM, IR and the OUTPUT pot/CV. Processed OUTPUT at zero must not mute bypass. Fixed dry gain/quality targets are accepted in [ADR 0002](decisions/0002-electrical-interface-contract.md); [#17](https://github.com/tahoma/t3k-diy-pedal/issues/17) implements and measures the analog/converter calibration. |
 | UX-12 | Preset startup and publication | Follow the live preset pot/CV after startup settling. Route dry until the first valid preset is ready; later failures retain the last working preset and report an error. The latest stable request wins; superseded loads cannot publish, and returning to the active preset cancels pending work without unnecessary reload. Publish one shared preset coherently to both channels while retaining their bypass commands. |
 | UX-13 | Processing indication | Each bypass LED is lit while its channel is processing and off while dry/bypassed, including the initial dry fallback. Silence from the noise gate or OUTPUT at zero is still processing. |
 | UX-14 | Linked noise gate | Use a common gate decision/gain envelope across channels currently processing. Bypassed audio is ungated and bypassed channels are excluded from the linked detector. This shared control does not merge the channels' EQ/NAM/convolver histories. |
 | UX-15 | Preset handoff | Keep the active preset committed and recoverable; prefer continuing its processing where safe. Required exclusive preparation or activation may use bounded temporary dry routing rather than intentional silence, using the parameter-independent dry path. Publish the latest candidate or restore the prior good preset on failure, without assuming memory for two engines. Safe synchronization and measured bounds belong to [#27](https://github.com/tahoma/t3k-diy-pedal/issues/27); the pedal's fixed delay is not adopted as synchronization. |
+| UX-16 | Electrical/control targets | Follow [ADR 0002](decisions/0002-electrical-interface-contract.md): EQ CV -5/+5 V with 0 V flat; other CV 0/+5 V; retained initial musical ranges; 10 Vpp nominal/clean 20 Vpp audio; specified dry quality/loading and +/-15 V input fault tolerance. These are circuit acceptance targets requiring validation. |
+| UX-17 | Sequencer/control response | INPUT/OUTPUT 95% settling <=10 ms; EQ/noise-gate-threshold <=20 ms. Capture bypass high/low intervals >=1 ms; audible response starts <=2 ms when the requested route is available. Keep commands live during preset-induced dry fallback. Test preset sequencing at 16 stable steps/s (62.5 ms holds) as an R&D objective, publishing qualified rates/latency/dry/dwell per profile. |
 
 The minimum accepted control inventory is seven shared pots, seven CV inputs, four audio jacks,
 and two bypass gate jacks, plus two bypass toggles/LEDs, preset indication, and front USB.
@@ -34,15 +36,15 @@ depth, hand/patch access, board stack, and connector placement are not yet selec
 
 | Decision | Questions the issue must answer | Workstream key |
 | --- | --- | --- |
-| Control source transition timing | Set measurable smoothing/settling and transient requirements. CV replacement, ignoring the patched pot, and return to its current value without pickup are already accepted in [ADR 0001](decisions/0001-stereo-ux-contract.md); do not reinterpret them as summing, offset or attenuation modes. | `electrical-contract`, `adc-controls` |
-| Control transfer functions | Nominal and accepted CV range/polarity, physical pot range/taper, scaling, bandwidth, clipping/saturation, calibration, and unpowered/fault behavior for each pair. | `electrical-contract` |
+| Control source transition implementation | Meet the accepted 10/20 ms settling targets; establish ADC headroom, calibration/noise/source-impedance budgets and insertion-transient behavior. Preserve replacement/current-pot return and the accepted transfer laws in [ADR 0002](decisions/0002-electrical-interface-contract.md). | `cv-cell`, `adc-controls` |
+| Control transfer validation | Validate selected voltage families, linear electrical pot travel, musical laws, endpoint saturation and +/-15 V powered/unpowered input tolerance; publish component-dependent accuracy and current/rail-injection limits. | `cv-cell`, `adc-controls` |
 | Preset selection specifications | Supported `N`, slot numbering, quantization/hysteresis/dwell, empty-slot identification, endpoints, measurable stability/load latency and requested-versus-active/error indication. Live startup selection, initial/later failure routing and latest-stable-request publication are accepted in [ADR 0001](decisions/0001-stereo-ux-contract.md). | `preset-contract` |
-| Bypass and transition implementation | Specify electrical thresholds, hysteresis, timing, valid-input qualification and measurable temporary-dry handoff bounds. Held-gate priority, LED meaning and dry/failure routing are accepted in [ADR 0001](decisions/0001-stereo-ux-contract.md); implement safe publication rather than copying the pedal's fixed delay. | `electrical-contract`, `bypass-io`, `bypass-state`, `preset-loader` |
-| Audio electrical transfer | Specify levels, calibration/headroom and fixed dry-path transfer. Input normaling, unplugged source routing and OUTPUT exclusion during dry bypass are already accepted in [ADR 0001](decisions/0001-stereo-ux-contract.md). | `electrical-contract`, `audio` |
-| Supported processing | Measure allowed stereo NAM/IR combinations, state placement, timing/memory margins, and transition costs; specify and validate the linked detector/gain law across currently processing channels. Change product scope only through a recorded decision if a desired combination does not fit. | `dsp-feasibility` |
+| Bypass and transition implementation | Derive actual trip points/hysteresis within LOW<=1 V/HIGH>=3 V bounds and meet the accepted 1 ms pulse/2 ms onset target. Specify valid-input qualification and measured dry-handoff bounds; implement safe publication rather than copying the pedal's fixed delay. | `bypass-io`, `bypass-state`, `preset-loader` |
+| Audio electrical transfer | Validate the accepted 10 Vpp nominal/20 Vpp clean swing, fixed dry gain, loading and quality targets. Measure ADC/DAC calibration independently and record clipping, tolerances, rail and load conditions. | `audio` |
+| Supported processing and sequencing | Measure stereo NAM/IR profiles, state placement, CPU/memory margins and transition costs. Test 16-step/s sequencing, distinguishing cold/warm/cached cases, actual activation/dry/dwell and skipped steps; validate linked gating. Record a product tradeoff if targets cannot fit. | `dsp-feasibility`, `preset-loader`, `preset-selector` |
 | Display | Meaning of the suggested “eight-segment” display, digit count, readability, loading/error states, technology, interface, refresh/noise, pin and power cost. | `display-choice` |
 | Optional SD | Include, reserve for, or defer SD; select socket/front access, bus/mode, card/filesystem policy, removal/error behavior, and its relationship to the preset catalog. | `sd-choice` |
-| Physical and power envelope | HP/depth/stack, power connector and rails, whether rack +5 V is required, current/inrush/thermal budgets, mounting and recovery access. | `panel`, `power` |
+| Physical and power envelope | HP/depth/stack, power connector, +/-12 V rail tolerances/local supply topology, current/inrush/thermal budgets, USB interactions, mounting and recovery access. No rack +5 V requirement is already accepted. | `panel`, `power` |
 
 The initial target is a stereo pair with shared controls and selection. Dual-mono operation may be
 considered as a later mode if it preserves the accepted interface and has a separate behavior and
@@ -66,7 +68,8 @@ calibration transfer remains part of the electrical contract.
 All seven pot/CV pairs use replacement: a patched CV owns the control while the pot is ignored.
 Removing the cable resumes the pot's **current** value with smoothing, including any movement
 made while patched. No pickup/soft-takeover or retained previous-pot value is used.
-Smoothing timing, electrical ranges and preset quantization still need their assigned specifications.
+Accepted response bounds and electrical ranges are in [ADR 0002](decisions/0002-electrical-interface-contract.md);
+component conditioning/calibration and discrete preset quantization remain downstream work.
 Startup selection follows that live source after settling; it does not give a stored/default slot
 priority. If A is active, B is loading and C becomes the latest stable selection, B cannot publish:
 retain A as committed and recoverable while C is prepared, allowing bounded dry during required
@@ -116,6 +119,9 @@ on its carrier, not on Seed3. Record the source revision and verify each reused 
 module's accepted UX, electrical ranges, and pin budget; the reference does not select our carrier
 or require its complete feature set. Product/docs and the linked Rev3 release were checked on
 2026-11-28.
+
+The [reference audit](seed3-reference-audit.md) records verified circuit values and transfer
+calculations used in #6. The dev kit is also a candidate [R&D carrier](hardware-compatibility.md).
 
 [Doepfer's A-100 technical details](https://www.doepfer.de/a100_man/a100t_e.htm)
 describe its rack power and differing audio/CV/trigger conventions, rather than one universal CV range.

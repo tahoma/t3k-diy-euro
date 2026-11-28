@@ -11,14 +11,14 @@ physical/logical contracts; [decisions](decisions/README.md) record accepted tec
 | --- | --- | --- |
 | Audio routing | `AudioCallback` reads the left input and writes the processed/bypass result to both outputs. One gate/EQ chain and one convolver are shared globally. | True left/right paths with separate NAM/EQ/convolver histories and a deliberate linked noise-gate envelope across currently processing channels. LEFT/MONO feeds both inputs only when RIGHT is unpatched. See [ADR 0001](decisions/0001-stereo-ux-contract.md). |
 | NAM resources | Two A2-Lite instances support two serial blocks in one mono chain. | A stereo profile needs measured instance/state/weight and memory-placement budgets; two complete dual-NAM chains would need four instances. |
-| Controls | Six ADC channels, A0–A5, feed gain/volume/EQ/gate mappings. Four digital inputs read the rotary selector. | Seven shared pot/CV pairs: patched CV replaces the pot; unpatch returns to the current pot with smoothing. Protected/calibrated interfaces and exact conditioning remain downstream work. |
+| Controls | Six ADC channels, A0–A5, feed gain/volume/EQ/gate mappings. Four digital inputs read the rotary selector. | Seven replacement pairs with bipolar EQ and unipolar other CV. Retained musical laws and 10/20 ms response targets are accepted in [ADR 0002](decisions/0002-electrical-interface-contract.md); protected/calibrated implementation remains downstream. |
 | Bypass | One footswitch toggles one `effect_active` state. Bypass still applies output volume and duplicates left input. | Two toggle/LED/gate paths. Patched high requests bypass; patched low requests processing; unplugging restores the current toggle. Dry bypass skips all parameter gain, including OUTPUT. Each LED is lit for processing and off for dry/fallback. |
 | Preset bank | Format v2 has a variable entry count, while the app builds four slots and the physical selector chooses four. | A finite catalog count `N`, capability/version negotiation, consumer bounds validation, and expanded app/CLI/sync behavior. |
 | Preset transport | QSPI bank at `0x90600000`; the current bootloader-writable region gives `0x1c0000` bytes (1.75 MiB). Serial directory output caps entries at 16. | Catalog/storage policy must fit the qualified flash layout or explicitly migrate it; remove unrelated UI/protocol caps deliberately. |
 | Preset loading | `SwitchToPreset` clears `model_loaded`, delays 3 ms, loads/prewarms, and reenables processing. | Retain the last committed/recoverable preset while preparing; permit bounded dry-through where exclusive work requires it. Latest stable request wins; stale candidates cannot publish. Failures retain/resume the last valid preset; if none is active, use dry fallback. Publication/lifetime and measured transition bounds remain downstream. |
 | Indication | Four preset LEDs plus one status LED. | Distinguish requested/preparing/active/failed states without reporting early activation. Display technology, exact presentation, and GPIO/power budget remain open. |
 | Connectivity | On-Seed USB-C is used for presets/firmware; no carrier SD interface exists. | Front USB extension/recovery and an optional front SD carrier interface. |
-| Power/mechanics | Pedal supply, enclosure, board, jacks, pots, and off-board wiring. | Rack power and stereo/CV carrier with a jointly designed panel, board stack, connectors, and grounding/protection. |
+| Power/mechanics | Pedal supply, enclosure, board, jacks, pots, and off-board wiring. | Rack +/-12 V without rack +5 V, local digital power, and a jointly designed panel/carrier. ADR 0002 sets 10 Vpp nominal/20 Vpp clean audio, loading, dry quality and +/-15 V input protection targets. |
 
 Current source entry points are [`t3k_pedal.cpp`](../../t3k_pedal.cpp),
 [`t3k_pedal.h`](../../t3k_pedal.h), [`eq3band.h`](../../eq3band.h),
@@ -35,6 +35,12 @@ Naively doubling those percentages is only a warning about feasibility, not a st
 
 The `dsp-feasibility` issue must produce a supported-profile matrix with worst-case callback cycles,
 actual clock/deadline, memory-region usage, audio/control/storage load, and transition behavior.
+Include the 16-step/s preset-sequencing R&D objective from ADR 0002: measure qualification,
+request-to-active time, temporary dry intervals, processed dwell and skipped steps under cold/warm
+and cache-hit/miss cases. Treat warm-state caching as an option to evaluate with explicit memory
+and state identity, rather than an assumed implementation or a guaranteed full-catalog switch rate.
+Keep 1 ms bypass capture/live command resolution responsive during that work; measure <=2 ms
+audible onset when the requested route is available, with preset-induced dry occupancy separate.
 Independent channel audio/model/filter/convolution state is mandatory even if channels use the same
 preset and share immutable weights. The accepted linked noise-gate detector/envelope is an explicit
 shared control; bypassed channels do not contribute and their dry audio remains ungated.
@@ -67,6 +73,13 @@ preset on failure, and skipping superseded requests. Publication uses a coherent
 if exclusive preparation/activation is needed, use bounded dry-through following the pedal's audible
 policy. Exact ownership/publication and transition conditioning/duration require measured design in
 #4/#27. The existing volatile flag and fixed delay are not a completed solution.
+
+[ADR 0002](decisions/0002-electrical-interface-contract.md) supplies accepted voltage families,
+musical transfer functions, parameter timing and gate/load/fault/quality targets. Implement these
+through a carrier-specific adapter and calibrated control model. The Seed3 Eurorack Dev Kit's
+[audited circuit blocks](seed3-reference-audit.md) and its R&D carrier profile can support these
+experiments; use the actual conditioned interfaces, mux/pin map and independently measured ADC/DAC
+calibration. Signal names and units are defined in [interfaces](interfaces.md); exact pins remain #5.
 
 Choose `N` together with CV resolution/noise, quantization stability, display capacity, storage space,
 load latency and supported stereo profiles. More SD capacity alone does not make more slots usable.

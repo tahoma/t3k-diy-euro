@@ -20,6 +20,14 @@
 - The six parameter controls and preset selector are shared across the stereo pair: seven shared
   potentiometer/CV pairs. A patched CV replaces its pot, which is ignored while patched. Unplugging
   returns to the pot's current value with smoothing, without pickup/soft-takeover or a retained latch.
+- Accepted issue #6 jack ranges are -5 to +5 V for BASS/MID/TREBLE, with 0 V flat, and 0 to +5 V
+  for INPUT/OUTPUT/GATE threshold/PRESET. Nominal stereo audio is 10 Vpp with a clean 20 Vpp design
+  target and matching fixed dry gain. Rack power is +/-12 V with locally generated digital power,
+  without a rack +5 V requirement. See [ADR 0002](docs/eurorack/decisions/0002-electrical-interface-contract.md)
+  for accepted specifications and downstream allocations; targets are not physical validation results.
+  Preserve 10/20 ms continuous-control settling and 1 ms bypass high/low capture during preset work.
+  Audible onset is <=2 ms when the requested route is available; keep live commands during dry fallback
+  and measure preset-induced dry time separately. Sixteen preset steps/s is an R&D objective requiring measurements.
 - Keep two audio inputs and two audio outputs as real left/right signal paths. LEFT/MONO feeds
   both separate DSP channels only when RIGHT is unpatched. RIGHT-only feeds silence to left and
   the right signal to right; both patched use their own signals, and neither patched feeds silence
@@ -30,8 +38,8 @@
   Unplugging restores the toggle's current physical position. A short pulse bypasses only while high;
   it does not latch. Follow the accepted table in [ADR 0001](docs/eurorack/decisions/0001-stereo-ux-contract.md).
 - Dry bypass skips INPUT GAIN, noise gate, EQ, NAM, IR and the OUTPUT pot/CV. Setting processed
-  OUTPUT to zero must not mute bypass. Analog transfer and fixed calibration/unity details remain
-  electrical specification work in [#6](https://github.com/tahoma/t3k-diy-pedal/issues/6).
+  OUTPUT to zero must not mute bypass. Follow ADR 0002's dry-gain/quality targets;
+  [#17](https://github.com/tahoma/t3k-diy-pedal/issues/17) implements and measures analog/converter calibration.
 - Follow the live preset pot/CV after startup settling. Until the first valid preset is ready, route
   dry; a later load failure keeps the last working preset and reports an error. The latest stable
   request wins: superseded loads cannot publish, and returning to the active preset cancels pending
@@ -50,9 +58,10 @@
 - Expose the Seed USB-C connection at the panel and account for firmware recovery access.
 - Front-accessible SD is optional and requires a carrier/socket interface; do not assume an on-Seed slot.
 - Power must follow the agreed Eurorack electrical interface and measured power budget.
-- CV ranges/polarities, knob mappings, numeric settling/transition bounds, display technology, and
-  storage capacity remain decisions to settle in the linked issues. Gate thresholds, hysteresis and
-  timing still require electrical specifications; accepted UX in ADR 0001 is not open.
+- Follow ADR 0002's retained musical transfer functions, gate LOW/HIGH bounds, loading, +/-15 V
+  input fault envelope and dry-audio quality targets. Component-dependent trip points, calibration,
+  power budgets, measured preset-handoff bounds, display and storage remain with their named owners.
+  Accepted UX in ADR 0001 and electrical targets in ADR 0002 are implementation contracts.
   Do not invent defaults silently.
 - Use the architecture/performance issue to decide supported stereo processing combinations.
 
