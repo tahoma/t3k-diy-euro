@@ -3,7 +3,7 @@
 Run commands from the repository root unless a block changes directory. Read the assigned issue's
 acceptance criteria and the [initial baseline](eurorack/baseline.md) before selecting checks.
 The [Eurorack interfaces](eurorack/interfaces.md) and accepted decisions define new hardware behavior;
-the original pedal README documents the inherited implementation.
+the [pedal README](../README-pedal.md) documents the inherited implementation.
 
 ## Prepare the checkout
 
@@ -16,7 +16,7 @@ git submodule status --recursive
 
 Keep the recorded submodule revisions unless the issue deliberately changes one. A complete
 `arm-none-eabi` toolchain needs C/C++ standard libraries as well as compiler binaries. See the
-[firmware prerequisites](../README.md#building-the-firmware). `dfu-util` and serial/USB access are
+[firmware prerequisites](../README-pedal.md#building-the-firmware). `dfu-util` and serial/USB access are
 needed for their corresponding flashing workflows, not for compiling a firmware image.
 
 ## Upstream baselines and syncs

@@ -83,7 +83,7 @@ This baseline did not exercise device flashing, physical electrical behavior, on
 or authenticated TONE3000, browser-audio, WebUSB, or Web Serial runtime flows. `dfu-util` was absent
 from the baseline machine, and the app publishable key was not configured.
 
-The upstream [README](../../README.md#performance) reports mono callback CPU usage near 42% for
+The upstream [README](../../README-pedal.md#performance) reports mono callback CPU usage near 42% for
 A2-Lite, 54% for A2-Lite plus cab IR, and 83% for two chained A2-Lite models at 48 frames/48 kHz.
 These are upstream reported measurements, not new on-device baseline measurements. They do not
 establish that corresponding stereo chains meet the deadline.
