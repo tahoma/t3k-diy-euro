@@ -69,7 +69,9 @@ qualified before its timing results can support the final Seed3 processing decis
   behavior, bounded control traffic and preset transitions. Record which physical controls and
   interfaces the fixture can actually test.
 - Keep final Seed3 carrier power, analog transfer/calibration, protection, noise, thermal,
-  front USB/recovery and optional SD acceptance pending until representative hardware is available.
+  mounted routine front-USB updates, service recovery and optional SD acceptance pending until
+  representative hardware is available. Forced recovery may use the Seed's BOOT/RESET controls
+  after module removal; see [ADR 0003](decisions/0003-front-usb-updates-and-service-recovery.md).
 
 ## References
 

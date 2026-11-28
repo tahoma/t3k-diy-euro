@@ -13,7 +13,7 @@ The current sources still implement the original pedal unless an implementation 
 | UX-02 | Shared preset selection | Replace the four-position rotary selector with one shared pot/CV pair, following the same replacement/current-pot-return behavior. There are seven shared pot/CV pairs in total; independent per-channel control sets are outside the initial scope. |
 | UX-03 | True stereo audio | Expose two inputs and two outputs with separate mutable EQ/NAM/convolver histories. LEFT/MONO feeds both separate DSP channels only when RIGHT is unpatched; selected input sources are [silence, R] for RIGHT-only, [L, R] for both patched, and [silence, silence] for neither patched. These describe input excitation, not forced zero outputs or cleared tails. Do not substitute duplicated processed output for two channels. |
 | UX-04 | Paired bypass control | Provide one maintained toggle, LED indication, and overriding gate input per audio channel. While patched, ignore the toggle: high requests BYPASS and low requests PROCESS. Unplugging restores the toggle's current physical position. See [ADR 0001](decisions/0001-stereo-ux-contract.md). |
-| UX-05 | Front USB and recovery | Extend the on-Seed USB-C connection to the front panel for preset access. Firmware update/recovery must not require disassembling the rack. |
+| UX-05 | Front USB updates and service recovery | Extend the on-Seed USB-C connection for routine preset uploads and software-triggered firmware updates while the application responds, without removing the module. Forced recovery may require removal to reach the Seed's BOOT/RESET controls. No dedicated front REC control or push pot is required. See [ADR 0003](decisions/0003-front-usb-updates-and-service-recovery.md). |
 | UX-06 | Numeric preset indication | Replace the four preset LEDs with an indication suitable for the larger preset range. The proposed multi-digit segment display is a candidate, not a selected part or interface. |
 | UX-07 | Larger preset library | Support more than the pedal's four user-selectable slots, with a finite supported count `N` justified by selection stability, indication, storage, and processing profiles. |
 | UX-08 | Optional front SD | Investigate a front-accessible SD loading path. This requires a new carrier/socket interface; the Seed3's controller capability is not an existing on-Seed socket. The core module must have a defined USB/QSPI path without optional SD. |
@@ -33,6 +33,11 @@ and two bypass gate jacks, plus two bypass toggles/LEDs, preset indication, and 
 That is thirteen signal-input/output jacks before optional SD and recovery hardware. Panel width,
 depth, hand/patch access, board stack, and connector placement are not yet selected. The user's
 preferred width target is 4-6 HP, with an 8 HP fallback to investigate before proposing a wider module.
+
+Routine preset-bank upload is maintenance: the current implementation resets into the Daisy
+bootloader, writes the separate bank region and reboots, interrupting audio. This is distinct from
+live PRESET pot/CV selection among installed presets. Forced recovery is a service operation and
+may use the Seed's controls after module removal; a PRESET push function remains optional.
 
 ## Decisions to settle
 

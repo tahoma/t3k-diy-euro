@@ -224,7 +224,7 @@
     {
       "key": "usb-front",
       "number": 21,
-      "title": "Expose the Seed3 programming USB-C port and recovery controls at the panel",
+      "title": "Expose front USB-C for routine updates and document service recovery",
       "url": "https://github.com/tahoma/t3k-diy-euro/issues/21",
       "area": "hardware",
       "optional": false,
