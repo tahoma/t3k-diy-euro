@@ -18,15 +18,42 @@
 ## Preserve the agreed UX
 
 - The six parameter controls and preset selector are shared across the stereo pair: seven shared
-  potentiometer/CV pairs. A CV connection must support overriding its corresponding pot.
-- Keep two audio inputs and two audio outputs as real left/right signal paths. Do not silently sum,
-  downmix, duplicate one input, or remove channel independence to make a CPU budget pass.
-- Keep two bypass control paths, each with a toggle, status indication, and overriding trigger input.
+  potentiometer/CV pairs. A patched CV replaces its pot, which is ignored while patched. Unplugging
+  returns to the pot's current value with smoothing, without pickup/soft-takeover or a retained latch.
+- Keep two audio inputs and two audio outputs as real left/right signal paths. LEFT/MONO feeds
+  both separate DSP channels only when RIGHT is unpatched. RIGHT-only feeds silence to left and
+  the right signal to right; both patched use their own signals, and neither patched feeds silence
+  to both. These are input sources, not requirements to zero outputs or clear processing tails.
+  Do not downmix or duplicate one processed output as a CPU-budget shortcut.
+- Keep two bypass control paths, each with a maintained toggle, status indication, and overriding
+  gate input. Patched high requests BYPASS; patched low requests PROCESS, regardless of the toggle.
+  Unplugging restores the toggle's current physical position. A short pulse bypasses only while high;
+  it does not latch. Follow the accepted table in [ADR 0001](docs/eurorack/decisions/0001-stereo-ux-contract.md).
+- Dry bypass skips INPUT GAIN, noise gate, EQ, NAM, IR and the OUTPUT pot/CV. Setting processed
+  OUTPUT to zero must not mute bypass. Analog transfer and fixed calibration/unity details remain
+  electrical specification work in [#6](https://github.com/tahoma/t3k-diy-pedal/issues/6).
+- Follow the live preset pot/CV after startup settling. Until the first valid preset is ready, route
+  dry; a later load failure keeps the last working preset and reports an error. The latest stable
+  request wins: superseded loads cannot publish, and returning to the active preset cancels pending
+  work without unnecessary reload. Publish the shared preset coherently to both channels while
+  retaining each channel's bypass commands.
+- A bypass LED is lit while its channel is processing and off while dry/bypassed, including the
+  initial fallback; processing silence does not extinguish it. Use a linked noise-gate decision/
+  gain envelope across currently processing channels; exclude bypassed channels from the detector
+  and leave their dry audio ungated.
+- Keep the active preset committed and recoverable while preparing; prefer continuing its processing
+  where safe. Required exclusive preparation or activation may use bounded temporary dry routing
+  rather than intentional silence, then publish the latest candidate or restore the prior preset
+  on failure. This does not assume memory for two engines. Safe synchronization and measured bounds
+  belong to [#27](https://github.com/tahoma/t3k-diy-pedal/issues/27); the pedal's fixed delay is not a
+  synchronization contract. Apply the parameter-independent dry path and latest-request/failure rules.
 - Expose the Seed USB-C connection at the panel and account for firmware recovery access.
 - Front-accessible SD is optional and requires a carrier/socket interface; do not assume an on-Seed slot.
 - Power must follow the agreed Eurorack electrical interface and measured power budget.
-- CV ranges/polarities, knob mappings, trigger-versus-gate semantics, bypass priority, display technology,
-  and storage capacity remain decisions to settle in the linked issues. Do not invent defaults silently.
+- CV ranges/polarities, knob mappings, numeric settling/transition bounds, display technology, and
+  storage capacity remain decisions to settle in the linked issues. Gate thresholds, hysteresis and
+  timing still require electrical specifications; accepted UX in ADR 0001 is not open.
+  Do not invent defaults silently.
 - Use the architecture/performance issue to decide supported stereo processing combinations.
 
 ## Repository and ownership
@@ -48,12 +75,16 @@
   and control priority; update schematic/net names and firmware mappings together when they change.
 - Always distinguish physical Seed header numbers, logical Daisy `seed::D*` pins, analog `seed::A*`
   pins, and ADC array indices. `DaisySeed::GetPin()` takes a logical pin, not a header position.
-- Raw rack CV/trigger voltages must go through the approved protected/scaled interface before
+- Raw rack CV/gate voltages must go through the approved protected/scaled interface before
   reaching Seed ADC/GPIO. Check normal, overrange, unplugged, and unpowered behavior.
+- A patched low gate is an external PROCESS command, not evidence of an unplugged jack. Implement
+  bypass source priority through the approved interface; do not infer cable presence from voltage.
 - Recalculate input/output calibration from the new analog path. Keep volts, normalized control
   values, dBu, dBFS, and linear gain explicit; the pedal's calibration constants are not Eurorack facts.
-- Treat audio state as owned data: independent mutable gate/EQ/NAM/convolver state per channel,
-  and only demonstrably immutable resources shared between channels.
+- Treat audio state as owned data: independent mutable EQ/NAM/convolver histories per channel,
+  with demonstrably immutable model resources shareable. The accepted linked noise-gate detector/
+  gain control is an explicit shared-control exception, operating only on currently processing
+  channels; it does not permit sharing the remaining mutable DSP histories.
 - Keep storage I/O, allocation, filesystem parsing, USB work, display refresh, and blocking logging
   outside the audio callback. Define safe state publication and lifetime across callback/control code.
 - Test worst-case CPU/RAM usage, preset transitions, and sustained control traffic for each supported
