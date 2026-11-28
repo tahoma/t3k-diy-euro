@@ -1,9 +1,10 @@
 # Electrical and logical interfaces
 
 The accepted product inventory is in [requirements](requirements.md). This document separates accepted
-electrical/behavior targets, verified pedal assignments and **unassigned future pins/resources**. `TBD` means the corresponding decision issue
-must provide a value and evidence before dependent design work treats it as fixed. Pin/resource
-allocation is not complete; no peripheral group below is reserved merely by appearing in this document.
+electrical/behavior targets and ADR reservations, verified pedal assignments, and the **proposed #5
+resource allocation** below. `TBD` remains a downstream engineering choice; the proposed map is not
+a firmware/netlist implementation or a claim of physical validation. Only explicitly accepted
+records establish a frozen contract.
 
 ## Accepted electrical design targets
 
@@ -217,6 +218,87 @@ exceeding that direct-input pool and needing an explicitly budgeted alternative.
 comparison, not adoption of a particular switched-jack, multiplexer, or detector circuit.
 See [Seed3 specifications](https://docs.daisy.audio/hardware/Seed3/) and the `pin-budget` workstream.
 
+## Proposed Seed3 resource allocation
+
+[#5](https://github.com/tahoma/t3k-diy-euro/issues/5)'s checked proposal preserves all six pedal ADC
+pins and their array order, D23 for left bypass, and D28 for left FX/status. It adds PRESET on
+A6/D21/index6, reuses D27 for right FX, and retires the rotary/preset-indicator roles. See
+[ADR 0005](decisions/0005-seed3-resource-allocation.md) for architecture, timing/DMA and population
+limits, and [source evidence](pinout-evidence.md) for the official reference diagram, native carrier
+cross-check and original pedal schematic. Exact bare-module schematic evidence remains unavailable;
+#5 remains open and the proposed allocation is not frozen.
+
+[resource-allocation.json](resource-allocation.json) is the machine-readable table below. Run
+`python3 tools/check_eurorack_resources.py --check` from the repository root to check its pinned-source
+consistency and this rendered table. `required` is a proposed v1 role; `reserved` holds a pad for an
+optional/future feature without asserting a populated circuit. Status here is not GitHub workflow.
+
+<!-- RESOURCE_ALLOCATION_START -->
+| Header | Daisy | MCU | ADC alias / array index | Original pedal | Eurorack allocation | Status | IRQ |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | D0 | PB12 | — | Unassigned | INPUT GAIN CV presence (`CV_INPUT_GAIN_PRESENT`) | reserved | — |
+| 2 | D1 | PC11 | — | ROTARY_1 (/ROTARY4) | Optional SDMMC1 D3 (`SDMMC_D3`) | reserved | — |
+| 3 | D2 | PC10 | — | ROTARY_2 (/ROTARY3) | Optional SDMMC1 D2 (`SDMMC_D2`) | reserved | — |
+| 4 | D3 | PC9 | — | ROTARY_3 (/ROTARY2) | Optional SDMMC1 D1 (`SDMMC_D1`) | reserved | — |
+| 5 | D4 | PC8 | — | ROTARY_4 (/ROTARY1) | Optional SDMMC1 D0 (`SDMMC_D0`) | reserved | — |
+| 6 | D5 | PD2 | — | Unassigned | Optional SDMMC1 CMD (`SDMMC_CMD`) | reserved | — |
+| 7 | D6 | PC12 | — | Unassigned | Optional SDMMC1 CK (`SDMMC_CK`) | reserved | — |
+| 8 | D7 | PG10 | — | Unassigned | OUTPUT CV presence (`CV_OUTPUT_PRESENT`) | reserved | — |
+| 9 | D8 | PG11 | — | Unassigned | BASS CV presence (`CV_BASS_PRESENT`) | reserved | — |
+| 10 | D9 | PB4 | — | Unassigned | MID CV presence (`CV_MID_PRESENT`) | reserved | — |
+| 11 | D10 | PB5 | — | Unassigned | TREBLE CV presence (`CV_TREBLE_PRESENT`) | reserved | — |
+| 12 | D11 | PB8 | — | Unassigned | Display I2C1 clock (`DISPLAY_SCL`) | required | — |
+| 13 | D12 | PB9 | — | Unassigned | Display I2C1 data (`DISPLAY_SDA`) | required | — |
+| 14 | D13 | PB6 | — | Unassigned | NOISE GATE CV presence (`CV_NOISE_GATE_PRESENT`) | reserved | — |
+| 15 | D14 | PB7 | — | Unassigned | Future USART1 receive (`MIDI_RX_EXP`) | reserved | — |
+| 22 | D15 | PC0 | A0 / 0 | INPUT_GAIN (/INPUT_VOL) | INPUT GAIN pot/CV selected value (`CONTROL_INPUT_GAIN_ADC`) | required | — |
+| 23 | D16 | PA3 | A1 / 1 | OUTPUT_VOLUME (/OUTPUT_VOL) | OUTPUT pot/CV selected value (`CONTROL_OUTPUT_ADC`) | required | — |
+| 24 | D17 | PB1 | A2 / 2 | BASS (/BASS) | BASS pot/CV selected value (`CONTROL_BASS_ADC`) | required | — |
+| 25 | D18 | PA7 | A3 / 3 | MID (/MID) | MID pot/CV selected value (`CONTROL_MID_ADC`) | required | — |
+| 26 | D19 | PA6 | A4 / 4 | TREBLE (/TREBLE) | TREBLE pot/CV selected value (`CONTROL_TREBLE_ADC`) | required | — |
+| 27 | D20 | PC1 | A5 / 5 | NOISE_GATE_THRESHOLD (/NOISE_GATE) | NOISE GATE pot/CV selected value (`CONTROL_NOISE_GATE_ADC`) | required | — |
+| 28 | D21 | PC4 | A6 / 6 | Unassigned | PRESET pot/CV selected value (`CONTROL_PRESET_ADC`) | required | — |
+| 29 | D22 | PA5 | — | Unassigned | PRESET CV presence (`CV_PRESET_PRESENT`) | reserved | — |
+| 30 | D23 | PA4 | — | FOOTSWITCH (/FTSW) | Left effective toggle/gate command (`BYPASS_EFFECTIVE_L`) | required | EXTI4 |
+| 31 | D24 | PA1 | — | LED_PRESET_1 (/LED1) | Right effective toggle/gate command (`BYPASS_EFFECTIVE_R`) | required | EXTI1 |
+| 32 | D25 | PA0 | — | LED_PRESET_2 (/LED2) | Optional SD socket card detect (`SD_CARD_DETECT`) | reserved | — |
+| 33 | D26 | PD11 | — | LED_PRESET_3 (/LED3) | Spare GPIO (`unassigned`) | spare | — |
+| 34 | D27 | PG9 | — | LED_PRESET_4 (/LED4) | Right FX processing indicator (`PROCESS_LED_R`) | required | — |
+| 35 | D28 | PA2 | — | LED_STATUS (/LED5) | Left FX processing indicator (`PROCESS_LED_L`) | required | — |
+| 36 | D29 | PB14 | — | Unassigned | Left bypass-gate presence (`BYPASS_GATE_PRESENT_L`) | reserved | — |
+| 37 | D30 | PB15 | — | Unassigned | Right bypass-gate presence (`BYPASS_GATE_PRESENT_R`) | reserved | — |
+
+| Header | Fixed connection | Function | Direction |
+| --- | --- | --- | --- |
+| 16 | `SEED_AUDIO_IN_L` | Dedicated codec input L | analog_in |
+| 17 | `SEED_AUDIO_IN_R` | Dedicated codec input R | analog_in |
+| 18 | `SEED_AUDIO_OUT_L` | Dedicated codec output L | analog_out |
+| 19 | `SEED_AUDIO_OUT_R` | Dedicated codec output R | analog_out |
+| 20 | `AGND` | Analog ground | ground |
+| 21 | `SEED_3V3A` | Seed analog 3.3 V output | power_out |
+| 38 | `SEED_3V3D` | Seed digital 3.3 V output | power_out |
+| 39 | `SEED_VIN` | Seed power input | power_in |
+| 40 | `DGND` | Digital ground | ground |
+<!-- RESOURCE_ALLOCATION_END -->
+
+The table's analog alias/index columns describe active control ADC assignments, not every alternate
+function. A7–A11 pads are assigned digitally, leaving **no spare ADC input pads**; D26 is the one
+unallocated GPIO and is not ADC-capable. A GPIO has one chosen role at a time: I2C, SPI, USB, SAI2,
+DAC and ADC capability labels in the vendor diagram cannot all be enabled together.
+
+The proposed internal boundaries are `CONTROL_*_ADC` (one selected/conditioned source per control,
+protected ADC-domain voltage), `CV_*_PRESENT` and `BYPASS_GATE_PRESENT_*` (qualified boolean presence,
+raw polarity/circuit pending #15/#18), and `BYPASS_EFFECTIVE_*` (qualified current toggle-or-gate
+request). Existing `PROCESS_LED_*` electrical names remain; the faceplate legend is **FX**.
+A normal contact selects the signal but does not by itself establish independent cable detection.
+Unpopulated presence flags must be biased inactive/ignored, and cannot support future MIDI priority
+or an indication claiming a patched cable. Normalled v1 source replacement must work without them.
+
+Do not apply mechanical-switch debounce to effective gate inputs. Use upstream toggle-only hardware
+debounce or separately proven presence classification. D29/D30 are proposed presence inputs, so
+initializing external USB conflicts; onboard USB uses separate PA11/PA12. D26 is not an adopted
+PRESET push control, and BOOT/RESET are not on the 40-pin header.
+
 ## Peripheral and physical resource ledger
 
 | Interface | Verified starting point | Required decision / future assignment |
@@ -231,11 +313,15 @@ See [Seed3 specifications](https://docs.daisy.audio/hardware/Seed3/) and the `pi
 | Rack power | New carrier uses rack +/-12 V with a locally generated digital supply; rack +5 V is not required. | Connector/polarity, regulation/protection/current/inrush/heat and USB interaction: TBD. |
 | Panel | Seven shared pots, thirteen signal jacks, two toggles/LEDs, indication and USB; SD optional. | HP, depth, component/plug clearance, stack, mounting and cable paths: TBD. Forced recovery may require removal; a front recovery control is not part of the required inventory. |
 
-**Source discrepancy to resolve:** in Seed3 datasheet v2.1.0 printed page 33, the SDMMC trace-length
-table reverses the DATA0–DATA3 physical-pin associations relative to Figure 5.1 on that same page.
-Figure 5.1 and pinned [`sdmmc.h`](https://github.com/electro-smith/libDaisy/blob/08087203debc646d3710ec8caa35bac6cf20ab5e/src/per/sdmmc.h) agree on PC8/9/10/11 as
-DATA0/1/2/3 (logical D4/3/2/1, physical 5/4/3/2). Do not copy the conflicting table into a netlist;
-check the actual Seed3 schematic/pinout and record the resolved mapping and trace-length evidence.
+**Published SD header ordering resolved; module routing evidence remains open.** DAT0/1/2/3 are
+PC8/9/10/11 = D4/3/2/1 = physical5/4/3/2; CMD is PD2/D5/physical6 and CLK is PC12/D6/physical7.
+The datasheet pinout, official CSV/diagram, pinned BSP and native Dev Kit Rev3 carrier connectivity
+agree. The p33 trace-length table reverses the data names, and Figure5.1 mislabels contact21 as
+digital3.3V: **21 is analog3V3A, 38 is digital3V3D**. Official CSV contact40's PG3 label is also
+wrong: **40 is DGND**. The [evidence note](pinout-evidence.md) records source hashes, netlist checks
+and limitations. No bare-module schematic/layout was inspected; do not reuse its disputed per-DAT
+length/via values until manufacturer/layout evidence resolves them. #22/#39 retain wiring and
+signal-integrity qualification. A reserved bus does not establish an SD socket or qualified clock.
 
 ## Internal UART expansion connection
 

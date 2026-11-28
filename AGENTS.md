@@ -122,6 +122,12 @@
 
 ## Hardware and firmware contracts
 
+- Consult the proposed [resource map](docs/eurorack/interfaces.md#proposed-seed3-resource-allocation)
+  and [ADR 0005](docs/eurorack/decisions/0005-seed3-resource-allocation.md) during #5 review. Keep its
+  proposed status and missing bare-module evidence visible; do not treat the table as implemented
+  firmware or a frozen netlist. Run `python3 tools/check_eurorack_resources.py --self-test --check`
+  after changing the machine map, and regenerate its marked table with the checker's `--table` output.
+
 - Keep the interface document authoritative for pin allocation, signal units/ranges, jack normaling,
   and control priority; update schematic/net names and firmware mappings together when they change.
 - Always distinguish physical Seed header numbers, logical Daisy `seed::D*` pins, analog `seed::A*`
