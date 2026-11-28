@@ -76,6 +76,18 @@
   **description as part of the same task**. A native sub-issue relationship does not replace that
   description entry. Keep `docs/eurorack/roadmap.md` and `docs/eurorack/issues.json` synchronized,
   and add the appropriate native sub-issue and blocked-by relationships as well.
+- Use the issue's native GitHub **status** as the workflow source of truth: Backlog, Todo,
+  In progress, In review, Done, Not planned or Duplicate. Read the native `status` field; open/closed
+  state alone does not distinguish these values. Use In progress when work starts, In review when
+  its PR is ready for review, and Done only when its acceptance criteria are satisfied and the issue
+  is closed as completed. Todo means deliberately queued; dependencies alone do not select work.
+- Immediately mirror native status changes in the Status columns of roadmap issue #1's description
+  and `docs/eurorack/roadmap.md`, as part of the same task. Check and refresh the affected rows at
+  issue creation, work start, PR opening/readiness, handoff, completion/merge, reopening, deferral
+  or duplicate disposition, including GitHub's automatic status changes. Preserve concurrent edits,
+  distinguish Not planned from Done, and identify the original issue when marking Duplicate.
+  Linked status text is a snapshot, not a live Markdown field. Follow the commands and fallback
+  rules in the roadmap's status-maintenance section; verify status writes by reading them back.
 - Work in the personal fork, `tahoma/t3k-diy-pedal`; `origin` is the fork and `upstream` preserves
   `tone-3000/t3k-diy-pedal`. Use the repository's `tahoma/` branch prefix for new branches.
 - Check branch, HEAD, staged/unstaged state, and relevant files before changing or reusing work.
