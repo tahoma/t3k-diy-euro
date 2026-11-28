@@ -56,8 +56,9 @@ An encoder changes the interface contract:
   turning while CV is patched, unplug return, persistence and optional push/confirmation need a
   recorded decision replacing the relevant parts of [ADR 0001](decisions/0001-stereo-ux-contract.md).
 - PRESET CV still needs A6/D21. A normal quadrature encoder adds two digital inputs, plus a third
-  for an optional push. All 31 header pads are held in the proposed resource map. An allocation
-  change or a bus-connected encoder/GPIO interface is needed; a shared I2C bus also needs budget review.
+  for an optional push. [SD deferral](decisions/0006-defer-sd-expansion.md) releases seven header pads,
+  so direct inputs are now possible through an explicit allocation. A bus-connected interface is
+  another option; a shared I2C bus also needs budget review.
 - CV replacement through firmware needs qualified insertion detection or another reviewed source
   selection scheme. Reserved D26/PRESET-presence is not yet implemented or qualified, and valid 0 V
   must retain CV ownership. A plain normalled jack cannot turn encoder events into an analog pot voltage.
@@ -121,7 +122,76 @@ alignment or update staging reserves can lower these counts. Shared stereo proce
 double stored blobs when the same immutable model/IR assets serve both channels; independent DSP
 histories and supported runtime profiles remain mandatory.
 
+## Capacity guarantees and a 64-slot target
+
+The 75-example result is **not a guaranteed worst-case slot count**. V2 packs variable-size blobs;
+only the directory entry is fixed at 64 bytes. The IR cap is fixed at 4,096 float32 taps (16,384
+bytes), and the A2-Lite engine fixes weights at 1,871 float32 values (7,484 bytes). The container also
+has configuration/metadata and may include padding. Neither the reader nor the bank format enforces
+7,980 bytes as its maximum file size.
+
+The reader's declared total-size field is `u32` (a format-level ceiling of 4 GiB minus one byte,
+not a useful device budget). The current browser writer caps configuration at 65,535 bytes, so its
+serialization envelope for 1,871 weights reaches `align4(32 + 48 + 4 + 65535) + 7484 = 73,104` bytes.
+Synthetic input can reach that boundary; that does not establish a trained-model size distribution.
+Direct `.namb` inputs may have larger padding than the browser emits. The
+[container-size audit](model-container-size-audit.md) separates those bounds from a bounded public pilot.
+
+| Scenario with full 4,096-tap IR | Total bank bytes | Bytes remaining in 1.75 MiB |
+| --- | ---: | ---: |
+| 75 × example 7,980-byte NAM | 1,832,164 | 2,844 |
+| 75 × 8,016-byte NAM | 1,834,864 | 144 |
+| 75 × 8,192-byte NAM | 1,848,064 | -13,056 |
+| 74 × 8,192-byte NAM | 1,823,424 | 11,584 |
+| 64 × 8,192-byte NAM | 1,577,024 | 257,984 |
+
+8,016 bytes is the largest four-byte-aligned per-model cap that would guarantee 75 full-IR examples
+in the inherited bank. A hypothetical 8 KiB canonical container cap would support 74, while a
+64-slot target leaves about 252 KiB. **No new container cap is accepted by these calculations.**
+#7/#25/#26/#32 must agree explicit model/IR/bank byte limits and canonicalization/rejection behavior
+before promising a fixed fully populated count. Validate total bank bytes as well as individual blobs.
+Supporting 75 logical entries that fit is technically possible, but it gives no guarantee of 75 full
+payloads and makes selection targets narrower. 64 is a reasonable design target to qualify, not an
+intrinsic firmware index limit.
+
+Unused capacity within the preset bank is not automatically available for firmware growth. The bank
+start and firmware/update layout are separate contracts; the current linker memory region must also
+be bounded against the bank boundary. Any space transfer requires an explicit layout/erase/update
+review, rather than counting the same bytes as both preset and firmware headroom.
+
+For two-block chains with a model cap `M` and IR cap `I`, the largest payload is
+`M + max(M, I)` before directory/alignment overhead. NAM+IR is the storage worst case only when
+`M <= I`; two large NAM containers can otherwise be larger. Under a hypothetical 8 KiB model cap
+and the current 16 KiB IR cap, NAM+IR is the larger supported chain. DSP cost remains a separate
+question; two NAMs are computationally heavier in the inherited mono measurements.
+
+## Expanding the browser and firmware beyond four
+
+This is bounded cross-layer work, rather than a new bank format or USB transport merely for 64 slots.
+The existing V2 builder accepts variable entry counts and the DFU writer operates on byte ranges.
+The current firmware holds only its active processing chain; a 64-slot catalog does not allocate
+64 NAM engines, and the browser also previews only the selected preset.
+
+| Owner | Required work |
+| --- | --- |
+| #7 / #25 | Define and enforce catalog/payload/region limits, stable slots, valid profiles and capability negotiation. Reject invalid indices instead of silently loading slot zero. |
+| #28 / #30 | Replace four-position selection/LED assumptions, qualify pot or encoder behavior and display requested versus active identity. A 64-slot pot is possible but needs ergonomic proof; an encoder is a strong candidate for direct access. |
+| #31 | Replace the firmware's 16-row directory truncation with validated complete reporting and device capabilities. Bound work and errors rather than dropping the safety cap without replacement. |
+| #32 | Keep the four-slot pedal UI; add a module picker, variant/catalog-aware versioned persistence and migration. Validate directory version/count/indices/completeness instead of truncating to four. |
+| #26 / #32 | Apply the same limits in Python/browser packing; bound/cancel/cache asset preparation and show progress for larger banks. |
+
+`NUM_PRESETS = 4` controls creation, restore and sync, but the illustrated pedal selector separately
+hardcodes four angles. Changing the constant alone is insufficient and would break legacy pedal
+interaction/state. Most chain/detail/preview components already work with a selected array index and
+can be reused. Existing sync ignores declared count/version/slot indices; incomplete directories
+must not silently overwrite a larger browser catalog. At 64 dual-NAM slots, preparation can involve
+128 assets and hundreds of metadata requests; concurrency/progress/caching deserve explicit design.
+
 ## SD capacity and loading limits
+
+[ADR 0006](decisions/0006-defer-sd-expansion.md) defers SD beyond v1 and releases its GPIO/inter-board
+reservations. The following estimates remain future-reference evidence, not a current socket or
+backend commitment. V1 preset-bank exchange uses front USB/QSPI.
 
 One GiB is 1,073,741,824 bytes. The table estimates packed binary payload capacity before filesystem
 metadata, allocation losses and reserved free space. It is not a qualified SD library/selector limit.

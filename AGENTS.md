@@ -70,7 +70,10 @@
   actual carrier. The connector is DNP by default. This internal logic header is not a raw MIDI
   or rack input; future isolation/protection and control behavior are separate work in #56.
   Do not initialize the pinned TX_RX MIDI default or replace USB CDC as an incidental change.
-- Front-accessible SD is optional and requires a carrier/socket interface; do not assume an on-Seed slot.
+- Follow [ADR 0006](docs/eurorack/decisions/0006-defer-sd-expansion.md): SD is deferred beyond v1.
+  Release D1–D6 and D25 plus SD inter-board contacts/routes; omit the socket, panel opening, card
+  keepouts, media-power allowance and backend. These seven pads are spare, not an encoder assignment.
+  Later SD work follows #40 through #22/#33 and may require a processor-board/connector revision.
 - Power must follow the agreed Eurorack electrical interface and measured power budget.
 - The user prefers a tight 4-6 HP panel, with an 8 HP fallback to investigate. Use the evolving
   [front-panel sketch](docs/eurorack/front-panel-sketch.md) to discuss layout early and update it as

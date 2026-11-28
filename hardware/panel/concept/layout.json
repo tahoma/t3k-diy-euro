@@ -31,8 +31,8 @@
     "Mount slots and 6 mm rail bands are illustrative reservations; validate exact rail, screw and washer geometry.",
     "Rear shapes are conservative 2D projections. Same-plane overlap is a warning, not a proven 3D clash or permission to ignore it.",
     "Access assumptions are a 16 mm knob/finger envelope and 12 mm patch-plug envelope. These are not ergonomic validation.",
-    "USB/SD cable projections are placeholders. Depth, board stack, wire bend radius and Seed3 placement are unverified.",
-    "Jack rear offsets rotate with the placement. Optional SD conflicts are reported separately from required inventory.",
+    "USB cable projections are placeholders. Depth, board stack, wire bend radius and Seed3 placement are unverified.",
+    "Jack rear offsets rotate with the placement. SD is deferred under ADR 0006; v1 has no socket, cutout or card keepout.",
     "Panel labels are provisional small type. Print at 1:1 and review readability and access with patch cables in #20.",
     "Green LED lens glyphs identify processing indications; their color is not a simulated runtime state.",
     "No pin allocation, control-count reduction, final display digit count or manufactured panel size is adopted here."
@@ -182,29 +182,6 @@
         "width_mm": 16,
         "height_mm": 26,
         "dy_mm": 9
-      }
-    },
-    "sd": {
-      "front": {
-        "shape": "rect",
-        "width_mm": 12,
-        "height_mm": 2
-      },
-      "rear": {
-        "shape": "rect",
-        "width_mm": 15,
-        "height_mm": 16
-      },
-      "access": {
-        "shape": "rect",
-        "width_mm": 18,
-        "height_mm": 12
-      },
-      "cable": {
-        "shape": "rect",
-        "width_mm": 18,
-        "height_mm": 24,
-        "dy_mm": 8
       }
     },
     "recovery": {
@@ -381,12 +358,6 @@
       "label": "USB-C"
     },
     {
-      "id": "sd",
-      "kind": "sd",
-      "label": "SD",
-      "optional": true
-    },
-    {
       "id": "recovery",
       "kind": "recovery",
       "label": "REC",
@@ -463,11 +434,6 @@
           "label_x_mm": 18.0,
           "label_size_mm": 1.05,
           "label_rotation_deg": 90
-        },
-        {
-          "id": "sd",
-          "x_mm": 10.01,
-          "y_mm": 19
         },
         {
           "id": "recovery",
@@ -690,11 +656,6 @@
           "label_rotation_deg": 90
         },
         {
-          "id": "sd",
-          "x_mm": 15.09,
-          "y_mm": 19
-        },
-        {
           "id": "recovery",
           "x_mm": 15.09,
           "y_mm": 64,
@@ -833,7 +794,7 @@
         "Vertical USB-C uses spare upper-grid cell.",
         "Jack rear rows touch: zero clearance at 10.5 mm.",
         "LED/recovery rear projections need redesign.",
-        "SD rear/cable reservations remain conflicted.",
+        "SD omitted from v1 under ADR 0006.",
         "L/R green LEDs are processing indications."
       ],
       "annotations": [
@@ -924,11 +885,6 @@
           "x_mm": 32,
           "y_mm": 14,
           "label_y_mm": 19.4
-        },
-        {
-          "id": "sd",
-          "x_mm": 20.17,
-          "y_mm": 23
         },
         {
           "id": "cv_drive",
@@ -1054,7 +1010,7 @@
         "Three-column pot grid preserves 12 mm washers.",
         "Matching labels link each pot to its CV jack.",
         "Central L/R processing LEDs clear rear bodies.",
-        "Optional SD and USB cable need rerouting.",
+        "USB cable routing still needs review.",
         "Finger/plug overlap is a crowding warning.",
         "No verified Seed3/PCB stack or final depth."
       ],

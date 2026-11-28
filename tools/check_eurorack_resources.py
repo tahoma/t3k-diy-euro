@@ -18,8 +18,9 @@ FIXED = {16: ('SEED_AUDIO_IN_L', 'analog_in'), 17: ('SEED_AUDIO_IN_R', 'analog_i
          20: ('AGND', 'ground'), 21: ('SEED_3V3A', 'power_out'),
          38: ('SEED_3V3D', 'power_out'), 39: ('SEED_VIN', 'power_in'), 40: ('DGND', 'ground')}
 ROLES = {'adc_control': 7, 'cv_presence': 7, 'bypass_presence': 2,
-         'bypass_effective': 2, 'fx_led': 2, 'display_i2c': 2, 'sdmmc': 6,
-         'sd_detect': 1, 'midi_rx': 1, 'adc_frontend_id': 1}
+         'bypass_effective': 2, 'fx_led': 2, 'display_i2c': 2,
+         'midi_rx': 1, 'adc_frontend_id': 1, 'spare': 7}
+SPARES = {'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D25'}
 PRESENCE = {'CV_INPUT_GAIN_PRESENT': 'D0', 'CV_OUTPUT_PRESENT': 'D7',
             'CV_BASS_PRESENT': 'D8', 'CV_MID_PRESENT': 'D9', 'CV_TREBLE_PRESENT': 'D10',
             'CV_NOISE_GATE_PRESENT': 'D13', 'CV_PRESET_PRESENT': 'D26',
@@ -40,6 +41,7 @@ def source_contract(pedal_revision):
     adc = {f'P{p}{n}' for p, n in re.findall(
         r'constexpr Pin PIN_CHN_\d+\s*= Pin\(PORT([A-Z]), (\d+)\)',
         (src / 'per/adc.cpp').read_text())}
+    # Historical SDK audit only; SD has no active/reserved v1 pin allocation.
     sd = {f'SDMMC_{name}': pin for pin, name in re.findall(
         r'\*\s+(P[A-Z]\d+)\s+- SDMMC1 (\w+)', (src / 'per/sdmmc.h').read_text())}
     sd_impl = {f'SDMMC_{name}': pin for pin, name in re.findall(
@@ -77,7 +79,7 @@ def source_contract(pedal_revision):
 
 
 def validate(data, source):
-    pins, analog, adc, sd, i2c, rx, pedal, revision, controls = source
+    pins, analog, adc, _sd_reference, i2c, rx, pedal, revision, controls = source
     need(data['schema_version'] == 1, 'Unsupported resource schema')
     need(data['evidence']['libdaisy_commit'] == revision, 'Pinned SDK revision changed')
     need(isinstance(data['evidence']['module_native_schematic_available'], bool),
@@ -94,10 +96,15 @@ def validate(data, source):
     need(not any('TX' in (r['net'] or '') or r['role'] == 'midi_tx' for r in rows),
          'MIDI TX is not reserved by ADR0004')
     need(collections.Counter(r['role'] for r in rows) == ROLES, 'Unexpected role/count budget')
-    need(collections.Counter(r['status'] for r in rows) == {'required': 14, 'reserved': 17},
-         'Expected 31 assigned/reserved GPIOs and no spares')
+    need(collections.Counter(r['status'] for r in rows) == {'required': 14, 'reserved': 10, 'spare': 7},
+         'Expected 24 assigned/reserved GPIOs and seven spares')
     net_rows = {r['net']: r for r in rows if r['net'] is not None}
-    need(len(net_rows) == 31, 'Duplicate or missing allocated net')
+    need(len(net_rows) == 24, 'Duplicate or missing allocated net')
+    spares = [r for r in rows if r['role'] == 'spare']
+    need({r['logical'] for r in spares} == SPARES and all(r['net'] is None for r in spares),
+         'D1-D6 and D25 must remain unassigned spares after SD deferral')
+    need(not any((r['net'] or '').startswith(('SDMMC_', 'SD_CARD_')) for r in rows),
+         'No v1 SD bus or card-detect net is allocated')
     need({r['net']: r['logical'] for r in rows if r['role'] == 'display_i2c'}
          == {'DISPLAY_SCL': 'D11', 'DISPLAY_SDA': 'D12'},
          'Display must retain exactly SCL/D11 and SDA/D12, not two clocks or alternate pins')
@@ -109,13 +116,12 @@ def validate(data, source):
         need((row['pedal_function'], row['pedal_net']) == pedal.get(d, (None, None)),
              f'{d}: original pedal assignment/net differs')
         required = {'adc_control', 'bypass_effective', 'fx_led', 'display_i2c', 'adc_frontend_id'}
-        status = 'required' if row['role'] in required else 'reserved'
+        status = 'required' if row['role'] in required else ('spare' if row['role'] == 'spare' else 'reserved')
         need(row['status'] == status, f'{d}: role/status mismatch')
         directions = {'adc_control': 'analog_in', 'adc_frontend_id': 'analog_in',
                       'fx_led': 'digital_out',
-                      'display_i2c': 'bidirectional'}
+                      'display_i2c': 'bidirectional', 'spare': 'unassigned'}
         direction = directions.get(row['role'], 'digital_in')
-        if row['role'] == 'sdmmc': direction = 'digital_out' if row['net'] == 'SDMMC_CK' else 'bidirectional'
         need(row['direction'] == direction, f'{d}: unsafe or inconsistent GPIO direction')
         if row['role'] in {'adc_control', 'adc_frontend_id'}:
             need(row['analog'] in analog and analog[row['analog']] == d and row['mcu'] in adc,
@@ -128,8 +134,6 @@ def validate(data, source):
             need(row['role'] == 'bypass_effective', f'{d}: only effective bypass inputs may claim EXTI')
             need(row['exti'] == int(re.search(r'\d+$', row['mcu']).group()), f'{d}: wrong EXTI line')
             fast.append(row['exti'])
-        if row['role'] == 'sdmmc':
-            need(row['mcu'] == sd.get(row['net']), f'{d}: SD data/command/clock ordering is wrong')
         if row['role'] == 'display_i2c':
             need((row['mcu'], row['net'].removeprefix('DISPLAY_')) in i2c,
                  f'{d}: unsupported I2C1 pin/function')
@@ -160,9 +164,18 @@ def validate(data, source):
          and arch['bypass_topology'] == 'hardware_normalled_toggle_gate'
          and arch['bypass_debounce'] == 'toggle_only_before_hardware_normaling',
          'Hardware normaling must select sources with toggle-only debounce upstream')
-    need(arch['spare_adc_inputs'] == 0 and arch['spare_adc_aliases'] == []
-         and arch['adc_aliases_used_digitally'] == ['A8', 'A9', 'A10', 'A11'],
-         'A0-A7 are scanned and A8-A11 digitally allocated; there are no spare ADC-capable pads')
+    need(arch['spare_adc_inputs'] == 1 and arch['spare_adc_aliases'] == ['A10']
+         and analog['A10'] == 'D25' and pins['D25'] in adc
+         and arch['adc_aliases_used_digitally'] == ['A8', 'A9', 'A11'],
+         'A10/D25 is the one spare ADC-capable pad; A8/A9/A11 remain digitally allocated')
+    need(arch['sd_expansion'] == {
+        'status': 'deferred_after_v1', 'decision_issue': 9, 'driver_reserved': False,
+        'driver_initialization': 'not_selected_for_v1', 'reserved_gpio_pads': 0,
+        'reserved_interboard_contacts': 0, 'reserved_interboard_routes': 0,
+        'socket_reserved': False, 'pcb_space_reserved': False, 'panel_space_reserved': False,
+        'media_power_reserved': False, 'backend_reserved': False,
+        'future_compatibility': 'reviewed_reallocation_and_possible_processing_board_revision'},
+        'SD is deferred with no v1 resources, routes, driver or media subsystem reservation')
     need(arch['source_presence'] == 'future_midi_only' and arch['presence_interface'] == {
         'reserved_interboard_contacts': 9, 'reserved_interboard_routes': 9,
         'logic_voltage_v': 3.3, 'active_level': 'high', 'core_default_level': 'low',
@@ -260,8 +273,14 @@ def self_test(data, source):
         return cases[name]
     case('duplicate physical')['gpio'][0]['physical'] = data['gpio'][1]['physical']
     case('unavailable ADC')['gpio'][15]['analog'] = 'A12'
-    bad = case('reversed SD data')
-    bad['gpio'][1]['net'], bad['gpio'][4]['net'] = bad['gpio'][4]['net'], bad['gpio'][1]['net']
+    bad = case('released SD spare moves to another GPIO')
+    for field in ['net', 'function', 'role', 'direction', 'status']:
+        bad['gpio'][0][field], bad['gpio'][1][field] = bad['gpio'][1][field], bad['gpio'][0][field]
+    case('released SD bus net silently returns')['gpio'][1]['net'] = 'SDMMC_D3'
+    case('spare GPIO driven as output')['gpio'][1]['direction'] = 'digital_out'
+    case('spare ADC capability is mislabeled')['architecture']['spare_adc_aliases'] = ['A8']
+    case('deferred SD initializes a driver')['architecture']['sd_expansion']['driver_initialization'] = 'enabled'
+    case('deferred SD regains connector contacts')['architecture']['sd_expansion']['reserved_interboard_contacts'] = 7
     case('claim MIDI TX')['gpio'][13]['net'] = 'MIDI_TX_EXP'
     case('wrong ground pin')['fixed'][-1]['net'] = 'PG3'
     case('presence PB4 steals EXTI4')['gpio'][9]['exti'] = 4
@@ -332,7 +351,7 @@ def main():
                 need(actual == expected, f'{name}: table differs; regenerate with {flag}')
         if args.table: print(rendered)
         elif args.frontend_id_table: print(frontend_id_table(data))
-        else: print('PASS: 31 GPIOs / 9 fixed pins; 8 ADC paths (7 controls + frontend ID); 31 assigned/reserved + 0 spare; source contract checked')
+        else: print('PASS: 31 GPIOs / 9 fixed pins; 8 ADC paths (7 controls + frontend ID); 24 assigned/reserved + 7 spare; source contract checked')
         return 0
     except (ValueError, KeyError, OSError, subprocess.CalledProcessError) as error:
         print(f'FAIL: {error}', file=sys.stderr)

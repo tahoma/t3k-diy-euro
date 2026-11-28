@@ -4,12 +4,11 @@
 - Owning issue: [#5](https://github.com/tahoma/t3k-diy-euro/issues/5)
 - Date: 2026-11-28
 - Prepared for: Tahoma
-- Preserves: [ADR 0001](0001-stereo-ux-contract.md), [0002](0002-electrical-interface-contract.md), [0003](0003-front-usb-updates-and-service-recovery.md), [0004](0004-midi-expansion-reservation.md)
+- Preserves: [ADR 0001](0001-stereo-ux-contract.md), [0002](0002-electrical-interface-contract.md), [0003](0003-front-usb-updates-and-service-recovery.md), [0004](0004-midi-expansion-reservation.md), [0006](0006-defer-sd-expansion.md)
 
 ## Goals and pedal overlap
 
-Fit the shared-control mono/stereo front-end profiles, optional SD reservation and accepted internal
-MIDI RX provision on the standard Seed3 header. One firmware image selects the mono left path or
+Fit the shared-control mono/stereo front-end profiles and accepted internal MIDI RX provision on the standard Seed3 header. One firmware image selects the mono left path or
 stereo left/right paths from an analog front-end ID; the seven shared controls remain unchanged. Runtime
 DSP viability and supported processing profiles still require separate measurements. Preserve the
 pedal's core assignments where useful:
@@ -47,9 +46,10 @@ parts remain #15/#14 choices. No extra ADC or scan mux may appear silently in im
 
 ## Reservations and limits
 
-- **All 31 GPIO pads assigned/reserved: 14 required and 17 reserved; none spare.** A0–A7 are active
-  ADC inputs; A8–A11 are allocated as digital I/O, so there are **no spare ADC input pads**. BOOT/RESET are not header
-  GPIO and no optional front push switch is selected.
+- **24 GPIO pads held: 14 required and 10 reserved; seven spare.** A0–A7 are active ADC inputs;
+  A8/A9/A11 are digital, while **A10/D25 is spare and ADC-capable**. The spare pads are D1–D6 and
+  D25, released by ADR 0006. They are not assigned to an encoder or other optional control.
+  BOOT/RESET are not header GPIO and no optional front push switch is selected.
 - Require **FRONTEND_ID_ADC on A7/D22/PA5/header contact 29**, ADC-array index **7**. A ratiometric
   resistor divider uses the fixed sixteen-code map in the
   [front-end identification contract](../frontend-identification.md): code 0 is `dev_v1` for the
@@ -68,11 +68,11 @@ parts remain #15/#14 choices. No extra ADC or scan mux may appear silently in im
 - Reserve I2C1 SCL/SDA on **D11/PB8 and D12/PB9**, with a 3.3 V display-driver bus envelope. #8/#19
   choose digits, driver, address/current/reset behavior. The initial envelope uses two wires and
   no extra interrupt, chip-select or reset GPIO. A SPI/parallel/direct-scan alternative needs an
-  explicit allocation revision; it cannot appropriate the presence, MIDI or SD pins silently.
-- Hold **D1–D6** for optional four-bit SDMMC1 and **D25/PA0** for card detection. Reservation does
-  not select SD for v1 or prove a socket/clock. #9 can include/reserve/defer it; release pins only
-  through an explicit recorded allocation change. #22 must qualify card power, wiring and timing;
-  do not inherit the pinned helper's 50 MHz default as a qualified bus rate.
+  explicit allocation revision; it must explicitly reconcile any new use with the current resource map.
+- [ADR 0006](0006-defer-sd-expansion.md) defers SD beyond v1 and releases **D1–D6** plus **D25/PA0**,
+  including all SD inter-board contacts/routes. Omit the socket/pads, panel opening, card keepouts,
+  media supply allowance and driver/filesystem/backend. Later #22/#33 follow #40 and may require
+  processor-board/connector revisions; no stock SD clock, power budget or upgrade compatibility is promised.
 - Preserve the accepted **USART1 RX/PB7/D14** provision. D13/PB6 is reserved for noise-gate CV
   presence, not UART TX.
   UART RX's default TX_RX initializer must not claim that GPIO later.
@@ -115,7 +115,7 @@ These are design/R&D allocations and ideal calculations, not measured timing res
 | Nominal ADC timing | If the pinned 16 MHz HSE/PLL3 configuration takes effect, ADC clock = 16 MHz / 6 × 295 / 32 / 2 = 12.2917 MHz. With 16-bit conversion cost 8.5 cycles, scan time = 8 × (sample cycles + 8.5) × oversampling / ADC clock. 8.5/×32: 0.354 ms; 32.5/×32: 0.854 ms; 64.5/×32: 1.520 ms; 64.5/×16: 0.760 ms. The last-but-one misses the age target. Choose sample time/oversampling only after source-impedance, noise and actual-clock checks; 16 output bits do not prove 16-bit effective accuracy. |
 | Gate capture | Left PA4/EXTI4 and right PA1/EXTI1 are distinct fast routes. Reserve both transitions with bounded timestamp/state capture, outside blocking control/storage/display work. PB4's reserved presence input is polled if later enabled; it must not claim the already-used EXTI4 line. Pinned GPIO provides no interrupt API, so #29 must implement and test the HAL/EXTI or equivalent capture path explicitly. |
 | I2C display | Initial 400 kHz envelope, ordinary transactions <=0.5 ms and <=10% average bus occupancy. A 16-byte write plus address/register is 162 clocks, about 405 us; at 100 updates/s that is 4.05%. Chunking, bounded errors/timeouts and actual bus edges/capacitance are #19/#30 work. A DMA-named API may still block on busy state/queue. |
-| SD / preset / USB | Outside the callback and fast route-command path. SD waits and USB/flash maintenance cannot be treated as bounded live preset service. Reserve the bus without claiming supported SD speed or relaxing current bypass/loader contracts. |
+| Preset / USB | Outside the callback and fast route-command path. USB/flash maintenance is not bounded live preset service. V1 initializes no SD driver and reserves no SD bus. Future card work must preserve the same bypass/loader contracts. |
 
 The timing sources are pinned [ADC configuration](../../../libDaisy/src/per/adc.cpp),
 [ADC API defaults](../../../libDaisy/src/per/adc.h),
@@ -136,7 +136,7 @@ The nominal clock calculation is conditional: legacy bootloader paths may skip c
 | ADC1 | DMA1 stream 2, DMA priority LOW; eight halfword scan results are 16 bytes. |
 | Future USART1 RX | DMA1 stream 5, DMA priority VERY_HIGH in pinned driver; reserved/deferred. No TX/DMA2-stream-4 allocation. |
 | Display I2C1 | DMA1 stream 6, DMA priority LOW, shared by pinned I2C1/2/3 transfer machinery. |
-| SDMMC1 | Internal SDMMC IDMA and SDMMC1 IRQ, not an extra DMA1/2 stream. |
+| Historical SDMMC1 reference | Internal SDMMC IDMA and SDMMC1 IRQ if a later revision adopts SD; neither is initialized/reserved in v1. |
 | Onboard USB FS | OTG FS IRQs; no exposed-pin claim. |
 
 There is no selected DMA-stream collision, but this is not a deadline proof. Pinned DMA, I2C,
@@ -160,11 +160,11 @@ header contract. The **bare Seed3 module schematic/layout was not available**, a
 internal trace/via associations were not verified. The carrier uses a generic legacy-named Seed
 symbol; it is not the missing module-native source. No owned board was examined.
 
-#5 asks for an “exact board schematic” cross-check. This audit supplies the exact Rev3 carrier
-schematic, not a bare-module schematic. Keep that checklist item open for review of the evidence
-basis; do not imply that a missing module source or a particular owned Seed3 revision was inspected.
-The checked proposal can be reviewed and committed separately from that remaining acceptance. #22/#39 also retain the SD wiring/timing
-and physical qualification work; none of those pending measurements is a passing result.
+The earlier #5 SD “exact board schematic” cross-check remains unavailable: this audit supplies the
+Rev3 carrier schematic, not a bare-module schematic. With no SD data wires assigned in v1, ADR 0006
+moves SD-specific source/routing acceptance to later #22 work; it is not a passing cross-check or
+an assertion that missing sources were inspected. General resource/source review and physical
+qualification remain open with their owners. The historical SD audit stays available for future work.
 
 A later acceptance can freeze the allocation while explicitly deciding the adequate published
 header evidence and keeping physical routing/timing qualification downstream. That is a recorded
@@ -177,7 +177,7 @@ python3 tools/check_eurorack_resources.py --self-test
 python3 tools/check_eurorack_resources.py --check
 ```
 
-The checker validates the machine table against pinned aliases/ADC/I2C/SD/UART sources, original
+The checker validates the machine table against pinned aliases/ADC/I2C/UART sources (with SD retained as historical SDK evidence), original
 pedal role/net/order, fixed power/audio contacts, unique pads/indexes and distinct EXTI lines. Its
 negative cases check real allocation mistakes, not on-device timing or electrical behavior.
 #8/#9/#14/#15/#18/#19/#20/#21/#22/#23/#24/#29/#30/#39/#55/#56 consume the proposal with its status

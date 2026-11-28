@@ -16,7 +16,7 @@ The current sources still implement the original pedal unless an implementation 
 | UX-05 | Front USB updates and service recovery | Extend the on-Seed USB-C connection for routine preset uploads and software-triggered firmware updates while the application responds, without removing the module. Forced recovery may require removal to reach the Seed's BOOT/RESET controls. No dedicated front REC control or push pot is required. See [ADR 0003](decisions/0003-front-usb-updates-and-service-recovery.md). |
 | UX-06 | Numeric preset indication | Replace the four preset LEDs with an indication suitable for the larger preset range. The proposed multi-digit segment display is a candidate, not a selected part or interface. |
 | UX-07 | Larger preset library | Support more than the pedal's four user-selectable slots, with a finite supported count `N` justified by selection stability, indication, storage, and processing profiles. |
-| UX-08 | Optional front SD | Investigate a front-accessible SD loading path. This requires a new carrier/socket interface; the Seed3's controller capability is not an existing on-Seed socket. The core module must have a defined USB/QSPI path without optional SD. |
+| UX-08 | SD deferred beyond v1 | Use front USB/QSPI for v1. Under [ADR 0006](decisions/0006-defer-sd-expansion.md), omit SD socket/pads, panel opening, card-access space, media-power allowance and backend. Release all seven SD GPIO and inter-board reservations. Later SD may require a processing-board/connector revision; #22/#33 follow v1 acceptance. |
 | UX-09 | Eurorack power | Use rack +12 V, ground and -12 V with locally generated digital power and no rack +5 V requirement. Provide protection, regulation, grounding and a published current/thermal budget. |
 | UX-10 | Seed3 product target | Final electrical/mechanical acceptance uses Seed3 on the new carrier. Qualified older Seed hardware may supply explicitly identified R&D evidence without changing the target. |
 | UX-11 | Dry bypass independence | Dry bypass skips INPUT GAIN, noise gate, EQ, NAM, IR and the OUTPUT pot/CV. Processed OUTPUT at zero must not mute bypass. Fixed dry gain/quality targets are accepted in [ADR 0002](decisions/0002-electrical-interface-contract.md); [#17](https://github.com/tahoma/t3k-diy-euro/issues/17) implements and measures the analog/converter calibration. |
@@ -33,14 +33,13 @@ The current sources still implement the original pedal unless an implementation 
 
 The accepted stereo control inventory is seven shared pots, seven CV inputs, four audio jacks,
 and two bypass gate jacks, plus two bypass toggles/LEDs, preset indication, and front USB.
-That is thirteen signal-input/output jacks before optional SD and recovery hardware. Panel width,
+That is thirteen signal-input/output jacks before optional recovery hardware. Panel width,
 depth, hand/patch access, board stack, and connector placement are not yet selected. The user's
 preferred width target is 4-6 HP, with an 8 HP fallback to investigate before proposing a wider module.
 
 The MIDI reservation adds internal carrier resources, not a front-panel control or shipping MIDI
 feature. The connector is DNP by default; pads/routing/keepouts remain on the first PCB. Its
-provisional 10 × 8 mm PCB zone and 10 mm free Z allowance require #20 validation. Display and SD
-allocation must respect the reserved USART1/PB7 resource; PB6/D13 TX is not claimed.
+provisional 10 × 8 mm PCB zone and 10 mm free Z allowance require #20 validation. Display allocation must respect the reserved USART1/PB7 resource; PB6/D13 TX is not claimed.
 
 Routine preset-bank upload is maintenance: the current implementation resets into the Daisy
 bootloader, writes the separate bank region and reboots, interrupting audio. This is distinct from
@@ -58,7 +57,6 @@ may use the Seed's controls after module removal; a PRESET push function remains
 | Audio electrical transfer | Validate the accepted 10 Vpp nominal/20 Vpp clean swing, fixed dry gain, loading and quality targets. Measure ADC/DAC calibration independently and record clipping, tolerances, rail and load conditions. | `audio` |
 | Supported processing and sequencing | Measure stereo NAM/IR profiles, state placement, CPU/memory margins and transition costs. Test 16-step/s sequencing, distinguishing cold/warm/cached cases, actual activation/dry/dwell and skipped steps; validate linked gating. Record a product tradeoff if targets cannot fit. | `dsp-feasibility`, `preset-loader`, `preset-selector` |
 | Display | Meaning of the suggested “eight-segment” display, digit count, readability, loading/error states, technology, interface, refresh/noise, pin and power cost. | `display-choice` |
-| Optional SD | Include, reserve for, or defer SD; select socket/front access, bus/mode, card/filesystem policy, removal/error behavior, and its relationship to the preset catalog. | `sd-choice` |
 | Physical and power envelope | HP/depth/stack, power connector, +/-12 V rail tolerances/local supply topology, current/inrush/thermal budgets, USB interactions, mounting and recovery access. No rack +5 V requirement is already accepted. | `panel`, `power` |
 
 The initial target is a stereo pair with shared controls and selection. Dual-mono operation may be
@@ -113,8 +111,8 @@ publication and measured transition bounds.
   left-only/right-only and independent-state cases. Storage/control traffic must not break audio timing.
 - Validate panel access, power, protection, calibration, noise, and thermal behavior on representative
   final hardware before treating the physical module as accepted.
-- Keep optional SD implementation out of the core critical path after its pin/connector implications
-  have been decided. USB/QSPI acceptance must not depend on a card being present.
+- V1 uses USB/QSPI without SD hardware or firmware. Keep #22/#33 after v1 acceptance and do not
+  restore SD pin, connector, power or panel reservations without a new recorded decision.
 - Preserve and disposition the inherited [baseline findings](baseline.md); new work must not hide
   metadata disagreements, ERC exclusions, or schematic/PCB inconsistencies.
 
