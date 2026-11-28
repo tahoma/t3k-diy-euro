@@ -1,0 +1,95 @@
+# Agent guidance
+
+## Start with the assigned work
+
+- Read the assigned GitHub issue, its blockers, and linked decisions before editing.
+- Use [the roadmap](docs/eurorack/roadmap.md) for coordination and dependencies.
+- Read [requirements](docs/eurorack/requirements.md), [architecture](docs/eurorack/architecture.md),
+  and [interfaces](docs/eurorack/interfaces.md) for the relevant subsystem.
+- Use [development procedures](docs/development.md) and the [baseline](docs/eurorack/baseline.md)
+  to choose verification and distinguish inherited findings from regressions.
+- Read [hardware compatibility](docs/eurorack/hardware-compatibility.md) before selecting or flashing
+  a development board; legacy R&D evidence does not change the Seed3 product target.
+- Separate accepted requirements from proposals and unresolved decisions. Record a decision's
+  rationale, evidence, consequences, and issue link before treating it as an implementation contract.
+- Keep each change small enough to explain and review as one coherent outcome. Split investigations,
+  interface decisions, and implementation when they have different acceptance criteria.
+
+## Preserve the agreed UX
+
+- The six parameter controls and preset selector are shared across the stereo pair: seven shared
+  potentiometer/CV pairs. A CV connection must support overriding its corresponding pot.
+- Keep two audio inputs and two audio outputs as real left/right signal paths. Do not silently sum,
+  downmix, duplicate one input, or remove channel independence to make a CPU budget pass.
+- Keep two bypass control paths, each with a toggle, status indication, and overriding trigger input.
+- Expose the Seed USB-C connection at the panel and account for firmware recovery access.
+- Front-accessible SD is optional and requires a carrier/socket interface; do not assume an on-Seed slot.
+- Power must follow the agreed Eurorack electrical interface and measured power budget.
+- CV ranges/polarities, knob mappings, trigger-versus-gate semantics, bypass priority, display technology,
+  and storage capacity remain decisions to settle in the linked issues. Do not invent defaults silently.
+- Use the architecture/performance issue to decide supported stereo processing combinations.
+
+## Repository and ownership
+
+- Work in the personal fork, `tahoma/t3k-diy-pedal`; `origin` is the fork and `upstream` preserves
+  `tone-3000/t3k-diy-pedal`. Use the repository's `tahoma/` branch prefix for new branches.
+- Check branch, HEAD, staged/unstaged state, and relevant files before changing or reusing work.
+  Preserve unrelated user or concurrent-session edits.
+- Keep the `libDaisy`, `embedded`, and `daisyConvol` submodule pins unless the issue explicitly
+  changes a dependency. Record both old/new revisions and compatibility evidence for such changes.
+- Fix behavior at the layer that owns it. Avoid compensating for a producer's broken contract in
+  every consumer, and avoid editing generated third-party engines for application-level behavior.
+- Keep portable DSP/control/format logic separate from board effects so it can be exercised on a host.
+- Establish an explicit file/interface ownership boundary when working concurrently.
+
+## Hardware and firmware contracts
+
+- Keep the interface document authoritative for pin allocation, signal units/ranges, jack normaling,
+  and control priority; update schematic/net names and firmware mappings together when they change.
+- Always distinguish physical Seed header numbers, logical Daisy `seed::D*` pins, analog `seed::A*`
+  pins, and ADC array indices. `DaisySeed::GetPin()` takes a logical pin, not a header position.
+- Raw rack CV/trigger voltages must go through the approved protected/scaled interface before
+  reaching Seed ADC/GPIO. Check normal, overrange, unplugged, and unpowered behavior.
+- Recalculate input/output calibration from the new analog path. Keep volts, normalized control
+  values, dBu, dBFS, and linear gain explicit; the pedal's calibration constants are not Eurorack facts.
+- Treat audio state as owned data: independent mutable gate/EQ/NAM/convolver state per channel,
+  and only demonstrably immutable resources shared between channels.
+- Keep storage I/O, allocation, filesystem parsing, USB work, display refresh, and blocking logging
+  outside the audio callback. Define safe state publication and lifetime across callback/control code.
+- Test worst-case CPU/RAM usage, preset transitions, and sustained control traffic for each supported
+  processing combination. Compilation and host tests do not prove on-device timing or electrical behavior.
+- Coordinate format/protocol changes across firmware, Python tools, browser conversion/flash/sync,
+  storage metadata, and fixtures. State version/capacity compatibility and rejection behavior explicitly.
+- Use common fixtures for format and calibration comparisons. Check that verification actually
+  exercised every fixture; a skipped reference or empty fixture set is not a passing parity result.
+
+## Source assets and derived output
+
+- KiCad project/schematic/PCB files and project symbol/footprint libraries are design sources.
+  CadQuery scripts and native artwork/Blender assets are sources for their corresponding outputs.
+- Gerbers, drills, exported PDFs/BOMs, STEP/GLB exports, textures, and rendered images/video are derived
+  where a generator exists. Change the owning source and regenerate the relevant outputs.
+- Preserve explicit native binary design inputs where no generator is supplied; loading a committed
+  `.blend` verifies that asset can open, not that its creation has been reproduced.
+- Keep verification exports separate from tracked hardware exports unless updating those exports is
+  part of the issue. Supply installed KiCad libraries and project-relative model paths when checking.
+- Run standard ERC/physical DRC and the relevant schematic/PCB consistency checks. Record exclusions
+  and dispositions individually; do not silence inherited findings with blanket suppression.
+- Include mechanical clearances, panel access, cable strain relief, and connector orientation in
+  interface/layout acceptance rather than relying on a product render alone.
+
+## Verify and hand off
+
+- Use the smallest meaningful checks for the changed behavior, then run the issue's required gates.
+  Documentation changes need link/content checks; ordinary firmware changes do not need full artwork renders.
+- Clean between release and `LOGGING=1` builds: Make does not track flag changes automatically.
+  `make clean` removes the entire `build/` directory, including ignored evidence; preserve logs elsewhere first.
+- Reuse a passing result only when its relevant branch/HEAD, worktree inputs, dependency pins, flags,
+  and tooling match. Rerun when those inputs or the acceptance criteria change.
+- Use targeted renders for geometry/material/sprite changes. Run the full 1,095-frame animation only
+  for a relevant rendering change or an explicit full-pipeline check; its baseline run took about 37 minutes.
+- Report exact commands, revisions, results, warnings, skipped/blocked checks, and artifact locations.
+  Do not describe a configured ERC pass as removal of its exclusions, or a host build as hardware validation.
+- Keep credentials out of source, issue bodies, logs, and fixtures. Use configuration examples for setup.
+- End with what changed, why, verification performed, remaining decisions/limitations, and the next
+  issue or interface needed. Keep GitHub blocker relationships and linked documentation consistent.

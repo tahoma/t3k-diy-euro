@@ -1,0 +1,82 @@
+# Eurorack architecture planning
+
+This document records the inherited architecture and the boundaries the issue plan must establish.
+It does not claim the proposed module is implemented or choose an unmeasured stereo processing
+profile. [Requirements](requirements.md) own product intent; [interfaces](interfaces.md) own approved
+physical/logical contracts; [decisions](decisions/README.md) record accepted technical choices.
+
+## Current pedal and intended module
+
+| Concern | Current implementation | Required or proposed module work |
+| --- | --- | --- |
+| Audio routing | `AudioCallback` reads the left input and writes the processed/bypass result to both outputs. One gate/EQ chain and one convolver are shared globally. | True left/right routing with independent mutable processing state, seven shared controls, and two bypass states. |
+| NAM resources | Two A2-Lite instances support two serial blocks in one mono chain. | A stereo profile needs measured instance/state/weight and memory-placement budgets; two complete dual-NAM chains would need four instances. |
+| Controls | Six ADC channels, A0–A5, feed gain/volume/EQ/gate mappings. Four digital inputs read the rotary selector. | Seven shared pot/CV pairs, protected analog interfaces, calibrated mappings, and bounded control sampling/smoothing. |
+| Bypass | One footswitch toggles one `effect_active` state. Bypass still applies output volume and duplicates left input. | Two switch/LED/trigger paths using an explicit priority/transition truth table; bypass routing/volume policy remains a decision. |
+| Preset bank | Format v2 has a variable entry count, while the app builds four slots and the physical selector chooses four. | A finite catalog count `N`, capability/version negotiation, consumer bounds validation, and expanded app/CLI/sync behavior. |
+| Preset transport | QSPI bank at `0x90600000`; the current bootloader-writable region gives `0x1c0000` bytes (1.75 MiB). Serial directory output caps entries at 16. | Catalog/storage policy must fit the qualified flash layout or explicitly migrate it; remove unrelated UI/protocol caps deliberately. |
+| Preset loading | `SwitchToPreset` clears `model_loaded`, delays 3 ms, loads/prewarms, and reenables processing. | An explicit audio-safe ownership/handoff design with bounded requests, cancellation/coalescing, failure policy, and audible transitions. |
+| Indication | Four preset LEDs plus one status LED. | Selected/requested/loading/error semantics; display technology and GPIO/power budget remain open. |
+| Connectivity | On-Seed USB-C is used for presets/firmware; no carrier SD interface exists. | Front USB extension/recovery and an optional front SD carrier interface. |
+| Power/mechanics | Pedal supply, enclosure, board, jacks, pots, and off-board wiring. | Rack power and stereo/CV carrier with a jointly designed panel, board stack, connectors, and grounding/protection. |
+
+Current source entry points are [`t3k_pedal.cpp`](../../t3k_pedal.cpp),
+[`t3k_pedal.h`](../../t3k_pedal.h), [`eq3band.h`](../../eq3band.h),
+[`bank.ts`](../../app/src/lib/bank.ts), and [`pack_models.py`](../../pack_models.py).
+The current bank region is an inherited layout constraint, not permission to allocate all physical
+QSPI flash or overwrite bootloader/application data.
+
+## Feasibility before promising processing combinations
+
+The upstream [performance table](../../README.md#performance) reports mono callback usage near
+42% for A2-Lite, 54% for NAM plus 4,096-tap IR, and 83% for two serial A2-Lite models at
+48 frames/48 kHz and 480 MHz. These were not remeasured on a physical device in the initial baseline.
+Naively doubling those percentages is only a warning about feasibility, not a stereo measurement.
+
+The `dsp-feasibility` issue must produce a supported-profile matrix with worst-case callback cycles,
+actual clock/deadline, memory-region usage, audio/control/storage load, and transition behavior.
+Independent channel state is mandatory even if channels use the same preset and share immutable
+weights. No silent mono sum, channel duplication, or omitted processing stage is an acceptable
+substitute for a recorded scope decision. Older hardware can provide qualified R&D evidence under
+[the compatibility guide](hardware-compatibility.md); final Seed3/carrier acceptance remains separate.
+
+## Ownership boundaries to establish through issues
+
+| Boundary | Owns | Must not acquire implicitly |
+| --- | --- | --- |
+| Board/electrical adapter | Seed/carrier initialization, ADC/GPIO/codec mapping, calibration constants, protected inputs, display/USB/SD effects. | Portable parameter math, preset-format policy, or shared DSP channel state. |
+| Control model | Shared normalized values/units, parameter transfer functions, filtering, preset quantization, bypass event/priority state. | Blocking I/O or storage/device ownership. |
+| Audio engine | Independent channel state, routing, supported chain execution, deadline accounting and safe state consumption. | Filesystem access, allocation, display refresh, or unbounded work in the callback. |
+| Preset catalog and loader | Validated catalog/asset bounds, format/version checks, lookup, staging, preparation, request coalescing, and published-state lifetime. | A delay-based assumption that no callback still references mutable state. |
+| Transport/capabilities | Device-supported counts/profiles/versions and checked USB/serial/optional-SD transfers and status. | A browser-only fixed slot count or assumptions that incompatible firmware will accept a bank. |
+| Authoring tools | Model/IR conversion, metadata policy, bank construction, browser editing, and shared test fixtures. | Consumer-specific corrections hiding producer metadata errors. |
+
+These are proposed ownership seams, not an adopted folder hierarchy or a request to refactor the
+entire codebase in one issue. Introduce only the seams needed by the assigned work, with tests at
+observable contracts. Keep hardware-specific effects thin and portable logic independently testable.
+
+## Preset and control state flow
+
+The intended contract is **sample → normalize/filter → resolve shared controls and bypass events →
+request a bounded preset selection → prepare outside the audio callback → publish a valid state →
+report requested/active/loading/error status**. The exact publication and audible-transition mechanism
+is an open design decision. The existing volatile flag and fixed delay are not a completed solution.
+
+Choose `N` together with CV resolution/noise, quantization stability, display capacity, storage space,
+load latency and supported stereo profiles. More SD capacity alone does not make more slots usable.
+Handle malformed banks, missing assets, incompatible versions, empty slots, and interrupted loads
+without out-of-bounds reads or uncontrolled callback work. Preset switching stress must include
+continuous CV movement and channel-specific bypass changes.
+
+Keep USB/QSPI usable when optional SD is absent or invalid. Decide whether SD imports banks, exposes
+a catalog, or supplies another storage backend before adding filesystems or front-panel hardware.
+Any format/protocol migration must update firmware, Python, browser editing/flash/sync, and fixtures
+as one coordinated contract; do not require a new format version merely to remove a UI limit.
+
+## Planning gates
+
+The [roadmap](roadmap.md) is the executable dependency plan. Behavior, electrical interfaces,
+resource allocation, display and optional-SD decisions should leave concrete contracts for parallel
+implementation. Schematic integration/layout require reconciled pins and panel geometry; final
+acceptance requires the actual Seed3 carrier. Build success and host reference tests are evidence
+for software integrity, not a substitute for target timing or electrical measurements.

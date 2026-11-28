@@ -1,0 +1,485 @@
+{
+  "repository": "tahoma/t3k-diy-pedal",
+  "roadmap": {
+    "number": 1,
+    "url": "https://github.com/tahoma/t3k-diy-pedal/issues/1"
+  },
+  "items": [
+    {
+      "key": "ux-contract",
+      "number": 2,
+      "title": "Define stereo control, CV override and bypass behavior contracts",
+      "url": "https://github.com/tahoma/t3k-diy-pedal/issues/2",
+      "area": "decision",
+      "optional": false,
+      "blocked_by": []
+    },
+    {
+      "key": "rd-hardware",
+      "number": 3,
+      "title": "Qualify an available Daisy board and carrier for R&D",
+      "url": "https://github.com/tahoma/t3k-diy-pedal/issues/3",
+      "area": "verification",
+      "optional": false,
+      "blocked_by": []
+    },
+    {
+      "key": "dsp-feasibility",
+      "number": 4,
+      "title": "Measure feasible stereo DSP profiles on qualified Daisy hardware",
+      "url": "https://github.com/tahoma/t3k-diy-pedal/issues/4",
+      "area": "decision",
+      "optional": false,
+      "blocked_by": [
+        2,
+        3
+      ]
+    },
+    {
+      "key": "pin-budget",
+      "number": 5,
+      "title": "Allocate Seed3 pins, ADC channels and interface resources",
+      "url": "https://github.com/tahoma/t3k-diy-pedal/issues/5",
+      "area": "hardware",
+      "optional": false,
+      "blocked_by": [
+        2
+      ]
+    },
+    {
+      "key": "electrical-contract",
+      "number": 6,
+      "title": "Define the Eurorack electrical and control interface contract",
+      "url": "https://github.com/tahoma/t3k-diy-pedal/issues/6",
+      "area": "hardware",
+      "optional": false,
+      "blocked_by": [
+        2
+      ]
+    },
+    {
+      "key": "preset-contract",
+      "number": 7,
+      "title": "Specify the expanded preset catalog and compatibility contract",
+      "url": "https://github.com/tahoma/t3k-diy-pedal/issues/7",
+      "area": "decision",
+      "optional": false,
+      "blocked_by": [
+        4
+      ]
+    },
+    {
+      "key": "display-choice",
+      "number": 8,
+      "title": "Choose the preset indicator UX and display architecture",
+      "url": "https://github.com/tahoma/t3k-diy-pedal/issues/8",
+      "area": "decision",
+      "optional": false,
+      "blocked_by": [
+        7,
+        5
+      ]
+    },
+    {
+      "key": "sd-choice",
+      "number": 9,
+      "title": "Decide whether and how to include optional front-panel microSD",
+      "url": "https://github.com/tahoma/t3k-diy-pedal/issues/9",
+      "area": "decision",
+      "optional": false,
+      "blocked_by": [
+        7,
+        5
+      ]
+    },
+    {
+      "key": "repro-build",
+      "number": 10,
+      "title": "Make the verified component builds reproducible from a clean checkout",
+      "url": "https://github.com/tahoma/t3k-diy-pedal/issues/10",
+      "area": "verification",
+      "optional": false,
+      "blocked_by": []
+    },
+    {
+      "key": "metadata-parity",
+      "number": 11,
+      "title": "Align native NAM conversion with the documented container metadata policy",
+      "url": "https://github.com/tahoma/t3k-diy-pedal/issues/11",
+      "area": "software",
+      "optional": false,
+      "blocked_by": []
+    },
+    {
+      "key": "app-deps",
+      "number": 12,
+      "title": "Resolve the companion app's recorded dependency advisories",
+      "url": "https://github.com/tahoma/t3k-diy-pedal/issues/12",
+      "area": "software",
+      "optional": false,
+      "blocked_by": []
+    },
+    {
+      "key": "fork-delivery",
+      "number": 13,
+      "title": "Make firmware releases and app delivery explicitly target the Eurorack fork",
+      "url": "https://github.com/tahoma/t3k-diy-pedal/issues/13",
+      "area": "software",
+      "optional": false,
+      "blocked_by": []
+    },
+    {
+      "key": "power",
+      "number": 14,
+      "title": "Design and validate the Eurorack power subsystem",
+      "url": "https://github.com/tahoma/t3k-diy-pedal/issues/14",
+      "area": "hardware",
+      "optional": false,
+      "blocked_by": [
+        5,
+        6,
+        8
+      ]
+    },
+    {
+      "key": "cv-cell",
+      "number": 15,
+      "title": "Design and prototype one protected pot/CV override channel",
+      "url": "https://github.com/tahoma/t3k-diy-pedal/issues/15",
+      "area": "hardware",
+      "optional": false,
+      "blocked_by": [
+        6,
+        5,
+        14
+      ]
+    },
+    {
+      "key": "cv-bank",
+      "number": 16,
+      "title": "Apply the validated pot/CV circuit to all parameter and preset controls",
+      "url": "https://github.com/tahoma/t3k-diy-pedal/issues/16",
+      "area": "hardware",
+      "optional": false,
+      "blocked_by": [
+        15
+      ]
+    },
+    {
+      "key": "audio",
+      "number": 17,
+      "title": "Design two independent Eurorack audio input and output paths",
+      "url": "https://github.com/tahoma/t3k-diy-pedal/issues/17",
+      "area": "hardware",
+      "optional": false,
+      "blocked_by": [
+        6,
+        14
+      ]
+    },
+    {
+      "key": "bypass-io",
+      "number": 18,
+      "title": "Design the two bypass toggle, LED and trigger interfaces",
+      "url": "https://github.com/tahoma/t3k-diy-pedal/issues/18",
+      "area": "hardware",
+      "optional": false,
+      "blocked_by": [
+        6,
+        5,
+        14
+      ]
+    },
+    {
+      "key": "display-io",
+      "number": 19,
+      "title": "Implement the selected preset display hardware interface",
+      "url": "https://github.com/tahoma/t3k-diy-pedal/issues/19",
+      "area": "hardware",
+      "optional": false,
+      "blocked_by": [
+        8,
+        14
+      ]
+    },
+    {
+      "key": "panel",
+      "number": 20,
+      "title": "Prototype the Eurorack front panel and board packaging",
+      "url": "https://github.com/tahoma/t3k-diy-pedal/issues/20",
+      "area": "mechanical",
+      "optional": false,
+      "blocked_by": [
+        8,
+        9,
+        15,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "key": "usb-front",
+      "number": 21,
+      "title": "Expose the Seed3 programming USB-C port and recovery controls at the panel",
+      "url": "https://github.com/tahoma/t3k-diy-pedal/issues/21",
+      "area": "hardware",
+      "optional": false,
+      "blocked_by": [
+        14,
+        5,
+        20
+      ]
+    },
+    {
+      "key": "sd-io",
+      "number": 22,
+      "title": "Implement the selected optional front-panel microSD hardware",
+      "url": "https://github.com/tahoma/t3k-diy-pedal/issues/22",
+      "area": "hardware",
+      "optional": true,
+      "blocked_by": [
+        9,
+        14
+      ]
+    },
+    {
+      "key": "stereo-engine",
+      "number": 23,
+      "title": "Implement independent left and right audio processing",
+      "url": "https://github.com/tahoma/t3k-diy-pedal/issues/23",
+      "area": "firmware",
+      "optional": false,
+      "blocked_by": [
+        4,
+        6
+      ]
+    },
+    {
+      "key": "adc-controls",
+      "number": 24,
+      "title": "Implement the Eurorack ADC control mapping and parameter conditioning",
+      "url": "https://github.com/tahoma/t3k-diy-pedal/issues/24",
+      "area": "firmware",
+      "optional": false,
+      "blocked_by": [
+        15,
+        5
+      ]
+    },
+    {
+      "key": "bank-parser",
+      "number": 25,
+      "title": "Validate preset-bank bounds and compatibility before dereferencing data",
+      "url": "https://github.com/tahoma/t3k-diy-pedal/issues/25",
+      "area": "firmware",
+      "optional": false,
+      "blocked_by": [
+        7
+      ]
+    },
+    {
+      "key": "preset-tools",
+      "number": 26,
+      "title": "Extend CLI preset generation and validation to the approved catalog format",
+      "url": "https://github.com/tahoma/t3k-diy-pedal/issues/26",
+      "area": "software",
+      "optional": false,
+      "blocked_by": [
+        7,
+        11
+      ]
+    },
+    {
+      "key": "preset-loader",
+      "number": 27,
+      "title": "Make preset loading a bounded transaction with explicit audio ownership",
+      "url": "https://github.com/tahoma/t3k-diy-pedal/issues/27",
+      "area": "firmware",
+      "optional": false,
+      "blocked_by": [
+        25,
+        23
+      ]
+    },
+    {
+      "key": "preset-selector",
+      "number": 28,
+      "title": "Select expanded presets from the preset pot and CV input",
+      "url": "https://github.com/tahoma/t3k-diy-pedal/issues/28",
+      "area": "firmware",
+      "optional": false,
+      "blocked_by": [
+        24,
+        27
+      ]
+    },
+    {
+      "key": "bypass-state",
+      "number": 29,
+      "title": "Implement paired bypass switches, override inputs and state indicators",
+      "url": "https://github.com/tahoma/t3k-diy-pedal/issues/29",
+      "area": "firmware",
+      "optional": false,
+      "blocked_by": [
+        18,
+        23
+      ]
+    },
+    {
+      "key": "display-driver",
+      "number": 30,
+      "title": "Drive the selected preset indicator without disturbing audio",
+      "url": "https://github.com/tahoma/t3k-diy-pedal/issues/30",
+      "area": "firmware",
+      "optional": false,
+      "blocked_by": [
+        19,
+        28
+      ]
+    },
+    {
+      "key": "device-protocol",
+      "number": 31,
+      "title": "Report complete preset catalogs and device capabilities over USB serial",
+      "url": "https://github.com/tahoma/t3k-diy-pedal/issues/31",
+      "area": "firmware",
+      "optional": false,
+      "blocked_by": [
+        7,
+        27
+      ]
+    },
+    {
+      "key": "companion-app",
+      "number": 32,
+      "title": "Support the Eurorack catalog and processing profiles in the companion app",
+      "url": "https://github.com/tahoma/t3k-diy-pedal/issues/32",
+      "area": "software",
+      "optional": false,
+      "blocked_by": [
+        31,
+        26
+      ]
+    },
+    {
+      "key": "sd-backend",
+      "number": 33,
+      "title": "Load preset catalogs from the optional front-panel SD interface",
+      "url": "https://github.com/tahoma/t3k-diy-pedal/issues/33",
+      "area": "firmware",
+      "optional": true,
+      "blocked_by": [
+        22,
+        27,
+        31
+      ]
+    },
+    {
+      "key": "schematic",
+      "number": 34,
+      "title": "Integrate the Eurorack circuit blocks and review the full schematic",
+      "url": "https://github.com/tahoma/t3k-diy-pedal/issues/34",
+      "area": "hardware",
+      "optional": false,
+      "blocked_by": [
+        16,
+        17,
+        18,
+        19,
+        21,
+        20
+      ]
+    },
+    {
+      "key": "placement",
+      "number": 35,
+      "title": "Review PCB placement against panel, electrical and service constraints",
+      "url": "https://github.com/tahoma/t3k-diy-pedal/issues/35",
+      "area": "hardware",
+      "optional": false,
+      "blocked_by": [
+        34,
+        20
+      ]
+    },
+    {
+      "key": "pcb",
+      "number": 36,
+      "title": "Route and electrically verify the Eurorack PCB",
+      "url": "https://github.com/tahoma/t3k-diy-pedal/issues/36",
+      "area": "hardware",
+      "optional": false,
+      "blocked_by": [
+        35
+      ]
+    },
+    {
+      "key": "fabrication",
+      "number": 37,
+      "title": "Prepare and review the Eurorack fabrication and assembly package",
+      "url": "https://github.com/tahoma/t3k-diy-pedal/issues/37",
+      "area": "hardware",
+      "optional": false,
+      "blocked_by": [
+        36
+      ]
+    },
+    {
+      "key": "prototype",
+      "number": 38,
+      "title": "Procure and assemble the first reviewed prototype revision",
+      "url": "https://github.com/tahoma/t3k-diy-pedal/issues/38",
+      "area": "hardware",
+      "optional": false,
+      "blocked_by": [
+        37
+      ]
+    },
+    {
+      "key": "bringup",
+      "number": 39,
+      "title": "Bring up and calibrate the Eurorack hardware prototype",
+      "url": "https://github.com/tahoma/t3k-diy-pedal/issues/39",
+      "area": "verification",
+      "optional": false,
+      "blocked_by": [
+        38,
+        23,
+        24,
+        29,
+        30
+      ]
+    },
+    {
+      "key": "acceptance",
+      "number": 40,
+      "title": "Validate the complete stereo module against its UX and performance contracts",
+      "url": "https://github.com/tahoma/t3k-diy-pedal/issues/40",
+      "area": "verification",
+      "optional": false,
+      "blocked_by": [
+        39,
+        28,
+        31,
+        32,
+        13,
+        11,
+        12,
+        10
+      ]
+    }
+  ],
+  "conditional_dependencies": [
+    {
+      "condition": "SD populated on first PCB",
+      "issue": 34,
+      "blocked_by": 22
+    },
+    {
+      "condition": "SD included in accepted variant",
+      "issue": 40,
+      "blocked_by": 33
+    }
+  ]
+}
