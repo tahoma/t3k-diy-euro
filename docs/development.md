@@ -19,6 +19,64 @@ Keep the recorded submodule revisions unless the issue deliberately changes one.
 [firmware prerequisites](../README.md#building-the-firmware). `dfu-util` and serial/USB access are
 needed for their corresponding flashing workflows, not for compiling a firmware image.
 
+## Upstream baselines and syncs
+
+`origin` is the personal fork, `tahoma/t3k-diy-pedal`; `upstream` is
+`tone-3000/t3k-diy-pedal`. Preserve the initial fork point and each subsequently incorporated
+`upstream/main` revision with an **annotated, immutable** tag:
+
+```text
+upstream/main/YYYY-MM-DD-<short-upstream-sha>
+```
+
+The date is when that revision was taken into the fork, not its upstream author/commit date.
+The tag points to the exact upstream source commit; the fork's integration PR/commit is recorded
+in the annotation. Do not tag the integration merge commit as though it were the upstream source.
+Keep these tags separate from `v*` release tags and push each explicitly, without `--tags` or force.
+
+The initial tag is
+[`upstream/main/2026-11-28-f11d98a`](https://github.com/tahoma/t3k-diy-pedal/tree/upstream%2Fmain%2F2026-11-28-f11d98a),
+pointing to `f11d98a394d652addf27da0475e19d5ae410d32e`.
+The first fork-owned commit, `6aaf48394b77b9a7256f93b7abd2f0f91b2628e2`, has that upstream
+commit as its immediate parent (`6aaf483^ = f11d98a`). The tag annotation's phrase "directly parents"
+reverses that relationship; the recorded source SHA and tag target are correct. Preserve the published
+tag. Its target is also the source revision in the [initial build baseline](eurorack/baseline.md).
+
+For a future sync:
+
+1. Check the current worktree and existing local/remote intake tags. Fetch `upstream/main` with
+   `git fetch --no-tags upstream main` and record its full commit SHA before integrating it.
+2. Integrate that recorded revision on a `tahoma/` branch through the normal review/merge path.
+   Resolve conflicts, record dependency-pin changes and run the checks appropriate to the upstream
+   changes. Fetching alone, an incomplete merge or cherry-picking a subset does not advance the
+   recorded full-upstream baseline. If no new upstream revision is incorporated, retain the existing tag.
+3. After the integration is merged into the fork, verify that the recorded upstream commit is an
+   ancestor of the merged fork commit. Create the annotated tag at that upstream SHA. Include the
+   source repository/ref, full SHA, intake date, purpose and integration PR/commit in the annotation.
+4. Push that specific tag to `origin` and verify both the annotation object and peeled commit SHA
+   with `git ls-remote`. Never move or overwrite a published tag; investigate a name collision.
+
+For example, after replacing the values below with the reviewed integration's actual values:
+
+```bash
+upstream_commit=FULL_UPSTREAM_SHA
+integration_commit=MERGED_FORK_SHA
+intake_date=YYYY-MM-DD
+upstream_short=$(git rev-parse --short=7 "$upstream_commit")
+intake_tag="upstream/main/$intake_date-$upstream_short"
+
+git merge-base --is-ancestor "$upstream_commit" "$integration_commit"
+# Run these only after the ancestry check succeeds. Prepare the annotation with the fields above.
+git tag -a "$intake_tag" "$upstream_commit" -F /path/to/intake-annotation.txt
+git push origin "refs/tags/$intake_tag:refs/tags/$intake_tag"
+git ls-remote origin "refs/tags/$intake_tag" "refs/tags/$intake_tag^{}"
+```
+
+Existing published tags remain historical records even when upstream advances. Verify ancestry
+and provenance again if upstream rewrites its history rather than inferring a baseline from dates.
+
+## Local verification setup
+
 Use an isolated Python environment. Create it only if no project environment exists:
 
 ```bash
