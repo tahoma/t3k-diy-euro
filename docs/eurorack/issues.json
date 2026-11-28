@@ -180,7 +180,7 @@
     {
       "key": "bypass-io",
       "number": 18,
-      "title": "Design the two bypass toggle, LED and trigger interfaces",
+      "title": "Design the two bypass toggle, LED and gate interfaces",
       "url": "https://github.com/tahoma/t3k-diy-pedal/issues/18",
       "area": "hardware",
       "optional": false,

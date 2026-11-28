@@ -4,9 +4,18 @@ Accepted user requirements live in [requirements](../requirements.md), including
 pot/CV pairs, true left/right stereo, and two bypass paths. They do not require an invented
 architecture decision record to become valid product requirements.
 
-No technical architecture decision records have been accepted yet. Numeric CV/audio limits,
-override truth tables, processing profiles, preset count, display technology, SD inclusion and the
-final pin/power/panel design remain work in the [roadmap](../roadmap.md).
+## Current records
+
+| Record | Status | Binding scope |
+| --- | --- | --- |
+| [0001 — Stereo control and audio behavior contract](0001-stereo-ux-contract.md) | Accepted | Per-channel held-gate priority; LEFT/MONO input normaling; separate EQ/NAM/convolver histories with a linked noise gate across processing channels; parameter-independent dry bypass; all seven CV replacement/current-pot returns; live-source startup, dry initial fallback, last-working-preset retention and coherent publication of the latest stable request; LEDs lit while processing and bounded temporary dry preparation/handoff with recovery. |
+
+ADR 0001 records the user's accepted UX choices summarized above.
+Numeric CV/audio and gate electrical limits, settling and handoff bounds, safe publication, processing
+profiles, preset count, display technology, SD inclusion and final pin/power/panel design remain
+work in the [roadmap](../roadmap.md).
+
+## Record a decision
 
 Use [the template](template.md) for a decision that changes an implementation contract. Create a
 short `NNNN-descriptive-name.md` file, link its owning GitHub issue, and clearly mark it proposed,

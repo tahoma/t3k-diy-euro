@@ -9,19 +9,24 @@ The current sources still implement the original pedal unless an implementation 
 
 | ID | Requirement | Required outcome |
 | --- | --- | --- |
-| UX-01 | Shared parameter control | INPUT GAIN, OUTPUT, BASS, MID, TREBLE, and GATE each have a pot and overriding CV jack. The six controls are shared across the stereo pair. |
-| UX-02 | Shared preset selection | Replace the four-position rotary selector with one shared pot/CV pair. There are seven shared pot/CV pairs in total; independent per-channel control sets are outside the initial scope. |
-| UX-03 | True stereo audio | Expose two inputs and two outputs carrying real left/right signals. Maintain independent mutable channel state; do not silently downmix or duplicate the left input to satisfy a processing budget. |
-| UX-04 | Paired bypass control | Provide one toggle, LED indication, and overriding trigger input path for each audio channel. Resolve event/priority semantics before implementation. |
+| UX-01 | Shared parameter control | INPUT GAIN, OUTPUT, BASS, MID, TREBLE, and GATE each have a pot and overriding CV jack. The six controls are shared across the stereo pair. Patched CV replaces its pot; unplugging returns to the current pot value with smoothing and no pickup. OUTPUT affects the processed path, not dry bypass. |
+| UX-02 | Shared preset selection | Replace the four-position rotary selector with one shared pot/CV pair, following the same replacement/current-pot-return behavior. There are seven shared pot/CV pairs in total; independent per-channel control sets are outside the initial scope. |
+| UX-03 | True stereo audio | Expose two inputs and two outputs with separate mutable EQ/NAM/convolver histories. LEFT/MONO feeds both separate DSP channels only when RIGHT is unpatched; selected input sources are [silence, R] for RIGHT-only, [L, R] for both patched, and [silence, silence] for neither patched. These describe input excitation, not forced zero outputs or cleared tails. Do not substitute duplicated processed output for two channels. |
+| UX-04 | Paired bypass control | Provide one maintained toggle, LED indication, and overriding gate input per audio channel. While patched, ignore the toggle: high requests BYPASS and low requests PROCESS. Unplugging restores the toggle's current physical position. See [ADR 0001](decisions/0001-stereo-ux-contract.md). |
 | UX-05 | Front USB and recovery | Extend the on-Seed USB-C connection to the front panel for preset access. Firmware update/recovery must not require disassembling the rack. |
 | UX-06 | Numeric preset indication | Replace the four preset LEDs with an indication suitable for the larger preset range. The proposed multi-digit segment display is a candidate, not a selected part or interface. |
 | UX-07 | Larger preset library | Support more than the pedal's four user-selectable slots, with a finite supported count `N` justified by selection stability, indication, storage, and processing profiles. |
 | UX-08 | Optional front SD | Investigate a front-accessible SD loading path. This requires a new carrier/socket interface; the Seed3's controller capability is not an existing on-Seed socket. The core module must have a defined USB/QSPI path without optional SD. |
 | UX-09 | Eurorack power | Replace the pedal power interface with an appropriate rack connector, protection, regulation, grounding, and published current/thermal budget. |
 | UX-10 | Seed3 product target | Final electrical/mechanical acceptance uses Seed3 on the new carrier. Qualified older Seed hardware may supply explicitly identified R&D evidence without changing the target. |
+| UX-11 | Dry bypass independence | Dry bypass skips INPUT GAIN, noise gate, EQ, NAM, IR and the OUTPUT pot/CV. Processed OUTPUT at zero must not mute bypass. Analog transfer and fixed calibration/unity details remain electrical work in [#6](https://github.com/tahoma/t3k-diy-pedal/issues/6). |
+| UX-12 | Preset startup and publication | Follow the live preset pot/CV after startup settling. Route dry until the first valid preset is ready; later failures retain the last working preset and report an error. The latest stable request wins; superseded loads cannot publish, and returning to the active preset cancels pending work without unnecessary reload. Publish one shared preset coherently to both channels while retaining their bypass commands. |
+| UX-13 | Processing indication | Each bypass LED is lit while its channel is processing and off while dry/bypassed, including the initial dry fallback. Silence from the noise gate or OUTPUT at zero is still processing. |
+| UX-14 | Linked noise gate | Use a common gate decision/gain envelope across channels currently processing. Bypassed audio is ungated and bypassed channels are excluded from the linked detector. This shared control does not merge the channels' EQ/NAM/convolver histories. |
+| UX-15 | Preset handoff | Keep the active preset committed and recoverable; prefer continuing its processing where safe. Required exclusive preparation or activation may use bounded temporary dry routing rather than intentional silence, using the parameter-independent dry path. Publish the latest candidate or restore the prior good preset on failure, without assuming memory for two engines. Safe synchronization and measured bounds belong to [#27](https://github.com/tahoma/t3k-diy-pedal/issues/27); the pedal's fixed delay is not adopted as synchronization. |
 
 The minimum accepted control inventory is seven shared pots, seven CV inputs, four audio jacks,
-and two bypass trigger jacks, plus two bypass toggles/LEDs, preset indication, and front USB.
+and two bypass gate jacks, plus two bypass toggles/LEDs, preset indication, and front USB.
 That is thirteen signal-input/output jacks before optional SD and recovery hardware. Panel width,
 depth, hand/patch access, board stack, and connector placement are not yet selected.
 
@@ -29,12 +34,12 @@ depth, hand/patch access, board stack, and connector placement are not yet selec
 
 | Decision | Questions the issue must answer | Workstream key |
 | --- | --- | --- |
-| Pot/CV override contract | Define unpatched/patched behavior and pot role. Replacement is the requested behavior; any proposed sum/offset/attenuator mode needs an explicit decision, not a silent reinterpretation. | `ux-contract` |
+| Control source transition timing | Set measurable smoothing/settling and transient requirements. CV replacement, ignoring the patched pot, and return to its current value without pickup are already accepted in [ADR 0001](decisions/0001-stereo-ux-contract.md); do not reinterpret them as summing, offset or attenuation modes. | `electrical-contract`, `adc-controls` |
 | Control transfer functions | Nominal and accepted CV range/polarity, physical pot range/taper, scaling, bandwidth, clipping/saturation, calibration, and unpowered/fault behavior for each pair. | `electrical-contract` |
-| Preset selection | Supported `N`, slot numbering, quantization/hysteresis/dwell, empty slots, endpoints, fast CV movement, request coalescing, and requested-versus-active indication. | `ux-contract`, `preset-contract` |
-| Bypass truth table | Trigger edge versus sustained gate, switch and jack priority, insertion/removal, power-up, simultaneous changes, per-channel behavior, and transition policy. | `ux-contract` |
-| Stereo audio behavior | Left/right jack normaling, unplugged behavior, shared-control application, bypass routing, and calibration/headroom. | `ux-contract`, `electrical-contract` |
-| Supported processing | Measure allowed stereo NAM/IR combinations, state placement, timing/memory margins, and transition costs. Change product scope only through a recorded decision if a desired combination does not fit. | `dsp-feasibility` |
+| Preset selection specifications | Supported `N`, slot numbering, quantization/hysteresis/dwell, empty-slot identification, endpoints, measurable stability/load latency and requested-versus-active/error indication. Live startup selection, initial/later failure routing and latest-stable-request publication are accepted in [ADR 0001](decisions/0001-stereo-ux-contract.md). | `preset-contract` |
+| Bypass and transition implementation | Specify electrical thresholds, hysteresis, timing, valid-input qualification and measurable temporary-dry handoff bounds. Held-gate priority, LED meaning and dry/failure routing are accepted in [ADR 0001](decisions/0001-stereo-ux-contract.md); implement safe publication rather than copying the pedal's fixed delay. | `electrical-contract`, `bypass-io`, `bypass-state`, `preset-loader` |
+| Audio electrical transfer | Specify levels, calibration/headroom and fixed dry-path transfer. Input normaling, unplugged source routing and OUTPUT exclusion during dry bypass are already accepted in [ADR 0001](decisions/0001-stereo-ux-contract.md). | `electrical-contract`, `audio` |
+| Supported processing | Measure allowed stereo NAM/IR combinations, state placement, timing/memory margins, and transition costs; specify and validate the linked detector/gain law across currently processing channels. Change product scope only through a recorded decision if a desired combination does not fit. | `dsp-feasibility` |
 | Display | Meaning of the suggested “eight-segment” display, digit count, readability, loading/error states, technology, interface, refresh/noise, pin and power cost. | `display-choice` |
 | Optional SD | Include, reserve for, or defer SD; select socket/front access, bus/mode, card/filesystem policy, removal/error behavior, and its relationship to the preset catalog. | `sd-choice` |
 | Physical and power envelope | HP/depth/stack, power connector and rails, whether rack +5 V is required, current/inrush/thermal budgets, mounting and recovery access. | `panel`, `power` |
@@ -42,6 +47,41 @@ depth, hand/patch access, board stack, and connector placement are not yet selec
 The initial target is a stereo pair with shared controls and selection. Dual-mono operation may be
 considered as a later mode if it preserves the accepted interface and has a separate behavior and
 resource contract; it is not a reason to add two full control sets to the first module.
+
+The bypass source-priority table applies independently to each channel. While a gate cable is
+patched, the panel toggle has no effect on the requested mode; removing the cable restores the
+toggle's current position, including changes made while patched. A short pulse bypasses only
+while high, without latching. A valid gate already high at startup or insertion requests bypass;
+it does not need a new rising edge. A patched low gate must remain distinguishable from an
+unpatched jack. The accepted behavior does not choose the jack-detection/normaling circuit,
+electrical thresholds or pre-valid-input fallback.
+
+LEFT/MONO normaling shares an input signal only in the accepted unpatched-RIGHT case; the two
+DSP channels retain separate state and their own bypass paths. This is different from processing
+one mono channel and copying its output. Silence in the source table does not require output
+samples to be zero or processing histories/tails to be cleared. Dry bypass uses the selected input source
+and ignores every user-controlled INPUT/OUTPUT gain and gate/EQ/NAM/IR stage; its fixed analog and
+calibration transfer remains part of the electrical contract.
+
+All seven pot/CV pairs use replacement: a patched CV owns the control while the pot is ignored.
+Removing the cable resumes the pot's **current** value with smoothing, including any movement
+made while patched. No pickup/soft-takeover or retained previous-pot value is used.
+Smoothing timing, electrical ranges and preset quantization still need their assigned specifications.
+Startup selection follows that live source after settling; it does not give a stored/default slot
+priority. If A is active, B is loading and C becomes the latest stable selection, B cannot publish:
+retain A as committed and recoverable while C is prepared, allowing bounded dry during required
+exclusive preparation or activation. Returning to A cancels
+B without unnecessary reload. Before any valid preset, use dry; a later failure keeps the last
+working preset and reports the error. Preserve both channels' bypass commands during loading and
+publish the shared preset coherently. See [ADR 0001](decisions/0001-stereo-ux-contract.md).
+
+The linked noise gate considers only channels currently processing. A bypassed channel neither
+contributes to that detector nor receives gating in its dry path. The LED follows the actual route:
+lit for processing, off for dry/bypassed, including initial fallback and temporary dry handoff.
+The temporary-dry policy does not promise uninterrupted processing or memory for two complete
+engines. It permits no intentional silent handoff, and does not adopt the pedal's
+fixed-delay synchronization; [#27](https://github.com/tahoma/t3k-diy-pedal/issues/27) must provide safe
+publication and measured transition bounds.
 
 ## Evidence and acceptance boundaries
 

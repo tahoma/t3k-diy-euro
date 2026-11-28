@@ -9,14 +9,14 @@ physical/logical contracts; [decisions](decisions/README.md) record accepted tec
 
 | Concern | Current implementation | Required or proposed module work |
 | --- | --- | --- |
-| Audio routing | `AudioCallback` reads the left input and writes the processed/bypass result to both outputs. One gate/EQ chain and one convolver are shared globally. | True left/right routing with independent mutable processing state, seven shared controls, and two bypass states. |
+| Audio routing | `AudioCallback` reads the left input and writes the processed/bypass result to both outputs. One gate/EQ chain and one convolver are shared globally. | True left/right paths with separate NAM/EQ/convolver histories and a deliberate linked noise-gate envelope across currently processing channels. LEFT/MONO feeds both inputs only when RIGHT is unpatched. See [ADR 0001](decisions/0001-stereo-ux-contract.md). |
 | NAM resources | Two A2-Lite instances support two serial blocks in one mono chain. | A stereo profile needs measured instance/state/weight and memory-placement budgets; two complete dual-NAM chains would need four instances. |
-| Controls | Six ADC channels, A0–A5, feed gain/volume/EQ/gate mappings. Four digital inputs read the rotary selector. | Seven shared pot/CV pairs, protected analog interfaces, calibrated mappings, and bounded control sampling/smoothing. |
-| Bypass | One footswitch toggles one `effect_active` state. Bypass still applies output volume and duplicates left input. | Two switch/LED/trigger paths using an explicit priority/transition truth table; bypass routing/volume policy remains a decision. |
+| Controls | Six ADC channels, A0–A5, feed gain/volume/EQ/gate mappings. Four digital inputs read the rotary selector. | Seven shared pot/CV pairs: patched CV replaces the pot; unpatch returns to the current pot with smoothing. Protected/calibrated interfaces and exact conditioning remain downstream work. |
+| Bypass | One footswitch toggles one `effect_active` state. Bypass still applies output volume and duplicates left input. | Two toggle/LED/gate paths. Patched high requests bypass; patched low requests processing; unplugging restores the current toggle. Dry bypass skips all parameter gain, including OUTPUT. Each LED is lit for processing and off for dry/fallback. |
 | Preset bank | Format v2 has a variable entry count, while the app builds four slots and the physical selector chooses four. | A finite catalog count `N`, capability/version negotiation, consumer bounds validation, and expanded app/CLI/sync behavior. |
 | Preset transport | QSPI bank at `0x90600000`; the current bootloader-writable region gives `0x1c0000` bytes (1.75 MiB). Serial directory output caps entries at 16. | Catalog/storage policy must fit the qualified flash layout or explicitly migrate it; remove unrelated UI/protocol caps deliberately. |
-| Preset loading | `SwitchToPreset` clears `model_loaded`, delays 3 ms, loads/prewarms, and reenables processing. | An explicit audio-safe ownership/handoff design with bounded requests, cancellation/coalescing, failure policy, and audible transitions. |
-| Indication | Four preset LEDs plus one status LED. | Selected/requested/loading/error semantics; display technology and GPIO/power budget remain open. |
+| Preset loading | `SwitchToPreset` clears `model_loaded`, delays 3 ms, loads/prewarms, and reenables processing. | Retain the last committed/recoverable preset while preparing; permit bounded dry-through where exclusive work requires it. Latest stable request wins; stale candidates cannot publish. Failures retain/resume the last valid preset; if none is active, use dry fallback. Publication/lifetime and measured transition bounds remain downstream. |
+| Indication | Four preset LEDs plus one status LED. | Distinguish requested/preparing/active/failed states without reporting early activation. Display technology, exact presentation, and GPIO/power budget remain open. |
 | Connectivity | On-Seed USB-C is used for presets/firmware; no carrier SD interface exists. | Front USB extension/recovery and an optional front SD carrier interface. |
 | Power/mechanics | Pedal supply, enclosure, board, jacks, pots, and off-board wiring. | Rack power and stereo/CV carrier with a jointly designed panel, board stack, connectors, and grounding/protection. |
 
@@ -35,8 +35,10 @@ Naively doubling those percentages is only a warning about feasibility, not a st
 
 The `dsp-feasibility` issue must produce a supported-profile matrix with worst-case callback cycles,
 actual clock/deadline, memory-region usage, audio/control/storage load, and transition behavior.
-Independent channel state is mandatory even if channels use the same preset and share immutable
-weights. No silent mono sum, channel duplication, or omitted processing stage is an acceptable
+Independent channel audio/model/filter/convolution state is mandatory even if channels use the same
+preset and share immutable weights. The accepted linked noise-gate detector/envelope is an explicit
+shared control; bypassed channels do not contribute and their dry audio remains ungated.
+No silent mono sum, channel duplication, or omitted processing stage is an acceptable
 substitute for a recorded scope decision. Older hardware can provide qualified R&D evidence under
 [the compatibility guide](hardware-compatibility.md); final Seed3/carrier acceptance remains separate.
 
@@ -46,7 +48,7 @@ substitute for a recorded scope decision. Older hardware can provide qualified R
 | --- | --- | --- |
 | Board/electrical adapter | Seed/carrier initialization, ADC/GPIO/codec mapping, calibration constants, protected inputs, display/USB/SD effects. | Portable parameter math, preset-format policy, or shared DSP channel state. |
 | Control model | Shared normalized values/units, parameter transfer functions, filtering, preset quantization, bypass event/priority state. | Blocking I/O or storage/device ownership. |
-| Audio engine | Independent channel state, routing, supported chain execution, deadline accounting and safe state consumption. | Filesystem access, allocation, display refresh, or unbounded work in the callback. |
+| Audio engine | Independent channel audio/model/filter/convolver state, explicit linked noise-gate control, routing, supported chain execution, deadline accounting and safe state consumption. | Filesystem access, allocation, display refresh, or unbounded work in the callback. |
 | Preset catalog and loader | Validated catalog/asset bounds, format/version checks, lookup, staging, preparation, request coalescing, and published-state lifetime. | A delay-based assumption that no callback still references mutable state. |
 | Transport/capabilities | Device-supported counts/profiles/versions and checked USB/serial/optional-SD transfers and status. | A browser-only fixed slot count or assumptions that incompatible firmware will accept a bank. |
 | Authoring tools | Model/IR conversion, metadata policy, bank construction, browser editing, and shared test fixtures. | Consumer-specific corrections hiding producer metadata errors. |
@@ -59,8 +61,12 @@ observable contracts. Keep hardware-specific effects thin and portable logic ind
 
 The intended contract is **sample → normalize/filter → resolve shared controls and bypass events →
 request a bounded preset selection → prepare outside the audio callback → publish a valid state →
-report requested/active/loading/error status**. The exact publication and audible-transition mechanism
-is an open design decision. The existing volatile flag and fixed delay are not a completed solution.
+report requested/active/loading/error status**. [ADR 0001](decisions/0001-stereo-ux-contract.md)
+accepts live selection at startup, dry fallback before a preset is ready, retention of the last valid
+preset on failure, and skipping superseded requests. Publication uses a coherent stereo transaction;
+if exclusive preparation/activation is needed, use bounded dry-through following the pedal's audible
+policy. Exact ownership/publication and transition conditioning/duration require measured design in
+#4/#27. The existing volatile flag and fixed delay are not a completed solution.
 
 Choose `N` together with CV resolution/noise, quantization stability, display capacity, storage space,
 load latency and supported stereo profiles. More SD capacity alone does not make more slots usable.
