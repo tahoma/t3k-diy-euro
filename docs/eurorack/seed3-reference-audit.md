@@ -1,6 +1,6 @@
 # Seed3 Eurorack Dev Kit reference audit
 
-Issue owner: [#6](https://github.com/tahoma/t3k-diy-pedal/issues/6). Reviewed 2026-11-28.
+Issue owner: [#6](https://github.com/tahoma/t3k-diy-euro/issues/6). Reviewed 2026-11-28.
 
 This note records schematic evidence and ideal calculations for interface planning. Electrical
 targets for this module require a separate accepted contract; no circuit here has been measured
@@ -48,7 +48,7 @@ the unrequested addition of the user's pot value to CV.
 
 The conditioner operates near its supply endpoints. Usable rail margins, component tolerances,
 ADC settling, overrange protection, and powered-off behavior require calculations and testing in
-[#15](https://github.com/tahoma/t3k-diy-pedal/issues/15); a nominal transfer equation does not
+[#15](https://github.com/tahoma/t3k-diy-euro/issues/15); a nominal transfer equation does not
 establish those limits.
 
 ## Audio paths
@@ -65,7 +65,7 @@ which exceeds the reference's +/-12 V supplies before allowing any op-amp output
 The actual clean output range must therefore be established separately from that extrapolated
 digital full-scale number. [ADR 0002](decisions/0002-electrical-interface-contract.md) selects
 10 Vpp nominal/clean 20 Vpp swing and fixed dry-gain/quality targets;
-[#17](https://github.com/tahoma/t3k-diy-pedal/issues/17) determines actual converter full scales,
+[#17](https://github.com/tahoma/t3k-diy-euro/issues/17) determines actual converter full scales,
 gain realization and fixed calibration and validates the complete path.
 
 Keep ADC and DAC full-scale calibration independent. The Seed3 datasheet's +/-1.8 V input rating
@@ -87,7 +87,7 @@ implement our maintained-toggle override or distinguish a valid patched low from
 The schematic gives neither an explicit Schmitt threshold/hysteresis contract nor a reverse-base
 clamp. Negative patch tolerance and power-off isolation need explicit evidence. Define guaranteed
 low/high levels, the hysteresis band, bias of a floating patched cable, minimum high/low durations,
-and audible response together in #6/[#18](https://github.com/tahoma/t3k-diy-pedal/issues/18).
+and audible response together in #6/[#18](https://github.com/tahoma/t3k-diy-euro/issues/18).
 Apply high=BYPASS/low=PROCESS at the logical interface even if the conditioned GPIO is inverted.
 
 ## USB and power boundaries
@@ -95,11 +95,11 @@ Apply high=BYPASS/low=PROCESS at the logical interface even if the conditioned G
 The reference's J7 USB-C data nets connect to physical Seed header pins 36/37 (logical D29/D30,
 the separate USB peripheral). Our accepted front-panel USB is an extension of the **on-Seed
 programming/data connector**. Do not infer an interchangeable programming or VBUS-power topology
-from J7; [#21](https://github.com/tahoma/t3k-diy-pedal/issues/21) owns that implementation.
+from J7; [#21](https://github.com/tahoma/t3k-diy-euro/issues/21) owns that implementation.
 
 Rack rails, local regulation, reverse-polarity protection, USB/rack power interaction, current,
 inrush and thermal limits require the power interface contract and measured budget in
-[#14](https://github.com/tahoma/t3k-diy-pedal/issues/14). The reference provides a starting circuit;
+[#14](https://github.com/tahoma/t3k-diy-euro/issues/14). The reference provides a starting circuit;
 its schematic alone is not a measurement of this module's power demand or fault tolerance.
 
 Page 4 uses rack +/-12 V and ground, with ferrites, polarity-protection diodes and filtering.

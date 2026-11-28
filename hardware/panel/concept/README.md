@@ -1,8 +1,8 @@
 # Compact panel concepts
 
-Editable first sketches for [issue #44](https://github.com/tahoma/t3k-diy-pedal/issues/44).
+Editable first sketches for [issue #44](https://github.com/tahoma/t3k-diy-euro/issues/44).
 These are millimetre-scale packing studies, not drill templates, selected parts, or a manufactured
-fit claim. [Issue #20](https://github.com/tahoma/t3k-diy-pedal/issues/20) owns final parts, panel/PCB
+fit claim. [Issue #20](https://github.com/tahoma/t3k-diy-euro/issues/20) owns final parts, panel/PCB
 packaging, rail/screw clearances, depth, cable routing and a 1:1 physical review.
 
 ## Edit and regenerate

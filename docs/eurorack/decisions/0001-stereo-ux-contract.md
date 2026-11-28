@@ -1,7 +1,7 @@
 # Stereo control and audio behavior contract
 
 - Status: Accepted
-- Owning issue: [#2](https://github.com/tahoma/t3k-diy-pedal/issues/2)
+- Owning issue: [#2](https://github.com/tahoma/t3k-diy-euro/issues/2)
 - Date: 2026-11-28
 - Decision owner: Tahoma
 - Supersedes: None
@@ -31,9 +31,9 @@ including movement made while patched. Smoothing limits abrupt changes; it does 
 source until the pot crosses its value. PRESET uses the same ownership rule, with discrete selection
 stability and request handling in addition to source-transfer conditioning. Exact filtering,
 settling, voltage ranges, mappings, and clipping policies belong to
-[#6](https://github.com/tahoma/t3k-diy-pedal/issues/6) and
-[#24](https://github.com/tahoma/t3k-diy-pedal/issues/24); selector conditioning belongs to
-[#28](https://github.com/tahoma/t3k-diy-pedal/issues/28). No voltage-based cable-presence heuristic
+[#6](https://github.com/tahoma/t3k-diy-euro/issues/6) and
+[#24](https://github.com/tahoma/t3k-diy-euro/issues/24); selector conditioning belongs to
+[#28](https://github.com/tahoma/t3k-diy-euro/issues/28). No voltage-based cable-presence heuristic
 may reinterpret a valid patched zero as the pot source. This contract permits switched-jack source
 selection; it does not require independently digitizing both sources or a separate presence GPIO.
 
@@ -53,8 +53,8 @@ enters its own processing/bypass path; outputting one computed mono result twice
 this requirement. Both outputs remain separate, even with only one input patched. There is no
 automatic summing to the left output when the right output is unused. Circuit implementation,
 normal-contact behavior, unpatched-input bias/noise, and jack calibration belong to
-[#6](https://github.com/tahoma/t3k-diy-pedal/issues/6) and
-[#17](https://github.com/tahoma/t3k-diy-pedal/issues/17).
+[#6](https://github.com/tahoma/t3k-diy-euro/issues/6) and
+[#17](https://github.com/tahoma/t3k-diy-euro/issues/17).
 
 The table specifies input sources, not an instruction to erase existing DSP tails/state when an
 input is unplugged. Neither channel's dry route may use the other channel's processed output.
@@ -84,9 +84,9 @@ the routing table below distinguishes the command from the effective route.
   the source priority even when the patched signal is 0 V. Do not infer cable presence from voltage.
 - Electrical high/low thresholds, hysteresis, debounce, minimum useful pulse duration, response
   latency, insertion transients, and abnormal/unpowered behavior belong to
-  [#6](https://github.com/tahoma/t3k-diy-pedal/issues/6),
-  [#18](https://github.com/tahoma/t3k-diy-pedal/issues/18), and
-  [#29](https://github.com/tahoma/t3k-diy-pedal/issues/29).
+  [#6](https://github.com/tahoma/t3k-diy-euro/issues/6),
+  [#18](https://github.com/tahoma/t3k-diy-euro/issues/18), and
+  [#29](https://github.com/tahoma/t3k-diy-euro/issues/29).
 
 ## Accepted: dry bypass ignores parameter controls
 
@@ -99,10 +99,10 @@ Toggling bypass may change level when the processed route has a different gain.
 This is digital dry bypass through the powered codec/carrier, not a relay or a promise of
 power-off signal continuity. The intended dry route has no user-controlled gain; exact jack-to-jack
 gain, headroom, latency, calibration, and transition measurements must be specified in
-[#6](https://github.com/tahoma/t3k-diy-pedal/issues/6) and verified in
-[#17](https://github.com/tahoma/t3k-diy-pedal/issues/17),
-[#23](https://github.com/tahoma/t3k-diy-pedal/issues/23), and
-[#29](https://github.com/tahoma/t3k-diy-pedal/issues/29).
+[#6](https://github.com/tahoma/t3k-diy-euro/issues/6) and verified in
+[#17](https://github.com/tahoma/t3k-diy-euro/issues/17),
+[#23](https://github.com/tahoma/t3k-diy-euro/issues/23), and
+[#29](https://github.com/tahoma/t3k-diy-euro/issues/29).
 
 Continue tracking shared controls during bypass; returning to processing uses their current smoothed
 values. Fixed input/output calibration compensation is distinct from OUTPUT attenuation. Transition
@@ -114,8 +114,8 @@ Once control inputs are valid and settled, startup requests the **live** PRESET 
 not a remembered or fixed slot. Other controls and both bypass sources also follow their live
 physical states; there is no restored hidden bypass latch. Before controls/audio I/O are valid,
 initialization must prevent uncontrolled output; exact startup sequencing and power-transient
-limits belong to [#6](https://github.com/tahoma/t3k-diy-pedal/issues/6) and
-[#39](https://github.com/tahoma/t3k-diy-pedal/issues/39).
+limits belong to [#6](https://github.com/tahoma/t3k-diy-euro/issues/6) and
+[#39](https://github.com/tahoma/t3k-diy-euro/issues/39).
 
 Once audio I/O is operating, apply this routing table independently to each channel. `Ready`
 means a successfully prepared and published shared stereo preset, not merely a readable catalog
@@ -143,10 +143,10 @@ processed audibility while this separate transition state is present.
   and shared control changes during loading. A preset cannot force a gated channel into processing.
 - A selected-but-unavailable preset remains the requested identity; do not silently select a
   neighboring valid slot. Empty/catalog identity rules remain owned by
-  [#7](https://github.com/tahoma/t3k-diy-pedal/issues/7).
+  [#7](https://github.com/tahoma/t3k-diy-euro/issues/7).
 
 The loader's publication/lifetime mechanism belongs to
-[#27](https://github.com/tahoma/t3k-diy-pedal/issues/27). The retained-active behavior is a required
+[#27](https://github.com/tahoma/t3k-diy-euro/issues/27). The retained-active behavior is a required
 outcome, not permission to mutate its live DSP state while preparing a replacement or an assumption
 that two complete engine allocations fit the hardware.
 
@@ -173,12 +173,12 @@ Failure of the latest request must not resurrect an abandoned intermediate candi
 Requested, preparing, active, and failed are distinct semantic states. Do not indicate a preset as
 active before the audio engine has adopted it. If A is active while C prepares or fails, preserve A's
 active identity and make C's pending/failed identity distinguishable. Exact numeric slot IDs, finite
-capacity `N`, and catalog holes belong to [#7](https://github.com/tahoma/t3k-diy-pedal/issues/7);
+capacity `N`, and catalog holes belong to [#7](https://github.com/tahoma/t3k-diy-euro/issues/7);
 display hardware and actual status presentation belong to
-[#8](https://github.com/tahoma/t3k-diy-pedal/issues/8). Thresholds, dwell/hysteresis, response limits,
-and measured selection reliability belong to [#6](https://github.com/tahoma/t3k-diy-pedal/issues/6),
-[#24](https://github.com/tahoma/t3k-diy-pedal/issues/24), and
-[#28](https://github.com/tahoma/t3k-diy-pedal/issues/28).
+[#8](https://github.com/tahoma/t3k-diy-euro/issues/8). Thresholds, dwell/hysteresis, response limits,
+and measured selection reliability belong to [#6](https://github.com/tahoma/t3k-diy-euro/issues/6),
+[#24](https://github.com/tahoma/t3k-diy-euro/issues/24), and
+[#28](https://github.com/tahoma/t3k-diy-euro/issues/28).
 
 ## Accepted: processing LEDs
 
@@ -190,9 +190,9 @@ the preset indicator communicates the load error separately.
 
 Silence caused by the noise gate or OUTPUT at zero is still a processing route and does not turn
 the processing LED off. Indicator update latency and transition synchronization belong to
-[#29](https://github.com/tahoma/t3k-diy-pedal/issues/29). Do not overload this binary indication with
+[#29](https://github.com/tahoma/t3k-diy-euro/issues/29). Do not overload this binary indication with
 clipping/error patterns that falsely imply a route change; any additional indication needs an
-unambiguous scheme in [#8](https://github.com/tahoma/t3k-diy-pedal/issues/8) and #29.
+unambiguous scheme in [#8](https://github.com/tahoma/t3k-diy-euro/issues/8) and #29.
 
 ## Accepted: linked stereo noise gate
 
@@ -205,8 +205,8 @@ With neither channel processing, the linked gate has no audible effect.
 This is a deliberate shared control/envelope, not shared audio/model history. NAM state, EQ filters,
 convolution delay lines, and channel sample buffers remain independent; do not mix the channels'
 audio signals. Detector combination, attack/release/hold, calibration and gate/bypass re-entry
-transitions belong to [#6](https://github.com/tahoma/t3k-diy-pedal/issues/6) and
-[#23](https://github.com/tahoma/t3k-diy-pedal/issues/23). They must satisfy the linked behavior without
+transitions belong to [#6](https://github.com/tahoma/t3k-diy-euro/issues/6) and
+[#23](https://github.com/tahoma/t3k-diy-euro/issues/23). They must satisfy the linked behavior without
 cross-channel nonlinear/filter/convolver state leakage.
 
 Gate membership means channels eligible for the processing route, not channels whose gate is
@@ -228,9 +228,9 @@ pedal's inherited dry route. OUTPUT at zero does not mute startup, handoff, or n
 dry audio. Consequently, handoff may temporarily change level if the processing route is attenuated.
 Avoidable clicks need transition conditioning; exact technique, maximum dry
 duration, latency and measurable artifact limits belong to
-[#4](https://github.com/tahoma/t3k-diy-pedal/issues/4),
-[#6](https://github.com/tahoma/t3k-diy-pedal/issues/6), and
-[#27](https://github.com/tahoma/t3k-diy-pedal/issues/27).
+[#4](https://github.com/tahoma/t3k-diy-euro/issues/4),
+[#6](https://github.com/tahoma/t3k-diy-euro/issues/6), and
+[#27](https://github.com/tahoma/t3k-diy-euro/issues/27).
 
 Preserve the last valid preset so it can resume after failed activation. A stale candidate cannot
 publish during the dry handoff. Coherent publication, rollback, resource lifetime and exclusive
@@ -245,16 +245,16 @@ parts on their behalf. Their electrical/performance choices must preserve the ac
 
 | Remaining detail | Owning issue(s) | Required handoff |
 | --- | --- | --- |
-| CV/pot ranges, mappings, taper, endpoint/saturation behavior and calibration | [#6](https://github.com/tahoma/t3k-diy-pedal/issues/6) | Per-control units/ranges, tolerances, fault envelope and measurable bandwidth |
-| ADC resources and source selection/normal contacts | [#5](https://github.com/tahoma/t3k-diy-pedal/issues/5), [#15](https://github.com/tahoma/t3k-diy-pedal/issues/15), [#24](https://github.com/tahoma/t3k-diy-pedal/issues/24) | Budgeted circuit/pins and settling/smoothing without zero-voltage presence inference |
-| Audio levels, fixed dry calibration, jack normals, latency/headroom and power transients | [#6](https://github.com/tahoma/t3k-diy-pedal/issues/6), [#17](https://github.com/tahoma/t3k-diy-pedal/issues/17), [#39](https://github.com/tahoma/t3k-diy-pedal/issues/39) | Protected carrier and measured normal/dry/processed routing |
-| Gate thresholds, bias of floating patched cables, pulse response, debounce and insertion transients | [#6](https://github.com/tahoma/t3k-diy-pedal/issues/6), [#18](https://github.com/tahoma/t3k-diy-pedal/issues/18), [#29](https://github.com/tahoma/t3k-diy-pedal/issues/29) | Minimum supported high/low duration, latency, stable source priority and transition artifacts |
-| Preset capacity, identities/numbering, holes, storage/format compatibility and bank changes | [#7](https://github.com/tahoma/t3k-diy-pedal/issues/7) | Finite supported catalog and explicit absent/corrupt/incompatible outcomes |
-| Selection quantization, hysteresis/dwell, smoothing and measurable request-rate limits | [#6](https://github.com/tahoma/t3k-diy-pedal/issues/6), [#28](https://github.com/tahoma/t3k-diy-pedal/issues/28) | Stable/reachable bins and documented response, without an audio-rate promise |
-| Transaction publication/cancellation/lifetime, retry policy and transition implementation | [#4](https://github.com/tahoma/t3k-diy-pedal/issues/4), [#27](https://github.com/tahoma/t3k-diy-pedal/issues/27) | Measured CPU/RAM and transition bounds; no stale publication or unbounded retries |
-| Display digits/technology, exact status patterns, simultaneous active/request/error presentation | [#8](https://github.com/tahoma/t3k-diy-pedal/issues/8) | State-to-indication table preserving active versus pending/failed identities |
-| Noise-gate detector/envelope, DSP tails, and supported stereo profiles | [#4](https://github.com/tahoma/t3k-diy-pedal/issues/4), [#23](https://github.com/tahoma/t3k-diy-pedal/issues/23) | Documented routing/state and measured response for supported profiles |
-| Panel layout/legends, front USB/recovery and optional SD | [#20](https://github.com/tahoma/t3k-diy-pedal/issues/20), [#21](https://github.com/tahoma/t3k-diy-pedal/issues/21), [#9](https://github.com/tahoma/t3k-diy-pedal/issues/9) | Unambiguous pot/CV and gate/bypass associations, accessible connectors and explicit SD decision |
+| CV/pot ranges, mappings, taper, endpoint/saturation behavior and calibration | [#6](https://github.com/tahoma/t3k-diy-euro/issues/6) | Per-control units/ranges, tolerances, fault envelope and measurable bandwidth |
+| ADC resources and source selection/normal contacts | [#5](https://github.com/tahoma/t3k-diy-euro/issues/5), [#15](https://github.com/tahoma/t3k-diy-euro/issues/15), [#24](https://github.com/tahoma/t3k-diy-euro/issues/24) | Budgeted circuit/pins and settling/smoothing without zero-voltage presence inference |
+| Audio levels, fixed dry calibration, jack normals, latency/headroom and power transients | [#6](https://github.com/tahoma/t3k-diy-euro/issues/6), [#17](https://github.com/tahoma/t3k-diy-euro/issues/17), [#39](https://github.com/tahoma/t3k-diy-euro/issues/39) | Protected carrier and measured normal/dry/processed routing |
+| Gate thresholds, bias of floating patched cables, pulse response, debounce and insertion transients | [#6](https://github.com/tahoma/t3k-diy-euro/issues/6), [#18](https://github.com/tahoma/t3k-diy-euro/issues/18), [#29](https://github.com/tahoma/t3k-diy-euro/issues/29) | Minimum supported high/low duration, latency, stable source priority and transition artifacts |
+| Preset capacity, identities/numbering, holes, storage/format compatibility and bank changes | [#7](https://github.com/tahoma/t3k-diy-euro/issues/7) | Finite supported catalog and explicit absent/corrupt/incompatible outcomes |
+| Selection quantization, hysteresis/dwell, smoothing and measurable request-rate limits | [#6](https://github.com/tahoma/t3k-diy-euro/issues/6), [#28](https://github.com/tahoma/t3k-diy-euro/issues/28) | Stable/reachable bins and documented response, without an audio-rate promise |
+| Transaction publication/cancellation/lifetime, retry policy and transition implementation | [#4](https://github.com/tahoma/t3k-diy-euro/issues/4), [#27](https://github.com/tahoma/t3k-diy-euro/issues/27) | Measured CPU/RAM and transition bounds; no stale publication or unbounded retries |
+| Display digits/technology, exact status patterns, simultaneous active/request/error presentation | [#8](https://github.com/tahoma/t3k-diy-euro/issues/8) | State-to-indication table preserving active versus pending/failed identities |
+| Noise-gate detector/envelope, DSP tails, and supported stereo profiles | [#4](https://github.com/tahoma/t3k-diy-euro/issues/4), [#23](https://github.com/tahoma/t3k-diy-euro/issues/23) | Documented routing/state and measured response for supported profiles |
+| Panel layout/legends, front USB/recovery and optional SD | [#20](https://github.com/tahoma/t3k-diy-euro/issues/20), [#21](https://github.com/tahoma/t3k-diy-euro/issues/21), [#9](https://github.com/tahoma/t3k-diy-euro/issues/9) | Unambiguous pot/CV and gate/bypass associations, accessible connectors and explicit SD decision |
 
 ## Evidence and alternatives
 

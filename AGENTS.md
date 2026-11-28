@@ -39,7 +39,7 @@
   it does not latch. Follow the accepted table in [ADR 0001](docs/eurorack/decisions/0001-stereo-ux-contract.md).
 - Dry bypass skips INPUT GAIN, noise gate, EQ, NAM, IR and the OUTPUT pot/CV. Setting processed
   OUTPUT to zero must not mute bypass. Follow ADR 0002's dry-gain/quality targets;
-  [#17](https://github.com/tahoma/t3k-diy-pedal/issues/17) implements and measures analog/converter calibration.
+  [#17](https://github.com/tahoma/t3k-diy-euro/issues/17) implements and measures analog/converter calibration.
 - Follow the live preset pot/CV after startup settling. Until the first valid preset is ready, route
   dry; a later load failure keeps the last working preset and reports an error. The latest stable
   request wins: superseded loads cannot publish, and returning to the active preset cancels pending
@@ -53,7 +53,7 @@
   where safe. Required exclusive preparation or activation may use bounded temporary dry routing
   rather than intentional silence, then publish the latest candidate or restore the prior preset
   on failure. This does not assume memory for two engines. Safe synchronization and measured bounds
-  belong to [#27](https://github.com/tahoma/t3k-diy-pedal/issues/27); the pedal's fixed delay is not a
+  belong to [#27](https://github.com/tahoma/t3k-diy-euro/issues/27); the pedal's fixed delay is not a
   synchronization contract. Apply the parameter-independent dry path and latest-request/failure rules.
 - Expose the Seed USB-C connection at the panel and account for firmware recovery access.
 - Front-accessible SD is optional and requires a carrier/socket interface; do not assume an on-Seed slot.
@@ -72,7 +72,7 @@
 ## Repository and ownership
 
 - Immediately after creating a GitHub issue in this repository, add its number, linked title, bounded
-  outcome and dependencies to [roadmap issue #1](https://github.com/tahoma/t3k-diy-pedal/issues/1)'s
+  outcome and dependencies to [roadmap issue #1](https://github.com/tahoma/t3k-diy-euro/issues/1)'s
   **description as part of the same task**. A native sub-issue relationship does not replace that
   description entry. Keep `docs/eurorack/roadmap.md` and `docs/eurorack/issues.json` synchronized,
   and add the appropriate native sub-issue and blocked-by relationships as well.
@@ -88,7 +88,7 @@
   distinguish Not planned from Done, and identify the original issue when marking Duplicate.
   Linked status text is a snapshot, not a live Markdown field. Follow the commands and fallback
   rules in the roadmap's status-maintenance section; verify status writes by reading them back.
-- Work in the personal fork, `tahoma/t3k-diy-pedal`; `origin` is the fork and `upstream` preserves
+- Work in the personal fork, `tahoma/t3k-diy-euro`; `origin` is the fork and `upstream` preserves
   `tone-3000/t3k-diy-pedal`. Use the repository's `tahoma/` branch prefix for new branches.
 - Preserve upstream intake points with immutable annotated tags named
   `upstream/main/YYYY-MM-DD-<short-upstream-sha>`. After each successful integration of a new

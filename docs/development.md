@@ -21,7 +21,7 @@ needed for their corresponding flashing workflows, not for compiling a firmware 
 
 ## Upstream baselines and syncs
 
-`origin` is the personal fork, `tahoma/t3k-diy-pedal`; `upstream` is
+`origin` is the personal fork, `tahoma/t3k-diy-euro`; `upstream` is
 `tone-3000/t3k-diy-pedal`. Preserve the initial fork point and each subsequently incorporated
 `upstream/main` revision with an **annotated, immutable** tag:
 
@@ -35,7 +35,7 @@ in the annotation. Do not tag the integration merge commit as though it were the
 Keep these tags separate from `v*` release tags and push each explicitly, without `--tags` or force.
 
 The initial tag is
-[`upstream/main/2026-11-28-f11d98a`](https://github.com/tahoma/t3k-diy-pedal/tree/upstream%2Fmain%2F2026-11-28-f11d98a),
+[`upstream/main/2026-11-28-f11d98a`](https://github.com/tahoma/t3k-diy-euro/tree/upstream%2Fmain%2F2026-11-28-f11d98a),
 pointing to `f11d98a394d652addf27da0475e19d5ae410d32e`.
 The first fork-owned commit, `6aaf48394b77b9a7256f93b7abd2f0f91b2628e2`, has that upstream
 commit as its immediate parent (`6aaf483^ = f11d98a`). The tag annotation's phrase "directly parents"

@@ -23,9 +23,9 @@ they are not measurements or claims that the pedal, reference DevKit, or a proto
 | Rack power | Rack +12 V, ground and -12 V; generate digital power locally. No rack +5 V requirement. | #14/#21 specify connector, qualified rail window, local supply voltage, regulation, current/inrush/heat, protection and USB coexistence. |
 
 These are accepted design and test requirements from
-[#6](https://github.com/tahoma/t3k-diy-pedal/issues/6), with component-dependent allocations owned
+[#6](https://github.com/tahoma/t3k-diy-euro/issues/6), with component-dependent allocations owned
 by the issues above and the downstream table in ADR 0002. Pin/resource allocation remains
-[#5](https://github.com/tahoma/t3k-diy-pedal/issues/5); no target assigns a pin or selects the override circuit.
+[#5](https://github.com/tahoma/t3k-diy-euro/issues/5); no target assigns a pin or selects the override circuit.
 Characterize CV source dependence at least at 0 ohm, 100 ohm and 1 kohm. Before accepting preset
 capacity, #7 records an error/noise budget supported by reference/component estimates; #15/#24
 then verify/refine those allocations in the circuit and firmware. This does not require delaying
@@ -152,7 +152,7 @@ apply; #15/#24 specify the circuit, calibration and smoothing implementation.
 Dry bypass takes the corresponding selected input source and skips INPUT GAIN, noise gate,
 EQ, NAM, IR and OUTPUT pot/CV processing. Processed OUTPUT at zero must not mute bypass.
 The matching fixed analog/calibration transfer and clean 20 Vpp headroom target require validation in
-[#17](https://github.com/tahoma/t3k-diy-pedal/issues/17). Each channel's LED is lit while processing
+[#17](https://github.com/tahoma/t3k-diy-euro/issues/17). Each channel's LED is lit while processing
 and off while dry/bypassed, including initial fallback and temporary dry handoff. Silence from
 the noise gate or OUTPUT at zero does not turn a processing LED off.
 
@@ -178,7 +178,7 @@ threshold-control mapping above is accepted.
   the latest candidate or restore the prior good preset on failure. Apply the same dry path and
   failure/latest-request rules; do not assume memory for two engines. Safe synchronization and
   measured handoff bounds belong to
-  [#27](https://github.com/tahoma/t3k-diy-pedal/issues/27); copying the pedal's fixed delay is not
+  [#27](https://github.com/tahoma/t3k-diy-euro/issues/27); copying the pedal's fixed delay is not
   an accepted synchronization mechanism.
 
 Preset-bin qualification, storage validation, maximum dry intervals and safe publication mechanics
