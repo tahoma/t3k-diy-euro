@@ -3,9 +3,31 @@
 Owning issue: [#44](https://github.com/tahoma/t3k-diy-euro/issues/44).
 Mechanical integration: [#20](https://github.com/tahoma/t3k-diy-euro/issues/20).
 
-This is the evolving spatial reference for the module. The user prefers a tight **4-6 HP** layout,
-with **8 HP** as a fallback to investigate. The first revision compares the same complete interface
-at those widths, making component assumptions and crowding visible before final parts are selected.
+This is the evolving spatial reference for the module. The active variants are **6 HP t3k / mono**
+and **8 HP t3k / stereo**. Earlier 4 HP and stereo 6 HP studies remain historical comparisons.
+Part selection, the common processing-board envelope, board stack and patched ergonomics remain
+subject to #20 validation; the drawings are not fabrication-ready layouts.
+
+## Accepted PRESET change; artwork follow-up
+
+[ADR 0008](decisions/0008-61-preset-push-encoder.md) replaces the PRESET pot with a **push encoder**
+and retains the separate PRESET CV jack. Six parameter pot/CV pairs remain. The selector supports
+61 stable logical indices 0–60, displayed as 1–61, with CV centers `V_i = i / 12 V`: 0 V selects
+preset 1 and 5 V selects preset 61. Holes do not rescale the map, and no CV bank layer is required.
+
+The existing editable layout models, SVG/PNG previews and diagnostics below still use the old
+PRESET-pot geometry. Its body, washer and actuator envelope are an **obsolete placeholder** for
+PRESET; these outputs have not been regenerated for an encoder. #20 must select a real push encoder,
+check A/B/PUSH wiring and actual body/mounting/actuator envelopes, then update the source geometry
+and regenerate the outputs. A previously clear pot study does not establish encoder fit in 6 HP
+mono or 8 HP stereo. Display part selection remains open.
+
+Required encoder A/B/PUSH are D3/D4/D5, with required PRESET presence on D26 and PRESET CV on
+A6/D21/ADC index6. A patched 0 V must own CV; the real detector and hardware qualification remain
+pending. The six parameter ADCs plus PRESET CV and front-end ID still use eight ADC channels.
+The other eight source-presence inputs and MIDI remain reserved; the GPIO budget is 18 required,
+9 reserved and 4 spare. Push gestures, browse/confirmation, unpatched startup/persistence and
+unplug/manual return remain #7/#28 decisions. No REC gesture is adopted.
 
 ## V1 SD deferral
 
@@ -15,7 +37,7 @@ keepout. Earlier `SD?` overlays are historical studies in Git, not part of the v
 remaining component positions, panel widths and REC treatment are unchanged; the diagnostics below
 still require the same mechanical and ergonomic follow-up.
 
-## First sketches
+## Historical stereo packing studies
 
 ![6 HP dense packing study](../../hardware/panel/concept/6hp-packing.png)
 
@@ -27,8 +49,8 @@ custom 4 HP construction is impossible.
 
 The compact 6 HP arrangement separates a two-column pot grid from a three-column jack matrix.
 Matching labels preserve each pot/CV association, with more visual lookup than the 8 HP arrangement.
-The 8 HP version gives the main parameter knobs and their CVs matching columns. These are starting
-layouts to revise, not a selected width.
+The 8 HP version gives the main parameter knobs and their CVs matching columns. These are
+historical layouts to revise; only the 8 HP stereo study remains an active stereo target.
 
 In the 8 HP revision, the two processing LEDs form a central L/R pair below PRESET and above the
 CV bank. Moving them away from the lower audio/bypass rows removes the first draft's four required
@@ -37,20 +59,23 @@ channel identity. This improves packing without resolving USB routing, hand acce
 
 ## Mono-only width comparison
 
-The requested mono alternative explores one audio input/output and one bypass path, like the
-original pedal, while retaining all seven pot/CV pairs. It is a comparison for
-[#20](https://github.com/tahoma/t3k-diy-euro/issues/20), not a replacement for the accepted stereo
-contract or a selected product variant.
+The mono studies explore one audio input/output and one bypass path, like the original pedal.
+The **6 HP mono** study remains active alongside **8 HP stereo**; the 4 HP mono image is historical.
+These images predate the accepted PRESET encoder and still draw seven pots/CV pairs. The current
+contract is six parameter pots, one PRESET push encoder and seven CV jacks, with actual encoder
+fit pending [#20](https://github.com/tahoma/t3k-diy-euro/issues/20).
 
 ![4 HP mono pressure study](../../hardware/panel/concept/mono/4hp-mono.png)
 
 ![6 HP mono compact concept](../../hardware/panel/concept/mono/6hp-mono.png)
 
-Both mono studies have **21 required elements**: seven pots, ten signal jacks (seven CV, two audio
-and one bypass gate), one maintained bypass toggle, one processing LED, one preset display and
-front USB-C. They omit the earlier REC placeholder under ADR 0003. SD is deferred and omitted
-under ADR 0006; no TRS MIDI jack is reserved while [#52](https://github.com/tahoma/t3k-diy-euro/issues/52)
-evaluates MIDI. The FX LED retains lit = processing, off = dry/bypassed.
+The historical mono models count **21 required elements**: seven pots, ten signal jacks (seven CV,
+two audio and one bypass gate), one maintained bypass toggle, one processing LED, one preset display
+and front USB-C. The current inventory replaces the PRESET pot with one push encoder, counting its
+push as part of that assembly; existing diagnostics still use the pot envelope. They omit the earlier
+REC placeholder under ADR 0003. SD is deferred and omitted under ADR 0006; no front TRS MIDI jack is
+reserved under [ADR 0004](decisions/0004-midi-expansion-reservation.md). The FX LED retains
+lit = processing, off = dry/bypassed.
 
 [mono-layout.json](../../hardware/panel/concept/mono-layout.json) inherits the same provisional
 component envelopes from [layout.json](../../hardware/panel/concept/layout.json). The narrower study
@@ -97,19 +122,19 @@ MIDI receiver/control operation remains deferred to the later optional contract 
 
 [ADR 0003](decisions/0003-front-usb-updates-and-service-recovery.md) requires routine preset updates
 through front USB with a responsive application and Daisy bootloader. Forced recovery may require
-removing the module to reach the Seed's BOOT/RESET controls. A front `REC` control and PRESET push
-function are not required; a push function remains an optional convenience for
-[#21](https://github.com/tahoma/t3k-diy-euro/issues/21) to evaluate.
+removing the module to reach the Seed's BOOT/RESET controls. A front `REC` control is not required.
+The PRESET push encoder is now required for preset selection under ADR 0008, but its push gesture
+remains open in #7/#28 and has no adopted REC, bootloader or updater role.
 
 An optional RUN/BOOT toggle beside a RESET push button is another candidate, instead of or in
-addition to PRESET push. #20/#21 must verify its extra panel space, labels and actual Seed access;
-it is separate from the two required audio-bypass toggles and is not selected by this sketch.
+addition to any separately reviewed service use of PRESET push. #20/#21 must verify its extra panel
+space, labels and actual Seed access; it is separate from the two required audio-bypass toggles and is not selected by this sketch.
 
 The existing images, model and diagnostics retain the earlier `REC` placeholder. It is not an LED
 or an additional required control. Their collision counts include that placeholder and have not
 been recomputed for the updated service decision.
 [#20](https://github.com/tahoma/t3k-diy-euro/issues/20) must remove or reassess it in the next layout
-revision, retaining the complete 26-element required inventory below.
+revision, retaining the complete current inventory below and replacing the PRESET-pot placeholder.
 
 ## Edit and regenerate
 
@@ -134,10 +159,12 @@ Touching edges count as zero overlap, not as a validated assembly clearance.
 
 ## Inventory and labels
 
-The required inventory is **26 logical elements**: seven pots, thirteen signal jacks, two maintained
-bypass toggles, two processing LEDs, one preset display, and one front USB-C connection. SD is
-excluded from v1; the earlier `REC` placeholder is outside that required inventory. Mount
-hardware is counted separately.
+The current stereo inventory is **26 logical assemblies**: six parameter pots, one PRESET push
+encoder (including its push), thirteen signal jacks, two maintained bypass toggles, two processing
+LEDs, one preset display, and one front USB-C connection. Mono has one audio input/output and one
+bypass toggle/gate/LED path. SD is excluded from v1; the earlier `REC` placeholder is outside that
+required inventory. Mount hardware is counted separately. Existing geometry/diagnostic counts
+refer to the historical pot study, not a validated push-encoder assembly.
 
 | Sketch label | Accepted interface |
 | --- | --- |
@@ -145,7 +172,7 @@ hardware is counted separately.
 | LEVEL | OUTPUT pot/CV; affects processed audio, while dry ignores it |
 | BASS, MID, TREBLE | Shared bipolar EQ pot/CV pairs; 0 V is flat |
 | NG THR | Shared noise-gate-threshold pot/CV, distinct from bypass gates |
-| PRESET | Shared selector pot/CV; display digits/capacity remain #7/#8 |
+| PRESET | Shared push encoder plus overriding CV; 61 positions displayed 1–61, with `i / 12 V` centers. Push gesture and selected part/fit remain #7/#28/#20; display part remains #8. |
 | IN L/MONO, IN R, OUT L, OUT R | Two separate audio paths, with accepted LEFT-to-RIGHT input normaling |
 | BYP L, BYP R | Independent held-gate bypass inputs and maintained toggles |
 | FX LED | Lit while the corresponding channel processes; off for dry/bypass |
@@ -171,7 +198,8 @@ Small part examples inform the study, without selecting a BOM:
 - [Thonkiconn jack drawing](https://www.thonk.co.uk/wp-content/uploads/2018/07/Thonkiconn_Jack_Datasheet-new.jpg):
   9 by 10.5 mm rear projection, offset relative to the jack axis.
 - [Small Kingbright display example](https://www.kingbrightusa.com/images/catalog/SPEC/ACDC02-41SYKWA-F01.pdf):
-  a compact two-digit package illustrates scale; the module's digit count is still open.
+  a compact two-digit package illustrates scale for display 1–61; the actual display part and status
+  presentation remain open. This reference is not a selected BOM part.
 
 Front knobs/nuts, rear bodies, actuator sweep, cable boots, fingers, mounting rails and USB extender
 hardware require separate envelope checks. A later SD variant would need a new socket/card-access

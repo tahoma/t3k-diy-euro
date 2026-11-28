@@ -17,9 +17,13 @@
 
 ## Preserve the agreed UX
 
-- The six parameter controls and preset selector are shared across the stereo pair: seven shared
-  potentiometer/CV pairs. A patched CV replaces its pot, which is ignored while patched. Unplugging
-  returns to the pot's current value with smoothing, without pickup/soft-takeover or a retained latch.
+- The six parameter pot/CV controls and PRESET selector are shared across the stereo pair. A patched
+  parameter CV replaces its pot; unplugging returns to the current pot with smoothing and no pickup.
+  Follow [ADR 0008](docs/eurorack/decisions/0008-61-preset-push-encoder.md): v1 supports 61 stable slots,
+  displayed 1–61 (logical IDs 0–60), with a required push encoder and PRESET CV at one preset per
+  semitone: center voltage `(display_index-1)/12` V over 0–5 V. Preserve holes and fixed voltage
+  identities; there is no separate CV performance bank. Push gestures, unpatched startup/persistence
+  and CV-unplug manual return remain #7/#28 decisions, not permission to invent defaults.
 - Accepted issue #6 jack ranges are -5 to +5 V for BASS/MID/TREBLE, with 0 V flat, and 0 to +5 V
   for INPUT/OUTPUT/GATE threshold/PRESET. Nominal stereo audio is 10 Vpp with a clean 20 Vpp design
   target and matching fixed dry gain. Rack power is +/-12 V with locally generated digital power,
@@ -40,7 +44,9 @@
 - Dry bypass skips INPUT GAIN, noise gate, EQ, NAM, IR and the OUTPUT pot/CV. Setting processed
   OUTPUT to zero must not mute bypass. Follow ADR 0002's dry-gain/quality targets;
   [#17](https://github.com/tahoma/t3k-diy-euro/issues/17) implements and measures analog/converter calibration.
-- Follow the live preset pot/CV after startup settling. Until the first valid preset is ready, route
+- Follow settled live PRESET CV when patched, including valid 0 V; qualify insertion detection on
+  required D26. Unpatched encoder startup/return policy remains open under ADR 0008.
+  Until the first valid preset is ready, route
   dry; a later load failure keeps the last working preset and reports an error. The latest stable
   request wins: superseded loads cannot publish, and returning to the active preset cancels pending
   work without unnecessary reload. Publish the shared preset coherently to both channels while
@@ -58,8 +64,8 @@
   synchronization contract. Apply the parameter-independent dry path and latest-request/failure rules.
 - Expose the Seed USB-C connection at the panel for routine preset uploads and software-triggered
   updates while the application responds. Forced recovery may require removing the module to use
-  the Seed's BOOT/RESET controls. A front REC control or PRESET push switch is optional; do not add
-  either solely to satisfy recovery. Prefer the existing T3K/Daisy software-triggered DFU workflow;
+  the Seed's BOOT/RESET controls. A front REC control or recovery gesture is optional; the required
+  PRESET encoder push under ADR 0008 is not assigned a REC function. Prefer the existing T3K/Daisy software-triggered DFU workflow;
   brainstorming physical conveniences does not adopt a custom bootloader or update protocol.
   Follow [ADR 0003](docs/eurorack/decisions/0003-front-usb-updates-and-service-recovery.md).
 - Follow [ADR 0004](docs/eurorack/decisions/0004-midi-expansion-reservation.md) for the future MIDI
@@ -74,12 +80,12 @@
   Release D1–D6 and D25 plus SD inter-board contacts/routes; omit the socket, panel opening, card
   keepouts, media-power allowance and backend. Later SD work follows #40 through #22/#33 and may
   require a processor-board/connector revision. The later ADR 0007 pin plan below uses released pads.
-- Follow [ADR 0007](docs/eurorack/decisions/0007-encoder-option-and-spi-pin-preference.md): reserve
-  D3/D4/D5 for the encoder A/B/push option while #7/#20 settle selector UX and the actual part.
+- Follow [ADR 0008](docs/eurorack/decisions/0008-61-preset-push-encoder.md): require D3/D4/D5
+  for encoder A/B/push and D26 for PRESET CV presence; #20 still selects/qualifies the actual part.
   Keep D1/D2/D6/D25 functionally spare, with internal EXP_GPIO_D* contacts/routes to the front PCB
   and nearby DGND. Their preferred SPI3 roles are MISO/SCLK/MOSI/software-CS respectively; no SPI
   peripheral/device or power is selected. Local test pads or a 4-signal/2-ground DNP header are
-  optional if they fit. Preserve the current pot/CV contract until an explicit selector decision.
+  optional if they fit. The four-pad SPI preference/exposure from ADR 0007 remains unchanged.
 - Power must follow the agreed Eurorack electrical interface and measured power budget.
 - The user prefers a tight 4-6 HP panel, with an 8 HP fallback to investigate. Use the evolving
   [front-panel sketch](docs/eurorack/front-panel-sketch.md) to discuss layout early and update it as
@@ -140,16 +146,17 @@
   firmware or a frozen netlist. Run `python3 tools/check_eurorack_resources.py --self-test --check`
   after changing the machine map, and regenerate its marked table with the checker's `--table` output.
 
-- Use hardware-normalled pot/CV replacement with one selected/conditioned ADC source per control;
-  match pot/CV ranges in #15. Debounce only the manual bypass toggle before source selection,
-  preserving external fast gates. Retain the nine reserved CV/gate-presence Seed inputs and their
-  inter-board contacts/processor routes for future MIDI, independently of analog source selection.
-  V1 ignores these proposed active-HIGH 3.3 V flags, biased inactive LOW on the core. #56 must prove
-  zero-safe detection and enable sensing only for a qualified front-end profile; a default LOW on
-  a v1 front end cannot establish that no cable is patched.
+- Use hardware-normalled pot/CV replacement for the six parameter pairs; match their ranges in #15.
+  PRESET instead has an encoder plus protected CV-only A6/D21 ADC at index 6; no ADC is freed.
+  Debounce only the manual bypass toggle before source selection, preserving external fast gates.
+  Keep all nine presence contacts/routes: PRESET D26 is required for v1 automatic CV ownership;
+  the other six parameter and two bypass presence inputs remain reserved and ignored in v1.
+  #15/#16/#24 must qualify PRESET insertion sensing including patched 0 V before enabling it for
+  the known mono/stereo profiles. Other future sensing/MIDI enablement remains #56. Internal flags
+  are active-HIGH 3.3 V with default LOW; bias alone never proves an unqualified jack is unpatched.
 - Preserve one firmware image with startup-latched analog `FRONTEND_ID_ADC` on A7/D22/PA5/physical
-  header 29 at ADC-array index 7; keep seven control indices 0–6 unchanged. Reserved PRESET presence
-  moves to D26/PD11/header33. Use a ratiometric divider/profile table with tolerance guard bands and
+  header 29 at ADC-array index 7; keep control indices 0–6 unchanged (six parameters plus PRESET CV).
+  Required PRESET presence uses D26/PD11/header33. Use a ratiometric divider/profile table with tolerance guard bands and
   invalid rail bands from [the fixed 16-code map](docs/eurorack/frontend-identification.md). Preserve
   assigned codes and guard windows; resistor/tolerance qualification remains open. Do not switch profiles
   live, hot-swap front boards or infer unqualified sensing/DSP support from an ID code.

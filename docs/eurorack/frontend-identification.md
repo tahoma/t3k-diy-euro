@@ -9,8 +9,10 @@ See [interfaces](interfaces.md#analog-front-end-identification) and
 ## Signal and decoding convention
 
 `FRONTEND_ID_ADC` uses **A7 / D22 / PA5 / physical Seed header 29**, ADC-array index **7**.
-The seven parameter/preset controls retain indices 0–6. Reserved `CV_PRESET_PRESENT` moves to
-**D26 / PD11 / physical header 33**. No extra connector contact is needed for each additional code.
+The six parameter pot/CV pairs retain indices **0–5**. The PRESET CV-only path remains **A6 / D21 / PC4 / header 28**, at index **6**. Manual preset selection
+uses the accepted push encoder on D3/D4/D5, with required `CV_PRESET_PRESENT` on
+**D26 / PD11 / physical header 33**. Retaining PRESET CV does not release an ADC input. No extra
+connector contact is needed for each additional identity code.
 
 A core/reference-side resistor and a front-end coding resistor to analog return form a divider.
 Design it ratiometrically: `x = V_ID / V_REF`, represented by a 16-bit ADC sample as `raw / 65536`.
@@ -32,22 +34,33 @@ The following table is generated from [resource-allocation.json](resource-alloca
 Code `0x0` is **Dev v1**, the initial development-board identity for the modules. Its channel count
 and sensing capabilities remain to be defined; assigning its identity does not qualify an operational
 profile or enable MIDI. Codes `0x1` and `0x2` identify **mono v1** and **stereo v1**, respectively.
-Those module profiles have no qualified presence sensing, and v1 firmware ignores all nine reserved
-presence inputs. Codes `0x3`–`0xF` remain reserved without an assigned identity or capabilities; a
-decoder may recognize their voltage band, but firmware must reject them as unsupported until an
-explicit assignment is adopted.
+Both module profiles now **require PRESET CV insertion detection** for the accepted push-encoder
+selector. This is a design requirement, not a claim that detection is implemented or qualified.
+The eight other parameter/bypass presence flags stay reserved for future MIDI and are ignored by v1.
+Codes `0x3`–`0xF` remain reserved without an assigned identity or capabilities; a decoder may recognize
+their voltage band, but firmware must reject them as unsupported until an explicit assignment is adopted.
+
+The machine map separates `preset_cv_presence_required` from `preset_cv_presence_qualified`.
+For mono v1 and stereo v1 these are `true` and `false`, respectively; Dev v1 and unassigned codes keep
+both unspecified. The older `presence_sensing` field records qualification of future MIDI sensing,
+not whether PRESET detection is required. Its `false` values must not cause firmware to ignore the
+required PRESET flag or claim that it is already usable. #24/#28 must qualify patched-0 V-safe PRESET
+detection before an operational module profile can claim that capability. #56 owns qualification of
+the additional future MIDI sensing and arbitration.
 
 On 2026-11-28, the user revised the initial planning map to insert Dev v1 at `0x0`, shifting mono v1
 from `0x0` to `0x1` and stereo v1 from `0x1` to `0x2`. All sixteen voltage windows remain unchanged.
-This correction precedes the front-end ID firmware implementation; future assignments retain the
-stable-code policy below.
+This correction precedes the front-end ID firmware implementation. Issue #7 subsequently completed
+the same initial module profiles with the push-encoder and required PRESET-detection contract, while
+the hardware/firmware remain unimplemented. It does not allocate a new identity or change a voltage
+window. Future assignments retain the stable-code policy below.
 
 <!-- FRONTEND_ID_BANDS_START -->
 | Code | Nominal (% Vref) | 16-bit raw accepted [min, max) | Assignment |
 | --- | --- | --- | --- |
 | `0x0` | 3.125% | `[1024, 3072)` | `dev_v1`; capabilities TBD; no automatic profile enablement |
-| `0x1` | 9.375% | `[5120, 7168)` | `mono_v1`; 1 channel; presence sensing disabled |
-| `0x2` | 15.625% | `[9216, 11264)` | `stereo_v1`; 2 channels; presence sensing disabled |
+| `0x1` | 9.375% | `[5120, 7168)` | `mono_v1`; 1 channel; PRESET presence required, unqualified; future MIDI sensing unqualified |
+| `0x2` | 15.625% | `[9216, 11264)` | `stereo_v1`; 2 channels; PRESET presence required, unqualified; future MIDI sensing unqualified |
 | `0x3` | 21.875% | `[13312, 15360)` | Reserved; unassigned |
 | `0x4` | 28.125% | `[17408, 19456)` | Reserved; unassigned |
 | `0x5` | 34.375% | `[21504, 23552)` | Reserved; unassigned |
@@ -86,8 +99,13 @@ the closest code or fall back silently to another channel count or capability se
 - Assign a future code through a reviewed update to this map, the machine-readable profile table
   and firmware support. Record channel count and explicit capabilities; a number alone does not
   enable source-aware MIDI behavior.
-- A future sensing-capable front end requires its own qualified profile and patched-0 V detection
-  evidence under #56. An inactive LOW on a v1 presence input cannot establish that no cable is patched.
+- Mono v1 and stereo v1 require PRESET insertion detection, including a patched 0 V. #24/#28 qualify
+  this capability; an identity match alone is not evidence that its detector works. The accepted
+  61-slot selector retains PRESET CV at index 6, with nominal slot centers `V = stable_id / 12`
+  from 0 to +5 V. Push/startup/manual-return/browse-confirm behavior remains open in #7/#28.
+- A future front end with additional MIDI source sensing requires explicit qualification under #56.
+  An inactive LOW from an unequipped or unqualified presence interface means unknown, not unpatched.
+  Do not infer additional sensing support from the required PRESET capability.
 - #14/#20/#34 choose the reference/return, divider parts, inter-board contact and safe powered/unpowered
   implementation. #24 qualifies acquisition impedance, sample time, startup stability and decoding.
 - Budget resistor/reference/converter error, leakage, loading, noise, temperature and tolerance

@@ -89,21 +89,26 @@ follows through #22. Neither is a v1 integration/acceptance gate. Before promoti
 remove #22's incoming #40 edge before activating conditional #34/#40 SD blockers, avoiding a cycle.
 The old SD pinout audit remains reference evidence, not v1 wiring or a passing physical test.
 
-## Encoder option and spare-GPIO exposure
+## Accepted 61-preset encoder/CV selector and spare-GPIO exposure
 
-[ADR 0007](decisions/0007-encoder-option-and-spi-pin-preference.md), under
-[#5](https://github.com/tahoma/t3k-diy-euro/issues/5), reserves D3/D4/D5 for encoder A/B/push.
-[#7](https://github.com/tahoma/t3k-diy-euro/issues/7) still owns selector adoption and behavior;
-[#20](https://github.com/tahoma/t3k-diy-euro/issues/20) qualifies the actual part and fit.
-Current pot/CV behavior and all eight ADC scan channels remain unchanged.
+[ADR 0008](decisions/0008-61-preset-push-encoder.md), under [#7](https://github.com/tahoma/t3k-diy-euro/issues/7),
+selects 61 stable logical slots 0–60/display numbers 1–61 and a required push encoder. PRESET CV
+uses one semitone per slot over 0–5 V: center `V=(display_index-1)/12`. No CV performance-bank
+indirection or renumbering of holes is introduced. Push gestures, unpatched startup/persistence and
+CV-unplug manual return remain #7/#28 decisions; payload bounds and hardware qualification remain open.
 
-The four remaining GPIOs D1/D2/D6/D25 stay functionally spare, with mandatory generic internal
-processing/front-PCB contacts/routes and nearby DGND. Prefer SPI3 MISO/SCLK/MOSI/software-CS
-respectively; no SPI device, peripheral, driver or add-on power is selected. Optional local test
-pads or a 4-signal/2-ground/no-power DNP header depend on fit. #20/#34 assign and review the full
-inter-board interface; #39 checks the actual carrier. The resulting budget is 27 held plus four
-spare GPIOs. Native SDMMC is not retained alongside this encoder option; later SD-over-SPI needs
-its own backend and qualification. SD remains deferred, without SD-specific provision.
+[#5](https://github.com/tahoma/t3k-diy-euro/issues/5) promotes encoder D3/D4/D5 and PRESET presence D26
+to required. PRESET CV keeps A6/D21/index6; ID keeps A7/D22/index7. There are still eight active ADC
+paths, 27 held GPIOs (**18 required + 9 reserved**) and four spares. #15/#16/#24 qualify PRESET cable
+detection including patched 0 V; the other eight presence flags remain reserved for future MIDI.
+#20 selects a real encoder and validates fit in 6 HP mono/8 HP stereo; earlier pot artwork is a study.
+
+[ADR 0007](decisions/0007-encoder-option-and-spi-pin-preference.md)'s four generic internal contacts/routes
+D1/D2/D6/D25 plus nearby DGND remain required, while their GPIO functions remain spare. Preferred
+SPI3 MISO/SCLK/MOSI/software-CS selects no peripheral/device/driver or power. Local test pads or a
+4-signal/2-ground/no-power DNP header remain optional if they fit. #20/#34 assign the full connector;
+#39 verifies the carrier. No bus CV/Gate, Select Bus, GPIO expander or SD provision is adopted.
+
 
 ## MIDI hardware decision before freeze
 
@@ -148,7 +153,7 @@ component choices remain open, and #20 validates final panel/board mechanics.
 | [#44](https://github.com/tahoma/t3k-diy-euro/issues/44) | [Done](https://github.com/tahoma/t3k-diy-euro/issues/44) | Create the first evolving compact front-panel sketch | [#2](https://github.com/tahoma/t3k-diy-euro/issues/2), [#6](https://github.com/tahoma/t3k-diy-euro/issues/6) |
 | [#14](https://github.com/tahoma/t3k-diy-euro/issues/14) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/14) | Design and validate the Eurorack power subsystem | [#5](https://github.com/tahoma/t3k-diy-euro/issues/5), [#6](https://github.com/tahoma/t3k-diy-euro/issues/6), [#8](https://github.com/tahoma/t3k-diy-euro/issues/8) |
 | [#15](https://github.com/tahoma/t3k-diy-euro/issues/15) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/15) | Design and prototype one protected pot/CV override channel | [#6](https://github.com/tahoma/t3k-diy-euro/issues/6), [#5](https://github.com/tahoma/t3k-diy-euro/issues/5), [#14](https://github.com/tahoma/t3k-diy-euro/issues/14) |
-| [#16](https://github.com/tahoma/t3k-diy-euro/issues/16) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/16) | Apply the validated pot/CV circuit to all parameter and preset controls | [#15](https://github.com/tahoma/t3k-diy-euro/issues/15) |
+| [#16](https://github.com/tahoma/t3k-diy-euro/issues/16) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/16) | Apply the validated circuits to six parameter pairs and preset CV | [#15](https://github.com/tahoma/t3k-diy-euro/issues/15) |
 | [#17](https://github.com/tahoma/t3k-diy-euro/issues/17) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/17) | Design two independent Eurorack audio input and output paths | [#6](https://github.com/tahoma/t3k-diy-euro/issues/6), [#14](https://github.com/tahoma/t3k-diy-euro/issues/14) |
 | [#18](https://github.com/tahoma/t3k-diy-euro/issues/18) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/18) | Design the two bypass toggle, LED and gate interfaces | [#6](https://github.com/tahoma/t3k-diy-euro/issues/6), [#5](https://github.com/tahoma/t3k-diy-euro/issues/5), [#14](https://github.com/tahoma/t3k-diy-euro/issues/14) |
 | [#19](https://github.com/tahoma/t3k-diy-euro/issues/19) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/19) | Implement the selected preset display hardware interface | [#8](https://github.com/tahoma/t3k-diy-euro/issues/8), [#14](https://github.com/tahoma/t3k-diy-euro/issues/14) |
@@ -165,7 +170,7 @@ component choices remain open, and #20 validates final panel/board mechanics.
 | [#25](https://github.com/tahoma/t3k-diy-euro/issues/25) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/25) | Validate preset-bank bounds and compatibility before dereferencing data | [#7](https://github.com/tahoma/t3k-diy-euro/issues/7) |
 | [#26](https://github.com/tahoma/t3k-diy-euro/issues/26) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/26) | Extend CLI preset generation and validation to the approved catalog format | [#7](https://github.com/tahoma/t3k-diy-euro/issues/7), [#11](https://github.com/tahoma/t3k-diy-euro/issues/11) |
 | [#27](https://github.com/tahoma/t3k-diy-euro/issues/27) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/27) | Make preset loading a bounded transaction with explicit audio ownership | [#25](https://github.com/tahoma/t3k-diy-euro/issues/25), [#23](https://github.com/tahoma/t3k-diy-euro/issues/23) |
-| [#28](https://github.com/tahoma/t3k-diy-euro/issues/28) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/28) | Select expanded presets from the preset pot and CV input | [#24](https://github.com/tahoma/t3k-diy-euro/issues/24), [#27](https://github.com/tahoma/t3k-diy-euro/issues/27) |
+| [#28](https://github.com/tahoma/t3k-diy-euro/issues/28) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/28) | Select 61 presets from the push encoder and semitone CV input | [#24](https://github.com/tahoma/t3k-diy-euro/issues/24), [#27](https://github.com/tahoma/t3k-diy-euro/issues/27) |
 | [#29](https://github.com/tahoma/t3k-diy-euro/issues/29) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/29) | Implement paired bypass switches, override inputs and state indicators | [#18](https://github.com/tahoma/t3k-diy-euro/issues/18), [#23](https://github.com/tahoma/t3k-diy-euro/issues/23) |
 | [#30](https://github.com/tahoma/t3k-diy-euro/issues/30) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/30) | Drive the selected preset indicator without disturbing audio | [#19](https://github.com/tahoma/t3k-diy-euro/issues/19), [#28](https://github.com/tahoma/t3k-diy-euro/issues/28) |
 | [#31](https://github.com/tahoma/t3k-diy-euro/issues/31) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/31) | Report complete preset catalogs and device capabilities over USB serial | [#7](https://github.com/tahoma/t3k-diy-euro/issues/7), [#27](https://github.com/tahoma/t3k-diy-euro/issues/27) |

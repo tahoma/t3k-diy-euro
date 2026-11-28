@@ -37,7 +37,7 @@ It avoids the direct ADC pool (`D15`–`D25`, `D28`) and SDMMC (`D1`–`D6`), bu
 function cannot also be assigned to a display/control bus. USART1 is reserved for future receive;
 PB6/`D13` is not reserved for TX; #5 now reserves it as noise-gate CV presence. #5 reconciles the
 remaining display/SD/control choices; it must not count a pin twice or silently use the MIDI
-helper's TX default. Seven pot/CV pairs, stereo I/O and both bypass interfaces remain mandatory.
+helper's TX default. Six parameter pot/CV pairs, a PRESET push encoder/CV selector, stereo I/O and both bypass interfaces remain mandatory.
 
 An unselected external TRS cost reference is the Same Sky **SJ1-3523N** ([manufacturer datasheet](https://www.sameskydevices.com/product/resource/sj1-352xn.pdf),
 [manufacturer-authored mirror](https://www.mouser.com/datasheet/2/1628/sj1_352xn-3510807.pdf)). The installed
@@ -82,37 +82,34 @@ specification. Running status/USB transport may change traffic, not preset activ
 
 | Ownership question | V1 behavior and constraint on a future accepted MIDI contract |
 | --- | --- |
-| Parameter/preset owner | V1 follows the current pot or patched CV. Future MIDI needs explicit ownership/latching, otherwise continuously sampled pots overwrite every message. Patched CV must retain priority unless separately changed. |
-| CV removal | Resume the pot's **current** value with smoothing and no pickup. Do not revive a stale MIDI latch on CV unplug. |
+| Parameter/preset owner | V1 parameters follow current pots or patched CV; PRESET uses ADR 0008's encoder/CV contract. Future MIDI needs explicit ownership/latching, otherwise continuously sampled pots overwrite every message. Patched CV must retain priority unless separately changed. |
+| CV removal | Parameters resume the current pot with smoothing/no pickup. PRESET encoder return remains #7/#28 policy; do not invent a retained MIDI/manual latch. |
 | Bypass owner | Patched gate HIGH requests dry and LOW requests processing, independently per channel. MIDI must not silently displace either valid level. Unplug retains the accepted current-toggle return. |
-| Startup/disconnect/manual return | Startup remains live pot/CV and current gate/toggle. Ordinary UART/TRS disconnection is not reliably detectable, and the 3-pin header has no presence signal. Define an explicit return-to-panel gesture/source indication; do not promise an unplug reset or arbitrary inactivity timeout. |
+| Startup/disconnect/manual return | Startup parameters/gate/toggles remain live; patched PRESET CV is live, while unpatched encoder startup remains open. Ordinary UART/TRS disconnection is not reliably detectable, and the 3-pin header has no presence signal. Define an explicit return-to-panel gesture/source indication; do not promise an unplug reset or arbitrary inactivity timeout. |
 | Preset publication | All requests use the same latest-stable selection, coherent stereo transaction, dry fallback and last-working recovery rules. MIDI cannot bypass asset validation or make bank upload a live operation. |
 | Work bounds | Parse/dispatch outside the audio callback; explicitly bound service work, queue occupancy, overflow reporting and parameter/preset coalescing. Preserve required bypass transitions rather than indiscriminately coalescing events. Qualify CPU/RAM/control timing under sustained traffic. |
 
-### Future source-presence reservation
+### Required PRESET presence and future source-presence reservation
 
-The user subsequently requested retaining seven CV-presence and two bypass-gate-presence inputs
-for a possible MIDI-capable Rev 2 front end. [ADR 0005](decisions/0005-seed3-resource-allocation.md)
-and [interfaces](interfaces.md#reserved-source-presence-interface-for-future-midi) reserve the Seed
-pads, nine inter-board contacts and processor-board routes, alongside an analog front-end ID.
-V1 hardware normaling still selects pot/CV and toggle/gate without consulting those flags; no v1
-sensing circuits or MIDI control firmware are adopted. The active-HIGH 3.3 V internal flags have
-core-side inactive LOW bias and are ignored by v1. Raw rack signals must not reach them.
+[ADR 0008](decisions/0008-61-preset-push-encoder.md) adopts 61 stable presets and a push encoder.
+PRESET CV retains A6/D21/index6; D26 presence is required in v1 for automatic CV priority including
+patched 0 V, even without MIDI. #15/#16/#24 qualify and implement it. The other six parameter and
+two bypass-presence inputs remain reserved/ignored in v1 for a possible MIDI-capable front end.
+All nine contacts/routes remain in the first processing-board design; #20/#34 review the full
+connector, bias, return and power-state behavior. Internal flags are active-HIGH 3.3 V/default LOW;
+raw rack voltage must not reach them, and an unequipped LOW cannot prove no cable is patched.
 
-Later #56 must prove patched-0 V insertion detection and enable arbitration only for a recognized,
-qualified sensing-capable profile from the analog ID table. A default LOW on an unsensed v1 front
-end is not proof that a jack is unpatched. #20/#34 must budget and route the contacts in the first
-processing-board design so a future front-end revision can be evaluated without losing those Seed
-resources. Connector fit, actual detector circuits, MIDI receiver/ownership and future release scope
-remain unproven. With [SD deferred](decisions/0006-defer-sd-expansion.md), eight ADC scan channels (seven controls
-plus ID), retained MIDI/presence resources and the later encoder-option reservation hold 27 GPIO
-pads. D1/D2/D6/D25 remain functionally spare, including A10/D25, with internal front-PCB exposure
-under [ADR 0007](decisions/0007-encoder-option-and-spi-pin-preference.md). Their preferred SPI3 roles
-select no peripheral/device or power; actual new use still needs an explicit allocation decision.
+Known mono/stereo ID profiles require PRESET-only detection without yet claiming qualification;
+ID codes/windows remain fixed. #56 owns later receiver/MIDI control and additional sensing enablement,
+not the required v1 PRESET detector. Required encoder D3/D4/D5 plus PRESET D26 bring the budget to
+18 required/9 reserved/4 spare; eight ADC paths remain. D1/D2/D6/D25 retain generic internal exposure
+and preferred SPI3 roles without a peripheral/device/driver or power allocation. No expander,
+bus CV/Gate or Select Bus support is adopted by this selector decision.
 
 MIDI OUT/THRU, notes/clock sync, SysEx bank transfer, USB audio and MIDI 2.0 are outside this
 reservation. Later behavior and receiver requirements have a separate optional decision issue after
 v1 qualification; implementation and release acceptance must follow that decision.
+
 
 ## Reproducible evidence and limits
 

@@ -160,7 +160,7 @@
     {
       "key": "cv-bank",
       "number": 16,
-      "title": "Apply the validated pot/CV circuit to all parameter and preset controls",
+      "title": "Apply the validated circuits to six parameter pairs and preset CV",
       "url": "https://github.com/tahoma/t3k-diy-euro/issues/16",
       "area": "hardware",
       "optional": false,
@@ -310,7 +310,7 @@
     {
       "key": "preset-selector",
       "number": 28,
-      "title": "Select expanded presets from the preset pot and CV input",
+      "title": "Select 61 presets from the push encoder and semitone CV input",
       "url": "https://github.com/tahoma/t3k-diy-euro/issues/28",
       "area": "firmware",
       "optional": false,

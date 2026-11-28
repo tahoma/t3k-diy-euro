@@ -1,6 +1,7 @@
 # Reserve encoder-option pins and prefer SPI for future expansion
 
-- Status: Accepted conditional encoder pin reservation and internal spare-GPIO exposure; future SPI preference only
+- Status: Accepted SPI preference/internal exposure; conditional selector reservation superseded by [ADR 0008](0008-61-preset-push-encoder.md)
+- Current selector: ADR 0008 requires D3/D4/D5 and D26, selects 61 slots and a push encoder. The original conditional selector discussion below is historical; SPI exposure remains in force.
 - Owning issue: [#5](https://github.com/tahoma/t3k-diy-euro/issues/5)
 - Date: 2026-11-28
 - Decision owner: Tahoma
@@ -42,7 +43,7 @@ peripheral; exposing a GPIO does not claim its SPI function.
 | Controller output / MOSI | `EXP_GPIO_D6` | D6 | PC12 | 7 | Spare |
 | Software-controlled chip select | `EXP_GPIO_D25` | D25 | PA0 | 32 | Spare; also ADC-capable A10 |
 
-The resulting budget is **14 required + 13 reserved = 27 held GPIOs, with four spare**. A10/D25
+The original budget was **14 required + 13 reserved = 27 held GPIOs, with four spare**. ADR 0008 promotes the three encoder inputs and PRESET presence, yielding **18 required + 9 reserved**, still 27 held and four spare. A10/D25
 remains the sole spare ADC-capable pad. Eight active ADC scan channels, all control indices and
 the Dev/mono/stereo ID voltage bands stay unchanged. The nine future source-presence GPIOs and
 USART1 RX provision also stay unchanged; D26 remains a future PRESET-presence input.

@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+from fractions import Fraction
 
 ROOT = Path(__file__).resolve().parents[1]
 MODEL = ROOT / 'docs/eurorack/resource-allocation.json'
@@ -109,8 +110,8 @@ def validate(data, source):
     need(not any('TX' in (r['net'] or '') or r['role'] == 'midi_tx' for r in rows),
          'MIDI TX is not reserved by ADR0004')
     need(collections.Counter(r['role'] for r in rows) == ROLES, 'Unexpected role/count budget')
-    need(collections.Counter(r['status'] for r in rows) == {'required': 14, 'reserved': 13, 'spare': 4},
-         'Expected 27 assigned/reserved GPIOs and four spares')
+    need(collections.Counter(r['status'] for r in rows) == {'required': 18, 'reserved': 9, 'spare': 4},
+         'Expected 18 required + 9 reserved GPIOs and four spares')
     net_rows = {r['net']: r for r in rows if r['net'] is not None}
     need(len(net_rows) == 27, 'Duplicate or missing allocated net')
     spares = [r for r in rows if r['role'] == 'spare']
@@ -128,8 +129,9 @@ def validate(data, source):
         need(row['mcu'] == pins[d], f'{d}: MCU pin differs from pinned SDK')
         need((row['pedal_function'], row['pedal_net']) == pedal.get(d, (None, None)),
              f'{d}: original pedal assignment/net differs')
-        required = {'adc_control', 'bypass_effective', 'fx_led', 'display_i2c', 'adc_frontend_id'}
-        status = 'required' if row['role'] in required else ('spare' if row['role'] == 'spare' else 'reserved')
+        required = {'adc_control', 'bypass_effective', 'fx_led', 'display_i2c', 'adc_frontend_id',
+                    'encoder_phase', 'encoder_push'}
+        status = 'required' if row['role'] in required or row['net'] == 'CV_PRESET_PRESENT' else ('spare' if row['role'] == 'spare' else 'reserved')
         need(row['status'] == status, f'{d}: role/status mismatch')
         directions = {'adc_control': 'analog_in', 'adc_frontend_id': 'analog_in',
                       'fx_led': 'digital_out',
@@ -166,17 +168,19 @@ def validate(data, source):
     need(net_rows['PROCESS_LED_R']['logical'] == 'D27', 'Right FX must reuse retired preset LED4 GPIO')
     need({r['net']: r['logical'] for r in rows
           if r['role'] in {'cv_presence', 'bypass_presence'}} == PRESENCE,
-         'Retain all nine future presence inputs on their reserved Seed GPIOs')
+         'Retain required PRESET presence and eight future presence inputs on the same Seed GPIOs')
     need(all(r['role'] == ('cv_presence' if net.startswith('CV_') else 'bypass_presence')
              for net, r in net_rows.items() if net in PRESENCE),
-         'CV and bypass presence reservations have inconsistent roles')
+         'CV and bypass presence signals have inconsistent roles')
     arch = data['architecture']
     need(arch['analog_channels'] == 8 and arch['control_adc_channels'] == 7 and not any(arch[k] for k in ['mux', 'external_adc', 'gpio_expander']),
          'This allocation selects seven control ADC paths plus frontend ID, without expansion hardware')
     need(arch['pot_cv_topology'] == 'hardware_normalled_replacement'
+         and arch['parameter_pot_cv_pairs'] == 6 and not arch['preset_pot_present']
+         and arch['preset_cv_adc_channels'] == 1
          and arch['bypass_topology'] == 'hardware_normalled_toggle_gate'
          and arch['bypass_debounce'] == 'toggle_only_before_hardware_normaling',
-         'Hardware normaling must select sources with toggle-only debounce upstream')
+         'Six parameter pot/CV pairs retain normaling; PRESET has CV plus encoder, and bypass debounce stays upstream')
     need(arch['spare_adc_inputs'] == 1 and arch['spare_adc_aliases'] == ['A10']
          and analog['A10'] == 'D25' and pins['D25'] in adc
          and arch['adc_aliases_used_digitally'] == ['A8', 'A9', 'A11'],
@@ -191,14 +195,8 @@ def validate(data, source):
         'SD is deferred with no v1 resources, routes, driver or media subsystem reservation')
     need({r['net']: (r['logical'], r['role']) for r in rows
           if r['role'] in {'encoder_phase', 'encoder_push'}} == ENCODER,
-         'Reserve encoder A/D3, B/D4 and PUSH/D5 without claiming other inputs')
-    need(arch['encoder_option'] == {
-        'status': 'pin_reservation_only',
-        'signal_pins': {'phase_a': 'D3', 'phase_b': 'D4', 'push': 'D5'},
-        'existing_pot_cv_contract': 'unchanged', 'selector_ux_accepted': False,
-        'part_selected': False, 'firmware_enabled': False, 'cv_presence_qualified': False,
-        'pending_issues': [7, 20, 24, 28]},
-        'Encoder pins do not accept a selector/part or qualify its CV source sensing')
+         'Require encoder A/D3, B/D4 and PUSH/D5 without claiming other inputs')
+    validate_preset_selector(arch['preset_selector'])
     spi = arch['preferred_spi_expansion']
     for signal in ['sclk', 'miso', 'mosi']:
         logical = spi['signal_pins'][signal]
@@ -235,15 +233,21 @@ def validate(data, source):
             'power_contacts': 0, 'power_budget_ma': 0, 'footprint_selected': False,
             'part_selected': False, 'pin_numbers_selected': False}},
         'Expose four spare internal GPIOs with DGND; do not reserve SPI/SD function, power or a required local header')
-    need(arch['source_presence'] == 'future_midi_only' and arch['presence_interface'] == {
-        'reserved_interboard_contacts': 9, 'reserved_interboard_routes': 9,
+    need(arch['source_presence'] == 'required_preset_and_future_midi' and arch['presence_interface'] == {
+        'required_interboard_contacts': 1, 'required_interboard_routes': 1,
+        'reserved_interboard_contacts': 8, 'reserved_interboard_routes': 8,
+        'required_nets': ['CV_PRESET_PRESENT'],
+        'future_midi_only_nets': ['CV_INPUT_GAIN_PRESENT', 'CV_OUTPUT_PRESENT', 'CV_BASS_PRESENT',
+                                  'CV_MID_PRESENT', 'CV_TREBLE_PRESENT', 'CV_NOISE_GATE_PRESENT',
+                                  'BYPASS_GATE_PRESENT_L', 'BYPASS_GATE_PRESENT_R'],
         'logic_voltage_v': 3.3, 'active_level': 'high', 'core_default_level': 'low',
-        'v1_usage': 'ignored', 'hardware_normaling_independent': True,
-        'sensing_qualified': False, 'capability_enablement': 'qualified_profile_table_in_issue_56',
+        'v1_usage': 'preset_required_other_eight_ignored', 'hardware_normaling_independent': True,
+        'hardware_normaling_scope': 'six_parameter_pairs_and_bypass',
+        'sensing_qualified': False,
+        'capability_enablement': 'preset_qualification_issues_24_28_future_midi_issue_56',
         'capability_source': 'qualified_frontend_profile_table',
-        'unequipped_low_meaning': 'unknown_not_unpatched',
-        'parts_connector_issues': [20, 34]},
-        'Reserve future presence GPIO/contact/routes; v1 ignores unqualified sensing until #56 enables it')
+        'unequipped_low_meaning': 'unknown_not_unpatched', 'parts_connector_issues': [20, 34]},
+        'Require PRESET presence/contact/route without qualifying it; retain eight future MIDI flags')
     frontend = arch['frontend_variant']
     need({k: v for k, v in frontend.items() if k != 'code_bands'} == {
         'net': 'FRONTEND_ID_ADC', 'method': 'resistor_divider',
@@ -257,10 +261,45 @@ def validate(data, source):
         'open_short': 'must_land_in_invalid_bands', 'hot_swap': False,
         'resistor_implementation_issues': [20, 34, 24],
         'invalid_code_diagnostic': 'does_not_identify_physical_fault_cause',
-        'adc_source_impedance_issues': [24, 14]},
+        'adc_source_impedance_issues': [24, 14],
+        'presence_sensing_field_meaning': 'qualified_future_midi_presence_sensing'},
         'Frontend ID must latch a guarded ratiometric profile before audio; invalid codes do not diagnose faults')
     validate_frontend_bands(frontend['code_bands'])
     need(arch['midi_operation'] == 'deferred', 'Reservation is not a shipping MIDI feature')
+
+
+def validate_preset_selector(selector):
+    need(selector == {
+        'status': 'accepted_design_contract', 'decision_issue': 7,
+        'manual_control': 'push_quadrature_encoder',
+        'signal_pins': {'phase_a': 'D3', 'phase_b': 'D4', 'push': 'D5'},
+        'cv_input': {'net': 'CONTROL_PRESET_ADC', 'logical': 'D21', 'analog': 'A6', 'adc_index': 6},
+        'cv_presence': {'net': 'CV_PRESET_PRESENT', 'logical': 'D26', 'required': True,
+                        'patched_zero_detection_required': True},
+        'existing_parameter_pot_cv_contract': 'unchanged_six_hardware_normalled_pairs',
+        'supported_slots': 61,
+        'cv_mapping': {
+            'min_v': 0, 'max_v': 5, 'steps_per_volt': 12,
+            'display_min': 1, 'display_max': 61, 'stable_id_min': 0, 'stable_id_max': 60,
+            'center_voltage_formula': 'stable_slot_id/12',
+            'population_mapping': 'fixed_full_range_not_rescaled',
+            'below_range': 'clamp_first_slot', 'above_range': 'clamp_last_slot',
+            'boundary_filtering': 'pending_issues_24_28'},
+        'source_priority': 'patched_cv_over_encoder',
+        'open_ux': ['push_gesture', 'startup', 'manual_return_after_cv_unplug', 'browse_confirm'],
+        'recovery_binding': 'not_adopted', 'part_selected': False,
+        'firmware_enabled': False, 'cv_presence_qualified': False,
+        'pending_issues': [7, 20, 24, 28]},
+        'Require the accepted 61-slot push encoder/CV contract; keep gestures, part and qualification open')
+    cv = selector['cv_mapping']
+    ids = list(range(cv['stable_id_min'], cv['stable_id_max'] + 1))
+    centers = [Fraction(slot, cv['steps_per_volt']) for slot in ids]
+    displays = [slot + 1 for slot in ids]
+    need(len(ids) == selector['supported_slots'] == 61
+         and ids == list(range(61)) and displays == list(range(1, 62))
+         and centers[0] == cv['min_v'] == 0 and centers[-1] == cv['max_v'] == 5
+         and all(b - a == Fraction(1, 12) for a, b in zip(centers, centers[1:])),
+         'All 61 fixed nominal centers must span 0-5 V at one preset per semitone')
 
 
 def validate_frontend_bands(bands):
@@ -286,7 +325,9 @@ def validate_frontend_bands(bands):
             'center_fraction': f'{2 * n + 1}/32',
             'min_fraction': f'{4 * n + 1}/64', 'max_fraction': f'{4 * n + 3}/64',
             'status': 'assigned' if n in profiles else 'reserved',
-            'assignment': assignment, 'channels': channels, 'presence_sensing': sensing},
+            'assignment': assignment, 'channels': channels, 'presence_sensing': sensing,
+            'preset_cv_presence_required': True if n in {1, 2} else None,
+            'preset_cv_presence_qualified': False if n in {1, 2} else None},
             f'Frontend code 0x{n:X}: permanent window or explicit profile/capabilities changed')
         if n:
             need(codes[n - 1]['max_exclusive'] < code['min_inclusive'],
@@ -305,7 +346,8 @@ def frontend_id_table(data):
             assignment = f"`{code['assignment']}`; capabilities TBD; no automatic profile enablement"
         else:
             channel_label = 'channel' if code['channels'] == 1 else 'channels'
-            assignment = f"`{code['assignment']}`; {code['channels']} {channel_label}; presence sensing disabled"
+            assignment = (f"`{code['assignment']}`; {code['channels']} {channel_label}; PRESET presence required, unqualified; "
+                          'future MIDI sensing unqualified')
         lines.append(f"| `{code['code']}` | {center}% | `[{code['min_inclusive']}, {code['max_exclusive']})` | {assignment} |")
     return '\n'.join(lines)
 
@@ -343,8 +385,29 @@ def self_test(data, source):
     bad = case('encoder phase pins swapped')
     bad['gpio'][3]['net'], bad['gpio'][4]['net'] = bad['gpio'][4]['net'], bad['gpio'][3]['net']
     case('encoder push driven as output')['gpio'][5]['direction'] = 'digital_out'
-    case('encoder option replaces pot-CV contract')['architecture']['encoder_option']['existing_pot_cv_contract'] = 'replaced'
-    case('encoder option invents qualified presence')['architecture']['encoder_option']['cv_presence_qualified'] = True
+    case('encoder selector replaces parameter pot-CV contract')['architecture']['preset_selector']['existing_parameter_pot_cv_contract'] = 'replaced'
+    case('encoder selector invents qualified presence')['architecture']['preset_selector']['cv_presence_qualified'] = True
+    case('encoder required phase becomes optional')['gpio'][3]['status'] = 'reserved'
+    case('required PRESET presence becomes optional')['gpio'][26]['status'] = 'reserved'
+    case('PRESET ADC is incorrectly released')['gpio'][21].update(role='spare', status='spare', direction='unassigned', net=None, analog=None, adc_index=None)
+    case('PRESET potentiometer returns')['architecture']['preset_pot_present'] = True
+    case('selector silently enables firmware')['architecture']['preset_selector']['firmware_enabled'] = True
+    case('selector silently picks an encoder part')['architecture']['preset_selector']['part_selected'] = True
+    case('selector adds REC gesture')['architecture']['preset_selector']['recovery_binding'] = 'preset_push'
+    case('selector silently settles startup UX')['architecture']['preset_selector']['open_ux'].remove('startup')
+    case('selector loses patched zero detection')['architecture']['preset_selector']['cv_presence']['patched_zero_detection_required'] = False
+    case('selector has 64 rather than 61 supported slots')['architecture']['preset_selector']['supported_slots'] = 64
+    case('preset CV has 61 bins without endpoint centers')['architecture']['preset_selector']['cv_mapping']['steps_per_volt'] = 61 / 5
+    case('preset CV zero selects display zero')['architecture']['preset_selector']['cv_mapping']['display_min'] = 0
+    case('preset CV five volts excludes slot61')['architecture']['preset_selector']['cv_mapping']['stable_id_max'] = 59
+    case('preset CV rescales to populated slots')['architecture']['preset_selector']['cv_mapping']['population_mapping'] = 'rescale_to_populated'
+    case('preset CV overrange wraps')['architecture']['preset_selector']['cv_mapping']['above_range'] = 'wrap_first_slot'
+    case('preset CV underrange selects last')['architecture']['preset_selector']['cv_mapping']['below_range'] = 'clamp_last_slot'
+    case('preset CV loses nominal center convention')['architecture']['preset_selector']['cv_mapping']['center_voltage_formula'] = '(stable_slot_id+0.5)/12'
+    case('required PRESET connector contact disappears')['architecture']['presence_interface']['required_interboard_contacts'] = 0
+    case('mono profile omits required PRESET sensing')['architecture']['frontend_variant']['code_bands']['codes'][1]['preset_cv_presence_required'] = False
+    case('stereo profile claims PRESET sensing qualified')['architecture']['frontend_variant']['code_bands']['codes'][2]['preset_cv_presence_qualified'] = True
+    case('dev profile invents required PRESET sensing')['architecture']['frontend_variant']['code_bands']['codes'][0]['preset_cv_presence_required'] = True
     case('preferred SPI clock steals encoder pin')['architecture']['preferred_spi_expansion']['signal_pins']['sclk'] = 'D3'
     case('SPI CS steals bypass')['architecture']['preferred_spi_expansion']['signal_pins']['software_cs'] = 'D23'
     case('preferred SPI claims peripheral reservation')['architecture']['preferred_spi_expansion']['peripheral_reserved'] = True
@@ -386,7 +449,7 @@ def self_test(data, source):
     case('frontend ID accepts rail fault as mono')['architecture']['frontend_variant']['near_zero'] = 'mono'
     bad = case('swapped future presence GPIOs')
     bad['gpio'][0]['net'], bad['gpio'][7]['net'] = bad['gpio'][7]['net'], bad['gpio'][0]['net']
-    case('missing future presence connector contact')['architecture']['presence_interface']['reserved_interboard_contacts'] = 8
+    case('missing future presence connector contact')['architecture']['presence_interface']['reserved_interboard_contacts'] = 7
     case('v1 depends on future presence hardware')['architecture']['presence_interface']['hardware_normaling_independent'] = False
     case('variant ID enables unqualified sensing')['architecture']['presence_interface']['capability_source'] = 'any_detected_frontend'
     bad = case('frontend ID accepted edges overlap')
@@ -431,7 +494,7 @@ def main():
                 need(actual == expected, f'{name}: table differs; regenerate with {flag}')
         if args.table: print(rendered)
         elif args.frontend_id_table: print(frontend_id_table(data))
-        else: print('PASS: 31 GPIOs / 9 fixed pins; 8 ADC paths (7 controls + frontend ID); 27 assigned/reserved + 4 spare; source contract checked')
+        else: print('PASS: 31 GPIOs / 9 fixed pins; 8 ADC paths (6 parameters + PRESET CV + frontend ID); 18 required + 9 reserved + 4 spare; source contract checked')
         return 0
     except (ValueError, KeyError, OSError, subprocess.CalledProcessError) as error:
         print(f'FAIL: {error}', file=sys.stderr)
