@@ -109,7 +109,7 @@ The optional control/receiver requirements decision [#56](https://github.com/tah
 | [#6](https://github.com/tahoma/t3k-diy-euro/issues/6) | [Done](https://github.com/tahoma/t3k-diy-euro/issues/6) | Define the Eurorack electrical and control interface contract | [#2](https://github.com/tahoma/t3k-diy-euro/issues/2) |
 | [#7](https://github.com/tahoma/t3k-diy-euro/issues/7) | [In progress](https://github.com/tahoma/t3k-diy-euro/issues/7) | Specify the expanded preset catalog and compatibility contract | [#4](https://github.com/tahoma/t3k-diy-euro/issues/4), [#6](https://github.com/tahoma/t3k-diy-euro/issues/6) |
 | [#8](https://github.com/tahoma/t3k-diy-euro/issues/8) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/8) | Choose the preset indicator UX and display architecture | [#7](https://github.com/tahoma/t3k-diy-euro/issues/7), [#5](https://github.com/tahoma/t3k-diy-euro/issues/5) |
-| [#9](https://github.com/tahoma/t3k-diy-euro/issues/9) | [In progress](https://github.com/tahoma/t3k-diy-euro/issues/9) | Decide whether and how to include optional front-panel microSD | [#7](https://github.com/tahoma/t3k-diy-euro/issues/7), [#5](https://github.com/tahoma/t3k-diy-euro/issues/5) |
+| [#9](https://github.com/tahoma/t3k-diy-euro/issues/9) | [Done](https://github.com/tahoma/t3k-diy-euro/issues/9) | Decide whether and how to include optional front-panel microSD | [#7](https://github.com/tahoma/t3k-diy-euro/issues/7), [#5](https://github.com/tahoma/t3k-diy-euro/issues/5) |
 
 ## Build, compatibility and delivery foundations
 
