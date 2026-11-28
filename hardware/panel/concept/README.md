@@ -41,18 +41,30 @@ mount slots and 6 mm rail bands are illustrative. Doepfer's example actual width
 
 The same inventory is placed exactly once in all three studies: seven shared pots, seven CV jacks,
 four audio jacks, two bypass gate jacks, two toggles, two processing LEDs, one numeric display and
-front USB-C, plus optional SD and a recovery-access reservation. There are thirteen signal jacks.
+front USB-C: **26 required logical elements**, including thirteen signal jacks. The initial model
+also retains optional SD and an earlier recovery-access reservation.
 No component is shrunk to make 4 HP fit; only the placement centers are compressed for that study.
+
+[ADR 0003](../../../docs/eurorack/decisions/0003-front-usb-updates-and-service-recovery.md) now
+requires routine preset updates from front USB using a responsive application and Daisy bootloader,
+while forced recovery may require removing the module to reach the Seed's BOOT/RESET controls.
+Neither a front REC control nor a PRESET push function is required; push remains an optional
+convenience for [#21](https://github.com/tahoma/t3k-diy-euro/issues/21) to evaluate.
+The SVGs, model, PNGs and diagnostics still represent the initial inventory including REC.
+[#20](https://github.com/tahoma/t3k-diy-euro/issues/20) must remove or reassess that placeholder in
+the next layout revision while preserving all 26 required elements.
 
 ## Current findings
 
-| Study | Front faces + mounting hardware overlaps | Required rear-body overlaps | Interpretation |
+| Study | Front faces + mounting hardware overlaps | Rear-body overlaps in initial model | Interpretation |
 | --- | --- | --- | --- |
 | [4 HP](4hp-overflow.svg) | 15 | 25 | Deliberate overflow assessment; hardware also exceeds the panel edges. |
 | [6 HP](6hp-packing.svg) | 0 | 10 | Genuine dense attempt with two pot columns and a lower 3 x 5 matrix. LED/recovery projections conflict; jack rows have zero rear clearance. |
-| [8 HP](8hp-compact.svg) | 0 | 0 | Central processing LEDs remove the former touching/near-touching body pairs; no required rear pair has <=0.5 mm clearance. |
+| [8 HP](8hp-compact.svg) | 0 | 0 | Central processing LEDs remove the former touching/near-touching body pairs; no modeled non-SD rear pair has <=0.5 mm clearance. |
 
-These counts exclude optional SD, which has additional conflicts. Both compact studies also have
+These counts exclude optional SD, which has additional conflicts, but include the earlier REC
+placeholder. The diagnostics' `required` fields retain its original classification; these are not
+recomputed counts for the updated 26-element requirement. Both compact studies also have
 hand/plug-envelope interference and required USB cable-projection conflicts. A zero overlap count
 does not provide tolerance, assembly, wiring, fingertip or depth clearance. The 6 HP lower right
 toggle also enters the illustrative rear rail band. The rear pot rectangle conservatively applies
@@ -83,7 +95,8 @@ NG THR is the linked noise-gate threshold, distinct from BYP GATE L/R. BASS/MID/
 -5 to +5 V with 0 V flat; DRIVE/LEVEL/NG THR/PRESET CV use 0 to +5 V. A patched CV replaces its
 pot. Green L/R lens glyphs identify the processing LEDs: lit means PROCESS, off means dry/bypassed;
 the drawn color does not simulate runtime state. Dry, fallback and temporary handoff ignore LEVEL.
-The dashed SD? shape is optional. REC reserves recovery access without selecting a button or circuit.
+The dashed SD? shape is optional. REC is an earlier recovery-access placeholder, not an LED or a
+required front control. It does not select a button or circuit.
 Audio labels retain IN L/MONO, IN R, OUT L and OUT R.
 
 The [accepted UX](../../../docs/eurorack/decisions/0001-stereo-ux-contract.md) and

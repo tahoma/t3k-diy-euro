@@ -225,10 +225,10 @@ See [Seed3 specifications](https://docs.daisy.audio/hardware/Seed3/) and the `pi
 | Optional SDMMC | Pinned libDaisy uses logical D1–D6; only D1–D4 overlap the old rotary. D5 is PD2 and D6 is PC12. | SD inclusion, width/clock/socket, pin conflicts and signal integrity: TBD. Reconcile exact signal-to-pin mapping with board schematic before layout. |
 | Preset display | Current indicator is four LEDs. | Technology, digits, bus, addressing/chip-select, scan/refresh timing, GPIO and current budget: TBD. |
 | Bypass L/R | One current switch and LED. | Two conditioned gate inputs and two toggles/LEDs. Accepted source priority, voltage bounds and response targets apply; #5/#18 allocate pins, conditioned polarity, exact trip points and source-detection/normaling resources; #29 verifies behavior. |
-| Front USB-C | Extend the existing on-Seed device port. | Cable/connector mounting, data continuity, shield/ground, VBUS power interaction, and accessible recovery: TBD. Do not reserve unrelated GPIO/USB peripheral pins without a reason. |
+| Front USB-C | Extend the existing on-Seed device port; the running application can request Daisy DFU over USB serial. | Verify routine preset/firmware updates while mounted, cable/data/shield and VBUS coexistence. Forced BOOT/RESET recovery may use a removed module; front REC/PRESET push is optional under [ADR 0003](decisions/0003-front-usb-updates-and-service-recovery.md). Do not reserve unrelated GPIO/USB peripheral pins without a reason. |
 | Front SD | The Seed3 provides an SD interface, not the proposed front socket. | New carrier socket/access, power/protection, detection policy and routing: TBD if included. |
 | Rack power | New carrier uses rack +/-12 V with a locally generated digital supply; rack +5 V is not required. | Connector/polarity, regulation/protection/current/inrush/heat and USB interaction: TBD. |
-| Panel | Seven shared pots, thirteen signal jacks, two toggles/LEDs, indication and USB; SD optional. | HP, depth, component/plug clearance, stack, mounting, cable paths and recovery access: TBD. |
+| Panel | Seven shared pots, thirteen signal jacks, two toggles/LEDs, indication and USB; SD optional. | HP, depth, component/plug clearance, stack, mounting and cable paths: TBD. Forced recovery may require removal; a front recovery control is not part of the required inventory. |
 
 **Source discrepancy to resolve:** in Seed3 datasheet v2.1.0 printed page 33, the SDMMC trace-length
 table reverses the DATA0–DATA3 physical-pin associations relative to Figure 5.1 on that same page.

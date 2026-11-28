@@ -10,8 +10,9 @@ architecture decision record to become valid product requirements.
 | --- | --- | --- |
 | [0001 — Stereo control and audio behavior contract](0001-stereo-ux-contract.md) | Accepted | Per-channel held-gate priority; LEFT/MONO input normaling; separate EQ/NAM/convolver histories with a linked noise gate across processing channels; parameter-independent dry bypass; all seven CV replacement/current-pot returns; live-source startup, dry initial fallback, last-working-preset retention and coherent publication of the latest stable request; LEDs lit while processing and bounded temporary dry preparation/handoff with recovery. |
 | [0002 — Electrical and control interface contract](0002-electrical-interface-contract.md) | Accepted design targets; downstream allocations identified | Mixed bipolar EQ/unipolar other CV, retained musical laws, 10/20 ms parameter settling, 1 ms bypass gates/2 ms onset, voltage/loading/fault and dry-audio quality targets, +/-12 V power without rack +5 V, and a 16-step/s preset-sequencing R&D objective. |
+| [0003 — Front USB updates and service recovery](0003-front-usb-updates-and-service-recovery.md) | Accepted | Routine preset/software-triggered updates work while mounted; forced recovery may require module removal. Front REC and PRESET push controls are optional. Bank maintenance uploads interrupt audio and remain distinct from live CV preset selection. |
 
-ADRs 0001 and 0002 record accepted behavior and electrical design targets. The
+ADRs 0001–0003 record accepted behavior, electrical design targets and service access. The
 [reference audit](../seed3-reference-audit.md) records the circuit evidence used for ADR 0002.
 Physical validation, component-dependent thresholds/calibration, measured preset-handoff bounds,
 safe publication, processing profiles, preset count, display technology, SD inclusion and final pin/power/panel design remain

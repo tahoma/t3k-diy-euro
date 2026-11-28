@@ -55,7 +55,12 @@
   on failure. This does not assume memory for two engines. Safe synchronization and measured bounds
   belong to [#27](https://github.com/tahoma/t3k-diy-euro/issues/27); the pedal's fixed delay is not a
   synchronization contract. Apply the parameter-independent dry path and latest-request/failure rules.
-- Expose the Seed USB-C connection at the panel and account for firmware recovery access.
+- Expose the Seed USB-C connection at the panel for routine preset uploads and software-triggered
+  updates while the application responds. Forced recovery may require removing the module to use
+  the Seed's BOOT/RESET controls. A front REC control or PRESET push switch is optional; do not add
+  either solely to satisfy recovery. Prefer the existing T3K/Daisy software-triggered DFU workflow;
+  brainstorming physical conveniences does not adopt a custom bootloader or update protocol.
+  Follow [ADR 0003](docs/eurorack/decisions/0003-front-usb-updates-and-service-recovery.md).
 - Front-accessible SD is optional and requires a carrier/socket interface; do not assume an on-Seed slot.
 - Power must follow the agreed Eurorack electrical interface and measured power budget.
 - The user prefers a tight 4-6 HP panel, with an 8 HP fallback to investigate. Use the evolving

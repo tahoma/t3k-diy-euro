@@ -27,6 +27,24 @@ CV bank. Moving them away from the lower audio/bypass rows removes the first dra
 rear-body clearances of 0.5 mm or less under the stated envelopes. Clear L/R processing labels retain
 channel identity. This improves packing without resolving USB routing, hand access or the 3D stack.
 
+## Updated service-access decision
+
+[ADR 0003](decisions/0003-front-usb-updates-and-service-recovery.md) requires routine preset updates
+through front USB with a responsive application and Daisy bootloader. Forced recovery may require
+removing the module to reach the Seed's BOOT/RESET controls. A front `REC` control and PRESET push
+function are not required; a push function remains an optional convenience for
+[#21](https://github.com/tahoma/t3k-diy-euro/issues/21) to evaluate.
+
+An optional RUN/BOOT toggle beside a RESET push button is another candidate, instead of or in
+addition to PRESET push. #20/#21 must verify its extra panel space, labels and actual Seed access;
+it is separate from the two required audio-bypass toggles and is not selected by this sketch.
+
+The existing images, model and diagnostics retain the earlier `REC` placeholder. It is not an LED
+or an additional required control. Their collision counts include that placeholder and have not
+been recomputed for the updated service decision.
+[#20](https://github.com/tahoma/t3k-diy-euro/issues/20) must remove or reassess it in the next layout
+revision, retaining the complete 26-element required inventory below.
+
 ## Edit and regenerate
 
 The editable source is under [hardware/panel/concept](../../hardware/panel/concept/):
@@ -52,7 +70,8 @@ Touching edges count as zero overlap, not as a validated assembly clearance.
 
 The required inventory is **26 logical elements**: seven pots, thirteen signal jacks, two maintained
 bypass toggles, two processing LEDs, one preset display, and one front USB-C connection. Optional SD
-and unresolved recovery access need additional reservations; mount hardware is counted separately.
+can add a reservation; the earlier `REC` placeholder is outside that required inventory. Mount
+hardware is counted separately.
 
 | Sketch label | Accepted interface |
 | --- | --- |
@@ -64,6 +83,7 @@ and unresolved recovery access need additional reservations; mount hardware is c
 | IN L/MONO, IN R, OUT L, OUT R | Two separate audio paths, with accepted LEFT-to-RIGHT input normaling |
 | BYP L, BYP R | Independent held-gate bypass inputs and maintained toggles |
 | PROC / FX LED | Lit while the corresponding channel processes; off for dry/bypass |
+| REC | Earlier recovery-access placeholder; not an LED or a required front control under ADR 0003 |
 
 See [ADR 0001](decisions/0001-stereo-ux-contract.md) and
 [ADR 0002](decisions/0002-electrical-interface-contract.md) for behavior and electrical targets.

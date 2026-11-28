@@ -17,7 +17,7 @@ physical/logical contracts; [decisions](decisions/README.md) record accepted tec
 | Preset transport | QSPI bank at `0x90600000`; the current bootloader-writable region gives `0x1c0000` bytes (1.75 MiB). Serial directory output caps entries at 16. | Catalog/storage policy must fit the qualified flash layout or explicitly migrate it; remove unrelated UI/protocol caps deliberately. |
 | Preset loading | `SwitchToPreset` clears `model_loaded`, delays 3 ms, loads/prewarms, and reenables processing. | Retain the last committed/recoverable preset while preparing; permit bounded dry-through where exclusive work requires it. Latest stable request wins; stale candidates cannot publish. Failures retain/resume the last valid preset; if none is active, use dry fallback. Publication/lifetime and measured transition bounds remain downstream. |
 | Indication | Four preset LEDs plus one status LED. | Distinguish requested/preparing/active/failed states without reporting early activation. Display technology, exact presentation, and GPIO/power budget remain open. |
-| Connectivity | On-Seed USB-C is used for presets/firmware; no carrier SD interface exists. | Front USB extension/recovery and an optional front SD carrier interface. |
+| Connectivity | On-Seed USB-C is used for presets/firmware; the running app can request Daisy DFU over serial. No carrier SD interface exists. | Front USB for routine updates; forced BOOT/RESET recovery may require module removal under [ADR 0003](decisions/0003-front-usb-updates-and-service-recovery.md). Front recovery controls and SD are optional. |
 | Power/mechanics | Pedal supply, enclosure, board, jacks, pots, and off-board wiring. | Rack +/-12 V without rack +5 V, local digital power, and a jointly designed panel/carrier. ADR 0002 sets 10 Vpp nominal/20 Vpp clean audio, loading, dry quality and +/-15 V input protection targets. |
 
 Current source entry points are [`t3k_pedal.cpp`](../../t3k_pedal.cpp),
@@ -25,6 +25,12 @@ Current source entry points are [`t3k_pedal.cpp`](../../t3k_pedal.cpp),
 [`bank.ts`](../../app/src/lib/bank.ts), and [`pack_models.py`](../../pack_models.py).
 The current bank region is an inherited layout constraint, not permission to allocate all physical
 QSPI flash or overwrite bootloader/application data.
+
+Preset-bank upload and application-firmware update use the same Daisy DFU bootloader but distinct
+flash regions. They reset/re-enumerate the device and interrupt audio. Installing or recovering the
+Daisy bootloader uses STM32 ROM DFU instead. [ADR 0003](decisions/0003-front-usb-updates-and-service-recovery.md)
+records the code evidence and permits module removal for that exceptional service operation;
+live CV preset selection remains the separate transaction path below.
 
 ## Feasibility before promising processing combinations
 
