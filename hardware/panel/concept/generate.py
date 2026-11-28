@@ -24,6 +24,22 @@ LAYERS = {
 }
 
 
+def load_model(path):
+    """Allow comparison studies to reuse the original component envelopes."""
+    source = json.loads(path.read_bytes())
+    if "base_model" not in source:
+        return source
+    model = load_model(path.parent / source["base_model"])
+    model.update({k: v for k, v in source.items()
+                  if k not in ("base_model", "inventory_exclude", "inventory_overrides", "additional_assumptions")})
+    excluded = set(source.get("inventory_exclude", []))
+    overrides = source.get("inventory_overrides", {})
+    model["inventory"] = [{**item, **overrides.get(item["id"], {})}
+                          for item in model["inventory"] if item["id"] not in excluded]
+    model["assumptions"] = model["assumptions"] + source.get("additional_assumptions", [])
+    return model
+
+
 def shape(item, envelope, layer):
     spec = envelope.get(layer)
     if spec is None:
@@ -150,7 +166,7 @@ def panel_svg(model, layout, diag, x=0, y=0):
            '<g class="mounting-reference" fill="#d3dbe1" stroke="#7d8b96" stroke-width="0.18">']
     for my in (3, height - 3):
         out.append(f'<rect x="4.8" y="{my-1.5}" width="5.4" height="3" rx="1.5"/>')
-    out += ['</g>', text(width / 2, 7.7, 'T3K  /  STEREO', 1.65, extra='font-weight="700" letter-spacing="0.25"')]
+    out += ['</g>', text(width / 2, 7.7, model.get('panel_legend', 'T3K  /  STEREO'), 1.65, extra='font-weight="700" letter-spacing="0.25"')]
     for layer, cls in LAYERS.items():
         display = ' style="display:none"' if layer in ("rear", "access", "cable") else ""
         out.append(f'<g class="{cls}"{display}>')
@@ -233,7 +249,7 @@ def document(model, layout, diag):
          panel_svg(model,layout,diag,8,13)]
     nx=pw+16
     out.append(text(nx,17,f'{layout["hp"]} HP / {pw:.2f} x 128.5 mm',2.45,'start','font-weight="700"'))
-    notes=['PACKING STUDY / UNVERIFIED','All controls retained; all parts provisional.','8.5 mm knob; illustrated range 8-10 mm.','12 mm pot washer; rear tab span 12.5 mm.','Jack nut 8.7 mm assumed; rear 9 x 10.5 mm.','Body offset: 6 mm above / 4.5 below axis.','Numeric display size/digits unselected.','USB-C extender and cable routing unselected.','Dashed SD? is an optional reservation.','REC is reserved access, not a selected button.','Green L/R lenses: lit=PROCESS, off=dry.']
+    notes=model.get('document_notes', ['PACKING STUDY / UNVERIFIED','All controls retained; all parts provisional.','8.5 mm knob; illustrated range 8-10 mm.','12 mm pot washer; rear tab span 12.5 mm.','Jack nut 8.7 mm assumed; rear 9 x 10.5 mm.','Body offset: 6 mm above / 4.5 below axis.','Numeric display size/digits unselected.','USB-C extender and cable routing unselected.','Dashed SD? is an optional reservation.','REC is reserved access, not a selected button.','Green L/R lenses: lit=PROCESS, off=dry.'])
     yy=23
     for line in notes:
         out.append(text(nx,yy,line,1.7,'start','font-weight="600"' if line==notes[0] else ''))
@@ -243,13 +259,14 @@ def document(model, layout, diag):
     for key,label in [('front','Visible faces'),('mounting','Faces + mounting washers'),('rear','Projected rear bodies'),('access','Hand / plug envelopes')]:
         d=diag['layers'][key]
         out.append(text(nx,yy,f'{label}: {d["required_overlap_count"]} overlaps, {d["required_out_of_panel_count"]} outside',1.7,'start'));yy+=4.3
-    out.append(text(nx,yy,f'Inventory: 7 pots / 13 jacks / 2 toggles / 2 LEDs',1.7,'start'));yy+=7
+    kinds=diag['required_inventory']
+    out.append(text(nx,yy,f'Inventory: {kinds.get("pot",0)} pots / {diag["required_signal_jacks"]} jacks / {kinds.get("toggle",0)} toggles / {kinds.get("led",0)} LEDs',1.7,'start'));yy+=7
     for line in layout['notes']:
         # Notes are authored in compact lines so native SVG remains independently readable.
         out.append(text(nx,yy,line,1.7,'start','fill="#8f413c"' if 'FAIL' in line else ''));yy+=4.1
     out.append(text(nx,140,'Separate layers: rear / access / cable / optional SD.',1.55,'start'))
     out.append(text(nx,144,'HP pitch 5.08 mm; width deduction 0.30 mm is illustrative.',1.45,'start'))
-    out.append(text(nx,148,'Issue #44 sketch; final fit / parts / depth belong to #20.',1.45,'start'))
+    out.append(text(nx,148,model.get('footer', 'Issue #44 sketch; final fit / parts / depth belong to #20.'),1.45,'start'))
     out.append('</svg>')
     return '\n'.join(out)+'\n'
 
@@ -260,11 +277,14 @@ def main():
     parser.add_argument('--output-dir',type=Path,default=HERE)
     args=parser.parse_args()
     raw=args.model.read_bytes()
-    model=json.loads(raw)
+    model=load_model(args.model)
     args.output_dir.mkdir(parents=True,exist_ok=True)
     output={'schema_version':1,'units':'mm','model_sha256':hashlib.sha256(raw).hexdigest(),
             'method':'2D envelope intersection; zero-clearance touching is not overlap; no z/depth fit proof.',
             'assumptions':model['assumptions'],'layouts':[]}
+    if 'base_model' in json.loads(raw):
+        base_path=args.model.parent/json.loads(raw)['base_model']
+        output['base_model_sha256']=hashlib.sha256(base_path.read_bytes()).hexdigest()
     for layout in model['layouts']:
         d=diagnostic(model,layout)
         output['layouts'].append(d)

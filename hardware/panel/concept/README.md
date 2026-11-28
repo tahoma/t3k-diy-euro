@@ -7,12 +7,19 @@ packaging, rail/screw clearances, depth, cable routing and a 1:1 physical review
 
 ## Edit and regenerate
 
-Edit [layout.json](layout.json), then run from the repository root:
+Edit [layout.json](layout.json) for stereo or [mono-layout.json](mono-layout.json) for the mono
+alternatives, then run from the repository root:
 
 ```sh
 python3 hardware/panel/concept/generate.py
+python3 hardware/panel/concept/generate.py \
+  --model hardware/panel/concept/mono-layout.json \
+  --output-dir hardware/panel/concept/mono
 sh hardware/panel/concept/render.sh
 ```
+
+The first command regenerates the historical stereo studies; the second regenerates the separate
+mono alternatives. `render.sh` renders both sets of generated SVGs.
 
 The generator uses only the Python standard library. PNG rendering uses installed `rsvg-convert`:
 
@@ -45,6 +52,12 @@ front USB-C: **26 required logical elements**, including thirteen signal jacks. 
 also retains optional SD and an earlier recovery-access reservation.
 No component is shrunk to make 4 HP fit; only the placement centers are compressed for that study.
 
+[mono-layout.json](mono-layout.json) uses `base_model: "layout.json"` to inherit the panel,
+component envelopes and references. Its `inventory_exclude`, `inventory_overrides` and
+`additional_assumptions` describe a separate mono comparison without duplicating the envelope
+dimensions. Its own `layouts` provide the alternative placements. The generator records both
+the mono source hash and inherited base-model hash in [mono/diagnostics.json](mono/diagnostics.json).
+
 [ADR 0003](../../../docs/eurorack/decisions/0003-front-usb-updates-and-service-recovery.md) now
 requires routine preset updates from front USB using a responsive application and Daisy bootloader,
 while forced recovery may require removing the module to reach the Seed's BOOT/RESET controls.
@@ -54,7 +67,31 @@ The SVGs, model, PNGs and diagnostics still represent the initial inventory incl
 [#20](https://github.com/tahoma/t3k-diy-euro/issues/20) must remove or reassess that placeholder in
 the next layout revision while preserving all 26 required elements.
 
-## Current findings
+## Mono alternatives
+
+The requested [4 HP mono](mono/4hp-mono.png) and [6 HP mono](mono/6hp-mono.png) studies retain all
+seven pot/CV pairs but use one audio input/output and one bypass path. This is a spatial comparison,
+not an adopted change to the accepted stereo contract or a selected product variant.
+
+Their **21 required elements** are seven pots, ten signal jacks (seven CV, two audio and one bypass
+gate), one toggle, one processing LED, one numeric display and front USB-C. They omit REC under
+ADR 0003. SD is an optional, still-conflicted reservation. No TRS MIDI jack is reserved; MIDI
+hardware remains a decision in [#52](https://github.com/tahoma/t3k-diy-euro/issues/52).
+
+| Mono study | Front overlaps | Faces + mounting overlaps | Rear-body overlaps | Interpretation |
+| --- | --- | --- | --- | --- |
+| [4 HP](mono/4hp-mono.svg) | 0 | 6 | 21 | Staggered pot/CV columns preserve the interface but do not fit the inherited hardware. The USB rear envelope exceeds panel width; the bottom bypass gate enters the illustrative rail/mounting area. |
+| [6 HP](mono/6hp-mono.svg) | 0 | 0 | 0 | Dense two-column pot grid and three-column jack bank; plausible projected bodies, with access and full 3D fit unresolved. |
+
+The mono studies use exactly the inherited part sizes. The 4 HP proposal needs different parts or
+construction to resolve its conflicts. The 6 HP arrangement has 21 required access-envelope
+overlaps and 13 hand/plug envelopes extending beyond the panel boundary, plus USB cable
+projections intersecting three required rear bodies. SD has additional conflicts. None of these
+studies validates actual cable routing, the Seed3/carrier stack, tolerances or patched hand access.
+The [guide](../../../docs/eurorack/front-panel-sketch.md#mono-only-width-comparison) discusses these
+alternatives alongside the stereo sketches.
+
+## Stereo findings
 
 | Study | Front faces + mounting hardware overlaps | Rear-body overlaps in initial model | Interpretation |
 | --- | --- | --- | --- |
