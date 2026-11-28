@@ -104,9 +104,19 @@ publication and measured transition bounds.
 
 Reference material informs the interface decisions; it does not select this module's ranges or parts.
 The [Seed3 datasheet v2.1.0](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Daisy_Seed3_datasheet.pdf)
-contains raw-I/O limits and application examples. The official
-[Seed3 Eurorack Dev Kit](https://docs.daisy.audio/product/Seed3-Euro-Dev-Kit/) provides a carrier-design
-reference with conditioned stereo/control interfaces and an onboard microSD reader; it is not the
-carrier being designed here. [Doepfer's A-100 technical details](https://www.doepfer.de/a100_man/a100t_e.htm)
+contains raw-I/O limits and application examples.
+
+The official [Seed3 Eurorack Dev Kit product page](https://daisy.audio/products/seed-3-eurorack-dev-kit)
+and [documentation/assets](https://docs.daisy.audio/product/Seed3-Euro-Dev-Kit/) are hardware
+references for interfacing Seed3 with Eurorack. The documentation links schematics, a BOM, pinouts,
+and [KiCad design releases](https://github.com/daisyaudio/Seed3-DevKit-Eurorack/releases/tag/Rev3),
+and identifies the hardware as MIT-licensed. Use these as starting points for reviewing stereo audio
+conditioning, CV/gate interfaces, rack power, and optional front SD. The dev kit's microSD reader is
+on its carrier, not on Seed3. Record the source revision and verify each reused circuit against this
+module's accepted UX, electrical ranges, and pin budget; the reference does not select our carrier
+or require its complete feature set. Product/docs and the linked Rev3 release were checked on
+2026-11-28.
+
+[Doepfer's A-100 technical details](https://www.doepfer.de/a100_man/a100t_e.htm)
 describe its rack power and differing audio/CV/trigger conventions, rather than one universal CV range.
 Sources were checked during planning on 2026-11-28; record the exact revision used for circuit decisions.
