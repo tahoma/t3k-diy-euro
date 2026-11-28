@@ -1,6 +1,6 @@
 # Eurorack roadmap
 
-The [roadmap issue](https://github.com/tahoma/t3k-diy-euro/issues/1) tracks **42 bounded work items** for the shared-control stereo module. Each is a native sub-issue of that roadmap; prerequisites are stored as native GitHub **blocked by / blocking** relationships and mirrored below. Native issue status and state are authoritative for progress. Every new issue must also be added to the roadmap issue's description and this index; native relationships do not replace the description entry. Keep this index and the native links consistent when dependencies change.
+The [roadmap issue](https://github.com/tahoma/t3k-diy-euro/issues/1) tracks **44 bounded work items** for the shared-control stereo module. Each is a native sub-issue of that roadmap; prerequisites are stored as native GitHub **blocked by / blocking** relationships and mirrored below. Native issue status and state are authoritative for progress. Every new issue must also be added to the roadmap issue's description and this index; native relationships do not replace the description entry. Keep this index and the native links consistent when dependencies change.
 
 Read [requirements](requirements.md), [architecture](architecture.md), [interfaces](interfaces.md), [hardware compatibility](hardware-compatibility.md), [development procedures](../development.md), and [AGENTS.md](../../AGENTS.md) before starting related work. The original pedal remains the implemented baseline; planning does not claim the Eurorack hardware exists.
 
@@ -84,10 +84,11 @@ If SD is selected for the first PCB, add [#22](https://github.com/tahoma/t3k-diy
 
 ## MIDI hardware decision before freeze
 
-[#52](https://github.com/tahoma/t3k-diy-euro/issues/52) compares TRS MIDI IN and USB and decides include, reserve hardware or defer
-before final resource allocation in #5. That native gate also precedes power, panel/USB, schematic
-integration and PCB layout through the existing graph. MIDI implementation is separate; if selected
-for the first PCB/release, add its follow-up hardware/software verification blockers before freeze.
+[#52](https://github.com/tahoma/t3k-diy-euro/issues/52) records the accepted [ADR 0004](decisions/0004-midi-expansion-reservation.md) reservation for future input-only MIDI: USART1 RX on PB7/D14/physical header 15, digital ground and a 10 mA digital-3.3 V budget requiring qualification in #14 through a default-DNP internal connector. No TX, extra USB port or front TRS jack is reserved, and MIDI need not ship in v1.
+
+The mandatory first-PCB provision/review [#55](https://github.com/tahoma/t3k-diy-euro/issues/55) follows resource, power and mechanical allocation in #5/#14/#20 and is a native blocker of schematic integration #34. It preserves the footprint/routing/keepouts and hands actual carrier continuity, rail, unplugged and backfeed measurements to #39; completing #52 is not a physical-validation claim.
+
+The optional control/receiver requirements decision [#56](https://github.com/tahoma/t3k-diy-euro/issues/56) follows v1 acceptance #40 and #55, with no outgoing v1 gate. If deliberately promoted into v1, remove its incoming #40 edge before adding a MIDI implementation/test chain as a blocker of #40. Any accepted later MIDI feature requires its own bounded implementation/test follow-ups.
 
 ## Initial decisions and R&D qualification
 
@@ -96,7 +97,7 @@ for the first PCB/release, add its follow-up hardware/software verification bloc
 | [#2](https://github.com/tahoma/t3k-diy-euro/issues/2) | [Done](https://github.com/tahoma/t3k-diy-euro/issues/2) | Define stereo control, CV override and bypass behavior contracts | None |
 | [#3](https://github.com/tahoma/t3k-diy-euro/issues/3) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/3) | Qualify an available Daisy board and carrier for R&D | None |
 | [#4](https://github.com/tahoma/t3k-diy-euro/issues/4) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/4) | Measure feasible stereo DSP profiles on qualified Daisy hardware | [#2](https://github.com/tahoma/t3k-diy-euro/issues/2), [#3](https://github.com/tahoma/t3k-diy-euro/issues/3), [#6](https://github.com/tahoma/t3k-diy-euro/issues/6) |
-| [#52](https://github.com/tahoma/t3k-diy-euro/issues/52) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/52) | Evaluate MIDI support and decide TRS/USB hardware before PCB freeze | [#6](https://github.com/tahoma/t3k-diy-euro/issues/6) |
+| [#52](https://github.com/tahoma/t3k-diy-euro/issues/52) | [In review](https://github.com/tahoma/t3k-diy-euro/issues/52) | Evaluate MIDI support and decide TRS/USB hardware before PCB freeze | [#6](https://github.com/tahoma/t3k-diy-euro/issues/6) |
 | [#5](https://github.com/tahoma/t3k-diy-euro/issues/5) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/5) | Allocate Seed3 pins, ADC channels and interface resources | [#2](https://github.com/tahoma/t3k-diy-euro/issues/2), [#52](https://github.com/tahoma/t3k-diy-euro/issues/52) |
 | [#6](https://github.com/tahoma/t3k-diy-euro/issues/6) | [Done](https://github.com/tahoma/t3k-diy-euro/issues/6) | Define the Eurorack electrical and control interface contract | [#2](https://github.com/tahoma/t3k-diy-euro/issues/2) |
 | [#7](https://github.com/tahoma/t3k-diy-euro/issues/7) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/7) | Specify the expanded preset catalog and compatibility contract | [#4](https://github.com/tahoma/t3k-diy-euro/issues/4), [#6](https://github.com/tahoma/t3k-diy-euro/issues/6) |
@@ -131,6 +132,7 @@ SD and real component choices remain open; #20 later validates final panel/board
 | [#20](https://github.com/tahoma/t3k-diy-euro/issues/20) | [In progress](https://github.com/tahoma/t3k-diy-euro/issues/20) | Prototype the Eurorack front panel and board packaging | [#8](https://github.com/tahoma/t3k-diy-euro/issues/8), [#9](https://github.com/tahoma/t3k-diy-euro/issues/9), [#15](https://github.com/tahoma/t3k-diy-euro/issues/15), [#17](https://github.com/tahoma/t3k-diy-euro/issues/17), [#18](https://github.com/tahoma/t3k-diy-euro/issues/18), [#19](https://github.com/tahoma/t3k-diy-euro/issues/19), [#44](https://github.com/tahoma/t3k-diy-euro/issues/44) |
 | [#21](https://github.com/tahoma/t3k-diy-euro/issues/21) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/21) | Expose front USB-C for routine updates and document service recovery | [#14](https://github.com/tahoma/t3k-diy-euro/issues/14), [#5](https://github.com/tahoma/t3k-diy-euro/issues/5), [#20](https://github.com/tahoma/t3k-diy-euro/issues/20) |
 | [#22](https://github.com/tahoma/t3k-diy-euro/issues/22) (optional) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/22) | Implement the selected optional front-panel microSD hardware | [#9](https://github.com/tahoma/t3k-diy-euro/issues/9), [#14](https://github.com/tahoma/t3k-diy-euro/issues/14) |
+| [#55](https://github.com/tahoma/t3k-diy-euro/issues/55) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/55) | Provide and review the RX-only internal MIDI expansion connection; first-PCB footprint/routing/keepouts, DNP connector | [#5](https://github.com/tahoma/t3k-diy-euro/issues/5), [#14](https://github.com/tahoma/t3k-diy-euro/issues/14), [#20](https://github.com/tahoma/t3k-diy-euro/issues/20) |
 
 ## Stereo firmware and preset tooling
 
@@ -152,7 +154,7 @@ SD and real component choices remain open; #20 later validates final panel/board
 
 | Issue | Status | Outcome | Blocked by |
 | --- | --- | --- | --- |
-| [#34](https://github.com/tahoma/t3k-diy-euro/issues/34) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/34) | Integrate the Eurorack circuit blocks and review the full schematic | [#16](https://github.com/tahoma/t3k-diy-euro/issues/16), [#17](https://github.com/tahoma/t3k-diy-euro/issues/17), [#18](https://github.com/tahoma/t3k-diy-euro/issues/18), [#19](https://github.com/tahoma/t3k-diy-euro/issues/19), [#21](https://github.com/tahoma/t3k-diy-euro/issues/21), [#20](https://github.com/tahoma/t3k-diy-euro/issues/20) |
+| [#34](https://github.com/tahoma/t3k-diy-euro/issues/34) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/34) | Integrate the Eurorack circuit blocks and review the full schematic | [#16](https://github.com/tahoma/t3k-diy-euro/issues/16), [#17](https://github.com/tahoma/t3k-diy-euro/issues/17), [#18](https://github.com/tahoma/t3k-diy-euro/issues/18), [#19](https://github.com/tahoma/t3k-diy-euro/issues/19), [#21](https://github.com/tahoma/t3k-diy-euro/issues/21), [#20](https://github.com/tahoma/t3k-diy-euro/issues/20), [#55](https://github.com/tahoma/t3k-diy-euro/issues/55) |
 | [#35](https://github.com/tahoma/t3k-diy-euro/issues/35) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/35) | Review PCB placement against panel, electrical and service constraints | [#34](https://github.com/tahoma/t3k-diy-euro/issues/34), [#20](https://github.com/tahoma/t3k-diy-euro/issues/20) |
 | [#36](https://github.com/tahoma/t3k-diy-euro/issues/36) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/36) | Route and electrically verify the Eurorack PCB | [#35](https://github.com/tahoma/t3k-diy-euro/issues/35) |
 | [#37](https://github.com/tahoma/t3k-diy-euro/issues/37) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/37) | Prepare and review the Eurorack fabrication and assembly package | [#36](https://github.com/tahoma/t3k-diy-euro/issues/36) |
@@ -162,12 +164,14 @@ SD and real component choices remain open; #20 later validates final panel/board
 
 ## Late follow-up investigations
 
-Investigate audio-rate parameter modulation after the validated v1 baseline, without making it a
-v1 acceptance requirement or changing the accepted envelope/LFO, preset or bypass contracts.
+Investigate audio-rate parameter modulation and the optional MIDI expansion contract after the validated
+v1 baseline. These decisions add no outgoing v1 acceptance gate and preserve the accepted
+pot/CV, preset and bypass contracts until a separately accepted change says otherwise.
 
 | Issue | Status | Outcome | Blocked by |
 | --- | --- | --- | --- |
 | [#47](https://github.com/tahoma/t3k-diy-euro/issues/47) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/47) | Investigate audio-rate CV modulation of continuous parameters | [#40](https://github.com/tahoma/t3k-diy-euro/issues/40) |
+| [#56](https://github.com/tahoma/t3k-diy-euro/issues/56) (optional) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/56) | Define the optional UART MIDI expansion control contract after v1; bound UX/protocol/receiver requirements before any later implementation | [#40](https://github.com/tahoma/t3k-diy-euro/issues/40), [#55](https://github.com/tahoma/t3k-diy-euro/issues/55) |
 
 ## Evidence and handoff
 

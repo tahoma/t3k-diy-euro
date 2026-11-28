@@ -32,6 +32,21 @@ Daisy bootloader uses STM32 ROM DFU instead. [ADR 0003](decisions/0003-front-usb
 records the code evidence and permits module removal for that exceptional service operation;
 live CV preset selection remains the separate transaction path below.
 
+## Future MIDI expansion boundary
+
+[ADR 0004](decisions/0004-midi-expansion-reservation.md) reserves an RX-only internal UART connection
+for a later add-on, not v1 MIDI operation. #55 provides the connector/conditioning/routing/keepouts
+before schematic integration, using the pin/power/space contract in [interfaces](interfaces.md).
+The future receiver owns external TRS/current-loop isolation and protection. No MIDI parser,
+control-source latch, extra front jack, TX or new USB class is enabled by this decision.
+
+[#56](https://github.com/tahoma/t3k-diy-euro/issues/56) defines the optional later control contract
+after v1 acceptance. Before implementation it must resolve ownership, manual return/indication,
+catalog addressing, bounded event/overflow handling and receiver requirements. Existing CV/gate,
+dry, startup and latest-request rules remain authoritative. An eventual MIDI transport feeds that
+same control/preset boundary outside the callback; it cannot bypass it. See the
+[MIDI comparison](midi-evaluation.md) for pinned-library evidence and untested USB alternatives.
+
 ## Feasibility before promising processing combinations
 
 The upstream [performance table](../../README.md#performance) reports mono callback usage near

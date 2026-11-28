@@ -27,12 +27,18 @@ The current sources still implement the original pedal unless an implementation 
 | UX-16 | Electrical/control targets | Follow [ADR 0002](decisions/0002-electrical-interface-contract.md): EQ CV -5/+5 V with 0 V flat; other CV 0/+5 V; retained initial musical ranges; 10 Vpp nominal/clean 20 Vpp audio; specified dry quality/loading and +/-15 V input fault tolerance. These are circuit acceptance targets requiring validation. |
 | UX-17 | Sequencer/control response | INPUT/OUTPUT 95% settling <=10 ms; EQ/noise-gate-threshold <=20 ms. Capture bypass high/low intervals >=1 ms; audible response starts <=2 ms when the requested route is available. Keep commands live during preset-induced dry fallback. Test preset sequencing at 16 stable steps/s (62.5 ms holds) as an R&D objective, publishing qualified rates/latency/dry/dwell per profile. |
 | UX-18 | Compact panel preference | Aim for 4-6 HP and investigate an 8 HP fallback while preserving the full control inventory. Start with an evolving [working sketch](front-panel-sketch.md) in #44; #20 validates final width, component fit and ergonomics. A sketch width is provisional until those checks pass. |
+| UX-19 | Future MIDI provision | MIDI need not ship in v1. Reserve an internal RX-only UART connection, connector/conditioning footprint and keepouts, and a 10 mA digital 3.3 V budget under [ADR 0004](decisions/0004-midi-expansion-reservation.md). Reserve USART1 RX on PB7 / D14 / physical Seed header 15; no TX, front MIDI jack or additional USB port. #55 implements/reviews the first-carrier provision before #34; #56 owns the later optional control contract. |
 
 The minimum accepted control inventory is seven shared pots, seven CV inputs, four audio jacks,
 and two bypass gate jacks, plus two bypass toggles/LEDs, preset indication, and front USB.
 That is thirteen signal-input/output jacks before optional SD and recovery hardware. Panel width,
 depth, hand/patch access, board stack, and connector placement are not yet selected. The user's
 preferred width target is 4-6 HP, with an 8 HP fallback to investigate before proposing a wider module.
+
+The MIDI reservation adds internal carrier resources, not a front-panel control or shipping MIDI
+feature. The connector is DNP by default; pads/routing/keepouts remain on the first PCB. Its
+provisional 10 × 8 mm PCB zone and 10 mm free Z allowance require #20 validation. Display and SD
+allocation must respect the reserved USART1/PB7 resource; PB6/D13 TX is not claimed.
 
 Routine preset-bank upload is maintenance: the current implementation resets into the Daisy
 bootloader, writes the separate bank region and reboots, interrupting audio. This is distinct from

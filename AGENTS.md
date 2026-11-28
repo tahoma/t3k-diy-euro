@@ -61,6 +61,14 @@
   either solely to satisfy recovery. Prefer the existing T3K/Daisy software-triggered DFU workflow;
   brainstorming physical conveniences does not adopt a custom bootloader or update protocol.
   Follow [ADR 0003](docs/eurorack/decisions/0003-front-usb-updates-and-service-recovery.md).
+- Follow [ADR 0004](docs/eurorack/decisions/0004-midi-expansion-reservation.md) for the future MIDI
+  provision: v1 retains an RX-only internal connector/conditioning/routing/keepout reservation on
+  USART1 RX / PB7 / logical D14 / physical Seed header 15, with digital 3.3 V/10 mA allocation.
+  No PB6/D13 TX, front MIDI jack or extra USB port is reserved. #55 gates #34; #20 validates the
+  provisional 10 x 8 mm PCB zone / 10 mm free Z target, #14 validates power, and #39 checks the
+  actual carrier. The connector is DNP by default. This internal logic header is not a raw MIDI
+  or rack input; future isolation/protection and control behavior are separate work in #56.
+  Do not initialize the pinned TX_RX MIDI default or replace USB CDC as an incidental change.
 - Front-accessible SD is optional and requires a carrier/socket interface; do not assume an on-Seed slot.
 - Power must follow the agreed Eurorack electrical interface and measured power budget.
 - The user prefers a tight 4-6 HP panel, with an 8 HP fallback to investigate. Use the evolving
