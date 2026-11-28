@@ -197,22 +197,24 @@ def validate_frontend_bands(bands):
         'raw_domain_min_inclusive': 0, 'raw_domain_max_exclusive': 65536,
         'boundaries': 'inclusive_min_exclusive_max', 'band_map_policy': 'permanent',
         'assigned_code_reuse': 'forbidden', 'reserved_codes': 'reject_no_default_no_auto_enable',
+        'initial_assignment_revision': 'dev_v1_inserted_before_hardware_and_firmware_2026_11_28',
         'future_assignment_requires': ['explicit_qualified_profile_and_capability_entry', 'firmware_support'],
         'gaps': 'invalid', 'low_rail_invalid': {'min_inclusive': 0, 'max_exclusive': 1024},
         'high_rail_invalid': {'min_inclusive': 64512, 'max_exclusive': 65536}},
         'Frontend code convention, permanent assignment policy or invalid rail bands changed')
     codes = bands['codes']
     need(len(codes) == 16, 'Define every frontend ID code 0x0-0xF, including unassigned codes')
+    profiles = {0: ('dev_v1', None, None), 1: ('mono_v1', 1, False),
+                2: ('stereo_v1', 2, False)}
     for n, code in enumerate(codes):
+        assignment, channels, sensing = profiles.get(n, (None, None, None))
         need(code == {
             'code': f'0x{n:X}', 'center_raw': 2048 + 4096 * n,
             'min_inclusive': 1024 + 4096 * n, 'max_exclusive': 3072 + 4096 * n,
             'center_fraction': f'{2 * n + 1}/32',
             'min_fraction': f'{4 * n + 1}/64', 'max_fraction': f'{4 * n + 3}/64',
-            'status': 'assigned' if n < 2 else 'reserved',
-            'assignment': ('mono_v1', 'stereo_v1')[n] if n < 2 else None,
-            'channels': n + 1 if n < 2 else None,
-            'presence_sensing': False if n < 2 else None},
+            'status': 'assigned' if n in profiles else 'reserved',
+            'assignment': assignment, 'channels': channels, 'presence_sensing': sensing},
             f'Frontend code 0x{n:X}: permanent window or explicit profile/capabilities changed')
         if n:
             need(codes[n - 1]['max_exclusive'] < code['min_inclusive'],
@@ -225,9 +227,13 @@ def frontend_id_table(data):
              '| --- | --- | --- | --- |']
     for code in bands['codes']:
         center = f"{100 * code['center_raw'] / bands['normalization_denominator']:.4f}".rstrip('0').rstrip('.')
-        channel_label = 'channel' if code['channels'] == 1 else 'channels'
-        assignment = (f"`{code['assignment']}`; {code['channels']} {channel_label}; presence sensing disabled"
-                      if code['status'] == 'assigned' else 'Reserved; unassigned')
+        if code['status'] != 'assigned':
+            assignment = 'Reserved; unassigned'
+        elif code['channels'] is None or code['presence_sensing'] is None:
+            assignment = f"`{code['assignment']}`; capabilities TBD; no automatic profile enablement"
+        else:
+            channel_label = 'channel' if code['channels'] == 1 else 'channels'
+            assignment = f"`{code['assignment']}`; {code['channels']} {channel_label}; presence sensing disabled"
         lines.append(f"| `{code['code']}` | {center}% | `[{code['min_inclusive']}, {code['max_exclusive']})` | {assignment} |")
     return '\n'.join(lines)
 
@@ -288,7 +294,12 @@ def self_test(data, source):
     bad['architecture']['frontend_variant']['code_bands']['codes'][0]['max_exclusive'] = 5121
     case('frontend ID changes code identity')['architecture']['frontend_variant']['code_bands']['codes'][0]['code'] = '0x2'
     case('known frontend wrongly enables sensing')['architecture']['frontend_variant']['code_bands']['codes'][1]['presence_sensing'] = True
-    case('reserved frontend acquires a default')['architecture']['frontend_variant']['code_bands']['codes'][2]['assignment'] = 'mono_v1'
+    case('reserved frontend acquires a default')['architecture']['frontend_variant']['code_bands']['codes'][3]['assignment'] = 'mono_v1'
+    case('dev frontend invents channel count')['architecture']['frontend_variant']['code_bands']['codes'][0]['channels'] = 2
+    case('dev frontend invents sensing capability')['architecture']['frontend_variant']['code_bands']['codes'][0]['presence_sensing'] = True
+    bad = case('mono and stereo IDs retain superseded assignments')
+    for n, (assignment, channels) in enumerate([('mono_v1', 1), ('stereo_v1', 2)]):
+        bad['architecture']['frontend_variant']['code_bands']['codes'][n].update(assignment=assignment, channels=channels, presence_sensing=False)
     case('frontend normalization uses 65535')['architecture']['frontend_variant']['code_bands']['normalization_denominator'] = 65535
     for name, changed in cases.items():
         try: validate(changed, source)

@@ -359,9 +359,12 @@ from an unsupported or unstable reading.
 #14/#20/#34 select the divider rail, resistor values, connector contact/return and tolerance budget;
 #24 checks ADC source impedance/acquisition settling, implements the fixed supported-code windows
 and explicit invalid-ID behavior, and samples/latches a stable supported identity before audio startup.
-The [permanent 16-code map](frontend-identification.md) assigns `0x0` to mono v1 and `0x1` to stereo v1,
-both without sensing; `0x2`–`0xF` stay unassigned. Resistor values and tolerance qualification remain
-design work. A future profile must explicitly state qualified presence support before #56 uses it.
+The [permanent 16-code map](frontend-identification.md) assigns `0x0` to Dev v1 for the initial
+development board, `0x1` to mono v1 and `0x2` to stereo v1; `0x3`–`0xF` stay unassigned. Dev v1's channel
+count and capabilities remain unspecified; both module profiles lack qualified sensing. The initial
+assignments were shifted at the user's direction before ID firmware implementation, preserving all
+voltage windows. Resistor values and tolerance qualification remain design work. A profile must
+explicitly state qualified presence support before #56 uses it.
 Front-board exchange is power-off only. One image selects the mono left-channel or independent stereo
 left/right profile, with the seven shared pot/CV mappings unchanged. Identity does not establish
 measured stereo DSP capacity or sensing reliability. See [ADR 0005](decisions/0005-seed3-resource-allocation.md).
