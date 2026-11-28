@@ -1,6 +1,6 @@
 # Eurorack roadmap
 
-The [roadmap issue](https://github.com/tahoma/t3k-diy-pedal/issues/1) tracks **40 bounded work items** for the shared-control stereo module. Each is a native sub-issue of that roadmap; prerequisites are stored as native GitHub **blocked by / blocking** relationships and mirrored below. Native issue status and state are authoritative for progress. Every new issue must also be added to the roadmap issue's description and this index; native relationships do not replace the description entry. Keep this index and the native links consistent when dependencies change.
+The [roadmap issue](https://github.com/tahoma/t3k-diy-pedal/issues/1) tracks **41 bounded work items** for the shared-control stereo module. Each is a native sub-issue of that roadmap; prerequisites are stored as native GitHub **blocked by / blocking** relationships and mirrored below. Native issue status and state are authoritative for progress. Every new issue must also be added to the roadmap issue's description and this index; native relationships do not replace the description entry. Keep this index and the native links consistent when dependencies change.
 
 Read [requirements](requirements.md), [architecture](architecture.md), [interfaces](interfaces.md), [hardware compatibility](hardware-compatibility.md), [development procedures](../development.md), and [AGENTS.md](../../AGENTS.md) before starting related work. The original pedal remains the implemented baseline; planning does not claim the Eurorack hardware exists.
 
@@ -147,6 +147,15 @@ SD and real component choices remain open; #20 later validates final panel/board
 | [#38](https://github.com/tahoma/t3k-diy-pedal/issues/38) | [Backlog](https://github.com/tahoma/t3k-diy-pedal/issues/38) | Procure and assemble the first reviewed prototype revision | [#37](https://github.com/tahoma/t3k-diy-pedal/issues/37) |
 | [#39](https://github.com/tahoma/t3k-diy-pedal/issues/39) | [Backlog](https://github.com/tahoma/t3k-diy-pedal/issues/39) | Bring up and calibrate the Eurorack hardware prototype | [#38](https://github.com/tahoma/t3k-diy-pedal/issues/38), [#23](https://github.com/tahoma/t3k-diy-pedal/issues/23), [#24](https://github.com/tahoma/t3k-diy-pedal/issues/24), [#29](https://github.com/tahoma/t3k-diy-pedal/issues/29), [#30](https://github.com/tahoma/t3k-diy-pedal/issues/30) |
 | [#40](https://github.com/tahoma/t3k-diy-pedal/issues/40) | [Backlog](https://github.com/tahoma/t3k-diy-pedal/issues/40) | Validate the complete stereo module against its UX and performance contracts | [#39](https://github.com/tahoma/t3k-diy-pedal/issues/39), [#28](https://github.com/tahoma/t3k-diy-pedal/issues/28), [#31](https://github.com/tahoma/t3k-diy-pedal/issues/31), [#32](https://github.com/tahoma/t3k-diy-pedal/issues/32), [#13](https://github.com/tahoma/t3k-diy-pedal/issues/13), [#11](https://github.com/tahoma/t3k-diy-pedal/issues/11), [#12](https://github.com/tahoma/t3k-diy-pedal/issues/12), [#10](https://github.com/tahoma/t3k-diy-pedal/issues/10) |
+
+## Late follow-up investigations
+
+Investigate audio-rate parameter modulation after the validated v1 baseline, without making it a
+v1 acceptance requirement or changing the accepted envelope/LFO, preset or bypass contracts.
+
+| Issue | Status | Outcome | Blocked by |
+| --- | --- | --- | --- |
+| [#47](https://github.com/tahoma/t3k-diy-pedal/issues/47) | [Backlog](https://github.com/tahoma/t3k-diy-pedal/issues/47) | Investigate audio-rate CV modulation of continuous parameters | [#40](https://github.com/tahoma/t3k-diy-pedal/issues/40) |
 
 ## Evidence and handoff
 
