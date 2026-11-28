@@ -89,6 +89,22 @@ follows through #22. Neither is a v1 integration/acceptance gate. Before promoti
 remove #22's incoming #40 edge before activating conditional #34/#40 SD blockers, avoiding a cycle.
 The old SD pinout audit remains reference evidence, not v1 wiring or a passing physical test.
 
+## Encoder option and spare-GPIO exposure
+
+[ADR 0007](decisions/0007-encoder-option-and-spi-pin-preference.md), under
+[#5](https://github.com/tahoma/t3k-diy-euro/issues/5), reserves D3/D4/D5 for encoder A/B/push.
+[#7](https://github.com/tahoma/t3k-diy-euro/issues/7) still owns selector adoption and behavior;
+[#20](https://github.com/tahoma/t3k-diy-euro/issues/20) qualifies the actual part and fit.
+Current pot/CV behavior and all eight ADC scan channels remain unchanged.
+
+The four remaining GPIOs D1/D2/D6/D25 stay functionally spare, with mandatory generic internal
+processing/front-PCB contacts/routes and nearby DGND. Prefer SPI3 MISO/SCLK/MOSI/software-CS
+respectively; no SPI device, peripheral, driver or add-on power is selected. Optional local test
+pads or a 4-signal/2-ground/no-power DNP header depend on fit. #20/#34 assign and review the full
+inter-board interface; #39 checks the actual carrier. The resulting budget is 27 held plus four
+spare GPIOs. Native SDMMC is not retained alongside this encoder option; later SD-over-SPI needs
+its own backend and qualification. SD remains deferred, without SD-specific provision.
+
 ## MIDI hardware decision before freeze
 
 [#52](https://github.com/tahoma/t3k-diy-euro/issues/52) records the accepted [ADR 0004](decisions/0004-midi-expansion-reservation.md) reservation for future input-only MIDI: USART1 RX on PB7/D14/physical header 15, digital ground and a 10 mA digital-3.3 V budget requiring qualification in #14 through a default-DNP internal connector. No TX, extra USB port or front TRS jack is reserved, and MIDI need not ship in v1.

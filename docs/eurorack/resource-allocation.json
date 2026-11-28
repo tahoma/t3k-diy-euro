@@ -361,6 +361,88 @@
       "media_power_reserved": false,
       "backend_reserved": false,
       "future_compatibility": "reviewed_reallocation_and_possible_processing_board_revision"
+    },
+    "encoder_option": {
+      "status": "pin_reservation_only",
+      "signal_pins": {
+        "phase_a": "D3",
+        "phase_b": "D4",
+        "push": "D5"
+      },
+      "existing_pot_cv_contract": "unchanged",
+      "selector_ux_accepted": false,
+      "part_selected": false,
+      "firmware_enabled": false,
+      "cv_presence_qualified": false,
+      "pending_issues": [
+        7,
+        20,
+        24,
+        28
+      ]
+    },
+    "preferred_spi_expansion": {
+      "status": "preferred_only",
+      "peripheral": "SPI_3",
+      "signal_pins": {
+        "sclk": "D2",
+        "miso": "D1",
+        "mosi": "D6",
+        "software_cs": "D25"
+      },
+      "direction": "two_lines_full_duplex",
+      "nss_mode": "software",
+      "reserved_gpio_pads": 0,
+      "reserved_interboard_contacts": 4,
+      "reserved_interboard_routes": 4,
+      "power_reserved": false,
+      "peripheral_reserved": false,
+      "driver_initialization": "not_selected_for_v1",
+      "sd_over_spi": "requires_later_backend_and_qualification",
+      "native_sdmmc_with_encoder_option": "not_preserved",
+      "concurrent_sd_spi": "not_promised",
+      "reservation_scope": "generic_internal_gpio_exposure_only",
+      "device_reserved": false,
+      "interboard_interface": {
+        "scope": "internal_processor_to_frontend_only",
+        "exposure_nets": {
+          "EXP_GPIO_D1": "D1",
+          "EXP_GPIO_D2": "D2",
+          "EXP_GPIO_D6": "D6",
+          "EXP_GPIO_D25": "D25"
+        },
+        "dedicated_signal_contacts": true,
+        "ground_return": "nearby_DGND_shared_connector_budget",
+        "connector_part_selected": false,
+        "contact_numbers_selected": false,
+        "parts_connector_issues": [
+          20,
+          34
+        ],
+        "logic_voltage_v": 3.3,
+        "external_user_port": false,
+        "power_contacts": 0,
+        "power_budget_ma": 0,
+        "power_available": "unpromised",
+        "mating": "power_off_only",
+        "unpowered_behavior": "must_be_reviewed_before_future_addon"
+      },
+      "optional_local_access": {
+        "required": false,
+        "options": [
+          "testpads",
+          "2x3_DNP_header"
+        ],
+        "eligibility": "only_if_space_is_free_in_issue_20",
+        "signal_contacts": 4,
+        "ground_contacts": 2,
+        "ground_net": "DGND",
+        "power_contacts": 0,
+        "power_budget_ma": 0,
+        "footprint_selected": false,
+        "part_selected": false,
+        "pin_numbers_selected": false
+      }
     }
   },
   "gpio": [
@@ -394,7 +476,7 @@
       "exti": null,
       "pedal_function": "ROTARY_1",
       "pedal_net": "/ROTARY4",
-      "notes": "Released from the former SD reservation by ADR 0006. No v1 SD GPIO, inter-PCB contact or route is reserved; later SD needs a reviewed reallocation and may require a processing-board revision."
+      "notes": "Spare GPIO; expose as EXP_GPIO_D1 through a dedicated internal processor-to-front-PCB contact and processor route, with nearby DGND return. Preferred future SPI3 MISO only; no SPI/SD device, peripheral, driver, CS initialization or power reservation. Internal 3.3 V, power-off mating only; future add-ons need unpowered-behavior/interface review. Contact numbers remain #20/#34; optional local testpads or DNP header only if #20 finds free space."
     },
     {
       "logical": "D2",
@@ -410,7 +492,7 @@
       "exti": null,
       "pedal_function": "ROTARY_2",
       "pedal_net": "/ROTARY3",
-      "notes": "Released from the former SD reservation by ADR 0006. No v1 SD GPIO, inter-PCB contact or route is reserved; later SD needs a reviewed reallocation and may require a processing-board revision."
+      "notes": "Spare GPIO; expose as EXP_GPIO_D2 through a dedicated internal processor-to-front-PCB contact and processor route, with nearby DGND return. Preferred future SPI3 SCLK only; no SPI/SD device, peripheral, driver, CS initialization or power reservation. Internal 3.3 V, power-off mating only; future add-ons need unpowered-behavior/interface review. Contact numbers remain #20/#34; optional local testpads or DNP header only if #20 finds free space."
     },
     {
       "logical": "D3",
@@ -418,15 +500,15 @@
       "mcu": "PC9",
       "analog": null,
       "adc_index": null,
-      "net": null,
-      "function": "Spare GPIO",
-      "role": "spare",
-      "direction": "unassigned",
-      "status": "spare",
+      "net": "PRESET_ENCODER_A",
+      "function": "PRESET encoder phase A option",
+      "role": "encoder_phase",
+      "direction": "digital_in",
+      "status": "reserved",
       "exti": null,
       "pedal_function": "ROTARY_3",
       "pedal_net": "/ROTARY2",
-      "notes": "Released from the former SD reservation by ADR 0006. No v1 SD GPIO, inter-PCB contact or route is reserved; later SD needs a reviewed reallocation and may require a processing-board revision."
+      "notes": "Reserve only the optional encoder input pin; selector UX/part/implementation remain #7/#20/#24/#28. No encoder firmware is enabled. The seven pot/CV ADC paths and unqualified D26 source-presence provision remain unchanged."
     },
     {
       "logical": "D4",
@@ -434,15 +516,15 @@
       "mcu": "PC8",
       "analog": null,
       "adc_index": null,
-      "net": null,
-      "function": "Spare GPIO",
-      "role": "spare",
-      "direction": "unassigned",
-      "status": "spare",
+      "net": "PRESET_ENCODER_B",
+      "function": "PRESET encoder phase B option",
+      "role": "encoder_phase",
+      "direction": "digital_in",
+      "status": "reserved",
       "exti": null,
       "pedal_function": "ROTARY_4",
       "pedal_net": "/ROTARY1",
-      "notes": "Released from the former SD reservation by ADR 0006. No v1 SD GPIO, inter-PCB contact or route is reserved; later SD needs a reviewed reallocation and may require a processing-board revision."
+      "notes": "Reserve only the optional encoder input pin; selector UX/part/implementation remain #7/#20/#24/#28. No encoder firmware is enabled. The seven pot/CV ADC paths and unqualified D26 source-presence provision remain unchanged."
     },
     {
       "logical": "D5",
@@ -450,15 +532,15 @@
       "mcu": "PD2",
       "analog": null,
       "adc_index": null,
-      "net": null,
-      "function": "Spare GPIO",
-      "role": "spare",
-      "direction": "unassigned",
-      "status": "spare",
+      "net": "PRESET_ENCODER_PUSH",
+      "function": "PRESET encoder push option",
+      "role": "encoder_push",
+      "direction": "digital_in",
+      "status": "reserved",
       "exti": null,
       "pedal_function": null,
       "pedal_net": null,
-      "notes": "Released from the former SD reservation by ADR 0006. No v1 SD GPIO, inter-PCB contact or route is reserved; later SD needs a reviewed reallocation and may require a processing-board revision."
+      "notes": "Reserve only the optional encoder input pin; selector UX/part/implementation remain #7/#20/#24/#28. No encoder firmware is enabled. The seven pot/CV ADC paths and unqualified D26 source-presence provision remain unchanged."
     },
     {
       "logical": "D6",
@@ -474,7 +556,7 @@
       "exti": null,
       "pedal_function": null,
       "pedal_net": null,
-      "notes": "Released from the former SD reservation by ADR 0006. No v1 SD GPIO, inter-PCB contact or route is reserved; later SD needs a reviewed reallocation and may require a processing-board revision."
+      "notes": "Spare GPIO; expose as EXP_GPIO_D6 through a dedicated internal processor-to-front-PCB contact and processor route, with nearby DGND return. Preferred future SPI3 MOSI only; no SPI/SD device, peripheral, driver, CS initialization or power reservation. Internal 3.3 V, power-off mating only; future add-ons need unpowered-behavior/interface review. Contact numbers remain #20/#34; optional local testpads or DNP header only if #20 finds free space."
     },
     {
       "logical": "D7",
@@ -778,7 +860,7 @@
       "exti": null,
       "pedal_function": "LED_PRESET_2",
       "pedal_net": "/LED2",
-      "notes": "Released from the former SD reservation by ADR 0006. No v1 SD GPIO, inter-PCB contact or route is reserved; later SD needs a reviewed reallocation and may require a processing-board revision. ADC-capable A10 remains spare, not an active scan channel."
+      "notes": "Spare GPIO; expose as EXP_GPIO_D25 through a dedicated internal processor-to-front-PCB contact and processor route, with nearby DGND return. Preferred future SPI3 software-controlled CS only; no SPI/SD device, peripheral, driver, CS initialization or power reservation. Internal 3.3 V, power-off mating only; future add-ons need unpowered-behavior/interface review. Contact numbers remain #20/#34; optional local testpads or DNP header only if #20 finds free space. ADC-capable A10 remains spare, not an active scan channel."
     },
     {
       "logical": "D26",

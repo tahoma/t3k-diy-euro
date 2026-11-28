@@ -54,9 +54,12 @@ Stored library capacity, reliably selectable slots and qualified activation rate
 Larger catalog support is planned; the current app and pedal selector still expose four presets.
 
 SD expansion is [deferred beyond v1](docs/eurorack/decisions/0006-defer-sd-expansion.md). V1 uses front
-USB and onboard QSPI; it has no SD socket, panel opening or SD pin/inter-board reservation. D1–D6
-and D25 are released, leaving seven spare GPIOs including ADC-capable A10/D25. Later SD may require
-a processing-board/connector revision and a new storage/interface qualification.
+USB and onboard QSPI; it has no SD socket, panel opening or SD reservation. The later
+[encoder/SPI pin plan](docs/eurorack/decisions/0007-encoder-option-and-spi-pin-preference.md) reserves
+D3/D4/D5 for the encoder option and exposes four remaining spare GPIOs to the internal front-PCB
+connector. D2/D1/D6/D25 favor SPI3 clock/MISO/MOSI/software-CS without selecting a SPI device,
+peripheral or power supply. Optional local R&D access is unpopulated header/test pads if space permits.
+Later SD-over-SPI needs its own backend and qualification; native SDMMC would need pin reallocation.
 
 MIDI need not ship in v1. The accepted provision reserves an internal RX-only UART connection for
 later development, plus CV/gate-presence inputs and inter-board connections for possible future
