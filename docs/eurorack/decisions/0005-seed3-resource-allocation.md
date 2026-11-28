@@ -4,17 +4,17 @@
 - Owning issue: [#5](https://github.com/tahoma/t3k-diy-euro/issues/5)
 - Date: 2026-11-28
 - Prepared for: Tahoma
-- Preserves: [ADR 0001](0001-stereo-ux-contract.md), [0002](0002-electrical-interface-contract.md), [0003](0003-front-usb-updates-and-service-recovery.md), [0004](0004-midi-expansion-reservation.md), [0006](0006-defer-sd-expansion.md), [0007](0007-encoder-option-and-spi-pin-preference.md)
+- Preserves: [ADR 0001](0001-stereo-ux-contract.md), [0002](0002-electrical-interface-contract.md), [0003](0003-front-usb-updates-and-service-recovery.md), [0004](0004-midi-expansion-reservation.md), [0006](0006-defer-sd-expansion.md), [0007](0007-encoder-option-and-spi-pin-preference.md), [0008](0008-61-preset-push-encoder.md)
 
 ## Goals and pedal overlap
 
 Fit the shared-control mono/stereo front-end profiles and accepted internal MIDI RX provision on the standard Seed3 header. One firmware image selects the mono left path or
-stereo left/right paths from an analog front-end ID; the seven shared controls remain unchanged. Runtime
+stereo left/right paths from an analog front-end ID; the six shared parameter controls and shared PRESET encoder/CV selector follow ADR 0008. Runtime
 DSP viability and supported processing profiles still require separate measurements. Preserve the
 pedal's core assignments where useful:
 all six pot ADC pins **and array order**, left bypass on former footswitch **D23**, and left FX on
-former status LED **D28**. Right FX reuses retired preset LED4 **D27**. The digital preset selector
-is retired; the new analog preset input is **A6/D21**, ADC-array index **6**, not A11 or an assumed
+former status LED **D28**. Right FX reuses retired preset LED4 **D27**. The four-position digital selector
+is replaced by the required push encoder; its separate PRESET CV input is **A6/D21**, ADC-array index **6**, not A11 or an assumed
 last ADC channel. The separate right audio circuits are new work: pedal contacts 17/19 were NC.
 
 The complete before/after table is in [interfaces](../interfaces.md#proposed-seed3-resource-allocation),
@@ -27,11 +27,11 @@ unchanged Eurorack implementation. In particular, D24 changes from LED output to
 
 | Option | Resource and behavior consequences |
 | --- | --- |
-| **Seven hardware-normalled replacement paths** | One conditioned, protected source per control ADC; A0–A6, plus the front-end ID on A7, no scanning mux/external ADC. Pot source and CV must have equivalent full-range transfers. A patched cable physically replaces its pot, including a real 0 V command; unplug immediately reconnects the current pot. Firmware smooths the resulting parameter. Preferred for the accepted replacement-only UX. |
+| **Six hardware-normalled parameter paths plus PRESET encoder/CV** | Parameters use A0–A5 with matched pot/CV travel and current-pot return. PRESET CV uses A6 independently of required encoder A/B/push D3/D4/D5, with required D26 presence for patched-0 V priority. A7 is ID. Eight ADC paths, no scan mux/external ADC; no ADC is freed by removing the PRESET pot. |
 | Fourteen independently sampled pot/CV sources | Exceeds twelve exposed direct ADC pads. Two shared-address analog muxes could use two ADCs plus three select GPIOs, or an external ADC could supply channels. Adds circuit, acquisition-settling/crosstalk, scan and ownership work without an accepted need to combine pot and CV. Not selected by this proposal. |
 | Two normalled bypass command paths | Each toggle supplies the gate jack's unpatched source, then one protected/qualified effective command reaches its fast GPIO. Debounce the manual toggle before source selection in hardware or local logic, independently of any MCU source-presence detection. Never debounce the combined external gate as a mechanical switch. |
 
-The jack's normal contact performs pot/CV selection; the MCU reads only the resulting command and
+For the six parameter pairs, the jack's normal contact performs pot/CV selection; the MCU reads only the resulting command and
 needs no source-presence flag for the accepted replacement-only behavior. Pot and CV sources are
 not intrinsically incompatible: the analog design must match their voltage transfer and source
 impedance. An electronic analog switch could instead select already-conditioned sources, but
@@ -46,16 +46,18 @@ parts remain #15/#14 choices. No extra ADC or scan mux may appear silently in im
 
 ## Reservations and limits
 
-- **27 GPIO pads held: 14 required and 13 reserved; four functionally spare.** A0–A7 are active ADC
-  inputs; A8/A9/A11 are digital, while **A10/D25 remains spare and ADC-capable**. ADR 0007 reserves
-  encoder-option A/B/push on D3/D4/D5; the four spare pads are D1/D2/D6/D25, exposed through generic
-  internal front-PCB contacts/routes with DGND. Their preferred SPI3 roles do not reserve a peripheral.
-  BOOT/RESET are not header GPIO; encoder/part/behavior selection remains with #7/#20.
+- **27 GPIO pads held: 18 required and 9 reserved; four functionally spare.** A0–A7 are active ADC
+  inputs; A8/A9/A11 are digital, while **A10/D25 remains spare and ADC-capable**. ADR 0008 requires
+  encoder A/B/push D3/D4/D5 and PRESET presence D26. The four spare pads D1/D2/D6/D25 retain generic
+  internal front-PCB contacts/routes with DGND; their preferred SPI3 roles do not reserve a peripheral.
+  BOOT/RESET are not header GPIO. The encoder is adopted; actual part/fit and gestures/state policies
+  still need #20/#7/#28 work.
 - Require **FRONTEND_ID_ADC on A7/D22/PA5/header contact 29**, ADC-array index **7**. A ratiometric
   resistor divider uses the fixed sixteen-code map in the
   [front-end identification contract](../frontend-identification.md): code 0 is `dev_v1` for the
   initial development board (channel count/capabilities not yet specified), code 1 is `mono_v1`
-  without sensing, code 2 is `stereo_v1` without sensing, and codes 3–F are reserved. The user-directed
+  requiring PRESET-only sensing, code 2 is `stereo_v1` with the same requirement, and codes 3–F are reserved.
+  The PRESET requirement is not measured qualification or permission to enable other future flags. The user-directed
   initial planning correction shifted the module assignments before ID firmware implementation;
   all voltage windows remain unchanged. The contract defines
   every center, valid window and invalid guard band now; assigned codes must never be reassigned.
@@ -77,49 +79,50 @@ parts remain #15/#14 choices. No extra ADC or scan mux may appear silently in im
 - Preserve the accepted **USART1 RX/PB7/D14** provision. D13/PB6 is reserved for noise-gate CV
   presence, not UART TX.
   UART RX's default TX_RX initializer must not claim that GPIO later.
-- Reserve seven CV presence pads: **INPUT D0, OUTPUT D7, BASS D8, MID D9, TREBLE D10,
-  noise-gate threshold D13 and PRESET D26**. Reserve **D29/PB14 and D30/PB15** for left/right
-  bypass-gate presence. Hold all nine Seed GPIOs, inter-PCB connector contacts and processor-board
-  routes for future front ends; v1 source replacement does not use or require these flags.
+- Require **PRESET CV presence D26** for v1 encoder/CV ownership. Reserve parameter presence
+  **INPUT D0, OUTPUT D7, BASS D8, MID D9, TREBLE D10, noise-gate threshold D13** and bypass presence
+  **D29/PB14, D30/PB15** for future MIDI. Keep all nine contacts/routes (one required/eight reserved).
+  Six parameter and two bypass hardware normals remain independent of these flags.
 - Keep onboard USB FS on its own PA11/PA12 path. Header D29/PB14 and D30/PB15 have secondary USB
   capability but are reserved for presence; no additional USB port or peripheral is reserved.
 - FX uses the existing **PROCESS_LED_L/R** electrical names, with **FX L/R** front-panel legends.
   LED resistors/driver polarity/current remain #18/#14; GPIO assignment is not a current-drive rating.
 
-## Encoder option and SPI-capable internal spares
+## Required encoder and SPI-capable internal spares
 
-[ADR 0007](0007-encoder-option-and-spi-pin-preference.md) records the conditional encoder A/B/push
-reservation and internal exposure of the remaining four spares. Prefer SPI3 SCLK D2/PC10, MISO
+[ADR 0008](0008-61-preset-push-encoder.md) adopts the encoder A/B/push and 61 stable note-centered
+preset slots over 0–5 V; it promotes the three encoder pads and PRESET presence to required.
+[ADR 0007](0007-encoder-option-and-spi-pin-preference.md) retains the internal exposure of four spares. Prefer SPI3 SCLK D2/PC10, MISO
 D1/PC11, MOSI D6/PC12 and software CS D25/PA0; hardware NSS PA4/D23 remains bypass. #20/#34 must
 include four dedicated signal contacts/routes and nearby DGND in the internal inter-board design.
 Optional local test pads or a 4-signal/2-ground/no-power DNP header are space-permitting, not a
 selected part or mandatory additional header zone. No SPI device, driver, peripheral or power
 budget is selected; raw GPIO roles remain unassigned on the four exposure nets.
 
-The current pot/CV contract, eight ADC paths, fixed ID bands and D26 sensing status are unchanged.
-A later encoder decision must establish its CV ownership/detection/startup behavior. Native SDMMC
-is not retained alongside D4/D5 encoder inputs; later SD could use SPI with a new backend. Neither
+The six parameter pot/CV paths, PRESET CV ADC and eight-channel scan/ID bands stay unchanged.
+D26 is now required; its detector is not qualified yet. Patched CV has priority; push gestures,
+unpatched startup/persistence and unplug/manual return remain open. Native SDMMC is not retained
+alongside D4/D5 encoder inputs; later SD could use SPI with a new backend. Neither
 pin-count feasibility nor DMA2-stream availability proves bus speed, software lifecycle or physical fit.
 
-## Future MIDI and source-presence provision
+## PRESET detection and future MIDI source-presence provision
 
-The user retained these nine presence resources so a future front-board revision can add source
-sensing for MIDI/CV ownership or indication without replacing the processor board merely to gain
-GPIOs or inter-PCB connections. The reservation is a v1 processor-board routing/contact requirement,
-not a commitment to ship MIDI, sensing circuits or a particular future front-board revision.
-Hardware-normalled pot/CV and toggle/gate selection remains independent of source knowledge.
+ADR 0008 requires a qualified PRESET insertion detector on D26 in the mono/stereo product front ends,
+including patched 0 V. #15/#16 design and test the detector; #24 implements the qualified profile/
+ownership interface, and #39 measures it on the carrier. This is v1 work, not blocked by later #56.
+A core-default LOW alone does not establish that a jack is unpatched.
 
-The proposed inter-board sense contract is **active HIGH, digital 3.3 V logic, with a core-side
-default LOW**. #20/#34 own exact bias resistors, connector contacts and routing. Bias unpopulated
-inputs inactive and ignore all presence flags in v1 firmware. Future sensing circuitry and its
-front-board population remain #56 work: a TS normal contact is not automatically an independent
-insertion detector, and a valid patched 0 V must be detected rather than inferred from signal level.
+Retain the other eight GPIOs, contacts and routes for future MIDI sensing without populating or
+using those detectors in v1. The shared internal sense interface is active-HIGH digital 3.3 V with
+core-default LOW. #20/#34 review bias, contacts, routing/returns and safe powered/unpowered behavior.
+Hardware-normalled parameter pot/CV and toggle/gate selection remains independent of those flags.
 
-#56 must also define capability enablement from the known, qualified front-end profile table,
-distinguishing front ends with validated sensing from legacy/v1 front ends without it. An ID code
-alone does not validate a capability, and default LOW on a legacy board cannot be interpreted as
-proof of an unpatched jack. Future MIDI operation must remain disabled until its separate transport
-and ownership contracts are accepted and validated.
+The fixed mono/stereo profile definitions now require PRESET-only detection before implementation,
+without changing code identities/windows or claiming measurement. Dev v1 capabilities remain open.
+#56 owns future MIDI enablement and additional qualified sensing capability; an assigned code alone
+never validates a detector, and an unequipped LOW is unknown. Future MIDI remains disabled until
+its separate receiver/ownership contracts and target validation are complete.
+
 
 ## Acquisition, bandwidth and execution budget
 
@@ -127,7 +130,7 @@ These are design/R&D allocations and ideal calculations, not measured timing res
 
 | Resource | Initial budget and qualification |
 | --- | --- |
-| ADC1 | Eight 16-bit channels: seven controls plus front-end ID, continuous circular DMA, no scan mux. Target freshest-value age <=1 ms; control service/publication at 1 kHz with <=1 ms service delay. #15/#24 must meet the complete 10/20 ms response bounds, including analog/filter effects, not add independent 95%-settling numbers as if they prove the cascade. |
+| ADC1 | Eight 16-bit channels: six parameters plus PRESET CV and front-end ID, continuous circular DMA, no scan mux. Target freshest-value age <=1 ms; control service/publication at 1 kHz with <=1 ms service delay. #15/#24 must meet the complete 10/20 ms response bounds, including analog/filter effects, not add independent 95%-settling numbers as if they prove the cascade. |
 | Nominal ADC timing | If the pinned 16 MHz HSE/PLL3 configuration takes effect, ADC clock = 16 MHz / 6 × 295 / 32 / 2 = 12.2917 MHz. With 16-bit conversion cost 8.5 cycles, scan time = 8 × (sample cycles + 8.5) × oversampling / ADC clock. 8.5/×32: 0.354 ms; 32.5/×32: 0.854 ms; 64.5/×32: 1.520 ms; 64.5/×16: 0.760 ms. The last-but-one misses the age target. Choose sample time/oversampling only after source-impedance, noise and actual-clock checks; 16 output bits do not prove 16-bit effective accuracy. |
 | Gate capture | Left PA4/EXTI4 and right PA1/EXTI1 are distinct fast routes. Reserve both transitions with bounded timestamp/state capture, outside blocking control/storage/display work. PB4's reserved presence input is polled if later enabled; it must not claim the already-used EXTI4 line. Pinned GPIO provides no interrupt API, so #29 must implement and test the HAL/EXTI or equivalent capture path explicitly. |
 | I2C display | Initial 400 kHz envelope, ordinary transactions <=0.5 ms and <=10% average bus occupancy. A 16-byte write plus address/register is 162 clocks, about 405 us; at 100 updates/s that is 4.05%. Chunking, bounded errors/timeouts and actual bus edges/capacitance are #19/#30 work. A DMA-named API may still block on busy state/queue. |
@@ -161,8 +164,9 @@ must establish bounded ISR work, preemption and callback/control measurements. S
 I2C DMA-start and SD disk-I/O wait loops: neither an API name nor an average bus occupancy makes
 foreground work safely nonblocking. Do not use display/SD service as the only fast-gate dispatcher.
 
-For power scale only, seven hypothetical 10 kohm ±20% pots, three across ±5 V and four across
-0–5 V, draw +5 V/5 mA and −5 V/3 mA nominal; minimum resistance gives +6.25/−3.75 mA. This excludes
+For power scale only, six hypothetical 10 kohm ±20% pots, three across ±5 V and three across
+0–5 V, draw +5 V/4.5 mA and −5 V/3 mA nominal; minimum resistance gives +5.625/−3.75 mA.
+Encoder pull-ups/push and PRESET detection add their own unqualified budget. This excludes
 all references, buffers/conditioners, LED/display, SD and regulator losses, and is not a selected
 pot/rail circuit. I2C pull-up low-state current is V/R per line. #14 must derive the actual whole
 budget, including ADR 0004's separately accepted 3.3 V/10 mA expansion allowance.

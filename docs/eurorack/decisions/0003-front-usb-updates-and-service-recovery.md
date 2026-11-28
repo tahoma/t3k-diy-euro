@@ -4,6 +4,7 @@
 - Owning issue: [#21](https://github.com/tahoma/t3k-diy-euro/issues/21)
 - Date: 2026-11-28
 - Decision owner: Tahoma
+- Selector update: [ADR 0008](0008-61-preset-push-encoder.md) requires a PRESET push encoder, without assigning a recovery gesture.
 - Supersedes: The earlier UX-05 requirement that forced recovery also work without module removal.
 
 ## Problem and constraints
@@ -21,10 +22,10 @@ forced recovery. Those extra front controls therefore need not consume space or 
   USB while the application and Daisy bootloader respond, without physical BOOT/RESET access.
 - Forced recovery may require withdrawing the module to reach the Seed's own BOOT/RESET controls.
   Document and test that service path on the actual Seed3/carrier assembly.
-- A dedicated front REC control, PRESET push switch or independent hardware recovery sequencer is
-  optional. Do not require additional GPIO, Seed modifications or panel holes solely for recovery.
+- A dedicated front REC control, PRESET push recovery gesture or independent hardware recovery sequencer is
+  optional; the selector push hardware itself is required by ADR 0008. Do not require additional GPIO, Seed modifications or panel holes solely for recovery.
 - Preset-bank upload is a maintenance operation that resets/re-enumerates the device and interrupts
-  audio. Live pot/CV selection among already installed presets remains governed by ADRs 0001/0002;
+  audio. Live encoder/CV selection among already installed presets remains governed by ADRs 0001/0002;
   their live control and bounded handoff contracts do not imply DSP runs during USB DFU maintenance.
 
 ## Evidence: current implemented update paths

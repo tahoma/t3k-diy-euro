@@ -23,10 +23,12 @@ The [requirements](docs/eurorack/requirements.md) and
 [decision records](docs/eurorack/decisions/README.md) distinguish accepted behavior from proposals.
 The main interface goals are:
 
-- Six shared parameter controls—INPUT, OUTPUT, BASS, MID, TREBLE and GATE threshold—plus one shared
-  PRESET selector, each with overriding CV. Patched CV replaces the pot; unplugging returns to its
-  current position with smoothing. A possible encoder and performance-bank arrangement remains
-  under evaluation; the accepted pot/CV contract has not changed.
+- Six shared parameter pot/CV pairs—INPUT, OUTPUT, BASS, MID, TREBLE and GATE threshold.
+  Patched parameter CV replaces the pot; unplugging returns to its current position with smoothing.
+- One shared PRESET push encoder and overriding PRESET CV input, with **61 supported positions**.
+  Logical indices 0–60 display as 1–61; CV centers are `i / 12 V`, from 0 V = preset 1 to
+  5 V = preset 61. Patched 0 V retains CV ownership. Push gestures, unpatched startup/persistence
+  and return to manual selection after unplugging remain open in #7/#28.
 - True left/right processing in the stereo front end, with separate mutable DSP state, shared
   parameters/preset and linked noise gating across processing channels. LEFT/MONO normaling and
   per-channel bypass behavior have explicit contracts.
@@ -48,23 +50,28 @@ Supported processing combinations and preset-switching rates also require target
 
 ## Presets and future options
 
-The [preset selection and capacity study](docs/eurorack/preset-capacity-and-selection.md) compares
-pot/encoder usability, inherited software limits, example flash capacity and per-GiB SD estimates.
-Stored library capacity, reliably selectable slots and qualified activation rate are separate limits.
-Larger catalog support is planned; the current app and pedal selector still expose four presets.
+[ADR 0008](docs/eurorack/decisions/0008-61-preset-push-encoder.md) accepts the 61-position push-encoder/CV
+selector. Slot identities and CV centers stay fixed when slots are empty or incompatible; no CV bank
+layer is required. The [selection/capacity study](docs/eurorack/preset-capacity-and-selection.md)
+retains historical pot/encoder comparisons and source-backed storage examples. Supporting 61 positions
+does not guarantee that every worst-case set of 61 payloads fits the inherited flash window, or that
+all presets activate at the R&D sequencing rate. The current app and pedal selector still expose
+four presets; their compatibility is retained.
 
 SD expansion is [deferred beyond v1](docs/eurorack/decisions/0006-defer-sd-expansion.md). V1 uses front
 USB and onboard QSPI; it has no SD socket, panel opening or SD reservation. The later
-[encoder/SPI pin plan](docs/eurorack/decisions/0007-encoder-option-and-spi-pin-preference.md) reserves
-D3/D4/D5 for the encoder option and exposes four remaining spare GPIOs to the internal front-PCB
-connector. D2/D1/D6/D25 favor SPI3 clock/MISO/MOSI/software-CS without selecting a SPI device,
-peripheral or power supply. Optional local R&D access is unpopulated header/test pads if space permits.
+[encoder/SPI pin plan](docs/eurorack/decisions/0007-encoder-option-and-spi-pin-preference.md), as updated
+by ADR 0008, assigns D3/D4/D5 to required encoder A/B/PUSH and exposes four remaining spare GPIOs to
+the internal front-PCB connector. D2/D1/D6/D25 favor SPI3 clock/MISO/MOSI/software-CS without
+selecting a SPI device, peripheral or power supply. Optional local R&D access is unpopulated header/test pads if space permits.
 Later SD-over-SPI needs its own backend and qualification; native SDMMC would need pin reallocation.
 
 MIDI need not ship in v1. The accepted provision reserves an internal RX-only UART connection for
-later development, plus CV/gate-presence inputs and inter-board connections for possible future
-front ends. V1 normalled source selection works without those presence flags and ignores them.
-Receiver circuitry, qualified sensing, control arbitration and MIDI firmware remain future work.
+later development, plus six parameter-CV and two bypass-gate presence inputs/inter-board connections
+for possible future front ends. Those eight flags remain reserved and ignored in v1. PRESET CV
+presence on D26 is separately required for encoder/CV ownership, including patched 0 V; its detector
+and hardware qualification remain to be implemented. Receiver circuitry, the other sensing circuits,
+MIDI arbitration and MIDI firmware remain future work.
 See the [MIDI evaluation](docs/eurorack/midi-evaluation.md) and
 [interface contract](docs/eurorack/interfaces.md).
 
@@ -79,7 +86,7 @@ See the [MIDI evaluation](docs/eurorack/midi-evaluation.md) and
 | [Roadmap](docs/eurorack/roadmap.md) | Issue scopes, status snapshots and dependencies; coordinated in [#1](https://github.com/tahoma/t3k-diy-euro/issues/1). |
 | [Front-panel studies](docs/eurorack/front-panel-sketch.md) | Editable concepts, assumed envelopes and unresolved fit/access questions. |
 | [Front-end identification](docs/eurorack/frontend-identification.md) | Fixed analog ID bands and profile assignments. |
-| [Selector/capacity study](docs/eurorack/preset-capacity-and-selection.md) | Pot/CV/encoder tradeoffs and source-backed storage calculations. |
+| [Selector/capacity study](docs/eurorack/preset-capacity-and-selection.md) | Accepted 61-position selector, historical comparisons and source-backed storage calculations. |
 | [Hardware compatibility](docs/eurorack/hardware-compatibility.md) | Qualified R&D boards and limits of legacy-hardware evidence. |
 | [Development procedures](docs/development.md) | Component build/verification procedures and upstream sync workflow. |
 | [Baseline](docs/eurorack/baseline.md) | Recorded build/tool checks and inherited findings. |

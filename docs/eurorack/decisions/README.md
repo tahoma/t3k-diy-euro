@@ -1,29 +1,35 @@
 # Design decision records
 
-Accepted user requirements live in [requirements](../requirements.md), including seven shared
-pot/CV pairs, true left/right stereo, and two bypass paths. They do not require an invented
-architecture decision record to become valid product requirements.
+Accepted user requirements live in [requirements](../requirements.md), including six shared
+parameter pot/CV pairs, a shared push-encoder/PRESET-CV selector, true left/right stereo, and two
+bypass paths. They do not require an invented architecture decision record to become valid product
+requirements.
 
 ## Current records
 
 | Record | Status | Binding scope |
 | --- | --- | --- |
-| [0001 — Stereo control and audio behavior contract](0001-stereo-ux-contract.md) | Accepted | Per-channel held-gate priority; LEFT/MONO input normaling; separate EQ/NAM/convolver histories with a linked noise gate across processing channels; parameter-independent dry bypass; all seven CV replacement/current-pot returns; live-source startup, dry initial fallback, last-working-preset retention and coherent publication of the latest stable request; LEDs lit while processing and bounded temporary dry preparation/handoff with recovery. |
+| [0001 — Stereo control and audio behavior contract](0001-stereo-ux-contract.md) | Accepted | Per-channel held-gate priority; LEFT/MONO input normaling; separate EQ/NAM/convolver histories with a linked noise gate across processing channels; parameter-independent dry bypass; six parameter CV replacement/current-pot returns; PRESET pot behavior superseded by ADR 0008; dry initial fallback, last-working-preset retention and coherent publication of the latest stable request; LEDs lit while processing and bounded temporary dry preparation/handoff with recovery. |
 | [0002 — Electrical and control interface contract](0002-electrical-interface-contract.md) | Accepted design targets; downstream allocations identified | Mixed bipolar EQ/unipolar other CV, retained musical laws, 10/20 ms parameter settling, 1 ms bypass gates/2 ms onset, voltage/loading/fault and dry-audio quality targets, +/-12 V power without rack +5 V, and a 16-step/s preset-sequencing R&D objective. |
-| [0003 — Front USB updates and service recovery](0003-front-usb-updates-and-service-recovery.md) | Accepted | Routine preset/software-triggered updates work while mounted; forced recovery may require module removal. Front REC and PRESET push controls are optional. Bank maintenance uploads interrupt audio and remain distinct from live CV preset selection. |
+| [0003 — Front USB updates and service recovery](0003-front-usb-updates-and-service-recovery.md) | Accepted | Routine preset/software-triggered updates work while mounted; forced recovery may require module removal. Front REC/BOOT/RESET and a recovery role for PRESET push remain optional; ADR 0008 now requires push-encoder hardware. Bank maintenance uploads interrupt audio and remain distinct from live CV preset selection. |
 | [0004 — Internal UART reservation for future MIDI](0004-midi-expansion-reservation.md) | Accepted reservation; MIDI operation deferred | First-carrier RX-only internal connection on USART1/PB7, digital power and connector/conditioning space; no v1 MIDI firmware, front TRS jack, TX or additional USB port. |
-| [0005 — Seed3 resource allocation](0005-seed3-resource-allocation.md) | Proposed; #5 remains open | Complete before/after header map, seven hardware-normalled controls plus a startup-latched analog front-end ID with a [fixed sixteen-code map](../frontend-identification.md), nine future source-presence GPIO/contact/route reservations, display resources and timing/DMA budgets. After ADR 0007 reserves three encoder-option inputs, 27 GPIOs are assigned/reserved and 4 remain spare, including A10/D25; v1 ignores presence flags. Bare-module evidence and physical qualification remain explicitly unverified. |
+| [0005 — Seed3 resource allocation](0005-seed3-resource-allocation.md) | Proposed; #5 remains open | Complete before/after header map, six hardware-normalled parameters, PRESET CV and a startup-latched analog front-end ID with a [fixed sixteen-code map](../frontend-identification.md), display resources and timing/DMA budgets. ADR 0008 makes encoder A/B/push and PRESET presence required: 18 required, 9 reserved and 4 spare GPIOs, including A10/D25. The other eight presence inputs remain future reservations. Bare-module evidence and physical qualification remain explicitly unverified. |
 | [0006 — Defer SD expansion beyond v1](0006-defer-sd-expansion.md) | Accepted v1 deferral; SD pins/routes released | V1 uses front USB/QSPI and excludes an SD socket/footprint, panel/card-access volume, media supply allowance, inter-board contacts/routes and SD filesystem/backend. Release D1–D6 and D25; a later SD version may require a processing-board/connector revision and fresh electrical qualification. Future SD work stays outside v1 acceptance. |
-| [0007 — Encoder option and SPI pin preference](0007-encoder-option-and-spi-pin-preference.md) | Accepted conditional encoder reservation and internal GPIO exposure; SPI preference only | Reserve D3/D4/D5 for encoder A/B/push pending #7. D2/D1/D6/D25 remain functionally spare, preferred for SPI3 clock/MISO/MOSI/software CS, and require four `EXP_GPIO_*` contacts/routes plus nearby DGND on the internal processor-to-front-PCB connection. Optional local test pads or a default-DNP 2 x 3 R&D header carry four signals/two DGND and no power if fit/routing review permits. No SPI device/peripheral or power allocation; current pot/CV UX and SD deferral remain in force. |
+| [0007 — Encoder option and SPI pin preference](0007-encoder-option-and-spi-pin-preference.md) | Accepted internal GPIO exposure/SPI preference; conditional encoder scope superseded by ADR 0008 | ADR 0008 promotes D3/D4/D5 encoder A/B/push from reserved to required. D2/D1/D6/D25 remain functionally spare, preferred for SPI3 clock/MISO/MOSI/software CS, and require four `EXP_GPIO_*` contacts/routes plus nearby DGND on the internal processor-to-front-PCB connection. Optional local test pads or a default-DNP 2 x 3 R&D header carry four signals/two DGND and no power if fit/routing review permits. No SPI device/peripheral or power allocation; six parameter pot/CV paths and SD deferral remain in force. |
+| [0008 — 61 presets, push encoder and semitone CV](0008-61-preset-push-encoder.md) | Accepted hardware/count/CV map; remaining gestures/state policy open | One stable catalog: logical 0–60/display 1–61, CV centers `i/12 V` across 0–5 V, endpoint saturation and no hole compaction/CV bank. Required encoder D3/D4/D5 and patched-0 V-safe PRESET presence D26; PRESET CV keeps A6/D21/index 6 and ID index 7. Push gestures, unpatched startup, persistence and unplug manual return remain #7 decisions. Slot cap does not guarantee arbitrary payload capacity or measured sequencing performance. |
 
 ADRs 0001–0004 record accepted behavior, electrical design targets, service access and the future MIDI
-hardware reservation. ADR 0006 accepts deferring SD beyond v1 and releasing its pin/route
-reservations. ADR 0007 then holds three released pads for the encoder option and records a
-non-binding SPI function preference plus required internal inter-board exposure for the other four;
-encoder adoption and UX remain open. The [reference audit](../seed3-reference-audit.md) records the circuit evidence used for ADR 0002.
-Physical validation, component-dependent thresholds/calibration, measured preset-handoff bounds,
-safe publication, processing profiles, preset count, display technology, later SD implementation
-and final pin/power/panel design remain work in the [roadmap](../roadmap.md).
+hardware reservation. ADR 0006 defers SD beyond v1 and releases its pin/route reservations. ADR 0007
+preserves four functionally spare GPIOs with required internal inter-board exposure and preferred
+SPI roles. ADR 0008 adopts the push encoder and 61-slot semitone CV map, superseding the PRESET-pot,
+conditional-encoder and all-presence-deferred portions of the earlier records. Six parameter pot/CV
+paths remain unchanged. The [reference audit](../seed3-reference-audit.md) records the circuit evidence
+used for ADR 0002.
+
+Manual selector gestures/state policy, physical validation, component-dependent thresholds/calibration,
+measured preset-handoff bounds, safe publication, payload capacity and processing profiles, display
+technology, later SD implementation and final pin/power/panel design remain work in the
+[roadmap](../roadmap.md).
 
 ## Record a decision
 

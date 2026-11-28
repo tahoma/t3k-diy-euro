@@ -5,10 +5,11 @@
 - Date: 2026-11-28
 - Decision owner: Tahoma
 - Supersedes: None
+- Partially superseded by: [ADR 0008](0008-61-preset-push-encoder.md) for PRESET selector, count and manual startup/return policy.
 
 ## Problem and constraints
 
-The first module has six shared parameter pot/CV pairs and one shared preset pot/CV pair,
+The module has six shared parameter pot/CV pairs and, under ADR 0008, one shared PRESET push encoder/CV selector,
 true left/right audio paths, and two independent bypass controls. This record defines observable
 behavior before the electrical and firmware implementations are selected. It does not assign
 pins, component values, electrical limits, display parts, storage capacity, or processing profiles.
@@ -16,7 +17,8 @@ The current pedal firmware does not implement this module contract.
 
 ## Accepted: shared pot/CV source ownership
 
-This table applies independently to INPUT GAIN, OUTPUT, BASS, MID, TREBLE, GATE, and PRESET.
+This table now applies independently to INPUT GAIN, OUTPUT, BASS, MID, TREBLE and GATE.
+ADR 0008 replaces the original PRESET pot with a push encoder and required CV-presence detection.
 The resulting value is shared across the stereo pair; bypass determines whether a parameter
 affects a given channel's audible route.
 
@@ -28,14 +30,15 @@ affects a given channel's audible route.
 
 Insertion transfers ownership to CV; removal transfers it to the pot's position at that time,
 including movement made while patched. Smoothing limits abrupt changes; it does not hold the old
-source until the pot crosses its value. PRESET uses the same ownership rule, with discrete selection
-stability and request handling in addition to source-transfer conditioning. Exact filtering,
+source until the pot crosses its value. PRESET keeps patched-CV priority, including 0 V, but
+its encoder gestures and unpatched startup/manual return remain open under ADR 0008. Exact filtering,
 settling, voltage ranges, mappings, and clipping policies belong to
 [#6](https://github.com/tahoma/t3k-diy-euro/issues/6) and
 [#24](https://github.com/tahoma/t3k-diy-euro/issues/24); selector conditioning belongs to
 [#28](https://github.com/tahoma/t3k-diy-euro/issues/28). No voltage-based cable-presence heuristic
-may reinterpret a valid patched zero as the pot source. This contract permits switched-jack source
-selection; it does not require independently digitizing both sources or a separate presence GPIO.
+may reinterpret a valid patched zero as the pot source. For the six parameter pairs, this contract permits switched-jack source
+selection without independently digitizing both sources or a separate presence GPIO. PRESET instead
+requires qualified D26 insertion detection under ADR 0008.
 
 ## Accepted: audio input normaling
 
@@ -110,8 +113,10 @@ handling must not quietly reapply OUTPUT gain to the dry route to hide a process
 
 ## Accepted: startup, loading, and failure behavior
 
-Once control inputs are valid and settled, startup requests the **live** PRESET pot/CV selection,
-not a remembered or fixed slot. Other controls and both bypass sources also follow their live
+Once control inputs are valid and settled, startup requests the **live PRESET CV** when patched.
+ADR 0008 replaces the absolute preset pot; unpatched encoder startup and persistence now require an
+explicit #7/#28 policy rather than inheriting a remembered or fixed slot silently. Other controls
+and both bypass sources also follow their live
 physical states; there is no restored hidden bypass latch. Before controls/audio I/O are valid,
 initialization must prevent uncontrolled output; exact startup sequencing and power-transient
 limits belong to [#6](https://github.com/tahoma/t3k-diy-euro/issues/6) and
@@ -249,7 +254,7 @@ parts on their behalf. Their electrical/performance choices must preserve the ac
 | ADC resources and source selection/normal contacts | [#5](https://github.com/tahoma/t3k-diy-euro/issues/5), [#15](https://github.com/tahoma/t3k-diy-euro/issues/15), [#24](https://github.com/tahoma/t3k-diy-euro/issues/24) | Budgeted circuit/pins and settling/smoothing without zero-voltage presence inference |
 | Audio levels, fixed dry calibration, jack normals, latency/headroom and power transients | [#6](https://github.com/tahoma/t3k-diy-euro/issues/6), [#17](https://github.com/tahoma/t3k-diy-euro/issues/17), [#39](https://github.com/tahoma/t3k-diy-euro/issues/39) | Protected carrier and measured normal/dry/processed routing |
 | Gate thresholds, bias of floating patched cables, pulse response, debounce and insertion transients | [#6](https://github.com/tahoma/t3k-diy-euro/issues/6), [#18](https://github.com/tahoma/t3k-diy-euro/issues/18), [#29](https://github.com/tahoma/t3k-diy-euro/issues/29) | Minimum supported high/low duration, latency, stable source priority and transition artifacts |
-| Preset capacity, identities/numbering, holes, storage/format compatibility and bank changes | [#7](https://github.com/tahoma/t3k-diy-euro/issues/7) | Finite supported catalog and explicit absent/corrupt/incompatible outcomes |
+| Preset capacity, identities/numbering, holes, storage/format compatibility and bank changes | [#7](https://github.com/tahoma/t3k-diy-euro/issues/7) | ADR 0008 fixes 61 stable slots; complete payload/compatibility and absent/corrupt/incompatible outcomes |
 | Selection quantization, hysteresis/dwell, smoothing and measurable request-rate limits | [#6](https://github.com/tahoma/t3k-diy-euro/issues/6), [#28](https://github.com/tahoma/t3k-diy-euro/issues/28) | Stable/reachable bins and documented response, without an audio-rate promise |
 | Transaction publication/cancellation/lifetime, retry policy and transition implementation | [#4](https://github.com/tahoma/t3k-diy-euro/issues/4), [#27](https://github.com/tahoma/t3k-diy-euro/issues/27) | Measured CPU/RAM and transition bounds; no stale publication or unbounded retries |
 | Display digits/technology, exact status patterns, simultaneous active/request/error presentation | [#8](https://github.com/tahoma/t3k-diy-euro/issues/8) | State-to-indication table preserving active versus pending/failed identities |

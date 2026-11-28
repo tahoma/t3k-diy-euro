@@ -11,9 +11,9 @@ physical/logical contracts; [decisions](decisions/README.md) record accepted tec
 | --- | --- | --- |
 | Audio routing | `AudioCallback` reads the left input and writes the processed/bypass result to both outputs. One gate/EQ chain and one convolver are shared globally. | True left/right paths with separate NAM/EQ/convolver histories and a deliberate linked noise-gate envelope across currently processing channels. LEFT/MONO feeds both inputs only when RIGHT is unpatched. See [ADR 0001](decisions/0001-stereo-ux-contract.md). |
 | NAM resources | Two A2-Lite instances support two serial blocks in one mono chain. | A stereo profile needs measured instance/state/weight and memory-placement budgets; two complete dual-NAM chains would need four instances. |
-| Controls | Six ADC channels, A0–A5, feed gain/volume/EQ/gate mappings. Four digital inputs read the rotary selector. | Seven replacement pairs with bipolar EQ and unipolar other CV. Retained musical laws and 10/20 ms response targets are accepted in [ADR 0002](decisions/0002-electrical-interface-contract.md); protected/calibrated implementation remains downstream. |
+| Controls | Six ADC channels, A0–A5, feed gain/volume/EQ/gate mappings. Four digital inputs read the rotary selector. | Six parameter pot/CV replacement pairs, plus PRESET push encoder and overriding PRESET CV. Retained musical laws and 10/20 ms parameter response targets are accepted in [ADR 0002](decisions/0002-electrical-interface-contract.md); [ADR 0008](decisions/0008-61-preset-push-encoder.md) adopts the selector. Protected/calibrated implementation remains downstream. |
 | Bypass | One footswitch toggles one `effect_active` state. Bypass still applies output volume and duplicates left input. | Two toggle/LED/gate paths. Patched high requests bypass; patched low requests processing; unplugging restores the current toggle. Dry bypass skips all parameter gain, including OUTPUT. Each LED is lit for processing and off for dry/fallback. |
-| Preset bank | Format v2 has a variable entry count, while the app builds four slots and the physical selector chooses four. | A finite catalog count `N`, capability/version negotiation, consumer bounds validation, and expanded app/CLI/sync behavior. |
+| Preset bank | Format v2 has a variable entry count, while the app builds four slots and the physical selector chooses four. | 61 stable logical positions, capability/version negotiation, consumer bounds validation, and expanded module app/CLI/sync behavior while retaining the four-slot pedal. Payload byte limits and qualified processing profiles remain separate. |
 | Preset transport | QSPI bank at `0x90600000`; the current bootloader-writable region gives `0x1c0000` bytes (1.75 MiB). Serial directory output caps entries at 16. | Catalog/storage policy must fit the qualified flash layout or explicitly migrate it; remove unrelated UI/protocol caps deliberately. |
 | Preset loading | `SwitchToPreset` clears `model_loaded`, delays 3 ms, loads/prewarms, and reenables processing. | Retain the last committed/recoverable preset while preparing; permit bounded dry-through where exclusive work requires it. Latest stable request wins; stale candidates cannot publish. Failures retain/resume the last valid preset; if none is active, use dry fallback. Publication/lifetime and measured transition bounds remain downstream. |
 | Indication | Four preset LEDs plus one status LED. | Distinguish requested/preparing/active/failed states without reporting early activation. Display technology, exact presentation, and GPIO/power budget remain open. |
@@ -36,22 +36,23 @@ live CV preset selection remains the separate transaction path below.
 
 The user accepted a single firmware image with a startup-latched analog resistor-divider ID for
 mono, stereo and potential future front-end revisions. Assign `FRONTEND_ID_ADC` to A7/D22/PA5/header
-29 at ADC-array index 7; move reserved `CV_PRESET_PRESENT` to D26/PD11/header33. Keep the seven control
-indices 0–6 unchanged. Eight channels may remain in the ADC scan, but profile identity is latched
-before audio startup rather than changed live. Front-board exchange is power-off only.
+29 at ADC-array index 7; assign required `CV_PRESET_PRESENT` to D26/PD11/header33 under ADR 0008.
+Keep the six parameter indices 0–5 and PRESET CV A6/D21 at index 6 unchanged. Eight channels remain
+in the ADC scan; the encoder frees no ADC. Profile identity is latched before audio startup rather than changed live. Front-board exchange is power-off only.
 
 The core/reference-side resistor and front-end coding resistor produce ratiometric voltage bands.
 The [permanent 16-code map](frontend-identification.md) defines fixed guarded windows: `0x0` is
 Dev v1 for the initial development board, `0x1` is mono v1, `0x2` is stereo v1, and `0x3`–`0xF` remain
-unassigned. Dev v1's operational capabilities remain unspecified; both module profiles lack
-qualified presence sensing.
+unassigned. Dev v1's operational capabilities remain unspecified. The module profiles require
+qualified PRESET presence sensing; the actual detector and its hardware validation remain pending. The other eight
+reserved source-presence inputs are not enabled for v1.
 Reject rail-zone, ambiguous or unsupported readings. #14/#20/#34 choose rail, parts and connector/return
 details; #24 qualifies acquisition and implements startup identification, thresholds and invalid-ID behavior.
 The code can identify channel count and revision/capabilities, but future sensing is usable only
 when that exact profile and its detector implementation have been qualified.
 
-The mono profile processes the left path with the shared seven controls; stereo retains independent
-left/right state and the accepted linked-gate behavior. Do not allocate a second active DSP chain
+The mono profile processes the left path with the shared six parameter controls and preset selector;
+stereo retains independent left/right state and the accepted linked-gate behavior. Do not allocate a second active DSP chain
 merely to keep the firmware binary common. Supported profiles still require measured resource and
 timing budgets. This decision does not freeze the proposed two-board construction, panel widths,
 release order or unused-channel analog termination. See
@@ -73,36 +74,40 @@ dry, startup and latest-request rules remain authoritative. An eventual MIDI tra
 same control/preset boundary outside the callback; it cannot bypass it. See the
 [MIDI comparison](midi-evaluation.md) for pinned-library evidence and untested USB alternatives.
 
-For a possible Rev 2 front end, reserve nine qualified source-presence inputs (seven CV and two
+For a possible Rev 2 front end, reserve eight source-presence inputs (six parameter CV and two
 bypass gates) on their Seed pads and on the inter-board connector/processor routing, alongside the
 A7/D22 analog front-end ID. These flags would let a future MIDI resolver distinguish patched 0 V from an
-unpatched pot/toggle source. They do not select the analog source: v1 hardware normaling and gate
-priority work without them, and v1 firmware ignores them. See the
+unpatched pot/toggle source. V1 parameter normaling and gate priority work without these eight
+reserved flags, and v1 firmware ignores them. PRESET presence on D26 is required separately for
+encoder/CV ownership, including patched 0 V, under ADR 0008. See the
 [reserved signal contract](interfaces.md#reserved-source-presence-interface-for-future-midi).
 
-The proposed sense lines are active-HIGH 3.3 V digital inputs with core-side inactive LOW bias;
-actual sensing circuits are deferred. #20/#34 include the contacts, routes, safe defaults and space
-in the first processing-board design. #56 must define both zero-safe detection and a capability/enable
-mechanism through the qualified front-end profile table; a biased LOW on a v1 front end cannot
-establish that no CV is patched. Reserving the interfaces permits later evaluation without adopting MIDI or
-Rev 2 detector implementation now. With the later encoder-option reservation, 27 GPIO pads are held
-and four are spare: D1/D2/D6/D25, including ADC-capable A10/D25.
+The eight future sense lines are proposed active-HIGH 3.3 V digital inputs with core-side inactive
+LOW bias; their sensing circuits remain deferred. #20/#34 include their contacts, routes, safe defaults
+and space in the first processing-board design. #56 must define both zero-safe detection and a
+capability/enable mechanism through the qualified front-end profile table; a biased LOW cannot
+establish that no CV is patched. Required PRESET presence needs its own real detector and hardware
+qualification before firmware can arbitrate encoder/CV ownership. The current budget is 18 required,
+9 reserved and 4 spare GPIO: D1/D2/D6/D25, including ADC-capable A10/D25. MIDI and the other eight
+detectors remain future work.
 
 ## V1 storage boundary
 
 [ADR 0006](decisions/0006-defer-sd-expansion.md) defers SD beyond v1 and releases D1–D6/D25 plus all
 SD inter-board contacts/routes. V1 has no SD socket/pads, panel cutout/card keepouts, media supply
 allocation, driver or filesystem/backend. Front USB/QSPI remains the loading path. The released
-pads were released without a replacement assignment by that decision. The later ADR 0007 reserves
-D3/D4/D5 for the encoder option and exposes the other four as generic internal spare connections.
+pads were released without a replacement assignment by that decision. ADR 0007 reserved the encoder
+option and exposed four generic internal spare connections; ADR 0008 now requires D3/D4/D5 for
+encoder A/B/PUSH while retaining those four spares.
 Later SD hardware/backend work follows #40 through #22/#33; SD-over-SPI needs a backend and native
-SDMMC would need pin reallocation alongside the encoder option.
+SDMMC would need pin reallocation alongside the required encoder.
 Archive capacity and convenient offline bank exchange do not remove selector or activation limits.
 
-## Encoder option and internal expansion access
+## Accepted preset encoder and internal expansion access
 
-[ADR 0007](decisions/0007-encoder-option-and-spi-pin-preference.md) reserves encoder-option A/B/push
-on D3/D4/D5. It preserves SPI3-capable spares D2=SCLK, D1=MISO, D6=MOSI and D25=software CS.
+[ADR 0008](decisions/0008-61-preset-push-encoder.md) adopts required encoder A/B/PUSH on D3/D4/D5 and
+required PRESET CV presence on D26. [ADR 0007](decisions/0007-encoder-option-and-spi-pin-preference.md)
+preserves SPI3-capable spares D2=SCLK, D1=MISO, D6=MOSI and D25=software CS.
 The user favors general SPI flexibility over native SDMMC; the latter needs D4/D5/D6 and conflicts
 with this encoder placement. SD in SPI mode remains a later possibility, not an implemented backend.
 
@@ -113,10 +118,13 @@ peripheral/driver/device or add-on power is selected. Local test pads or a small
 signals/two grounds/no power are optional if they fit; later signal integrity and unpowered behavior
 still need review. Extra CS, IRQ, reset or power-enable needs may consume additional resources.
 
-The current seven pot/CV ADC paths and D26's unqualified future presence status remain unchanged.
-#7 must explicitly accept the selector/source-ownership/startup behavior before enabling encoder
-operation. Browse-and-confirm is a candidate; #20 verifies a real encoder footprint/push support.
-No phase of this pin plan frees PRESET CV's ADC or accepts a speculative detection circuit.
+Six parameter pot/CV pairs remain; PRESET uses the encoder plus A6/D21/index6 CV and required D26
+presence. Patched CV, including 0 V, owns preset selection. A real detector and measured qualification
+are still required. The selector supports 61 stable logical indices 0–60, displayed as 1–61, with
+CV centers `V_i = i / 12 V`: 0 V is preset 1 and 5 V is preset 61. Missing slots do not rescale the
+map and no CV bank layer is required. Push/browse/confirmation gestures, unpatched startup,
+persistence and unplug/manual return remain #7/#28 decisions. #20 verifies a real push-encoder
+part and its mechanical fit; no REC gesture is adopted. PRESET CV's ADC remains assigned.
 
 ## Feasibility before promising processing combinations
 
@@ -160,9 +168,10 @@ observable contracts. Keep hardware-specific effects thin and portable logic ind
 The intended contract is **sample → normalize/filter → resolve shared controls and bypass events →
 request a bounded preset selection → prepare outside the audio callback → publish a valid state →
 report requested/active/loading/error status**. [ADR 0001](decisions/0001-stereo-ux-contract.md)
-accepts live selection at startup, dry fallback before a preset is ready, retention of the last valid
-preset on failure, and skipping superseded requests. Publication uses a coherent stereo transaction;
-if exclusive preparation/activation is needed, use bounded dry-through following the pedal's audible
+accepts dry fallback before a preset is ready, retention of the last valid
+preset on failure, and skipping superseded requests. ADR 0008 preserves live patched-CV startup
+after qualification; unpatched encoder startup/persistence remain open in #7/#28. Publication uses a
+coherent stereo transaction; if exclusive preparation/activation is needed, use bounded dry-through following the pedal's audible
 policy. Exact ownership/publication and transition conditioning/duration require measured design in
 #4/#27. The existing volatile flag and fixed delay are not a completed solution.
 
@@ -171,14 +180,17 @@ musical transfer functions, parameter timing and gate/load/fault/quality targets
 through a carrier-specific adapter and calibrated control model. The Seed3 Eurorack Dev Kit's
 [audited circuit blocks](seed3-reference-audit.md) and its R&D carrier profile can support these
 experiments; use the actual conditioned interfaces, mux/pin map and independently measured ADC/DAC
-calibration. Signal names and units are defined in [interfaces](interfaces.md); exact pins remain #5.
+calibration. Signal names, units and the Seed pin allocation are defined in [interfaces](interfaces.md);
+carrier connector/routing details remain #20/#34.
 
-The [initial selector/capacity study](preset-capacity-and-selection.md) compares pot/encoder usability,
-current software limits, example flash capacity and per-GiB SD estimates. Its 64-slot storage target
-and encoder/banking alternatives are proposals; the accepted pot/CV interface has not changed.
+The [selector/capacity study](preset-capacity-and-selection.md) records the accepted 61-position
+push-encoder/CV selector alongside historical pot comparisons, 64/75-slot storage examples and
+per-GiB SD estimates. Those examples are not a worst-case 61-payload guarantee or an accepted 8 KiB
+container cap. The variable-count bank format does not require a power-of-two count.
 
-Choose `N` together with CV resolution/noise, quantization stability, display capacity, storage space,
-load latency and supported stereo profiles. More SD capacity alone does not make more slots usable.
+Qualify the accepted 61 positions against CV accuracy/noise, quantization stability, display
+presentation, storage space, load latency and supported processing profiles. More SD capacity alone
+does not make more slots usable.
 Handle malformed banks, missing assets, incompatible versions, empty slots, and interrupted loads
 without out-of-bounds reads or uncontrolled callback work. Preset switching stress must include
 continuous CV movement and channel-specific bypass changes.

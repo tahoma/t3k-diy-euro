@@ -127,7 +127,9 @@
             "status": "assigned",
             "assignment": "dev_v1",
             "channels": null,
-            "presence_sensing": null
+            "presence_sensing": null,
+            "preset_cv_presence_required": null,
+            "preset_cv_presence_qualified": null
           },
           {
             "code": "0x1",
@@ -140,7 +142,9 @@
             "status": "assigned",
             "assignment": "mono_v1",
             "channels": 1,
-            "presence_sensing": false
+            "presence_sensing": false,
+            "preset_cv_presence_required": true,
+            "preset_cv_presence_qualified": false
           },
           {
             "code": "0x2",
@@ -153,7 +157,9 @@
             "status": "assigned",
             "assignment": "stereo_v1",
             "channels": 2,
-            "presence_sensing": false
+            "presence_sensing": false,
+            "preset_cv_presence_required": true,
+            "preset_cv_presence_qualified": false
           },
           {
             "code": "0x3",
@@ -166,7 +172,9 @@
             "status": "reserved",
             "assignment": null,
             "channels": null,
-            "presence_sensing": null
+            "presence_sensing": null,
+            "preset_cv_presence_required": null,
+            "preset_cv_presence_qualified": null
           },
           {
             "code": "0x4",
@@ -179,7 +187,9 @@
             "status": "reserved",
             "assignment": null,
             "channels": null,
-            "presence_sensing": null
+            "presence_sensing": null,
+            "preset_cv_presence_required": null,
+            "preset_cv_presence_qualified": null
           },
           {
             "code": "0x5",
@@ -192,7 +202,9 @@
             "status": "reserved",
             "assignment": null,
             "channels": null,
-            "presence_sensing": null
+            "presence_sensing": null,
+            "preset_cv_presence_required": null,
+            "preset_cv_presence_qualified": null
           },
           {
             "code": "0x6",
@@ -205,7 +217,9 @@
             "status": "reserved",
             "assignment": null,
             "channels": null,
-            "presence_sensing": null
+            "presence_sensing": null,
+            "preset_cv_presence_required": null,
+            "preset_cv_presence_qualified": null
           },
           {
             "code": "0x7",
@@ -218,7 +232,9 @@
             "status": "reserved",
             "assignment": null,
             "channels": null,
-            "presence_sensing": null
+            "presence_sensing": null,
+            "preset_cv_presence_required": null,
+            "preset_cv_presence_qualified": null
           },
           {
             "code": "0x8",
@@ -231,7 +247,9 @@
             "status": "reserved",
             "assignment": null,
             "channels": null,
-            "presence_sensing": null
+            "presence_sensing": null,
+            "preset_cv_presence_required": null,
+            "preset_cv_presence_qualified": null
           },
           {
             "code": "0x9",
@@ -244,7 +262,9 @@
             "status": "reserved",
             "assignment": null,
             "channels": null,
-            "presence_sensing": null
+            "presence_sensing": null,
+            "preset_cv_presence_required": null,
+            "preset_cv_presence_qualified": null
           },
           {
             "code": "0xA",
@@ -257,7 +277,9 @@
             "status": "reserved",
             "assignment": null,
             "channels": null,
-            "presence_sensing": null
+            "presence_sensing": null,
+            "preset_cv_presence_required": null,
+            "preset_cv_presence_qualified": null
           },
           {
             "code": "0xB",
@@ -270,7 +292,9 @@
             "status": "reserved",
             "assignment": null,
             "channels": null,
-            "presence_sensing": null
+            "presence_sensing": null,
+            "preset_cv_presence_required": null,
+            "preset_cv_presence_qualified": null
           },
           {
             "code": "0xC",
@@ -283,7 +307,9 @@
             "status": "reserved",
             "assignment": null,
             "channels": null,
-            "presence_sensing": null
+            "presence_sensing": null,
+            "preset_cv_presence_required": null,
+            "preset_cv_presence_qualified": null
           },
           {
             "code": "0xD",
@@ -296,7 +322,9 @@
             "status": "reserved",
             "assignment": null,
             "channels": null,
-            "presence_sensing": null
+            "presence_sensing": null,
+            "preset_cv_presence_required": null,
+            "preset_cv_presence_qualified": null
           },
           {
             "code": "0xE",
@@ -309,7 +337,9 @@
             "status": "reserved",
             "assignment": null,
             "channels": null,
-            "presence_sensing": null
+            "presence_sensing": null,
+            "preset_cv_presence_required": null,
+            "preset_cv_presence_qualified": null
           },
           {
             "code": "0xF",
@@ -322,23 +352,42 @@
             "status": "reserved",
             "assignment": null,
             "channels": null,
-            "presence_sensing": null
+            "presence_sensing": null,
+            "preset_cv_presence_required": null,
+            "preset_cv_presence_qualified": null
           }
         ],
         "initial_assignment_revision": "dev_v1_inserted_before_hardware_and_firmware_2026_11_28"
-      }
+      },
+      "presence_sensing_field_meaning": "qualified_future_midi_presence_sensing"
     },
-    "source_presence": "future_midi_only",
+    "source_presence": "required_preset_and_future_midi",
     "presence_interface": {
-      "reserved_interboard_contacts": 9,
-      "reserved_interboard_routes": 9,
+      "required_interboard_contacts": 1,
+      "required_interboard_routes": 1,
+      "reserved_interboard_contacts": 8,
+      "reserved_interboard_routes": 8,
+      "required_nets": [
+        "CV_PRESET_PRESENT"
+      ],
+      "future_midi_only_nets": [
+        "CV_INPUT_GAIN_PRESENT",
+        "CV_OUTPUT_PRESENT",
+        "CV_BASS_PRESENT",
+        "CV_MID_PRESENT",
+        "CV_TREBLE_PRESENT",
+        "CV_NOISE_GATE_PRESENT",
+        "BYPASS_GATE_PRESENT_L",
+        "BYPASS_GATE_PRESENT_R"
+      ],
       "logic_voltage_v": 3.3,
       "active_level": "high",
       "core_default_level": "low",
-      "v1_usage": "ignored",
+      "v1_usage": "preset_required_other_eight_ignored",
       "hardware_normaling_independent": true,
+      "hardware_normaling_scope": "six_parameter_pairs_and_bypass",
       "sensing_qualified": false,
-      "capability_enablement": "qualified_profile_table_in_issue_56",
+      "capability_enablement": "preset_qualification_issues_24_28_future_midi_issue_56",
       "unequipped_low_meaning": "unknown_not_unpatched",
       "parts_connector_issues": [
         20,
@@ -361,25 +410,6 @@
       "media_power_reserved": false,
       "backend_reserved": false,
       "future_compatibility": "reviewed_reallocation_and_possible_processing_board_revision"
-    },
-    "encoder_option": {
-      "status": "pin_reservation_only",
-      "signal_pins": {
-        "phase_a": "D3",
-        "phase_b": "D4",
-        "push": "D5"
-      },
-      "existing_pot_cv_contract": "unchanged",
-      "selector_ux_accepted": false,
-      "part_selected": false,
-      "firmware_enabled": false,
-      "cv_presence_qualified": false,
-      "pending_issues": [
-        7,
-        20,
-        24,
-        28
-      ]
     },
     "preferred_spi_expansion": {
       "status": "preferred_only",
@@ -443,6 +473,64 @@
         "part_selected": false,
         "pin_numbers_selected": false
       }
+    },
+    "parameter_pot_cv_pairs": 6,
+    "preset_pot_present": false,
+    "preset_cv_adc_channels": 1,
+    "preset_selector": {
+      "status": "accepted_design_contract",
+      "decision_issue": 7,
+      "manual_control": "push_quadrature_encoder",
+      "signal_pins": {
+        "phase_a": "D3",
+        "phase_b": "D4",
+        "push": "D5"
+      },
+      "cv_input": {
+        "net": "CONTROL_PRESET_ADC",
+        "logical": "D21",
+        "analog": "A6",
+        "adc_index": 6
+      },
+      "cv_presence": {
+        "net": "CV_PRESET_PRESENT",
+        "logical": "D26",
+        "required": true,
+        "patched_zero_detection_required": true
+      },
+      "existing_parameter_pot_cv_contract": "unchanged_six_hardware_normalled_pairs",
+      "supported_slots": 61,
+      "cv_mapping": {
+        "min_v": 0,
+        "max_v": 5,
+        "steps_per_volt": 12,
+        "display_min": 1,
+        "display_max": 61,
+        "stable_id_min": 0,
+        "stable_id_max": 60,
+        "center_voltage_formula": "stable_slot_id/12",
+        "population_mapping": "fixed_full_range_not_rescaled",
+        "below_range": "clamp_first_slot",
+        "above_range": "clamp_last_slot",
+        "boundary_filtering": "pending_issues_24_28"
+      },
+      "source_priority": "patched_cv_over_encoder",
+      "open_ux": [
+        "push_gesture",
+        "startup",
+        "manual_return_after_cv_unplug",
+        "browse_confirm"
+      ],
+      "recovery_binding": "not_adopted",
+      "part_selected": false,
+      "firmware_enabled": false,
+      "cv_presence_qualified": false,
+      "pending_issues": [
+        7,
+        20,
+        24,
+        28
+      ]
     }
   },
   "gpio": [
@@ -501,14 +589,14 @@
       "analog": null,
       "adc_index": null,
       "net": "PRESET_ENCODER_A",
-      "function": "PRESET encoder phase A option",
+      "function": "PRESET encoder phase A",
       "role": "encoder_phase",
       "direction": "digital_in",
-      "status": "reserved",
+      "status": "required",
       "exti": null,
       "pedal_function": "ROTARY_3",
       "pedal_net": "/ROTARY2",
-      "notes": "Reserve only the optional encoder input pin; selector UX/part/implementation remain #7/#20/#24/#28. No encoder firmware is enabled. The seven pot/CV ADC paths and unqualified D26 source-presence provision remain unchanged."
+      "notes": "Required push-quadrature PRESET encoder input under issue #7; no part or firmware implementation is selected. Push gesture, startup, manual return after CV unplug and browse/confirm remain open in #7/#28; no REC/recovery binding is adopted. Six parameter pot/CV ADC paths remain hardware-normalled; A6/D21/index6 is PRESET CV-only, with required patched-zero-safe D26 presence detection still to qualify in #24/#28."
     },
     {
       "logical": "D4",
@@ -517,14 +605,14 @@
       "analog": null,
       "adc_index": null,
       "net": "PRESET_ENCODER_B",
-      "function": "PRESET encoder phase B option",
+      "function": "PRESET encoder phase B",
       "role": "encoder_phase",
       "direction": "digital_in",
-      "status": "reserved",
+      "status": "required",
       "exti": null,
       "pedal_function": "ROTARY_4",
       "pedal_net": "/ROTARY1",
-      "notes": "Reserve only the optional encoder input pin; selector UX/part/implementation remain #7/#20/#24/#28. No encoder firmware is enabled. The seven pot/CV ADC paths and unqualified D26 source-presence provision remain unchanged."
+      "notes": "Required push-quadrature PRESET encoder input under issue #7; no part or firmware implementation is selected. Push gesture, startup, manual return after CV unplug and browse/confirm remain open in #7/#28; no REC/recovery binding is adopted. Six parameter pot/CV ADC paths remain hardware-normalled; A6/D21/index6 is PRESET CV-only, with required patched-zero-safe D26 presence detection still to qualify in #24/#28."
     },
     {
       "logical": "D5",
@@ -533,14 +621,14 @@
       "analog": null,
       "adc_index": null,
       "net": "PRESET_ENCODER_PUSH",
-      "function": "PRESET encoder push option",
+      "function": "PRESET encoder push",
       "role": "encoder_push",
       "direction": "digital_in",
-      "status": "reserved",
+      "status": "required",
       "exti": null,
       "pedal_function": null,
       "pedal_net": null,
-      "notes": "Reserve only the optional encoder input pin; selector UX/part/implementation remain #7/#20/#24/#28. No encoder firmware is enabled. The seven pot/CV ADC paths and unqualified D26 source-presence provision remain unchanged."
+      "notes": "Required push-quadrature PRESET encoder input under issue #7; no part or firmware implementation is selected. Push gesture, startup, manual return after CV unplug and browse/confirm remain open in #7/#28; no REC/recovery binding is adopted. Six parameter pot/CV ADC paths remain hardware-normalled; A6/D21/index6 is PRESET CV-only, with required patched-zero-safe D26 presence detection still to qualify in #24/#28."
     },
     {
       "logical": "D6",
@@ -789,14 +877,14 @@
       "analog": "A6",
       "adc_index": 6,
       "net": "CONTROL_PRESET_ADC",
-      "function": "PRESET pot/CV selected value",
+      "function": "PRESET CV-only ADC",
       "role": "adc_control",
       "direction": "analog_in",
       "status": "required",
       "exti": null,
       "pedal_function": null,
       "pedal_net": null,
-      "notes": "Single conditioned normalled path; no raw rack voltage. Polarity/calibration remain #15/#24."
+      "notes": "Required PRESET CV-only ADC on retained A6/D21 at scan index 6; PRESET manual selection uses the push encoder, not a potentiometer. Fixed 61-slot 0 to +5 V mapping has one slot per semitone: nominal center V = (display slot - 1)/12 = stable ID/12; 0 V selects display slot 1/ID0 and 5 V slot61/ID60. Out-of-range CV clamps at the nearest endpoint; population does not rescale the mapping. Filtering/boundaries and source transitions remain #24/#28. Raw rack voltage needs the protected #15 interface. D26 must distinguish patched 0 V from unplugged; detection remains unqualified."
     },
     {
       "logical": "D22",
@@ -812,7 +900,7 @@
       "exti": null,
       "pedal_function": null,
       "pedal_net": null,
-      "notes": "Ratiometric resistor-divider ID on A7, ADC scan index 7 after the seven unchanged controls. Stabilize and latch a qualified profile before audio startup; later ADC scans must not reselect it. Permanent 16-code windows are in frontend_variant.code_bands: 0x0 dev_v1 (capabilities TBD), 0x1 mono_v1, 0x2 stereo_v1; 0x3-0xF unassigned. Dev identity alone must not enable an undefined audio or sensing profile. Guard/rail/unknown codes are invalid without identifying a physical fault cause. Resistor implementation remains #20/#34/#24; source impedance/loading remain #24/#14. No hot swap."
+      "notes": "Ratiometric resistor-divider ID on A7, ADC scan index 7 after the six parameter controls and retained PRESET CV input. Stabilize and latch a qualified profile before audio startup; later ADC scans must not reselect it. Permanent 16-code windows are in frontend_variant.code_bands: 0x0 dev_v1 (capabilities TBD), 0x1 mono_v1, 0x2 stereo_v1; 0x3-0xF unassigned. Dev identity alone must not enable an undefined audio or sensing profile. Guard/rail/unknown codes are invalid without identifying a physical fault cause. Resistor implementation remains #20/#34/#24; source impedance/loading remain #24/#14. No hot swap. Mono/stereo v1 require preset-only insertion sensing under #7, but neither that sensing nor future MIDI presence sensing is qualified."
     },
     {
       "logical": "D23",
@@ -869,14 +957,14 @@
       "analog": null,
       "adc_index": null,
       "net": "CV_PRESET_PRESENT",
-      "function": "PRESET CV presence",
+      "function": "PRESET CV insertion detection",
       "role": "cv_presence",
       "direction": "digital_in",
-      "status": "reserved",
+      "status": "required",
       "exti": null,
       "pedal_function": "LED_PRESET_3",
       "pedal_net": "/LED3",
-      "notes": "Reserve Seed GPIO plus inter-PCB contact and route for future MIDI/source arbitration; v1 ignores this signal and hardware normaling works independently. Proposed active-high 3.3 V with core default-low bias. Parts/connector remain #20/#34; zero-safe sensing and capability enablement through the qualified frontend profile table remain #56. LOW on an unequipped frontend does not mean unpatched."
+      "notes": "Required Seed GPIO plus inter-PCB contact and route for PRESET CV source ownership with the push encoder. A patched 0 V selects logical slot 0 / display 1 and must be distinguished from unplugged; detector circuitry and sensing remain unqualified under #20/#24/#28/#34. Internal active-high 3.3 V with core default-low bias. LOW on an unequipped frontend means unknown, not unpatched. The mono_v1/stereo_v1 profiles require this capability before they can be qualified; their identity code alone does not prove detection. Manual return/startup/push gestures remain open in #7/#28; future MIDI may reuse this flag after #56 qualification."
     },
     {
       "logical": "D27",
