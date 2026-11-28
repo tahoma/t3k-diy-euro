@@ -237,12 +237,12 @@ optional/future feature without asserting a populated circuit. Status here is no
 | Header | Daisy | MCU | ADC alias / array index | Original pedal | Eurorack allocation | Status | IRQ |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | D0 | PB12 | — | Unassigned | INPUT GAIN CV presence (`CV_INPUT_GAIN_PRESENT`) | reserved | — |
-| 2 | D1 | PC11 | — | ROTARY_1 (/ROTARY4) | Optional SDMMC1 D3 (`SDMMC_D3`) | reserved | — |
-| 3 | D2 | PC10 | — | ROTARY_2 (/ROTARY3) | Optional SDMMC1 D2 (`SDMMC_D2`) | reserved | — |
-| 4 | D3 | PC9 | — | ROTARY_3 (/ROTARY2) | Optional SDMMC1 D1 (`SDMMC_D1`) | reserved | — |
-| 5 | D4 | PC8 | — | ROTARY_4 (/ROTARY1) | Optional SDMMC1 D0 (`SDMMC_D0`) | reserved | — |
-| 6 | D5 | PD2 | — | Unassigned | Optional SDMMC1 CMD (`SDMMC_CMD`) | reserved | — |
-| 7 | D6 | PC12 | — | Unassigned | Optional SDMMC1 CK (`SDMMC_CK`) | reserved | — |
+| 2 | D1 | PC11 | — | ROTARY_1 (/ROTARY4) | Spare GPIO (`unassigned`) | spare | — |
+| 3 | D2 | PC10 | — | ROTARY_2 (/ROTARY3) | Spare GPIO (`unassigned`) | spare | — |
+| 4 | D3 | PC9 | — | ROTARY_3 (/ROTARY2) | Spare GPIO (`unassigned`) | spare | — |
+| 5 | D4 | PC8 | — | ROTARY_4 (/ROTARY1) | Spare GPIO (`unassigned`) | spare | — |
+| 6 | D5 | PD2 | — | Unassigned | Spare GPIO (`unassigned`) | spare | — |
+| 7 | D6 | PC12 | — | Unassigned | Spare GPIO (`unassigned`) | spare | — |
 | 8 | D7 | PG10 | — | Unassigned | OUTPUT CV presence (`CV_OUTPUT_PRESENT`) | reserved | — |
 | 9 | D8 | PG11 | — | Unassigned | BASS CV presence (`CV_BASS_PRESENT`) | reserved | — |
 | 10 | D9 | PB4 | — | Unassigned | MID CV presence (`CV_MID_PRESENT`) | reserved | — |
@@ -261,7 +261,7 @@ optional/future feature without asserting a populated circuit. Status here is no
 | 29 | D22 | PA5 | A7 / 7 | Unassigned | Startup-latched resistor-coded frontend ID (`FRONTEND_ID_ADC`) | required | — |
 | 30 | D23 | PA4 | — | FOOTSWITCH (/FTSW) | Left effective toggle/gate command (`BYPASS_EFFECTIVE_L`) | required | EXTI4 |
 | 31 | D24 | PA1 | — | LED_PRESET_1 (/LED1) | Right effective toggle/gate command (`BYPASS_EFFECTIVE_R`) | required | EXTI1 |
-| 32 | D25 | PA0 | — | LED_PRESET_2 (/LED2) | Optional SD socket card detect (`SD_CARD_DETECT`) | reserved | — |
+| 32 | D25 | PA0 | — | LED_PRESET_2 (/LED2) | Spare GPIO (`unassigned`) | spare | — |
 | 33 | D26 | PD11 | — | LED_PRESET_3 (/LED3) | PRESET CV presence (`CV_PRESET_PRESENT`) | reserved | — |
 | 34 | D27 | PG9 | — | LED_PRESET_4 (/LED4) | Right FX processing indicator (`PROCESS_LED_R`) | required | — |
 | 35 | D28 | PA2 | — | LED_STATUS (/LED5) | Left FX processing indicator (`PROCESS_LED_L`) | required | — |
@@ -283,8 +283,10 @@ optional/future feature without asserting a populated circuit. Status here is no
 
 The table's analog alias/index columns describe active ADC assignments, not every alternate
 function. A0–A6 retain the seven shared controls and A7/D22 adds the front-end ID at ADC-array index 7.
-A8–A11 are assigned digitally. With nine presence signals reserved for future MIDI, **all 31 GPIO
-pads are assigned or reserved: 14 required and 17 reserved, with no spare GPIO or ADC pad**.
+A8/A9/A11 are assigned digitally; **A10/D25 is spare and ADC-capable**. Under
+[ADR 0006](decisions/0006-defer-sd-expansion.md), D1–D6/D25 and all SD inter-board reservations are
+released: **14 required + 10 reserved = 24 held GPIO pads, with seven spare**. The nine future MIDI
+presence inputs and RX-only UART reservation remain intact.
 A GPIO has one chosen role at a time; capability labels cannot all be enabled together.
 
 ### Hardware pot/CV selection
@@ -378,16 +380,17 @@ optional/unallocated, and BOOT/RESET are not on the 40-pin header.
 | Interface | Verified starting point | Required decision / future assignment |
 | --- | --- | --- |
 | Shared analog control | Six current A0–A5 reads; ADC/GPIO share pins. | Proposed A0–A6 hardware-normalled paths operate without source flags; nine separate presence signals/connector contacts are reserved for future MIDI. #15/#24 implement v1 conditioning/calibration/filtering. |
-| Optional SDMMC | Pinned libDaisy uses logical D1–D6; only D1–D4 overlap the old rotary. D5 is PD2 and D6 is PC12. | SD inclusion, width/clock/socket, pin conflicts and signal integrity: TBD. Reconcile exact signal-to-pin mapping with board schematic before layout. |
+| Deferred SDMMC | Pinned libDaisy's D1–D6 mapping is historical reference; those pads and D25 are spare in v1. | No v1 bus, detect signal or inter-board contact/route reservation. Later #22 requires fresh resource, power, connector and signal-integrity review under ADR 0006. |
 | Preset display | Current indicator is four LEDs. | Technology, digits, bus, addressing/chip-select, scan/refresh timing, GPIO and current budget: TBD. |
 | Bypass L/R | One current switch and LED. | Two conditioned gate inputs and two toggles/LEDs. Accepted source priority, voltage bounds and response targets apply; #5/#18 allocate pins, conditioned polarity, exact trip points and source-detection/normaling resources; #29 verifies behavior. |
 | Front USB-C | Extend the existing on-Seed device port; the running application can request Daisy DFU over USB serial. | Verify routine preset/firmware updates while mounted, cable/data/shield and VBUS coexistence. Forced BOOT/RESET recovery may use a removed module; front REC/PRESET push is optional under [ADR 0003](decisions/0003-front-usb-updates-and-service-recovery.md). Do not reserve unrelated GPIO/USB peripheral pins without a reason. |
 | Internal MIDI expansion | [ADR 0004](decisions/0004-midi-expansion-reservation.md) reserves USART1 RX on PB7 / D14 / physical header 15, `MIDI_RX_EXP`, `+3V3_EXP` and `DGND`; no TX. | #55 provides/reviews a DNP keyed 3-pin connector, conditioning and keepouts before #34; #5 must preserve this peripheral/pin while allocating display/SD/controls. #14 budgets 10 mA at digital 3.3 V; #20 validates the 10 × 8 mm PCB zone and 10 mm free Z target. MIDI operation is deferred to #56 and later accepted implementation work. |
-| Front SD | The Seed3 provides an SD interface, not the proposed front socket. | New carrier socket/access, power/protection, detection policy and routing: TBD if included. |
+| Front SD | Deferred beyond v1; Seed3 has no built-in card slot to extend. | No v1 socket/pads, cutout, card-access keepout, media-power allowance or backend. Later expansion may need board/connector revisions. |
 | Rack power | New carrier uses rack +/-12 V with a locally generated digital supply; rack +5 V is not required. | Connector/polarity, regulation/protection/current/inrush/heat and USB interaction: TBD. |
-| Panel | Seven shared pots, thirteen signal jacks, two toggles/LEDs, indication and USB; SD optional. | HP, depth, component/plug clearance, stack, mounting and cable paths: TBD. Forced recovery may require removal; a front recovery control is not part of the required inventory. |
+| Panel | Seven shared pots, thirteen signal jacks, two toggles/LEDs, indication and USB; no v1 SD. | HP, depth, component/plug clearance, stack, mounting and cable paths: TBD. Forced recovery may require removal; a front recovery control is not part of the required inventory. |
 
-**Published SD header ordering resolved; module routing evidence remains open.** DAT0/1/2/3 are
+**Historical SD reference; no v1 SD data wires are assigned.** Published header ordering was
+corroborated, while module routing evidence remains open. DAT0/1/2/3 are
 PC8/9/10/11 = D4/3/2/1 = physical5/4/3/2; CMD is PD2/D5/physical6 and CLK is PC12/D6/physical7.
 The datasheet pinout, official CSV/diagram, pinned BSP and native Dev Kit Rev3 carrier connectivity
 agree. The p33 trace-length table reverses the data names, and Figure5.1 mislabels contact21 as
@@ -395,7 +398,7 @@ digital3.3V: **21 is analog3V3A, 38 is digital3V3D**. Official CSV contact40's P
 wrong: **40 is DGND**. The [evidence note](pinout-evidence.md) records source hashes, netlist checks
 and limitations. No bare-module schematic/layout was inspected; do not reuse its disputed per-DAT
 length/via values until manufacturer/layout evidence resolves them. #22/#39 retain wiring and
-signal-integrity qualification. A reserved bus does not establish an SD socket or qualified clock.
+signal-integrity qualification for any later SD revision. No bus is reserved in v1.
 
 ## Internal UART expansion connection
 

@@ -53,8 +53,10 @@ pot/encoder usability, inherited software limits, example flash capacity and per
 Stored library capacity, reliably selectable slots and qualified activation rate are separate limits.
 Larger catalog support is planned; the current app and pedal selector still expose four presets.
 
-Front-accessible SD is optional and needs a carrier socket and a defined storage policy; there is
-no on-Seed slot to extend. The required USB/QSPI workflow must remain usable without a card.
+SD expansion is [deferred beyond v1](docs/eurorack/decisions/0006-defer-sd-expansion.md). V1 uses front
+USB and onboard QSPI; it has no SD socket, panel opening or SD pin/inter-board reservation. D1–D6
+and D25 are released, leaving seven spare GPIOs including ADC-capable A10/D25. Later SD may require
+a processing-board/connector revision and a new storage/interface qualification.
 
 MIDI need not ship in v1. The accepted provision reserves an internal RX-only UART connection for
 later development, plus CV/gate-presence inputs and inter-board connections for possible future

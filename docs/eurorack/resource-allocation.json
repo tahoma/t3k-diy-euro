@@ -21,7 +21,7 @@
       "sha256": "5cc072ec99f4120a933112e6968d1d73ae3e39481d5e7ff10008ac82f2b82075",
       "errata": [
         "Physical 40 is DGND; the CSV incorrectly names PG3.",
-        "Use corrected SD data ordering from pinout-evidence.md; datasheet p33 trace-length table is reversed."
+        "Historical SD reference only: pinout-evidence.md records corrected data ordering; the datasheet p33 trace-length table is reversed. No v1 SD wiring is allocated."
       ]
     },
     "native_carrier": {
@@ -46,10 +46,9 @@
     "adc_aliases_used_digitally": [
       "A8",
       "A9",
-      "A10",
       "A11"
     ],
-    "spare_adc_inputs": 0,
+    "spare_adc_inputs": 1,
     "core_pedal_overlap": [
       "Six ADC pins and their array order retained.",
       "D23/PA4 former footswitch reused for left effective bypass.",
@@ -58,7 +57,9 @@
     ],
     "scope_limit": "Pin-role reuse does not validate the old pedal carrier for rack levels, stereo processing or new GPIO directions.",
     "bypass_debounce": "toggle_only_before_hardware_normaling",
-    "spare_adc_aliases": [],
+    "spare_adc_aliases": [
+      "A10"
+    ],
     "frontend_variant": {
       "net": "FRONTEND_ID_ADC",
       "method": "resistor_divider",
@@ -345,7 +346,22 @@
       ],
       "capability_source": "qualified_frontend_profile_table"
     },
-    "control_adc_channels": 7
+    "control_adc_channels": 7,
+    "sd_expansion": {
+      "status": "deferred_after_v1",
+      "decision_issue": 9,
+      "driver_reserved": false,
+      "driver_initialization": "not_selected_for_v1",
+      "reserved_gpio_pads": 0,
+      "reserved_interboard_contacts": 0,
+      "reserved_interboard_routes": 0,
+      "socket_reserved": false,
+      "pcb_space_reserved": false,
+      "panel_space_reserved": false,
+      "media_power_reserved": false,
+      "backend_reserved": false,
+      "future_compatibility": "reviewed_reallocation_and_possible_processing_board_revision"
+    }
   },
   "gpio": [
     {
@@ -370,15 +386,15 @@
       "mcu": "PC11",
       "analog": null,
       "adc_index": null,
-      "net": "SDMMC_D3",
-      "function": "Optional SDMMC1 D3",
-      "role": "sdmmc",
-      "direction": "bidirectional",
-      "status": "reserved",
+      "net": null,
+      "function": "Spare GPIO",
+      "role": "spare",
+      "direction": "unassigned",
+      "status": "spare",
       "exti": null,
       "pedal_function": "ROTARY_1",
       "pedal_net": "/ROTARY4",
-      "notes": "Reserve four-bit-capable bus; SD inclusion/speed/socket remain #9/#22. Corrected data ordering follows pinout evidence."
+      "notes": "Released from the former SD reservation by ADR 0006. No v1 SD GPIO, inter-PCB contact or route is reserved; later SD needs a reviewed reallocation and may require a processing-board revision."
     },
     {
       "logical": "D2",
@@ -386,15 +402,15 @@
       "mcu": "PC10",
       "analog": null,
       "adc_index": null,
-      "net": "SDMMC_D2",
-      "function": "Optional SDMMC1 D2",
-      "role": "sdmmc",
-      "direction": "bidirectional",
-      "status": "reserved",
+      "net": null,
+      "function": "Spare GPIO",
+      "role": "spare",
+      "direction": "unassigned",
+      "status": "spare",
       "exti": null,
       "pedal_function": "ROTARY_2",
       "pedal_net": "/ROTARY3",
-      "notes": "Reserve four-bit-capable bus; SD inclusion/speed/socket remain #9/#22. Corrected data ordering follows pinout evidence."
+      "notes": "Released from the former SD reservation by ADR 0006. No v1 SD GPIO, inter-PCB contact or route is reserved; later SD needs a reviewed reallocation and may require a processing-board revision."
     },
     {
       "logical": "D3",
@@ -402,15 +418,15 @@
       "mcu": "PC9",
       "analog": null,
       "adc_index": null,
-      "net": "SDMMC_D1",
-      "function": "Optional SDMMC1 D1",
-      "role": "sdmmc",
-      "direction": "bidirectional",
-      "status": "reserved",
+      "net": null,
+      "function": "Spare GPIO",
+      "role": "spare",
+      "direction": "unassigned",
+      "status": "spare",
       "exti": null,
       "pedal_function": "ROTARY_3",
       "pedal_net": "/ROTARY2",
-      "notes": "Reserve four-bit-capable bus; SD inclusion/speed/socket remain #9/#22. Corrected data ordering follows pinout evidence."
+      "notes": "Released from the former SD reservation by ADR 0006. No v1 SD GPIO, inter-PCB contact or route is reserved; later SD needs a reviewed reallocation and may require a processing-board revision."
     },
     {
       "logical": "D4",
@@ -418,15 +434,15 @@
       "mcu": "PC8",
       "analog": null,
       "adc_index": null,
-      "net": "SDMMC_D0",
-      "function": "Optional SDMMC1 D0",
-      "role": "sdmmc",
-      "direction": "bidirectional",
-      "status": "reserved",
+      "net": null,
+      "function": "Spare GPIO",
+      "role": "spare",
+      "direction": "unassigned",
+      "status": "spare",
       "exti": null,
       "pedal_function": "ROTARY_4",
       "pedal_net": "/ROTARY1",
-      "notes": "Reserve four-bit-capable bus; SD inclusion/speed/socket remain #9/#22. Corrected data ordering follows pinout evidence."
+      "notes": "Released from the former SD reservation by ADR 0006. No v1 SD GPIO, inter-PCB contact or route is reserved; later SD needs a reviewed reallocation and may require a processing-board revision."
     },
     {
       "logical": "D5",
@@ -434,15 +450,15 @@
       "mcu": "PD2",
       "analog": null,
       "adc_index": null,
-      "net": "SDMMC_CMD",
-      "function": "Optional SDMMC1 CMD",
-      "role": "sdmmc",
-      "direction": "bidirectional",
-      "status": "reserved",
+      "net": null,
+      "function": "Spare GPIO",
+      "role": "spare",
+      "direction": "unassigned",
+      "status": "spare",
       "exti": null,
       "pedal_function": null,
       "pedal_net": null,
-      "notes": "Reserve four-bit-capable bus; SD inclusion/speed/socket remain #9/#22. Corrected data ordering follows pinout evidence."
+      "notes": "Released from the former SD reservation by ADR 0006. No v1 SD GPIO, inter-PCB contact or route is reserved; later SD needs a reviewed reallocation and may require a processing-board revision."
     },
     {
       "logical": "D6",
@@ -450,15 +466,15 @@
       "mcu": "PC12",
       "analog": null,
       "adc_index": null,
-      "net": "SDMMC_CK",
-      "function": "Optional SDMMC1 CK",
-      "role": "sdmmc",
-      "direction": "digital_out",
-      "status": "reserved",
+      "net": null,
+      "function": "Spare GPIO",
+      "role": "spare",
+      "direction": "unassigned",
+      "status": "spare",
       "exti": null,
       "pedal_function": null,
       "pedal_net": null,
-      "notes": "Reserve four-bit-capable bus; SD inclusion/speed/socket remain #9/#22. Corrected data ordering follows pinout evidence."
+      "notes": "Released from the former SD reservation by ADR 0006. No v1 SD GPIO, inter-PCB contact or route is reserved; later SD needs a reviewed reallocation and may require a processing-board revision."
     },
     {
       "logical": "D7",
@@ -754,15 +770,15 @@
       "mcu": "PA0",
       "analog": null,
       "adc_index": null,
-      "net": "SD_CARD_DETECT",
-      "function": "Optional SD socket card detect",
-      "role": "sd_detect",
-      "direction": "digital_in",
-      "status": "reserved",
+      "net": null,
+      "function": "Spare GPIO",
+      "role": "spare",
+      "direction": "unassigned",
+      "status": "spare",
       "exti": null,
       "pedal_function": "LED_PRESET_2",
       "pedal_net": "/LED2",
-      "notes": "Population/debounce/polarity remain #9/#22; not an SD data wire."
+      "notes": "Released from the former SD reservation by ADR 0006. No v1 SD GPIO, inter-PCB contact or route is reserved; later SD needs a reviewed reallocation and may require a processing-board revision. ADC-capable A10 remains spare, not an active scan channel."
     },
     {
       "logical": "D26",

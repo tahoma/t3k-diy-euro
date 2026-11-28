@@ -17,7 +17,7 @@ physical/logical contracts; [decisions](decisions/README.md) record accepted tec
 | Preset transport | QSPI bank at `0x90600000`; the current bootloader-writable region gives `0x1c0000` bytes (1.75 MiB). Serial directory output caps entries at 16. | Catalog/storage policy must fit the qualified flash layout or explicitly migrate it; remove unrelated UI/protocol caps deliberately. |
 | Preset loading | `SwitchToPreset` clears `model_loaded`, delays 3 ms, loads/prewarms, and reenables processing. | Retain the last committed/recoverable preset while preparing; permit bounded dry-through where exclusive work requires it. Latest stable request wins; stale candidates cannot publish. Failures retain/resume the last valid preset; if none is active, use dry fallback. Publication/lifetime and measured transition bounds remain downstream. |
 | Indication | Four preset LEDs plus one status LED. | Distinguish requested/preparing/active/failed states without reporting early activation. Display technology, exact presentation, and GPIO/power budget remain open. |
-| Connectivity | On-Seed USB-C is used for presets/firmware; the running app can request Daisy DFU over serial. No carrier SD interface exists. | Front USB for routine updates; forced BOOT/RESET recovery may require module removal under [ADR 0003](decisions/0003-front-usb-updates-and-service-recovery.md). Front recovery controls and SD are optional. |
+| Connectivity | On-Seed USB-C is used for presets/firmware; the running app can request Daisy DFU over serial. No carrier SD interface exists. | Front USB for routine updates; forced BOOT/RESET recovery may require module removal under [ADR 0003](decisions/0003-front-usb-updates-and-service-recovery.md). Front recovery controls are optional; SD is deferred beyond v1 under [ADR 0006](decisions/0006-defer-sd-expansion.md). |
 | Power/mechanics | Pedal supply, enclosure, board, jacks, pots, and off-board wiring. | Rack +/-12 V without rack +5 V, local digital power, and a jointly designed panel/carrier. ADR 0002 sets 10 Vpp nominal/20 Vpp clean audio, loading, dry quality and +/-15 V input protection targets. |
 
 Current source entry points are [`t3k_pedal.cpp`](../../t3k_pedal.cpp),
@@ -85,7 +85,17 @@ actual sensing circuits are deferred. #20/#34 include the contacts, routes, safe
 in the first processing-board design. #56 must define both zero-safe detection and a capability/enable
 mechanism through the qualified front-end profile table; a biased LOW on a v1 front end cannot
 establish that no CV is patched. Reserving the interfaces permits later evaluation without adopting MIDI or
-Rev 2 detector implementation now. All 31 exposed GPIO pads are consequently required or reserved.
+Rev 2 detector implementation now. With SD released, 24 GPIO pads are held and seven are spare,
+including ADC-capable A10/D25.
+
+## V1 storage boundary
+
+[ADR 0006](decisions/0006-defer-sd-expansion.md) defers SD beyond v1 and releases D1–D6/D25 plus all
+SD inter-board contacts/routes. V1 has no SD socket/pads, panel cutout/card keepouts, media supply
+allocation, driver or filesystem/backend. Front USB/QSPI remains the loading path. The released
+pads are spare; the open preset-selector decision does not automatically assign them to an encoder.
+Later SD hardware/backend work follows #40 through #22/#33 and may require board/connector revisions.
+Archive capacity and convenient offline bank exchange do not remove selector or activation limits.
 
 ## Feasibility before promising processing combinations
 
@@ -152,8 +162,9 @@ Handle malformed banks, missing assets, incompatible versions, empty slots, and 
 without out-of-bounds reads or uncontrolled callback work. Preset switching stress must include
 continuous CV movement and channel-specific bypass changes.
 
-Keep USB/QSPI usable when optional SD is absent or invalid. Decide whether SD imports banks, exposes
-a catalog, or supplies another storage backend before adding filesystems or front-panel hardware.
+V1 has no SD dependency. A later SD revision must decide whether it imports banks, exposes a catalog
+or supplies another backend, then qualify source precedence and missing/invalid-card behavior before
+adding filesystems or front-panel hardware.
 Any format/protocol migration must update firmware, Python, browser editing/flash/sync, and fixtures
 as one coordinated contract; do not require a new format version merely to remove a UI limit.
 

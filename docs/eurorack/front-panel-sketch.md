@@ -7,6 +7,14 @@ This is the evolving spatial reference for the module. The user prefers a tight 
 with **8 HP** as a fallback to investigate. The first revision compares the same complete interface
 at those widths, making component assumptions and crowding visible before final parts are selected.
 
+## V1 SD deferral
+
+[ADR 0006](decisions/0006-defer-sd-expansion.md) defers SD expansion to a later version. The editable
+models and all five previews now omit the SD socket, front opening, card-access envelope and
+keepout. Earlier `SD?` overlays are historical studies in Git, not part of the v1 layout. The
+remaining component positions, panel widths and REC treatment are unchanged; the diagnostics below
+still require the same mechanical and ergonomic follow-up.
+
 ## First sketches
 
 ![6 HP dense packing study](../../hardware/panel/concept/6hp-packing.png)
@@ -40,8 +48,8 @@ contract or a selected product variant.
 
 Both mono studies have **21 required elements**: seven pots, ten signal jacks (seven CV, two audio
 and one bypass gate), one maintained bypass toggle, one processing LED, one preset display and
-front USB-C. They omit the earlier REC placeholder under ADR 0003. Optional SD remains a conflicted
-reservation; no TRS MIDI jack is reserved while [#52](https://github.com/tahoma/t3k-diy-euro/issues/52)
+front USB-C. They omit the earlier REC placeholder under ADR 0003. SD is deferred and omitted
+under ADR 0006; no TRS MIDI jack is reserved while [#52](https://github.com/tahoma/t3k-diy-euro/issues/52)
 evaluates MIDI. The FX LED retains lit = processing, off = dry/bypassed.
 
 [mono-layout.json](../../hardware/panel/concept/mono-layout.json) inherits the same provisional
@@ -56,7 +64,7 @@ does not shrink the knobs, washers, jacks, display or USB extender to imply a fi
 The 6 HP mono layout has 21 required hand/plug-envelope overlaps and 13 such envelopes extending
 past the panel boundary. Its USB cable projection intersects three required rear bodies. These
 access projections flag crowding rather than proving a solid-body collision; rear bodies alone
-also do not establish a finished fit. SD, actual USB cable routing, tolerances, Seed3/carrier stack
+also do not establish a finished fit. Actual USB cable routing, tolerances, Seed3/carrier stack
 and a patched 1:1 ergonomic review remain open. The 4 HP sketch requires different hardware or
 construction before it can become a viable proposal.
 
@@ -77,7 +85,7 @@ conflict and source hash. The historical stereo studies and their counts remain 
 [ADR 0004](decisions/0004-midi-expansion-reservation.md) reserves a future RX-only internal connection,
 with a total 10 × 8 mm carrier connector/conditioning zone and provisional 10 mm free outward Z
 for the actual mated connector, extraction and wire path. #20 must place/validate that reservation
-with the Seed/header, power ribbon, USB cable, display and optional SD before accepting a width.
+with the Seed/header, power ribbon, USB cable and display before accepting a width.
 [#55](https://github.com/tahoma/t3k-diy-euro/issues/55) owns its carrier provision/review.
 
 This adds no front MIDI jack or indicator. The existing stereo and mono SVG/PNG studies remain
@@ -127,8 +135,8 @@ Touching edges count as zero overlap, not as a validated assembly clearance.
 ## Inventory and labels
 
 The required inventory is **26 logical elements**: seven pots, thirteen signal jacks, two maintained
-bypass toggles, two processing LEDs, one preset display, and one front USB-C connection. Optional SD
-can add a reservation; the earlier `REC` placeholder is outside that required inventory. Mount
+bypass toggles, two processing LEDs, one preset display, and one front USB-C connection. SD is
+excluded from v1; the earlier `REC` placeholder is outside that required inventory. Mount
 hardware is counted separately.
 
 | Sketch label | Accepted interface |
@@ -165,8 +173,9 @@ Small part examples inform the study, without selecting a BOM:
 - [Small Kingbright display example](https://www.kingbrightusa.com/images/catalog/SPEC/ACDC02-41SYKWA-F01.pdf):
   a compact two-digit package illustrates scale; the module's digit count is still open.
 
-Front knobs/nuts, rear bodies, actuator sweep, cable boots, fingers, mounting rails, USB extender
-hardware, and SD insertion/removal can require different envelopes. Compare them separately.
+Front knobs/nuts, rear bodies, actuator sweep, cable boots, fingers, mounting rails and USB extender
+hardware require separate envelope checks. A later SD variant would need a new socket/card-access
+study; no such envelope is reserved in the current v1 sketches.
 Any diagnostic overlap is a specific issue for #20 to resolve; a clear 2D drawing is not a 3D fit test.
 
 The [Seed3 technical drawing, page 8](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Daisy_Seed3_datasheet.pdf)

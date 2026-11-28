@@ -5,6 +5,14 @@ These are millimetre-scale packing studies, not drill templates, selected parts,
 fit claim. [Issue #20](https://github.com/tahoma/t3k-diy-euro/issues/20) owns final parts, panel/PCB
 packaging, rail/screw clearances, depth, cable routing and a 1:1 physical review.
 
+## V1 SD deferral
+
+[ADR 0006](../../../docs/eurorack/decisions/0006-defer-sd-expansion.md) defers SD expansion to a later
+version. The current source models and all five SVG/PNG previews omit the SD socket, opening,
+card-access envelope and keepout. Earlier `SD?` overlays remain available in Git history as prior
+studies. All non-SD placements, panel widths and the separate REC status are unchanged; omitting SD
+does not establish mechanical fit for the remaining controls.
+
 ## Edit and regenerate
 
 Edit [layout.json](layout.json) for stereo or [mono-layout.json](mono-layout.json) for the mono
@@ -48,8 +56,8 @@ mount slots and 6 mm rail bands are illustrative. Doepfer's example actual width
 
 The same inventory is placed exactly once in all three studies: seven shared pots, seven CV jacks,
 four audio jacks, two bypass gate jacks, two toggles, two processing LEDs, one numeric display and
-front USB-C: **26 required logical elements**, including thirteen signal jacks. The initial model
-also retains optional SD and an earlier recovery-access reservation.
+front USB-C: **26 required logical elements**, including thirteen signal jacks. The model
+still retains the earlier recovery-access reservation; SD is excluded from the v1 inventory.
 No component is shrunk to make 4 HP fit; only the placement centers are compressed for that study.
 
 [mono-layout.json](mono-layout.json) uses `base_model: "layout.json"` to inherit the panel,
@@ -75,7 +83,7 @@ not an adopted change to the accepted stereo contract or a selected product vari
 
 Their **21 required elements** are seven pots, ten signal jacks (seven CV, two audio and one bypass
 gate), one toggle, one processing LED, one numeric display and front USB-C. They omit REC under
-ADR 0003. SD is an optional, still-conflicted reservation. No TRS MIDI jack is reserved; MIDI
+ADR 0003. SD is deferred and omitted under ADR 0006. No TRS MIDI jack is reserved; MIDI
 hardware remains a decision in [#52](https://github.com/tahoma/t3k-diy-euro/issues/52).
 
 | Mono study | Front overlaps | Faces + mounting overlaps | Rear-body overlaps | Interpretation |
@@ -86,7 +94,7 @@ hardware remains a decision in [#52](https://github.com/tahoma/t3k-diy-euro/issu
 The mono studies use exactly the inherited part sizes. The 4 HP proposal needs different parts or
 construction to resolve its conflicts. The 6 HP arrangement has 21 required access-envelope
 overlaps and 13 hand/plug envelopes extending beyond the panel boundary, plus USB cable
-projections intersecting three required rear bodies. SD has additional conflicts. None of these
+projections intersecting three required rear bodies. None of these
 studies validates actual cable routing, the Seed3/carrier stack, tolerances or patched hand access.
 The [guide](../../../docs/eurorack/front-panel-sketch.md#mono-only-width-comparison) discusses these
 alternatives alongside the stereo sketches.
@@ -99,8 +107,7 @@ alternatives alongside the stereo sketches.
 | [6 HP](6hp-packing.svg) | 0 | 10 | Genuine dense attempt with two pot columns and a lower 3 x 5 matrix. LED/recovery projections conflict; jack rows have zero rear clearance. |
 | [8 HP](8hp-compact.svg) | 0 | 0 | Central processing LEDs remove the former touching/near-touching body pairs; no modeled non-SD rear pair has <=0.5 mm clearance. |
 
-These counts exclude optional SD, which has additional conflicts, but include the earlier REC
-placeholder. The diagnostics' `required` fields retain its original classification; these are not
+These counts omit SD entirely but include the earlier REC placeholder. The diagnostics' `required` fields retain its original classification; these are not
 recomputed counts for the updated 26-element requirement. Both compact studies also have
 hand/plug-envelope interference and required USB cable-projection conflicts. A zero overlap count
 does not provide tolerance, assembly, wiring, fingertip or depth clearance. The 6 HP lower right
@@ -115,7 +122,7 @@ as a near contact, not a positive overlap. All calculations are 2D; no Z-stack h
 The front art uses an 8.5 mm knob with an explicitly stated 8-10 mm micro-knob range, an assumed
 8.7 mm jack nut and the candidate rear jack body 9 x 10.5 mm (6 mm above / 4.5 mm below its axis).
 Candidate pot mounting hardware is a 12 mm washer; the rear maximum tab-span envelope is
-12.5 x 11.35 mm. Display, USB extender, SD socket, recovery access, toggle and LED envelopes remain
+12.5 x 11.35 mm. Display, USB extender, recovery access, toggle and LED envelopes remain
 provisional. The numeric `- - -` graphic does not select a digit count or display technology.
 
 The 6 HP port is drawn vertically in the spare pot-grid cell; that orientation must be checked
@@ -132,8 +139,8 @@ NG THR is the linked noise-gate threshold, distinct from BYP GATE L/R. BASS/MID/
 -5 to +5 V with 0 V flat; DRIVE/LEVEL/NG THR/PRESET CV use 0 to +5 V. A patched CV replaces its
 pot. Green L/R lens glyphs identify the processing LEDs: lit means PROCESS, off means dry/bypassed;
 the drawn color does not simulate runtime state. Dry, fallback and temporary handoff ignore LEVEL.
-The dashed SD? shape is optional. REC is an earlier recovery-access placeholder, not an LED or a
-required front control. It does not select a button or circuit.
+No SD shape or card keepout is included in the v1 sketches. REC is an earlier recovery-access
+placeholder, not an LED or a required front control. It does not select a button or circuit.
 Audio labels retain IN L/MONO, IN R, OUT L and OUT R.
 
 The [accepted UX](../../../docs/eurorack/decisions/0001-stereo-ux-contract.md) and
@@ -145,8 +152,8 @@ behavior; this sketch does not change them.
 Stable groups are `.front-controls`, `.front-hardware`, `.rear-envelopes`, `.access-envelopes`,
 `.cable-envelopes`, `.optional-reservations` and `.conflict-markers`. Rear/access/cable groups are
 hidden by default; show their groups in an SVG editor or change `display:none` to inspect them.
-Optional SD envelopes are nested in the corresponding groups, so optional and envelope visibility
-can be controlled independently. `data-component` and `data-kind` identify every rendered envelope.
+The optional-reservation group remains available to the generator, but the current v1 models
+contain no SD envelope or optional SD placement. `data-component` and `data-kind` identify every rendered envelope.
 The generator's `panel_svg(model, layout, diagnostic, x=0, y=0)` provides the same panel geometry for
 an interactive preview; do not copy a second set of coordinates into a separate visualization.
 

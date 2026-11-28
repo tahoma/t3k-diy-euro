@@ -223,7 +223,7 @@ def panel_svg(model, layout, diag, x=0, y=0):
     for p in ps:
         if not p.get('optional',False): continue
         out.append(xml_shape(shape(p,model['envelopes'][p['kind']],'front'),'fill="none" stroke="#627e95" stroke-width="0.3" stroke-dasharray="0.9 0.6"'))
-        out.append(text(p['x_mm'],p['y_mm']+.45,'SD?',1.1,extra='style="fill:#546e84"'))
+        out.append(text(p['x_mm'],p['y_mm']+.45,p.get('label','optional'),1.1,extra='style="fill:#546e84"'))
     out.append('</g>')
     out.append('<g class="conflict-markers" fill="none" stroke="#bf4e42" stroke-width="0.27">')
     byid={p['id']:p for p in ps}
@@ -249,7 +249,7 @@ def document(model, layout, diag):
          panel_svg(model,layout,diag,8,13)]
     nx=pw+16
     out.append(text(nx,17,f'{layout["hp"]} HP / {pw:.2f} x 128.5 mm',2.45,'start','font-weight="700"'))
-    notes=model.get('document_notes', ['PACKING STUDY / UNVERIFIED','All controls retained; all parts provisional.','8.5 mm knob; illustrated range 8-10 mm.','12 mm pot washer; rear tab span 12.5 mm.','Jack nut 8.7 mm assumed; rear 9 x 10.5 mm.','Body offset: 6 mm above / 4.5 below axis.','Numeric display size/digits unselected.','USB-C extender and cable routing unselected.','Dashed SD? is an optional reservation.','REC is reserved access, not a selected button.','Green L/R lenses: lit=PROCESS, off=dry.'])
+    notes=model.get('document_notes', ['PACKING STUDY / UNVERIFIED','All controls retained; all parts provisional.','8.5 mm knob; illustrated range 8-10 mm.','12 mm pot washer; rear tab span 12.5 mm.','Jack nut 8.7 mm assumed; rear 9 x 10.5 mm.','Body offset: 6 mm above / 4.5 below axis.','Numeric display size/digits unselected.','USB-C extender and cable routing unselected.','SD deferred; no v1 socket or cutout.','REC is reserved access, not a selected button.','Green L/R lenses: lit=PROCESS, off=dry.'])
     yy=23
     for line in notes:
         out.append(text(nx,yy,line,1.7,'start','font-weight="600"' if line==notes[0] else ''))
@@ -264,7 +264,7 @@ def document(model, layout, diag):
     for line in layout['notes']:
         # Notes are authored in compact lines so native SVG remains independently readable.
         out.append(text(nx,yy,line,1.7,'start','fill="#8f413c"' if 'FAIL' in line else ''));yy+=4.1
-    out.append(text(nx,140,'Separate layers: rear / access / cable / optional SD.',1.55,'start'))
+    out.append(text(nx,140,'Separate layers: rear / access / cable.',1.55,'start'))
     out.append(text(nx,144,'HP pitch 5.08 mm; width deduction 0.30 mm is illustrative.',1.45,'start'))
     out.append(text(nx,148,model.get('footer', 'Issue #44 sketch; final fit / parts / depth belong to #20.'),1.45,'start'))
     out.append('</svg>')
