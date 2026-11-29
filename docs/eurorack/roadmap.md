@@ -48,8 +48,8 @@ The initial UX contract from [#2](https://github.com/tahoma/t3k-diy-euro/issues/
 The electrical contract from [#6](https://github.com/tahoma/t3k-diy-euro/issues/6) is accepted in [ADR 0002](decisions/0002-electrical-interface-contract.md). It sets voltage/musical ranges, 10/20 ms control response, fast sequencer-driven bypass gates, audio/load/fault/quality targets and +/-12 V power without rack +5 V. Preset sequencing at 16 steps/s is an R&D objective for #4/#27/#28; supported rates and dry/dwell budgets need measurements. The [reference audit](seed3-reference-audit.md) records the Dev Kit circuit evidence, and the kit is a candidate R&D carrier in #3.
 
 [ADR 0003](decisions/0003-front-usb-updates-and-service-recovery.md) requires routine front-USB
-updates while mounted and permits module removal for forced recovery. Front REC and PRESET push
-controls are optional; #21/#20 implement and verify that service boundary.
+updates while mounted and permits module removal for forced recovery. Front REC/service gestures are optional; the PRESET push is required for selection under ADR 0008
+and has no REC role. #21/#20 implement and verify that service boundary.
 
 The independent starting points also include [#3](https://github.com/tahoma/t3k-diy-euro/issues/3) Qualify an available Daisy board and carrier for R&D; [#10](https://github.com/tahoma/t3k-diy-euro/issues/10) Make the verified component builds reproducible from a clean checkout; [#11](https://github.com/tahoma/t3k-diy-euro/issues/11) Align native NAM conversion with the documented container metadata policy; [#12](https://github.com/tahoma/t3k-diy-euro/issues/12) Resolve the companion app's recorded dependency advisories; [#13](https://github.com/tahoma/t3k-diy-euro/issues/13) Make firmware releases and app delivery explicitly target the Eurorack fork. No Daisy board is currently on hand, so R&D qualification and physical measurement issues must remain open until observed on a named board. `dfu-util` 0.11 is installed.
 
@@ -165,9 +165,10 @@ The optional control/receiver requirements decision [#56](https://github.com/tah
 ## Electrical blocks and front-panel packaging
 
 [#44](https://github.com/tahoma/t3k-diy-euro/issues/44) creates an evolving front-panel sketch now,
-using the completed UX/electrical contracts. The user prefers a tight 4-6 HP module with an 8 HP
-fallback to investigate. The sketch records assumed envelopes and packing limits. SD is deferred; display and real
-component choices remain open, and #20 validates final panel/board mechanics.
+using the completed UX/electrical contracts. Current targets are 6 HP mono and 8 HP stereo;
+4 HP and stereo 6 HP studies remain historical. The sketch records assumed envelopes and packing
+limits. SD is deferred; display and real component choices remain open, and #20 validates final
+panel/board mechanics.
 
 | Issue | Status | Outcome | Blocked by |
 | --- | --- | --- | --- |

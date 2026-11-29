@@ -17,6 +17,15 @@
 
 ## Preserve the agreed UX
 
+- Use the pedal's primary parameter labels and order: **INPUT, GATE, OUTPUT** and **LOW, MID, HIGH**.
+  In the active 6 HP mono sketch, three aligned rows group INPUT/GATE/OUTPUT down the left and
+  LOW/MID/HIGH down the right, with PRESET below the six-pot block. In the active 8 HP stereo sketch,
+  the top row is INPUT/GATE/OUTPUT, the middle row is LOW/MID/HIGH and PRESET is below.
+  Keep the six primary pots together. The common middle-left USB location is a #20 packaging study,
+  subject to actual extender/cable and processing-board validation. GATE means noise-gate threshold,
+  distinct from BYP gate inputs. LOW/HIGH are UI aliases of internal BASS/TREBLE; preserve gain laws.
+  This visual order does not change ADC scan indices, GPIO assignments or firmware mappings. Keep
+  the inherited six-parameter ADC order and overlap. See [requirements](docs/eurorack/requirements.md).
 - The six parameter pot/CV controls and PRESET selector are shared across the stereo pair. A patched
   parameter CV replaces its pot; unplugging returns to the current pot with smoothing and no pickup.
   Follow [ADR 0008](docs/eurorack/decisions/0008-61-preset-push-encoder.md): v1 supports 61 stable slots,
@@ -32,8 +41,8 @@
   wrap or acceleration. Same-active push confirms/remembers without reload and cancels different
   pending work. Each physical push confirms at most once; no extra long/double/hold-repeat action
   ships in v1. #71/#72 investigate long-press cancel/acceleration only after #40.
-- Accepted issue #6 jack ranges are -5 to +5 V for BASS/MID/TREBLE, with 0 V flat, and 0 to +5 V
-  for INPUT/OUTPUT/GATE threshold/PRESET. Nominal stereo audio is 10 Vpp with a clean 20 Vpp design
+- Accepted issue #6 jack ranges are -5 to +5 V for LOW/MID/HIGH (internal BASS/MID/TREBLE),
+  with 0 V flat, and 0 to +5 V for INPUT/GATE threshold/OUTPUT/PRESET. Nominal stereo audio is 10 Vpp with a clean 20 Vpp design
   target and matching fixed dry gain. Rack power is +/-12 V with locally generated digital power,
   without a rack +5 V requirement. See [ADR 0002](docs/eurorack/decisions/0002-electrical-interface-contract.md)
   for accepted specifications and downstream allocations; targets are not physical validation results.
@@ -103,7 +112,7 @@
   peripheral/device or power is selected. Local test pads or a 4-signal/2-ground DNP header are
   optional if they fit. The four-pad SPI preference/exposure from ADR 0007 remains unchanged.
 - Power must follow the agreed Eurorack electrical interface and measured power budget.
-- The user prefers a tight 4-6 HP panel, with an 8 HP fallback to investigate. Use the evolving
+- Keep the active 6 HP mono and 8 HP stereo targets; 4 HP and stereo 6 HP studies are historical. Use the evolving
   [front-panel sketch](docs/eurorack/front-panel-sketch.md) to discuss layout early and update it as
   component/display/SD decisions develop. Keep assumed envelopes and packing conflicts visible;
   #20 owns final component, cable/hand clearance, board-stack and manufactured-width validation.

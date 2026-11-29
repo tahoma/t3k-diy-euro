@@ -24,6 +24,10 @@ LAYERS = {
 }
 
 
+SVG_DEFS = '<defs><linearGradient id="metal" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#e0e6eb"/><stop offset="0.42" stop-color="#f5f7f8"/><stop offset="1" stop-color="#dbe3e9"/></linearGradient></defs>'
+SVG_STYLE = '<style>text{font-family:Arial,Helvetica,sans-serif;fill:#273b4a}.rear-envelopes,.access-envelopes,.cable-envelopes{pointer-events:none}</style>'
+
+
 def load_model(path):
     """Allow comparison studies to reuse the original component envelopes."""
     source = json.loads(path.read_bytes())
@@ -178,14 +182,14 @@ def panel_svg(model, layout, diag, x=0, y=0):
                 continue
             if layer == "front":
                 kind = p["kind"]
-                color = '#202d38' if kind == 'pot' else '#eef1f3'
+                color = '#202d38' if kind in ('pot', 'encoder') else '#eef1f3'
                 if kind == 'display': color = '#182b31'
                 if kind == 'usb': color = '#344552'
                 if kind == 'led': color = '#4a9f93'
                 if kind == 'recovery': color = '#4b5d68'
                 attrs = f'fill="{color}" stroke="#344653" stroke-width="0.22"'
             elif layer == 'mounting':
-                if p['kind'] != 'pot': continue
+                if p['kind'] not in ('pot', 'encoder'): continue
                 attrs = 'fill="#c7d0d7" stroke="#768793" stroke-width="0.18"'
             else:
                 color = {'rear':'#da6b35','access':'#4582a4','cable':'#a765a6'}[layer]
@@ -201,6 +205,8 @@ def panel_svg(model, layout, diag, x=0, y=0):
         kind = p['kind']
         if kind == 'pot':
             out.append(f'<path d="M {px} {py-3.4} V {py-1.65}" stroke="#ecf4f6" stroke-width="0.5" stroke-linecap="round"/>')
+        elif kind == 'encoder':
+            out.append(f'<path d="M {px-2.2} {py+1.3} A 2.6 2.6 0 1 1 {px+2.2} {py+1.3} M {px+2.2} {py+1.3} l 0.1 -1.5 M {px+2.2} {py+1.3} l -1.4 -0.5" fill="none" stroke="#b9d9d5" stroke-width="0.45" stroke-linecap="round"/>')
         elif kind in ('cv','audio','gate'):
             out.append(f'<circle cx="{px}" cy="{py}" r="2.2" fill="#1d2b35" stroke="#91a1ac" stroke-width="0.35"/><circle cx="{px}" cy="{py}" r="1.43" fill="#080f16"/>')
         elif kind == 'display':
@@ -242,14 +248,13 @@ def document(model, layout, diag):
     out=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}mm" height="153mm" viewBox="0 0 {width} 153">',
          '<title>'+html.escape(layout['title'])+'</title>',
          '<desc>Provisional front-panel packing study in millimetres; not fabrication artwork.</desc>',
-         '<defs><linearGradient id="metal" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#e0e6eb"/><stop offset="0.42" stop-color="#f5f7f8"/><stop offset="1" stop-color="#dbe3e9"/></linearGradient></defs>',
-         '<style>text{font-family:Arial,Helvetica,sans-serif;fill:#273b4a}.rear-envelopes,.access-envelopes,.cable-envelopes{pointer-events:none}</style>',
+         SVG_DEFS, SVG_STYLE,
          f'<rect width="{width}" height="153" fill="#f6f8fa"/>',
          text(8,6.6,layout['title'],3.2,'start','font-weight="700"'),
          panel_svg(model,layout,diag,8,13)]
     nx=pw+16
     out.append(text(nx,17,f'{layout["hp"]} HP / {pw:.2f} x 128.5 mm',2.45,'start','font-weight="700"'))
-    notes=model.get('document_notes', ['PACKING STUDY / UNVERIFIED','All controls retained; all parts provisional.','8.5 mm knob; illustrated range 8-10 mm.','12 mm pot washer; rear tab span 12.5 mm.','Jack nut 8.7 mm assumed; rear 9 x 10.5 mm.','Body offset: 6 mm above / 4.5 below axis.','Numeric display size/digits unselected.','USB-C extender and cable routing unselected.','SD deferred; no v1 socket or cutout.','REC is reserved access, not a selected button.','Green L/R lenses: lit=PROCESS, off=dry.'])
+    notes=layout.get('document_notes', model.get('document_notes', ['HISTORICAL PRESSURE STUDY / UNVERIFIED','All controls retained; all parts provisional.','8.5 mm knob; illustrated range 8-10 mm.','12 mm pot washer; rear tab span 12.5 mm.','Jack nut 8.7 mm assumed; rear 9 x 10.5 mm.','Body offset: 6 mm above / 4.5 below axis.','Numeric display size/digits unselected.','USB-C extender and cable routing unselected.','SD deferred; no v1 socket or cutout.','No front REC control is reserved.','Green L/R lenses: lit=PROCESS, off=dry.']))
     yy=23
     for line in notes:
         out.append(text(nx,yy,line,1.7,'start','font-weight="600"' if line==notes[0] else ''))
@@ -260,7 +265,7 @@ def document(model, layout, diag):
         d=diag['layers'][key]
         out.append(text(nx,yy,f'{label}: {d["required_overlap_count"]} overlaps, {d["required_out_of_panel_count"]} outside',1.7,'start'));yy+=4.3
     kinds=diag['required_inventory']
-    out.append(text(nx,yy,f'Inventory: {kinds.get("pot",0)} pots / {diag["required_signal_jacks"]} jacks / {kinds.get("toggle",0)} toggles / {kinds.get("led",0)} LEDs',1.7,'start'));yy+=7
+    out.append(text(nx,yy,f'Inventory: {kinds.get("pot",0)} pots / {kinds.get("encoder",0)} encoder / {diag["required_signal_jacks"]} jacks / {kinds.get("toggle",0)} toggles / {kinds.get("led",0)} LEDs',1.7,'start'));yy+=7
     for line in layout['notes']:
         # Notes are authored in compact lines so native SVG remains independently readable.
         out.append(text(nx,yy,line,1.7,'start','fill="#8f413c"' if 'FAIL' in line else ''));yy+=4.1
@@ -269,6 +274,24 @@ def document(model, layout, diag):
     out.append(text(nx,148,model.get('footer', 'Issue #44 sketch; final fit / parts / depth belong to #20.'),1.45,'start'))
     out.append('</svg>')
     return '\n'.join(out)+'\n'
+
+
+def current_layouts_overview(stereo_model, mono_model):
+    """Use the canonical panel geometry at the same physical scale, without diagnostic columns."""
+    pairs = [(mono_model, '6hp-mono', 7, '6 HP / mono'),
+             (stereo_model, '8hp-compact', 46, '8 HP / stereo')]
+    out = ['<svg xmlns="http://www.w3.org/2000/svg" width="95mm" height="148mm" viewBox="0 0 95 148">',
+           '<title>Current T3K mono and stereo front-panel studies</title>',
+           '<desc>Same-scale current layouts with a provisional PRESET encoder; not fabrication artwork or verified fit.</desc>',
+           SVG_DEFS, SVG_STYLE, '<rect width="95" height="148" fill="#f6f8fa"/>']
+    for model, layout_id, x, title in pairs:
+        layout = next(item for item in model['layouts'] if item['id'] == layout_id)
+        diag = diagnostic(model, layout)
+        out.append(text(x + diag['panel_width_mm'] / 2, 7, title, 2.5, extra='font-weight="700"'))
+        out.append(panel_svg(model, layout, diag, x=x, y=13))
+    out.append(text(47.5, 146, 'Encoder rear 13 x 14 mm assumed; parts, depth and fit unverified.', 1.6))
+    out.append('</svg>')
+    return '\n'.join(out) + '\n'
 
 
 def main():
@@ -290,6 +313,9 @@ def main():
         output['layouts'].append(d)
         (args.output_dir/(layout['id']+'.svg')).write_text(document(model,layout,d))
     (args.output_dir/'diagnostics.json').write_text(json.dumps(output,indent=2,sort_keys=True)+'\n')
+    if args.model.resolve() == (HERE/'layout.json').resolve():
+        mono_model = load_model(HERE/'mono-layout.json')
+        (args.output_dir/'current-layouts.svg').write_text(current_layouts_overview(model, mono_model))
     for d in output['layouts']:
         print(f'{d["id"]}: {d["panel_width_mm"]:.2f} mm, {d["required_signal_jacks"]} jacks; front+hardware overlaps={d["layers"]["mounting"]["required_overlap_count"]}, rear overlaps={d["layers"]["rear"]["required_overlap_count"]}')
 

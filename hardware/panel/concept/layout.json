@@ -35,7 +35,10 @@
     "Jack rear offsets rotate with the placement. SD is deferred under ADR 0006; v1 has no socket, cutout or card keepout.",
     "Panel labels are provisional small type. Print at 1:1 and review readability and access with patch cables in #20.",
     "Green LED lens glyphs identify processing indications; their color is not a simulated runtime state.",
-    "No pin allocation, control-count reduction, final display digit count or manufactured panel size is adopted here."
+    "No pin allocation, control-count reduction, final display digit count or manufactured panel size is adopted here.",
+    "Current 8 HP stereo uses six parameter pots plus one PRESET encoder; 4/6 HP stereo pressure studies retain the earlier PRESET pot. Encoder rear projection 13 x 14 mm is an explicit illustration, not a selected or datasheet-qualified part.",
+    "Front labels use INPUT, GATE, OUTPUT and LOW, MID, HIGH. Stable legacy component IDs and control pair keys are retained; labels do not reassign ADC or nets.",
+    "The obsolete REC placeholder is omitted from all current source studies. ADR 0003 permits forced recovery using the Seed buttons after module removal."
   ],
   "envelopes": {
     "pot": {
@@ -184,59 +187,65 @@
         "dy_mm": 9
       }
     },
-    "recovery": {
+    "encoder": {
       "front": {
         "shape": "circle",
-        "width_mm": 2,
-        "height_mm": 2
+        "width_mm": 8.5,
+        "height_mm": 8.5
+      },
+      "mounting": {
+        "shape": "circle",
+        "width_mm": 12,
+        "height_mm": 12
       },
       "rear": {
         "shape": "rect",
-        "width_mm": 4,
-        "height_mm": 4
+        "width_mm": 13,
+        "height_mm": 14
       },
       "access": {
         "shape": "circle",
-        "width_mm": 6,
-        "height_mm": 6
-      }
+        "width_mm": 16,
+        "height_mm": 16
+      },
+      "assumption": "Illustrative push-encoder envelope only: 8.5 mm knob face, 12 mm mounting circle and centered 13 x 14 mm rear projection. PRESET push is required under ADR 0008; actual encoder, pads, tabs, shaft, nut, travel, force and mounting support remain unselected and unqualified in #20."
     }
   },
   "inventory": [
     {
       "id": "pot_drive",
       "kind": "pot",
-      "label": "DRIVE",
+      "label": "INPUT",
       "pair": "drive"
     },
     {
       "id": "cv_drive",
       "kind": "cv",
-      "label": "DRIVE CV",
+      "label": "INPUT CV",
       "pair": "drive"
     },
     {
       "id": "pot_level",
       "kind": "pot",
-      "label": "LEVEL",
+      "label": "OUTPUT",
       "pair": "level"
     },
     {
       "id": "cv_level",
       "kind": "cv",
-      "label": "LEVEL CV",
+      "label": "OUTPUT CV",
       "pair": "level"
     },
     {
       "id": "pot_bass",
       "kind": "pot",
-      "label": "BASS",
+      "label": "LOW",
       "pair": "bass"
     },
     {
       "id": "cv_bass",
       "kind": "cv",
-      "label": "BASS CV",
+      "label": "LOW CV",
       "pair": "bass"
     },
     {
@@ -254,25 +263,25 @@
     {
       "id": "pot_treble",
       "kind": "pot",
-      "label": "TREBLE",
+      "label": "HIGH",
       "pair": "treble"
     },
     {
       "id": "cv_treble",
       "kind": "cv",
-      "label": "TREBLE CV",
+      "label": "HIGH CV",
       "pair": "treble"
     },
     {
       "id": "pot_noise_gate",
       "kind": "pot",
-      "label": "NG THR",
+      "label": "GATE",
       "pair": "noise_gate"
     },
     {
       "id": "cv_noise_gate",
       "kind": "cv",
-      "label": "NG THR CV",
+      "label": "GATE CV",
       "pair": "noise_gate"
     },
     {
@@ -356,12 +365,6 @@
       "id": "usb",
       "kind": "usb",
       "label": "USB-C"
-    },
-    {
-      "id": "recovery",
-      "kind": "recovery",
-      "label": "REC",
-      "reservation": true
     }
   ],
   "layouts": [
@@ -434,13 +437,6 @@
           "label_x_mm": 18.0,
           "label_size_mm": 1.05,
           "label_rotation_deg": 90
-        },
-        {
-          "id": "recovery",
-          "x_mm": 10.01,
-          "y_mm": 64,
-          "label_y_mm": 68,
-          "label_size_mm": 1.0
         },
         {
           "id": "cv_drive",
@@ -656,13 +652,6 @@
           "label_rotation_deg": 90
         },
         {
-          "id": "recovery",
-          "x_mm": 15.09,
-          "y_mm": 64,
-          "label_y_mm": 68,
-          "label_size_mm": 1.0
-        },
-        {
           "id": "cv_drive",
           "x_mm": 5.5,
           "y_mm": 75.75,
@@ -793,7 +782,7 @@
         "Two-column pot grid + 3 x 5 jack/switch matrix.",
         "Vertical USB-C uses spare upper-grid cell.",
         "Jack rear rows touch: zero clearance at 10.5 mm.",
-        "LED/recovery rear projections need redesign.",
+        "LED rear projections need redesign.",
         "SD omitted from v1 under ADR 0006.",
         "L/R green LEDs are processing indications."
       ],
@@ -810,7 +799,7 @@
     {
       "id": "8hp-compact",
       "hp": 8,
-      "title": "8 HP / compact fallback concept",
+      "title": "8 HP / stereo control-layout concept",
       "placements": [
         {
           "id": "pot_drive",
@@ -821,14 +810,14 @@
         },
         {
           "id": "pot_level",
-          "x_mm": 20.17,
+          "x_mm": 33.34,
           "y_mm": 34,
           "label_y_mm": 27,
           "label_size_mm": 1.45
         },
         {
           "id": "pot_noise_gate",
-          "x_mm": 33.34,
+          "x_mm": 20.17,
           "y_mm": 34,
           "label_y_mm": 27,
           "label_size_mm": 1.45
@@ -857,8 +846,9 @@
         {
           "id": "pot_preset",
           "x_mm": 20.17,
-          "y_mm": 64,
-          "label_y_mm": 57
+          "y_mm": 62.7,
+          "label_y_mm": 56.5,
+          "kind": "encoder"
         },
         {
           "id": "cv_preset",
@@ -868,23 +858,19 @@
           "label_size_mm": 1.15
         },
         {
-          "id": "recovery",
-          "x_mm": 7,
-          "y_mm": 64,
-          "label_y_mm": 67.6,
-          "label_size_mm": 1.05
-        },
-        {
           "id": "display",
-          "x_mm": 12,
+          "x_mm": 20.17,
           "y_mm": 14,
           "label_y_mm": 19.4
         },
         {
           "id": "usb",
-          "x_mm": 32,
-          "y_mm": 14,
-          "label_y_mm": 19.4
+          "x_mm": 7,
+          "y_mm": 64.7,
+          "label_y_mm": 59.1,
+          "rotation_deg": 0,
+          "label_x_mm": 7,
+          "label_size_mm": 1.2
         },
         {
           "id": "cv_drive",
@@ -895,14 +881,14 @@
         },
         {
           "id": "cv_level",
-          "x_mm": 20.17,
+          "x_mm": 33.34,
           "y_mm": 80,
           "label_y_mm": 74.4,
           "label_size_mm": 1.2
         },
         {
           "id": "cv_noise_gate",
-          "x_mm": 33.34,
+          "x_mm": 20.17,
           "y_mm": 80,
           "label_y_mm": 74.4,
           "label_size_mm": 1.2
@@ -972,11 +958,11 @@
         },
         {
           "id": "led_l",
-          "x_mm": 14.67,
+          "x_mm": 15.17,
           "y_mm": 71.8,
           "label_y_mm": 72.14,
           "label_size_mm": 1.1,
-          "label_x_mm": 14.67,
+          "label_x_mm": 15.17,
           "label": "L",
           "label_inside_lens": true
         },
@@ -996,23 +982,24 @@
         },
         {
           "id": "led_r",
-          "x_mm": 25.67,
+          "x_mm": 25.17,
           "y_mm": 71.8,
           "label_y_mm": 72.14,
           "label_size_mm": 1.1,
-          "label_x_mm": 25.67,
+          "label_x_mm": 25.17,
           "label": "R",
           "label_inside_lens": true
         }
       ],
       "jack_row_pitch_mm": 12,
       "notes": [
-        "Three-column pot grid preserves 12 mm washers.",
-        "Matching labels link each pot to its CV jack.",
-        "Central L/R processing LEDs clear rear bodies.",
-        "USB cable routing still needs review.",
-        "Finger/plug overlap is a crowding warning.",
-        "No verified Seed3/PCB stack or final depth."
+        "Top row: INPUT / GATE / OUTPUT.",
+        "EQ row: LOW / MID / HIGH.",
+        "PRESET uses a push encoder.",
+        "USB at (7, 64.7), same as mono.",
+        "Cable projection overhangs left 1 mm.",
+        "USB cable: 4 body conflicts; 1 mm left overhang.",
+        "Access, cable and depth remain unverified."
       ],
       "annotations": [
         {
@@ -1021,6 +1008,18 @@
           "text": "FX",
           "size_mm": 1.2
         }
+      ],
+      "document_notes": [
+        "CURRENT STEREO STUDY / UNVERIFIED",
+        "6 pots + PRESET encoder; 13 signal jacks.",
+        "8.5 mm knobs; 12 mm mounting circles.",
+        "Pot rear tab span: 12.5 x 11.35 mm.",
+        "Encoder rear: 13 x 14 mm illustration.",
+        "Push required; part/shaft/travel unselected.",
+        "Jack nut 8.7 mm; rear 9 x 10.5 mm.",
+        "Display and USB extender unselected.",
+        "No front REC control or SD opening.",
+        "FX L/R: lit=PROCESS, off=dry."
       ]
     }
   ]
