@@ -117,6 +117,45 @@ decision before PCB freeze; no storage part is placed here.
 Encoder A/B/PUSH remain D3/D4/D5, required PRESET presence D26, PRESET CV A6/D21/index 6 and
 front-end ID A7/D22/index 7. No GPIO, net or ADC assignment changes with the visual arrangement.
 
+### Fixed-position encoder study
+
+Both PRESET shaft centers sit 7.0 mm from the modeled right edge. Compare vertical/rear
+through-hole push encoders with a threaded panel bushing. The dimensions below use the
+vendor's terminal and mounting-slot layouts, a provisional 0.30 mm copper ring around drill
+or slot edges and the current rear-body projections. No shaft coordinates were moved.
+
+| Candidate | Shaft / thread length | Detents / pulses per turn | Nominal placement result |
+| --- | --- | --- | --- |
+| Same Sky `ACZ11BR1E-15FD1-20C` or `ACZ11BR1E-20FD1-20C` | 15 or 20 mm D-shaft / 5 mm, M7 × 0.75 | 20 / 20 | Clears both. Rotate the footprint on Mono to put the 7.0 mm switch-pin row toward LOW. About 1.1 mm to the right panel edge, 0.73 mm to Mono LOW and 2.77 mm to Stereo PRESET CV. With the shorter pin row toward the top in Stereo, there is 0.10 mm to the trial J1 area in projection. |
+| Same Sky `ACZ11BR1E-15FD1-12C` | 15 mm D-shaft / 5 mm, M7 × 0.75 | 12 / 12 | Same footprint and clearances. Fewer detents per turn for manual preset browsing. |
+| Same Sky `ACZ09BR2E-15FD1-20C` or `ACZ09BR2E-20FD1-30C15P` | 15 or 20 mm D-shaft / 7 mm, M7 × 0.75 | 20 / 20 or 30 / 15 | Clears both. About 0.95 mm to the right panel edge, 1.33 mm to Mono LOW, 2.62 mm to Stereo PRESET CV and 0.70 mm to the trial Stereo J1 projection. Practical small-quantity supply is unverified. |
+| Elma `E33-VT610-M01T` | Type 01 flatted shaft / 6 mm, M7 × 0.75 | 32 / 16 | Physically plausible with terminals facing inward. About 1.25 mm to the right panel edge, 1.88 mm to Mono LOW and 1.02 mm to Stereo PRESET CV. Requires the keyed panel cutout and 1–1.5 mm PCB per the drawing. General small-quantity supply is unverified. |
+
+Same Sky specifies up to 350 °C for 3 seconds for hand soldering. The three ACZ11 variants
+listed here have US DigiKey quantity-one listings
+([15 mm/20 detents](https://www.digikey.com/en/products/detail/same-sky-formerly-cui-devices/ACZ11BR1E-15FD1-20C/1923362),
+[20 mm/20 detents](https://www.digikey.com/en/products/detail/same-sky-formerly-cui-devices/ACZ11BR1E-20FD1-20C/1923363),
+[15 mm/12 detents](https://www.digikey.com/en/products/detail/same-sky-formerly-cui-devices/ACZ11BR1E-15FD1-12C/1923354),
+checked 2026-11-28). Start the mock-up with the 15 mm/20-detent part and check the available
+knob engagement. The [ACZ11 datasheet](https://www.sameskydevices.com/product/resource/acz11.pdf)
+and [ACZ09 datasheet](https://www.sameskydevices.com/product/resource/acz09.pdf) show nominal
+PCB-to-bushing-shoulder distances of 6.5 and 7.4 mm. The [ACZ09 manufacturer change
+notice](https://www.sameskydevices.com/product/product-resources/pcn-0740976r-01.pdf) lists both ACZ09 versions.
+The [Elma datasheet](https://s3-us-west-2.amazonaws.com/catsy.655/e33_datasheet_e.pdf) specifies
+hand soldering below 300 °C for 3 seconds. Apply UX-28 before adopting a candidate with unverified
+small-quantity supply.
+
+Two hand-solderable controls near the limit are the Taiwan Alpha `RE111F-41B3-15F-20P`
+and CTS `11CEH20F122B`. Their mount tabs span 14 mm nominally and reach the right panel edge.
+The [Alpha outline, page 4](https://www.taydaelectronics.com/datasheets/files/A-6328.pdf#page=4)
+and [CTS outline and solder conditions](https://www.ctscorp.com/Files/DataSheets/Encoders/encoders-11CE-datasheet.pdf)
+show the controlling widths.
+
+The clearances are to the projected panel or adjacent rear-body bounds. #20/#35 still need
+the finished I/O outline and routed edge clearance, tolerances, panel/PCB spacing, nut and
+washer, knob engagement and travel, and solder-tail space beside the actual J1. #24 must check
+one firmware increment per detent with the chosen part and pull-ups.
+
 ## Packing findings and remaining validation
 
 The width convention is `HP × 5.08 - 0.30 mm`, giving illustrative widths **30.18 mm mono** and

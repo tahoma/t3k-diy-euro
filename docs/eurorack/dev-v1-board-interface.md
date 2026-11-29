@@ -23,6 +23,12 @@ Connector contacts, board envelopes and power distribution here are proposed.
 | Mono v1 I/O (ID 0x1) | Fit the 6 HP mono controls and one set of audio, bypass and FX circuits. Give the unused right codec input a quiet, codec-compatible state. Leave its output unloaded and right FX output open, and keep unused right bypass/sense inputs at reviewed defaults. Keep the right contacts assigned to the right path for interchangeability. |
 | Stereo v1 I/O (ID 0x2) | Fit the 8 HP stereo controls with two audio paths, bypass gate/toggle pairs and FX indicators. Implement LEFT/MONO normaling when RIGHT is unpatched. The six parameter settings and PRESET selection are shared. |
 
+For the final Mono and Stereo assemblies, prefer parts soldered directly to a PCB and
+through-hole controls suited to hand assembly. Use panel hardware and standoffs to transfer
+insertion and push loads. Where a cable is needed, prefer a preterminated plug-in assembly.
+See the [front-panel assembly preference](requirements.md#accepted-requirements) and the
+[fixed-position encoder study](front-panel-sketch.md#fixed-position-encoder-study).
+
 The I/O board owns the entire raw-to-conditioned transfer. Rack-level CV, gate and audio never
 reach the Seed3 contacts. Preserve the signed EQ mapping across both the pot and jack source, and
 the six ADC scan indices independently of physical order. The effective bypass pins carry the

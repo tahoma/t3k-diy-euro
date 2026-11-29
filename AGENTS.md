@@ -124,6 +124,10 @@
   and nearby DGND. Their preferred SPI3 roles are MISO/SCLK/MOSI/software-CS respectively; no SPI
   peripheral/device or power is selected. Local test pads or a 4-signal/2-ground DNP header are
   optional if they fit. The four-pad SPI preference/exposure from ADR 0007 remains unchanged.
+- Follow UX-27/UX-28 in [requirements](docs/eurorack/requirements.md) for hobbyist hardware.
+  Verify exact parts can be purchased in small quantities before BOM selection. Favor directly
+  board-mounted connections and hand-solderable through-hole front-panel controls. For final
+  assembly, minimize hand-soldered flying wires and use preterminated plug-in cables where needed.
 - Power must follow the agreed Eurorack electrical interface and measured power budget.
 - Keep the active 6 HP mono and 8 HP stereo targets; 4 HP and stereo 6 HP studies are historical. Use the evolving
   [front-panel sketch](docs/eurorack/front-panel-sketch.md) to discuss layout early and update it as
