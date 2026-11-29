@@ -47,8 +47,9 @@ the lower jack bank.
 
 Below the contiguous six-pot block, use the same zone order in both variants: bypass toggles/gates
 and FX indication, INPUT/GATE/OUTPUT CV, LOW/MID/HIGH CV, then audio at the bottom. Mono retains
-IN/PRESET CV/OUT across that bottom row. Place mono FX at the left like stereo FX L within the
-shared FX/bypass zone. This separation aims to ease finger access near the knobs and patch cables;
+IN/PRESET CV/OUT across that bottom row. Within the shared upper FX/bypass zone, place mono FX to
+the right of BYP GATE on the same row, with its label above. Stereo FX positions remain unchanged.
+This separation aims to ease finger access near the knobs and patch cables;
 component positions and the common upper USB placement remain provisional #20 studies, subject to actual body, hand/plug, cable and processing-board validation.
 This physical order does not reorder the ADC scan, GPIO allocation or firmware enums. Retain the
 original ADC indices 0–5 for INPUT, OUTPUT, BASS, MID, TREBLE and GATE respectively, preserving pedal

@@ -36,8 +36,9 @@ The current sources still implement the original pedal unless an implementation 
 | UX-25 | Pedal labels and panel order | On both active variants, group the PRESET encoder, display and front USB above the six primary pots. Align USB left, PRESET CV center and the encoder right. Mono has INPUT/GATE/OUTPUT down the left and LOW/MID/HIGH down the right; stereo has INPUT/GATE/OUTPUT above LOW/MID/HIGH. Below the pots, order bypass toggles/gates and FX indication, INPUT/GATE/OUTPUT CV, LOW/MID/HIGH CV, then bottom audio. Mono's bottom row is IN, PRESET CV, OUT; stereo PRESET CV stays upper-center. Match pot/CV labels and preserve ADC/pin allocation. Exact positions/orientation and physical access remain #20 validation. |
 | UX-26 | Pedal artwork homage | Use light lettering on a black panel, the original outlined T3K name and regular Arial Narrow control labels from the upstream pedal artwork. Keep native vector sources and rendered lettering consistent without font substitution. Exact print finish, ink/engraving tolerances and readability remain #20 validation. |
 
-Use a matching FX/bypass zone nearest the knobs in both variants, with mono FX at the left like
-stereo FX L. Separating this zone from the two parameter-CV rows and bottom audio aims to ease
+Keep the shared upper FX/bypass zone nearest the knobs in both variants. Mono FX sits to the right
+of BYP GATE on the same row, with its label above; stereo FX positions remain unchanged. Separating
+this zone from the two parameter-CV rows and bottom audio aims to ease
 finger access and reduce cable crowding; a fully patched 1:1 review remains required in #20.
 
 LOW and HIGH are the product/UI aliases of internal BASS and TREBLE. The labels retain the accepted

@@ -59,7 +59,8 @@ INPUT/GATE/OUTPUT above LOW/MID/HIGH.
 
 Below the pots, both variants put bypass toggles/gates and FX indication first, then
 INPUT/GATE/OUTPUT CV, LOW/MID/HIGH CV, and audio at the bottom. Mono's bottom row is IN/PRESET CV/OUT;
-its FX indicator is at the left, matching the stereo FX L zone. This spacing aims to ease finger
+its FX indicator sits to the right of BYP GATE on the same row, with its label above, within the
+shared upper FX/bypass zone. Stereo FX positions remain unchanged. This spacing aims to ease finger
 access around the knobs and patch cables. Positions and access remain provisional pending #20
 checks. LOW/HIGH are UI aliases for internal BASS/TREBLE; visual order preserves the existing
 ADC scan and pin assignments. A common processing board and alternative front ends require full
