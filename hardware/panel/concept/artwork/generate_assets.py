@@ -31,6 +31,7 @@ EXPECTED_LOGO_BOUNDS = (249.492188, 230.140625, 291.117188, 357.691406)
 PRINT_CAP_HEIGHT_MM = 2.02
 PRINT_GLYPH_GAP_MM = 0.30
 PRINT_STROKE_MM = 0.05
+CONDENSED_GLYPH_WIDTH = 0.92
 
 
 def sha256(path: Path) -> str:
@@ -57,21 +58,25 @@ def load_panel_model(path: Path) -> dict:
     return model
 
 
-def active_panel_labels() -> list[str]:
+def active_panel_labels() -> tuple[list[str], set[str]]:
     labels = {'MONO', 'STEREO', '- - -'}
+    condensed = set()
     for filename, layout_id in [('mono-layout.json', '6hp-mono'), ('layout.json', '8hp-compact')]:
         model = load_panel_model(HERE.parent / filename)
         inventory = {item['id']: item for item in model['inventory']}
         layout = next(item for item in model['layouts'] if item['id'] == layout_id)
         for placement in layout['placements']:
-            label = {**inventory[placement['id']], **placement}.get('label')
+            item = {**inventory[placement['id']], **placement}
+            label = item.get('label')
             if label:
                 labels.add(label)
+                if item.get('label_condensed', False):
+                    condensed.add(label)
         labels.update(item['text'] for item in layout.get('annotations', []))
-    return sorted(labels)
+    return sorted(labels), condensed
 
 
-def print_label(text, glyph_set, cmap, glyph_bounds, space_advance, scale):
+def print_label(text, glyph_set, cmap, glyph_bounds, space_advance, scale, x_scale=1.0):
     """Space the actual painted glyph bounds on the panel, in font units."""
     path = SVGPathPen(glyph_set, ntos=lambda value: f'{value:.6f}'.rstrip('0').rstrip('.'))
     stroke = PRINT_STROKE_MM / scale
@@ -84,13 +89,14 @@ def print_label(text, glyph_set, cmap, glyph_bounds, space_advance, scale):
             continue
         left_edge, _, right_edge, _ = glyph_bounds[character]
         left = 0 if right is None else right + boundary_gap + blank_width
-        glyph_set[cmap[ord(character)]].draw(TransformPen(path, (1, 0, 0, 1, left - left_edge, 0)))
-        right = left + right_edge - left_edge
+        transform = (x_scale, 0, 0, 1, left - left_edge * x_scale, 0)
+        glyph_set[cmap[ord(character)]].draw(TransformPen(path, transform))
+        right = left + (right_edge - left_edge) * x_scale
         blank_width = 0
     return {'path': path.getCommands(), 'ink_width': right + stroke if right is not None else 0}
 
 
-def typeset_labels(font_path: Path, labels: list[str]) -> bytes:
+def typeset_labels(font_path: Path, labels: list[str], condensed: set[str]) -> bytes:
     font = TTFont(font_path)
     if font_name(font, 6) != 'ArialNarrow':
         raise ValueError('Expected regular ArialNarrow; no substitute font is accepted.')
@@ -130,6 +136,11 @@ def typeset_labels(font_path: Path, labels: list[str]) -> bytes:
                         'bounds': list(bounds.bounds) if bounds.bounds else None,
                         'print': print_label(text, glyph_set, cmap, glyph_bounds,
                                              space_advance, print_scale)}
+        if text in condensed:
+            output[text]['condensed_print'] = print_label(
+                text, glyph_set, cmap, glyph_bounds, space_advance, print_scale,
+                x_scale=CONDENSED_GLYPH_WIDTH,
+            )
     result = {
         'schema_version': 1,
         'units_per_em': font['head'].unitsPerEm,
@@ -217,9 +228,10 @@ def main() -> None:
                         help='Optional pdftocairo SVG export of the tracked original face PDF.')
     parser.add_argument('--check', action='store_true', help='Compare expected assets without writing.')
     args = parser.parse_args()
+    labels, condensed = active_panel_labels()
     assets = {
-        HERE / 'label-texts.json': (json.dumps(active_panel_labels(), indent=2) + '\n').encode(),
-        HERE / 'arial-narrow-labels.json': typeset_labels(args.font, active_panel_labels()),
+        HERE / 'label-texts.json': (json.dumps(labels, indent=2) + '\n').encode(),
+        HERE / 'arial-narrow-labels.json': typeset_labels(args.font, labels, condensed),
         HERE / 't3k-pedal-wordmark.svg': original_wordmark(args.face_svg),
     }
     for path, data in assets.items():

@@ -11,7 +11,7 @@
     "Green LED lens glyphs identify processing indications; their color is not a simulated runtime state.",
     "No pin allocation, control-count reduction, final display digit count or manufactured panel size is adopted here.",
     "Current 8 HP stereo uses six parameter pots plus one PRESET encoder; 4/6 HP stereo pressure studies retain the earlier PRESET pot. Encoder rear projection 13 x 14 mm is an explicit illustration, not a selected or datasheet-qualified part.",
-    "Front labels use INPUT, GATE, OUTPUT and LOW, MID, HIGH. Stable legacy component IDs and control pair keys are retained; labels do not reassign ADC or nets.",
+    "Active Eurorack labels use IN, GATE, OUT and LOW, MID, HIGH. Stable legacy component IDs and control pair keys are retained; labels do not reassign ADC or nets.",
     "The obsolete REC placeholder is omitted from all current source studies. ADR 0003 permits forced recovery using the Seed buttons after module removal."
   ],
   "layouts": [
@@ -2639,8 +2639,8 @@
         "Original T3K / Arial Narrow on black.",
         "Upper presets; contiguous parameter block.",
         "Jack rows: BYP / CV / EQ CV / audio.",
-        "FX lamps aligned at y=74.8 mm.",
-        "Bottom: IN L/MONO / IN R / OUT L / OUT R.",
+        "FX lamps centered over the bypass pairs at y=73.75 mm.",
+        "Bottom: AIN.L / AIN.R / AOUT.L / AOUT.R.",
         "Body, cable / hand / rack fit unqualified."
       ],
       "optional_inventory": {},
@@ -2661,7 +2661,7 @@
     }
   ],
   "method": "2D envelope intersection; zero-clearance touching is not overlap; no z/depth fit proof.",
-  "model_sha256": "2a07b48c817f5fa26c0ac9f7ff93afed1e93ed69aa93b3e2bc58d7b9d57a5b12",
+  "model_sha256": "2e1dd876c6621d21f282eaabf8ab2915bf603c92c54622e7e41a8e399d83482e",
   "schema_version": 1,
   "units": "mm"
 }

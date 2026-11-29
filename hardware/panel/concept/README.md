@@ -16,23 +16,24 @@ files retain the assumptions and calculated warnings.
 
 | Variant | Parameter controls | Preset section | Panel envelope |
 | --- | --- | --- | --- |
-| 6 HP mono | Contiguous three-row block: INPUT/GATE/OUTPUT left, LOW/MID/HIGH right. | Display/encoder/USB above; PRESET CV stays lower, in the center. | 30.18 x 128.5 mm, illustrative. |
-| 8 HP stereo | INPUT/GATE/OUTPUT row, then LOW/MID/HIGH. | Display/encoder/USB/centered PRESET CV above the pots. | 40.34 x 128.5 mm, illustrative. |
+| 6 HP mono | Contiguous three-row block: IN/GATE/OUT left, LOW/MID/HIGH right. | Display/encoder/USB above; PRESET CV stays lower, in the center. | 30.18 x 128.5 mm, illustrative. |
+| 8 HP stereo | IN/GATE/OUT row, then LOW/MID/HIGH. | Display/encoder/USB/centered PRESET CV above the pots. | 40.34 x 128.5 mm, illustrative. |
 
 Both USB centers are **(7, 25.9) mm, unrotated**, measured from the panel's top-left corner. Mono
 encoder is (23.18,25.9); stereo is (33.34,25). Mono PRESET CV remains in the lower bank at
-(15.09,117.1), with **IN / PRESET CV / OUT** across that row. Stereo PRESET CV is (20.17,25.9).
+(15.09,117.1), with **AIN / PRESET.CV / AOUT** across that row. Stereo PRESET CV is (20.17,25.9).
 The shared top interface is a processing-board study; Seed3 alignment, cable routing and the
 complete board sandwich remain #20 work.
 
-Mono parameter rows are y=40.2 / 53.6 / 67.0 mm (13.4 mm pitch); stereo rows are y=43.0 / 62.6 mm
-(19.6 mm pitch). Both lower fields now read BYP / INPUT-GATE-OUTPUT CV / LOW-MID-HIGH CV / audio at
-y=83 / 94.6 / 105.85 / 117.1 mm. The mono bottom row remains IN/PRESET CV/OUT; stereo audio is
-IN L/MONO/IN R/OUT L/OUT R. The 11.25 mm minimum row pitch keeps the assumed bodies in bounds.
-Mono FX sits to the right of BYP GATE at (24.68, 83) mm. Stereo FX L and FX R sit above their
-respective bypass toggles at y=74.8 mm.
-The ordering is intended to clear patch cables from the knobs; physical ergonomics remain open.
-Envelopes and signal identities are unchanged.
+Mono parameter rows are y=40.56 / 55.23 / 69.90 mm (14.67 mm pitch). Stereo rows are
+y=43.0 / 62.6 mm (19.6 mm pitch). The lower rows carry bypass, IN/GATE/OUT CV, LOW/MID/HIGH CV,
+and audio at y=83 / 94.6 / 105.85 / 117.1 mm. Mono reads AIN, PRESET.CV, AOUT on the bottom row.
+Stereo reads AIN.L, AIN.R, AOUT.L, AOUT.R. Printed squares mark audio jacks and regular
+octagons mark bypass gate jacks. The inner sides touch the 7.8 mm trial nuts at their midpoints.
+
+Mono places the BYP legend over the switch-and-gate pair and FX to its right at (24.68, 83) mm.
+Stereo places BYP.L and BYP.R above their pairs, with the labeled FX LEDs centered above them
+at y=73.75 mm. Check access with patch cables under #20.
 
 The larger T3K mark remains upper right with MONO/STEREO beneath it. Display centers stay at
 (11.5,11.25) mm with PRESET above the screen. The display's rear envelope has only 0.25 mm clearance
@@ -57,9 +58,9 @@ the Python standard library; changing the outlined legend assets uses the separa
 Historical layouts retain their earlier metal/text style. Physical hardware colors remain illustrations.
 
 Stereo parameter pots move down 2.8 mm as a block, preserving 19.6 mm row pitch. The assumed USB
-rear-to-INPUT rear gap grows from 0.625 to 3.425 mm; EQ-to-FX-LED rear clearance is 5.025 mm after the status-row move.
-Preset controls, USB and display stay fixed. The lower-section changes above move the jacks and
-FX LEDs; selected-part and patched-hand access remain #20 work.
+rear-to-INPUT rear gap grows from 0.625 to 3.425 mm. The current FX LED row has at least
+3.975 mm of rear clearance to the EQ pots and 1.75 mm to the bypass gate jack bodies.
+Selected-part and patched-hand access remain #20 work.
 
 ## Component assumptions and fit limits
 
@@ -69,7 +70,7 @@ not a selected encoder or a datasheet-qualified footprint. Actual tabs, pads, sh
 knob attachment, required push travel/force and board support remain #20 work.
 
 Other controls keep their inherited envelopes: 8.5 mm pot knobs, 12 mm washers and conservative
-12.5 x 11.35 mm rear tab-span boxes; jack nuts are an assumed 8.7 mm and rear bodies 9 x 10.5 mm,
+12.5 x 11.35 mm rear tab-span boxes; for packing, jack nuts are an assumed 8.7 mm and rear bodies 9 x 10.5 mm,
 6 mm above / 4.5 mm below the axis. Nothing is shrunk to manufacture a passing result.
 
 | Current study | Front overlaps / outside | Mounting overlaps / outside | Rear overlaps / outside | Hand/plug overlaps / outside | USB cable-to-body conflicts / outside |
@@ -83,8 +84,9 @@ There are no current rear-body pairs at 0.5 mm or less, but edge clearance is li
 encoder rear projection is only 0.5 mm from the right edge, and both USB rear projections are
 1 mm from the left edge. Panel edge is not a validated PCB edge or carrier clearance.
 
-The 6 HP parameter rows retain 13.4 mm pitch, leaving 1.4 mm between 12 mm washers for labels.
-The mono rear USB-to-first-pot gap is 0.625 mm. The first bypass-toggle to CV gap is 0.6 mm. Bottom audio rear bodies clear the illustrative lower rail band by 0.9 mm.
+The 6 HP parameter rows use 14.67 mm pitch. Each horizontal legend is centered over its
+shaft. The bypass and FX legends share the y=78.30 mm baseline.
+The Mono rear USB-to-first-pot gap is 0.985 mm. The first bypass-toggle to CV gap is 0.6 mm. Bottom audio rear bodies clear the illustrative lower rail band by 0.9 mm.
 Print at 1:1 and check actual parts, lettering and patched access before accepting the assembly.
 The rearranged, tighter jack rows trade space near the knobs for crowding lower down; access
 projections remain warnings, not a claim of validated ergonomics.

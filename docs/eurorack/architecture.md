@@ -34,23 +34,21 @@ live CV preset selection remains the separate transaction path below.
 
 ## Panel labels and signal identity
 
-Use the pedal's primary parameter labels/order: **INPUT, GATE, OUTPUT** and **LOW, MID, HIGH**.
-GATE is noise-gate threshold, distinct from BYP gate inputs. LOW/HIGH are UI aliases for internal
-BASS/TREBLE, with the accepted transfer functions unchanged. Both variants align USB left,
-PRESET CV center and the encoder right; this is column alignment, with mono PRESET CV retained in
-the lower jack bank.
+The Eurorack legends follow the pedal's control order with **IN, GATE, OUT** and **LOW, MID, HIGH**.
+GATE controls the noise-gate threshold. LOW and HIGH map to the internal BASS and TREBLE
+parameters. Both variants align USB left, PRESET CV center, and the encoder right. Mono retains
+PRESET.CV in the lower jack bank.
 
 | Active sketch | Control arrangement |
 | --- | --- |
-| 6 HP mono | PRESET encoder/display and front USB above a three-row primary block: INPUT/GATE/OUTPUT down the left, LOW/MID/HIGH down the right. Keep the lower-half jack grid, with IN, PRESET CV, OUT left to right across its lower row. |
-| 8 HP stereo | PRESET encoder/display and front USB above the primary rows: INPUT, GATE, OUTPUT, then LOW, MID, HIGH. PRESET CV joins the upper section's center column. |
+| 6 HP mono | PRESET encoder, display, and USB above IN/GATE/OUT down the left and LOW/MID/HIGH down the right. AIN, PRESET.CV, and AOUT across the bottom. |
+| 8 HP stereo | PRESET encoder, display, and USB above IN/GATE/OUT, then LOW/MID/HIGH. PRESET.CV in the upper center. AIN.L, AIN.R, AOUT.L, and AOUT.R across the bottom. |
 
-Below the contiguous six-pot block, use the same zone order in both variants: bypass toggles/gates
-and FX indication, INPUT/GATE/OUTPUT CV, LOW/MID/HIGH CV, then audio at the bottom. Mono retains
-IN/PRESET CV/OUT across that bottom row. Within the shared upper FX/bypass zone, place mono FX to
-the right of BYP GATE on the same row, with its label above. Stereo FX positions remain unchanged.
-This separation aims to ease finger access near the knobs and patch cables;
-component positions and the common upper USB placement remain provisional #20 studies, subject to actual body, hand/plug, cable and processing-board validation.
+Below the pots, both variants put bypass and FX first, followed by parameter CV, EQ CV, and audio.
+Mono labels the switch-and-gate pair BYP and puts FX to its right. Stereo labels the pairs BYP.L
+and BYP.R, with each FX indicator centered above its pair. Octagons mark bypass gate jacks.
+#20 verifies the components, access, cable routing, and processing-board fit.
+
 This physical order does not reorder the ADC scan, GPIO allocation or firmware enums. Retain the
 original ADC indices 0–5 for INPUT, OUTPUT, BASS, MID, TREBLE and GATE respectively, preserving pedal
 pin overlap; PRESET CV remains index 6 and front-end ID index 7. The board adapter associates each

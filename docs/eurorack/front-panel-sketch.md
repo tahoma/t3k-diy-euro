@@ -21,24 +21,22 @@ stereo PRESET CV joins this upper section; mono PRESET CV remains in the lower j
 Use the [front-panel printing requirements](panel-print-requirements.md) to check finished
 ink geometry before exporting the artwork for fabrication.
 
-## Accepted labels and control positions
+## Panel labels and control positions
 
-Use the pedal's six primary labels and order: **INPUT, GATE, OUTPUT / LOW, MID, HIGH**.
-GATE means noise-gate threshold, distinct from BYP gate inputs. Keep the six pots together.
+Use **IN, GATE, OUT / LOW, MID, HIGH** in the pedal's control order. `GATE` and `GATE.CV` control
+the noise-gate threshold.
 
 | Active variant | Parameter arrangement | Preset section |
 | --- | --- | --- |
-| 6 HP mono | Three aligned rows: INPUT/GATE/OUTPUT down the left, LOW/MID/HIGH down the right. | Display/encoder/USB above the pots; PRESET CV centered in the lower bank. |
-| 8 HP stereo | First parameter row INPUT/GATE/OUTPUT, then LOW/MID/HIGH. | Display, encoder, USB and centered PRESET CV above the pots. |
+| 6 HP mono | IN/GATE/OUT down the left, LOW/MID/HIGH down the right. | Display, encoder, and USB above the pots. PRESET.CV centered in the lower bank. |
+| 8 HP stereo | IN/GATE/OUT above LOW/MID/HIGH. | Display, encoder, USB, and centered PRESET.CV above the pots. |
 
-Both parameter-CV banks follow INPUT CV / GATE CV / OUTPUT CV, then LOW CV / MID CV / HIGH CV.
-Mono abbreviates the first and last legends on the first row to IN CV and OUT CV. Its
-full knob names are staggered vertically between the two columns to clear the washers.
-The lower section starts with bypass controls and FX status, then the parameter-CV rows.
-The bottom mono audio/preset row is **IN, PRESET CV, OUT**
-from left to right, so PRESET CV is centered in both variants while remaining low on mono.
-Stereo keeps its separate IN L/MONO, IN R, OUT L, OUT R row and L/R FX identity. The
-bypass gate jacks read GATE L and GATE R beside BYP L and BYP R.
+Both parameter-CV banks read `IN.CV`, `GATE.CV`, `OUT.CV`, then `LOW.CV`, `MID.CV`, `HIGH.CV`.
+The current bypass study labels the Mono switch-and-gate pair `BYP` and the Stereo pairs
+`BYP.L` and `BYP.R`. Octagonal outlines identify the gate jacks. Square outlines mark the audio jacks, whose
+labels begin with `A` for audio. Mono reads `AIN`, `PRESET.CV`, `AOUT` across its bottom row.
+Stereo reads `AIN.L`, `AIN.R`, `AOUT.L`, `AOUT.R`. `AIN.L` feeds both processing channels
+when `AIN.R` is unpatched.
 
 The current provisional centers, measured from each panel's upper-left corner, are:
 
@@ -47,26 +45,27 @@ The current provisional centers, measured from each panel's upper-left corner, a
 | USB-C | (7, 25.9) mm, unrotated | (7, 25.9) mm, unrotated |
 | PRESET encoder | (23.18, 25.9) mm | (33.34, 25) mm |
 | PRESET CV | (15.09, 117.1) mm | (20.17, 25.9) mm |
-| Parameter row centers | y=40.2 / 53.6 / 67.0 mm | y=43.0 / 62.6 mm |
+| Parameter row centers | y=40.56 / 55.23 / 69.90 mm | y=43.0 / 62.6 mm |
 
 Stereo retains 19.6 mm vertical parameter-row spacing, with the block moved down 2.8 mm to
 separate it from the preset region. Its USB-to-first-pot rear gap is now 3.425 mm under the
-assumed envelopes. Mono retains its 13.4 mm parameter-pot pitch.
+assumed envelopes. Mono uses 14.67 mm parameter-pot pitch to fit the labels above the
+12 mm washers. The Mono BYP and FX legends share a baseline at y=78.30 mm.
 
 Both lower sections use the same row heights:
 
 | Row, top to bottom | Center y | Arrangement |
 | --- | --- | --- |
-| Bypass | 83.0 mm | Maintained toggles and gate inputs. Mono FX sits to the right of BYP GATE. |
-| INPUT/GATE/OUTPUT CV | 94.6 mm | Three matching parameter CV jacks. |
+| Bypass | 83.0 mm | Maintained toggles and gate inputs. Mono FX sits to the right of its bypass pair. |
+| IN / GATE / OUT CV | 94.6 mm | Three matching parameter CV jacks. |
 | LOW/MID/HIGH CV | 105.85 mm | Three matching EQ CV jacks. |
-| Audio | 117.1 mm | Mono IN/PRESET CV/OUT; stereo IN L/MONO/IN R/OUT L/OUT R. |
+| Audio | 117.1 mm | Mono AIN, PRESET.CV, AOUT. Stereo AIN.L, AIN.R, AOUT.L, AOUT.R. |
 
 Mono FX is at (24.68, 83) mm, with its legend above the lens. This uses the open position in
 the bypass row and gives the mono front PCB more room between the LED and the parameter pots.
-Stereo FX L and FX R are at
-(5.15, 74.8) and (25.15, 74.8) mm above their respective bypass toggles, with legends beside
-the lenses. The order puts the less-used
+Stereo FX.L and FX.R are at (10.15, 73.75) and (30.15, 73.75) mm. Each lens is centered
+over its bypass switch and gate jack pair, with its label centered above it. The four Stereo
+audio legends share a baseline. AOUT.R sits 0.15 mm inboard for the print margin. The order puts the less-used
 bypass gates nearest the knobs and audio cables at the bottom, with intended finger relief to
 verify in #20. The minimum jack-row pitch is 11.25 mm. These are packaging-study coordinates,
 not a qualified Seed3 alignment or manufacturing release.
@@ -199,7 +198,8 @@ rear bodies in stereo. The top USB/encoder grouping is intended to simplify a sh
 board and sandwich, but #20 still needs actual connector alignment, a board opening/notch if
 required, cable routing, mating access and the full Seed/header stack.
 
-The modeled mono USB-to-first-pot rear gap is 0.625 mm.
+The modeled Mono USB-to-first-pot rear gap is 0.985 mm. The bottom pair of pots has
+1.425 mm of projected rear clearance from BYP GATE.
 The upper bypass-toggle-to-CV gap is 0.6 mm; the bottom audio rear bodies clear the illustrative
 lower rail band by only 0.9 mm. The rearrangement improves intended access around the knobs but
 keeps a dense patch field, as the hand/plug warnings above show.
