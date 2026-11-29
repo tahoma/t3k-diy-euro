@@ -3,7 +3,7 @@
 Initial sketch: [#44](https://github.com/tahoma/t3k-diy-euro/issues/44).
 Current layout and mechanical integration: [#20](https://github.com/tahoma/t3k-diy-euro/issues/20).
 
-The active variants are **6 HP t3k / mono** and **8 HP t3k / stereo**, shown below at the same
+The active variants are **T3K (6 HP Mono)** and **ST3K (8 HP Stereo)**, shown below at the same
 physical scale. These are evolving spatial references. Actual parts, the common processing-board
 envelope, board stack and patched ergonomics remain subject to #20 validation; the drawings are
 not fabrication-ready layouts.
@@ -11,9 +11,9 @@ not fabrication-ready layouts.
 The [faceplate-to-I/O Z check](front-panel-z-stackup.md) tracks the shared mechanical datum,
 seating heights and hardware clearance for all front components.
 
-![Current 6 HP mono and 8 HP stereo front panels](../../hardware/panel/concept/current-layouts.png)
+![Current T3K Mono and ST3K Stereo front panels](../../hardware/panel/concept/current-layouts.png)
 
-The active header uses a larger **T3K** mark at the upper right, with MONO/STEREO beneath it.
+The solid **T3K** and **ST3K** wordmarks sit at the upper right of their panels.
 The preset display sits at the upper left at (10.5, 12.65) mm on both variants, with PRESET above it.
 The encoder and front USB now sit above the six parameter pots, grouped with the display. The
 stereo PRESET CV joins this upper section; mono PRESET CV remains in the lower jack bank.
@@ -88,14 +88,15 @@ nets. Stable legacy sketch IDs such as `pot_drive` are source identifiers, not p
 
 The active panels use light lettering on a black field, following the
 [original pedal presentation](https://www.tone3000.com/blog/tone3000-daisy-diy-pedal-kit).
-The T3K name uses the pedal's solid letter faces at 16.5 mm wide. Small flats finish the
+T3K uses the pedal's solid letter faces at 16.5 mm wide. ST3K adds an S that joins
+the T at its upper terminal, for an overall width of 20.45 mm. Small flats finish the
 K tips, a compact angled gap separates the 3 and K, and the lower opening of the 3 stays
 enclosed. The six original knob labels use **Arial Narrow regular**, as
 confirmed by the embedded font objects in [face-artwork.pdf](../../hardware/enclosure/face-artwork.pdf).
 Other panel legends use that same face; the LCD placeholder remains a separate display graphic.
 
 [Native artwork assets and provenance](../../hardware/panel/concept/artwork/README.md) include
-literal-label outlines, the original wordmark, the outlined study, and the solid print artwork.
+literal-label outlines, the original wordmark, the outlined study, and both solid wordmarks.
 Generated panels embed the vector paths and open without the font installed. Component colors
 illustrate placement and appearance. The inventory and behavior contract define the actual controls.
 

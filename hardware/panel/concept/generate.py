@@ -196,9 +196,9 @@ def panel_text(layout, x, y, value, size=1.5, anchor='middle', extra='', *, cond
             '</g></g>')
 
 
-@lru_cache(maxsize=1)
-def wordmark_artwork():
-    root = ET.parse(HERE / 'artwork' / 't3k-panel-wordmark.svg').getroot()
+@lru_cache(maxsize=2)
+def wordmark_artwork(artwork_file):
+    root = ET.parse(HERE / 'artwork' / artwork_file).getroot()
     viewbox = root.attrib['viewBox']
     _, _, width, height = map(float, viewbox.split())
     for element in root.iter():
@@ -212,12 +212,16 @@ def wordmark_artwork():
     return viewbox, width, height, inner
 
 
-def panel_wordmark(right_x, bottom_y, width):
-    viewbox, source_width, source_height, inner = wordmark_artwork()
+def panel_wordmark(right_x, mark):
+    artwork_file = mark.get('wordmark_svg', 't3k-panel-wordmark.svg')
+    viewbox, source_width, source_height, inner = wordmark_artwork(artwork_file)
+    name = html.escape(mark['name'], quote=True)
+    width = mark['wordmark_width_mm']
     height = width * source_height / source_width
-    return (f'<svg class="pedal-wordmark" aria-label="T3K" x="{right_x-width:.3f}" '
-            f'y="{bottom_y-height:.3f}" width="{width:.3f}" height="{height:.3f}" '
-            f'viewBox="{viewbox}"><title>T3K</title>{inner}</svg>')
+    top_y = mark['name_y_mm'] - height
+    return (f'<svg class="pedal-wordmark" aria-label="{name}" x="{right_x-width:.3f}" '
+            f'y="{top_y:.3f}" width="{width:.3f}" height="{height:.3f}" '
+            f'viewBox="{viewbox}"><title>{name}</title>{inner}</svg>')
 
 
 def panel_svg(model, layout, diag, x=0, y=0):
@@ -239,12 +243,13 @@ def panel_svg(model, layout, diag, x=0, y=0):
         mx = width - mark['right_inset_mm']
         out.append('<g class="panel-mark">')
         if pedal:
-            out.append(panel_wordmark(mx, mark['name_y_mm'], mark['wordmark_width_mm']))
+            out.append(panel_wordmark(mx, mark))
         else:
             out.append(text(mx, mark['name_y_mm'], mark['name'], mark['name_size_mm'],
                             'end', 'font-weight="700" letter-spacing="0.2"'))
-        out.append(panel_text(layout, mx, mark['variant_y_mm'], mark['variant'], mark['variant_size_mm'],
-                              'end', 'font-weight="650" letter-spacing="0.2"'))
+        if 'variant' in mark:
+            out.append(panel_text(layout, mx, mark['variant_y_mm'], mark['variant'], mark['variant_size_mm'],
+                                  'end', 'font-weight="650" letter-spacing="0.2"'))
         out.append('</g>')
     else:
         out.append(text(width / 2, 7.7, model.get('panel_legend', 'T3K  /  STEREO'), 1.65,
@@ -386,16 +391,17 @@ def document(model, layout, diag):
 
 def current_layouts_overview(stereo_model, mono_model):
     """Use the canonical panel geometry at the same physical scale, without diagnostic columns."""
-    pairs = [(mono_model, '6hp-mono', 7, '6 HP / mono'),
-             (stereo_model, '8hp-compact', 46, '8 HP / stereo')]
+    pairs = [(mono_model, '6hp-mono', 7, '6 HP Mono'),
+             (stereo_model, '8hp-compact', 46, '8 HP Stereo')]
     out = ['<svg xmlns="http://www.w3.org/2000/svg" width="95mm" height="148mm" viewBox="0 0 95 148">',
-           '<title>Current T3K mono and stereo front-panel studies</title>',
+           '<title>Current T3K and ST3K front-panel studies</title>',
            '<desc>Same-scale current layouts with a provisional PRESET encoder; not fabrication artwork or verified fit.</desc>',
            SVG_DEFS, SVG_STYLE, '<rect width="95" height="148" fill="#f6f8fa"/>']
     for model, layout_id, x, title in pairs:
         layout = next(item for item in model['layouts'] if item['id'] == layout_id)
         diag = diagnostic(model, layout)
-        out.append(text(x + diag['panel_width_mm'] / 2, 7, title, 2.5, extra='font-weight="700"'))
+        name = layout['panel_mark']['name']
+        out.append(text(x + diag['panel_width_mm'] / 2, 7, f'{name} · {title}', 2.5, extra='font-weight="700"'))
         out.append(panel_svg(model, layout, diag, x=x, y=13))
     out.append(text(47.5, 146, 'Encoder rear 13 x 14 mm assumed; parts, depth and fit unverified.', 1.6))
     out.append('</svg>')

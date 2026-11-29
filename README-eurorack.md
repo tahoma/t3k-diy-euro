@@ -1,4 +1,4 @@
-# T3K Eurorack
+# T3K and ST3K Eurorack
 
 A Seed3-based Eurorack adaptation of the TONE3000 IR/NAM pedal, developed in
 [tahoma/t3k-diy-euro](https://github.com/tahoma/t3k-diy-euro).
@@ -47,7 +47,7 @@ The main interface goals are:
 The active panel art uses light lettering on a black field, the pedal's solid T3K letter faces,
 and Arial Narrow labels. See the [artwork reference](docs/eurorack/front-panel-sketch.md#pedal-artwork-reference).
 
-The compact studies include **6 HP mono** and **8 HP stereo** concepts. Panel width, selected parts,
+The compact studies show **T3K (6 HP Mono)** and **ST3K (8 HP Stereo)**. Panel width, selected parts,
 board stack, connector clearances and ergonomics are provisional; mono-first release order is not
 an accepted schedule. See the [working front-panel sketch](docs/eurorack/front-panel-sketch.md).
 Both active sketches group the PRESET encoder, display, and front USB above the six primary pots.

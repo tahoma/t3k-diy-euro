@@ -22,12 +22,15 @@ manual does not give numeric line/gap limits. If the compact design needs a smal
 feature, get the chosen printer's limit and inspect a printed sample of that feature.
 [Front Panel Express manual](https://www.frontpanelexpress.com/downloads/manuals/FPE/Print-Files.pdf)
 
-Both active panels use the [16.5 mm solid pedal-face wordmark](../../hardware/panel/concept/artwork/t3k-panel-wordmark.svg).
-Its three enclosed cutouts retain connected 0.30 mm clearance. The narrowest ink web around
-them is 0.342 mm, the 3/K gap is 0.329 mm at its flat tip, and the two K tip flats measure
-0.249 and 0.264 mm. The mark sits 1.10 mm from the top edge and 1.50 mm from the right
-edge on both panels. Verify the artwork at 1:1 and review the printed proof under #20.
-[Original, outlined study, and solid wordmark](../../hardware/panel/concept/artwork/t3k-wordmark-comparison.png)
+The Mono [T3K](../../hardware/panel/concept/artwork/t3k-panel-wordmark.svg) mark is 16.5 mm wide.
+The Stereo [ST3K](../../hardware/panel/concept/artwork/st3k-panel-wordmark.svg) mark is 20.45 mm
+wide and keeps a connected ink path through the S/T join under a 0.25 mm diameter probe.
+The three enclosed cutouts in each mark pass a 0.30 mm clearance check. The narrowest
+ink web around these cutouts is 0.342 mm, the 3/K gap is 0.329 mm at its flat tip,
+and the K tip flats measure 0.249 and 0.264 mm. Both marks sit 1.10 mm from the top
+and 1.50 mm from the right. Check the artwork at 1:1 and inspect the sharp S/T corner
+on the printed proof under #20.
+[Original, outlined study, and solid wordmarks](../../hardware/panel/concept/artwork/t3k-wordmark-comparison.png)
 
 ## Current artwork check
 

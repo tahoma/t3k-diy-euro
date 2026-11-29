@@ -2,7 +2,7 @@
 
 Editable millimetre-scale studies for [#20](https://github.com/tahoma/t3k-diy-euro/issues/20),
 following the initial [#44](https://github.com/tahoma/t3k-diy-euro/issues/44) sketch. Current variants
-are **6 HP mono** and **8 HP stereo**, each with six parameter pots and one PRESET encoder.
+are **T3K (6 HP Mono)** and **ST3K (8 HP Stereo)**, each with six parameter pots and one PRESET encoder.
 These are packing illustrations, not drill templates, selected parts or a manufactured fit claim.
 
 ## Current layouts
@@ -35,7 +35,7 @@ Mono places the BYP legend over the switch-and-gate pair and FX to its right at 
 Stereo places BYP.L and BYP.R above their pairs, with the labeled FX LEDs centered above them
 at y=73.75 mm. Check access with patch cables under #20.
 
-The solid T3K mark sits at the upper right with MONO/STEREO beneath it. Both display centers
+The solid T3K and ST3K marks sit at the upper right of their panels. Both display centers
 sit at (10.5, 12.65) mm with PRESET above the screen. The display's rear envelope clears the
 illustrative upper rail band by 1.65 mm. Verify the mounting tolerance in #20. Legacy component IDs
 such as `pot_drive` preserve the inherited ADC and net names.
@@ -50,8 +50,8 @@ jacks, two bypass toggles, two FX LEDs, one display and front USB.
 define the common target for cap height, ink width and spacing.
 
 Active layouts set `artwork_style: "pedal"`: black panel, light regular Arial Narrow label outlines
-and the solid T3K letter faces derived from the original pedal artwork. The mark uses
-`wordmark_width_mm` under `panel_mark`, with a 16.5 mm width on both active panels.
+and solid wordmarks derived from the original pedal artwork. The model sets
+`wordmark_width_mm` to 16.5 mm for T3K and 20.45 mm for ST3K.
 [Artwork sources and regeneration](artwork/README.md) record
 the upstream PDF/AI and font evidence. Generated SVGs embed paths, with literal labels retained in
 `aria-label`/`title`, avoiding runtime font substitution. Normal panel regeneration still uses only
@@ -158,10 +158,10 @@ front/mounting/rear/access/cable projections, `inventory` owns stable IDs and al
 owns positions, text and notes. Placement coordinates are centers. `rotation_deg` rotates the
 footprint and its offsets by quarter turns; label coordinates affect artwork only.
 
-An optional layout-level `panel_mark` defines the active two-line product mark: name/variant text,
-right inset, baseline positions and type sizes in millimetres. Layouts without it keep the earlier
-centered `panel_legend`. Text styling is artwork and is not included in body-overlap diagnostics;
-review the rendered glyphs and print at 1:1 for real label/fastener clearance.
+The active layouts use a `panel_mark` with the product name, wordmark SVG filename, width,
+right inset and bottom position in millimetres. Historical layouts use a centered
+`panel_legend`. Review the artwork at 1:1 to check label and fastener clearance separately
+from the body-overlap diagnostics.
 
 Per-placement fields override inventory fields. The current `pot_preset` placements override its
 historical `kind: "pot"` with `kind: "encoder"`; the pressure studies retain their historical pot.

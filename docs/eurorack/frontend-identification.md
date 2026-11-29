@@ -33,7 +33,7 @@ For code `n` from 0 to 15:
 The following table is generated from [resource-allocation.json](resource-allocation.json).
 Code `0x0` is **Dev v1**, the initial development-board identity for the modules. Its channel count
 and sensing capabilities remain to be defined; assigning its identity does not qualify an operational
-profile or enable MIDI. Codes `0x1` and `0x2` identify **mono v1** and **stereo v1**, respectively.
+profile or enable MIDI. Codes `0x1` and `0x2` identify **mono v1 (T3K)** and **stereo v1 (ST3K)**, respectively.
 Both module profiles now **require PRESET CV insertion detection** for the accepted push-encoder
 selector. This is a design requirement, not a claim that detection is implemented or qualified.
 The eight other parameter/bypass presence flags stay reserved for future MIDI and are ignored by v1.

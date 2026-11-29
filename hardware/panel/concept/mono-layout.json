@@ -231,7 +231,7 @@
     {
       "id": "6hp-mono",
       "hp": 6,
-      "title": "6 HP / mono control-layout concept",
+      "title": "T3K · 6 HP Mono control-layout concept",
       "placements": [
         {
           "id": "pot_drive",
@@ -452,12 +452,10 @@
       ],
       "panel_mark": {
         "name": "T3K",
-        "variant": "MONO",
         "right_inset_mm": 1.5,
         "name_y_mm": 5.08449,
         "name_size_mm": 3.8,
-        "variant_y_mm": 9.2,
-        "variant_size_mm": 1.55,
+        "wordmark_svg": "t3k-panel-wordmark.svg",
         "wordmark_width_mm": 16.5
       },
       "artwork_style": "pedal"
