@@ -73,6 +73,25 @@ qualified before its timing results can support the final Seed3 processing decis
   representative hardware is available. Forced recovery may use the Seed's BOOT/RESET controls
   after module removal; see [ADR 0003](decisions/0003-front-usb-updates-and-service-recovery.md).
 
+## Daisy Pod push-encoder reference
+
+The [current Pod product](https://daisy.audio/products/pod) lists an installed Seed3. On the
+[published Rev5 carrier schematic, sheet 2](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/pod/ES_Daisy_Pod_Rev5.pdf#page=2),
+the PEC11 encoder's A/B contacts and momentary push each close to ground. The schematic shows
+no external pull-ups or RC filters on those three lines. That drawing identifies the earlier
+Seed Rev4 module, so match the carrier revision if using a physical Pod for comparisons.
+
+The pinned libDaisy [Pod BSP](https://github.com/daisyaudio/libDaisy/blob/08087203debc646d3710ec8caa35bac6cf20ab5e/src/daisy_pod.cpp#L15-L17)
+maps A/B/push to D26/D25/D13. The [encoder](https://github.com/daisyaudio/libDaisy/blob/08087203debc646d3710ec8caa35bac6cf20ab5e/src/hid/encoder.cpp)
+and [switch](https://github.com/daisyaudio/libDaisy/blob/08087203debc646d3710ec8caa35bac6cf20ab5e/src/hid/switch.cpp)
+drivers enable MCU pull-ups and handle contact sampling in firmware.
+
+Use the contact-to-ground circuit as a candidate for our PRESET input on D3/D4/D5. Check pull-up
+strength and reset behavior over the actual interconnect, plus contact bounce, one count per detent
+and CW/CCW direction with the chosen encoder. Part fit and implementation remain with
+[#20](https://github.com/tahoma/t3k-diy-euro/issues/20) and [#24](https://github.com/tahoma/t3k-diy-euro/issues/24).
+See [Daisy's Pod documentation and design assets](https://docs.daisy.audio/product/Daisy-Pod/?embed=1).
+
 ## References
 
 - [Original Seed documentation](https://docs.daisy.audio/hardware/Seed/) and
