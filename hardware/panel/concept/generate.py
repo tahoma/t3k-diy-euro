@@ -170,7 +170,19 @@ def panel_svg(model, layout, diag, x=0, y=0):
            '<g class="mounting-reference" fill="#d3dbe1" stroke="#7d8b96" stroke-width="0.18">']
     for my in (3, height - 3):
         out.append(f'<rect x="4.8" y="{my-1.5}" width="5.4" height="3" rx="1.5"/>')
-    out += ['</g>', text(width / 2, 7.7, model.get('panel_legend', 'T3K  /  STEREO'), 1.65, extra='font-weight="700" letter-spacing="0.25"')]
+    out.append('</g>')
+    mark = layout.get('panel_mark')
+    if mark:
+        mx = width - mark['right_inset_mm']
+        out.append('<g class="panel-mark">')
+        out.append(text(mx, mark['name_y_mm'], mark['name'], mark['name_size_mm'],
+                        'end', 'font-weight="700" letter-spacing="0.2"'))
+        out.append(text(mx, mark['variant_y_mm'], mark['variant'], mark['variant_size_mm'],
+                        'end', 'font-weight="650" letter-spacing="0.2"'))
+        out.append('</g>')
+    else:
+        out.append(text(width / 2, 7.7, model.get('panel_legend', 'T3K  /  STEREO'), 1.65,
+                        extra='font-weight="700" letter-spacing="0.25"'))
     for layer, cls in LAYERS.items():
         display = ' style="display:none"' if layer in ("rear", "access", "cable") else ""
         out.append(f'<g class="{cls}"{display}>')

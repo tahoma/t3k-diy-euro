@@ -2620,6 +2620,7 @@
       "manufacturing_fit_verified": false,
       "minimum_jack_row_pitch_mm": 12,
       "notes": [
+        "Upper-right name; display label above screen.",
         "Top row: INPUT / GATE / OUTPUT.",
         "EQ row: LOW / MID / HIGH.",
         "PRESET uses a push encoder.",
@@ -2646,7 +2647,7 @@
     }
   ],
   "method": "2D envelope intersection; zero-clearance touching is not overlap; no z/depth fit proof.",
-  "model_sha256": "ae47aec2a641aea4e3818066659ec30bfcaa133d6e3dc56fa019da64b9d14557",
+  "model_sha256": "684d13c2514f603796fa8c7fb4d7af64be5db1b9a9a8107fa936b655473ce7ca",
   "schema_version": 1,
   "units": "mm"
 }

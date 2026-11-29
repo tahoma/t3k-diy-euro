@@ -10,6 +10,14 @@ not fabrication-ready layouts.
 
 ![Current 6 HP mono and 8 HP stereo front panels](../../hardware/panel/concept/current-layouts.png)
 
+The active header uses a larger **T3K** mark at the upper right, with MONO/STEREO beneath it.
+The preset display sits toward the upper left, with its PRESET legend above the screen rather
+than beside the first knob-row labels. Both active display centers are (11.5, 11.25) mm, using
+the same provisional envelope. The mono display-to-pot rear clearance is now 1.575 mm; the display
+rear has only 0.25 mm clearance beyond the illustrative upper rail band, so real mounting and
+manufacturing tolerance still require #20 review. Knobs, encoder, USB and signal jacks keep their
+previous positions.
+
 ## Accepted labels and control positions
 
 Use the pedal's six primary parameter labels and order: **INPUT, GATE, OUTPUT / LOW, MID, HIGH**.
