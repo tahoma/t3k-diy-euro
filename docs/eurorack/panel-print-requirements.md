@@ -35,11 +35,17 @@ height and a small 0.05 mm outline stroke. The additional print spacing is based
 edges of the individual expanded glyphs. The representative straight stem is 0.26 mm
 and the slash is approximately 0.20 mm. The logo retains the separate print issue above.
 
-The enlarged Mono pot legends are staggered vertically between the two columns so the
-stock 12 mm washers can stay. Mono uses `IN CV` and `OUT CV` at the INPUT and OUTPUT CV
-jacks. Stereo uses `GATE L` and `GATE R` inside the bypass row, beside the corresponding
-`BYP L` and `BYP R` toggles. The knob and jack centers are the same as the mechanical
-study, and the six pot names retain the pedal's wording.
+Mono uses horizontal legends centered over the shaft of each pot. The 14.67 mm row pitch
+provides room for the legends between the stock 12 mm washers. Both variants use `IN.CV` and
+`OUT.CV` for the gain CV jacks. Periods connect two-part labels, including the Stereo channel
+suffixes and `BYP.L` / `BYP.R` pair labels.
+
+The six Mono parameter CV labels, the Stereo `IN.CV` / `GATE.CV` / `OUT.CV` row, the audio jack
+labels, and Mono's bottom-row `PRESET.CV` use glyph outlines narrowed by 8%. Their cap height is
+2.02 mm, with a 0.05 mm outline stroke and 0.30 mm inter-glyph spacing. The tightest measured
+stroke in the condensed lettering is 0.204 mm on the M diagonal. The two Mono CV rows have at
+least 1.10 mm and 1.35 mm between adjacent labels. The shortened Stereo CV row has at least
+3.90 mm.
 
 The vector bounding-box review checks at least 0.30 mm between labels and 1.0 mm to the
 outside edge. With the stock 12 mm pot washers and the 7.8 mm Qingpu trial jack nuts,
@@ -47,6 +53,10 @@ the labels clear the modeled visible hardware by at least 0.25 mm. The check inc
 the rack slots. Validate the installed washer, nut and LED dimensions, the internal
 spaces in letters, and the final logo on a printed proof. Larger nuts require another
 artwork check. See the [current panel previews](../../hardware/panel/concept/current-layouts.png).
+
+The active previews draw 7.8 mm trial jack nuts. Light-ink squares mark audio jacks and
+regular octagons mark bypass gate jacks. Both use a 0.22 mm stroke whose inside edge is tangent
+to the nut circle. Confirm the printed fit with the selected nuts.
 
 ## Finished panel thickness
 

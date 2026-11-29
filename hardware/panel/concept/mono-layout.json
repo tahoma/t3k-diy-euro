@@ -236,56 +236,52 @@
         {
           "id": "pot_drive",
           "x_mm": 7,
-          "y_mm": 40.2,
-          "label_y_mm": 40.2,
+          "y_mm": 40.56,
+          "label_y_mm": 34.21,
           "label_size_mm": 1.45,
-          "label_x_mm": 15.3,
-          "label_rotation_deg": -90
+          "label_x_mm": 7,
+          "label": "IN"
         },
         {
           "id": "pot_level",
           "x_mm": 7,
-          "y_mm": 67.0,
-          "label_y_mm": 67.0,
+          "y_mm": 69.9,
+          "label_y_mm": 63.55,
           "label_size_mm": 1.45,
-          "label_x_mm": 15.3,
-          "label_rotation_deg": -90
+          "label_x_mm": 7,
+          "label": "OUT"
         },
         {
           "id": "pot_bass",
           "x_mm": 23.18,
-          "y_mm": 40.2,
-          "label_y_mm": 46.04,
+          "y_mm": 40.56,
+          "label_y_mm": 34.21,
           "label_size_mm": 1.45,
-          "label_x_mm": 17.71,
-          "label_rotation_deg": -90
+          "label_x_mm": 23.18
         },
         {
           "id": "pot_mid",
           "x_mm": 23.18,
-          "y_mm": 53.6,
-          "label_y_mm": 58.62,
+          "y_mm": 55.23,
+          "label_y_mm": 48.88,
           "label_size_mm": 1.45,
-          "label_x_mm": 17.71,
-          "label_rotation_deg": -90
+          "label_x_mm": 23.18
         },
         {
           "id": "pot_treble",
           "x_mm": 23.18,
-          "y_mm": 67.0,
-          "label_y_mm": 72.82,
+          "y_mm": 69.9,
+          "label_y_mm": 63.55,
           "label_size_mm": 1.45,
-          "label_x_mm": 17.71,
-          "label_rotation_deg": -90
+          "label_x_mm": 23.18
         },
         {
           "id": "pot_noise_gate",
           "x_mm": 7,
-          "y_mm": 53.6,
-          "label_y_mm": 53.6,
+          "y_mm": 55.23,
+          "label_y_mm": 48.88,
           "label_size_mm": 1.45,
-          "label_x_mm": 15.34,
-          "label_rotation_deg": -90
+          "label_x_mm": 7
         },
         {
           "id": "pot_preset",
@@ -319,8 +315,9 @@
           "y_mm": 94.6,
           "label_y_mm": 89.6,
           "label_size_mm": 1.3,
-          "label_x_mm": 4.4,
-          "label": "IN CV"
+          "label_x_mm": 5.5,
+          "label": "IN.CV",
+          "label_condensed": true
         },
         {
           "id": "cv_level",
@@ -328,8 +325,9 @@
           "y_mm": 94.6,
           "label_y_mm": 89.6,
           "label_size_mm": 1.3,
-          "label_x_mm": 24.6,
-          "label": "OUT CV"
+          "label_x_mm": 24.9,
+          "label": "OUT.CV",
+          "label_condensed": true
         },
         {
           "id": "cv_noise_gate",
@@ -337,7 +335,9 @@
           "y_mm": 94.6,
           "label_y_mm": 89.6,
           "label_size_mm": 1.3,
-          "label_x_mm": 13.75
+          "label_x_mm": 14.53,
+          "label": "GATE.CV",
+          "label_condensed": true
         },
         {
           "id": "cv_bass",
@@ -345,7 +345,9 @@
           "y_mm": 105.85,
           "label_y_mm": 101.0,
           "label_size_mm": 1.3,
-          "label_x_mm": 5.92
+          "label_x_mm": 5.5,
+          "label": "LOW.CV",
+          "label_condensed": true
         },
         {
           "id": "cv_mid",
@@ -353,7 +355,9 @@
           "y_mm": 105.85,
           "label_y_mm": 101.0,
           "label_size_mm": 1.3,
-          "label_x_mm": 15.09
+          "label_x_mm": 15.09,
+          "label": "MID.CV",
+          "label_condensed": true
         },
         {
           "id": "cv_treble",
@@ -361,7 +365,9 @@
           "y_mm": 105.85,
           "label_y_mm": 101.0,
           "label_size_mm": 1.3,
-          "label_x_mm": 24.37
+          "label_x_mm": 24.68,
+          "label": "HIGH.CV",
+          "label_condensed": true
         },
         {
           "id": "cv_preset",
@@ -369,7 +375,9 @@
           "y_mm": 117.1,
           "label_y_mm": 112.25,
           "label_size_mm": 1.3,
-          "label_x_mm": 15.09
+          "label_x_mm": 15.09,
+          "label": "PRESET.CV",
+          "label_condensed": true
         },
         {
           "id": "audio_in_l",
@@ -377,7 +385,9 @@
           "y_mm": 117.1,
           "label_y_mm": 112.25,
           "label_size_mm": 1.3,
-          "label_x_mm": 5.5
+          "label_x_mm": 5.5,
+          "label": "AIN",
+          "label_condensed": true
         },
         {
           "id": "audio_out_l",
@@ -385,28 +395,33 @@
           "y_mm": 117.1,
           "label_y_mm": 112.25,
           "label_size_mm": 1.3,
-          "label_x_mm": 25.2
+          "label_x_mm": 25.2,
+          "label": "AOUT",
+          "label_condensed": true
         },
         {
           "id": "toggle_l",
           "x_mm": 5.5,
           "y_mm": 83,
-          "label_y_mm": 77.8,
-          "label_size_mm": 1.3
+          "label_y_mm": 78.3,
+          "label_size_mm": 1.3,
+          "label": "BYP",
+          "label_x_mm": 10.295
         },
         {
           "id": "gate_l",
           "x_mm": 15.09,
           "y_mm": 83,
-          "label_y_mm": 77.85,
+          "label_y_mm": 78.3,
           "label_size_mm": 1.3,
-          "label_x_mm": 15.09
+          "label_x_mm": 15.09,
+          "label": ""
         },
         {
           "id": "led_l",
           "x_mm": 24.68,
           "y_mm": 83,
-          "label_y_mm": 77.8,
+          "label_y_mm": 78.3,
           "label_size_mm": 1.2,
           "label": "FX",
           "label_x_mm": 24.68,
@@ -419,7 +434,7 @@
         "Upper presets; contiguous parameter block.",
         "Jack rows: BYP / CV / EQ CV / audio.",
         "FX lamp to the right of BYP GATE.",
-        "Bottom: IN / PRESET CV / OUT.",
+        "Bottom: AIN / PRESET.CV / AOUT.",
         "Body, cable / hand / rack fit unqualified."
       ],
       "document_notes": [

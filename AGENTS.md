@@ -17,24 +17,21 @@
 
 ## Preserve the agreed UX
 
-- Use the pedal's primary parameter labels and order: **INPUT, GATE, OUTPUT** and **LOW, MID, HIGH**.
-  On both active variants, group the PRESET encoder, display and front USB above the six primary
-  pots. Align USB in the left column, PRESET CV in the center column and the encoder in the right
-  column on both variants. Keep mono's lower-half jack grid, with its lower row ordered IN,
-  PRESET CV, OUT from left to right; stereo places PRESET CV in its upper section's center column. In 6 HP mono, three aligned rows group INPUT/GATE/OUTPUT down the left and
-  LOW/MID/HIGH down the right. The 8 HP stereo primary block has INPUT/GATE/OUTPUT above LOW/MID/HIGH.
-  Keep the six primary pots together. The shared upper USB position/orientation remains a #20
-  packaging study, subject to actual extender/cable and processing-board validation.
-  GATE means noise-gate threshold,
-  distinct from BYP gate inputs. LOW/HIGH are UI aliases of internal BASS/TREBLE; preserve gain laws.
-  This visual order does not change ADC scan indices, GPIO assignments or firmware mappings. Keep
-  the inherited six-parameter ADC order and overlap. Below the pots, order the shared zones from
-  top to bottom as bypass toggles/gates and FX indication, INPUT/GATE/OUTPUT CV, LOW/MID/HIGH CV,
-  then audio. Keep mono IN/PRESET CV/OUT across the bottom row. Retain the shared upper FX/bypass
-  zone; place mono FX to the right of BYP GATE on the same row, with its label above. Stereo FX
-  positions remain separate and unchanged. This spacing aims to relieve finger/cable
-  crowding near the pots; #20 must verify access with a patched physical prototype.
-  See [requirements](docs/eurorack/requirements.md).
+- Use **IN, GATE, OUT** and **LOW, MID, HIGH** as the Eurorack panel legends and preserve the
+  pedal's control order. Matching jacks append `.CV`. `GATE` is noise-gate threshold. `LOW` and
+  `HIGH` are UI aliases of BASS and TREBLE. Preserve the inherited ADC order, GPIO allocation,
+  firmware mappings, and gain laws.
+- Group the PRESET encoder, display, and front USB above the six primary pots on both variants.
+  Align USB left, PRESET CV center, and the encoder right. Stereo PRESET CV is in the upper
+  section. Mono places it between the `AIN` and `AOUT` jacks in the bottom row. Mono aligns
+  IN/GATE/OUT down the left and LOW/MID/HIGH down the right. Stereo puts IN/GATE/OUT above
+  LOW/MID/HIGH.
+- Below the pots, place the bypass and FX area above the parameter CV jacks, EQ CV jacks, and audio
+  jacks, in that order. Octagons identify bypass gate jacks. Place Mono FX to the right of its
+  bypass pair. Center each Stereo FX indicator over its pair. Square outlines and an `A` prefix
+  identify audio jacks. Follow the [working sketch](docs/eurorack/front-panel-sketch.md) for the
+  current bypass pair and audio legends. #20 verifies front USB fit, packaging, and patched
+  access. See [requirements](docs/eurorack/requirements.md).
 - Keep the active panel artwork tied to the pedal: light lettering on a black field, the original
   outlined T3K mark, and regular Arial Narrow control labels. Use the committed vector artwork in
   [the artwork source guide](hardware/panel/concept/artwork/README.md); preserve upstream originals

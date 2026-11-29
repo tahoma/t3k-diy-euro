@@ -31,7 +31,9 @@ from either build with the [stack-up worksheet](../../../docs/eurorack/front-pan
 | Alpha pot | OUTPUT at 33.34, 43.00 | LOW at 23.18, 40.20 |
 | PRESET CV jack | 20.17, 25.90 | 15.09, 117.10 |
 
-Coordinates are in mm from the product panel's upper left. The coupon tops start at
+Coordinates are in mm from the product panel's upper left. The Mono coupon retains
+the earlier LOW center, 0.36 mm closer to PRESET than the current Mono sketch.
+The coupon tops start at
 product y = 7.0 mm. The encoder's D/E row faces up on Stereo and down on Mono. The
 standoff holes serve the coupon only. Dashed J1 and J2 projections in `User.Drawings`
 locate future connector clearance checks. The coupons contain isolated component pads

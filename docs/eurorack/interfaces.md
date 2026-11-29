@@ -10,43 +10,38 @@ candidates and trial connector spacing for the shared processor and three I/O bo
 
 ## Panel names and parameter order
 
-Use the inherited pedal's front-panel names and UI groups: **INPUT, GATE, OUTPUT** and
-**LOW, MID, HIGH**. Matching CV legends use those same names. GATE controls the noise-gate threshold;
-it is distinct from the BYP GATE inputs. The following are UI aliases, preserving the inherited
-firmware/net names and ADC scan order:
+The Eurorack panel labels are **IN, GATE, OUT** and **LOW, MID, HIGH**, in the pedal's order.
+Matching CV legends append `.CV`. `GATE` controls the noise-gate threshold. The following panel
+labels preserve the inherited firmware names, net names, and ADC scan order:
 
 | UI order | Panel label | Existing firmware / ADC net alias | ADC index | Daisy GPIO / ADC alias |
 | --- | --- | --- | --- | --- |
-| 1 | INPUT | `INPUT_GAIN` / `CONTROL_INPUT_GAIN_ADC` | 0 | D15 / A0 |
+| 1 | IN | `INPUT_GAIN` / `CONTROL_INPUT_GAIN_ADC` | 0 | D15 / A0 |
 | 2 | GATE | `NOISE_GATE_THRESHOLD` / `CONTROL_NOISE_GATE_ADC` | 5 | D20 / A5 |
-| 3 | OUTPUT | `OUTPUT_VOLUME` / `CONTROL_OUTPUT_ADC` | 1 | D16 / A1 |
+| 3 | OUT | `OUTPUT_VOLUME` / `CONTROL_OUTPUT_ADC` | 1 | D16 / A1 |
 | 4 | LOW | `BASS` / `CONTROL_BASS_ADC` | 2 | D17 / A2 |
 | 5 | MID | `MID` / `CONTROL_MID_ADC` | 3 | D18 / A3 |
 | 6 | HIGH | `TREBLE` / `CONTROL_TREBLE_ADC` | 4 | D19 / A4 |
 
-On both active variants, the PRESET encoder, display and front USB sit above the contiguous six-pot
-block. Align USB left, PRESET CV center and the encoder right in both variants. Keep mono's
-lower-half jack grid, with its lower row ordered IN, PRESET CV, OUT from left to right; stereo places
-PRESET CV in its upper section's center column. In 6 HP mono, the three aligned pot rows have
-INPUT/GATE/OUTPUT down the left and LOW/MID/HIGH down the right. The 8 HP stereo primary rows are
-INPUT/GATE/OUTPUT, then LOW/MID/HIGH.
+On both active variants, the PRESET encoder, display, and front USB sit above the six-pot block.
+Align USB left, PRESET CV center, and PRESET right. Mono uses three aligned pot rows with
+IN/GATE/OUT down the left and LOW/MID/HIGH down the right. Stereo puts IN/GATE/OUT above LOW/MID/HIGH.
 
-Current study positions in panel millimetres are USB `(7, 25.9)`, unrotated, on both variants; PRESET
-encoder `(23.18, 25.9)` on mono and `(33.34, 25)` on stereo. Mono's display is `(11.5, 11.25)` and its
-pot rows are at `y = 40.2, 53.6, 67.0`; stereo's pot rows are at `y = 43.0, 62.6`. Both lower sections
-put bypass toggles/gates and FX indication nearest the knobs, then INPUT/GATE/OUTPUT CV,
-LOW/MID/HIGH CV, and audio at the bottom. Mono's bottom row remains IN/PRESET CV/OUT.
+Current study positions in panel millimetres are USB `(7, 25.9)`, unrotated, on both variants, and
+PRESET encoder `(23.18, 25.9)` on Mono and `(33.34, 25)` on Stereo. Mono's display is
+`(11.5, 11.25)`. Its pot rows are at `y = 40.56, 55.23, 69.90`, and Stereo's are at
+`y = 43.0, 62.6`.
 
-The shared provisional row positions are bypass toggles/gates at `y = 83.0`, INPUT/GATE/OUTPUT CV
-at `y = 94.6`, LOW/MID/HIGH CV at `y = 105.85`, and audio at `y = 117.1`. Within the shared upper
-FX/bypass zone, mono FX is `(24.68, 83.0)`, to the right of BYP GATE on the same row, with its label
-above. Stereo FX L/R remain `(5.15, 74.8)` and `(25.15, 74.8)`. Mono's bottom row is IN `(5.5, 117.1)`, PRESET CV `(15.09, 117.1)`, OUT
-`(24.68, 117.1)`. Stereo PRESET CV stays upper-center at `(20.17, 25.9)`. This separation aims to
-relieve finger/cable crowding near the pots; access must be checked with a fully patched prototype.
-These are packaging candidates, not frozen hole coordinates or a validated fit. [The working panel study](front-panel-sketch.md) owns their
-source geometry/envelopes; #20 still qualifies actual parts, clearance, USB cable path and the
-processing-board stack. Spatial/UI ordering does not change electrical roles, transfer laws,
-control indices or the shared PRESET behavior.
+The shared lower rows place bypass and FX nearest the knobs, with switch/gate centers at
+`y = 83.0`. Mono labels the pair `BYP` and puts FX to its right at `(24.68, 83.0)`.
+Stereo places `BYP.L` and `BYP.R` over their respective pairs and centers the indicators above
+them at `(10.15, 73.75)` and `(30.15, 73.75)`. Octagonal outlines identify the gate jacks.
+The next rows hold parameter CV at `y = 94.6` and EQ CV at `y = 105.85`.
+The audio row is at `y = 117.1`. Mono has `AIN` at `(5.5, 117.1)`, `PRESET.CV` at
+`(15.09, 117.1)`, and `AOUT` at `(24.68, 117.1)`. Stereo has `AIN.L`, `AIN.R`, `AOUT.L`,
+and `AOUT.R`, with `PRESET.CV` at `(20.17, 25.9)`.
+The [working panel study](front-panel-sketch.md) owns the geometry. #20 verifies the component
+fit, USB cable path, processing-board stack, and access with a patched prototype.
 
 ## Accepted electrical design targets
 

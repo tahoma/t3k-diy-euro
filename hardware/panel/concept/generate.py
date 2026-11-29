@@ -164,6 +164,10 @@ def text(x, y, value, size=1.5, anchor="middle", extra=""):
 
 
 PANEL_INK = '#f5f5f2'
+JACK_KINDS = ('cv', 'audio', 'gate')
+TRIAL_JACK_NUT_DIAMETER_MM = 7.8
+JACK_OUTLINE_WIDTH_MM = 0.22
+FRONT_CONTROL_EDGE_MM = 0.22
 
 
 @lru_cache(maxsize=1)
@@ -171,13 +175,14 @@ def label_artwork():
     return json.loads((HERE / 'artwork' / 'arial-narrow-labels.json').read_text())
 
 
-def panel_text(layout, x, y, value, size=1.5, anchor='middle', extra=''):
+def panel_text(layout, x, y, value, size=1.5, anchor='middle', extra='', *, condensed=False):
     if layout.get('artwork_style') != 'pedal':
         return text(x, y, value, size, anchor, extra)
     artwork = label_artwork()
     if value not in artwork['labels']:
         raise ValueError(f'Missing outlined label {value!r}; regenerate the panel label artwork')
-    label = artwork['labels'][value]['print']
+    style = 'condensed_print' if condensed else 'print'
+    label = artwork['labels'][value][style]
     print_metrics = artwork['print']
     scale = (print_metrics['cap_height_mm'] - print_metrics['stroke_mm']) / artwork['cap_height']
     stroke = print_metrics['stroke_mm'] / scale
@@ -244,6 +249,24 @@ def panel_svg(model, layout, diag, x=0, y=0):
     else:
         out.append(text(width / 2, 7.7, model.get('panel_legend', 'T3K  /  STEREO'), 1.65,
                         extra='font-weight="700" letter-spacing="0.25"'))
+    if pedal:
+        # Place the stroke centerline half a stroke outside the nut circle.
+        # The half-step angle keeps the top and bottom sides horizontal.
+        inradius = (TRIAL_JACK_NUT_DIAMETER_MM + JACK_OUTLINE_WIDTH_MM) / 2
+        for kind, sides in (('audio', 4), ('gate', 8)):
+            step = math.tau / sides
+            radius = inradius / math.cos(step / 2)
+            vertices = [(radius * math.cos((i + 0.5) * step),
+                         radius * math.sin((i + 0.5) * step)) for i in range(sides)]
+            out.append(f'<g class="{kind}-jack-art" fill="none" stroke="{PANEL_INK}" '
+                       f'stroke-width="{JACK_OUTLINE_WIDTH_MM}">')
+            for p in ps:
+                if p['kind'] != kind or p.get('optional', False):
+                    continue
+                points = ' '.join(f'{p["x_mm"] + dx:.4f},{p["y_mm"] + dy:.4f}'
+                                  for dx, dy in vertices)
+                out.append(f'<polygon data-component="{p["id"]}" points="{points}"/>')
+            out.append('</g>')
     for layer, cls in LAYERS.items():
         display = ' style="display:none"' if layer in ("rear", "access", "cable") else ""
         out.append(f'<g class="{cls}"{display}>')
@@ -255,6 +278,9 @@ def panel_svg(model, layout, diag, x=0, y=0):
                 continue
             if layer == "front":
                 kind = p["kind"]
+                if pedal and kind in JACK_KINDS:
+                    # Include the visible edge stroke in the trial nut diameter.
+                    s['w'] = s['h'] = TRIAL_JACK_NUT_DIAMETER_MM - FRONT_CONTROL_EDGE_MM
                 color = '#202d38' if kind in ('pot', 'encoder') else '#eef1f3'
                 if kind == 'display': color = '#182b31'
                 if kind == 'usb': color = '#344552'
@@ -265,7 +291,7 @@ def panel_svg(model, layout, diag, x=0, y=0):
                              'usb': '#090909', 'cv': '#bcbab8', 'audio': '#bcbab8',
                              'gate': '#bcbab8'}.get(kind, color)
                 edge = '#94908e' if pedal else '#344653'
-                attrs = f'fill="{color}" stroke="{edge}" stroke-width="0.22"'
+                attrs = f'fill="{color}" stroke="{edge}" stroke-width="{FRONT_CONTROL_EDGE_MM}"'
             elif layer == 'mounting':
                 if p['kind'] not in ('pot', 'encoder'): continue
                 attrs = ('fill="#302d2e" stroke="#777173" stroke-width="0.18"' if pedal else
@@ -286,7 +312,7 @@ def panel_svg(model, layout, diag, x=0, y=0):
             out.append(f'<path d="M {px} {py-3.4} V {py-1.65}" stroke="#ecf4f6" stroke-width="0.5" stroke-linecap="round"/>')
         elif kind == 'encoder':
             out.append(f'<path d="M {px-2.2} {py+1.3} A 2.6 2.6 0 1 1 {px+2.2} {py+1.3} M {px+2.2} {py+1.3} l 0.1 -1.5 M {px+2.2} {py+1.3} l -1.4 -0.5" fill="none" stroke="{encoder_ink}" stroke-width="0.45" stroke-linecap="round"/>')
-        elif kind in ('cv','audio','gate'):
+        elif kind in JACK_KINDS:
             out.append(f'<circle cx="{px}" cy="{py}" r="2.2" fill="#1d2b35" stroke="#91a1ac" stroke-width="0.35"/><circle cx="{px}" cy="{py}" r="1.43" fill="#080f16"/>')
         elif kind == 'display':
             out.append(text(px,py+1.2,'- - -',2.8,extra='style="fill:#a4d0c2" font-family="monospace" letter-spacing="0.5"'))
@@ -299,7 +325,10 @@ def panel_svg(model, layout, diag, x=0, y=0):
             rotation=p.get('label_rotation_deg',0)
             extra=f'font-weight="650" transform="rotate({rotation} {lx} {ly})"'
             if kind=='led' and p.get('label_inside_lens',False): extra+=' style="fill:#f4fcf8"'
-            out.append(panel_text(layout,lx,ly,label,p.get('label_size_mm',1.35),extra=extra))
+            out.append(panel_text(
+                layout, lx, ly, label, p.get('label_size_mm', 1.35), extra=extra,
+                condensed=p.get('label_condensed', False),
+            ))
     for annotation in layout.get('annotations',[]):
         ax,ay=annotation['x_mm'],annotation['y_mm']
         out.append(panel_text(layout,ax,ay,annotation['text'],annotation.get('size_mm',1.2),extra=f'transform="rotate({annotation.get("rotation_deg",0)} {ax} {ay})"'))

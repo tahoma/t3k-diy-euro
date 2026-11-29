@@ -43,7 +43,9 @@ capital-letter height instead, scale by `height_mm / cap_height`. `advance` supp
 `bounds` is `[xmin, ymin, xmax, ymax]` for the original ink. The print data uses the
 original vertical bounds, shifts the glyphs apart horizontally, and includes stroke width in
 `ink_width`. The preview adds that centered stroke explicitly. Expand it to ink regions when
-converting to the fabrication layer and check the resulting spaces at 1:1.
+converting to the fabrication layer and check the resulting spaces at 1:1. Placements with
+`label_condensed` use `condensed_print` outlines. They narrow each glyph to 92% of its original
+width, then apply the same cap height, outline stroke and inter-glyph gap as the regular artwork.
 
 The wordmark has viewBox `0 0 127.550781 41.625000`. It is the original PDF's **single compound
 white-ink path**, rotated 90 degrees counterclockwise and translated to the origin. Its nonzero
