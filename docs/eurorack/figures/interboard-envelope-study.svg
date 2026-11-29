@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132mm" height="179mm" viewBox="0 0 132 179">
+<defs><marker id="arrow" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L5,2.5 L0,5" fill="none" stroke="#284f72" stroke-width="0.65"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#203549}.dim{fill:none;stroke:#284f72;stroke-width:0.22}.ext{fill:none;stroke:#70899e;stroke-width:0.16}</style>
+<rect width="132" height="179" fill="#f7f9fb"/>
+<text x="66" y="6.5" font-size="3.15" text-anchor="middle" font-weight="700">Inter-board connector envelope study</text>
+<text x="66" y="10.1" font-size="1.65" text-anchor="middle" >DRAFT — 2D projections; footprints, mating access and depth fit unverified</text>
+<text x="33.09" y="17.0" font-size="2.5" text-anchor="middle" font-weight="700">6 HP / mono</text>
+<g transform="translate(18,22)">
+<rect x="0.0000" y="0.0000" width="30.1800" height="128.5000" rx="0.5" fill="#ffffff" stroke="#435767" stroke-width="0.3"/>
+<rect x="0.0000" y="0.0000" width="30.1800" height="6.0000" fill="#dfe4e9"/>
+<rect x="0.0000" y="122.5000" width="30.1800" height="6.0000" fill="#dfe4e9"/>
+<rect x="1.0900" y="8.0000" width="28.0000" height="113.0000" fill="#dcebf5" fill-opacity="0.62" stroke="#3478a6" stroke-width="0.3" stroke-dasharray="1.1 0.65"/>
+<rect x="0.7500" y="34.5250" width="12.5000" height="11.3500" rx="0.6" fill="#c7ced4" fill-opacity="0.48" stroke="#7c8c98" stroke-width="0.18"/>
+<text x="7.0" y="40.550000000000004" font-size="0.95" text-anchor="middle" >INPUT</text>
+<rect x="0.7500" y="61.3250" width="12.5000" height="11.3500" rx="0.6" fill="#c7ced4" fill-opacity="0.48" stroke="#7c8c98" stroke-width="0.18"/>
+<text x="7.0" y="67.35" font-size="0.95" text-anchor="middle" >OUTPUT</text>
+<rect x="16.9300" y="34.5250" width="12.5000" height="11.3500" rx="0.6" fill="#c7ced4" fill-opacity="0.48" stroke="#7c8c98" stroke-width="0.18"/>
+<text x="23.18" y="40.550000000000004" font-size="0.95" text-anchor="middle" >LOW</text>
+<rect x="16.9300" y="47.9250" width="12.5000" height="11.3500" rx="0.6" fill="#c7ced4" fill-opacity="0.48" stroke="#7c8c98" stroke-width="0.18"/>
+<text x="23.18" y="53.95" font-size="0.95" text-anchor="middle" >MID</text>
+<rect x="16.9300" y="61.3250" width="12.5000" height="11.3500" rx="0.6" fill="#c7ced4" fill-opacity="0.48" stroke="#7c8c98" stroke-width="0.18"/>
+<text x="23.18" y="67.35" font-size="0.95" text-anchor="middle" >HIGH</text>
+<rect x="0.7500" y="47.9250" width="12.5000" height="11.3500" rx="0.6" fill="#c7ced4" fill-opacity="0.48" stroke="#7c8c98" stroke-width="0.18"/>
+<text x="7.0" y="53.95" font-size="0.95" text-anchor="middle" >GATE</text>
+<rect x="16.6800" y="18.9000" width="13.0000" height="14.0000" rx="0.6" fill="#c7ced4" fill-opacity="0.48" stroke="#7c8c98" stroke-width="0.18"/>
+<text x="23.18" y="26.25" font-size="0.95" text-anchor="middle" >PRESET</text>
+<rect x="1.5000" y="6.2500" width="20.0000" height="10.0000" rx="0.6" fill="#ecb2a8" fill-opacity="0.7" stroke="#b6412b" stroke-width="0.3"/>
+<rect x="1.0000" y="17.9000" width="12.0000" height="16.0000" rx="0.6" fill="#c7ced4" fill-opacity="0.48" stroke="#7c8c98" stroke-width="0.18"/>
+<text x="7.0" y="26.25" font-size="0.95" text-anchor="middle" >USB-C</text>
+<rect x="1.0000" y="88.6000" width="9.0000" height="10.5000" rx="0.6" fill="#c7ced4" fill-opacity="0.48" stroke="#7c8c98" stroke-width="0.18"/>
+<text x="5.5" y="94.19999999999999" font-size="0.95" text-anchor="middle" >INPUT CV</text>
+<rect x="20.1800" y="88.6000" width="9.0000" height="10.5000" rx="0.6" fill="#c7ced4" fill-opacity="0.48" stroke="#7c8c98" stroke-width="0.18"/>
+<text x="24.68" y="94.19999999999999" font-size="0.95" text-anchor="middle" >OUTPUT CV</text>
+<rect x="10.5900" y="88.6000" width="9.0000" height="10.5000" rx="0.6" fill="#c7ced4" fill-opacity="0.48" stroke="#7c8c98" stroke-width="0.18"/>
+<text x="15.09" y="94.19999999999999" font-size="0.95" text-anchor="middle" >GATE CV</text>
+<rect x="1.0000" y="99.8500" width="9.0000" height="10.5000" rx="0.6" fill="#c7ced4" fill-opacity="0.48" stroke="#7c8c98" stroke-width="0.18"/>
+<text x="5.5" y="105.44999999999999" font-size="0.95" text-anchor="middle" >LOW CV</text>
+<rect x="10.5900" y="99.8500" width="9.0000" height="10.5000" rx="0.6" fill="#c7ced4" fill-opacity="0.48" stroke="#7c8c98" stroke-width="0.18"/>
+<text x="15.09" y="105.44999999999999" font-size="0.95" text-anchor="middle" >MID CV</text>
+<rect x="20.1800" y="99.8500" width="9.0000" height="10.5000" rx="0.6" fill="#c7ced4" fill-opacity="0.48" stroke="#7c8c98" stroke-width="0.18"/>
+<text x="24.68" y="105.44999999999999" font-size="0.95" text-anchor="middle" >HIGH CV</text>
+<rect x="10.5900" y="111.1000" width="9.0000" height="10.5000" rx="0.6" fill="#ecb2a8" fill-opacity="0.7" stroke="#b6412b" stroke-width="0.3"/>
+<rect x="1.0000" y="111.1000" width="9.0000" height="10.5000" rx="0.6" fill="#ecb2a8" fill-opacity="0.7" stroke="#b6412b" stroke-width="0.3"/>
+<rect x="20.1800" y="111.1000" width="9.0000" height="10.5000" rx="0.6" fill="#ecb2a8" fill-opacity="0.7" stroke="#b6412b" stroke-width="0.3"/>
+<rect x="2.0000" y="78.0000" width="7.0000" height="10.0000" rx="0.6" fill="#c7ced4" fill-opacity="0.48" stroke="#7c8c98" stroke-width="0.18"/>
+<text x="5.5" y="83.35" font-size="0.95" text-anchor="middle" >BYP</text>
+<rect x="10.5900" y="77.0000" width="9.0000" height="10.5000" rx="0.6" fill="#c7ced4" fill-opacity="0.48" stroke="#7c8c98" stroke-width="0.18"/>
+<text x="15.09" y="82.6" font-size="0.95" text-anchor="middle" >BYP GATE</text>
+<rect x="23.1800" y="81.5000" width="3.0000" height="3.0000" rx="0.6" fill="#c7ced4" fill-opacity="0.48" stroke="#7c8c98" stroke-width="0.18"/>
+<text x="24.68" y="83.35" font-size="0.95" text-anchor="middle" >FX</text>
+<rect x="1.5900" y="9.0000" width="27.0000" height="8.0000" fill="#f5b45a" fill-opacity="0.42" stroke="#b66b14" stroke-width="0.4"/>
+<path d="M13.99,13 h2.2 M15.09,11.9 v2.2" stroke="#9b580c" stroke-width="0.2"/>
+<text x="15.09" y="11.6" font-size="1.55" text-anchor="middle" font-weight="700">J1  27 × 8</text>
+<path class="ext" d="M28.59,13 H35.38"/>
+<rect x="4.8400" y="112.0000" width="20.5000" height="8.0000" fill="#f5b45a" fill-opacity="0.42" stroke="#b66b14" stroke-width="0.4"/>
+<path d="M13.99,116 h2.2 M15.09,114.9 v2.2" stroke="#9b580c" stroke-width="0.2"/>
+<text x="15.09" y="114.6" font-size="1.55" text-anchor="middle" font-weight="700">J2  20.5 × 8</text>
+<path class="ext" d="M25.34,116 H35.38"/>
+<path class="dim" d="M35.38,13 L35.38,116" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="37.63" y="64.5" font-size="1.65" text-anchor="middle" transform="rotate(-90 37.63 64.5)">103 mm centers</text>
+<path class="ext" d="M1.0899999999999999,8 V2.8 M29.09,8 V2.8"/>
+<path class="dim" d="M1.0899999999999999,3.8 L29.09,3.8" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="15.09" y="3.0" font-size="1.65" text-anchor="middle" transform="rotate(0 15.09 3.0)">28 mm</text>
+<path class="ext" d="M1.0899999999999999,8 H-5 M1.0899999999999999,121 H-5"/>
+<path class="dim" d="M-4.5,8 L-4.5,121" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="-6.5" y="64.5" font-size="1.65" text-anchor="middle" transform="rotate(-90 -6.5 64.5)">113 mm board</text>
+</g>
+<text x="97.17" y="17.0" font-size="2.5" text-anchor="middle" font-weight="700">8 HP / stereo</text>
+<g transform="translate(77,22)">
+<rect x="0.0000" y="0.0000" width="40.3400" height="128.5000" rx="0.5" fill="#ffffff" stroke="#435767" stroke-width="0.3"/>
+<rect x="0.0000" y="0.0000" width="40.3400" height="6.0000" fill="#dfe4e9"/>
+<rect x="0.0000" y="122.5000" width="40.3400" height="6.0000" fill="#dfe4e9"/>
+<rect x="6.1700" y="8.0000" width="28.0000" height="113.0000" fill="#dcebf5" fill-opacity="0.62" stroke="#3478a6" stroke-width="0.3" stroke-dasharray="1.1 0.65"/>
+<rect x="0.7500" y="37.3250" width="12.5000" height="11.3500" rx="0.6" fill="#c7ced4" fill-opacity="0.48" stroke="#7c8c98" stroke-width="0.18"/>
+<text x="7.0" y="43.35" font-size="0.95" text-anchor="middle" >INPUT</text>
+<rect x="27.0900" y="37.3250" width="12.5000" height="11.3500" rx="0.6" fill="#c7ced4" fill-opacity="0.48" stroke="#7c8c98" stroke-width="0.18"/>
+<text x="33.34" y="43.35" font-size="0.95" text-anchor="middle" >OUTPUT</text>
+<rect x="13.9200" y="37.3250" width="12.5000" height="11.3500" rx="0.6" fill="#c7ced4" fill-opacity="0.48" stroke="#7c8c98" stroke-width="0.18"/>
+<text x="20.17" y="43.35" font-size="0.95" text-anchor="middle" >GATE</text>
+<rect x="0.7500" y="56.9250" width="12.5000" height="11.3500" rx="0.6" fill="#c7ced4" fill-opacity="0.48" stroke="#7c8c98" stroke-width="0.18"/>
+<text x="7.0" y="62.95" font-size="0.95" text-anchor="middle" >LOW</text>
+<rect x="13.9200" y="56.9250" width="12.5000" height="11.3500" rx="0.6" fill="#c7ced4" fill-opacity="0.48" stroke="#7c8c98" stroke-width="0.18"/>
+<text x="20.17" y="62.95" font-size="0.95" text-anchor="middle" >MID</text>
+<rect x="27.0900" y="56.9250" width="12.5000" height="11.3500" rx="0.6" fill="#c7ced4" fill-opacity="0.48" stroke="#7c8c98" stroke-width="0.18"/>
+<text x="33.34" y="62.95" font-size="0.95" text-anchor="middle" >HIGH</text>
+<rect x="26.8400" y="18.0000" width="13.0000" height="14.0000" rx="0.6" fill="#c7ced4" fill-opacity="0.48" stroke="#7c8c98" stroke-width="0.18"/>
+<text x="33.34" y="25.35" font-size="0.95" text-anchor="middle" >PRESET</text>
+<rect x="15.6700" y="19.9000" width="9.0000" height="10.5000" rx="0.6" fill="#c7ced4" fill-opacity="0.48" stroke="#7c8c98" stroke-width="0.18"/>
+<text x="20.17" y="25.5" font-size="0.95" text-anchor="middle" >PRESET CV</text>
+<rect x="1.5000" y="6.2500" width="20.0000" height="10.0000" rx="0.6" fill="#ecb2a8" fill-opacity="0.7" stroke="#b6412b" stroke-width="0.3"/>
+<rect x="1.0000" y="17.9000" width="12.0000" height="16.0000" rx="0.6" fill="#c7ced4" fill-opacity="0.48" stroke="#7c8c98" stroke-width="0.18"/>
+<text x="7.0" y="26.25" font-size="0.95" text-anchor="middle" >USB-C</text>
+<rect x="2.5000" y="88.6000" width="9.0000" height="10.5000" rx="0.6" fill="#c7ced4" fill-opacity="0.48" stroke="#7c8c98" stroke-width="0.18"/>
+<text x="7.0" y="94.19999999999999" font-size="0.95" text-anchor="middle" >INPUT CV</text>
+<rect x="28.8400" y="88.6000" width="9.0000" height="10.5000" rx="0.6" fill="#c7ced4" fill-opacity="0.48" stroke="#7c8c98" stroke-width="0.18"/>
+<text x="33.34" y="94.19999999999999" font-size="0.95" text-anchor="middle" >OUTPUT CV</text>
+<rect x="15.6700" y="88.6000" width="9.0000" height="10.5000" rx="0.6" fill="#c7ced4" fill-opacity="0.48" stroke="#7c8c98" stroke-width="0.18"/>
+<text x="20.17" y="94.19999999999999" font-size="0.95" text-anchor="middle" >GATE CV</text>
+<rect x="2.5000" y="99.8500" width="9.0000" height="10.5000" rx="0.6" fill="#c7ced4" fill-opacity="0.48" stroke="#7c8c98" stroke-width="0.18"/>
+<text x="7.0" y="105.44999999999999" font-size="0.95" text-anchor="middle" >LOW CV</text>
+<rect x="15.6700" y="99.8500" width="9.0000" height="10.5000" rx="0.6" fill="#c7ced4" fill-opacity="0.48" stroke="#7c8c98" stroke-width="0.18"/>
+<text x="20.17" y="105.44999999999999" font-size="0.95" text-anchor="middle" >MID CV</text>
+<rect x="28.8400" y="99.8500" width="9.0000" height="10.5000" rx="0.6" fill="#c7ced4" fill-opacity="0.48" stroke="#7c8c98" stroke-width="0.18"/>
+<text x="33.34" y="105.44999999999999" font-size="0.95" text-anchor="middle" >HIGH CV</text>
+<rect x="0.6500" y="111.1000" width="9.0000" height="10.5000" rx="0.6" fill="#c7ced4" fill-opacity="0.48" stroke="#7c8c98" stroke-width="0.18"/>
+<text x="5.15" y="116.69999999999999" font-size="0.95" text-anchor="middle" >IN L/MONO</text>
+<rect x="10.6500" y="111.1000" width="9.0000" height="10.5000" rx="0.6" fill="#ecb2a8" fill-opacity="0.7" stroke="#b6412b" stroke-width="0.3"/>
+<rect x="20.6500" y="111.1000" width="9.0000" height="10.5000" rx="0.6" fill="#ecb2a8" fill-opacity="0.7" stroke="#b6412b" stroke-width="0.3"/>
+<rect x="30.6500" y="111.1000" width="9.0000" height="10.5000" rx="0.6" fill="#c7ced4" fill-opacity="0.48" stroke="#7c8c98" stroke-width="0.18"/>
+<text x="35.15" y="116.69999999999999" font-size="0.95" text-anchor="middle" >OUT R</text>
+<rect x="1.6500" y="78.0000" width="7.0000" height="10.0000" rx="0.6" fill="#c7ced4" fill-opacity="0.48" stroke="#7c8c98" stroke-width="0.18"/>
+<text x="5.15" y="83.35" font-size="0.95" text-anchor="middle" >BYP L</text>
+<rect x="10.6500" y="77.0000" width="9.0000" height="10.5000" rx="0.6" fill="#c7ced4" fill-opacity="0.48" stroke="#7c8c98" stroke-width="0.18"/>
+<text x="15.15" y="82.6" font-size="0.95" text-anchor="middle" >BYP GATE L</text>
+<rect x="3.6500" y="73.3000" width="3.0000" height="3.0000" rx="0.6" fill="#c7ced4" fill-opacity="0.48" stroke="#7c8c98" stroke-width="0.18"/>
+<text x="5.15" y="75.14999999999999" font-size="0.95" text-anchor="middle" >FX L</text>
+<rect x="21.6500" y="78.0000" width="7.0000" height="10.0000" rx="0.6" fill="#c7ced4" fill-opacity="0.48" stroke="#7c8c98" stroke-width="0.18"/>
+<text x="25.15" y="83.35" font-size="0.95" text-anchor="middle" >BYP R</text>
+<rect x="30.6500" y="77.0000" width="9.0000" height="10.5000" rx="0.6" fill="#c7ced4" fill-opacity="0.48" stroke="#7c8c98" stroke-width="0.18"/>
+<text x="35.15" y="82.6" font-size="0.95" text-anchor="middle" >BYP GATE R</text>
+<rect x="23.6500" y="73.3000" width="3.0000" height="3.0000" rx="0.6" fill="#c7ced4" fill-opacity="0.48" stroke="#7c8c98" stroke-width="0.18"/>
+<text x="25.15" y="75.14999999999999" font-size="0.95" text-anchor="middle" >FX R</text>
+<rect x="6.6700" y="9.0000" width="27.0000" height="8.0000" fill="#f5b45a" fill-opacity="0.42" stroke="#b66b14" stroke-width="0.4"/>
+<path d="M19.07,13 h2.2 M20.17,11.9 v2.2" stroke="#9b580c" stroke-width="0.2"/>
+<text x="20.17" y="11.6" font-size="1.55" text-anchor="middle" font-weight="700">J1  27 × 8</text>
+<path class="ext" d="M33.67,13 H45.540000000000006"/>
+<rect x="9.9200" y="112.0000" width="20.5000" height="8.0000" fill="#f5b45a" fill-opacity="0.42" stroke="#b66b14" stroke-width="0.4"/>
+<path d="M19.07,116 h2.2 M20.17,114.9 v2.2" stroke="#9b580c" stroke-width="0.2"/>
+<text x="20.17" y="114.6" font-size="1.55" text-anchor="middle" font-weight="700">J2  20.5 × 8</text>
+<path class="ext" d="M30.42,116 H45.540000000000006"/>
+<path class="dim" d="M45.540000000000006,13 L45.540000000000006,116" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="47.790000000000006" y="64.5" font-size="1.65" text-anchor="middle" transform="rotate(-90 47.790000000000006 64.5)">103 mm centers</text>
+<path class="ext" d="M6.170000000000002,8 V2.8 M34.17,8 V2.8"/>
+<path class="dim" d="M6.170000000000002,3.8 L34.17,3.8" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="20.17" y="3.0" font-size="1.65" text-anchor="middle" transform="rotate(0 20.17 3.0)">28 mm</text>
+</g>
+<text x="66" y="157.5" font-size="1.65" text-anchor="middle" >Blue: centered PCB  •  Gray: existing rear bodies  •  Orange: trial connectors</text>
+<text x="66" y="160.8" font-size="1.65" text-anchor="middle" >Red: projected body overlaps  •  Gray end bands: illustrative rack rail zones</text>
+<text x="6" y="166" font-size="1.7" text-anchor="start" >Mono: J1 → display; J2 → IN, PRESET CV, OUT</text>
+<text x="6" y="169.5" font-size="1.7" text-anchor="start" >Stereo: J1 → display; J2 → IN R, OUT L</text>
+<text x="6" y="173.0" font-size="1.6" text-anchor="start" >J1/J2 centers: panel y13 / y116. Both need explicit Z / footprint resolution.</text>
+<text x="6" y="176.2" font-size="1.5" text-anchor="start" >USB / Seed placement and extraction envelopes are not qualified by this projection.</text>
+</svg>

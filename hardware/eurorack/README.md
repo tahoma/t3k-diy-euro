@@ -13,6 +13,9 @@ Use the [inter-board draft](../../docs/eurorack/dev-v1-board-interface.md) for b
 candidate connector numbering and spacing. Use the [panel studies](../../docs/eurorack/front-panel-sketch.md)
 for control positions and provisional envelopes.
 
+The [10 mm fit coupon](fit-coupon/README.md) has small unpowered Mono and Stereo layouts,
+1:1 drill sheets, fabrication exports and bench checks.
+
 These starter projects contain schematic scope notes. The three I/O PCB outlines are open pending
 bench and packaging work. Schematic capture, footprint selection, stack-up, placement and routing
 are pending. A blank-project ERC or DRC does not qualify the hardware for fabrication.
