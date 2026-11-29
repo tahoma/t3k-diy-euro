@@ -53,6 +53,10 @@ The current provisional centers, measured from each panel's upper-left corner, a
 Both USB-C openings sit 4.84 mm from the right edge. The provisional 16 mm-wide
 rotated USB rear envelope extends 3.16 mm past that edge on both variants. On Mono it
 also overlaps the display's 20 mm-wide carrier envelope by 3.16 × 10.00 mm in projection.
+The [3D stack trial](front-panel-z-stackup.md#usb-c-and-j1-3d-stack-trial) clears the display and
+J1 at the current USB-C centers using the compact extender, a shorter J1 shifted left and
+upper-right relief in both boards. Verify the selected parts, plug seating, retainer and full
+cable route in #20 and #21 before freezing the layout.
 
 Mono uses a 14.82 mm parameter-pot pitch to fit the labels below the 12 mm washers.
 The Mono BYP and FX legends share a y=89.45 mm baseline.
@@ -191,7 +195,8 @@ The width convention is `HP × 5.08 - 0.30 mm`, giving illustrative widths **30.
 
 The active layouts have no front or mounting overlaps. The provisional USB rear body extends
 3.16 mm past the right edge on both variants. It crosses the Mono display rear envelope and
-clears the Stereo display rear envelope by 7.00 mm.
+clears the Stereo display rear envelope by 7.00 mm. The [compact extender trial](front-panel-z-stackup.md#compact-usb-c-extender-trial)
+checks a narrower inlet separately.
 
 | Active study | Hand/plug-envelope overlaps | Hand/plug envelopes beyond panel | USB cable-to-rear-body projection intersections |
 | ---          | ---                         | ---                              | ---                                             |

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="650" viewBox="0 0 940 650">
+<title>Threaded USB-C fit and Amphenol depth comparison for T3K and ST3K</title>
+<desc>Moving the existing port down leaves an 11 mm threaded hole crossing the side on both panels. The PCB route takes 39.8 mm depth seated, saving 31.5 mm on Mono and 29.0 mm on Stereo.</desc>
+<style>
+text {font-family:system-ui,sans-serif;fill:#eaf0f5}
+.small{font-size:13px;fill:#b4c5d4}.tiny{font-size:11px;fill:#d6e1eb}
+.head{font-size:25px;font-weight:700}.sub{font-size:18px;font-weight:650}
+.number{font-size:13px;font-weight:700}
+</style>
+<rect width="940" height="650" rx="18" fill="#101b29"/>
+
+<text x="32" y="42" class="head" text-anchor="start">Can the USB-C opening move into the legend space?</text>
+<text x="32" y="65" class="small" text-anchor="start">Upper panel plan · dimensions in mm · hardware envelopes shown behind the face</text>
+<text x="66" y="103" class="sub" text-anchor="start">6 HP · T3K Mono</text>
+<rect x="66.00" y="115.00" width="211.26" height="245.00" fill="#27384b" rx="4" stroke="#63758b"/>
+<rect x="66.00" y="115.00" width="211.26" height="42.00" fill="#455972"/>
+<text x="74" y="139" class="tiny" text-anchor="start">Rail</text>
+<rect x="69.50" y="165.05" width="140.00" height="70.00" fill="#345e83" rx="3"/>
+<text x="76" y="207.05" class="tiny" text-anchor="start">Display carrier</text>
+<rect x="126.13" y="254.30" width="91.00" height="98.00" fill="#465266" rx="3"/>
+<text x="171.63" y="304" class="tiny" text-anchor="middle">SELECT body</text>
+<rect x="229.38" y="169.25" width="28.00" height="63.00" fill="#3dd6bc" rx="4"/>
+<path d="M 243.38 224.2 V 248.9" stroke="#ff9897" stroke-width="1.5" stroke-dasharray="3 3"/>
+<circle cx="243.38" cy="252.9" r="49" fill="none" stroke="#ff9293" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="243.38" cy="252.9" r="38.5" fill="none" stroke="#ff9293" stroke-width="2"/>
+<line x1="277.26" y1="157" x2="277.26" y2="360" stroke="#d6e2ef"/>
+<text x="300.26" y="261.9" class="tiny" text-anchor="start">edge</text>
+<text x="507" y="103" class="sub" text-anchor="start">8 HP · ST3K Stereo</text>
+<rect x="507.00" y="115.00" width="282.38" height="245.00" fill="#27384b" rx="4" stroke="#63758b"/>
+<rect x="507.00" y="115.00" width="282.38" height="42.00" fill="#455972"/>
+<text x="515" y="139" class="tiny" text-anchor="start">Rail</text>
+<rect x="510.50" y="165.05" width="140.00" height="70.00" fill="#345e83" rx="3"/>
+<text x="517" y="207.05" class="tiny" text-anchor="start">Display carrier</text>
+<rect x="649.73" y="254.30" width="91.00" height="98.00" fill="#465266" rx="3"/>
+<text x="695.23" y="304" class="tiny" text-anchor="middle">SELECT body</text>
+<rect x="741.50" y="169.25" width="28.00" height="63.00" fill="#3dd6bc" rx="4"/>
+<path d="M 755.5 224.2 V 248.9" stroke="#ff9897" stroke-width="1.5" stroke-dasharray="3 3"/>
+<circle cx="755.5" cy="252.9" r="49" fill="none" stroke="#ff9293" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="755.5" cy="252.9" r="38.5" fill="none" stroke="#ff9293" stroke-width="2"/>
+<line x1="789.38" y1="157" x2="789.38" y2="360" stroke="#d6e2ef"/>
+<text x="812.38" y="261.9" class="tiny" text-anchor="start">edge</text>
+<rect x="33.00" y="378.00" width="12.00" height="10.00" fill="#3dd6bc" rx="2"/>
+<text x="52" y="387" class="small" text-anchor="start">Current slot</text>
+<circle cx="166" cy="383" r="6" fill="none" stroke="#ff9293" stroke-width="2"/>
+<text x="180" y="387" class="small" text-anchor="start">Lowered Ø11 drill</text>
+<circle cx="321" cy="383" r="7" fill="none" stroke="#ff9293" stroke-width="2" stroke-dasharray="3 2"/>
+<text x="335" y="387" class="small" text-anchor="start">≈Ø14 nut</text>
+<text x="498" y="387" class="small" text-anchor="start">Same edge overhang anywhere along that centerline</text>
+<path d="M32 410H908" stroke="#3a4c61"/>
+<text x="32" y="447" class="head" text-anchor="start">Seated USB route depth from the finished face</text>
+<rect x="33.00" y="463.00" width="14.00" height="8.00" fill="#3dd6bc" rx="2"/>
+<text x="55" y="471" class="small" text-anchor="start">PCB-mounted Amphenol + short plug-in harness</text>
+<rect x="427.00" y="463.00" width="14.00" height="8.00" fill="#889cb5" rx="2"/>
+<text x="449" y="471" class="small" text-anchor="start">Panel-retained ADT-Link route</text>
+<text x="33" y="510" class="sub" text-anchor="start">6 HP Mono</text>
+<rect x="161.00" y="492.00" width="584.65" height="13.00" fill="#889cb5" rx="4"/>
+<text x="754.6455612635272" y="503" class="number" text-anchor="start">71.3 mm</text>
+<rect x="161.00" y="512.00" width="326.20" height="13.00" fill="#3dd6bc" rx="4"/>
+<text x="496.20050999999995" y="523" class="number" text-anchor="start">39.8 mm</text>
+<text x="890" y="515" class="number" text-anchor="end">31.5 mm saved</text>
+<text x="33" y="576" class="sub" text-anchor="start">8 HP Stereo</text>
+<rect x="161.00" y="558.00" width="563.82" height="13.00" fill="#889cb5" rx="4"/>
+<text x="733.8175612635271" y="569" class="number" text-anchor="start">68.8 mm</text>
+<rect x="161.00" y="578.00" width="326.20" height="13.00" fill="#3dd6bc" rx="4"/>
+<text x="496.20050999999995" y="589" class="number" text-anchor="start">39.8 mm</text>
+<text x="890" y="581" class="number" text-anchor="end">29.0 mm saved</text>
+<text x="32" y="632" class="small" text-anchor="start">Nominal CAD dimensions. The new harness stays at 39.8 mm during 10 mm of Seed plug travel.</text>
+</svg>

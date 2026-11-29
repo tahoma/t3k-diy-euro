@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1070" height="707" viewBox="0 0 1070 707">
+<title>USB-C path to the Seed3, insertion travel, and front inlet support</title>
+<desc>Side projection of the complete ribbon routes for T3K Mono and ST3K Stereo,
+including the installed and withdrawn positions, plus an inset showing the captive inlet retainer.</desc>
+<style>
+text{font:15px Arial,sans-serif;fill:#26384c}.heading{font-size:26px;font-weight:700}.subhead{font-size:18px;font-weight:700}.fine{font-size:13px}.strong{font-weight:700}.board{fill:#d6dfd9;stroke:#55806d}.seed{fill:#d8e5f5;stroke:#456d97}.shell{fill:#225b58;stroke:#225b58}.retainer{fill:#aac4e2;stroke:#375978;stroke-width:1.5}.seated,.service,.pointer{fill:none;stroke-linejoin:round}.seated{stroke:#087b72;stroke-width:3.9}.service{stroke:#ad5728;stroke-width:3.2;stroke-dasharray:5.5 4}.pointer{stroke:#526f8a;stroke-width:1.25}.grid{stroke:#d9e1e7;stroke-width:1}.port{fill:#305065}
+</style>
+<rect width="1070" height="707" fill="#f8fafc"/>
+<text x="23.00" y="37.00" class="heading" text-anchor="start">USB-C route and plug service</text>
+<text x="23.00" y="62.00" class="" text-anchor="start">Same extender family and routing pattern for both panels. Depth is measured from the visible face.</text>
+<line x1="529.00" y1="84.00" x2="529.00" y2="461.00" class="grid"/>
+<text x="58.00" y="95.00" class="subhead" text-anchor="start">T3K · 6 HP Mono</text>
+<line x1="58.00" y1="105.00" x2="500.90" y2="105.00" class="grid"/>
+<text x="49.83" y="109.00" class="fine" text-anchor="end">0</text>
+<line x1="58.00" y1="191.00" x2="500.90" y2="191.00" class="grid"/>
+<text x="49.83" y="195.00" class="fine" text-anchor="end">20</text>
+<line x1="58.00" y1="277.00" x2="500.90" y2="277.00" class="grid"/>
+<text x="49.83" y="281.00" class="fine" text-anchor="end">40</text>
+<line x1="58.00" y1="363.00" x2="500.90" y2="363.00" class="grid"/>
+<text x="49.83" y="367.00" class="fine" text-anchor="end">60</text>
+<line x1="58.00" y1="449.00" x2="500.90" y2="449.00" class="grid"/>
+<text x="49.83" y="453.00" class="fine" text-anchor="end">80</text>
+<rect x="135.40" y="154.88" width="361.20" height="6.88" class="board"/>
+<rect x="135.40" y="204.76" width="361.20" height="6.88" class="board"/>
+<rect x="58.00" y="105.00" width="438.60" height="6.88" class="board"/>
+<rect x="105.30" y="111.88" width="10.75" height="102.40" class="shell"/>
+<text x="122.50" y="139.40" class="fine" text-anchor="start">Panel sleeve</text>
+<rect x="244.10" y="248.19" width="219.94" height="30.10" class="seed"/>
+<text x="260.10" y="270.55" class="fine strong" text-anchor="start">Seed3 (USB facing up the panel)</text>
+<rect x="234.73" y="257.61" width="9.37" height="9.46" class="port"/>
+<text x="500.90" y="442.55" class="fine" text-anchor="end">Depth, mm</text>
+<text x="268.70" y="340.21" class="fine" text-anchor="start">10 mm axial withdrawal</text>
+<line x1="195.60" y1="320.00" x2="238.60" y2="320.00" class="pointer"/>
+<text x="156.90" y="233.57" class="fine" text-anchor="start">24 mm ribbon twist</text>
+<polyline points="152.60,230.56 131.10,230.56 131.10,294.20 110.67,294.20" class="pointer"/>
+<polyline points="110.67,214.28 110.67,404.06 110.90,407.43 111.55,410.73 112.64,413.93 114.13,416.96 116.01,419.76 118.23,422.30 120.77,424.53 123.58,426.40 126.60,427.89 129.80,428.98 133.11,429.64 136.47,429.86 164.76,429.86 168.13,429.64 171.44,428.98 174.63,427.89 177.66,426.40 180.47,424.53 183.01,422.30 185.23,419.76 187.11,416.96 188.60,413.93 189.68,410.73 190.34,407.43 190.56,404.06 190.56,357.00 188.89,262.29" class="service"/>
+<polyline points="110.67,214.28 110.67,382.56 110.90,385.93 111.55,389.23 112.64,392.43 114.13,395.46 116.01,398.26 118.23,400.80 120.77,403.03 123.58,404.90 126.60,406.39 129.80,407.48 133.11,408.14 136.47,408.36 207.76,408.36 211.13,408.14 214.44,407.48 217.63,406.39 220.66,404.90 223.47,403.03 226.01,400.80 228.23,398.26 230.11,395.46 231.60,392.43 232.68,389.23 233.34,385.93 233.56,382.56 233.56,357.00 231.89,262.29" class="seated"/>
+<text x="273.00" y="402.99" class="fine strong" text-anchor="start">71.3 mm installed</text>
+<text x="273.00" y="422.34" class="fine" text-anchor="start">76.3 mm during withdrawal</text>
+<text x="594.00" y="95.00" class="subhead" text-anchor="start">ST3K · 8 HP Stereo</text>
+<line x1="594.00" y1="105.00" x2="1036.90" y2="105.00" class="grid"/>
+<text x="585.83" y="109.00" class="fine" text-anchor="end">0</text>
+<line x1="594.00" y1="191.00" x2="1036.90" y2="191.00" class="grid"/>
+<text x="585.83" y="195.00" class="fine" text-anchor="end">20</text>
+<line x1="594.00" y1="277.00" x2="1036.90" y2="277.00" class="grid"/>
+<text x="585.83" y="281.00" class="fine" text-anchor="end">40</text>
+<line x1="594.00" y1="363.00" x2="1036.90" y2="363.00" class="grid"/>
+<text x="585.83" y="367.00" class="fine" text-anchor="end">60</text>
+<line x1="594.00" y1="449.00" x2="1036.90" y2="449.00" class="grid"/>
+<text x="585.83" y="453.00" class="fine" text-anchor="end">80</text>
+<rect x="671.40" y="154.88" width="361.20" height="6.88" class="board"/>
+<rect x="671.40" y="204.76" width="361.20" height="6.88" class="board"/>
+<rect x="594.00" y="105.00" width="438.60" height="6.88" class="board"/>
+<rect x="641.30" y="111.88" width="10.75" height="102.40" class="shell"/>
+<text x="658.50" y="139.40" class="fine" text-anchor="start">Panel sleeve</text>
+<rect x="780.10" y="248.19" width="219.94" height="30.10" class="seed"/>
+<text x="796.10" y="270.55" class="fine strong" text-anchor="start">Seed3 (USB facing up the panel)</text>
+<rect x="770.73" y="257.61" width="9.37" height="9.46" class="port"/>
+<text x="1036.90" y="442.55" class="fine" text-anchor="end">Depth, mm</text>
+<text x="804.70" y="340.21" class="fine" text-anchor="start">10 mm axial withdrawal</text>
+<line x1="731.60" y1="320.00" x2="774.60" y2="320.00" class="pointer"/>
+<text x="692.90" y="233.57" class="fine" text-anchor="start">24 mm ribbon twist</text>
+<polyline points="688.60,230.56 667.10,230.56 667.10,294.20 646.67,294.20" class="pointer"/>
+<polyline points="646.67,214.28 646.67,393.14 646.90,396.50 647.55,399.81 648.64,403.01 650.13,406.04 652.01,408.84 654.23,411.38 656.77,413.60 659.58,415.48 662.60,416.97 665.80,418.06 669.11,418.71 672.48,418.94 700.76,418.94 704.13,418.71 707.44,418.06 710.63,416.97 713.66,415.48 716.47,413.60 719.01,411.38 721.23,408.84 723.11,406.04 724.60,403.01 725.68,399.81 726.34,396.50 726.56,393.14 726.56,357.00 724.89,262.29" class="service"/>
+<polyline points="646.67,214.28 646.67,371.64 646.90,375.00 647.55,378.31 648.64,381.51 650.13,384.54 652.01,387.34 654.23,389.88 656.77,392.10 659.58,393.98 662.60,395.47 665.80,396.56 669.11,397.21 672.48,397.44 743.76,397.44 747.13,397.21 750.44,396.56 753.63,395.47 756.66,393.98 759.47,392.10 762.01,389.88 764.23,387.34 766.11,384.54 767.60,381.51 768.68,378.31 769.34,375.00 769.56,371.64 769.56,357.00 767.89,262.29" class="seated"/>
+<text x="809.00" y="402.99" class="fine strong" text-anchor="start">68.8 mm installed</text>
+<text x="809.00" y="422.34" class="fine" text-anchor="start">73.8 mm during withdrawal</text>
+<line x1="24.00" y1="483.00" x2="1047.00" y2="483.00" class="grid"/>
+<text x="25.00" y="515.00" class="subhead" text-anchor="start">How the front inlet is held</text>
+<text x="25.00" y="541.00" class="" text-anchor="start">A split collar registers the socket at the faceplate. Thin side straps connect it to a rear stop.</text>
+<text x="25.00" y="565.00" class="" text-anchor="start">The stop bears on the rigid sleeve shoulder. The foot screws to the I/O PCB below the notch.</text>
+<text x="25.00" y="589.00" class="strong" text-anchor="start">The I/O standoffs carry the load back to the faceplate. The ribbon stays free.</text>
+<text x="25.00" y="627.00" class="fine" text-anchor="start">The retainer is a trial. Verify the sleeve shoulder, fastening, and insertion load on a sample.</text>
+<text x="25.00" y="661.00" class="fine strong" text-anchor="start">Modeled free ribbon span 88 mm · four 6 mm-radius bends on the cable centerline</text>
+<line x1="26.00" y1="680.00" x2="63.00" y2="680.00" class="seated"/>
+<text x="72.00" y="684.00" class="fine" text-anchor="start">Seated</text>
+<line x1="178.00" y1="680.00" x2="215.00" y2="680.00" class="service"/>
+<text x="225.00" y="684.00" class="fine" text-anchor="start">Withdrawn</text>
+<rect x="700.00" y="521.00" width="12.00" height="102.00" class="board"/>
+<rect x="701.00" y="567.00" width="248.00" height="20.00" class="shell"/>
+<rect x="712.00" y="551.00" width="48.00" height="14.00" class="retainer"/>
+<rect x="712.00" y="589.00" width="48.00" height="14.00" class="retainer"/>
+<rect x="760.00" y="552.00" width="179.00" height="10.00" class="retainer"/>
+<rect x="760.00" y="592.00" width="179.00" height="10.00" class="retainer"/>
+<rect x="938.00" y="560.00" width="11.00" height="11.00" class="retainer"/>
+<rect x="938.00" y="583.00" width="11.00" height="11.00" class="retainer"/>
+<rect x="750.00" y="602.00" width="34.00" height="27.00" class="retainer"/>
+<rect x="735.00" y="629.00" width="78.00" height="9.00" class="board"/>
+<line x1="950.00" y1="577.00" x2="1027.00" y2="577.00" class="seated"/>
+<text x="690.00" y="646.00" class="fine" text-anchor="start">Faceplate</text>
+<text x="775.00" y="651.00" class="fine" text-anchor="start">I/O foot</text>
+<text x="920.00" y="541.00" class="fine" text-anchor="start">Rear stop</text>
+<text x="959.00" y="606.00" class="fine" text-anchor="start">Free ribbon</text>
+</svg>

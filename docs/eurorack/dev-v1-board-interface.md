@@ -61,7 +61,9 @@ over its bench harness before selecting the product parts and pull-ups.
   Repeated return contacts are the respective AGND/DGND nets. Their connection, current paths and
   any shielding are layout/power decisions, including when both boards and USB are attached.
 - Use a separate short shielded extender from the panel USB-C inlet straight to the Seed3 USB-C
-  port. [#21](https://github.com/tahoma/t3k-diy-euro/issues/21) verifies orientation, CC/data,
+  port. The [PCB-mounted inlet option](front-panel-z-stackup.md#pcb-mounted-usb-c-inlet-option)
+  uses a short dedicated harness as the first trial. J1 still has no assigned USB contacts.
+  [#21](https://github.com/tahoma/t3k-diy-euro/issues/21) verifies orientation, CC/data,
   VBUS/backfeed, shielding and routine updates. Keep rear access to BOOT/RESET for forced recovery.
   [#80](https://github.com/tahoma/t3k-diy-euro/issues/80) can qualify the received Seed3 standalone
   before attaching Dev v1. Verify the connected USB-only, rack-only, both-supplied and off states
@@ -180,7 +182,9 @@ Product connector choice is open.
 
 ## Placement and spacing study
 
-[Connector and processor envelope study](figures/interboard-envelope-study.png) ·
+### Centered connector baseline
+
+[Earlier connector and processor envelope study](figures/interboard-envelope-study.png) ·
 [Editable drawing](figures/interboard-envelope-study.svg)
 
 Panel coordinates follow the [working front-panel study](front-panel-sketch.md), measured in mm
@@ -194,25 +198,28 @@ tolerance allowance.
 | J1, top    |             (14.0, 5.0) |    13.0 | 1.27 mm pitch, 17.78 mm between end contacts | 27.0 × 8.0 mm        |
 | J2, bottom |           (14.0, 108.0) |   116.0 | 1.27 mm pitch, 11.43 mm between end contacts | 20.5 × 8.0 mm        |
 
-**There are 103.0 mm between connector centers**, with both axes horizontal. In the centered
+**There are 103.0 mm between connector centers**, with both axes horizontal. In this earlier centered
 stack trial, panel x = 15.09 mm on Mono and x = 20.17 mm on Stereo for both connectors. The
 trial projected areas include the connector body and working room at the footprint. Cable bend,
 standoffs and latch/finger access require additional clearance. For Dev v1, use the same pinout
 on a flat, side-by-side fixture and place the mating ends independently for probe and cable
 access. Use the shortest practical harness and record the tested length and topology.
 
-The [Stereo PRESET stack-up check](stereo-preset-stackup.md#j1-in-the-panel-plane) gives
-the minimum fitted-edge clearance for J1 at y=13.0 mm and a y=12.0 mm alternative
-if it needs the full 8 mm reservation. Use the same final center on both mates.
+The [Stereo selector stack-up check](stereo-preset-stackup.md#j1-in-the-panel-plane)
+compares the current encoder pad projection with this centered J1 trial. Use the same final center
+on both mates.
 
+The centered baseline zones clear the illustrative rack rail bands at y = 0–6 and 122.5–128.5 mm.
+On both panels, J1 overlaps the rear display and vertical USB-C envelopes in projection.
+Both USB-C inlets are 4.84 mm from the right edge in the
+[working panel study](front-panel-sketch.md). The provisional USB-C rear body extends
+3.16 mm past the right edge on both panels, and intersects the Mono display rear body
+by 3.16 × 10.00 mm. Check a compact or asymmetric right-angle receptacle, actual display
+housing, inward cable bend, plug insertion path and J1 mating clearance in #20 and #21.
 
-The two trial zones clear the illustrative rack rail bands at y = 0–6 and 122.5–128.5 mm.
-On both panels, J1 overlaps the rear display envelope in projection. J2 overlaps all three
-bottom-row jack envelopes on Mono, including PRESET CV, and the two inner audio jack envelopes on
-Stereo. The outer stereo audio jack envelopes have only about 0.25 mm plan-view clearance to J2.
-The common panel USB center at x = 7.0 has a 5.08 mm difference in x relative to the centered
-processor between variants. Use a flexible extender path or revisit the board datum if the
-actual cable and Seed3 position require it.
+J2 overlaps all three bottom-row jack envelopes on Mono, including `SELECT.CV`, and the
+two inner audio jack envelopes on Stereo. The outer Stereo audio jack envelopes have
+about 0.25 mm plan-view clearance to J2.
 
 Use the [front-panel Z check](front-panel-z-stackup.md) to set the separate faceplate-to-I/O
 spacing from the actual controls and mounting hardware.
@@ -230,3 +237,35 @@ width/depth in both panels. Standoffs should support assembly loads independentl
 [#81](https://github.com/tahoma/t3k-diy-euro/issues/81) covers assembled carrier continuity,
 reference/ID, sensing and timing. Dimensions here are layout inputs and remain subject to
 that clearance review and hardware evidence.
+
+### Compact product J1 and USB relief trial
+
+The [USB-C and J1 stack study](front-panel-z-stackup.md#usb-c-and-j1-3d-stack-trial) keeps
+the panel jack centers at (25.34, 12.25) mm on Mono and (35.50, 12.25) mm on Stereo. The
+ADT-Link UT2H-UT4F sleeve clears the display rear envelope in plan and crosses the old
+centered J1 reservation and board slabs in depth. For the product trial, use a more compact
+J1 and a relief at the upper right of both boards.
+
+| Item                    | Product trial                                                                                                                                                                                                                                                                          |
+| ---                     | ---                                                                                                                                                                                                                                                                                    |
+| J1 candidate            | Samtec `ERM5-020-05.0-L-DV-K-TR` and `ERF5-020-05.0-L-DV-K-TR`. The [manufacturer pairing](https://www.samtec.com/products/erm5?technicalDetailsblock=true) specifies 40 positions, 0.50 mm pitch and 10.00 mm nominal stack height. The modeled mating envelope is 19 × 8 mm in plan. |
+| J1 location             | Processor-local (10.50, 5.00) mm on both product builds. Panel x is 11.59 mm on Mono and 16.67 mm on Stereo at y=13.00 mm. J1 and J2 stay 103 mm apart along panel y.                                                                                                                  |
+| USB board passage       | Allow 5.00 × 11.50 mm for the sleeve, with y=6.50–18.00 mm on both panels, x=22.84–27.84 mm on Mono and x=33.00–38.00 mm on Stereo. Open the I/O cutout from the passage to the right board edge.                                                                                      |
+| Shared processor relief | Open the upper-right corner from processor-local x=21.75 mm to the right edge, through y=0–10.00 mm. This clears the USB passage with the existing common centered processor position on both variants.                                                                                |
+| J1-to-USB passage       | 1.75 mm plan gap on Mono and 6.83 mm on Stereo at those trial positions.                                                                                                                                                                                                               |
+
+Keep the Dev v1 SHF/FFSD 1.27 mm bench harness and the 30 logical J1 contacts above. Map those
+assignments to the 40 physical contacts after choosing the exact product pair and checking
+the two mating orientations. Use an adapter to mate the Dev v1 harness to a populated compact
+product J1. Leave ten positions unassigned in the trial. Review polarization,
+wrong-mate prevention, standoffs, footprint assembly, contact-current derating and rail drop.
+Choose a J2 pair that matches the final mated height. The
+[full USB-C routing trial](front-panel-z-stackup.md#full-usb-c-route-and-retainer) places
+the Seed3 USB mouth at processor-local x=10.50 mm, panel y=42.00 mm, pointing toward the
+panel top. It uses an 8.50 mm socket seating budget and a rearward exit from the right-angle plug.
+Check the depth against the target case and power connection before fixing Seed placement. Confirm the physical display tails,
+carrier, Seed3, regulator, strain relief and cable service path with the selected parts under
+[#20](https://github.com/tahoma/t3k-diy-euro/issues/20),
+[#21](https://github.com/tahoma/t3k-diy-euro/issues/21) and
+[#35](https://github.com/tahoma/t3k-diy-euro/issues/35). The diagram shows the product
+envelopes at nominal dimensions. [3D stack drawing](figures/usb-c-j1-stack.svg)
