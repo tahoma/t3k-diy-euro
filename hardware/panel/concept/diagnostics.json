@@ -2315,11 +2315,19 @@
         "access": {
           "illustrative_rail_band_intrusions": [
             {
-              "id": "gate_l",
+              "id": "audio_in_l",
               "optional": false
             },
             {
-              "id": "gate_r",
+              "id": "audio_in_r",
+              "optional": false
+            },
+            {
+              "id": "audio_out_l",
+              "optional": false
+            },
+            {
+              "id": "audio_out_r",
               "optional": false
             }
           ],
@@ -2328,9 +2336,9 @@
             {
               "bounds_mm": [
                 -1.0,
-                32.2,
+                35.0,
                 15.0,
-                48.2
+                51.0
               ],
               "id": "pot_drive",
               "optional": false
@@ -2338,9 +2346,9 @@
             {
               "bounds_mm": [
                 25.34,
-                32.2,
+                35.0,
                 41.34,
-                48.2
+                51.0
               ],
               "id": "pot_level",
               "optional": false
@@ -2348,9 +2356,9 @@
             {
               "bounds_mm": [
                 -1.0,
-                51.8,
+                54.6,
                 15.0,
-                67.8
+                70.6
               ],
               "id": "pot_bass",
               "optional": false
@@ -2358,9 +2366,9 @@
             {
               "bounds_mm": [
                 25.34,
-                51.8,
+                54.6,
                 41.34,
-                67.8
+                70.6
               ],
               "id": "pot_treble",
               "optional": false
@@ -2378,9 +2386,9 @@
             {
               "bounds_mm": [
                 -0.85,
-                98.0,
+                111.1,
                 11.15,
-                110.0
+                123.1
               ],
               "id": "audio_in_l",
               "optional": false
@@ -2388,9 +2396,9 @@
             {
               "bounds_mm": [
                 29.15,
-                98.0,
+                111.1,
                 41.15,
-                110.0
+                123.1
               ],
               "id": "audio_out_r",
               "optional": false
@@ -2398,9 +2406,9 @@
             {
               "bounds_mm": [
                 29.15,
-                111.0,
+                77.0,
                 41.15,
-                123.0
+                89.0
               ],
               "id": "gate_r",
               "optional": false
@@ -2423,15 +2431,6 @@
                 16.0
               ],
               "b": "pot_noise_gate",
-              "optional": false
-            },
-            {
-              "a": "pot_level",
-              "aabb_overlap_mm": [
-                16.0,
-                0.8
-              ],
-              "b": "pot_preset",
               "optional": false
             },
             {
@@ -2459,6 +2458,60 @@
                 12.0
               ],
               "b": "cv_preset",
+              "optional": false
+            },
+            {
+              "a": "cv_drive",
+              "aabb_overlap_mm": [
+                12.0,
+                0.75
+              ],
+              "b": "cv_bass",
+              "optional": false
+            },
+            {
+              "a": "cv_level",
+              "aabb_overlap_mm": [
+                12.0,
+                0.75
+              ],
+              "b": "cv_treble",
+              "optional": false
+            },
+            {
+              "a": "cv_level",
+              "aabb_overlap_mm": [
+                10.19,
+                0.4
+              ],
+              "b": "gate_r",
+              "optional": false
+            },
+            {
+              "a": "cv_noise_gate",
+              "aabb_overlap_mm": [
+                12.0,
+                0.75
+              ],
+              "b": "cv_mid",
+              "optional": false
+            },
+            {
+              "a": "cv_bass",
+              "aabb_overlap_mm": [
+                10.15,
+                0.75
+              ],
+              "b": "audio_in_l",
+              "optional": false
+            },
+            {
+              "a": "cv_treble",
+              "aabb_overlap_mm": [
+                10.19,
+                0.75
+              ],
+              "b": "audio_out_r",
               "optional": false
             },
             {
@@ -2518,7 +2571,7 @@
           ],
           "rear_clearance_at_most_0_5_mm": [],
           "required_out_of_panel_count": 8,
-          "required_overlap_count": 12
+          "required_overlap_count": 17
         },
         "cable": {
           "illustrative_rail_band_intrusions": [],
@@ -2581,15 +2634,14 @@
         }
       },
       "manufacturing_fit_verified": false,
-      "minimum_jack_row_pitch_mm": 12,
+      "minimum_jack_row_pitch_mm": 11.25,
       "notes": [
-        "Preset section above six parameter pots.",
-        "USB left / PRESET CV center / encoder right.",
-        "Top pots: INPUT / GATE / OUTPUT.",
-        "Lower pots: LOW / MID / HIGH.",
-        "Parameter-row pitch remains 19.6 mm.",
-        "USB shares mono position (7, 25.9).",
-        "Actual stack / cable / hand access remain #20."
+        "Original T3K / Arial Narrow on black.",
+        "Upper presets; contiguous parameter block.",
+        "Jack rows: BYP / CV / EQ CV / audio.",
+        "FX lamps aligned at y=74.8 mm.",
+        "Bottom: IN L/MONO / IN R / OUT L / OUT R.",
+        "Body, cable / hand / rack fit unqualified."
       ],
       "optional_inventory": {},
       "panel_height_mm": 128.5,
@@ -2609,7 +2661,7 @@
     }
   ],
   "method": "2D envelope intersection; zero-clearance touching is not overlap; no z/depth fit proof.",
-  "model_sha256": "1e9d4ed29a5147d682e68d4f202b2fb1ab4e8a6ce47d997b08b704d8b9f77d90",
+  "model_sha256": "6296f048a4554aea977ac7a31222c175b33d4091b182219fb14d24b847c922ea",
   "schema_version": 1,
   "units": "mm"
 }

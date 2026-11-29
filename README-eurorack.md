@@ -44,16 +44,24 @@ The main interface goals are:
   [analog front-end ID contract](docs/eurorack/frontend-identification.md). The map also reserves
   Dev v1 for the initial development board; its operational capabilities remain to be specified.
 
+The active panel art follows the pedal's minimalist light-on-black treatment, original T3K
+wordmark and Arial Narrow labels; see the [artwork reference](docs/eurorack/front-panel-sketch.md#pedal-artwork-reference).
+
 The compact studies include **6 HP mono** and **8 HP stereo** concepts. Panel width, selected parts,
 board stack, connector clearances and ergonomics are provisional; mono-first release order is not
 an accepted schedule. See the [working front-panel sketch](docs/eurorack/front-panel-sketch.md).
 Both active sketches group the PRESET encoder, display and front USB above the six primary pots.
 Both use USB in the left column, PRESET CV in the center column and the encoder in the right
 column. Mono retains its lower-half jack grid with IN, PRESET CV, OUT across the lower row; stereo
-places PRESET CV in its upper section's center column. The 6 HP mono pots
-form a three-row block: INPUT/GATE/OUTPUT down the left and LOW/MID/HIGH down the right. The 8 HP stereo primary rows run INPUT/GATE/OUTPUT above LOW/MID/HIGH. These are provisional
-positions pending #20 packaging checks. LOW/HIGH are UI aliases for internal BASS/TREBLE; this visual
-order preserves the existing
+places PRESET CV in its upper section's center column. The 6 HP mono pots form a three-row block:
+INPUT/GATE/OUTPUT down the left and LOW/MID/HIGH down the right. The 8 HP stereo primary rows run
+INPUT/GATE/OUTPUT above LOW/MID/HIGH.
+
+Below the pots, both variants put bypass toggles/gates and FX indication first, then
+INPUT/GATE/OUTPUT CV, LOW/MID/HIGH CV, and audio at the bottom. Mono's bottom row is IN/PRESET CV/OUT;
+its FX indicator is at the left, matching the stereo FX L zone. This spacing aims to ease finger
+access around the knobs and patch cables. Positions and access remain provisional pending #20
+checks. LOW/HIGH are UI aliases for internal BASS/TREBLE; visual order preserves the existing
 ADC scan and pin assignments. A common processing board and alternative front ends require full
 mechanical/interface validation. Supported processing combinations and preset-switching rates also
 require target measurements.

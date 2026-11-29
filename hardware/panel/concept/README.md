@@ -21,14 +21,17 @@ files retain the assumptions and calculated warnings.
 
 Both USB centers are **(7, 25.9) mm, unrotated**, measured from the panel's top-left corner. Mono
 encoder is (23.18,25.9); stereo is (33.34,25). Mono PRESET CV remains in the lower bank at
-(15.09,102.3), with **IN / PRESET CV / OUT** across that row. Stereo PRESET CV is (20.17,25.9).
+(15.09,117.1), with **IN / PRESET CV / OUT** across that row. Stereo PRESET CV is (20.17,25.9).
 The shared top interface is a processing-board study; Seed3 alignment, cable routing and the
 complete board sandwich remain #20 work.
 
-Mono parameter rows are y=40.2 / 53.6 / 67.0 mm (13.4 mm pitch); stereo rows are y=40.2 / 59.8 mm
-(19.6 mm pitch). Mono retains the existing lower jack grid/row heights; only the audio/preset row
-is reordered. Parameter CV rows retain INPUT/GATE/OUTPUT then LOW/MID/HIGH in both variants.
-Bypass toggles/gates/FX LEDs keep their positions. Envelopes and signal identities are unchanged.
+Mono parameter rows are y=40.2 / 53.6 / 67.0 mm (13.4 mm pitch); stereo rows are y=43.0 / 62.6 mm
+(19.6 mm pitch). Both lower fields now read BYP / INPUT-GATE-OUTPUT CV / LOW-MID-HIGH CV / audio at
+y=83 / 94.6 / 105.85 / 117.1 mm. The mono bottom row remains IN/PRESET CV/OUT; stereo audio is
+IN L/MONO/IN R/OUT L/OUT R. The 11.25 mm minimum row pitch keeps the assumed bodies in bounds.
+FX LEDs align at y=74.8, above matching bypass toggles, with external FX / FX L / FX R legends.
+The ordering is intended to clear patch cables from the knobs; physical ergonomics remain open.
+Envelopes and signal identities are unchanged.
 
 The larger T3K mark remains upper right with MONO/STEREO beneath it. Display centers stay at
 (11.5,11.25) mm with PRESET above the screen. The display's rear envelope has only 0.25 mm clearance
@@ -38,6 +41,21 @@ pressure studies are unchanged. Legacy component IDs such as `pot_drive` do not 
 Mono has **21 required assemblies**: six pots, one encoder, ten signal jacks, one bypass toggle,
 one FX LED, one display and front USB. Stereo has **26**: six pots, one encoder, thirteen signal
 jacks, two bypass toggles, two FX LEDs, one display and front USB.
+
+## Pedal artwork
+
+Active layouts set `artwork_style: "pedal"`: black panel, light regular Arial Narrow label outlines
+and the exact original T3K compound wordmark. The normalized mark uses `wordmark_width_mm` under
+`panel_mark`; current width is 11.2 mm. [Artwork sources and regeneration](artwork/README.md) record
+the upstream PDF/AI and font evidence. Generated SVGs embed paths, with literal labels retained in
+`aria-label`/`title`, avoiding runtime font substitution. Normal panel regeneration still uses only
+the Python standard library; changing the outlined legend assets uses the separate artwork helper.
+Historical layouts retain their earlier metal/text style. Physical hardware colors remain illustrations.
+
+Stereo parameter pots move down 2.8 mm as a block, preserving 19.6 mm row pitch. The assumed USB
+rear-to-INPUT rear gap grows from 0.625 to 3.425 mm; EQ-to-FX-LED rear clearance is 5.025 mm after the status-row move.
+Preset controls, USB and display stay fixed. The lower-section changes above move the jacks and
+FX LEDs; selected-part and patched-hand access remain #20 work.
 
 ## Component assumptions and fit limits
 
@@ -52,8 +70,8 @@ Other controls keep their inherited envelopes: 8.5 mm pot knobs, 12 mm washers a
 
 | Current study | Front overlaps / outside | Mounting overlaps / outside | Rear overlaps / outside | Hand/plug overlaps / outside | USB cable-to-body conflicts / outside |
 | --- | --- | --- | --- | --- | --- |
-| [6 HP mono](mono/6hp-mono.png) | 0 / 0 | 0 / 0 | 0 / 0 | 20 / 13 | 1 / 1 |
-| [8 HP stereo](8hp-compact.png) | 0 / 0 | 0 / 0 | 0 / 0 | 12 / 8 | 2 / 1 |
+| [6 HP mono](mono/6hp-mono.png) | 0 / 0 | 0 / 0 | 0 / 0 | 19 / 13 | 1 / 1 |
+| [8 HP stereo](8hp-compact.png) | 0 / 0 | 0 / 0 | 0 / 0 | 17 / 8 | 2 / 1 |
 
 These results concern conservative **2D projected envelopes**. They do not establish pad routing,
 assembly tolerance, engraving clearance, actual cable bends, finger access, push support or Z-stack.
@@ -62,8 +80,11 @@ encoder rear projection is only 0.5 mm from the right edge, and both USB rear pr
 1 mm from the left edge. Panel edge is not a validated PCB edge or carrier clearance.
 
 The 6 HP parameter rows retain 13.4 mm pitch, leaving 1.4 mm between 12 mm washers for labels.
-The rear USB-to-first-pot and final-pot-to-CV gaps are only 0.625 mm. Print at 1:1 and check actual
-parts, push support, lettering and patched hand access before accepting the assembly.
+Mono rear USB-to-first-pot and OUTPUT-to-FX-LED gaps are only 0.625 mm; the first bypass-toggle
+to CV gap is 0.6 mm. Bottom audio rear bodies clear the illustrative lower rail band by 0.9 mm.
+Print at 1:1 and check actual parts, lettering and patched access before accepting the assembly.
+The rearranged, tighter jack rows trade space near the knobs for crowding lower down; access
+projections remain warnings, not a claim of validated ergonomics.
 
 The unchanged USB cable envelope is 16 x 26 mm, centered 9 mm below its jack. It projects 1 mm
 beyond the left panel edge in both variants. Mono intersects the INPUT pot body; stereo intersects

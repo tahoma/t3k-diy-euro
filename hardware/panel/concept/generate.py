@@ -11,7 +11,9 @@ import html
 import itertools
 import json
 import math
+from functools import lru_cache
 from pathlib import Path
+import xml.etree.ElementTree as ET
 
 
 HERE = Path(__file__).resolve().parent
@@ -161,12 +163,64 @@ def text(x, y, value, size=1.5, anchor="middle", extra=""):
     return f'<text x="{x:.3f}" y="{y:.3f}" font-size="{size}" text-anchor="{anchor}" {extra}>{html.escape(value)}</text>'
 
 
+PANEL_INK = '#f5f5f2'
+
+
+@lru_cache(maxsize=1)
+def label_artwork():
+    return json.loads((HERE / 'artwork' / 'arial-narrow-labels.json').read_text())
+
+
+def panel_text(layout, x, y, value, size=1.5, anchor='middle', extra=''):
+    if layout.get('artwork_style') != 'pedal':
+        return text(x, y, value, size, anchor, extra)
+    artwork = label_artwork()
+    if value not in artwork['labels']:
+        raise ValueError(f'Missing outlined label {value!r}; regenerate the panel label artwork')
+    label = artwork['labels'][value]
+    scale = size / artwork['units_per_em']
+    offset = {'middle': -label['advance'] / 2, 'end': -label['advance'], 'start': 0}[anchor]
+    return (f'<g class="panel-label" aria-label="{html.escape(value, quote=True)}" {extra}>'
+            f'<title>{html.escape(value)}</title>'
+            f'<g transform="translate({x:.3f} {y:.3f}) scale({scale:.9f} {-scale:.9f})">'
+            f'<path transform="translate({offset:.6f} 0)" d="{label["path"]}" fill="{PANEL_INK}"/>'
+            '</g></g>')
+
+
+@lru_cache(maxsize=1)
+def wordmark_artwork():
+    root = ET.parse(HERE / 'artwork' / 't3k-pedal-wordmark.svg').getroot()
+    viewbox = root.attrib['viewBox']
+    _, _, width, height = map(float, viewbox.split())
+    for element in root.iter():
+        element.tag = element.tag.rsplit('}', 1)[-1]
+        if element.tag == 'path':
+            # Each panel embeds an instance; keep IDs unique in the combined overview.
+            element.attrib.pop('id', None)
+            element.set('fill', PANEL_INK)
+    inner = ''.join(ET.tostring(child, encoding='unicode') for child in root
+                    if child.tag in ('g', 'path', 'defs'))
+    return viewbox, width, height, inner
+
+
+def panel_wordmark(right_x, bottom_y, width):
+    viewbox, source_width, source_height, inner = wordmark_artwork()
+    height = width * source_height / source_width
+    return (f'<svg class="pedal-wordmark" aria-label="T3K" x="{right_x-width:.3f}" '
+            f'y="{bottom_y-height:.3f}" width="{width:.3f}" height="{height:.3f}" '
+            f'viewBox="{viewbox}"><title>T3K</title>{inner}</svg>')
+
+
 def panel_svg(model, layout, diag, x=0, y=0):
     width, height = diag["panel_width_mm"], diag["panel_height_mm"]
+    pedal = layout.get("artwork_style") == "pedal"
+    panel_fill = "#231f20" if pedal else "url(#metal)"
+    encoder_ink = PANEL_INK if pedal else "#b9d9d5"
+    panel_class = "panel-study pedal-art" if pedal else "panel-study"
     inv = {i["id"]: i for i in model["inventory"]}
     ps = [{**inv[p["id"]], **p} for p in layout["placements"]]
-    out = [f'<g id="{layout["id"]}" transform="translate({x},{y})" class="panel-study">',
-           f'<rect width="{width}" height="{height}" rx="0.65" fill="url(#metal)" stroke="#82919c" stroke-width="0.25"/>',
+    out = [f'<g id="{layout["id"]}" transform="translate({x},{y})" class="{panel_class}">',
+           f'<rect width="{width}" height="{height}" rx="0.65" fill="{panel_fill}" stroke="#82919c" stroke-width="0.25"/>',
            '<g class="mounting-reference" fill="#d3dbe1" stroke="#7d8b96" stroke-width="0.18">']
     for my in (3, height - 3):
         out.append(f'<rect x="4.8" y="{my-1.5}" width="5.4" height="3" rx="1.5"/>')
@@ -175,10 +229,13 @@ def panel_svg(model, layout, diag, x=0, y=0):
     if mark:
         mx = width - mark['right_inset_mm']
         out.append('<g class="panel-mark">')
-        out.append(text(mx, mark['name_y_mm'], mark['name'], mark['name_size_mm'],
-                        'end', 'font-weight="700" letter-spacing="0.2"'))
-        out.append(text(mx, mark['variant_y_mm'], mark['variant'], mark['variant_size_mm'],
-                        'end', 'font-weight="650" letter-spacing="0.2"'))
+        if pedal:
+            out.append(panel_wordmark(mx, mark['name_y_mm'], mark['wordmark_width_mm']))
+        else:
+            out.append(text(mx, mark['name_y_mm'], mark['name'], mark['name_size_mm'],
+                            'end', 'font-weight="700" letter-spacing="0.2"'))
+        out.append(panel_text(layout, mx, mark['variant_y_mm'], mark['variant'], mark['variant_size_mm'],
+                              'end', 'font-weight="650" letter-spacing="0.2"'))
         out.append('</g>')
     else:
         out.append(text(width / 2, 7.7, model.get('panel_legend', 'T3K  /  STEREO'), 1.65,
@@ -199,10 +256,16 @@ def panel_svg(model, layout, diag, x=0, y=0):
                 if kind == 'usb': color = '#344552'
                 if kind == 'led': color = '#4a9f93'
                 if kind == 'recovery': color = '#4b5d68'
-                attrs = f'fill="{color}" stroke="#344653" stroke-width="0.22"'
+                if pedal:
+                    color = {'pot': '#111112', 'encoder': '#111112', 'display': '#080e0b',
+                             'usb': '#090909', 'cv': '#bcbab8', 'audio': '#bcbab8',
+                             'gate': '#bcbab8'}.get(kind, color)
+                edge = '#94908e' if pedal else '#344653'
+                attrs = f'fill="{color}" stroke="{edge}" stroke-width="0.22"'
             elif layer == 'mounting':
                 if p['kind'] not in ('pot', 'encoder'): continue
-                attrs = 'fill="#c7d0d7" stroke="#768793" stroke-width="0.18"'
+                attrs = ('fill="#302d2e" stroke="#777173" stroke-width="0.18"' if pedal else
+                         'fill="#c7d0d7" stroke="#768793" stroke-width="0.18"')
             else:
                 color = {'rear':'#da6b35','access':'#4582a4','cable':'#a765a6'}[layer]
                 attrs = f'fill="{color}" fill-opacity="0.08" stroke="{color}" stroke-width="0.22" stroke-dasharray="0.8 0.55"'
@@ -218,7 +281,7 @@ def panel_svg(model, layout, diag, x=0, y=0):
         if kind == 'pot':
             out.append(f'<path d="M {px} {py-3.4} V {py-1.65}" stroke="#ecf4f6" stroke-width="0.5" stroke-linecap="round"/>')
         elif kind == 'encoder':
-            out.append(f'<path d="M {px-2.2} {py+1.3} A 2.6 2.6 0 1 1 {px+2.2} {py+1.3} M {px+2.2} {py+1.3} l 0.1 -1.5 M {px+2.2} {py+1.3} l -1.4 -0.5" fill="none" stroke="#b9d9d5" stroke-width="0.45" stroke-linecap="round"/>')
+            out.append(f'<path d="M {px-2.2} {py+1.3} A 2.6 2.6 0 1 1 {px+2.2} {py+1.3} M {px+2.2} {py+1.3} l 0.1 -1.5 M {px+2.2} {py+1.3} l -1.4 -0.5" fill="none" stroke="{encoder_ink}" stroke-width="0.45" stroke-linecap="round"/>')
         elif kind in ('cv','audio','gate'):
             out.append(f'<circle cx="{px}" cy="{py}" r="2.2" fill="#1d2b35" stroke="#91a1ac" stroke-width="0.35"/><circle cx="{px}" cy="{py}" r="1.43" fill="#080f16"/>')
         elif kind == 'display':
@@ -232,10 +295,10 @@ def panel_svg(model, layout, diag, x=0, y=0):
             rotation=p.get('label_rotation_deg',0)
             extra=f'font-weight="650" transform="rotate({rotation} {lx} {ly})"'
             if kind=='led' and p.get('label_inside_lens',False): extra+=' style="fill:#f4fcf8"'
-            out.append(text(lx,ly,label,p.get('label_size_mm',1.35),extra=extra))
+            out.append(panel_text(layout,lx,ly,label,p.get('label_size_mm',1.35),extra=extra))
     for annotation in layout.get('annotations',[]):
         ax,ay=annotation['x_mm'],annotation['y_mm']
-        out.append(text(ax,ay,annotation['text'],annotation.get('size_mm',1.2),extra=f'transform="rotate({annotation.get("rotation_deg",0)} {ax} {ay})"'))
+        out.append(panel_text(layout,ax,ay,annotation['text'],annotation.get('size_mm',1.2),extra=f'transform="rotate({annotation.get("rotation_deg",0)} {ax} {ay})"'))
     out.append('</g>')
     out.append('<g class="optional-reservations">')
     for p in ps:

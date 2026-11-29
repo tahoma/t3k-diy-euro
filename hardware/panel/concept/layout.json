@@ -804,43 +804,43 @@
         {
           "id": "pot_drive",
           "x_mm": 7,
-          "y_mm": 40.2,
-          "label_y_mm": 33.2,
+          "y_mm": 43.0,
+          "label_y_mm": 36.0,
           "label_size_mm": 1.45
         },
         {
           "id": "pot_level",
           "x_mm": 33.34,
-          "y_mm": 40.2,
-          "label_y_mm": 33.2,
+          "y_mm": 43.0,
+          "label_y_mm": 36.0,
           "label_size_mm": 1.45
         },
         {
           "id": "pot_noise_gate",
           "x_mm": 20.17,
-          "y_mm": 40.2,
-          "label_y_mm": 33.2,
+          "y_mm": 43.0,
+          "label_y_mm": 36.0,
           "label_size_mm": 1.45
         },
         {
           "id": "pot_bass",
           "x_mm": 7,
-          "y_mm": 59.8,
-          "label_y_mm": 52.8,
+          "y_mm": 62.6,
+          "label_y_mm": 55.6,
           "label_size_mm": 1.45
         },
         {
           "id": "pot_mid",
           "x_mm": 20.17,
-          "y_mm": 59.8,
-          "label_y_mm": 52.8,
+          "y_mm": 62.6,
+          "label_y_mm": 55.6,
           "label_size_mm": 1.45
         },
         {
           "id": "pot_treble",
           "x_mm": 33.34,
-          "y_mm": 59.8,
-          "label_y_mm": 52.8,
+          "y_mm": 62.6,
+          "label_y_mm": 55.6,
           "label_size_mm": 1.45
         },
         {
@@ -877,140 +877,132 @@
         {
           "id": "cv_drive",
           "x_mm": 7,
-          "y_mm": 80,
-          "label_y_mm": 74.4,
+          "y_mm": 94.6,
+          "label_y_mm": 89.0,
           "label_size_mm": 1.2
         },
         {
           "id": "cv_level",
           "x_mm": 33.34,
-          "y_mm": 80,
-          "label_y_mm": 74.4,
+          "y_mm": 94.6,
+          "label_y_mm": 89.0,
           "label_size_mm": 1.2
         },
         {
           "id": "cv_noise_gate",
           "x_mm": 20.17,
-          "y_mm": 80,
-          "label_y_mm": 74.4,
+          "y_mm": 94.6,
+          "label_y_mm": 89.0,
           "label_size_mm": 1.2
         },
         {
           "id": "cv_bass",
           "x_mm": 7,
-          "y_mm": 92,
-          "label_y_mm": 86.4,
+          "y_mm": 105.85,
+          "label_y_mm": 100.25,
           "label_size_mm": 1.2
         },
         {
           "id": "cv_mid",
           "x_mm": 20.17,
-          "y_mm": 92,
-          "label_y_mm": 86.4,
+          "y_mm": 105.85,
+          "label_y_mm": 100.25,
           "label_size_mm": 1.2
         },
         {
           "id": "cv_treble",
           "x_mm": 33.34,
-          "y_mm": 92,
-          "label_y_mm": 86.4,
+          "y_mm": 105.85,
+          "label_y_mm": 100.25,
           "label_size_mm": 1.2
         },
         {
           "id": "audio_in_l",
           "x_mm": 5.15,
-          "y_mm": 104,
-          "label_y_mm": 98.4,
+          "y_mm": 117.1,
+          "label_y_mm": 111.5,
           "label_size_mm": 1.1
         },
         {
           "id": "audio_in_r",
           "x_mm": 15.15,
-          "y_mm": 104,
-          "label_y_mm": 98.4,
+          "y_mm": 117.1,
+          "label_y_mm": 111.5,
           "label_size_mm": 1.1
         },
         {
           "id": "audio_out_l",
           "x_mm": 25.15,
-          "y_mm": 104,
-          "label_y_mm": 98.4,
+          "y_mm": 117.1,
+          "label_y_mm": 111.5,
           "label_size_mm": 1.1
         },
         {
           "id": "audio_out_r",
           "x_mm": 35.15,
-          "y_mm": 104,
-          "label_y_mm": 98.4,
+          "y_mm": 117.1,
+          "label_y_mm": 111.5,
           "label_size_mm": 1.1
         },
         {
           "id": "toggle_l",
           "x_mm": 5.15,
-          "y_mm": 117,
-          "label_y_mm": 122,
+          "y_mm": 83,
+          "label_y_mm": 77.8,
           "label_size_mm": 1.1
         },
         {
           "id": "gate_l",
           "x_mm": 15.15,
-          "y_mm": 117,
-          "label_y_mm": 111.8,
+          "y_mm": 83,
+          "label_y_mm": 77.8,
           "label_size_mm": 1.0
         },
         {
           "id": "led_l",
-          "x_mm": 15.17,
-          "y_mm": 71.8,
-          "label_y_mm": 72.14,
+          "x_mm": 5.15,
+          "y_mm": 74.8,
+          "label_y_mm": 75.2,
           "label_size_mm": 1.1,
-          "label_x_mm": 15.17,
-          "label": "L",
-          "label_inside_lens": true
+          "label_x_mm": 9.0,
+          "label": "FX L",
+          "label_inside_lens": false
         },
         {
           "id": "toggle_r",
           "x_mm": 25.15,
-          "y_mm": 117,
-          "label_y_mm": 122,
+          "y_mm": 83,
+          "label_y_mm": 77.8,
           "label_size_mm": 1.1
         },
         {
           "id": "gate_r",
           "x_mm": 35.15,
-          "y_mm": 117,
-          "label_y_mm": 111.8,
+          "y_mm": 83,
+          "label_y_mm": 77.8,
           "label_size_mm": 1.0
         },
         {
           "id": "led_r",
-          "x_mm": 25.17,
-          "y_mm": 71.8,
-          "label_y_mm": 72.14,
+          "x_mm": 25.15,
+          "y_mm": 74.8,
+          "label_y_mm": 75.2,
           "label_size_mm": 1.1,
-          "label_x_mm": 25.17,
-          "label": "R",
-          "label_inside_lens": true
+          "label_x_mm": 29.0,
+          "label": "FX R",
+          "label_inside_lens": false
         }
       ],
-      "jack_row_pitch_mm": 12,
+      "jack_row_pitch_mm": 11.25,
       "notes": [
-        "Preset section above six parameter pots.",
-        "USB left / PRESET CV center / encoder right.",
-        "Top pots: INPUT / GATE / OUTPUT.",
-        "Lower pots: LOW / MID / HIGH.",
-        "Parameter-row pitch remains 19.6 mm.",
-        "USB shares mono position (7, 25.9).",
-        "Actual stack / cable / hand access remain #20."
+        "Original T3K / Arial Narrow on black.",
+        "Upper presets; contiguous parameter block.",
+        "Jack rows: BYP / CV / EQ CV / audio.",
+        "FX lamps aligned at y=74.8 mm.",
+        "Bottom: IN L/MONO / IN R / OUT L / OUT R.",
+        "Body, cable / hand / rack fit unqualified."
       ],
-      "annotations": [
-        {
-          "x_mm": 20.17,
-          "y_mm": 72.2,
-          "text": "FX",
-          "size_mm": 1.2
-        }
-      ],
+      "annotations": [],
       "document_notes": [
         "CURRENT STEREO STUDY / UNVERIFIED",
         "6 pots + PRESET encoder; 13 signal jacks.",
@@ -1030,8 +1022,10 @@
         "name_y_mm": 5.4,
         "name_size_mm": 3.8,
         "variant_y_mm": 8.1,
-        "variant_size_mm": 1.55
-      }
+        "variant_size_mm": 1.55,
+        "wordmark_width_mm": 11.2
+      },
+      "artwork_style": "pedal"
     }
   ]
 }

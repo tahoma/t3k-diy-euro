@@ -45,8 +45,11 @@ the lower jack bank.
 | 6 HP mono | PRESET encoder/display and front USB above a three-row primary block: INPUT/GATE/OUTPUT down the left, LOW/MID/HIGH down the right. Keep the lower-half jack grid, with IN, PRESET CV, OUT left to right across its lower row. |
 | 8 HP stereo | PRESET encoder/display and front USB above the primary rows: INPUT, GATE, OUTPUT, then LOW, MID, HIGH. PRESET CV joins the upper section's center column. |
 
-Keep the six primary pots contiguous. Component positions and the common upper USB placement are
-provisional #20 studies, subject to actual body, hand/plug, cable and processing-board validation.
+Below the contiguous six-pot block, use the same zone order in both variants: bypass toggles/gates
+and FX indication, INPUT/GATE/OUTPUT CV, LOW/MID/HIGH CV, then audio at the bottom. Mono retains
+IN/PRESET CV/OUT across that bottom row. Place mono FX at the left like stereo FX L within the
+shared FX/bypass zone. This separation aims to ease finger access near the knobs and patch cables;
+component positions and the common upper USB placement remain provisional #20 studies, subject to actual body, hand/plug, cable and processing-board validation.
 This physical order does not reorder the ADC scan, GPIO allocation or firmware enums. Retain the
 original ADC indices 0–5 for INPUT, OUTPUT, BASS, MID, TREBLE and GATE respectively, preserving pedal
 pin overlap; PRESET CV remains index 6 and front-end ID index 7. The board adapter associates each
