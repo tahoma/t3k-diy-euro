@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="930" height="580" viewBox="0 0 930 580">
+<title>Fixed USB-C inlet and revised J1 in the 6 HP Mono stack</title>
+<desc>Plan and depth section for the proposed 10 mm mating gap with a top-right relief in both
+boards. The same processor-board notch and J1 position clear the 8 HP Stereo inlet.</desc>
+<defs>
+<marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4L0 8" fill="#26374a"/></marker>
+<style>
+text{font:15px Arial,sans-serif;fill:#23354b}.headline{font-size:25px;font-weight:700}.subhead{font-size:19px;font-weight:700}
+.small{font-size:13px}.accent{font-weight:700}.panel{fill:#fff;stroke:#b7c5d1}.face{fill:#8995a4}
+.board{fill:#deece3;stroke:#348059;stroke-width:1.5}.rail{fill:#eee7dc}
+.display{fill:#dbe9f8;stroke:#396b9e;stroke-width:1.7}.j1{fill:#f7e4bf;stroke:#946324;stroke-width:1.8}
+.usb{fill:#bfefea;stroke:#007a72;stroke-width:1.9}.guard{fill:none;stroke:#007a72;stroke-width:1.6;stroke-dasharray:4 3}
+.prior{fill:none;stroke:#b65546;stroke-width:1.9;stroke-dasharray:5 4}
+.rule{stroke:#c4cfd9}.lead{stroke:#26374a;stroke-width:1.1;fill:none}
+.measure{stroke:#26374a;stroke-width:1.1;marker-start:url(#tip);marker-end:url(#tip)}
+</style>
+</defs><rect width="930" height="580" fill="#f8fafc"/>
+<text x="27.00" y="35.00" text-anchor="start" class="headline">Fixed USB-C inlet and revised J1</text>
+<text x="27.00" y="61.00" text-anchor="start" class="">6 HP Mono limits the shared stack. Stereo uses the same processor notch and J1 placement.</text>
+<text x="29.00" y="105.00" text-anchor="start" class="subhead">Rear plan view</text>
+<text x="457.00" y="105.00" text-anchor="start" class="subhead">Cross-section through the USB-C centerline</text>
+<rect x="31.00" y="124.00" width="362.16" height="288.00" class="panel"/>
+<rect x="31.00" y="124.00" width="362.16" height="72.00" class="rail"/>
+<path d="M44.08 220 H292.48 V340 H380.08 V412 H44.08 Z" class="board"/>
+<rect x="37.00" y="209.80" width="240.00" height="120.00" class="display"/>
+<rect x="50.08" y="232.00" width="324.00" height="96.00" class="prior"/>
+<rect x="56.08" y="232.00" width="228.00" height="96.00" class="j1"/>
+<rect x="305.08" y="202.00" width="60.00" height="138.00" class="guard"/>
+<rect x="311.08" y="208.00" width="48.00" height="126.00" class="usb"/>
+<text x="211.00" y="164.80" text-anchor="middle" class="small">Upper rail band</text>
+<text x="170.08" y="271.00" text-anchor="middle" class="accent">New J1 reservation</text>
+<text x="170.08" y="293.20" text-anchor="middle" class="small">19 × 8 mm</text>
+<text x="335.08" y="274.00" text-anchor="middle" class="small accent">USB</text>
+<text x="175.00" y="227.80" text-anchor="middle" class="small">Display carrier behind this projection</text>
+<line x1="284.08" y1="347.80" x2="305.08" y2="347.80" class="measure"/>
+<path d="M294.52 350.80 V376.00 H261.40" class="lead"/>
+<text x="253.60" y="380.20" text-anchor="end" class="small">1.75 mm to guarded USB passage</text>
+<text x="163.00" y="404.80" text-anchor="middle" class="small">PCB relief opens to the top-right edge</text>
+<rect x="464.00" y="128.00" width="362.16" height="396.00" class="panel"/>
+<rect x="464.00" y="128.00" width="30.00" height="19.20" class="face"/>
+<rect x="686.00" y="128.00" width="58.08" height="19.20" class="face"/>
+<rect x="792.08" y="128.00" width="34.08" height="19.20" class="face"/>
+<rect x="470.00" y="147.20" width="240.00" height="100.80" class="display"/>
+<rect x="470.00" y="267.20" width="268.08" height="19.20" class="board"/>
+<rect x="477.08" y="406.40" width="261.00" height="19.20" class="board"/>
+<rect x="489.08" y="286.40" width="228.00" height="120.00" class="j1"/>
+<rect x="738.08" y="267.20" width="60.00" height="158.40" class="guard"/>
+<rect x="744.08" y="192.92" width="48.00" height="240.06" class="usb"/>
+<rect x="749.12" y="128.00" width="37.92" height="64.92" class="usb"/>
+<path d="M775.88 432.98 a67.80 67.80 0 0 1 -67.80 67.80 v-15.60 a52.20 52.20 0 0 0 52.20 -52.20 Z" class="usb"/>
+<text x="584.00" y="206.00" text-anchor="middle" class="accent">Display carrier budget</text>
+<text x="603.08" y="350.00" text-anchor="middle" class="accent">J1, 10 mm mated</text>
+<line x1="677.60" y1="248.00" x2="677.60" y2="286.40" class="measure"/>
+<text x="668.00" y="263.36" text-anchor="end" class="small">3.20 mm</text>
+<text x="768.08" y="350.00" text-anchor="middle" class="small accent">Sleeve</text>
+<text x="640.40" y="445.40" text-anchor="end" class="small">Processor back, 24.80 mm</text>
+<text x="668.00" y="499.40" text-anchor="end" class="small">Flex begins aft of PCB</text>
+<line x1="671.60" y1="494.60" x2="702.80" y2="494.60" class="lead"/>
+<text x="834.56" y="142.16" text-anchor="start" class="small">0</text>
+<text x="834.56" y="271.04" text-anchor="start" class="small">11.60</text>
+<text x="834.56" y="410.96" text-anchor="start" class="small">23.20</text>
+<text x="834.56" y="512.60" text-anchor="start" class="small">Z, mm</text>
+<rect x="29.00" y="456.00" width="26.00" height="14.00" class="prior"/>
+<text x="63.00" y="469.00" text-anchor="start" class="small">Original 27 mm J1 reservation</text>
+<rect x="29.00" y="482.00" width="26.00" height="14.00" class="guard"/>
+<text x="63.00" y="495.00" text-anchor="start" class="small">5 × 11.5 mm USB passage</text>
+<rect x="29.00" y="508.00" width="26.00" height="14.00" class="board"/>
+<text x="63.00" y="521.00" text-anchor="start" class="small">PCB with top-right relief</text>
+<text x="29.00" y="554.00" text-anchor="start" class="small">Nominal CAD envelopes. Fit depends on the selected display, retainer, J1 mate and cable route.</text>
+</svg>

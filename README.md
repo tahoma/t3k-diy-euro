@@ -8,9 +8,9 @@ while developing a Eurorack variant.
 
 ## Choose a variant
 
-| Variant | Start here | Current status |
-| --- | --- | --- |
-| TONE3000 × Daisy DIY Pedal | [Pedal README](README-pedal.md) | Existing firmware, companion app and pedal hardware, with build, flashing, controls and preset instructions. |
+| Variant                               | Start here                            | Current status                                                                                                                                        |
+| ---                                   | ---                                   | ---                                                                                                                                                   |
+| TONE3000 × Daisy DIY Pedal            | [Pedal README](README-pedal.md)       | Existing firmware, companion app and pedal hardware, with build, flashing, controls and preset instructions.                                          |
 | T3K (Mono) and ST3K (Stereo) Eurorack | [Eurorack README](README-eurorack.md) | Design and R&D planning for mono/stereo front ends, CV control and rack power. The Eurorack carrier and firmware adaptations are not implemented yet. |
 
 The pedal README is the previous root README, moved unchanged within the repository root so its
@@ -31,18 +31,18 @@ and linked specifications for those details.
 
 ## Repository layout
 
-| Path | Contents |
-| --- | --- |
-| `t3k_pedal.cpp`, `t3k_pedal.h`, `eq3band.h`, `Makefile` | Current pedal firmware and build configuration. |
-| `libDaisy/` | Daisy hardware support library; pinned submodule. |
-| `embedded/` | A2-Lite engine and `.namb` reader; pinned submodule. |
-| `daisyConvol/` | Partitioned IR convolver; pinned submodule. |
-| `app/` | Companion web app; see [app documentation](app/README.md). |
-| `pack_models.py`, `convert_ir.py`, `pydfu.py` | Preset conversion, bank construction and USB transfer tools. |
-| `hardware/` | Pedal KiCad design, enclosure, manufacturing assets and renders; see [hardware documentation](hardware/README.md). |
-| `docs/eurorack/` | Eurorack requirements, decisions, interfaces, studies and roadmap. |
-| `docs/development.md` | Shared checkout, component-build, verification and upstream-sync procedures. |
-| `AGENTS.md` | Project instructions for coding agents and issue coordination. |
+| Path                                                    | Contents                                                                                                           |
+| ---                                                     | ---                                                                                                                |
+| `t3k_pedal.cpp`, `t3k_pedal.h`, `eq3band.h`, `Makefile` | Current pedal firmware and build configuration.                                                                    |
+| `libDaisy/`                                             | Daisy hardware support library; pinned submodule.                                                                  |
+| `embedded/`                                             | A2-Lite engine and `.namb` reader; pinned submodule.                                                               |
+| `daisyConvol/`                                          | Partitioned IR convolver; pinned submodule.                                                                        |
+| `app/`                                                  | Companion web app; see [app documentation](app/README.md).                                                         |
+| `pack_models.py`, `convert_ir.py`, `pydfu.py`           | Preset conversion, bank construction and USB transfer tools.                                                       |
+| `hardware/`                                             | Pedal KiCad design, enclosure, manufacturing assets and renders; see [hardware documentation](hardware/README.md). |
+| `docs/eurorack/`                                        | Eurorack requirements, decisions, interfaces, studies and roadmap.                                                 |
+| `docs/development.md`                                   | Shared checkout, component-build, verification and upstream-sync procedures.                                       |
+| `AGENTS.md`                                             | Project instructions for coding agents and issue coordination.                                                     |
 
 ## Get the sources and develop
 

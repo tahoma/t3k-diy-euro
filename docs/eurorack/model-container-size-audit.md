@@ -15,13 +15,13 @@ for bank arithmetic and the open slot-count/selector decisions.
 The format has finite field widths, but the current reader has no small per-model byte limit that
 would guarantee the earlier 75-example capacity estimate.
 
-| Layer | Existing size boundary | Meaning |
-| --- | --- | --- |
-| Raw `.nam` JSON | No small project-wide file-byte bound is established. | Text formatting, metadata, extra submodels and architecture affect download size; it is not the stored binary size. |
-| Generic `.namb` format | Unsigned 32-bit `total_size`: at most 4,294,967,295 bytes representable. | A format ceiling, not practical module capacity or an accepted firmware allocation. |
-| Supported A2-Lite weights | Exactly 1,871 float32 values = 7,484 bytes. | Fixed weight payload for the generated engine; container/configuration bytes remain separate. |
+| Layer                                        | Existing size boundary                                                               | Meaning                                                                                                                 |
+| ---                                          | ---                                                                                  | ---                                                                                                                     |
+| Raw `.nam` JSON                              | No small project-wide file-byte bound is established.                                | Text formatting, metadata, extra submodels and architecture affect download size; it is not the stored binary size.     |
+| Generic `.namb` format                       | Unsigned 32-bit `total_size`: at most 4,294,967,295 bytes representable.             | A format ceiling, not practical module capacity or an accepted firmware allocation.                                     |
+| Supported A2-Lite weights                    | Exactly 1,871 float32 values = 7,484 bytes.                                          | Fixed weight payload for the generated engine; container/configuration bytes remain separate.                           |
 | Current browser converter with 1,871 weights | Config payload at most 65,535 bytes; resulting outer container at most 73,104 bytes. | `align4(32 + 48 + 4 + 65,535) + 7,484`; a converter/layout ceiling, not an observed model size or accepted product cap. |
-| Observed compatible pilot containers | 7,980 bytes each. | Eleven distinct compatible files in this convenience sample; not a universal maximum. |
+| Observed compatible pilot containers         | 7,980 bytes each.                                                                    | Eleven distinct compatible files in this convenience sample; not a universal maximum.                                   |
 
 The browser converter writes a 32-byte header, 48-byte metadata block, a four-byte model-block
 prefix and variable configuration, then four-byte padding and float32 weights. The reader checks
@@ -52,10 +52,10 @@ was checked by the pinned C reader using `namb_parse`, `namb_verify_crc` and `na
 Eleven files passed all three checks with 1,871 weights. One legacy A1 demo converted successfully
 but had 13,802 weights and failed the A2-Lite shape check; it is excluded from the compatible statistics.
 
-| Compatible A2-Lite sample (11 files) | Minimum | Median | Maximum |
-| --- | ---: | ---: | ---: |
-| Raw `.nam` JSON bytes | 294,513 | 295,666 | 665,758 |
-| Converted `.namb` bytes | 7,980 | 7,980 | 7,980 |
+| Compatible A2-Lite sample (11 files) | Minimum |  Median | Maximum |
+| ---                                  |    ---: |    ---: |    ---: |
+| Raw `.nam` JSON bytes                | 294,513 | 295,666 | 665,758 |
+| Converted `.namb` bytes              |   7,980 |   7,980 |   7,980 |
 
 The converted-size histogram has one observed bin: **7,980 bytes × 11**. These are eleven unique
 raw SHA-256 hashes, eleven unique converted hashes and eleven unique weight-payload hashes.
@@ -64,20 +64,20 @@ statistically representative or independent sample of all creators or training c
 Every compatible file had the same 413-byte model-block content and weights starting at byte 496.
 The sample therefore exercises distinct weight payloads but only one canonical model configuration.
 
-| Public example | Raw JSON bytes | Converted bytes | Classification |
-| --- | ---: | ---: | --- |
-| `neural-amp-modeler-wasm/5153.nam` | 294,513 | 7,980 | A2-Lite: accepted |
-| `neural-amp-modeler-wasm/ac10.nam` | 294,813 | 7,980 | A2-Lite: accepted |
-| `neural-amp-modeler-wasm/ampeg.nam` | 295,734 | 7,980 | A2-Lite: accepted |
-| `neural-amp-modeler-wasm/deluxe-a2.nam` | 294,661 | 7,980 | A2-Lite: accepted |
-| `neural-amp-modeler-wasm/deluxe.nam` | 420,927 | 55,636 | A1: excluded |
-| `neural-amp-modeler-wasm/dumble.nam` | 297,661 | 7,980 | A2-Lite: accepted |
-| `neural-amp-modeler-wasm/jc.nam` | 298,849 | 7,980 | A2-Lite: accepted |
-| `neural-amp-modeler-wasm/jcm.nam` | 295,666 | 7,980 | A2-Lite: accepted |
-| `NeuralAmpModelerCore/A2.nam` | 665,758 | 7,980 | A2-Lite: accepted |
-| `tone3000-plugin/a2-am-test-2.nam` | 294,533 | 7,980 | A2-Lite: accepted |
-| `tone3000-plugin/a2-amp-cab-test.nam` | 295,001 | 7,980 | A2-Lite: accepted |
-| `tone3000-plugin/a2-amp-test.nam` | 309,152 | 7,980 | A2-Lite: accepted |
+| Public example                          | Raw JSON bytes | Converted bytes | Classification    |
+| ---                                     |           ---: |            ---: | ---               |
+| `neural-amp-modeler-wasm/5153.nam`      |        294,513 |           7,980 | A2-Lite: accepted |
+| `neural-amp-modeler-wasm/ac10.nam`      |        294,813 |           7,980 | A2-Lite: accepted |
+| `neural-amp-modeler-wasm/ampeg.nam`     |        295,734 |           7,980 | A2-Lite: accepted |
+| `neural-amp-modeler-wasm/deluxe-a2.nam` |        294,661 |           7,980 | A2-Lite: accepted |
+| `neural-amp-modeler-wasm/deluxe.nam`    |        420,927 |          55,636 | A1: excluded      |
+| `neural-amp-modeler-wasm/dumble.nam`    |        297,661 |           7,980 | A2-Lite: accepted |
+| `neural-amp-modeler-wasm/jc.nam`        |        298,849 |           7,980 | A2-Lite: accepted |
+| `neural-amp-modeler-wasm/jcm.nam`       |        295,666 |           7,980 | A2-Lite: accepted |
+| `NeuralAmpModelerCore/A2.nam`           |        665,758 |           7,980 | A2-Lite: accepted |
+| `tone3000-plugin/a2-am-test-2.nam`      |        294,533 |           7,980 | A2-Lite: accepted |
+| `tone3000-plugin/a2-amp-cab-test.nam`   |        295,001 |           7,980 | A2-Lite: accepted |
+| `tone3000-plugin/a2-amp-test.nam`       |        309,152 |           7,980 | A2-Lite: accepted |
 
 The [CSV](data/model-container-size-pilot.csv) contains each source URL, repository commit/path,
 raw/converted sizes, weight count, reader outcomes and raw/converted/weight hashes. No downloaded

@@ -371,10 +371,18 @@ def validate_frontend_bands(bands):
                  'Frontend bands must not overlap or eliminate their invalid guard gaps')
 
 
+def markdown_table(headers, rows):
+    table_rows = [headers, ['---'] * len(headers), *rows]
+    widths = [max(map(len, column)) for column in zip(*table_rows)]
+    return '\n'.join(
+        '| ' + ' | '.join(cell.ljust(width) for cell, width in zip(row, widths)) + ' |'
+        for row in table_rows
+    )
+
+
 def frontend_id_table(data):
     bands = data['architecture']['frontend_variant']['code_bands']
-    lines = ['| Code | Nominal (% Vref) | 16-bit raw accepted [min, max) | Assignment |',
-             '| --- | --- | --- | --- |']
+    rows = []
     for code in bands['codes']:
         center = f"{100 * code['center_raw'] / bands['normalization_denominator']:.4f}".rstrip('0').rstrip('.')
         if code['status'] != 'assigned':
@@ -385,23 +393,29 @@ def frontend_id_table(data):
             channel_label = 'channel' if code['channels'] == 1 else 'channels'
             assignment = (f"`{code['assignment']}`; {code['channels']} {channel_label}; PRESET presence required, unqualified; "
                           'future MIDI sensing unqualified')
-        lines.append(f"| `{code['code']}` | {center}% | `[{code['min_inclusive']}, {code['max_exclusive']})` | {assignment} |")
-    return '\n'.join(lines)
+        accepted = f"`[{code['min_inclusive']}, {code['max_exclusive']})`"
+        rows.append((f"`{code['code']}`", f'{center}%', accepted, assignment))
+    return markdown_table(('Code', 'Nominal (% Vref)', '16-bit raw accepted [min, max)', 'Assignment'), rows)
 
 
 def table(data):
-    lines = ['| Header | Daisy | MCU | ADC alias / array index | Original pedal | Eurorack allocation | Status | IRQ |',
-             '| --- | --- | --- | --- | --- | --- | --- | --- |']
+    gpio = []
     for r in sorted(data['gpio'], key=lambda r: r['physical']):
         adc = f"{r['analog']} / {r['adc_index']}" if r['analog'] else '—'
         old = r['pedal_function'] or 'Unassigned'
         if r['pedal_net']: old += f" ({r['pedal_net']})"
         irq = f"EXTI{r['exti']}" if r['exti'] is not None else '—'
-        lines.append(f"| {r['physical']} | {r['logical']} | {r['mcu']} | {adc} | {old} | {r['function']} (`{r['net'] or 'unassigned'}`) | {r['status']} | {irq} |")
-    lines += ['', '| Header | Fixed connection | Function | Direction |', '| --- | --- | --- | --- |']
-    for r in sorted(data['fixed'], key=lambda r: r['physical']):
-        lines.append(f"| {r['physical']} | `{r['net']}` | {r['function']} | {r['direction']} |")
-    return '\n'.join(lines)
+        allocation = f"{r['function']} (`{r['net'] or 'unassigned'}`)"
+        gpio.append((str(r['physical']), r['logical'], r['mcu'], adc, old, allocation, r['status'], irq))
+    fixed = [(str(r['physical']), f"`{r['net']}`", r['function'], r['direction'])
+             for r in sorted(data['fixed'], key=lambda r: r['physical'])]
+    return '\n\n'.join((
+        markdown_table(
+            ('Header', 'Daisy', 'MCU', 'ADC alias / array index', 'Original pedal', 'Eurorack allocation', 'Status', 'IRQ'),
+            gpio,
+        ),
+        markdown_table(('Header', 'Fixed connection', 'Function', 'Direction'), fixed),
+    ))
 
 
 def self_test(data, source):

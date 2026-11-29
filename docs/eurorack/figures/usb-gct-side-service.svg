@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="605" viewBox="0 0 1050 605">
+<title>Side service for the GCT USB carrier with both boards assembled</title>
+<desc>With the module out of the rack, approach a saddle on the DF13 plug from the right, move the plug 4 mm toward the panel top, and slide it out through the edge notch. These paths work in the nominal CAD of both module variants at the same 39.78 mm installed USB depth.</desc>
+<style>
+text{font-family:system-ui,sans-serif;fill:#edf5fa}
+.h1{font-size:29px;font-weight:680}.h2{font-size:18px;font-weight:650}
+.p{font-size:13px;fill:#c9dbe9}.small{font-size:11px;fill:#d4e3ee}
+.depth{font-size:29px;font-weight:700;fill:#7ae4c9}
+</style>
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L6 3 L0 6 z" fill="#78ebca"/></marker>
+</defs>
+<rect width="1050" height="605" rx="18" fill="#102032"/>
+
+<text x="32" y="45" class="h1" text-anchor="start">Service the USB harness from the right side</text>
+<text x="32" y="71" class="p" text-anchor="start">Module out of the rack · Seed end disconnected first · both PCBs remain assembled</text>
+<rect x="30.00" y="98.00" width="502.00" height="376.00" fill="#182f45" rx="8"/>
+<rect x="550.00" y="98.00" width="470.00" height="376.00" fill="#182f45" rx="8"/>
+<text x="48" y="129" class="h2" text-anchor="start">1. Reach and unplug the DF13</text>
+<text x="48" y="151" class="small" text-anchor="start">Right-side view of the carrier · panel top is upward</text>
+<text x="568" y="129" class="h2" text-anchor="start">2. Slide the released plug out</text>
+<text x="568" y="151" class="small" text-anchor="start">Section across the edge notch · the plug exits to the right</text>
+<rect x="109.15" y="154.00" width="134.53" height="43.20" fill="#326d65"/>
+<rect x="201.50" y="197.80" width="204.98" height="186.00" fill="#326d65"/>
+<rect x="249.60" y="199.00" width="156.88" height="114.00" fill="#182f45" stroke="#63baa8" stroke-dasharray="4 3"/>
+<rect x="254.78" y="314.80" width="153.92" height="64.80" fill="#4a82a7" rx="3"/>
+<rect x="254.78" y="301.60" width="153.92" height="48.00" fill="#84c1d1" fill-opacity=".80" rx="4"/>
+<rect x="254.78" y="253.60" width="153.92" height="48.00" fill="none" stroke="#88c8d4" stroke-dasharray="4 3" rx="4"/>
+<rect x="331.00" y="286.60" width="39.96" height="24.00" fill="#ffc779" rx="3"/>
+<rect x="331.00" y="238.60" width="39.96" height="24.00" fill="none" stroke="#ffc779" stroke-dasharray="4 3" rx="3"/>
+<circle cx="350.98" cy="298.60" r="4.5" fill="#182f45"/>
+<path d="M392.00,298.00 L392.00,250.00" fill="none" stroke="#78ebca" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="405" y="277" class="p" text-anchor="start">4 mm</text>
+<text x="164" y="205" class="small" text-anchor="start">Carrier scallop</text>
+<path d="M247.00,201.00 L274.00,206.00" fill="none" stroke="#7793ae"/>
+<text x="411" y="312" class="small" text-anchor="start">Tool pickup</text>
+<path d="M403.00,308.00 L370.00,297.00" fill="none" stroke="#7793ae"/>
+<text x="260" y="371" class="small" text-anchor="start">DF13 header</text>
+<text x="49" y="422" class="p" text-anchor="start">The service pin engages a saddle on the plug.</text>
+<text x="49" y="444" class="p" text-anchor="start">Move straight toward the top to release it.</text>
+<rect x="576.00" y="224.00" width="320.00" height="17.00" fill="#54799b" rx="3"/>
+<rect x="576.00" y="353.00" width="169.00" height="17.00" fill="#54799b" rx="3"/>
+<rect x="745.00" y="353.00" width="151.00" height="17.00" fill="none" stroke="#83a8cb" stroke-dasharray="4 3"/>
+<path d="M896.00,192.00 L896.00,388.00" fill="none" stroke="#7b96ad" stroke-dasharray="4 4"/>
+<text x="576" y="210" class="small" text-anchor="start">Processor PCB</text>
+<text x="576" y="389" class="small" text-anchor="start">I/O PCB</text>
+<text x="784" y="389" class="small" text-anchor="start">5 mm edge notch</text>
+<text x="900" y="206" class="small" text-anchor="start">Right edge</text>
+<rect x="755.00" y="247.00" width="48.00" height="117.00" fill="#84c1d1" rx="5"/>
+<rect x="804.00" y="277.00" width="34.00" height="20.00" fill="#ffc779" rx="3"/>
+<rect x="930.00" y="247.00" width="48.00" height="117.00" fill="none" stroke="#84c1d1" stroke-dasharray="4 3" rx="5"/>
+<path d="M844.00,297.00 L982.00,297.00" fill="none" stroke="#78ebca" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="568" y="422" class="p" text-anchor="start">The housing clears the I/O edge after axial release.</text>
+<text x="568" y="444" class="p" text-anchor="start">Reverse the motions to refit the harness.</text>
+<path d="M32.00,495.00 L1018.00,495.00" fill="none" stroke="#385875"/>
+<text x="32" y="530" class="depth" text-anchor="start">39.78 mm</text>
+<text x="185" y="520" class="p" text-anchor="start">Installed USB depth on both the 6 HP Mono and 8 HP Stereo</text>
+<text x="185" y="544" class="p" text-anchor="start">Same front openings and Seed boot position. Tool enters from the side during service.</text>
+<text x="32" y="577" class="small" text-anchor="start">Nominal CAD · verify the saddle-to-housing grip and edge clearances on a fit coupon</text>
+</svg>

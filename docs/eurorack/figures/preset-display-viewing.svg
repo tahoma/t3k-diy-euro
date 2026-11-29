@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="548" viewBox="0 0 1140 548">
+<style>text{font-family:Arial,Helvetica,sans-serif}</style>
+<rect width="1140" height="548" fill="#f3f6f6"/>
+<text x="26" y="45" fill="#162d32" font-size="28" font-weight="700">Houkem 2521 window and setback</text>
+<text x="26" y="73" fill="#37484e" font-size="16" font-weight="400">Current display and USB-C positions stay fixed on each panel. Side sections share a millimetre scale.</text>
+<rect x="26.00" y="102.00" width="348.00" height="341.00" rx="9" fill="#ffffff"/>
+<text x="44" y="133" fill="#162d32" font-size="18" font-weight="700">Current sketch</text>
+<text x="44" y="157" fill="#37484e" font-size="15" font-weight="400">16 × 6.5 mm window</text>
+<path d="M77.00 288.00 L372.30 288.00" fill="none" stroke="#ccd6d7" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="105.00" y="174.00" width="35.20" height="42.50" rx="0" fill="#30474b"/>
+<rect x="105.00" y="359.50" width="35.20" height="42.50" rx="0" fill="#30474b"/>
+<rect x="143.50" y="211.00" width="143.00" height="154.00" rx="2" fill="#b2d5cc"/>
+<rect x="286.50" y="189.00" width="17.60" height="198.00" rx="0" fill="#347d6e"/>
+<rect x="360.20" y="182.40" width="7.50" height="211.20" rx="0" fill="#7a968f"/>
+<path d="M143.50 222.00 L143.50 354.00" fill="none" stroke="#e5724f" stroke-width="3" stroke-dasharray=""/>
+<path d="M143.50 222.00 L105.00 216.50" fill="none" stroke="#c65635" stroke-width="2" stroke-dasharray=""/>
+<path d="M143.50 354.00 L105.00 359.50" fill="none" stroke="#c65635" stroke-width="2" stroke-dasharray=""/>
+<text x="44" y="425" fill="#183e42" font-size="16" font-weight="700">±8° full-digit view · 1.75 mm setback</text>
+<rect x="396.00" y="102.00" width="348.00" height="341.00" rx="9" fill="#ffffff"/>
+<text x="414" y="133" fill="#162d32" font-size="18" font-weight="700">Taller window</text>
+<text x="414" y="157" fill="#37484e" font-size="15" font-weight="400">16 × 8.5 mm window</text>
+<path d="M447.00 288.00 L742.30 288.00" fill="none" stroke="#ccd6d7" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="475.00" y="174.00" width="35.20" height="20.50" rx="0" fill="#30474b"/>
+<rect x="475.00" y="381.50" width="35.20" height="20.50" rx="0" fill="#30474b"/>
+<rect x="513.50" y="211.00" width="143.00" height="154.00" rx="2" fill="#b2d5cc"/>
+<rect x="656.50" y="189.00" width="17.60" height="198.00" rx="0" fill="#347d6e"/>
+<rect x="730.20" y="182.40" width="7.50" height="211.20" rx="0" fill="#7a968f"/>
+<path d="M513.50 222.00 L513.50 354.00" fill="none" stroke="#e5724f" stroke-width="3" stroke-dasharray=""/>
+<path d="M513.50 222.00 L475.00 194.50" fill="none" stroke="#c65635" stroke-width="2" stroke-dasharray=""/>
+<path d="M513.50 354.00 L475.00 381.50" fill="none" stroke="#c65635" stroke-width="2" stroke-dasharray=""/>
+<text x="414" y="425" fill="#183e42" font-size="16" font-weight="700">±36° full-digit view · 1.75 mm setback</text>
+<rect x="766.00" y="102.00" width="348.00" height="341.00" rx="9" fill="#ffffff"/>
+<text x="784" y="133" fill="#162d32" font-size="18" font-weight="700">Taller and shallower</text>
+<text x="784" y="157" fill="#37484e" font-size="15" font-weight="400">16 × 8.5 mm window</text>
+<path d="M817.00 288.00 L1112.30 288.00" fill="none" stroke="#ccd6d7" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="845.00" y="174.00" width="35.20" height="20.50" rx="0" fill="#30474b"/>
+<rect x="845.00" y="381.50" width="35.20" height="20.50" rx="0" fill="#30474b"/>
+<rect x="861.50" y="211.00" width="143.00" height="154.00" rx="2" fill="#b2d5cc"/>
+<rect x="1004.50" y="189.00" width="17.60" height="198.00" rx="0" fill="#347d6e"/>
+<rect x="1100.20" y="182.40" width="7.50" height="211.20" rx="0" fill="#7a968f"/>
+<path d="M861.50 222.00 L861.50 354.00" fill="none" stroke="#e5724f" stroke-width="3" stroke-dasharray=""/>
+<path d="M861.50 222.00 L845.00 194.50" fill="none" stroke="#c65635" stroke-width="2" stroke-dasharray=""/>
+<path d="M861.50 354.00 L845.00 381.50" fill="none" stroke="#c65635" stroke-width="2" stroke-dasharray=""/>
+<text x="784" y="425" fill="#183e42" font-size="16" font-weight="700">±59° full-digit view · 0.75 mm setback</text>
+<text x="26" y="475" fill="#30474b" font-size="15" font-weight="700">Panel</text>
+<text x="101" y="475" fill="#477e72" font-size="15" font-weight="700">Display package</text>
+<text x="251" y="475" fill="#347d6e" font-size="15" font-weight="700">Carrier</text>
+<text x="333" y="475" fill="#566f69" font-size="15" font-weight="700">I/O PCB</text>
+<text x="424" y="475" fill="#bd5130" font-size="15" font-weight="700">Lit digit height and limit rays</text>
+<text x="26" y="510" fill="#37484e" font-size="16" font-weight="400">Angles are geometric limits for a centered 6 mm digit. Check brightness, contrast and any lens on a lit sample.</text>
+</svg>

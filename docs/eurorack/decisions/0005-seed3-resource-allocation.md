@@ -25,11 +25,11 @@ unchanged Eurorack implementation. In particular, D24 changes from LED output to
 
 ## Selected architecture
 
-| Option | Resource and behavior consequences |
-| --- | --- |
-| **Six hardware-normalled parameter paths plus PRESET encoder/CV** | Parameters use A0–A5 with matched pot/CV travel and current-pot return. PRESET CV uses A6 independently of required encoder A/B/push D3/D4/D5, with required D26 presence for patched-0 V priority. A7 is ID. Eight ADC paths, no scan mux/external ADC; no ADC is freed by removing the PRESET pot. |
-| Thirteen independently sampled pot/CV sources plus front-end ID | Fourteen channels exceed the twelve exposed direct ADC pads. Two shared-address analog muxes could use two ADCs plus three select GPIOs, or an external ADC could supply channels. Adds circuit, acquisition-settling/crosstalk, scan and ownership work without an accepted need to combine pot and CV. The selected hardware normaling keeps acquisition to eight ADC paths. |
-| Two normalled bypass command paths | Each toggle supplies the gate jack's unpatched source, then one protected/qualified effective command reaches its fast GPIO. Debounce the manual toggle before source selection in hardware or local logic, independently of any MCU source-presence detection. Never debounce the combined external gate as a mechanical switch. |
+| Option                                                            | Resource and behavior consequences                                                                                                                                                                                                                                                                                                                                             |
+| ---                                                               | ---                                                                                                                                                                                                                                                                                                                                                                            |
+| **Six hardware-normalled parameter paths plus PRESET encoder/CV** | Parameters use A0–A5 with matched pot/CV travel and current-pot return. PRESET CV uses A6 independently of required encoder A/B/push D3/D4/D5, with required D26 presence for patched-0 V priority. A7 is ID. Eight ADC paths, no scan mux/external ADC; no ADC is freed by removing the PRESET pot.                                                                           |
+| Thirteen independently sampled pot/CV sources plus front-end ID   | Fourteen channels exceed the twelve exposed direct ADC pads. Two shared-address analog muxes could use two ADCs plus three select GPIOs, or an external ADC could supply channels. Adds circuit, acquisition-settling/crosstalk, scan and ownership work without an accepted need to combine pot and CV. The selected hardware normaling keeps acquisition to eight ADC paths. |
+| Two normalled bypass command paths                                | Each toggle supplies the gate jack's unpatched source, then one protected/qualified effective command reaches its fast GPIO. Debounce the manual toggle before source selection in hardware or local logic, independently of any MCU source-presence detection. Never debounce the combined external gate as a mechanical switch.                                              |
 
 For the six parameter pairs, the jack's normal contact performs pot/CV selection; the MCU reads only the resulting command and
 needs no source-presence flag for the accepted replacement-only behavior. Pot and CV sources are
@@ -133,13 +133,13 @@ its separate receiver/ownership contracts and target validation are complete.
 
 These are design/R&D allocations and ideal calculations, not measured timing results.
 
-| Resource | Initial budget and qualification |
-| --- | --- |
-| ADC1 | Eight 16-bit channels: six parameters plus PRESET CV and front-end ID, continuous circular DMA, no scan mux. Target freshest-value age <=1 ms; control service/publication at 1 kHz with <=1 ms service delay. #15/#24 must meet the complete 10/20 ms response bounds, including analog/filter effects, not add independent 95%-settling numbers as if they prove the cascade. |
+| Resource           | Initial budget and qualification                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| ---                | ---                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| ADC1               | Eight 16-bit channels: six parameters plus PRESET CV and front-end ID, continuous circular DMA, no scan mux. Target freshest-value age <=1 ms; control service/publication at 1 kHz with <=1 ms service delay. #15/#24 must meet the complete 10/20 ms response bounds, including analog/filter effects, not add independent 95%-settling numbers as if they prove the cascade.                                                                                                                    |
 | Nominal ADC timing | If the pinned 16 MHz HSE/PLL3 configuration takes effect, ADC clock = 16 MHz / 6 × 295 / 32 / 2 = 12.2917 MHz. With 16-bit conversion cost 8.5 cycles, scan time = 8 × (sample cycles + 8.5) × oversampling / ADC clock. 8.5/×32: 0.354 ms; 32.5/×32: 0.854 ms; 64.5/×32: 1.520 ms; 64.5/×16: 0.760 ms. The last-but-one misses the age target. Choose sample time/oversampling only after source-impedance, noise and actual-clock checks; 16 output bits do not prove 16-bit effective accuracy. |
-| Gate capture | Left PA4/EXTI4 and right PA1/EXTI1 are distinct fast routes. Reserve both transitions with bounded timestamp/state capture, outside blocking control/storage/display work. PB4's reserved presence input is polled if later enabled; it must not claim the already-used EXTI4 line. Pinned GPIO provides no interrupt API, so #29 must implement and test the HAL/EXTI or equivalent capture path explicitly. |
-| I2C display | Initial 400 kHz envelope, ordinary transactions <=0.5 ms and <=10% average bus occupancy. A 16-byte write plus address/register is 162 clocks, about 405 us; at 100 updates/s that is 4.05%. Chunking, bounded errors/timeouts and actual bus edges/capacitance are #19/#30 work. A DMA-named API may still block on busy state/queue. |
-| Preset / USB | Outside the callback and fast route-command path. USB/flash maintenance is not bounded live preset service. V1 initializes no SD driver and reserves no SD bus. Future card work must preserve the same bypass/loader contracts. |
+| Gate capture       | Left PA4/EXTI4 and right PA1/EXTI1 are distinct fast routes. Reserve both transitions with bounded timestamp/state capture, outside blocking control/storage/display work. PB4's reserved presence input is polled if later enabled; it must not claim the already-used EXTI4 line. Pinned GPIO provides no interrupt API, so #29 must implement and test the HAL/EXTI or equivalent capture path explicitly.                                                                                      |
+| I2C display        | Initial 400 kHz envelope, ordinary transactions <=0.5 ms and <=10% average bus occupancy. A 16-byte write plus address/register is 162 clocks, about 405 us; at 100 updates/s that is 4.05%. Chunking, bounded errors/timeouts and actual bus edges/capacitance are #19/#30 work. A DMA-named API may still block on busy state/queue.                                                                                                                                                             |
+| Preset / USB       | Outside the callback and fast route-command path. USB/flash maintenance is not bounded live preset service. V1 initializes no SD driver and reserves no SD bus. Future card work must preserve the same bypass/loader contracts.                                                                                                                                                                                                                                                                   |
 
 The timing sources are pinned [ADC configuration](../../../libDaisy/src/per/adc.cpp),
 [ADC API defaults](../../../libDaisy/src/per/adc.h),
@@ -154,14 +154,14 @@ The nominal clock calculation is conditional: legacy bootloader paths may skip c
 
 ### DMA and interrupt accounting
 
-| Owner | Pinned resource / limit |
-| --- | --- |
-| SAI1 codec audio | DMA1 streams 0 and 1, DMA priority HIGH; internal PE2/3/4/5/6 and codec-reset PB11, not exposed GPIO. |
-| ADC1 | DMA1 stream 2, DMA priority LOW; eight halfword scan results are 16 bytes. |
-| Future USART1 RX | DMA1 stream 5, DMA priority VERY_HIGH in pinned driver; reserved/deferred. No TX/DMA2-stream-4 allocation. |
-| Display I2C1 | DMA1 stream 6, DMA priority LOW, shared by pinned I2C1/2/3 transfer machinery. |
-| Historical SDMMC1 reference | Internal SDMMC IDMA and SDMMC1 IRQ if a later revision adopts SD; neither is initialized/reserved in v1. |
-| Onboard USB FS | OTG FS IRQs; no exposed-pin claim. |
+| Owner                       | Pinned resource / limit                                                                                    |
+| ---                         | ---                                                                                                        |
+| SAI1 codec audio            | DMA1 streams 0 and 1, DMA priority HIGH; internal PE2/3/4/5/6 and codec-reset PB11, not exposed GPIO.      |
+| ADC1                        | DMA1 stream 2, DMA priority LOW; eight halfword scan results are 16 bytes.                                 |
+| Future USART1 RX            | DMA1 stream 5, DMA priority VERY_HIGH in pinned driver; reserved/deferred. No TX/DMA2-stream-4 allocation. |
+| Display I2C1                | DMA1 stream 6, DMA priority LOW, shared by pinned I2C1/2/3 transfer machinery.                             |
+| Historical SDMMC1 reference | Internal SDMMC IDMA and SDMMC1 IRQ if a later revision adopts SD; neither is initialized/reserved in v1.   |
+| Onboard USB FS              | OTG FS IRQs; no exposed-pin claim.                                                                         |
 
 There is no selected DMA-stream collision, but this is not a deadline proof. Pinned DMA, I2C,
 SDMMC, UART and USB initialization uses interrupt priority zero in several places. #4/#23/#24/#27/#29

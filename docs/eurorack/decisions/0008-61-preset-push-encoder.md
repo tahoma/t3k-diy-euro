@@ -32,15 +32,15 @@ For logical slot `i`, the nominal external CV center is:
 
 `V_i = i / 12 V`, for `i = 0, 1, …, 60`.
 
-| Logical slot | Display number | Nominal CV center |
-| --- | --- | --- |
-| 0 | 1 | 0 V |
-| 1 | 2 | 1/12 V ≈ 83.333 mV |
-| 12 | 13 | 1 V |
-| 24 | 25 | 2 V |
-| 36 | 37 | 3 V |
-| 48 | 49 | 4 V |
-| 60 | 61 | 5 V |
+| Logical slot | Display number | Nominal CV center  |
+| ---          | ---            | ---                |
+| 0            | 1              | 0 V                |
+| 1            | 2              | 1/12 V ≈ 83.333 mV |
+| 12           | 13             | 1 V                |
+| 24           | 25             | 2 V                |
+| 36           | 37             | 3 V                |
+| 48           | 49             | 4 V                |
+| 60           | 61             | 5 V                |
 
 CV below 0 V saturates to slot 0; CV above 5 V saturates to slot 60. These are nominal musical
 endpoints, not a promise of accurate conversion beyond the qualified range or permission to
@@ -67,12 +67,12 @@ return behavior. The PRESET CV input remains present and automatically takes pri
 cable is patched, including a valid **0 V** command.
 
 | Required selector signal | Logical Daisy GPIO | MCU pad | Physical Seed header | ADC-array index |
-| --- | --- | --- | --- | --- |
-| `PRESET_ENCODER_A` | D3 | PC9 | 4 | — |
-| `PRESET_ENCODER_B` | D4 | PC8 | 5 | — |
-| `PRESET_ENCODER_PUSH` | D5 | PD2 | 6 | — |
-| `CV_PRESET_PRESENT` | D26 | PD11 | 33 | — |
-| `CONTROL_PRESET_ADC` | D21 / A6 | PC4 | 28 | 6 |
+| ---                      | ---                | ---     | ---                  | ---             |
+| `PRESET_ENCODER_A`       | D3                 | PC9     | 4                    | —               |
+| `PRESET_ENCODER_B`       | D4                 | PC8     | 5                    | —               |
+| `PRESET_ENCODER_PUSH`    | D5                 | PD2     | 6                    | —               |
+| `CV_PRESET_PRESENT`      | D26                | PD11    | 33                   | —               |
+| `CONTROL_PRESET_ADC`     | D21 / A6           | PC4     | 28                   | 6               |
 
 D3/D4/D5 and D26 move from reserved to **required**. Qualified zero-safe PRESET insertion detection,
 its inter-board signal/contact/route and firmware use are now v1 requirements; D26's previous
@@ -148,10 +148,10 @@ not silently substitute preset 1 or a neighboring populated slot.
 On CV removal, cancel/invalidate unpublished CV loads so a completion after removal cannot change
 the sound. Resolve the manual state as follows:
 
-| State at removal | Audio and pending work | Manual browse candidate |
-| --- | --- | --- |
-| A committed active preset exists | Keep/resume that preset; do not load a remembered or pending CV slot. No new load is needed when the committed preset remains ready. | Start from the committed active slot; discard the old pre-CV candidate. |
-| No preset has ever become active | Remain dry; cancel pending CV work and wait for a **fresh manual push** before requesting a load. | Seed from the valid remembered manual identity, or logical 0/display 1 if none exists. |
+| State at removal                 | Audio and pending work                                                                                                               | Manual browse candidate                                                                |
+| ---                              | ---                                                                                                                                  | ---                                                                                    |
+| A committed active preset exists | Keep/resume that preset; do not load a remembered or pending CV slot. No new load is needed when the committed preset remains ready. | Start from the committed active slot; discard the old pre-CV candidate.                |
+| No preset has ever become active | Remain dry; cancel pending CV work and wait for a **fresh manual push** before requesting a load.                                    | Seed from the valid remembered manual identity, or logical 0/display 1 if none exists. |
 
 Any recovery after exclusive preparation follows the existing bounded dry/last-working contract.
 CV removal and candidate seeding do not themselves rewrite the saved manual identity. In the

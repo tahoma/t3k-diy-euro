@@ -50,7 +50,8 @@ def shape(item, envelope, layer):
     spec = envelope.get(layer)
     if spec is None:
         if layer == "mounting":
-            spec = envelope["front"]
+            layer = "front"
+            spec = envelope[layer]
         else:
             return None
     angle = math.radians(item.get("rotation_deg", 0))
@@ -58,6 +59,8 @@ def shape(item, envelope, layer):
     cx = item["x_mm"] + dx * math.cos(angle) - dy * math.sin(angle)
     cy = item["y_mm"] + dx * math.sin(angle) + dy * math.cos(angle)
     w, h = spec["width_mm"], spec["height_mm"]
+    if layer == "front":
+        h = item.get("front_height_mm", h)
     if item.get("rotation_deg", 0) % 180 == 90:
         w, h = h, w
     return {"shape": spec["shape"], "x": cx, "y": cy, "w": w, "h": h}
@@ -272,6 +275,20 @@ def panel_svg(model, layout, diag, x=0, y=0):
                                   for dx, dy in vertices)
                 out.append(f'<polygon data-component="{p["id"]}" points="{points}"/>')
             out.append('</g>')
+        for p in ps:
+            if p['kind'] != 'encoder' or p.get('optional', False):
+                continue
+            washer = shape(p, model['envelopes'][p['kind']], 'mounting')
+            x, y = washer['x'], washer['y']
+            inner_radius = washer['w'] / 2 + 0.40
+            outer_radius = inner_radius + 0.85
+            # A solid upper half-annulus with flat ends on the shaft centerline.
+            out.append(f'<path class="encoder-upper-outline" data-component="{p["id"]}" '
+                       f'd="M {x-outer_radius:.4f} {y:.4f} '
+                       f'A {outer_radius:.4f} {outer_radius:.4f} 0 0 1 {x+outer_radius:.4f} {y:.4f} '
+                       f'L {x+inner_radius:.4f} {y:.4f} '
+                       f'A {inner_radius:.4f} {inner_radius:.4f} 0 0 0 {x-inner_radius:.4f} {y:.4f} Z" '
+                       f'fill="{PANEL_INK}"/>')
     for layer, cls in LAYERS.items():
         display = ' style="display:none"' if layer in ("rear", "access", "cable") else ""
         out.append(f'<g class="{cls}"{display}>')
@@ -320,7 +337,16 @@ def panel_svg(model, layout, diag, x=0, y=0):
         elif kind in JACK_KINDS:
             out.append(f'<circle cx="{px}" cy="{py}" r="2.2" fill="#1d2b35" stroke="#91a1ac" stroke-width="0.35"/><circle cx="{px}" cy="{py}" r="1.43" fill="#080f16"/>')
         elif kind == 'display':
-            out.append(text(px,py+1.2,'- - -',2.8,extra='style="fill:#a4d0c2" font-family="monospace" letter-spacing="0.5"'))
+            if p.get('display_digits') == 2:
+                # Illustrate preset 42 with two 6 mm seven-segment digits.
+                out.append(f'<g class="preset-readout" aria-label="42" transform="translate({px} {py})" '
+                           'fill="none" stroke="#a4d0c2" stroke-width="0.64">')
+                out.append('<path d="M-4.65,-2.35 V-0.33 M-1.04,-2.35 V-0.33 '
+                           'M-4.32,0 H-1.36 M-1.04,0.33 V2.35"/>')
+                out.append('<path d="M1.36,-2.68 H4.32 M4.65,-2.35 V-0.33 '
+                           'M1.36,0 H4.32 M1.04,0.33 V2.35 M1.36,2.68 H4.32"/></g>')
+            else:
+                out.append(text(px,py+1.2,'- - -',2.8,extra='style="fill:#a4d0c2" font-family="monospace" letter-spacing="0.5"'))
         elif kind == 'toggle':
             out.append(f'<circle cx="{px}" cy="{py}" r="1.7" fill="#a8b5bf" stroke="#506571" stroke-width="0.2"/><path d="M {px} {py} l 0 -2.7" stroke="#324650" stroke-width="1.1" stroke-linecap="round"/>')
         label = p.get('label', '')

@@ -4,11 +4,11 @@ Use positive light ink on black FR-4 solder mask for the prototype and on a dark
 aluminum finish for a metal panel. The drawings use the actual ink geometry in millimetres.
 A font's point or em size alone does not describe the printed capital height.
 
-| Published process | Capital height | Ink width | Clear gap | Source |
-| --- | ---: | ---: | ---: | --- |
-| JLCPCB standard FR-4 legend | 1.0 mm (1.5 mm for hollow fonts) | 0.15 mm (0.20 mm recommended and for hollow fonts) | 0.15 mm between letters, over 0.20 mm within outlined type | [Ordering guide](https://jlcpcb.com/help/article/instructions-for-ordering#silkscreen-texts), [character design guide](https://jlcpcb.com/blog/character-design-specifications) |
-| PCBWay standard FR-4 legend | 0.80 mm | 0.15 mm | See engineering review | [PCBWay legend guidance](https://www.pcbway.com/helpcenter/design_instruction/How_to_make_my_silkscreen_clear_and_beautiful_on_PCB__.html) |
-| JLCCNC sheet-metal screen printing and marking | 2.0 mm | 0.20 mm | 0.30 mm between characters, 1.0 mm to outside edge | [JLCCNC sheet-metal rules](https://jlccnc.com/help/article/sheet-metal-fabrication-file-requirements) |
+| Published process                              |                   Capital height |                                          Ink width |                                                  Clear gap | Source                                                                                                                                                                          |
+| ---                                            |                             ---: |                                               ---: |                                                       ---: | ---                                                                                                                                                                             |
+| JLCPCB standard FR-4 legend                    | 1.0 mm (1.5 mm for hollow fonts) | 0.15 mm (0.20 mm recommended and for hollow fonts) | 0.15 mm between letters, over 0.20 mm within outlined type | [Ordering guide](https://jlcpcb.com/help/article/instructions-for-ordering#silkscreen-texts), [character design guide](https://jlcpcb.com/blog/character-design-specifications) |
+| PCBWay standard FR-4 legend                    |                          0.80 mm |                                            0.15 mm |                                     See engineering review | [PCBWay legend guidance](https://www.pcbway.com/helpcenter/design_instruction/How_to_make_my_silkscreen_clear_and_beautiful_on_PCB__.html)                                      |
+| JLCCNC sheet-metal screen printing and marking |                           2.0 mm |                                            0.20 mm |         0.30 mm between characters, 1.0 mm to outside edge | [JLCCNC sheet-metal rules](https://jlccnc.com/help/article/sheet-metal-fabrication-file-requirements)                                                                           |
 
 For common artwork, use **2.0 mm actual uppercase letter height**, **0.20 mm minimum
 ink width**, **0.30 mm clear spacing**, and **1.0 mm from the panel perimeter**. Check the
@@ -39,28 +39,29 @@ height and a small 0.05 mm outline stroke. The additional print spacing is based
 edges of the individual expanded glyphs. The representative straight stem is 0.26 mm
 and the slash is approximately 0.20 mm.
 
-Mono uses horizontal legends centered over the shaft of each pot. The 14.67 mm row pitch
-provides room for the legends between the stock 12 mm washers. Both variants use `IN.CV` and
+Both panels place legends below their associated hardware. Mono centers the parameter-pot
+legends below the shafts, using a 14.82 mm row pitch to clear the modeled 12 mm washers. Both variants use `IN.CV` and
 `OUT.CV` for the gain CV jacks. Periods connect two-part labels, including the Stereo channel
 suffixes and `BYP.L` / `BYP.R` pair labels.
 
 The six Mono parameter CV labels, the Stereo `IN.CV` / `GATE.CV` / `OUT.CV` row, the audio jack
-labels, and Mono's bottom-row `PRESET.CV` use glyph outlines narrowed by 8%. Their cap height is
+labels, and Mono's bottom-row `SELECT.CV` use glyph outlines narrowed by 8%. Their cap height is
 2.02 mm, with a 0.05 mm outline stroke and 0.30 mm inter-glyph spacing. The tightest measured
 stroke in the condensed lettering is 0.204 mm on the M diagonal. The two Mono CV rows have at
 least 1.10 mm and 1.35 mm between adjacent labels. The shortened Stereo CV row has at least
 3.90 mm.
 
 The vector bounding-box review checks at least 0.30 mm between labels and 1.0 mm to the
-outside edge. With the stock 12 mm pot washers and the 7.8 mm Qingpu trial jack nuts,
-the labels clear the modeled visible hardware by at least 0.25 mm. The check includes
-the rack slots. Validate the installed washer, nut and LED dimensions, the internal
+outside edge. In the current layouts, the tightest label-to-hardware clearance is 0.26 mm.
+The check includes the modeled 12 mm washers, 7.8 mm trial jack nuts, audio and gate
+outlines, and a swept 6.3 mm rack washer. Validate the installed washer, nut and LED dimensions, the internal
 spaces in letters, and the final logo on a printed proof. Larger nuts require another
 artwork check. See the [current panel previews](../../hardware/panel/concept/current-layouts.png).
 
 The active previews draw 7.8 mm trial jack nuts. Light-ink squares mark audio jacks and
 regular octagons mark bypass gate jacks. Both use a 0.22 mm stroke whose inside edge is tangent
-to the nut circle. Confirm the printed fit with the selected nuts.
+to the nut circle. Confirm the printed fit with the selected nuts. The upright SELECT semicircle uses a 0.85 mm solid band that clears the drawn
+washer by 0.31 mm and the nearest top-row legend by 0.44 mm.
 
 ## Finished panel thickness
 

@@ -32,11 +32,11 @@ forced recovery. Those extra front controls therefore need not consume space or 
 
 Static code tracing at fork revision `aad7c89765521620bdc161ea2da8789efebc9da3` found:
 
-| Operation | Entry and updater | Written region |
-| --- | --- | --- |
-| Preset-bank upload | Running application receives USB serial D and resets to Daisy DFU | Bank at `0x90600000` |
-| Application firmware update | Same software-triggered Daisy DFU bootloader | Application at `0x90040000` |
-| Initial bootloader installation / forced bootloader recovery | Physical BOOT/RESET enters STM32 ROM DFU | Daisy bootloader in internal flash at `0x08000000` |
+| Operation                                                    | Entry and updater                                                 | Written region                                     |
+| ---                                                          | ---                                                               | ---                                                |
+| Preset-bank upload                                           | Running application receives USB serial D and resets to Daisy DFU | Bank at `0x90600000`                               |
+| Application firmware update                                  | Same software-triggered Daisy DFU bootloader                      | Application at `0x90040000`                        |
+| Initial bootloader installation / forced bootloader recovery | Physical BOOT/RESET enters STM32 ROM DFU                          | Daisy bootloader in internal flash at `0x08000000` |
 
 Source entry points: [serial.ts](../../../app/src/lib/serial.ts),
 [t3k_pedal.cpp](../../../t3k_pedal.cpp), [FlashDialog.tsx](../../../app/src/components/FlashDialog.tsx),

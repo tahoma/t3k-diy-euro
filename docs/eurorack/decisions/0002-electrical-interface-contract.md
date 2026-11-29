@@ -16,15 +16,15 @@ physical board during this decision. Specification targets below are acceptance 
 
 ## Accepted: CV voltage families
 
-| Control jack | Nominal voltage for full control travel | Meaning of 0 V |
-| --- | --- | --- |
-| INPUT GAIN | 0 to +5 V | Minimum input drive |
-| OUTPUT | 0 to +5 V | Processed-route mute |
-| BASS | -5 to +5 V | Flat |
-| MID | -5 to +5 V | Flat |
-| TREBLE | -5 to +5 V | Flat |
-| GATE threshold | 0 to +5 V | Off; the retained off zone is 0-0.1 V |
-| PRESET | 0 to +5 V | First selector bin; finite catalog/numbering remain #7 |
+| Control jack   | Nominal voltage for full control travel | Meaning of 0 V                                         |
+| ---            | ---                                     | ---                                                    |
+| INPUT GAIN     | 0 to +5 V                               | Minimum input drive                                    |
+| OUTPUT         | 0 to +5 V                               | Processed-route mute                                   |
+| BASS           | -5 to +5 V                              | Flat                                                   |
+| MID            | -5 to +5 V                              | Flat                                                   |
+| TREBLE         | -5 to +5 V                              | Flat                                                   |
+| GATE threshold | 0 to +5 V                               | Off; the retained off zone is 0-0.1 V                  |
+| PRESET         | 0 to +5 V                               | First selector bin; finite catalog/numbering remain #7 |
 
 These are nominal **jack** ranges, separate from the conditioned ADC voltage. A patched CV replaces
 the corresponding pot, including at 0 V. There is no user-pot offset, summing, or attenuation while
@@ -63,15 +63,15 @@ calibrated pot travel from 0 to 1. Define `u = clamp(V/5 V, 0, 1)` for unipolar 
 `b = clamp(V/5 V, -1, 1)` for bipolar EQ CV. An unpatched pot supplies `u=p` or `b=2p-1`.
 Linear electrical pot travel and these software laws separate taper from the actual pot resistance.
 
-| Parameter | Mapping | Endpoints / reference |
-| --- | --- | --- |
-| INPUT GAIN | Linear amplitude `g=2u` | 0 drive at 0 V; unity at 2.5 V/mid travel; x2 (+6.0206 dB) at 5 V |
-| OUTPUT | Linear amplitude `g=u` | Processed mute at 0 V; x0.5 (-6.0206 dB) at 2.5 V; unity at 5 V |
-| BASS | Gain `20b` dB | -20 to +20 dB; 0 V/mid travel flat |
-| MID | Gain `15b` dB | -15 to +15 dB; 0 V/mid travel flat |
-| TREBLE | Gain `10b` dB | -10 to +10 dB; 0 V/mid travel flat |
+| Parameter      | Mapping                                                                        | Endpoints / reference                                                     |
+| ---            | ---                                                                            | ---                                                                       |
+| INPUT GAIN     | Linear amplitude `g=2u`                                                        | 0 drive at 0 V; unity at 2.5 V/mid travel; x2 (+6.0206 dB) at 5 V         |
+| OUTPUT         | Linear amplitude `g=u`                                                         | Processed mute at 0 V; x0.5 (-6.0206 dB) at 2.5 V; unity at 5 V           |
+| BASS           | Gain `20b` dB                                                                  | -20 to +20 dB; 0 V/mid travel flat                                        |
+| MID            | Gain `15b` dB                                                                  | -15 to +15 dB; 0 V/mid travel flat                                        |
+| TREBLE         | Gain `10b` dB                                                                  | -10 to +10 dB; 0 V/mid travel flat                                        |
 | GATE threshold | Off for `u<=0.02`; otherwise `T=-80+50u`, detector-power threshold `10^(T/10)` | 0-0.1 V/off zone; first active threshold approaches -79 dB; -30 dB at 5 V |
-| PRESET | Normalized `u`, then stable discrete quantization | Lowest bin at 0 V; highest at 5 V; finite `N` and numbering remain #7 |
+| PRESET         | Normalized `u`, then stable discrete quantization                              | Lowest bin at 0 V; highest at 5 V; finite `N` and numbering remain #7     |
 
 The GATE law preserves the legacy numeric power convention: filtered normalized `x*x` is compared
 against the threshold, so a full-scale sine has mean-square 0.5 (-3.0103 dB on that detector scale).
@@ -108,12 +108,12 @@ duration need separate budgets. Fast bypass response does not establish fast pre
 
 ## Accepted: parameter response and preset-sequencer objective
 
-| Control | End-to-end design target |
-| --- | --- |
-| INPUT/OUTPUT | Applied amplitude gain reaches 95% of a commanded step within 10 ms |
-| BASS/MID/TREBLE | Applied dB setting reaches 95% of a commanded step within 20 ms |
+| Control              | End-to-end design target                                                                                                            |
+| ---                  | ---                                                                                                                                 |
+| INPUT/OUTPUT         | Applied amplitude gain reaches 95% of a commanded step within 10 ms                                                                 |
+| BASS/MID/TREBLE      | Applied dB setting reaches 95% of a commanded step within 20 ms                                                                     |
 | Noise-gate threshold | Applied threshold setting in its dB convention reaches 95% of a step within 20 ms; off endpoint also takes effect within that bound |
-| Preset sequencing | R&D objective: 16 stable voltage steps/s, each held for 62.5 ms |
+| Preset sequencing    | R&D objective: 16 stable voltage steps/s, each held for 62.5 ms                                                                     |
 
 The continuous-control targets include conditioning, ADC acquisition, publication and smoothing
 from a valid settled voltage at the jack to the applied parameter. They are envelope/LFO targets;
@@ -153,13 +153,18 @@ an audible PROCESS transition merely by changing a status bit.
 
 ## Accepted: loading, overrange and fault envelope
 
-| Interface | Design/test requirement |
-| --- | --- |
-| Audio and parameter/preset CV inputs | Nominal 100 kohm input impedance; characterize tolerance and source-impedance dependence |
-| Audio outputs | Total source impedance <=100 ohm; rated load >=10 kohm; verify the complete driver, series resistance and tolerances |
-| Audio/CV/bypass-gate inputs | Tolerate sustained -15 to +15 V patching, powered and unpowered; include partially powered USB/rack states |
-| Parameter/preset CV outside its musical span | Saturate to the nearest valid endpoint; do not wrap, become non-finite, or switch source ownership |
-| Unpowered/partially powered interfaces | No damage or unintended operation/back-powering; document pin/rail injection, leakage and rail rise against actual component limits |
+| Interface                                    | Design/test requirement                                                                                                             |
+| ---                                          | ---                                                                                                                                 |
+| Audio and parameter/preset CV inputs         | Nominal 100 kohm input impedance; characterize tolerance and source-impedance dependence                                            |
+| Audio outputs                                | Total source impedance <=100 ohm; rated load >=10 kohm; verify the complete driver, series resistance and tolerances                |
+| Audio/CV/bypass-gate inputs                  | Tolerate sustained -15 to +15 V patching, powered and unpowered; include partially powered USB/rack states                          |
+| Parameter/preset CV outside its musical span | Saturate to the nearest valid endpoint; do not wrap, become non-finite, or switch source ownership                                  |
+| Unpowered/partially powered interfaces       | No damage or unintended operation/back-powering; document pin/rail injection, leakage and rail rise against actual component limits |
+
+The 100 kΩ row records the original baseline. [#7](https://github.com/tahoma/t3k-diy-euro/issues/7)
+and [#15](https://github.com/tahoma/t3k-diy-euro/issues/15) specify a PRESET-only prototype with
+a buffered 2.2 MΩ nominal input and a 4.0 µA settled jack-current limit across powered operating
+conditions. Prototype measurements inform the production impedance.
 
 Normal audio remains within the accepted clean 20 Vpp target. The +/-15 V envelope is survivability,
 not linear audio operation or a wider parameter range. #15/#17/#18 must demonstrate protection,
@@ -174,15 +179,15 @@ to prevent intentional LEFT-to-RIGHT normaling from being counted as crosstalk. 
 output loads and a low-impedance signal source; record actual source/load impedances and rail values.
 Intentional NAM distortion, EQ and noise-gate operation are excluded from these dry-path measurements.
 
-| Property | Design target / condition |
-| --- | --- |
-| Fixed dry gain | 0 dB +/-0.5 dB at 1 kHz |
-| L/R gain mismatch | <=0.2 dB at 1 kHz with equal input amplitudes and output loads |
-| Frequency response | 20 Hz-20 kHz within +/-1 dB relative to 1 kHz |
-| THD+N | <=0.1% at 1 kHz, 10 Vpp input, into 10 kohm |
-| Idle output noise | <=-80 dBu RMS, 20 Hz-20 kHz unweighted; both input jacks connected and terminated in 100 ohm, outputs loaded in 10 kohm |
-| Crosstalk | <=-70 dB at 1 kHz; drive one input at 10 Vpp, terminate the other in 100 ohm; compare quiet-channel output to driven-channel output; repeat both directions |
-| Audio coupling | AC-coupled audio through the Seed3 codec path; parameter/preset CV and bypass gates are DC-coupled |
+| Property           | Design target / condition                                                                                                                                   |
+| ---                | ---                                                                                                                                                         |
+| Fixed dry gain     | 0 dB +/-0.5 dB at 1 kHz                                                                                                                                     |
+| L/R gain mismatch  | <=0.2 dB at 1 kHz with equal input amplitudes and output loads                                                                                              |
+| Frequency response | 20 Hz-20 kHz within +/-1 dB relative to 1 kHz                                                                                                               |
+| THD+N              | <=0.1% at 1 kHz, 10 Vpp input, into 10 kohm                                                                                                                 |
+| Idle output noise  | <=-80 dBu RMS, 20 Hz-20 kHz unweighted; both input jacks connected and terminated in 100 ohm, outputs loaded in 10 kohm                                     |
+| Crosstalk          | <=-70 dB at 1 kHz; drive one input at 10 Vpp, terminate the other in 100 ohm; compare quiet-channel output to driven-channel output; repeat both directions |
+| Audio coupling     | AC-coupled audio through the Seed3 codec path; parameter/preset CV and bypass gates are DC-coupled                                                          |
 
 For a sine, 10 Vpp is 3.5355 Vrms (about +13.18 dBu), and 20 Vpp is 7.0711 Vrms
 (about +19.20 dBu), using 0 dBu = 0.775 Vrms. These are jack levels, not assumed codec
@@ -195,16 +200,16 @@ minimum-rail output swing under load. Power rail tolerance must be fixed with #1
 
 These entries have named owners and explicit status; they do not silently become product defaults.
 
-| Detail | Status and owner |
-| --- | --- |
-| ADC rail margins, input impedance tolerance, calibration error, stationary noise and source-impedance budget | #7 records the error/noise allocation and supporting reference/component estimates before accepting N; #15/#24 validate/refine it through circuit and firmware work. Characterize at least 0/100 ohm/1 kohm source resistance; record gate input loading in #18. |
-| Preset-bin qualification deadline | Initial R&D allocation proposed: <=10 ms from a valid settled CV step to accepted request; #4/#28 must accept/refine this with the 62.5 ms sequence measurements. |
-| Preset request-to-active, maximum dry interval, processed dwell and supported sequence rate | #4/#27 measure and publish per processing/storage/cache profile; 16 steps/s remains the R&D objective. |
-| Rack voltage tolerance, connector, local supply voltage, current/inrush/thermal budgets and USB-only capabilities | #14/#21 specify before circuit integration. Initial rail test-window proposal: +/-12 V with +/-5% magnitude tolerance; this is a proposed module envelope, not a universal rack standard. |
-| Exact gate trip points/hysteresis and conditioning | #18 derives component-dependent values inside the accepted LOW/HIGH bounds; #29 verifies timing, pulse preservation and route-derived LEDs. |
-| Mechanical-toggle debounce and LED update latency | #18/#29 specify separately from the fast external-gate contract. |
-| Startup/rail-valid qualification and power transients | #14/#17/#24/#39 define acquisition validity and safe sequencing; initialize from live sources, not zero-filled ADC buffers or nonzero-voltage cable detection. |
-| Display and optional SD electrical requirements | #8/#19 and #9/#22 own selected devices/interfaces and budgets; their pins and power remain unassigned here. |
+| Detail                                                                                                            | Status and owner                                                                                                                                                                                                                                                 |
+| ---                                                                                                               | ---                                                                                                                                                                                                                                                              |
+| ADC rail margins, input impedance tolerance, calibration error, stationary noise and source-impedance budget      | #7 records the error/noise allocation and supporting reference/component estimates before accepting N; #15/#24 validate/refine it through circuit and firmware work. Characterize at least 0/100 ohm/1 kohm source resistance; record gate input loading in #18. |
+| Preset-bin qualification deadline                                                                                 | Initial R&D allocation proposed: <=10 ms from a valid settled CV step to accepted request; #4/#28 must accept/refine this with the 62.5 ms sequence measurements.                                                                                                |
+| Preset request-to-active, maximum dry interval, processed dwell and supported sequence rate                       | #4/#27 measure and publish per processing/storage/cache profile; 16 steps/s remains the R&D objective.                                                                                                                                                           |
+| Rack voltage tolerance, connector, local supply voltage, current/inrush/thermal budgets and USB-only capabilities | #14/#21 specify before circuit integration. Initial rail test-window proposal: +/-12 V with +/-5% magnitude tolerance; this is a proposed module envelope, not a universal rack standard.                                                                        |
+| Exact gate trip points/hysteresis and conditioning                                                                | #18 derives component-dependent values inside the accepted LOW/HIGH bounds; #29 verifies timing, pulse preservation and route-derived LEDs.                                                                                                                      |
+| Mechanical-toggle debounce and LED update latency                                                                 | #18/#29 specify separately from the fast external-gate contract.                                                                                                                                                                                                 |
+| Startup/rail-valid qualification and power transients                                                             | #14/#17/#24/#39 define acquisition validity and safe sequencing; initialize from live sources, not zero-filled ADC buffers or nonzero-voltage cable detection.                                                                                                   |
+| Display and optional SD electrical requirements                                                                   | #8/#19 and #9/#22 own selected devices/interfaces and budgets; their pins and power remain unassigned here.                                                                                                                                                      |
 
 ## Ownership and acceptance
 

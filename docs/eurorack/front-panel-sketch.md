@@ -14,9 +14,11 @@ seating heights and hardware clearance for all front components.
 ![Current T3K Mono and ST3K Stereo front panels](../../hardware/panel/concept/current-layouts.png)
 
 The solid **T3K** and **ST3K** wordmarks sit at the upper right of their panels.
-The preset display sits at the upper left at (10.5, 12.65) mm on both variants, with PRESET above it.
-The encoder and front USB now sit above the six parameter pots, grouped with the display. The
-stereo PRESET CV joins this upper section; mono PRESET CV remains in the lower jack bank.
+The PRESET display and vertical USB-C sit side by side, with USB-C near the right edge.
+The next row centers SELECT on Mono and the SELECT.CV / SELECT pair on Stereo.
+Mono SELECT.CV stays in the lower jack bank. Component legends sit below their
+hardware. The display and USB-C legends share a y=19.15 mm baseline, and the upper
+selector legends share a y=35.32 mm baseline.
 
 Use the [front-panel printing requirements](panel-print-requirements.md) to check finished
 ink geometry before exporting the artwork for fabrication.
@@ -26,60 +28,66 @@ ink geometry before exporting the artwork for fabrication.
 Use **IN, GATE, OUT / LOW, MID, HIGH** in the pedal's control order. `GATE` and `GATE.CV` control
 the noise-gate threshold.
 
-| Active variant | Parameter arrangement | Preset section |
-| --- | --- | --- |
-| 6 HP mono | IN/GATE/OUT down the left, LOW/MID/HIGH down the right. | Display, encoder, and USB above the pots. PRESET.CV centered in the lower bank. |
-| 8 HP stereo | IN/GATE/OUT above LOW/MID/HIGH. | Display, encoder, USB, and centered PRESET.CV above the pots. |
+| Active variant | Parameter arrangement                                   | Preset section                                                                     |
+| ---            | ---                                                     | ---                                                                                |
+| 6 HP mono      | IN/GATE/OUT down the left, LOW/MID/HIGH down the right. | PRESET display and USB-C above centered SELECT. SELECT.CV stays in the lower bank. |
+| 8 HP stereo    | IN/GATE/OUT above LOW/MID/HIGH.                         | PRESET display and USB-C above the centered SELECT.CV / SELECT pair.               |
 
 Both parameter-CV banks read `IN.CV`, `GATE.CV`, `OUT.CV`, then `LOW.CV`, `MID.CV`, `HIGH.CV`.
 The current bypass study labels the Mono switch-and-gate pair `BYP` and the Stereo pairs
 `BYP.L` and `BYP.R`. Octagonal outlines identify the gate jacks. Square outlines mark the audio jacks, whose
-labels begin with `A` for audio. Mono reads `AIN`, `PRESET.CV`, `AOUT` across its bottom row.
+labels begin with `A` for audio. Mono reads `AIN`, `SELECT.CV`, `AOUT` across its bottom row.
 Stereo reads `AIN.L`, `AIN.R`, `AOUT.L`, `AOUT.R`. `AIN.L` feeds both processing channels
 when `AIN.R` is unpatched.
 
 The current provisional centers, measured from each panel's upper-left corner, are:
 
-| Element | 6 HP mono | 8 HP stereo |
-| --- | --- | --- |
-| USB-C | (7, 25.9) mm, unrotated | (7, 25.9) mm, unrotated |
-| PRESET encoder | (23.18, 25.9) mm | (33.34, 25) mm |
-| PRESET CV | (15.09, 117.1) mm | (20.17, 25.9) mm |
-| Parameter row centers | y=40.56 / 55.23 / 69.90 mm | y=43.0 / 62.6 mm |
+| Element               | 6 HP mono                   | 8 HP stereo                 |
+| ---                   | ---                         | ---                         |
+| PRESET display        | (10.5, 12.15) mm            | (10.5, 12.15) mm            |
+| USB-C                 | (25.34, 12.25) mm, vertical | (35.50, 12.25) mm, vertical |
+| SELECT encoder        | (15.09, 26.90) mm           | (26.89, 26.90) mm           |
+| SELECT.CV             | (15.09, 115.60) mm          | (12.90, 26.90) mm           |
+| Parameter row centers | y=40.76 / 55.58 / 70.40 mm  | y=43.0 / 62.6 mm            |
 
-Stereo retains 19.6 mm vertical parameter-row spacing, with the block moved down 2.8 mm to
-separate it from the preset region. Its USB-to-first-pot rear gap is now 3.425 mm under the
-assumed envelopes. Mono uses 14.67 mm parameter-pot pitch to fit the labels above the
-12 mm washers. The Mono BYP and FX legends share a baseline at y=78.30 mm.
+Both USB-C openings sit 4.84 mm from the right edge. The provisional 16 mm-wide
+rotated USB rear envelope extends 3.16 mm past that edge on both variants. On Mono it
+also overlaps the display's 20 mm-wide carrier envelope by 3.16 × 10.00 mm in projection.
+The [3D stack trial](front-panel-z-stackup.md#usb-c-and-j1-3d-stack-trial) clears the display and
+J1 at the current USB-C centers using the compact extender, a shorter J1 shifted left and
+upper-right relief in both boards. Verify the selected parts, plug seating, retainer and full
+cable route in #20 and #21 before freezing the layout.
+
+Mono uses a 14.82 mm parameter-pot pitch to fit the labels below the 12 mm washers.
+The Mono BYP and FX legends share a y=89.45 mm baseline.
 
 Both lower sections use the same row heights:
 
-| Row, top to bottom | Center y | Arrangement |
-| --- | --- | --- |
-| Bypass | 83.0 mm | Maintained toggles and gate inputs. Mono FX sits to the right of its bypass pair. |
-| IN / GATE / OUT CV | 94.6 mm | Three matching parameter CV jacks. |
-| LOW/MID/HIGH CV | 105.85 mm | Three matching EQ CV jacks. |
-| Audio | 117.1 mm | Mono AIN, PRESET.CV, AOUT. Stereo AIN.L, AIN.R, AOUT.L, AOUT.R. |
+| Row, top to bottom | Center y  | Arrangement                                                                       |
+| ---                | ---       | ---                                                                               |
+| Bypass             | 82.85 mm  | Maintained toggles and gate inputs. Mono FX sits to the right of its bypass pair. |
+| IN / GATE / OUT CV | 94.10 mm  | Three matching parameter CV jacks.                                                |
+| LOW/MID/HIGH CV    | 104.85 mm | Three matching EQ CV jacks.                                                       |
+| Audio              | 115.60 mm | Mono AIN, SELECT.CV, AOUT. Stereo AIN.L, AIN.R, AOUT.L, AOUT.R.                   |
 
-Mono FX is at (24.68, 83) mm, with its legend above the lens. This uses the open position in
-the bypass row and gives the mono front PCB more room between the LED and the parameter pots.
-Stereo FX.L and FX.R are at (10.15, 73.75) and (30.15, 73.75) mm. Each lens is centered
-over its bypass switch and gate jack pair, with its label centered above it. The four Stereo
-audio legends share a baseline. AOUT.R sits 0.15 mm inboard for the print margin. The order puts the less-used
+Mono FX is at (24.68, 82.85) mm, with its legend below the lens. Stereo FX.L and FX.R are at
+(10.15, 73.75) and (30.15, 73.75) mm. Each lens is centered over its bypass switch and gate jack
+pair, with its label beneath the lens. Both panels place the bottom-row labels on a
+y=122.02 mm baseline. AOUT.R sits 0.15 mm inboard for the print margin. The order puts the less-used
 bypass gates nearest the knobs and audio cables at the bottom, with intended finger relief to
-verify in #20. The minimum jack-row pitch is 11.25 mm. These are packaging-study coordinates,
+verify in #20. The minimum jack-row pitch is 10.75 mm. These are packaging-study coordinates,
 not a qualified Seed3 alignment or manufacturing release.
 
 Panel names preserve the inherited firmware identities and ADC scan order:
 
 | Panel label | Inherited internal name | Preserved ADC index |
-| --- | --- | --- |
-| INPUT | INPUT_GAIN | 0 |
-| GATE | NOISE_GATE_THRESHOLD | 5 |
-| OUTPUT | OUTPUT_VOLUME | 1 |
-| LOW | BASS | 2 |
-| MID | MID | 3 |
-| HIGH | TREBLE | 4 |
+| ---         | ---                     | ---                 |
+| IN          | INPUT_GAIN              | 0                   |
+| GATE        | NOISE_GATE_THRESHOLD    | 5                   |
+| OUT         | OUTPUT_VOLUME           | 1                   |
+| LOW         | BASS                    | 2                   |
+| MID         | MID                     | 3                   |
+| HIGH        | TREBLE                  | 4                   |
 
 The [interface map](interfaces.md#panel-names-and-parameter-order) gives the corresponding pins and
 nets. Stable legacy sketch IDs such as `pot_drive` are source identifiers, not proposed face labels.
@@ -93,22 +101,25 @@ the T at its upper terminal, for an overall width of 20.45 mm. Small flats finis
 K tips, a compact angled gap separates the 3 and K, and the lower opening of the 3 stays
 enclosed. The six original knob labels use **Arial Narrow regular**, as
 confirmed by the embedded font objects in [face-artwork.pdf](../../hardware/enclosure/face-artwork.pdf).
-Other panel legends use that same face; the LCD placeholder remains a separate display graphic.
+Other panel legends use that same face. Both sketches show a two-digit seven-segment
+readout in a 16 × 8.5 mm window with 42 as the example preset.
+[Display viewing-angle study](front-panel-z-stackup.md#houkem-viewing-angle-and-lead-reach-trial).
 
 [Native artwork assets and provenance](../../hardware/panel/concept/artwork/README.md) include
 literal-label outlines, the original wordmark, the outlined study, and both solid wordmarks.
 Generated panels embed the vector paths and open without the font installed. Component colors
 illustrate placement and appearance. The inventory and behavior contract define the actual controls.
 
-## PRESET encoder and inventory
+## SELECT encoder and inventory
 
-[ADR 0008](decisions/0008-61-preset-push-encoder.md) requires a PRESET push encoder plus a separate
-PRESET CV jack. Both active sketches now draw an encoder, with an explicitly illustrative **13 ×
-14 mm rear body, 12 mm mounting envelope and 8.5 mm face**. The Same Sky
-`ACZ11BR1E-15FD1-20C` is the provisional encoder for the two variants. Keep both shaft
-centers. The [Stereo stack-up check](stereo-preset-stackup.md) compares J1 and knob travel
-using the vendor drawings. Unlike the six parameter pots, PRESET has no position pointer.
-#20 qualifies the chosen parts and the assembled fit, and the sketch still shows its trial envelope.
+[ADR 0008](decisions/0008-61-preset-push-encoder.md) requires a preset push encoder and a separate
+preset CV jack, labeled SELECT and SELECT.CV respectively. Both encoder sketches use an
+illustrative **13 × 14 mm rear body, 12 mm mounting envelope and 8.5 mm face**. The Same Sky
+`ACZ11BR1E-15FD1-20C` is the provisional encoder. See the [Stereo stack-up check](stereo-preset-stackup.md)
+for J1 and knob travel. The knob shows a curved arrow. A solid white 0.85 mm-wide semicircle
+with level, flat ends surrounds the upper half of the washer, echoing the
+[pedal rotary-switch artwork](../../hardware/renders/pedal-top.jpg). #20 qualifies the parts
+and assembled fit.
 
 The stereo inventory is **26 logical assemblies**: six parameter pots, one push encoder (including
 its push), thirteen signal jacks (seven CV, four audio, two bypass gate), two maintained bypass
@@ -133,17 +144,17 @@ front-end ID A7/D22/index 7. No GPIO, net or ADC assignment changes with the vis
 [Encoder footprint comparison](figures/preset-encoder-fit.png) ·
 [Editable drawing](figures/preset-encoder-fit.svg)
 
-Both PRESET shaft centers sit 7.0 mm from the modeled right edge. Compare vertical/rear
-through-hole push encoders with a threaded panel bushing. The dimensions below use the
-vendor's terminal and mounting-slot layouts, a provisional 0.30 mm copper ring around drill
-or slot edges and the current rear-body projections. No shaft coordinates were moved.
+This comparison used a 7.0 mm shaft setback from the right edge and provisional 0.30 mm
+copper around the vendor's drills and slots. It records the rear projections for vertical
+through-hole push encoders with threaded bushings. Recheck neighboring hardware with
+the centered selector positions and the selected parts under #20.
 
-| Candidate | Shaft / thread length | Detents / pulses per turn | Nominal placement result |
-| --- | --- | --- | --- |
-| Same Sky `ACZ11BR1E-15FD1-20C` or `ACZ11BR1E-20FD1-20C` | 15 or 20 mm D-shaft / 5 mm, M7 × 0.75 | 20 / 20 | Clears both. Rotate the footprint on Mono to put the 7.0 mm switch-pin row toward LOW. About 1.1 mm to the right panel edge, 0.73 mm to Mono LOW and 2.77 mm to Stereo PRESET CV. With the shorter pin row toward the top in Stereo, there is 0.10 mm to the trial J1 area in projection. |
-| Same Sky `ACZ11BR1E-15FD1-12C` | 15 mm D-shaft / 5 mm, M7 × 0.75 | 12 / 12 | Same footprint and clearances. Fewer detents per turn for manual preset browsing. |
-| Same Sky `ACZ09BR2E-15FD1-20C` or `ACZ09BR2E-20FD1-30C15P` | 15 or 20 mm D-shaft / 7 mm, M7 × 0.75 | 20 / 20 or 30 / 15 | Clears both. About 0.95 mm to the right panel edge, 1.33 mm to Mono LOW, 2.62 mm to Stereo PRESET CV and 0.70 mm to the trial Stereo J1 projection. Practical small-quantity supply is unverified. |
-| Elma `E33-VT610-M01T` | Type 01 flatted shaft / 6 mm, M7 × 0.75 | 32 / 16 | Physically plausible with terminals facing inward. About 1.25 mm to the right panel edge, 1.88 mm to Mono LOW and 1.02 mm to Stereo PRESET CV. Requires the keyed panel cutout and 1–1.5 mm PCB per the drawing. General small-quantity supply is unverified. |
+| Candidate                                                  | Shaft / thread length                   | Detents / pulses per turn | Nominal placement result                                                                                                                                                                                                                                                                  |
+| ---                                                        | ---                                     | ---                       | ---                                                                                                                                                                                                                                                                                       |
+| Same Sky `ACZ11BR1E-15FD1-20C` or `ACZ11BR1E-20FD1-20C`    | 15 or 20 mm D-shaft / 5 mm, M7 × 0.75   | 20 / 20                   | Clears both. Rotate the footprint on Mono to put the 7.0 mm switch-pin row toward LOW. About 1.1 mm to the right panel edge, 0.73 mm to Mono LOW and 2.77 mm to Stereo PRESET CV. With the shorter pin row toward the top in Stereo, there is 0.10 mm to the trial J1 area in projection. |
+| Same Sky `ACZ11BR1E-15FD1-12C`                             | 15 mm D-shaft / 5 mm, M7 × 0.75         | 12 / 12                   | Same footprint and clearances. Fewer detents per turn for manual preset browsing.                                                                                                                                                                                                         |
+| Same Sky `ACZ09BR2E-15FD1-20C` or `ACZ09BR2E-20FD1-30C15P` | 15 or 20 mm D-shaft / 7 mm, M7 × 0.75   | 20 / 20 or 30 / 15        | Clears both. About 0.95 mm to the right panel edge, 1.33 mm to Mono LOW, 2.62 mm to Stereo PRESET CV and 0.70 mm to the trial Stereo J1 projection. Practical small-quantity supply is unverified.                                                                                        |
+| Elma `E33-VT610-M01T`                                      | Type 01 flatted shaft / 6 mm, M7 × 0.75 | 32 / 16                   | Physically plausible with terminals facing inward. About 1.25 mm to the right panel edge, 1.88 mm to Mono LOW and 1.02 mm to Stereo PRESET CV. Requires the keyed panel cutout and 1–1.5 mm PCB per the drawing. General small-quantity supply is unverified.                             |
 
 Same Sky specifies up to 350 °C for 3 seconds for hand soldering. The three ACZ11 variants
 listed here have US DigiKey quantity-one listings
@@ -175,37 +186,33 @@ one firmware increment per detent with the chosen part and pull-ups.
 The width convention is `HP × 5.08 - 0.30 mm`, giving illustrative widths **30.18 mm mono** and
 **40.34 mm stereo**, each 128.5 mm high. These are study dimensions, not accepted fabrication widths.
 
-| Study | Front overlaps | Faces + mounting overlaps | Rear-body overlaps | Status |
-| --- | --- | --- | --- | --- |
-| [6 HP mono](../../hardware/panel/concept/mono/6hp-mono.svg) | 0 | 0 | 0 | Active; six pots and one illustrative encoder. |
-| [8 HP stereo](../../hardware/panel/concept/8hp-compact.svg) | 0 | 0 | 0 | Active; six pots and one illustrative encoder. |
-| [4 HP mono](../../hardware/panel/concept/mono/4hp-mono.svg) | 0 | 6 | 21 | Historical pressure study retaining the PRESET pot. |
-| [4 HP stereo](../../hardware/panel/concept/4hp-overflow.svg) | 10 | 13 | 23 | Historical pressure study retaining the PRESET pot; bodies overflow. |
-| [6 HP stereo](../../hardware/panel/concept/6hp-packing.svg) | 0 | 0 | 8 | Historical pressure study retaining the PRESET pot. |
+| Study                                                        | Front overlaps | Faces + mounting overlaps | Rear-body overlaps | Status                                                               |
+| ---                                                          | ---            | ---                       | ---                | ---                                                                  |
+| [6 HP mono](../../hardware/panel/concept/mono/6hp-mono.svg)  | 0              | 0                         | 1                  | Active; provisional USB housing crosses the display carrier.         |
+| [8 HP stereo](../../hardware/panel/concept/8hp-compact.svg)  | 0              | 0                         | 0                  | Active; six pots and one illustrative encoder.                       |
+| [4 HP mono](../../hardware/panel/concept/mono/4hp-mono.svg)  | 0              | 6                         | 21                 | Historical pressure study retaining the PRESET pot.                  |
+| [4 HP stereo](../../hardware/panel/concept/4hp-overflow.svg) | 10             | 13                        | 23                 | Historical pressure study retaining the PRESET pot; bodies overflow. |
+| [6 HP stereo](../../hardware/panel/concept/6hp-packing.svg)  | 0              | 0                         | 8                  | Historical pressure study retaining the PRESET pot.                  |
 
-The active layouts have zero modeled front, mounting and rear overflows or rail-band intrusions
-under these assumptions. The display and USB rear envelopes are 0.25 mm apart on both variants.
-Hand/plug and USB cable projections still flag crowding.
+The active layouts have no front or mounting overlaps. The provisional USB rear body extends
+3.16 mm past the right edge on both variants. It crosses the Mono display rear envelope and
+clears the Stereo display rear envelope by 7.00 mm. The [compact extender trial](front-panel-z-stackup.md#compact-usb-c-extender-trial)
+checks a narrower inlet separately.
 
 | Active study | Hand/plug-envelope overlaps | Hand/plug envelopes beyond panel | USB cable-to-rear-body projection intersections |
-| --- | --- | --- | --- |
-| 6 HP mono | 19 | 13 | 1 |
-| 8 HP stereo | 17 | 8 | 2 |
+| ---          | ---                         | ---                              | ---                                             |
+| 6 HP mono    | 20                          | 13                               | 2                                               |
+| 8 HP stereo  | 19                          | 8                                | 2                                               |
 
-Access and cable projections are warnings to investigate in 3D and with a patched 1:1 prototype,
-not proof that all bodies occupy the same depth. Clear 2D bodies do not validate assembly tolerance,
-cable bends, hand access or the Seed3/carrier stack. Each assumed USB cable projection still
-extends 1 mm beyond the left edge. It crosses INPUT's rear body in mono, and INPUT/GATE
-rear bodies in stereo. The top USB/encoder grouping is intended to simplify a shared processing
-board and sandwich, but #20 still needs actual connector alignment, a board opening/notch if
-required, cable routing, mating access and the full Seed/header stack.
+The cable projections stay within the panel edges and cross the display and SELECT encoder on
+both variants. Use the assembled 3D stack and a patched 1:1 prototype to check tolerance,
+cable bends, hand access, connector alignment, board relief and the Seed/header stack.
 
-The modeled Mono USB-to-first-pot rear gap is 0.985 mm. The bottom pair of pots has
-1.425 mm of projected rear clearance from BYP GATE.
-The upper bypass-toggle-to-CV gap is 0.6 mm; the bottom audio rear bodies clear the illustrative
-lower rail band by only 0.9 mm. The rearrangement improves intended access around the knobs but
-keeps a dense patch field, as the hand/plug warnings above show.
-The display rear clears the illustrative upper rail band by 1.65 mm and the left panel edge
+The bottom pair of Mono pots clears the
+BYP GATE rear projection by 0.775 mm. The bypass-toggle-to-CV gap and the smallest
+jack-row rear gap are 0.25 mm. The bottom audio rear bodies clear the illustrative lower rail
+band by 2.40 mm. The projected hand/plug overlaps include the Mono OUT pot and bypass toggle.
+The display rear clears the illustrative upper rail band by 1.15 mm and the left panel edge
 by 0.50 mm. Check rail and washer tolerances, the display body and USB extender, and connector
 depth in the physical assembly under #20.
 

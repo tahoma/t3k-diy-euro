@@ -21,15 +21,16 @@
   pedal's control order. Matching jacks append `.CV`. `GATE` is noise-gate threshold. `LOW` and
   `HIGH` are UI aliases of BASS and TREBLE. Preserve the inherited ADC order, GPIO allocation,
   firmware mappings, and gain laws.
-- Group the PRESET encoder, display, and front USB above the six primary pots on both variants.
-  Align USB left, PRESET CV center, and the encoder right. Stereo PRESET CV is in the upper
-  section. Mono places it between the `AIN` and `AOUT` jacks in the bottom row. Mono aligns
-  IN/GATE/OUT down the left and LOW/MID/HIGH down the right. Stereo puts IN/GATE/OUT above
-  LOW/MID/HIGH.
+- Place vertical USB-C beside the PRESET display above the six primary pots on both variants.
+  Center the SELECT encoder alone on Mono and the SELECT.CV jack/SELECT encoder pair on Stereo
+  in the row below the display. Mono keeps SELECT.CV between AIN and AOUT in the bottom row.
+  Mono aligns IN/GATE/OUT down the left and LOW/MID/HIGH down the right. Stereo puts IN/GATE/OUT
+  above LOW/MID/HIGH. SELECT and SELECT.CV are panel labels for the preset controls.
 - Below the pots, place the bypass and FX area above the parameter CV jacks, EQ CV jacks, and audio
   jacks, in that order. Octagons identify bypass gate jacks. Place Mono FX to the right of its
   bypass pair. Center each Stereo FX indicator over its pair. Square outlines and an `A` prefix
-  identify audio jacks. Follow the [working sketch](docs/eurorack/front-panel-sketch.md) for the
+  identify audio jacks. Place legends below their hardware and draw a white, upright 180° arc with
+  flat ends on the faceplate outside the SELECT washer. Follow the [working sketch](docs/eurorack/front-panel-sketch.md) for the
   current bypass pair and audio legends. #20 verifies front USB fit, packaging, and patched
   access. See [requirements](docs/eurorack/requirements.md).
 - Name the 6 HP Mono panel **T3K** and the 8 HP Stereo panel **ST3K**. Use the solid
@@ -170,6 +171,9 @@
 - Keep the shared overview in `README.md`, inherited pedal documentation in `README-pedal.md`,
   and Eurorack entry documentation in `README-eurorack.md`. During upstream syncs, apply upstream
   `README.md` changes to the pedal README while preserving the fork's shared/variant navigation.
+- In Markdown documentation, use spaces to align the leading, interior, and trailing pipe
+  separators across each table's header, delimiter, and data rows. Preserve cell content and
+  delimiter alignment markers. Apply the same padding in any generator that emits Markdown tables.
 - Preserve upstream intake points with immutable annotated tags named
   `upstream/main/YYYY-MM-DD-<short-upstream-sha>`. After each successful integration of a new
   `upstream/main` revision, tag that exact upstream source commit, record the full source SHA and
