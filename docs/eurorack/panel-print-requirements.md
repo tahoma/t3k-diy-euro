@@ -12,7 +12,7 @@ A font's point or em size alone does not describe the printed capital height.
 
 For common artwork, use **2.0 mm actual uppercase letter height**, **0.20 mm minimum
 ink width**, **0.30 mm clear spacing**, and **1.0 mm from the panel perimeter**. Check the
-clear gaps in the outlined logo as well as between letters. Reserve at least 0.25 mm at
+clear gaps in the wordmark as well as between letters. Reserve at least 0.25 mm at
 mask openings. Keep labels readable in the populated panel, including under screws,
 knob skirts and jack nuts. Use a separate manufacturing layer for the positive ink.
 
@@ -22,18 +22,19 @@ manual does not give numeric line/gap limits. If the compact design needs a smal
 feature, get the chosen printer's limit and inspect a printed sample of that feature.
 [Front Panel Express manual](https://www.frontpanelexpress.com/downloads/manuals/FPE/Print-Files.pdf)
 
-The exact source T3K logo is retained in the design assets. At the current 11.2 mm width,
-its main outline is about 0.116 mm and narrow extrusion gaps taper much smaller than the
-0.30 mm target. It needs a print derivative with wider ink and open gaps or a successful
-proof of the target process. Review the converted artwork at 1:1 in the fabricator's
-preview and on the printed prototype before #20 closes.
+Both active panels use the [16.5 mm solid pedal-face wordmark](../../hardware/panel/concept/artwork/t3k-panel-wordmark.svg).
+Its three enclosed cutouts retain connected 0.30 mm clearance. The narrowest ink web around
+them is 0.342 mm, the 3/K gap is 0.329 mm at its flat tip, and the two K tip flats measure
+0.249 and 0.264 mm. The mark sits 1.10 mm from the top edge and 1.50 mm from the right
+edge on both panels. Verify the artwork at 1:1 and review the printed proof under #20.
+[Original, outlined study, and solid wordmark](../../hardware/panel/concept/artwork/t3k-wordmark-comparison.png)
 
 ## Current artwork check
 
 Mono and Stereo use regular Arial Narrow contours with a nominal 2.02 mm printed cap
 height and a small 0.05 mm outline stroke. The additional print spacing is based on the
 edges of the individual expanded glyphs. The representative straight stem is 0.26 mm
-and the slash is approximately 0.20 mm. The logo retains the separate print issue above.
+and the slash is approximately 0.20 mm.
 
 Mono uses horizontal legends centered over the shaft of each pot. The 14.67 mm row pitch
 provides room for the legends between the stock 12 mm washers. Both variants use `IN.CV` and

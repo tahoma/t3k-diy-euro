@@ -198,7 +198,7 @@ def panel_text(layout, x, y, value, size=1.5, anchor='middle', extra='', *, cond
 
 @lru_cache(maxsize=1)
 def wordmark_artwork():
-    root = ET.parse(HERE / 'artwork' / 't3k-pedal-wordmark.svg').getroot()
+    root = ET.parse(HERE / 'artwork' / 't3k-panel-wordmark.svg').getroot()
     viewbox = root.attrib['viewBox']
     _, _, width, height = map(float, viewbox.split())
     for element in root.iter():

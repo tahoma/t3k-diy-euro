@@ -8,6 +8,9 @@ artwork, with no external font, font binary, image or browser-font dependency at
 | [arial-narrow-labels.json](arial-narrow-labels.json) | Complete-label outlines for the two active panel studies. Each label has its source outline plus a tracked print path and width in font units. |
 | [label-texts.json](label-texts.json) | Readable list of the active component/placement labels, annotations, variant labels and display dashes represented in the outline asset. |
 | [t3k-pedal-wordmark.svg](t3k-pedal-wordmark.svg) | Exact original face wordmark, normalized to a horizontal viewBox, with white faces and transparent cutouts. |
+| [t3k-panel-wordmark.svg](t3k-panel-wordmark.svg) | Active 16.5 mm solid pedal-face wordmark with printable K tips and a compact 3/K gap. |
+| [t3k-panel-outlined-study.svg](t3k-panel-outlined-study.svg) | Earlier 16.5 mm outlined study with the restored under-T relief. |
+| [t3k-wordmark-comparison.svg](t3k-wordmark-comparison.svg) | Same-scale comparison of the original, outlined study, and solid wordmark. |
 | [generate_assets.py](generate_assets.py) | Reproducible authoring helper; reads the installed source font and tracked pedal artwork without changing them. |
 
 ## Original font evidence
@@ -47,7 +50,7 @@ converting to the fabrication layer and check the resulting spaces at 1:1. Place
 `label_condensed` use `condensed_print` outlines. They narrow each glyph to 92% of its original
 width, then apply the same cap height, outline stroke and inter-glyph gap as the regular artwork.
 
-The wordmark has viewBox `0 0 127.550781 41.625000`. It is the original PDF's **single compound
+The original wordmark has viewBox `0 0 127.550781 41.625000`. It is the PDF's **single compound
 white-ink path**, rotated 90 degrees counterclockwise and translated to the origin. Its nonzero
 winding and all contours remain intact. Transparent counters/extrusion gaps reveal the background;
 place it over the original dark `#231f20` to reproduce the white-face/dark-cutout appearance. Do not
@@ -57,6 +60,26 @@ The existing [app T3K SVG](../../../../app/public/brand/t3k.svg) is another upst
 with a 94 by 32 viewBox and ten paths across red, blue and yellow layers. The normalized asset here
 comes from the face PDF instead, retaining its monochrome outline/extrusion treatment exactly.
 The original app SVG, Illustrator master, PDF and raster print output are preserved.
+
+## Solid panel wordmark at 16.5 mm
+
+Mono and Stereo use the original pedal's solid letter faces at 16.5 × 3.984 mm. The
+3/K break is a compact angular cutout. The lower opening of the 3 stays enclosed, and
+small flats finish the K tips. A solid face preserves the original letter shapes while
+using 1.50 mm less vertical space than the outlined study at the same width.
+
+From the SVG, the narrowest ink web around the three enclosed cutouts is 0.342 mm.
+Each cutout passes a 0.30 mm clearance probe, the 3/K gap is 0.329 mm at its flat tip,
+and the K tip flats measure 0.249 and 0.264 mm. Both panels place the mark 1.10 mm
+from the top edge and 1.50 mm from the right edge. Review a 1:1 printed sample
+under [#20](https://github.com/tahoma/t3k-diy-euro/issues/20).
+
+Uniformly scaling the source to meet the 0.20 mm outline target takes about 19.4 mm
+of width. The gap beneath the T reaches 0.30 mm at about 21.6 mm wide, and the
+hairline into the lower opening of the 3 takes about 630 mm. The outlined
+study remains available as a comparison.
+
+![Original pedal mark, outlined study, and solid panel wordmark](t3k-wordmark-comparison.png)
 
 ## Regeneration
 
@@ -77,7 +100,10 @@ The label list is derived from the active `6hp-mono` and `8hp-compact` model inv
 placement overrides, plus annotations, MONO/STEREO and display dashes. Model label changes require
 regeneration. `--check` compares all three derived outputs without writing. `--face-svg` can accept
 an existing `pdftocairo -svg` conversion of the original face PDF; the default converts it in memory.
-The helper verifies the original logo bounds before extracting it.
+The helper verifies the original logo bounds before extracting it. The panel print wordmark
+is an editable SVG input. To regenerate the panel previews and the comparison PNG, run
+`sh hardware/panel/concept/render.sh` after the panel generator commands described in the
+[study README](../README.md#edit-and-regenerate).
 
 ## Provenance and notices
 

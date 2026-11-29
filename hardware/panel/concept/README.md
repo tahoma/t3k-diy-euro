@@ -35,10 +35,10 @@ Mono places the BYP legend over the switch-and-gate pair and FX to its right at 
 Stereo places BYP.L and BYP.R above their pairs, with the labeled FX LEDs centered above them
 at y=73.75 mm. Check access with patch cables under #20.
 
-The larger T3K mark remains upper right with MONO/STEREO beneath it. Display centers stay at
-(11.5,11.25) mm with PRESET above the screen. The display's rear envelope has only 0.25 mm clearance
-beyond the illustrative upper rail band; actual mounting tolerances remain unqualified. Historical
-pressure studies are unchanged. Legacy component IDs such as `pot_drive` do not rename ADCs/nets.
+The solid T3K mark sits at the upper right with MONO/STEREO beneath it. Both display centers
+sit at (10.5, 12.65) mm with PRESET above the screen. The display's rear envelope clears the
+illustrative upper rail band by 1.65 mm. Verify the mounting tolerance in #20. Legacy component IDs
+such as `pot_drive` preserve the inherited ADC and net names.
 
 Mono has **21 required assemblies**: six pots, one encoder, ten signal jacks, one bypass toggle,
 one FX LED, one display and front USB. Stereo has **26**: six pots, one encoder, thirteen signal
@@ -50,8 +50,9 @@ jacks, two bypass toggles, two FX LEDs, one display and front USB.
 define the common target for cap height, ink width and spacing.
 
 Active layouts set `artwork_style: "pedal"`: black panel, light regular Arial Narrow label outlines
-and the exact original T3K compound wordmark. The normalized mark uses `wordmark_width_mm` under
-`panel_mark`; current width is 11.2 mm. [Artwork sources and regeneration](artwork/README.md) record
+and the solid T3K letter faces derived from the original pedal artwork. The mark uses
+`wordmark_width_mm` under `panel_mark`, with a 16.5 mm width on both active panels.
+[Artwork sources and regeneration](artwork/README.md) record
 the upstream PDF/AI and font evidence. Generated SVGs embed paths, with literal labels retained in
 `aria-label`/`title`, avoiding runtime font substitution. Normal panel regeneration still uses only
 the Python standard library; changing the outlined legend assets uses the separate artwork helper.
@@ -80,9 +81,9 @@ Other controls keep their inherited envelopes: 8.5 mm pot knobs, 12 mm washers a
 
 These results concern conservative **2D projected envelopes**. They do not establish pad routing,
 assembly tolerance, engraving clearance, actual cable bends, finger access, push support or Z-stack.
-There are no current rear-body pairs at 0.5 mm or less, but edge clearance is limited: the mono
-encoder rear projection is only 0.5 mm from the right edge, and both USB rear projections are
-1 mm from the left edge. Panel edge is not a validated PCB edge or carrier clearance.
+The display and USB rear envelopes are 0.25 mm apart on both active panels. The display and USB
+rear envelopes clear the left panel edge by 0.50 mm and 1 mm respectively, and the Mono encoder
+rear projection clears the right edge by 0.50 mm. Verify carrier and PCB clearances during #20.
 
 The 6 HP parameter rows use 14.67 mm pitch. Each horizontal legend is centered over its
 shaft. The bypass and FX legends share the y=78.30 mm baseline.

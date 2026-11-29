@@ -28,8 +28,8 @@ Align USB left, PRESET CV center, and PRESET right. Mono uses three aligned pot 
 IN/GATE/OUT down the left and LOW/MID/HIGH down the right. Stereo puts IN/GATE/OUT above LOW/MID/HIGH.
 
 Current study positions in panel millimetres are USB `(7, 25.9)`, unrotated, on both variants, and
-PRESET encoder `(23.18, 25.9)` on Mono and `(33.34, 25)` on Stereo. Mono's display is
-`(11.5, 11.25)`. Its pot rows are at `y = 40.56, 55.23, 69.90`, and Stereo's are at
+PRESET encoder `(23.18, 25.9)` on Mono and `(33.34, 25)` on Stereo. The display is
+`(10.5, 12.65)` on both. Mono's pot rows are at `y = 40.56, 55.23, 69.90`, and Stereo's are at
 `y = 43.0, 62.6`.
 
 The shared lower rows place bypass and FX nearest the knobs, with switch/gate centers at

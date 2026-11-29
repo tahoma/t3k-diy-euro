@@ -14,7 +14,7 @@ seating heights and hardware clearance for all front components.
 ![Current 6 HP mono and 8 HP stereo front panels](../../hardware/panel/concept/current-layouts.png)
 
 The active header uses a larger **T3K** mark at the upper right, with MONO/STEREO beneath it.
-The preset display remains at the upper left, centered at (11.5, 11.25) mm, with PRESET above it.
+The preset display sits at the upper left at (10.5, 12.65) mm on both variants, with PRESET above it.
 The encoder and front USB now sit above the six parameter pots, grouped with the display. The
 stereo PRESET CV joins this upper section; mono PRESET CV remains in the lower jack bank.
 
@@ -88,16 +88,16 @@ nets. Stable legacy sketch IDs such as `pot_drive` are source identifiers, not p
 
 The active panels use light lettering on a black field, following the
 [original pedal presentation](https://www.tone3000.com/blog/tone3000-daisy-diy-pedal-kit).
-The T3K name is the exact compound vector outline from the upstream print artwork, with its
-transparent cutouts preserved. The six original knob labels use **Arial Narrow regular**, as
+The T3K name uses the pedal's solid letter faces at 16.5 mm wide. Small flats finish the
+K tips, a compact angled gap separates the 3 and K, and the lower opening of the 3 stays
+enclosed. The six original knob labels use **Arial Narrow regular**, as
 confirmed by the embedded font objects in [face-artwork.pdf](../../hardware/enclosure/face-artwork.pdf).
 Other panel legends use that same face; the LCD placeholder remains a separate display graphic.
 
 [Native artwork assets and provenance](../../hardware/panel/concept/artwork/README.md) include
-literal-label outlines and the normalized wordmark. Generated panels embed their paths, so readers
-do not need the font installed. Upstream originals remain untouched. Both active panels adopt this
-artwork; historical pressure studies retain their earlier presentation. Colors of drawn knobs,
-nuts and LEDs are illustrations, not selected components or a new LED-behavior decision.
+literal-label outlines, the original wordmark, the outlined study, and the solid print artwork.
+Generated panels embed the vector paths and open without the font installed. Component colors
+illustrate placement and appearance. The inventory and behavior contract define the actual controls.
 
 ## PRESET encoder and inventory
 
@@ -182,8 +182,9 @@ The width convention is `HP × 5.08 - 0.30 mm`, giving illustrative widths **30.
 | [4 HP stereo](../../hardware/panel/concept/4hp-overflow.svg) | 10 | 13 | 23 | Historical pressure study retaining the PRESET pot; bodies overflow. |
 | [6 HP stereo](../../hardware/panel/concept/6hp-packing.svg) | 0 | 0 | 8 | Historical pressure study retaining the PRESET pot. |
 
-The active layouts have no modeled front/mount/rear overflow, rail-band intrusion or rear clearance
-of 0.5 mm or less under these assumptions. Hand/plug and USB cable projections still flag crowding:
+The active layouts have zero modeled front, mounting and rear overflows or rail-band intrusions
+under these assumptions. The display and USB rear envelopes are 0.25 mm apart on both variants.
+Hand/plug and USB cable projections still flag crowding.
 
 | Active study | Hand/plug-envelope overlaps | Hand/plug envelopes beyond panel | USB cable-to-rear-body projection intersections |
 | --- | --- | --- | --- |
@@ -203,9 +204,9 @@ The modeled Mono USB-to-first-pot rear gap is 0.985 mm. The bottom pair of pots 
 The upper bypass-toggle-to-CV gap is 0.6 mm; the bottom audio rear bodies clear the illustrative
 lower rail band by only 0.9 mm. The rearrangement improves intended access around the knobs but
 keeps a dense patch field, as the hand/plug warnings above show.
-The display rear remains 0.25 mm beyond the illustrative upper rail band; actual rail/washer,
-mounting and manufacturing tolerances remain unqualified. None of these margins is a selected
-part or physical-fit result.
+The display rear clears the illustrative upper rail band by 1.65 mm and the left panel edge
+by 0.50 mm. Check rail and washer tolerances, the display body and USB extender, and connector
+depth in the physical assembly under #20.
 
 The detailed [mono preview](../../hardware/panel/concept/mono/6hp-mono.png) and
 [stereo preview](../../hardware/panel/concept/8hp-compact.png) include diagnostic sidebars. Historical

@@ -44,8 +44,8 @@ The main interface goals are:
   [analog front-end ID contract](docs/eurorack/frontend-identification.md). The map also reserves
   Dev v1 for the initial development board; its operational capabilities remain to be specified.
 
-The active panel art follows the pedal's minimalist light-on-black treatment, original T3K
-wordmark and Arial Narrow labels; see the [artwork reference](docs/eurorack/front-panel-sketch.md#pedal-artwork-reference).
+The active panel art uses light lettering on a black field, the pedal's solid T3K letter faces,
+and Arial Narrow labels. See the [artwork reference](docs/eurorack/front-panel-sketch.md#pedal-artwork-reference).
 
 The compact studies include **6 HP mono** and **8 HP stereo** concepts. Panel width, selected parts,
 board stack, connector clearances and ergonomics are provisional; mono-first release order is not
