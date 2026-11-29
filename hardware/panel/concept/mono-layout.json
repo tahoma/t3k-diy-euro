@@ -1,15 +1,14 @@
 {
   "schema_version": 1,
   "base_model": "layout.json",
-  "study_scope": "Mono-only comparison requested by the user; does not replace the accepted stereo contract.",
+  "study_scope": "Current 6 HP mono control-layout concept and historical 4 HP mono pressure comparison. Widths, parts and fit remain unverified.",
   "panel_legend": "T3K  /  MONO",
   "inventory_exclude": [
     "audio_in_r",
     "audio_out_r",
     "gate_r",
     "toggle_r",
-    "led_r",
-    "recovery"
+    "led_r"
   ],
   "inventory_overrides": {
     "audio_in_l": {
@@ -34,15 +33,14 @@
     }
   },
   "additional_assumptions": [
-    "This mono alternative has 21 required elements: seven pots, ten signal jacks, one bypass toggle, one processing LED, one display and front USB-C. It is not an accepted product change.",
-    "No front REC reservation or MIDI jack is included. MIDI remains undecided in #52.",
+    "Both mono studies retain 21 required elements. Current 6 HP has six pots, one PRESET encoder, ten signal jacks, one bypass toggle, one FX LED, one display and front USB-C. Historical 4 HP retains seven pots.",
+    "No REC, front SD or MIDI jack is included. The accepted internal RX-only future MIDI reservation does not add a panel port.",
     "SD is deferred under ADR 0006; v1 has no socket, cutout or card keepout.",
-    "The 4 HP study uses offset pot/CV columns but cannot fit the required mounting/rear hardware with inherited envelopes; lower pairs conflict at their washers and the lower gate enters the mounting/rail area."
+    "The 4 HP study uses offset pot/CV columns and does not fit the inherited mounting/rear envelopes. The current 6 HP layout keeps all original pot/jack sizes and uses the explicitly illustrative 13 x 14 mm encoder projection."
   ],
   "document_notes": [
-    "MONO COMPARISON / UNVERIFIED",
+    "HISTORICAL MONO PRESSURE STUDY",
     "7 pot/CV pairs; one audio/bypass channel.",
-    "Stereo remains the accepted product contract.",
     "8.5 mm knobs; 12 mm mounting washers.",
     "Rear pot tab span: 12.5 x 11.35 mm.",
     "Jack nut 8.7 mm; rear 9 x 10.5 mm.",
@@ -50,7 +48,7 @@
     "Front USB-C required; no REC control.",
     "SD deferred; no v1 socket or cutout.",
     "FX LED: lit=PROCESS, off=dry.",
-    "No TRS MIDI jack is reserved in this study."
+    "No TRS MIDI jack is reserved."
   ],
   "footer": "Issue #20 comparison; no final parts / fit / width adopted.",
   "layouts": [
@@ -107,7 +105,7 @@
           "y_mm": 36,
           "label_y_mm": 31.1,
           "label_size_mm": 1.3,
-          "label": "DRIVE CV"
+          "label": "INPUT CV"
         },
         {
           "id": "pot_level",
@@ -122,7 +120,7 @@
           "y_mm": 47,
           "label_y_mm": 42.1,
           "label_size_mm": 1.3,
-          "label": "LEVEL CV"
+          "label": "OUTPUT CV"
         },
         {
           "id": "pot_bass",
@@ -137,7 +135,7 @@
           "y_mm": 58,
           "label_y_mm": 53.1,
           "label_size_mm": 1.3,
-          "label": "BASS CV"
+          "label": "LOW CV"
         },
         {
           "id": "pot_mid",
@@ -167,7 +165,7 @@
           "y_mm": 80,
           "label_y_mm": 75.1,
           "label_size_mm": 1.3,
-          "label": "TREBLE CV"
+          "label": "HIGH CV"
         },
         {
           "id": "pot_noise_gate",
@@ -182,7 +180,7 @@
           "y_mm": 91,
           "label_y_mm": 86.1,
           "label_size_mm": 1.3,
-          "label": "NG THR CV"
+          "label": "GATE CV"
         },
         {
           "id": "pot_preset",
@@ -233,56 +231,57 @@
     {
       "id": "6hp-mono",
       "hp": 6,
-      "title": "6 HP / mono compact concept",
+      "title": "6 HP / mono control-layout concept",
       "placements": [
         {
           "id": "pot_drive",
           "x_mm": 7,
-          "y_mm": 25,
-          "label_y_mm": 18.1,
+          "y_mm": 38.4,
+          "label_y_mm": 32.2,
           "label_size_mm": 1.45
         },
         {
           "id": "pot_level",
           "x_mm": 7,
-          "y_mm": 38,
-          "label_y_mm": 31.1,
+          "y_mm": 65.2,
+          "label_y_mm": 59.0,
           "label_size_mm": 1.45
         },
         {
           "id": "pot_bass",
           "x_mm": 23.18,
-          "y_mm": 38,
-          "label_y_mm": 31.1,
+          "y_mm": 25,
+          "label_y_mm": 18.1,
           "label_size_mm": 1.45
         },
         {
           "id": "pot_mid",
-          "x_mm": 7,
-          "y_mm": 51,
-          "label_y_mm": 44.1,
+          "x_mm": 23.18,
+          "y_mm": 38.4,
+          "label_y_mm": 32.2,
           "label_size_mm": 1.45
         },
         {
           "id": "pot_treble",
           "x_mm": 23.18,
-          "y_mm": 51,
-          "label_y_mm": 44.1,
+          "y_mm": 51.8,
+          "label_y_mm": 45.6,
           "label_size_mm": 1.45
         },
         {
           "id": "pot_noise_gate",
           "x_mm": 7,
-          "y_mm": 64,
-          "label_y_mm": 57.1,
+          "y_mm": 51.8,
+          "label_y_mm": 45.6,
           "label_size_mm": 1.45
         },
         {
           "id": "pot_preset",
-          "x_mm": 23.18,
-          "y_mm": 64,
-          "label_y_mm": 57.1,
-          "label_size_mm": 1.45
+          "x_mm": 7,
+          "y_mm": 25,
+          "label_y_mm": 18.1,
+          "label_size_mm": 1.45,
+          "kind": "encoder"
         },
         {
           "id": "display",
@@ -293,9 +292,9 @@
         {
           "id": "usb",
           "x_mm": 22.18,
-          "y_mm": 25,
+          "y_mm": 64.9,
           "rotation_deg": 90,
-          "label_y_mm": 25,
+          "label_y_mm": 64.9,
           "label_x_mm": 27.2,
           "label_size_mm": 1.3,
           "label_rotation_deg": 90
@@ -303,64 +302,64 @@
         {
           "id": "cv_drive",
           "x_mm": 5.5,
-          "y_mm": 75.75,
-          "label_y_mm": 70.65,
+          "y_mm": 77.5,
+          "label_y_mm": 72.4,
           "label_size_mm": 1.3
         },
         {
           "id": "cv_level",
-          "x_mm": 15.09,
-          "y_mm": 75.75,
-          "label_y_mm": 70.65,
+          "x_mm": 24.68,
+          "y_mm": 77.5,
+          "label_y_mm": 72.4,
           "label_size_mm": 1.3
         },
         {
           "id": "cv_noise_gate",
-          "x_mm": 24.68,
-          "y_mm": 75.75,
-          "label_y_mm": 70.65,
+          "x_mm": 15.09,
+          "y_mm": 77.5,
+          "label_y_mm": 72.4,
           "label_size_mm": 1.3
         },
         {
           "id": "cv_bass",
           "x_mm": 5.5,
-          "y_mm": 87.25,
-          "label_y_mm": 82.15,
+          "y_mm": 89.0,
+          "label_y_mm": 83.9,
           "label_size_mm": 1.3
         },
         {
           "id": "cv_mid",
           "x_mm": 15.09,
-          "y_mm": 87.25,
-          "label_y_mm": 82.15,
+          "y_mm": 89.0,
+          "label_y_mm": 83.9,
           "label_size_mm": 1.3
         },
         {
           "id": "cv_treble",
           "x_mm": 24.68,
-          "y_mm": 87.25,
-          "label_y_mm": 82.15,
+          "y_mm": 89.0,
+          "label_y_mm": 83.9,
           "label_size_mm": 1.3
         },
         {
           "id": "cv_preset",
           "x_mm": 5.5,
-          "y_mm": 98.75,
-          "label_y_mm": 93.65,
+          "y_mm": 100.5,
+          "label_y_mm": 95.4,
           "label_size_mm": 1.3
         },
         {
           "id": "audio_in_l",
           "x_mm": 15.09,
-          "y_mm": 98.75,
-          "label_y_mm": 93.65,
+          "y_mm": 100.5,
+          "label_y_mm": 95.4,
           "label_size_mm": 1.3
         },
         {
           "id": "audio_out_l",
           "x_mm": 24.68,
-          "y_mm": 98.75,
-          "label_y_mm": 93.65,
+          "y_mm": 100.5,
+          "label_y_mm": 95.4,
           "label_size_mm": 1.3
         },
         {
@@ -387,11 +386,24 @@
       ],
       "jack_row_pitch_mm": 11.5,
       "notes": [
-        "Two pot columns and three jack columns.",
-        "No required front / rear overlaps in this model.",
-        "11.5 mm CV rows give 1 mm rear body gap.",
-        "Three jack columns remain tight for patch plugs.",
-        "USB cable route and full 3D fit remain open."
+        "LEFT: PRESET / INPUT / GATE / OUTPUT.",
+        "RIGHT: LOW / MID / HIGH; USB below.",
+        "13.4 mm parameter rows clear label rings.",
+        "Encoder rear: 13 x 14 mm assumed.",
+        "Plug access, USB route and depth remain open."
+      ],
+      "document_notes": [
+        "CURRENT MONO STUDY / UNVERIFIED",
+        "6 pots + PRESET encoder; 10 signal jacks.",
+        "8.5 mm knobs; 12 mm mounting circles.",
+        "Pot rear tab span: 12.5 x 11.35 mm.",
+        "Encoder rear: 13 x 14 mm illustration.",
+        "Push required; part/shaft/travel unselected.",
+        "Jack nut 8.7 mm; rear 9 x 10.5 mm.",
+        "Display and USB extender unselected.",
+        "Front USB-C required; no REC or SD.",
+        "FX LED: lit=PROCESS, off=dry.",
+        "No front MIDI jack is reserved."
       ]
     }
   ]

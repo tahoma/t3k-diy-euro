@@ -23,7 +23,8 @@ The [requirements](docs/eurorack/requirements.md) and
 [decision records](docs/eurorack/decisions/README.md) distinguish accepted behavior from proposals.
 The main interface goals are:
 
-- Six shared parameter pot/CV pairs—INPUT, OUTPUT, BASS, MID, TREBLE and GATE threshold.
+- Six shared parameter pot/CV pairs, using the pedal's labels and order: **INPUT, GATE, OUTPUT**
+  and **LOW, MID, HIGH**. GATE controls noise-gate threshold, separate from BYP gate inputs.
   Patched parameter CV replaces the pot; unplugging returns to its current position with smoothing.
 - One shared PRESET push encoder and overriding PRESET CV input, with **61 supported positions**.
   Logical indices 0–60 display as 1–61; CV centers are `i / 12 V`, from 0 V = preset 1 to
@@ -46,8 +47,12 @@ The main interface goals are:
 The compact studies include **6 HP mono** and **8 HP stereo** concepts. Panel width, selected parts,
 board stack, connector clearances and ergonomics are provisional; mono-first release order is not
 an accepted schedule. See the [working front-panel sketch](docs/eurorack/front-panel-sketch.md).
-A common processing board and alternative front ends require full mechanical/interface validation.
-Supported processing combinations and preset-switching rates also require target measurements.
+The 6 HP mono control columns run PRESET/INPUT/GATE/OUTPUT on the left and LOW/MID/HIGH on the
+right, top to bottom. The 8 HP stereo rows run INPUT/GATE/OUTPUT above LOW/MID/HIGH, with PRESET
+below. LOW/HIGH are UI aliases for internal BASS/TREBLE; this visual order preserves the existing
+ADC scan and pin assignments. A common processing board and alternative front ends require full
+mechanical/interface validation. Supported processing combinations and preset-switching rates also
+require target measurements.
 
 ## Presets and future options
 

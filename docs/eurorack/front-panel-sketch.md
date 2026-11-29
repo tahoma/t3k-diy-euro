@@ -1,204 +1,148 @@
 # Working compact front-panel sketch
 
-Owning issue: [#44](https://github.com/tahoma/t3k-diy-euro/issues/44).
-Mechanical integration: [#20](https://github.com/tahoma/t3k-diy-euro/issues/20).
+Initial sketch: [#44](https://github.com/tahoma/t3k-diy-euro/issues/44).
+Current layout and mechanical integration: [#20](https://github.com/tahoma/t3k-diy-euro/issues/20).
 
-This is the evolving spatial reference for the module. The active variants are **6 HP t3k / mono**
-and **8 HP t3k / stereo**. Earlier 4 HP and stereo 6 HP studies remain historical comparisons.
-Part selection, the common processing-board envelope, board stack and patched ergonomics remain
-subject to #20 validation; the drawings are not fabrication-ready layouts.
+The active variants are **6 HP t3k / mono** and **8 HP t3k / stereo**, shown below at the same
+physical scale. These are evolving spatial references. Actual parts, the common processing-board
+envelope, board stack and patched ergonomics remain subject to #20 validation; the drawings are
+not fabrication-ready layouts.
 
-## Accepted PRESET change; artwork follow-up
+![Current 6 HP mono and 8 HP stereo front panels](../../hardware/panel/concept/current-layouts.png)
 
-[ADR 0008](decisions/0008-61-preset-push-encoder.md) replaces the PRESET pot with a **push encoder**
-and retains the separate PRESET CV jack. Six parameter pot/CV pairs remain. The selector supports
-61 stable logical indices 0–60, displayed as 1–61, with CV centers `V_i = i / 12 V`: 0 V selects
-preset 1 and 5 V selects preset 61. Holes do not rescale the map, and no CV bank layer is required.
+## Accepted labels and control positions
 
-The existing editable layout models, SVG/PNG previews and diagnostics below still use the old
-PRESET-pot geometry. Its body, washer and actuator envelope are an **obsolete placeholder** for
-PRESET; these outputs have not been regenerated for an encoder. #20 must select a real push encoder,
-check A/B/PUSH wiring and actual body/mounting/actuator envelopes, then update the source geometry
-and regenerate the outputs. A previously clear pot study does not establish encoder fit in 6 HP
-mono or 8 HP stereo. Display part selection remains open.
+Use the pedal's six primary parameter labels and order: **INPUT, GATE, OUTPUT / LOW, MID, HIGH**.
+GATE means noise-gate threshold; the BYP gate inputs control bypass separately.
 
-Required encoder A/B/PUSH are D3/D4/D5, with required PRESET presence on D26 and PRESET CV on
-A6/D21/ADC index6. A patched 0 V must own CV; the real detector and hardware qualification remain
-pending. The six parameter ADCs plus PRESET CV and front-end ID still use eight ADC channels.
-The other eight source-presence inputs and MIDI remain reserved; the GPIO budget is 18 required,
-9 reserved and 4 spare. Unpatched turns browse and a short push requests loading; unpatched startup
-restores the last successful or explicitly confirmed manual preset (display 1 only for a missing/invalid
-saved identity).
-CV unplugging keeps the committed active preset instead of restoring an older manual selection.
-While CV is patched, ignore encoder turns/pushes and display the CV selection, without queued gestures
-or hidden manual candidate changes. On unplug, seed browsing from the active preset and discard the
-pre-CV candidate. With none active, remain dry with the remembered manual candidate (or display 1
-without a valid saved identity) until a fresh short push. Clockwise advances one slot per detent;
-counterclockwise retreats one, clamped at display 1/61 without wrapping or acceleration. Browsing
-never changes an authorized load request. Pushing the already active candidate cancels another pending
-load and confirms/remembers that preset without reloading. V1 uses one ordinary push action at most
-once per physical push, with no added double/long/hold-repeat action. Persistence backend and hardware
-implications remain [#69](https://github.com/tahoma/t3k-diy-euro/issues/69) work before PCB freeze #34;
-no extra storage IC, power or location is selected here. No REC gesture is adopted.
+| Active variant | First column or row | Second column or row | PRESET |
+| --- | --- | --- | --- |
+| 6 HP mono | Left, top to bottom: PRESET, INPUT, GATE, OUTPUT | Right, top to bottom: LOW, MID, HIGH | Top left; USB-C occupies the lower-right control cell. |
+| 8 HP stereo | Top row, left to right: INPUT, GATE, OUTPUT | Middle row, left to right: LOW, MID, HIGH | Bottom control row, centered. |
 
-## V1 SD deferral
+Both CV banks follow INPUT CV / GATE CV / OUTPUT CV, then LOW CV / MID CV / HIGH CV from left
+to right. The mono two-column control arrangement therefore needs lookup to its three-column CV
+bank. The stereo arrangement aligns each parameter knob and CV in the same column. PRESET CV
+remains separate in both variants. The central stereo FX LEDs retain L/R identity.
 
-[ADR 0006](decisions/0006-defer-sd-expansion.md) defers SD expansion to a later version. The editable
-models and all five previews now omit the SD socket, front opening, card-access envelope and
-keepout. Earlier `SD?` overlays are historical studies in Git, not part of the v1 layout. The
-remaining component positions, panel widths and REC treatment are unchanged; the diagnostics below
-still require the same mechanical and ergonomic follow-up.
+These are panel and UI names, not changes to firmware enums, nets or ADC scan order:
 
-## Historical stereo packing studies
+| Panel label | Inherited internal name | Preserved ADC index |
+| --- | --- | --- |
+| INPUT | INPUT_GAIN | 0 |
+| GATE | NOISE_GATE_THRESHOLD | 5 |
+| OUTPUT | OUTPUT_VOLUME | 1 |
+| LOW | BASS | 2 |
+| MID | MID | 3 |
+| HIGH | TREBLE | 4 |
 
-![6 HP dense packing study](../../hardware/panel/concept/6hp-packing.png)
+The [interface map](interfaces.md#panel-names-and-parameter-order) gives the corresponding pins and
+nets. Stable legacy sketch IDs such as `pot_drive` are source identifiers, not proposed face labels.
 
-![8 HP compact fallback concept](../../hardware/panel/concept/8hp-compact.png)
+## PRESET encoder and inventory
 
-The [4 HP pressure study](../../hardware/panel/concept/4hp-overflow.png) retains the same inventory
-and exposes clashes/overflow under the stated envelopes. It is not a claim that every possible
-custom 4 HP construction is impossible.
+[ADR 0008](decisions/0008-61-preset-push-encoder.md) requires a PRESET push encoder plus a separate
+PRESET CV jack. Both active sketches now draw an encoder, with an explicitly illustrative **13 ×
+14 mm rear body, 12 mm mounting envelope and 8.5 mm face**. No encoder part or datasheet-qualified
+fit is selected. Unlike the six absolute parameter pots, the encoder has no position pointer.
+#20 must qualify the real body, tabs/pads, bushing, knob, push travel/force, support and depth.
 
-The compact 6 HP arrangement separates a two-column pot grid from a three-column jack matrix.
-Matching labels preserve each pot/CV association, with more visual lookup than the 8 HP arrangement.
-The 8 HP version gives the main parameter knobs and their CVs matching columns. These are
-historical layouts to revise; only the 8 HP stereo study remains an active stereo target.
+The stereo inventory is **26 logical assemblies**: six parameter pots, one push encoder (including
+its push), thirteen signal jacks (seven CV, four audio, two bypass gate), two maintained bypass
+toggles, two FX LEDs, one preset display and front USB-C. Mono has **21 assemblies**: the same six
+pots/encoder/seven CV jacks, one audio input/output, one bypass toggle/gate/FX LED, display and USB.
+The FX legend means lit = processing, off = dry/bypassed. OUTPUT affects processed audio; dry
+bypass, fallback and temporary handoff ignore it.
 
-In the 8 HP revision, the two processing LEDs form a central L/R pair below PRESET and above the
-CV bank. Moving them away from the lower audio/bypass rows removes the first draft's four required
-rear-body clearances of 0.5 mm or less under the stated envelopes. Clear L/R processing labels retain
-channel identity. This improves packing without resolving USB routing, hand access or the 3D stack.
+PRESET supports 61 stable slots, displayed 1–61, with CV centers `(display_index - 1) / 12 V`
+over 0–5 V. Unpatched turns browse; an ordinary push loads. Startup restores the last successful
+manual selection. While CV owns selection, encoder turns/pushes are ignored. CV unplug keeps the
+committed active preset and seeds browsing there; with none active, remain dry and wait for a
+fresh push from the remembered manual candidate (or 1). Full failure, persistence and request
+rules remain in ADR 0008. Persistence storage/hardware is still a [#69](https://github.com/tahoma/t3k-diy-euro/issues/69)
+decision before PCB freeze; no storage part is placed here.
 
-## Mono-only width comparison
+Encoder A/B/PUSH remain D3/D4/D5, required PRESET presence D26, PRESET CV A6/D21/index 6 and
+front-end ID A7/D22/index 7. No GPIO, net or ADC assignment changes with the visual arrangement.
 
-The mono studies explore one audio input/output and one bypass path, like the original pedal.
-The **6 HP mono** study remains active alongside **8 HP stereo**; the 4 HP mono image is historical.
-These images predate the accepted PRESET encoder and still draw seven pots/CV pairs. The current
-contract is six parameter pots, one PRESET push encoder and seven CV jacks, with actual encoder
-fit pending [#20](https://github.com/tahoma/t3k-diy-euro/issues/20).
+## Packing findings and remaining validation
 
-![4 HP mono pressure study](../../hardware/panel/concept/mono/4hp-mono.png)
+The width convention is `HP × 5.08 - 0.30 mm`, giving illustrative widths **30.18 mm mono** and
+**40.34 mm stereo**, each 128.5 mm high. These are study dimensions, not accepted fabrication widths.
 
-![6 HP mono compact concept](../../hardware/panel/concept/mono/6hp-mono.png)
-
-The historical mono models count **21 required elements**: seven pots, ten signal jacks (seven CV,
-two audio and one bypass gate), one maintained bypass toggle, one processing LED, one preset display
-and front USB-C. The current inventory replaces the PRESET pot with one push encoder, counting its
-push as part of that assembly; existing diagnostics still use the pot envelope. They omit the earlier
-REC placeholder under ADR 0003. SD is deferred and omitted under ADR 0006; no front TRS MIDI jack is
-reserved under [ADR 0004](decisions/0004-midi-expansion-reservation.md). The FX LED retains
-lit = processing, off = dry/bypassed.
-
-[mono-layout.json](../../hardware/panel/concept/mono-layout.json) inherits the same provisional
-component envelopes from [layout.json](../../hardware/panel/concept/layout.json). The narrower study
-does not shrink the knobs, washers, jacks, display or USB extender to imply a fit.
-
-| Mono study | Front overlaps | Faces + mounting overlaps | Rear-body overlaps | Interpretation |
+| Study | Front overlaps | Faces + mounting overlaps | Rear-body overlaps | Status |
 | --- | --- | --- | --- | --- |
-| [4 HP](../../hardware/panel/concept/mono/4hp-mono.svg) | 0 | 6 | 21 | Offset pot/CV columns preserve the controls, but mounting/rear hardware conflicts; the USB rear projection exceeds the width and the bottom bypass gate enters the illustrative rail/mounting area. |
-| [6 HP](../../hardware/panel/concept/mono/6hp-mono.svg) | 0 | 0 | 0 | A plausible dense concept under the stated 2D body envelopes; three jack columns and separate pot/CV grids still need physical access review. |
+| [6 HP mono](../../hardware/panel/concept/mono/6hp-mono.svg) | 0 | 0 | 0 | Active; six pots and one illustrative encoder. |
+| [8 HP stereo](../../hardware/panel/concept/8hp-compact.svg) | 0 | 0 | 0 | Active; six pots and one illustrative encoder. |
+| [4 HP mono](../../hardware/panel/concept/mono/4hp-mono.svg) | 0 | 6 | 21 | Historical pressure study retaining the PRESET pot. |
+| [4 HP stereo](../../hardware/panel/concept/4hp-overflow.svg) | 10 | 13 | 23 | Historical pressure study retaining the PRESET pot; bodies overflow. |
+| [6 HP stereo](../../hardware/panel/concept/6hp-packing.svg) | 0 | 0 | 8 | Historical pressure study retaining the PRESET pot. |
 
-The 6 HP mono layout has 21 required hand/plug-envelope overlaps and 13 such envelopes extending
-past the panel boundary. Its USB cable projection intersects three required rear bodies. These
-access projections flag crowding rather than proving a solid-body collision; rear bodies alone
-also do not establish a finished fit. Actual USB cable routing, tolerances, Seed3/carrier stack
-and a patched 1:1 ergonomic review remain open. The 4 HP sketch requires different hardware or
-construction before it can become a viable proposal.
+The active layouts have no modeled front/mount/rear overflow, rail-band intrusion or rear clearance
+of 0.5 mm or less under these assumptions. Hand/plug and USB cable projections still flag crowding:
 
-Regenerate the mono outputs and all PNG previews from the repository root:
+| Active study | Hand/plug-envelope overlaps | Hand/plug envelopes beyond panel | USB cable-to-rear-body projection intersections |
+| --- | --- | --- | --- |
+| 6 HP mono | 21 | 13 | 6 |
+| 8 HP stereo | 14 | 8 | 2 |
+
+Access and cable projections are warnings to investigate in 3D and with a patched 1:1 prototype,
+not proof that all bodies occupy the same depth. Conversely, clear 2D bodies do not validate
+assembly tolerances, cable bends, hand access or the Seed3/carrier stack. The mono USB-C port is
+vertical in the lower-right control cell; the selected extender and cable must support that route.
+The stereo encoder is raised slightly above the former pot center to clear the central FX LEDs
+under its assumed larger rear body.
+
+The detailed [mono preview](../../hardware/panel/concept/mono/6hp-mono.png) and
+[stereo preview](../../hardware/panel/concept/8hp-compact.png) include diagnostic sidebars. Historical
+4 HP and stereo 6 HP studies remain comparisons, not product targets or encoder-fit evidence.
+
+## SD, service access and internal expansion
+
+[ADR 0006](decisions/0006-defer-sd-expansion.md) defers SD beyond v1. All five studies omit its
+socket, panel opening and card keepout; no SD pins, inter-board routes or power allowance remain.
+Earlier optional-SD overlays are in Git history.
+
+[ADR 0003](decisions/0003-front-usb-updates-and-service-recovery.md) requires routine updates via
+front USB while the application and Daisy bootloader respond. Forced recovery may require module
+removal to reach BOOT/RESET. The obsolete REC placeholder has now been removed from source,
+previews and diagnostics. PRESET push is for selection; no REC/update gesture or extra service
+switch is adopted. Any later optional service control needs a separate part/access review.
+
+[ADR 0004](decisions/0004-midi-expansion-reservation.md) reserves a future RX-only internal
+connection with a total 10 × 8 mm connector/conditioning zone and provisional 10 mm free outward Z.
+[#55](https://github.com/tahoma/t3k-diy-euro/issues/55) owns the carrier provision. It adds no front
+MIDI jack; the connector is DNP by default. #20 must place and validate its mated/extraction/wire
+volume with the Seed/header, power ribbon, display and USB cable. These front-interface studies
+do not place it or establish its 3D fit.
+
+Retain the four internal EXP_GPIO contacts/routes plus nearby DGND, one analog-ID contact/return
+and nine presence contacts/routes under ADRs 0007/0008. PRESET detection is required; the other
+eight flags are reserved. Numeric contacts and the complete processing/front-PCB connector,
+returns and stack envelope remain #34/#20 work.
+
+## Edit and regenerate
+
+[layout.json](../../hardware/panel/concept/layout.json) owns shared envelopes, labels and stereo
+placements. [mono-layout.json](../../hardware/panel/concept/mono-layout.json) inherits them and owns
+mono placements/overrides. [generate.py](../../hardware/panel/concept/generate.py) produces SVGs,
+diagnostics and the same-scale current overview from that geometry. Change the source and
+regenerate instead of editing a preview alone:
 
 ```sh
+python3 hardware/panel/concept/generate.py
 python3 hardware/panel/concept/generate.py \
   --model hardware/panel/concept/mono-layout.json \
   --output-dir hardware/panel/concept/mono
 sh hardware/panel/concept/render.sh
 ```
 
-The separate [mono diagnostics](../../hardware/panel/concept/mono/diagnostics.json) retain each
-conflict and source hash. The historical stereo studies and their counts remain unchanged.
-
-## Internal MIDI expansion allowance
-
-[ADR 0004](decisions/0004-midi-expansion-reservation.md) reserves a future RX-only internal connection,
-with a total 10 × 8 mm carrier connector/conditioning zone and provisional 10 mm free outward Z
-for the actual mated connector, extraction and wire path. #20 must place/validate that reservation
-with the Seed/header, power ribbon, USB cable and display before accepting a width.
-[#55](https://github.com/tahoma/t3k-diy-euro/issues/55) owns its carrier provision/review.
-
-This adds no front MIDI jack or indicator. The existing stereo and mono SVG/PNG studies remain
-front-interface comparisons; they do not yet place this internal connector or prove its 3D fit.
-The connector is DNP in v1 by default; later assembly/access requires removing the module.
-MIDI receiver/control operation remains deferred to the later optional contract in #56.
-
-## Updated service-access decision
-
-[ADR 0003](decisions/0003-front-usb-updates-and-service-recovery.md) requires routine preset updates
-through front USB with a responsive application and Daisy bootloader. Forced recovery may require
-removing the module to reach the Seed's BOOT/RESET controls. A front `REC` control is not required.
-The PRESET push encoder is required for preset selection under ADR 0008. With PRESET CV unpatched,
-turning browses and a short push requests loading; while patched, encoder turns and pushes are ignored.
-Pushing the already active candidate confirms/remembers it without reloading and cancels another
-pending load. V1 has at most one ordinary action per physical push, with no added double/long/hold-repeat
-action.
-No REC, bootloader or updater role is adopted.
-
-An optional RUN/BOOT toggle beside a RESET push button is another candidate, instead of or in
-addition to any separately reviewed service use of PRESET push. #20/#21 must verify its extra panel
-space, labels and actual Seed access; it is separate from the two required audio-bypass toggles and is not selected by this sketch.
-
-The existing images, model and diagnostics retain the earlier `REC` placeholder. It is not an LED
-or an additional required control. Their collision counts include that placeholder and have not
-been recomputed for the updated service decision.
-[#20](https://github.com/tahoma/t3k-diy-euro/issues/20) must remove or reassess it in the next layout
-revision, retaining the complete current inventory below and replacing the PRESET-pot placeholder.
-
-## Edit and regenerate
-
-The editable source is under [hardware/panel/concept](../../hardware/panel/concept/):
-[layout.json](../../hardware/panel/concept/layout.json) owns the millimetre positions/envelopes;
-[generate.py](../../hardware/panel/concept/generate.py) produces the vector sketches and diagnostics.
-
-```sh
-python3 hardware/panel/concept/generate.py
-for sketch in 4hp-overflow 6hp-packing 8hp-compact; do
-  rsvg-convert --zoom 3 "hardware/panel/concept/$sketch.svg" \
-    -o "hardware/panel/concept/$sketch.png"
-done
-```
-
-Render a generated SVG with `rsvg-convert` for a raster preview. `layout.json` remains the layout
-authority; generated SVGs preserve the drawing scale. Change the source positions/envelopes and
-regenerate rather than editing only a preview.
-The [diagnostics](../../hardware/panel/concept/diagnostics.json) record inventory checks,
-front/mounting/rear/access/cable intersections and illustrative rail-band intrusions separately.
-Touching edges count as zero overlap, not as a validated assembly clearance.
-
-## Inventory and labels
-
-The current stereo inventory is **26 logical assemblies**: six parameter pots, one PRESET push
-encoder (including its push), thirteen signal jacks, two maintained bypass toggles, two processing
-LEDs, one preset display, and one front USB-C connection. Mono has one audio input/output and one
-bypass toggle/gate/LED path. SD is excluded from v1; the earlier `REC` placeholder is outside that
-required inventory. Mount hardware is counted separately. Existing geometry/diagnostic counts
-refer to the historical pot study, not a validated push-encoder assembly.
-
-| Sketch label | Accepted interface |
-| --- | --- |
-| DRIVE | INPUT GAIN pot/CV; DSP drive after ADC |
-| LEVEL | OUTPUT pot/CV; affects processed audio, while dry ignores it |
-| BASS, MID, TREBLE | Shared bipolar EQ pot/CV pairs; 0 V is flat |
-| NG THR | Shared noise-gate-threshold pot/CV, distinct from bypass gates |
-| PRESET | Shared push encoder plus overriding CV; 61 positions displayed 1–61, with `i / 12 V` centers. Unpatched turn browses/short push requests loading; patched turn/push are ignored. Selected part/fit remain #20; display part remains #8. |
-| IN L/MONO, IN R, OUT L, OUT R | Two separate audio paths, with accepted LEFT-to-RIGHT input normaling |
-| BYP L, BYP R | Independent held-gate bypass inputs and maintained toggles |
-| FX LED | Lit while the corresponding channel processes; off for dry/bypass |
-| REC | Earlier recovery-access placeholder; not an LED or a required front control under ADR 0003 |
-
-See [ADR 0001](decisions/0001-stereo-ux-contract.md) and
-[ADR 0002](decisions/0002-electrical-interface-contract.md) for behavior and electrical targets.
-Use **FX** for the processing-LED legend in both mono and stereo sketches; retain L/R identity
-for the stereo pair. Lit means effect processing, and off means dry/bypassed. Other labels remain
-provisional artwork; abbreviated names must keep pot/CV associations and channel identity clear.
+The [source guide](../../hardware/panel/concept/README.md) describes layers and assumptions. The
+[stereo diagnostics](../../hardware/panel/concept/diagnostics.json) and
+[mono diagnostics](../../hardware/panel/concept/mono/diagnostics.json) record hashes, inventories,
+front/mount/rear/access/cable intersections and illustrative rail-band intrusions separately.
+Touching edges are zero overlap, not validated clearance. Print SVGs at 100% without page fitting
+for a scale review; PNGs are enlarged previews.
 
 ## Envelope assumptions and source references
 
@@ -233,7 +177,7 @@ stack before choosing HP. Seed3 body width alone does not establish a need for 8
 
 ## Evolving the sketch
 
-When a decision changes a part, display, SD treatment, service access or physical control, update the
-source geometry and its assumptions or explicitly record the follow-up in #20. Keep all required
-elements in the inventory when comparing widths. Final panel CAD and the 1:1 ergonomic prototype in
-#20 consume this sketch; no cutout or drill coordinate here is a fabrication release.
+When a decision changes a component, display, service access or physical control, update the source
+geometry and assumptions or record the follow-up in #20. Keep all required assemblies in width
+comparisons. Final CAD and the 1:1 ergonomic prototype in #20 consume this sketch; no cutout or
+drill coordinate here is a fabrication release.

@@ -1,22 +1,96 @@
 # Compact panel concepts
 
-Editable first sketches for [issue #44](https://github.com/tahoma/t3k-diy-euro/issues/44).
-These are millimetre-scale packing studies, not drill templates, selected parts, or a manufactured
-fit claim. [Issue #20](https://github.com/tahoma/t3k-diy-euro/issues/20) owns final parts, panel/PCB
-packaging, rail/screw clearances, depth, cable routing and a 1:1 physical review.
+Editable millimetre-scale studies for [#20](https://github.com/tahoma/t3k-diy-euro/issues/20),
+following the initial [#44](https://github.com/tahoma/t3k-diy-euro/issues/44) sketch. Current variants
+are **6 HP mono** and **8 HP stereo**, each with six parameter pots and one PRESET encoder.
+These are packing illustrations, not drill templates, selected parts or a manufactured fit claim.
 
-## V1 SD deferral
+## Current layouts
 
-[ADR 0006](../../../docs/eurorack/decisions/0006-defer-sd-expansion.md) defers SD expansion to a later
-version. The current source models and all five SVG/PNG previews omit the SD socket, opening,
-card-access envelope and keepout. Earlier `SD?` overlays remain available in Git history as prior
-studies. All non-SD placements, panel widths and the separate REC status are unchanged; omitting SD
-does not establish mechanical fit for the remaining controls.
+![Current mono and stereo layouts at the same physical scale](current-layouts.png)
+
+[Same-scale overview SVG](current-layouts.svg) uses the same `panel_svg()` geometry as the individual
+studies; it does not maintain another set of component coordinates. Its front artwork omits the
+long diagnostic columns, while the full [mono](mono/6hp-mono.svg) and [stereo](8hp-compact.svg)
+files retain the assumptions and calculated warnings.
+
+| Variant | Parameter controls | PRESET | Panel envelope |
+| --- | --- | --- | --- |
+| 6 HP mono | LEFT below PRESET: INPUT, GATE, OUTPUT. RIGHT: LOW, MID, HIGH; USB below. | Top left encoder. | 30.18 x 128.5 mm, illustrative. |
+| 8 HP stereo | Top row: INPUT, GATE, OUTPUT. Middle row: LOW, MID, HIGH. | Encoder below the parameter rows. | 40.34 x 128.5 mm, illustrative. |
+
+Both CV banks read INPUT CV / GATE CV / OUTPUT CV, then LOW CV / MID CV / HIGH CV. PRESET CV remains
+separate. Internal IDs such as `pot_drive`, `pot_noise_gate`, `pot_level` and `pot_preset` are stable
+legacy aliases; the front legends do not reassign ADC order, nets or control meaning.
+
+The mono inventory has **21 required elements**: six pots, one encoder, ten signal jacks, one bypass
+toggle, one FX LED, one display and front USB-C. Stereo has **26**: six pots, one encoder, thirteen
+signal jacks, two bypass toggles, two FX LEDs, one display and front USB-C.
+
+## Component assumptions and fit limits
+
+PRESET uses an explicit **13 x 14 mm centered rear encoder projection**, with an **8.5 mm face**,
+**12 mm mounting circle** and **16 mm hand-access circle**. This is a provisional packaging allowance,
+not a selected encoder or a datasheet-qualified footprint. Actual tabs, pads, shaft, bushing, nut,
+knob attachment, required push travel/force and board support remain #20 work.
+
+Other controls keep their inherited envelopes: 8.5 mm pot knobs, 12 mm washers and conservative
+12.5 x 11.35 mm rear tab-span boxes; jack nuts are an assumed 8.7 mm and rear bodies 9 x 10.5 mm,
+6 mm above / 4.5 mm below the axis. Nothing is shrunk to manufacture a passing result.
+
+| Current study | Front overlaps / outside | Mounting overlaps / outside | Rear overlaps / outside | Hand/plug overlaps / outside | USB cable-to-body projection conflicts |
+| --- | --- | --- | --- | --- | --- |
+| [6 HP mono](mono/6hp-mono.png) | 0 / 0 | 0 / 0 | 0 / 0 | 21 / 13 | 6 |
+| [8 HP stereo](8hp-compact.png) | 0 / 0 | 0 / 0 | 0 / 0 | 14 / 8 | 2 |
+
+These results concern conservative **2D projected envelopes**. They do not establish pad routing,
+assembly tolerance, engraving clearance, actual cable bends, finger access, push support or Z-stack.
+There are no current rear-body pairs at 0.5 mm or less, but edge clearance is also limited: the mono
+USB rear projection touches the illustrative panel boundary, and the encoder projection is only
+0.5 mm from the left edge. Panel edge is not a validated PCB edge or carrier clearance.
+
+The 6 HP parameter rows use 13.4 mm pitch, leaving 1.4 mm between the modeled 12 mm washers for
+inter-row labels. This is still dense; engraving, selected mounting hardware and 1:1 access require
+review. The USB cable projection intersects OUTPUT, GATE, HIGH and the first three CV bodies in mono, and INPUT-
+row pots in stereo. A real depth/cable route must resolve these warnings. Full Seed3, carrier,
+connector, power-ribbon and inter-board assemblies remain to be placed and validated.
+
+The displayed `- - -` does not select a display part or digit count. The encoder's curved-arrow
+artwork distinguishes its function from the pot pointer. PRESET push is required; the actual encoder
+part and switch travel/force remain unselected.
+
+## SD and service controls
+
+[ADR 0006](../../../docs/eurorack/decisions/0006-defer-sd-expansion.md) defers SD beyond v1 and releases
+its GPIO and inter-board reservations. All current models/previews omit its socket, opening,
+card-access envelope and keepout. Earlier `SD?` overlays remain in Git history.
+
+[ADR 0003](../../../docs/eurorack/decisions/0003-front-usb-updates-and-service-recovery.md) requires
+routine preset/firmware maintenance through front USB. Forced recovery may use the Seed's buttons
+after module removal. The obsolete REC placeholder is now removed from all source studies and
+previews. PRESET push is required for ordinary manual confirmation under
+[ADR 0008](../../../docs/eurorack/decisions/0008-61-preset-push-encoder.md). Extra service gestures
+remain optional and are not assigned to that push by this sketch.
+
+The accepted future internal MIDI connection adds no panel jack. No SD or MIDI port is hidden in
+the current inventory. FX is lit while processing and off for dry/bypass; the green lens artwork
+does not simulate runtime state. OUTPUT affects processing, not parameter-independent dry routing.
+
+## Historical pressure studies
+
+The older 4 HP and 6 HP stereo, and 4 HP mono studies retain the earlier PRESET pot and old packing
+positions. Their labels are updated consistently, and REC/SD are absent, but they are not the current
+encoder variants. Git history preserves the former optional-control overlays and earlier counts.
+
+| Pressure study | Front faces | Faces + mounting | Rear bodies | Interpretation |
+| --- | ---: | ---: | ---: | --- |
+| [4 HP stereo](4hp-overflow.svg) | 10 overlaps | 13 overlaps | 23 overlaps | Deliberate overflow; hardware also crosses panel boundaries. |
+| [6 HP stereo](6hp-packing.svg) | 0 | 0 | 8 overlaps | Dense attempt with LED and jack conflicts, not an accepted stereo width. |
+| [4 HP mono](mono/4hp-mono.svg) | 0 | 6 overlaps | 21 overlaps | Rear control/jack and rail conflicts; USB body crosses the panel boundary. |
 
 ## Edit and regenerate
 
-Edit [layout.json](layout.json) for stereo or [mono-layout.json](mono-layout.json) for the mono
-alternatives, then run from the repository root:
+Edit [layout.json](layout.json) and [mono-layout.json](mono-layout.json), then regenerate both models:
 
 ```sh
 python3 hardware/panel/concept/generate.py
@@ -26,140 +100,44 @@ python3 hardware/panel/concept/generate.py \
 sh hardware/panel/concept/render.sh
 ```
 
-The first command regenerates the historical stereo studies; the second regenerates the separate
-mono alternatives. `render.sh` renders both sets of generated SVGs.
+The default base-model command also writes `current-layouts.svg`, loading the current mono JSON
+source directly. Run both generator commands after either model changes. `render.sh` uses installed
+`rsvg-convert` at zoom 3 for all five full previews and `current-layouts.png`.
 
-The generator uses only the Python standard library. PNG rendering uses installed `rsvg-convert`:
+SVG coordinates and widths are actual millimetres within the annotated sheets. Print at 100%
+without page fitting for a scale review. The study convention is `HP * 5.08 - 0.30 mm`, giving
+20.02 / 30.18 / 40.34 mm at 128.5 mm high. The 0.30 mm deduction, mounting slots and 6 mm rail bands
+remain illustrative; manufactured dimensions and tolerances are not selected.
 
-```sh
-rsvg-convert --zoom 3 hardware/panel/concept/6hp-packing.svg \
-  -o hardware/panel/concept/6hp-packing.png
-```
+## Source and diagnostic format
 
-SVG coordinates are actual millimetres, including the panel inside the annotated sheet. PNGs are
-enlarged previews; print the SVG at 100% with no page fitting for a scale review. The width convention
-is `HP * 5.08 - 0.30 mm`, giving 20.02 / 30.18 / 40.34 mm, at 128.5 mm high. The 0.30 mm deduction,
-mount slots and 6 mm rail bands are illustrative. Doepfer's example actual widths are 20.00 / 30.00 /
-40.30 mm; these sketches do not adopt manufacturing widths or hole locations.
+`schema_version: 1` uses `units: "mm"`. `panel` owns sheet dimensions, `envelopes` owns per-kind
+front/mounting/rear/access/cable projections, `inventory` owns stable IDs and aliases, and `layouts`
+owns positions, text and notes. Placement coordinates are centers. `rotation_deg` rotates the
+footprint and its offsets by quarter turns; label coordinates affect artwork only.
 
-## Source model
+Per-placement fields override inventory fields. The current `pot_preset` placements override its
+historical `kind: "pot"` with `kind: "encoder"`; the pressure studies retain their historical pot.
+Layout-specific `document_notes` describe the current variants' different inventory and assumptions.
 
-`schema_version: 1` uses `units: "mm"`. The top-level objects are:
+The mono model inherits shared envelopes with `base_model`, `inventory_exclude`, `inventory_overrides`
+and `additional_assumptions`; its own layouts supply mono placements. The generator records source
+and inherited hashes in [diagnostics.json](diagnostics.json) and [mono diagnostics](mono/diagnostics.json).
+Each layer records required overlap/outside counts, rail intrusion and rear pair clearances at or
+below 0.5 mm. Cable diagnostics separately test rear cable/body projection intersections.
+Zero-clearance touching is not counted as a positive overlap; it is not assembly clearance.
 
-| Field | Meaning |
-| --- | --- |
-| `panel` | HP pitch, panel height, illustrative width deduction and rail-band depth. |
-| `envelopes` | Per-kind `front`, `mounting`, `rear`, `access` and optional `cable` shapes. Each is a circle or rectangle with `width_mm`, `height_mm` and optional center offsets `dx_mm` / `dy_mm`. |
-| `inventory` | Stable component IDs, kinds, labels, shared pair/channel association, optional status and recovery reservation. |
-| `layouts` | HP, title, placements by component ID, notes and optional text annotations. Placement coordinates are centers in panel millimetres; `rotation_deg` is a quarter turn. Label coordinates/sizes affect artwork only. |
-| `sources`, `assumptions` | Provenance and limits of the illustrative envelopes. |
+Stable SVG groups are `.front-controls`, `.front-hardware`, `.rear-envelopes`, `.access-envelopes`,
+`.cable-envelopes`, `.optional-reservations` and `.conflict-markers`. Rear/access/cable layers are
+hidden initially. `data-component` and `data-kind` identify the merged source placement. Show layers
+in an SVG editor to inspect them. The same `panel_svg()` drives the current-layout overview.
 
-The same inventory is placed exactly once in all three studies: seven shared pots, seven CV jacks,
-four audio jacks, two bypass gate jacks, two toggles, two processing LEDs, one numeric display and
-front USB-C: **26 required logical elements**, including thirteen signal jacks. The model
-still retains the earlier recovery-access reservation; SD is excluded from the v1 inventory.
-No component is shrunk to make 4 HP fit; only the placement centers are compressed for that study.
+- [Doepfer construction reference](https://doepfer.de/a100_man/a100m_e.htm): HP/height and example widths.
+- [Thonk Micro T18 knobs](https://www.thonk.co.uk/shop/micro-knobs/): a real micro-knob reference.
+- [Thonkiconn drawing](https://www.thonk.co.uk/wp-content/uploads/2018/07/Thonkiconn_Jack_Datasheet-new.jpg): candidate asymmetric jack body.
+- [Alpha pot drawing](https://www.thonk.co.uk/wp-content/uploads/2017/12/Alpha-9mm-Vertical-T18-RD901F-40-15K-B50K-0057.pdf): candidate pot body, tabs and mounting hardware.
 
-[mono-layout.json](mono-layout.json) uses `base_model: "layout.json"` to inherit the panel,
-component envelopes and references. Its `inventory_exclude`, `inventory_overrides` and
-`additional_assumptions` describe a separate mono comparison without duplicating the envelope
-dimensions. Its own `layouts` provide the alternative placements. The generator records both
-the mono source hash and inherited base-model hash in [mono/diagnostics.json](mono/diagnostics.json).
-
-[ADR 0003](../../../docs/eurorack/decisions/0003-front-usb-updates-and-service-recovery.md) now
-requires routine preset updates from front USB using a responsive application and Daisy bootloader,
-while forced recovery may require removing the module to reach the Seed's BOOT/RESET controls.
-Neither a front REC control nor a PRESET push function is required; push remains an optional
-convenience for [#21](https://github.com/tahoma/t3k-diy-euro/issues/21) to evaluate.
-The SVGs, model, PNGs and diagnostics still represent the initial inventory including REC.
-[#20](https://github.com/tahoma/t3k-diy-euro/issues/20) must remove or reassess that placeholder in
-the next layout revision while preserving all 26 required elements.
-
-## Mono alternatives
-
-The requested [4 HP mono](mono/4hp-mono.png) and [6 HP mono](mono/6hp-mono.png) studies retain all
-seven pot/CV pairs but use one audio input/output and one bypass path. This is a spatial comparison,
-not an adopted change to the accepted stereo contract or a selected product variant.
-
-Their **21 required elements** are seven pots, ten signal jacks (seven CV, two audio and one bypass
-gate), one toggle, one processing LED, one numeric display and front USB-C. They omit REC under
-ADR 0003. SD is deferred and omitted under ADR 0006. No TRS MIDI jack is reserved; MIDI
-hardware remains a decision in [#52](https://github.com/tahoma/t3k-diy-euro/issues/52).
-
-| Mono study | Front overlaps | Faces + mounting overlaps | Rear-body overlaps | Interpretation |
-| --- | --- | --- | --- | --- |
-| [4 HP](mono/4hp-mono.svg) | 0 | 6 | 21 | Staggered pot/CV columns preserve the interface but do not fit the inherited hardware. The USB rear envelope exceeds panel width; the bottom bypass gate enters the illustrative rail/mounting area. |
-| [6 HP](mono/6hp-mono.svg) | 0 | 0 | 0 | Dense two-column pot grid and three-column jack bank; plausible projected bodies, with access and full 3D fit unresolved. |
-
-The mono studies use exactly the inherited part sizes. The 4 HP proposal needs different parts or
-construction to resolve its conflicts. The 6 HP arrangement has 21 required access-envelope
-overlaps and 13 hand/plug envelopes extending beyond the panel boundary, plus USB cable
-projections intersecting three required rear bodies. None of these
-studies validates actual cable routing, the Seed3/carrier stack, tolerances or patched hand access.
-The [guide](../../../docs/eurorack/front-panel-sketch.md#mono-only-width-comparison) discusses these
-alternatives alongside the stereo sketches.
-
-## Stereo findings
-
-| Study | Front faces + mounting hardware overlaps | Rear-body overlaps in initial model | Interpretation |
-| --- | --- | --- | --- |
-| [4 HP](4hp-overflow.svg) | 15 | 25 | Deliberate overflow assessment; hardware also exceeds the panel edges. |
-| [6 HP](6hp-packing.svg) | 0 | 10 | Genuine dense attempt with two pot columns and a lower 3 x 5 matrix. LED/recovery projections conflict; jack rows have zero rear clearance. |
-| [8 HP](8hp-compact.svg) | 0 | 0 | Central processing LEDs remove the former touching/near-touching body pairs; no modeled non-SD rear pair has <=0.5 mm clearance. |
-
-These counts omit SD entirely but include the earlier REC placeholder. The diagnostics' `required` fields retain its original classification; these are not
-recomputed counts for the updated 26-element requirement. Both compact studies also have
-hand/plug-envelope interference and required USB cable-projection conflicts. A zero overlap count
-does not provide tolerance, assembly, wiring, fingertip or depth clearance. The 6 HP lower right
-toggle also enters the illustrative rear rail band. The rear pot rectangle conservatively applies
-the maximum tab span over the full body height; actual parts/orientation may change those findings.
-
-[diagnostics.json](diagnostics.json) records the source SHA-256, inventory, every overlap, bounds,
-rail intrusion, rear clearance <=0.5 mm and rear cable-to-body projection conflict. Front circles
-use circle geometry; rear bodies use conservative rectangles. Zero-clearance touching is recorded
-as a near contact, not a positive overlap. All calculations are 2D; no Z-stack has been validated.
-
-The front art uses an 8.5 mm knob with an explicitly stated 8-10 mm micro-knob range, an assumed
-8.7 mm jack nut and the candidate rear jack body 9 x 10.5 mm (6 mm above / 4.5 mm below its axis).
-Candidate pot mounting hardware is a 12 mm washer; the rear maximum tab-span envelope is
-12.5 x 11.35 mm. Display, USB extender, recovery access, toggle and LED envelopes remain
-provisional. The numeric `- - -` graphic does not select a digit count or display technology.
-
-The 6 HP port is drawn vertically in the spare pot-grid cell; that orientation must be checked
-against the selected extender and cable. Matching repeated names link the separated pot and CV
-grids; their differing column counts are an ergonomic tradeoff, not different control associations.
-The 8 HP sketch groups the processing LEDs below the preset row, with L on the left and R on the
-right under a shared FX label. This frees the audio/bypass rows from LED-body near contacts;
-remaining depth, hand/plug and cable warnings still need the checks above.
-
-## Read the labels
-
-DRIVE means shared INPUT GAIN; LEVEL means shared OUTPUT and affects processed audio only.
-NG THR is the linked noise-gate threshold, distinct from BYP GATE L/R. BASS/MID/TREBLE CV use
--5 to +5 V with 0 V flat; DRIVE/LEVEL/NG THR/PRESET CV use 0 to +5 V. A patched CV replaces its
-pot. Green L/R lens glyphs identify the processing LEDs: lit means PROCESS, off means dry/bypassed;
-the drawn color does not simulate runtime state. Dry, fallback and temporary handoff ignore LEVEL.
-No SD shape or card keepout is included in the v1 sketches. REC is an earlier recovery-access
-placeholder, not an LED or a required front control. It does not select a button or circuit.
-Audio labels retain IN L/MONO, IN R, OUT L and OUT R.
-
-The [accepted UX](../../../docs/eurorack/decisions/0001-stereo-ux-contract.md) and
-[electrical contract](../../../docs/eurorack/decisions/0002-electrical-interface-contract.md) own
-behavior; this sketch does not change them.
-
-## SVG layers and references
-
-Stable groups are `.front-controls`, `.front-hardware`, `.rear-envelopes`, `.access-envelopes`,
-`.cable-envelopes`, `.optional-reservations` and `.conflict-markers`. Rear/access/cable groups are
-hidden by default; show their groups in an SVG editor or change `display:none` to inspect them.
-The optional-reservation group remains available to the generator, but the current v1 models
-contain no SD envelope or optional SD placement. `data-component` and `data-kind` identify every rendered envelope.
-The generator's `panel_svg(model, layout, diagnostic, x=0, y=0)` provides the same panel geometry for
-an interactive preview; do not copy a second set of coordinates into a separate visualization.
-
-- [Doepfer construction reference](https://doepfer.de/a100_man/a100m_e.htm): HP/height and actual-width examples.
-- [Thonk Micro T18 knobs](https://www.thonk.co.uk/shop/micro-knobs/): an actual 7.7 mm micro knob.
-- [Thonkiconn drawing](https://www.thonk.co.uk/wp-content/uploads/2018/07/Thonkiconn_Jack_Datasheet-new.jpg): asymmetric rear jack envelope.
-- [Alpha candidate pot drawing](https://www.thonk.co.uk/wp-content/uploads/2017/12/Alpha-9mm-Vertical-T18-RD901F-40-15K-B50K-0057.pdf): body, tabs, washer and nut dimensions.
-
-The references bound this investigation; none of these components has been selected for the module.
+The [front-panel guide](../../../docs/eurorack/front-panel-sketch.md),
+[accepted UX](../../../docs/eurorack/decisions/0001-stereo-ux-contract.md) and
+[electrical contract](../../../docs/eurorack/decisions/0002-electrical-interface-contract.md)
+own the broader contracts. This model changes no firmware pin map or measured electrical behavior.

@@ -32,6 +32,23 @@ Daisy bootloader uses STM32 ROM DFU instead. [ADR 0003](decisions/0003-front-usb
 records the code evidence and permits module removal for that exceptional service operation;
 live CV preset selection remains the separate transaction path below.
 
+## Panel labels and signal identity
+
+Use the pedal's primary parameter labels/order: **INPUT, GATE, OUTPUT** and **LOW, MID, HIGH**.
+GATE is noise-gate threshold, distinct from BYP gate inputs. LOW/HIGH are UI aliases for internal
+BASS/TREBLE, with the accepted transfer functions unchanged.
+
+| Active sketch | Control arrangement |
+| --- | --- |
+| 6 HP mono | Left top-to-bottom: PRESET, INPUT, GATE, OUTPUT. Right top-to-bottom: LOW, MID, HIGH. |
+| 8 HP stereo | Top row: INPUT, GATE, OUTPUT. Middle row: LOW, MID, HIGH. PRESET below. |
+
+This physical order does not reorder the ADC scan, GPIO allocation or firmware enums. Retain the
+original ADC indices 0–5 for INPUT, OUTPUT, BASS, MID, TREBLE and GATE respectively, preserving pedal
+pin overlap; PRESET CV remains index 6 and front-end ID index 7. The board adapter associates each
+panel control with its existing signal identity. See [requirements](requirements.md) and
+[the control mapping](interfaces.md#pin-namespaces-and-current-controls); #20 validates physical fit.
+
 ## Common firmware and front-end profile
 
 The user accepted a single firmware image with a startup-latched analog resistor-divider ID for

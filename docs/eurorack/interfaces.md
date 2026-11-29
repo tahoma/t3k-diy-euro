@@ -6,6 +6,28 @@ resource allocation** below. `TBD` remains a downstream engineering choice; the 
 a firmware/netlist implementation or a claim of physical validation. Only explicitly accepted
 records establish a frozen contract.
 
+## Panel names and parameter order
+
+Use the inherited pedal's front-panel names and UI groups: **INPUT, GATE, OUTPUT** and
+**LOW, MID, HIGH**. Matching CV legends use those same names. GATE controls the noise-gate threshold;
+it is distinct from the BYP GATE inputs. The following are UI aliases, preserving the inherited
+firmware/net names and ADC scan order:
+
+| UI order | Panel label | Existing firmware / ADC net alias | ADC index | Daisy GPIO / ADC alias |
+| --- | --- | --- | --- | --- |
+| 1 | INPUT | `INPUT_GAIN` / `CONTROL_INPUT_GAIN_ADC` | 0 | D15 / A0 |
+| 2 | GATE | `NOISE_GATE_THRESHOLD` / `CONTROL_NOISE_GATE_ADC` | 5 | D20 / A5 |
+| 3 | OUTPUT | `OUTPUT_VOLUME` / `CONTROL_OUTPUT_ADC` | 1 | D16 / A1 |
+| 4 | LOW | `BASS` / `CONTROL_BASS_ADC` | 2 | D17 / A2 |
+| 5 | MID | `MID` / `CONTROL_MID_ADC` | 3 | D18 / A3 |
+| 6 | HIGH | `TREBLE` / `CONTROL_TREBLE_ADC` | 4 | D19 / A4 |
+
+The 6 HP mono knob columns are PRESET/INPUT/GATE/OUTPUT on the left and LOW/MID/HIGH on the
+right, each top-to-bottom. The 8 HP stereo knob rows are INPUT/GATE/OUTPUT, then LOW/MID/HIGH,
+then PRESET. [The working panel study](front-panel-sketch.md) owns provisional positions/envelopes;
+#20 still qualifies the actual parts and packaging. Spatial/UI ordering does not change electrical
+roles, transfer laws, control indices or the shared PRESET behavior.
+
 ## Accepted electrical design targets
 
 The user selected the following targets in
@@ -14,8 +36,8 @@ they are not measurements or claims that the pedal, reference DevKit, or a proto
 
 | Interface | Accepted target | Remaining engineering / owner |
 | --- | --- | --- |
-| BASS, MID and TREBLE CV | -5 to +5 V, with 0 V flat; retain the musical mappings below. | #15/#24 allocate conditioning, calibration accuracy, source-impedance error and ADC margins. |
-| INPUT GAIN, OUTPUT and noise-gate-threshold CV | 0 to +5 V; retain the musical mappings below. | #15/#24 implement calibrated replacement and response targets. |
+| LOW, MID and HIGH CV | -5 to +5 V, with 0 V flat; retain the musical mappings below. | #15/#24 allocate conditioning, calibration accuracy, source-impedance error and ADC margins. |
+| INPUT, GATE and OUTPUT CV | 0 to +5 V; retain the musical mappings below. | #15/#24 implement calibrated replacement and response targets. |
 | PRESET CV | 0 to +5 V; 61 fixed note-centered addresses under ADR 0008, clamped at slots 1/61. | #7/#28 specify remaining hysteresis/dwell/error budget; #15/#24 qualify conditioning and insertion detection; #4/#27/#28 measure sequencing. |
 | Audio L/R | 10 Vpp nominal; clean 20 Vpp input/output target. Nominal 100 kohm input impedance, total output impedance <=100 ohm, rated load >=10 kohm. | #17 verifies converter full scales, complete analog transfer and dry-path quality; #14 fixes the qualified rail window. |
 | Fixed dry path | Parameter-independent matching input/output transfer; 0 dB +/-0.5 dB dry gain at 1 kHz. | #17 implements and measures the quality table below; fixed calibration is separate from user gain controls. |
@@ -60,12 +82,12 @@ Clamp after calibration so explicit mute/off/endpoints do not depend on a raw AD
 
 | Parameter | Accepted mapping | Reference / endpoint |
 | --- | --- | --- |
-| INPUT GAIN | Applied linear amplitude gain `g=2u` | Zero drive at 0 V; unity at 2.5 V; x2 (+6.0206 dB) at 5 V. |
+| INPUT | Applied linear amplitude gain `g=2u` | Zero drive at 0 V; unity at 2.5 V; x2 (+6.0206 dB) at 5 V. |
+| GATE | Off for `u<=0.02`; otherwise `T=-80+50u`, power threshold `10^(T/10)` | 0-0.1 V off; first active threshold approaches -79 dB; -30 dB at 5 V. |
 | OUTPUT | Applied linear amplitude gain `g=u` | Processed mute at 0 V; x0.5 (-6.0206 dB) at 2.5 V; unity at 5 V. |
-| BASS | `20b` dB | -20 to +20 dB; 0 V/mid pot travel flat. |
+| LOW | `20b` dB | -20 to +20 dB; 0 V/mid pot travel flat. |
 | MID | `15b` dB | -15 to +15 dB; 0 V/mid pot travel flat. |
-| TREBLE | `10b` dB | -10 to +10 dB; 0 V/mid pot travel flat. |
-| Noise-gate threshold | Off for `u<=0.02`; otherwise `T=-80+50u`, power threshold `10^(T/10)` | 0-0.1 V off; first active threshold approaches -79 dB; -30 dB at 5 V. |
+| HIGH | `10b` dB | -10 to +10 dB; 0 V/mid pot travel flat. |
 | PRESET | 61 note-centered addresses, `V=id/12` V for logical IDs 0–60 | 0 V = preset 1, 1 V = 13, 5 V = 61; required encoder/manual selector plus overriding CV under ADR 0008. |
 
 ### Accepted PRESET addresses
@@ -116,8 +138,8 @@ drive and cannot recover a clipped analog input. OUTPUT=0 never mutes any dry ro
 | Control | Accepted end-to-end target |
 | --- | --- |
 | INPUT/OUTPUT | Applied amplitude gain reaches 95% of a commanded step within 10 ms. |
-| BASS/MID/TREBLE | Applied dB setting reaches 95% of a commanded step within 20 ms. |
-| Noise-gate threshold | Applied threshold in its dB convention reaches 95% of a step within 20 ms; the off endpoint takes effect within that bound. |
+| LOW/MID/HIGH | Applied dB setting reaches 95% of a commanded step within 20 ms. |
+| GATE threshold | Applied threshold in its dB convention reaches 95% of a step within 20 ms; the off endpoint takes effect within that bound. |
 | PRESET | R&D objective: 16 stable voltage steps/s, held 62.5 ms each; not a measured activation or per-step playback guarantee. |
 
 Continuous-control timing includes conditioning, acquisition, publication and smoothing from a
@@ -277,7 +299,7 @@ optional/future feature without asserting a populated circuit. Status here is no
 <!-- RESOURCE_ALLOCATION_START -->
 | Header | Daisy | MCU | ADC alias / array index | Original pedal | Eurorack allocation | Status | IRQ |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | D0 | PB12 | — | Unassigned | INPUT GAIN CV presence (`CV_INPUT_GAIN_PRESENT`) | reserved | — |
+| 1 | D0 | PB12 | — | Unassigned | INPUT CV presence (`CV_INPUT_GAIN_PRESENT`) | reserved | — |
 | 2 | D1 | PC11 | — | ROTARY_1 (/ROTARY4) | Spare GPIO (`unassigned`) | spare | — |
 | 3 | D2 | PC10 | — | ROTARY_2 (/ROTARY3) | Spare GPIO (`unassigned`) | spare | — |
 | 4 | D3 | PC9 | — | ROTARY_3 (/ROTARY2) | PRESET encoder phase A (`PRESET_ENCODER_A`) | required | — |
@@ -285,19 +307,19 @@ optional/future feature without asserting a populated circuit. Status here is no
 | 6 | D5 | PD2 | — | Unassigned | PRESET encoder push (`PRESET_ENCODER_PUSH`) | required | — |
 | 7 | D6 | PC12 | — | Unassigned | Spare GPIO (`unassigned`) | spare | — |
 | 8 | D7 | PG10 | — | Unassigned | OUTPUT CV presence (`CV_OUTPUT_PRESENT`) | reserved | — |
-| 9 | D8 | PG11 | — | Unassigned | BASS CV presence (`CV_BASS_PRESENT`) | reserved | — |
+| 9 | D8 | PG11 | — | Unassigned | LOW CV presence (`CV_BASS_PRESENT`) | reserved | — |
 | 10 | D9 | PB4 | — | Unassigned | MID CV presence (`CV_MID_PRESENT`) | reserved | — |
-| 11 | D10 | PB5 | — | Unassigned | TREBLE CV presence (`CV_TREBLE_PRESENT`) | reserved | — |
+| 11 | D10 | PB5 | — | Unassigned | HIGH CV presence (`CV_TREBLE_PRESENT`) | reserved | — |
 | 12 | D11 | PB8 | — | Unassigned | Display I2C1 clock (`DISPLAY_SCL`) | required | — |
 | 13 | D12 | PB9 | — | Unassigned | Display I2C1 data (`DISPLAY_SDA`) | required | — |
-| 14 | D13 | PB6 | — | Unassigned | NOISE GATE CV presence (`CV_NOISE_GATE_PRESENT`) | reserved | — |
+| 14 | D13 | PB6 | — | Unassigned | GATE threshold CV presence (`CV_NOISE_GATE_PRESENT`) | reserved | — |
 | 15 | D14 | PB7 | — | Unassigned | Future USART1 receive (`MIDI_RX_EXP`) | reserved | — |
-| 22 | D15 | PC0 | A0 / 0 | INPUT_GAIN (/INPUT_VOL) | INPUT GAIN pot/CV selected value (`CONTROL_INPUT_GAIN_ADC`) | required | — |
+| 22 | D15 | PC0 | A0 / 0 | INPUT_GAIN (/INPUT_VOL) | INPUT pot/CV selected value (`CONTROL_INPUT_GAIN_ADC`) | required | — |
 | 23 | D16 | PA3 | A1 / 1 | OUTPUT_VOLUME (/OUTPUT_VOL) | OUTPUT pot/CV selected value (`CONTROL_OUTPUT_ADC`) | required | — |
-| 24 | D17 | PB1 | A2 / 2 | BASS (/BASS) | BASS pot/CV selected value (`CONTROL_BASS_ADC`) | required | — |
+| 24 | D17 | PB1 | A2 / 2 | BASS (/BASS) | LOW pot/CV selected value (`CONTROL_BASS_ADC`) | required | — |
 | 25 | D18 | PA7 | A3 / 3 | MID (/MID) | MID pot/CV selected value (`CONTROL_MID_ADC`) | required | — |
-| 26 | D19 | PA6 | A4 / 4 | TREBLE (/TREBLE) | TREBLE pot/CV selected value (`CONTROL_TREBLE_ADC`) | required | — |
-| 27 | D20 | PC1 | A5 / 5 | NOISE_GATE_THRESHOLD (/NOISE_GATE) | NOISE GATE pot/CV selected value (`CONTROL_NOISE_GATE_ADC`) | required | — |
+| 26 | D19 | PA6 | A4 / 4 | TREBLE (/TREBLE) | HIGH pot/CV selected value (`CONTROL_TREBLE_ADC`) | required | — |
+| 27 | D20 | PC1 | A5 / 5 | NOISE_GATE_THRESHOLD (/NOISE_GATE) | GATE threshold pot/CV selected value (`CONTROL_NOISE_GATE_ADC`) | required | — |
 | 28 | D21 | PC4 | A6 / 6 | Unassigned | PRESET CV-only ADC (`CONTROL_PRESET_ADC`) | required | — |
 | 29 | D22 | PA5 | A7 / 7 | Unassigned | Startup-latched resistor-coded frontend ID (`FRONTEND_ID_ADC`) | required | — |
 | 30 | D23 | PA4 | — | FOOTSWITCH (/FTSW) | Left effective toggle/gate command (`BYPASS_EFFECTIVE_L`) | required | EXTI4 |
