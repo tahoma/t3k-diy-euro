@@ -26,22 +26,22 @@ accepted pot/CV behavior or adding firmware initialization.
 their reservation does not select an encoder part, require its population or adopt new preset UX.
 The full allocation remains the proposed map under #5 rather than an implemented or frozen netlist.
 
-| Encoder-option signal | Logical Daisy GPIO | MCU pad | Physical Seed header | Allocation |
-| --- | --- | --- | --- | --- |
-| `PRESET_ENCODER_A` | D3 | PC9 | 4 | Reserved digital input |
-| `PRESET_ENCODER_B` | D4 | PC8 | 5 | Reserved digital input |
-| `PRESET_ENCODER_PUSH` | D5 | PD2 | 6 | Reserved digital input |
+| Encoder-option signal | Logical Daisy GPIO | MCU pad | Physical Seed header | Allocation             |
+| ---                   | ---                | ---     | ---                  | ---                    |
+| `PRESET_ENCODER_A`    | D3                 | PC9     | 4                    | Reserved digital input |
+| `PRESET_ENCODER_B`    | D4                 | PC8     | 5                    | Reserved digital input |
+| `PRESET_ENCODER_PUSH` | D5                 | PD2     | 6                    | Reserved digital input |
 
 The remaining four pads stay **functionally spare**, with generic internal exposure nets and the
 following preferred future roles. SPI is an alternate-function possibility rather than a selected
 peripheral; exposing a GPIO does not claim its SPI function.
 
-| Preferred future SPI3 role | Internal exposure net | Logical Daisy GPIO | MCU pad | Physical Seed header | Current functional allocation |
-| --- | --- | --- | --- | --- | --- |
-| Clock / SCLK | `EXP_GPIO_D2` | D2 | PC10 | 3 | Spare |
-| Controller input / MISO | `EXP_GPIO_D1` | D1 | PC11 | 2 | Spare |
-| Controller output / MOSI | `EXP_GPIO_D6` | D6 | PC12 | 7 | Spare |
-| Software-controlled chip select | `EXP_GPIO_D25` | D25 | PA0 | 32 | Spare; also ADC-capable A10 |
+| Preferred future SPI3 role      | Internal exposure net | Logical Daisy GPIO | MCU pad | Physical Seed header | Current functional allocation |
+| ---                             | ---                   | ---                | ---     | ---                  | ---                           |
+| Clock / SCLK                    | `EXP_GPIO_D2`         | D2                 | PC10    | 3                    | Spare                         |
+| Controller input / MISO         | `EXP_GPIO_D1`         | D1                 | PC11    | 2                    | Spare                         |
+| Controller output / MOSI        | `EXP_GPIO_D6`         | D6                 | PC12    | 7                    | Spare                         |
+| Software-controlled chip select | `EXP_GPIO_D25`        | D25                | PA0     | 32                   | Spare; also ADC-capable A10   |
 
 The original budget was **14 required + 13 reserved = 27 held GPIOs, with four spare**. ADR 0008 promotes the three encoder inputs and PRESET presence, yielding **18 required + 9 reserved**, still 27 held and four spare. A10/D25
 remains the sole spare ADC-capable pad. Eight active ADC scan channels, all control indices and
@@ -79,11 +79,11 @@ SPI or arbitrary peripheral compatibility is established by routing these nets.
 
 ## Alternatives and tradeoffs
 
-| Arrangement | Consequence |
-| --- | --- |
-| Encoder on D1/D2/D3, native 1-bit SDMMC on D4/D5/D6 | Preserves the existing Daisy SDMMC path and optional D25 card detection, but consumes SPI3's available clock and MISO pads. |
-| **Encoder on D3/D4/D5, preferred SPI3 on D2/D1/D6 plus software CS D25** | **Selected pin preference.** Leaves ordinary separate-MOSI/MISO SPI possible while preserving current assigned functions. Native SDMMC is not retained alongside that encoder placement. |
-| Native SDMMC plus one-wire half-duplex SPI alternatives | Could fit with another encoder arrangement, but restricts future peripherals to a narrower three-wire/half-duplex interface. It is not ordinary full-duplex SPI or SD-over-SPI. |
+| Arrangement                                                               | Consequence                                                                                                                                                                                        |
+| ---                                                                       | ---                                                                                                                                                                                                |
+| Encoder on D1/D2/D3, native 1-bit SDMMC on D4/D5/D6                       | Preserves the existing Daisy SDMMC path and optional D25 card detection, but consumes SPI3's available clock and MISO pads.                                                                        |
+| **Encoder on D3/D4/D5, preferred SPI3 on D2/D1/D6 plus software CS D25**  | **Selected pin preference.** Leaves ordinary separate-MOSI/MISO SPI possible while preserving current assigned functions. Native SDMMC is not retained alongside that encoder placement.           |
+| Native SDMMC plus one-wire half-duplex SPI alternatives                   | Could fit with another encoder arrangement, but restricts future peripherals to a narrower three-wire/half-duplex interface. It is not ordinary full-duplex SPI or SD-over-SPI.                    |
 | Preserve native SDMMC and ordinary SPI as alternatives, plus encoder push | Needs at least eight free pads: three encoder inputs plus the five-pad bus union D1/D2/D4/D5/D6, even before card detection. The current seven-pad pool cannot do this without another compromise. |
 
 An SD card could later use SPI mode on the preferred SPI bus, but the current native SDMMC/FatFS

@@ -70,13 +70,13 @@ travel**, equally spaced bins across 0–5 V, and ideal use of the full 16-bit A
 must replace these assumptions before acceptance.
 
 | Slots across the sweep | Angle per slot | CV bin width | Ideal ADC counts per bin |
-| --- | --- | --- | --- |
-| 16 | 16.875° | 312.500 mV | 4,096 |
-| 32 | 8.438° | 156.250 mV | 2,048 |
-| 64 | 4.219° | 78.125 mV | 1,024 |
-| 128 | 2.109° | 39.062 mV | 512 |
-| 256 | 1.055° | 19.531 mV | 256 |
-| 1,024 | 0.264° | 4.883 mV | 64 |
+| ---                    | ---            | ---          | ---                      |
+| 16                     | 16.875°        | 312.500 mV   | 4,096                    |
+| 32                     | 8.438°         | 156.250 mV   | 2,048                    |
+| 64                     | 4.219°         | 78.125 mV    | 1,024                    |
+| 128                    | 2.109°         | 39.062 mV    | 512                      |
+| 256                    | 1.055°         | 19.531 mV    | 256                      |
+| 1,024                  | 0.264°         | 4.883 mV     | 64                       |
 
 Pot total-resistance tolerance is largely removed by ratiometric measurement, but track linearity,
 endpoint travel, wiper noise/wear, loading and hand positioning remain. ADC bit depth alone does
@@ -126,13 +126,13 @@ firmware/update/erase-layout change. Do not count all physical flash as an avail
 
 Existing limits are independent:
 
-| Layer | Current behavior |
-| --- | --- |
-| App creation/state/sync | `NUM_PRESETS = 4`; sync imports at most that count. |
-| Physical rotary selection | Returns indices 0–3. |
-| USB bank-directory output | Truncates at 16 entries. |
-| V2 bank representation | Variable entry count and 32-bit offsets/sizes; expansion does not itself require a new version. Bounds/capability handling still need #25/#31. |
-| Musical preset payload | Block one NAM; block two is either a second NAM or a cab IR. IR maximum 4,096 float32 taps, about 85.33 ms at 48 kHz. |
+| Layer                     | Current behavior                                                                                                                               |
+| ---                       | ---                                                                                                                                            |
+| App creation/state/sync   | `NUM_PRESETS = 4`; sync imports at most that count.                                                                                            |
+| Physical rotary selection | Returns indices 0–3.                                                                                                                           |
+| USB bank-directory output | Truncates at 16 entries.                                                                                                                       |
+| V2 bank representation    | Variable entry count and 32-bit offsets/sizes; expansion does not itself require a new version. Bounds/capability handling still need #25/#31. |
+| Musical preset payload    | Block one NAM; block two is either a second NAM or a cab IR. IR maximum 4,096 float32 taps, about 85.33 ms at 48 kHz.                          |
 
 ## Capacity calculation
 
@@ -149,12 +149,12 @@ A 4,096-tap float32 IR adds 16,384 bytes. For identical-size example presets:
 `count = floor((available_bytes - 64) / bytes_per_preset)`
 
 | Example preset contents | Bytes/preset including entry | In current 1.75 MiB | Per GiB of packed storage |
-| --- | ---: | ---: | ---: |
-| One NAM | 8,044 | 228 | 133,483 |
-| NAM + 1,024-tap IR | 12,140 | 151 | 88,446 |
-| NAM + 2,048-tap IR | 16,236 | 113 | 66,133 |
-| NAM + 4,096-tap IR | 24,428 | 75 | 43,955 |
-| Two NAMs | 16,024 | 114 | 67,008 |
+| ---                     |                         ---: |                ---: |                      ---: |
+| One NAM                 |                        8,044 |                 228 |                   133,483 |
+| NAM + 1,024-tap IR      |                       12,140 |                 151 |                    88,446 |
+| NAM + 2,048-tap IR      |                       16,236 |                 113 |                    66,133 |
+| NAM + 4,096-tap IR      |                       24,428 |                  75 |                    43,955 |
+| Two NAMs                |                       16,024 |                 114 |                    67,008 |
 
 **61 example full-length NAM+IR presets** occupy `64 + 61 × 24,428 = 1,490,172` bytes, leaving
 344,836 bytes (336.75 KiB) in the inherited window. This is an example using the bundled 7,980-byte
@@ -182,15 +182,15 @@ Synthetic input can reach that boundary; that does not establish a trained-model
 Direct `.namb` inputs may have larger padding than the browser emits. The
 [container-size audit](model-container-size-audit.md) separates those bounds from a bounded public pilot.
 
-| Scenario with full 4,096-tap IR | Total bank bytes | Bytes remaining in 1.75 MiB |
-| --- | ---: | ---: |
-| 61 × example 7,980-byte NAM | 1,490,172 | 344,836 |
-| 61 × 73,104-byte browser-envelope NAM | 5,462,736 | -3,627,728 |
-| 75 × example 7,980-byte NAM (historical) | 1,832,164 | 2,844 |
-| 75 × 8,016-byte NAM | 1,834,864 | 144 |
-| 75 × 8,192-byte NAM | 1,848,064 | -13,056 |
-| 74 × 8,192-byte NAM | 1,823,424 | 11,584 |
-| 64 × 8,192-byte NAM | 1,577,024 | 257,984 |
+| Scenario with full 4,096-tap IR          | Total bank bytes | Bytes remaining in 1.75 MiB |
+| ---                                      |             ---: |                        ---: |
+| 61 × example 7,980-byte NAM              |        1,490,172 |                     344,836 |
+| 61 × 73,104-byte browser-envelope NAM    |        5,462,736 |                  -3,627,728 |
+| 75 × example 7,980-byte NAM (historical) |        1,832,164 |                       2,844 |
+| 75 × 8,016-byte NAM                      |        1,834,864 |                         144 |
+| 75 × 8,192-byte NAM                      |        1,848,064 |                     -13,056 |
+| 74 × 8,192-byte NAM                      |        1,823,424 |                      11,584 |
+| 64 × 8,192-byte NAM                      |        1,577,024 |                     257,984 |
 
 8,016 bytes is the largest four-byte-aligned per-model cap that would guarantee 75 full-IR examples
 in the inherited bank. A hypothetical 8 KiB canonical container cap would support 74, while a
@@ -220,13 +220,13 @@ The existing V2 builder accepts variable entry counts and the DFU writer operate
 The current firmware holds only its active processing chain; a 61-position catalog does not allocate
 61 NAM engines, and the browser also previews only the selected preset.
 
-| Owner | Required work |
-| --- | --- |
-| #7 / #25 | Enforce the accepted 61 stable positions (indices 0–60/display 1–61), payload/region limits, valid profiles and capability negotiation. Reject out-of-range indices instead of silently loading slot zero; preserve holes without rescaling CV. |
+| Owner     | Required work                                                                                                                                                                                                                                                                                  |
+| ---       | ---                                                                                                                                                                                                                                                                                            |
+| #7 / #25  | Enforce the accepted 61 stable positions (indices 0–60/display 1–61), payload/region limits, valid profiles and capability negotiation. Reject out-of-range indices instead of silently loading slot zero; preserve holes without rescaling CV.                                                |
 | #28 / #30 | Replace four-position selection/LED assumptions with the accepted push encoder and semitone-spaced CV map; qualify required D26 presence including patched 0 V, and display requested versus active identity. Resolve the remaining manual/push/startup/return behavior before implementation. |
-| #31 | Replace the firmware's 16-row directory truncation with validated complete reporting and device capabilities. Bound work and errors rather than dropping the safety cap without replacement. |
-| #32 | Keep the four-slot pedal UI; add a module picker, variant/catalog-aware versioned persistence and migration. Validate directory version/count/indices/completeness instead of truncating to four. |
-| #26 / #32 | Apply the same limits in Python/browser packing; bound/cancel/cache asset preparation and show progress for larger banks. |
+| #31       | Replace the firmware's 16-row directory truncation with validated complete reporting and device capabilities. Bound work and errors rather than dropping the safety cap without replacement.                                                                                                   |
+| #32       | Keep the four-slot pedal UI; add a module picker, variant/catalog-aware versioned persistence and migration. Validate directory version/count/indices/completeness instead of truncating to four.                                                                                              |
+| #26 / #32 | Apply the same limits in Python/browser packing; bound/cancel/cache asset preparation and show progress for larger banks.                                                                                                                                                                      |
 
 `NUM_PRESETS = 4` controls creation, restore and sync, but the illustrated pedal selector separately
 hardcodes four angles. Changing the constant alone is insufficient and would break legacy pedal

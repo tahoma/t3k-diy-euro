@@ -56,24 +56,24 @@ the hardware/firmware remain unimplemented. It does not allocate a new identity 
 window. Future assignments retain the stable-code policy below.
 
 <!-- FRONTEND_ID_BANDS_START -->
-| Code | Nominal (% Vref) | 16-bit raw accepted [min, max) | Assignment |
-| --- | --- | --- | --- |
-| `0x0` | 3.125% | `[1024, 3072)` | `dev_v1`; capabilities TBD; no automatic profile enablement |
-| `0x1` | 9.375% | `[5120, 7168)` | `mono_v1`; 1 channel; PRESET presence required, unqualified; future MIDI sensing unqualified |
-| `0x2` | 15.625% | `[9216, 11264)` | `stereo_v1`; 2 channels; PRESET presence required, unqualified; future MIDI sensing unqualified |
-| `0x3` | 21.875% | `[13312, 15360)` | Reserved; unassigned |
-| `0x4` | 28.125% | `[17408, 19456)` | Reserved; unassigned |
-| `0x5` | 34.375% | `[21504, 23552)` | Reserved; unassigned |
-| `0x6` | 40.625% | `[25600, 27648)` | Reserved; unassigned |
-| `0x7` | 46.875% | `[29696, 31744)` | Reserved; unassigned |
-| `0x8` | 53.125% | `[33792, 35840)` | Reserved; unassigned |
-| `0x9` | 59.375% | `[37888, 39936)` | Reserved; unassigned |
-| `0xA` | 65.625% | `[41984, 44032)` | Reserved; unassigned |
-| `0xB` | 71.875% | `[46080, 48128)` | Reserved; unassigned |
-| `0xC` | 78.125% | `[50176, 52224)` | Reserved; unassigned |
-| `0xD` | 84.375% | `[54272, 56320)` | Reserved; unassigned |
-| `0xE` | 90.625% | `[58368, 60416)` | Reserved; unassigned |
-| `0xF` | 96.875% | `[62464, 64512)` | Reserved; unassigned |
+| Code  | Nominal (% Vref) | 16-bit raw accepted [min, max) | Assignment                                                                                      |
+| ---   | ---              | ---                            | ---                                                                                             |
+| `0x0` | 3.125%           | `[1024, 3072)`                 | `dev_v1`; capabilities TBD; no automatic profile enablement                                     |
+| `0x1` | 9.375%           | `[5120, 7168)`                 | `mono_v1`; 1 channel; PRESET presence required, unqualified; future MIDI sensing unqualified    |
+| `0x2` | 15.625%          | `[9216, 11264)`                | `stereo_v1`; 2 channels; PRESET presence required, unqualified; future MIDI sensing unqualified |
+| `0x3` | 21.875%          | `[13312, 15360)`               | Reserved; unassigned                                                                            |
+| `0x4` | 28.125%          | `[17408, 19456)`               | Reserved; unassigned                                                                            |
+| `0x5` | 34.375%          | `[21504, 23552)`               | Reserved; unassigned                                                                            |
+| `0x6` | 40.625%          | `[25600, 27648)`               | Reserved; unassigned                                                                            |
+| `0x7` | 46.875%          | `[29696, 31744)`               | Reserved; unassigned                                                                            |
+| `0x8` | 53.125%          | `[33792, 35840)`               | Reserved; unassigned                                                                            |
+| `0x9` | 59.375%          | `[37888, 39936)`               | Reserved; unassigned                                                                            |
+| `0xA` | 65.625%          | `[41984, 44032)`               | Reserved; unassigned                                                                            |
+| `0xB` | 71.875%          | `[46080, 48128)`               | Reserved; unassigned                                                                            |
+| `0xC` | 78.125%          | `[50176, 52224)`               | Reserved; unassigned                                                                            |
+| `0xD` | 84.375%          | `[54272, 56320)`               | Reserved; unassigned                                                                            |
+| `0xE` | 90.625%          | `[58368, 60416)`               | Reserved; unassigned                                                                            |
+| `0xF` | 96.875%          | `[62464, 64512)`               | Reserved; unassigned                                                                            |
 <!-- FRONTEND_ID_BANDS_END -->
 
 At a hypothetical exact 3.3 V reference, adjacent nominal centers are 206.25 mV apart and each

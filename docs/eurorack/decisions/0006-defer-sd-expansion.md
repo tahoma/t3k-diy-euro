@@ -59,11 +59,11 @@ source audit remains useful reference evidence, with its disputed module-routing
 
 The alternatives are:
 
-| Option | Consequence |
-| --- | --- |
-| Populate SD in v1 | Rejected for v1: adds hardware, panel and firmware work without a demonstrated need for its larger archive. |
-| **Omit SD and release its reservations** | **Selected.** Frees v1 GPIO, connector and routing resources; later SD may require a processing-board/connector revision. |
-| Omit SD but retain pins/inter-board routes | Not selected: holds resources without a demonstrated v1 need for an SD archive or offline bank exchange. |
+| Option                                     | Consequence                                                                                                               |
+| ---                                        | ---                                                                                                                       |
+| Populate SD in v1                          | Rejected for v1: adds hardware, panel and firmware work without a demonstrated need for its larger archive.               |
+| **Omit SD and release its reservations**   | **Selected.** Frees v1 GPIO, connector and routing resources; later SD may require a processing-board/connector revision. |
+| Omit SD but retain pins/inter-board routes | Not selected: holds resources without a demonstrated v1 need for an SD archive or offline bank exchange.                  |
 
 ## Consequences and handoff
 

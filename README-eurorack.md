@@ -114,22 +114,22 @@ See the [MIDI evaluation](docs/eurorack/midi-evaluation.md) and
 
 ## Documentation map
 
-| Document | Purpose |
-| --- | --- |
-| [Requirements](docs/eurorack/requirements.md) | Accepted product intent and remaining decisions. |
-| [Architecture](docs/eurorack/architecture.md) | Inherited behavior, subsystem boundaries and feasibility gates. |
-| [Interfaces](docs/eurorack/interfaces.md) | Electrical/control contracts and frozen v1 resource allocation. |
-| [Inter-board interface draft](docs/eurorack/dev-v1-board-interface.md) | Shared processor, I/O board responsibilities, pinout and trial connector spacing. |
-| [KiCad projects](hardware/eurorack/README.md) | Processing, Dev v1, Mono v1 and Stereo v1 PCB sources. |
-| [Decisions](docs/eurorack/decisions/README.md) | Accepted choices, proposals, evidence and consequences. |
-| [Roadmap](docs/eurorack/roadmap.md) | Issue scopes, status snapshots and dependencies; coordinated in [#1](https://github.com/tahoma/t3k-diy-euro/issues/1). |
-| [Front-panel studies](docs/eurorack/front-panel-sketch.md) | Editable concepts, assumed envelopes and unresolved fit/access questions. |
-| [Component datasheets](docs/eurorack/component-datasheets.md) | Datasheets and mechanical drawings for finalized and candidate parts. |
-| [Front-end identification](docs/eurorack/frontend-identification.md) | Fixed analog ID bands and profile assignments. |
-| [Selector/capacity study](docs/eurorack/preset-capacity-and-selection.md) | Accepted 61-position selector, historical comparisons and source-backed storage calculations. |
-| [Hardware compatibility](docs/eurorack/hardware-compatibility.md) | Qualified R&D boards and limits of legacy-hardware evidence. |
-| [Development procedures](docs/development.md) | Component build/verification procedures and upstream sync workflow. |
-| [Baseline](docs/eurorack/baseline.md) | Recorded build/tool checks and inherited findings. |
+| Document                                                                  | Purpose                                                                                                                |
+| ---                                                                       | ---                                                                                                                    |
+| [Requirements](docs/eurorack/requirements.md)                             | Accepted product intent and remaining decisions.                                                                       |
+| [Architecture](docs/eurorack/architecture.md)                             | Inherited behavior, subsystem boundaries and feasibility gates.                                                        |
+| [Interfaces](docs/eurorack/interfaces.md)                                 | Electrical/control contracts and frozen v1 resource allocation.                                                        |
+| [Inter-board interface draft](docs/eurorack/dev-v1-board-interface.md)    | Shared processor, I/O board responsibilities, pinout and trial connector spacing.                                      |
+| [KiCad projects](hardware/eurorack/README.md)                             | Processing, Dev v1, Mono v1 and Stereo v1 PCB sources.                                                                 |
+| [Decisions](docs/eurorack/decisions/README.md)                            | Accepted choices, proposals, evidence and consequences.                                                                |
+| [Roadmap](docs/eurorack/roadmap.md)                                       | Issue scopes, status snapshots and dependencies; coordinated in [#1](https://github.com/tahoma/t3k-diy-euro/issues/1). |
+| [Front-panel studies](docs/eurorack/front-panel-sketch.md)                | Editable concepts, assumed envelopes and unresolved fit/access questions.                                              |
+| [Component datasheets](docs/eurorack/component-datasheets.md)             | Datasheets and mechanical drawings for finalized and candidate parts.                                                  |
+| [Front-end identification](docs/eurorack/frontend-identification.md)      | Fixed analog ID bands and profile assignments.                                                                         |
+| [Selector/capacity study](docs/eurorack/preset-capacity-and-selection.md) | Accepted 61-position selector, historical comparisons and source-backed storage calculations.                          |
+| [Hardware compatibility](docs/eurorack/hardware-compatibility.md)         | Qualified R&D boards and limits of legacy-hardware evidence.                                                           |
+| [Development procedures](docs/development.md)                             | Component build/verification procedures and upstream sync workflow.                                                    |
+| [Baseline](docs/eurorack/baseline.md)                                     | Recorded build/tool checks and inherited findings.                                                                     |
 
 ## Working on this variant
 

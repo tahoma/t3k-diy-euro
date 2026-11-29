@@ -14,10 +14,10 @@ studies; it does not maintain another set of component coordinates. Its front ar
 long diagnostic columns, while the full [mono](mono/6hp-mono.svg) and [stereo](8hp-compact.svg)
 files retain the assumptions and calculated warnings.
 
-| Variant | Parameter controls | Preset section | Panel envelope |
-| --- | --- | --- | --- |
-| 6 HP mono | Contiguous three-row block: IN/GATE/OUT left, LOW/MID/HIGH right. | Display/encoder/USB above; PRESET CV stays lower, in the center. | 30.18 x 128.5 mm, illustrative. |
-| 8 HP stereo | IN/GATE/OUT row, then LOW/MID/HIGH. | Display/encoder/USB/centered PRESET CV above the pots. | 40.34 x 128.5 mm, illustrative. |
+| Variant     | Parameter controls                                                | Preset section                                                   | Panel envelope                  |
+| ---         | ---                                                               | ---                                                              | ---                             |
+| 6 HP mono   | Contiguous three-row block: IN/GATE/OUT left, LOW/MID/HIGH right. | Display/encoder/USB above; PRESET CV stays lower, in the center. | 30.18 x 128.5 mm, illustrative. |
+| 8 HP stereo | IN/GATE/OUT row, then LOW/MID/HIGH.                               | Display/encoder/USB/centered PRESET CV above the pots.           | 40.34 x 128.5 mm, illustrative. |
 
 Both USB centers are **(7, 25.9) mm, unrotated**, measured from the panel's top-left corner. Mono
 encoder is (23.18,25.9); stereo is (33.34,25). Mono PRESET CV remains in the lower bank at
@@ -74,10 +74,10 @@ Other controls keep their inherited envelopes: 8.5 mm pot knobs, 12 mm washers a
 12.5 x 11.35 mm rear tab-span boxes; for packing, jack nuts are an assumed 8.7 mm and rear bodies 9 x 10.5 mm,
 6 mm above / 4.5 mm below the axis. Nothing is shrunk to manufacture a passing result.
 
-| Current study | Front overlaps / outside | Mounting overlaps / outside | Rear overlaps / outside | Hand/plug overlaps / outside | USB cable-to-body conflicts / outside |
-| --- | --- | --- | --- | --- | --- |
-| [6 HP mono](mono/6hp-mono.png) | 0 / 0 | 0 / 0 | 0 / 0 | 19 / 13 | 1 / 1 |
-| [8 HP stereo](8hp-compact.png) | 0 / 0 | 0 / 0 | 0 / 0 | 17 / 8 | 2 / 1 |
+| Current study                  | Front overlaps / outside | Mounting overlaps / outside | Rear overlaps / outside | Hand/plug overlaps / outside | USB cable-to-body conflicts / outside |
+| ---                            | ---                      | ---                         | ---                     | ---                          | ---                                   |
+| [6 HP mono](mono/6hp-mono.png) | 0 / 0                    | 0 / 0                       | 0 / 0                   | 19 / 13                      | 1 / 1                                 |
+| [8 HP stereo](8hp-compact.png) | 0 / 0                    | 0 / 0                       | 0 / 0                   | 17 / 8                       | 2 / 1                                 |
 
 These results concern conservative **2D projected envelopes**. They do not establish pad routing,
 assembly tolerance, engraving clearance, actual cable bends, finger access, push support or Z-stack.
@@ -124,11 +124,11 @@ The older 4 HP and 6 HP stereo, and 4 HP mono studies retain the earlier PRESET 
 positions. Their labels are updated consistently, and REC/SD are absent, but they are not the current
 encoder variants. Git history preserves the former optional-control overlays and earlier counts.
 
-| Pressure study | Front faces | Faces + mounting | Rear bodies | Interpretation |
-| --- | ---: | ---: | ---: | --- |
-| [4 HP stereo](4hp-overflow.svg) | 10 overlaps | 13 overlaps | 23 overlaps | Deliberate overflow; hardware also crosses panel boundaries. |
-| [6 HP stereo](6hp-packing.svg) | 0 | 0 | 8 overlaps | Dense attempt with LED and jack conflicts, not an accepted stereo width. |
-| [4 HP mono](mono/4hp-mono.svg) | 0 | 6 overlaps | 21 overlaps | Rear control/jack and rail conflicts; USB body crosses the panel boundary. |
+| Pressure study                  | Front faces | Faces + mounting | Rear bodies | Interpretation                                                             |
+| ---                             |        ---: |             ---: |        ---: | ---                                                                        |
+| [4 HP stereo](4hp-overflow.svg) | 10 overlaps |      13 overlaps | 23 overlaps | Deliberate overflow; hardware also crosses panel boundaries.               |
+| [6 HP stereo](6hp-packing.svg)  |           0 |                0 |  8 overlaps | Dense attempt with LED and jack conflicts, not an accepted stereo width.   |
+| [4 HP mono](mono/4hp-mono.svg)  |           0 |       6 overlaps | 21 overlaps | Rear control/jack and rail conflicts; USB body crosses the panel boundary. |
 
 ## Edit and regenerate
 

@@ -22,11 +22,11 @@ ADR 0008 replaces the original PRESET pot with a push encoder and required CV-pr
 The resulting value is shared across the stereo pair; bypass determines whether a parameter
 affects a given channel's audible route.
 
-| CV jack state | Source | Role of panel pot |
-| --- | --- | --- |
-| Unpatched | Current pot position | Active |
-| Patched, including valid 0 V | External CV | Ignored; no offset, attenuation, or summing |
-| Cable removed | Current pot position, with smoothing | Returns without pickup/crossing requirement |
+| CV jack state                | Source                               | Role of panel pot                           |
+| ---                          | ---                                  | ---                                         |
+| Unpatched                    | Current pot position                 | Active                                      |
+| Patched, including valid 0 V | External CV                          | Ignored; no offset, attenuation, or summing |
+| Cable removed                | Current pot position, with smoothing | Returns without pickup/crossing requirement |
 
 Insertion transfers ownership to CV; removal transfers it to the pot's position at that time,
 including movement made while patched. Smoothing limits abrupt changes; it does not hold the old
@@ -46,11 +46,11 @@ requires qualified D26 insertion detection under ADR 0008.
 `L` and `R` below are the two patched signals; `0` means silence at an unpatched input.
 
 | LEFT/MONO jack | RIGHT jack | Left processing input | Right processing input |
-| --- | --- | --- | --- |
-| Unpatched | Unpatched | 0 | 0 |
-| Patched | Unpatched | L | L |
-| Unpatched | Patched | 0 | R |
-| Patched | Patched | L | R |
+| ---            | ---        | ---                   | ---                    |
+| Unpatched      | Unpatched  | 0                     | 0                      |
+| Patched        | Unpatched  | L                     | L                      |
+| Unpatched      | Patched    | 0                     | R                      |
+| Patched        | Patched    | L                     | R                      |
 
 The LEFT-to-RIGHT normal is an intentional input connection for mono sources. Each input then
 enters its own processing/bypass path; outputting one computed mono result twice does not implement
@@ -70,12 +70,12 @@ only while high; it does not latch a new state. In this table, `BYPASS` and `PRO
 requested audio mode. Preset readiness determines whether requested processing is available;
 the routing table below distinguishes the command from the effective route.
 
-| Jack state | Panel toggle | Requested mode |
-| --- | --- | --- |
-| Unpatched | PROCESS | PROCESS |
-| Unpatched | BYPASS | BYPASS |
-| Patched, low | Either | PROCESS |
-| Patched, high | Either | BYPASS |
+| Jack state    | Panel toggle | Requested mode |
+| ---           | ---          | ---            |
+| Unpatched     | PROCESS      | PROCESS        |
+| Unpatched     | BYPASS       | BYPASS         |
+| Patched, low  | Either       | PROCESS        |
+| Patched, high | Either       | BYPASS         |
 
 - Apply this table independently to left and right. Changing one bypass control does not change
   the other channel or the shared preset/control values.
@@ -129,12 +129,12 @@ Once audio I/O is operating, apply this routing table independently to each chan
 means a successfully prepared and published shared stereo preset, not merely a readable catalog
 entry. Dry means the parameter-independent route defined above, including ignoring OUTPUT.
 
-| Bypass command | Active preset | Required exclusive handoff | Effective route |
-| --- | --- | --- | --- |
-| BYPASS | Ready or unavailable | Either | Dry corresponding normalled input |
-| PROCESS | Ready | No | Corresponding channel's processed signal |
-| PROCESS | Ready | Yes | Dry corresponding normalled input (temporary handoff) |
-| PROCESS | None ready | Either | Dry corresponding normalled input (fallback) |
+| Bypass command | Active preset        | Required exclusive handoff | Effective route                                       |
+| ---            | ---                  | ---                        | ---                                                   |
+| BYPASS         | Ready or unavailable | Either                     | Dry corresponding normalled input                     |
+| PROCESS        | Ready                | No                         | Corresponding channel's processed signal              |
+| PROCESS        | Ready                | Yes                        | Dry corresponding normalled input (temporary handoff) |
+| PROCESS        | None ready           | Either                     | Dry corresponding normalled input (fallback)          |
 
 The previous preset remains the last published/committed identity during temporary dry handoff;
 it must be recoverable until replacement succeeds. Active identity does not imply uninterrupted
@@ -164,14 +164,14 @@ PRESET is a discrete control of a bounded catalog, not an audio-rate modulation 
 quantization and stability conditioning, the latest request replaces older pending requests.
 Maintain bounded work and suppress redundant requests; do not queue playback of every crossed slot.
 
-| Sequence | Required observable outcome |
-| --- | --- |
-| A active, B requested and preparing | Retain A as committed/recoverable; any necessary exclusive handoff uses bounded dry audio |
+| Sequence                                               | Required observable outcome                                                                                            |
+| ---                                                    | ---                                                                                                                    |
+| A active, B requested and preparing                    | Retain A as committed/recoverable; any necessary exclusive handoff uses bounded dry audio                              |
 | C becomes the latest stable request before B publishes | B must not become processed/active; retain A as committed/recoverable until C publishes, allowing required dry handoff |
-| Return to A while B prepares | Retain/resume A; do not publish B or restart A unnecessarily |
-| Latest candidate fails | Retain the last valid active preset; indicate the failed requested identity |
-| No active preset, candidate pending or failed | Continue dry fallback |
-| New request arrives after B has already published | B is legitimately active; handle the new request normally |
+| Return to A while B prepares                           | Retain/resume A; do not publish B or restart A unnecessarily                                                           |
+| Latest candidate fails                                 | Retain the last valid active preset; indicate the failed requested identity                                            |
+| No active preset, candidate pending or failed          | Continue dry fallback                                                                                                  |
+| New request arrives after B has already published      | B is legitimately active; handle the new request normally                                                              |
 
 Do not promise instantaneous cancellation of storage/preparation work. A superseded candidate may
 finish internal cleanup, but a stale result must not publish. Recheck request identity/generation
@@ -251,18 +251,18 @@ back a concrete tradeoff for review rather than silently changing the routing or
 These issues supply the remaining implementation detail; this record does not choose values or
 parts on their behalf. Their electrical/performance choices must preserve the accepted behavior.
 
-| Remaining detail | Owning issue(s) | Required handoff |
-| --- | --- | --- |
-| CV/pot ranges, mappings, taper, endpoint/saturation behavior and calibration | [#6](https://github.com/tahoma/t3k-diy-euro/issues/6) | Per-control units/ranges, tolerances, fault envelope and measurable bandwidth |
-| ADC resources and source selection/normal contacts | [#5](https://github.com/tahoma/t3k-diy-euro/issues/5), [#15](https://github.com/tahoma/t3k-diy-euro/issues/15), [#24](https://github.com/tahoma/t3k-diy-euro/issues/24) | Budgeted circuit/pins and settling/smoothing without zero-voltage presence inference |
-| Audio levels, fixed dry calibration, jack normals, latency/headroom and power transients | [#6](https://github.com/tahoma/t3k-diy-euro/issues/6), [#17](https://github.com/tahoma/t3k-diy-euro/issues/17), [#39](https://github.com/tahoma/t3k-diy-euro/issues/39) | Protected carrier and measured normal/dry/processed routing |
-| Gate thresholds, bias of floating patched cables, pulse response, debounce and insertion transients | [#6](https://github.com/tahoma/t3k-diy-euro/issues/6), [#18](https://github.com/tahoma/t3k-diy-euro/issues/18), [#29](https://github.com/tahoma/t3k-diy-euro/issues/29) | Minimum supported high/low duration, latency, stable source priority and transition artifacts |
-| Preset capacity, identities/numbering, holes, storage/format compatibility and bank changes | [#7](https://github.com/tahoma/t3k-diy-euro/issues/7) | ADR 0008 fixes 61 stable slots; complete payload/compatibility and absent/corrupt/incompatible outcomes |
-| Selection quantization, hysteresis/dwell, smoothing and measurable request-rate limits | [#6](https://github.com/tahoma/t3k-diy-euro/issues/6), [#28](https://github.com/tahoma/t3k-diy-euro/issues/28) | Stable/reachable bins and documented response, without an audio-rate promise |
-| Transaction publication/cancellation/lifetime, retry policy and transition implementation | [#4](https://github.com/tahoma/t3k-diy-euro/issues/4), [#27](https://github.com/tahoma/t3k-diy-euro/issues/27) | Measured CPU/RAM and transition bounds; no stale publication or unbounded retries |
-| Display digits/technology, exact status patterns, simultaneous active/request/error presentation | [#8](https://github.com/tahoma/t3k-diy-euro/issues/8) | State-to-indication table preserving active versus pending/failed identities |
-| Noise-gate detector/envelope, DSP tails, and supported stereo profiles | [#4](https://github.com/tahoma/t3k-diy-euro/issues/4), [#23](https://github.com/tahoma/t3k-diy-euro/issues/23) | Documented routing/state and measured response for supported profiles |
-| Panel layout/legends, front USB/recovery and optional SD | [#20](https://github.com/tahoma/t3k-diy-euro/issues/20), [#21](https://github.com/tahoma/t3k-diy-euro/issues/21), [#9](https://github.com/tahoma/t3k-diy-euro/issues/9) | Unambiguous pot/CV and gate/bypass associations, accessible connectors and explicit SD decision |
+| Remaining detail                                                                                    | Owning issue(s)                                                                                                                                                         | Required handoff                                                                                        |
+| ---                                                                                                 | ---                                                                                                                                                                     | ---                                                                                                     |
+| CV/pot ranges, mappings, taper, endpoint/saturation behavior and calibration                        | [#6](https://github.com/tahoma/t3k-diy-euro/issues/6)                                                                                                                   | Per-control units/ranges, tolerances, fault envelope and measurable bandwidth                           |
+| ADC resources and source selection/normal contacts                                                  | [#5](https://github.com/tahoma/t3k-diy-euro/issues/5), [#15](https://github.com/tahoma/t3k-diy-euro/issues/15), [#24](https://github.com/tahoma/t3k-diy-euro/issues/24) | Budgeted circuit/pins and settling/smoothing without zero-voltage presence inference                    |
+| Audio levels, fixed dry calibration, jack normals, latency/headroom and power transients            | [#6](https://github.com/tahoma/t3k-diy-euro/issues/6), [#17](https://github.com/tahoma/t3k-diy-euro/issues/17), [#39](https://github.com/tahoma/t3k-diy-euro/issues/39) | Protected carrier and measured normal/dry/processed routing                                             |
+| Gate thresholds, bias of floating patched cables, pulse response, debounce and insertion transients | [#6](https://github.com/tahoma/t3k-diy-euro/issues/6), [#18](https://github.com/tahoma/t3k-diy-euro/issues/18), [#29](https://github.com/tahoma/t3k-diy-euro/issues/29) | Minimum supported high/low duration, latency, stable source priority and transition artifacts           |
+| Preset capacity, identities/numbering, holes, storage/format compatibility and bank changes         | [#7](https://github.com/tahoma/t3k-diy-euro/issues/7)                                                                                                                   | ADR 0008 fixes 61 stable slots; complete payload/compatibility and absent/corrupt/incompatible outcomes |
+| Selection quantization, hysteresis/dwell, smoothing and measurable request-rate limits              | [#6](https://github.com/tahoma/t3k-diy-euro/issues/6), [#28](https://github.com/tahoma/t3k-diy-euro/issues/28)                                                          | Stable/reachable bins and documented response, without an audio-rate promise                            |
+| Transaction publication/cancellation/lifetime, retry policy and transition implementation           | [#4](https://github.com/tahoma/t3k-diy-euro/issues/4), [#27](https://github.com/tahoma/t3k-diy-euro/issues/27)                                                          | Measured CPU/RAM and transition bounds; no stale publication or unbounded retries                       |
+| Display digits/technology, exact status patterns, simultaneous active/request/error presentation    | [#8](https://github.com/tahoma/t3k-diy-euro/issues/8)                                                                                                                   | State-to-indication table preserving active versus pending/failed identities                            |
+| Noise-gate detector/envelope, DSP tails, and supported stereo profiles                              | [#4](https://github.com/tahoma/t3k-diy-euro/issues/4), [#23](https://github.com/tahoma/t3k-diy-euro/issues/23)                                                          | Documented routing/state and measured response for supported profiles                                   |
+| Panel layout/legends, front USB/recovery and optional SD                                            | [#20](https://github.com/tahoma/t3k-diy-euro/issues/20), [#21](https://github.com/tahoma/t3k-diy-euro/issues/21), [#9](https://github.com/tahoma/t3k-diy-euro/issues/9) | Unambiguous pot/CV and gate/bypass associations, accessible connectors and explicit SD decision         |
 
 ## Evidence and alternatives
 
@@ -297,19 +297,19 @@ point, not validation of the new stereo behavior. No physical-device validation 
 
 These scenarios are review/implementation acceptance cases, not claims of completed hardware tests:
 
-| Scenario | Required result | Verification owner |
-| --- | --- | --- |
-| Patch valid 0 V CV, move pot, then unplug | CV owns the control at zero; unpatch resumes the actual pot with smoothing and no pickup | #15/#24/#28 |
-| Both audio inputs patched; then remove RIGHT | Independent L/R sources become L/L input normaling before separate DSP; neither processed output is copied | #17/#23 |
-| Gate high at startup, pulse, toggle moved while patched, then unplug | Resolve the held level; no latch; current toggle wins after removal; opposite channel unchanged | #18/#29 |
-| OUTPUT zero, first channel processing and second bypassed | First is silent with LED on; second remains dry with LED off | #23/#29 |
-| No valid startup preset | Both channels use normalled dry sources, ignoring OUTPUT; LEDs off; no false active preset | #27/#28/#30 |
-| A committed, B preparing, C supersedes B | Retain A's identity/recoverability; B never publishes; any necessary exclusive interval is bounded dry | #27/#28 |
-| C fails after exclusive preparation | Restore/resume A as needed; keep requested C failure distinguishable; LEDs follow the recovered route | #27/#30 |
-| Return to A while B prepares | Cancel B; avoid redundant reload while A is still ready, but permit necessary restoration after exclusive work | #27/#28 |
-| Hot bypassed RIGHT, quiet processing LEFT | RIGHT stays ungated and cannot hold LEFT's detector open | #23/#29 |
-| Both processing with opposite-polarity signals | Linked detection does not lose both channels through cancellation; a closed gate remains in processing membership with LEDs on | #23 |
-| Sustained rapid requests during handoff | Bounded request/retry work and documented handoff bound; new requests cannot cause indefinite dry output | #4/#27/#28 |
+| Scenario                                                             | Required result                                                                                                                | Verification owner |
+| ---                                                                  | ---                                                                                                                            | ---                |
+| Patch valid 0 V CV, move pot, then unplug                            | CV owns the control at zero; unpatch resumes the actual pot with smoothing and no pickup                                       | #15/#24/#28        |
+| Both audio inputs patched; then remove RIGHT                         | Independent L/R sources become L/L input normaling before separate DSP; neither processed output is copied                     | #17/#23            |
+| Gate high at startup, pulse, toggle moved while patched, then unplug | Resolve the held level; no latch; current toggle wins after removal; opposite channel unchanged                                | #18/#29            |
+| OUTPUT zero, first channel processing and second bypassed            | First is silent with LED on; second remains dry with LED off                                                                   | #23/#29            |
+| No valid startup preset                                              | Both channels use normalled dry sources, ignoring OUTPUT; LEDs off; no false active preset                                     | #27/#28/#30        |
+| A committed, B preparing, C supersedes B                             | Retain A's identity/recoverability; B never publishes; any necessary exclusive interval is bounded dry                         | #27/#28            |
+| C fails after exclusive preparation                                  | Restore/resume A as needed; keep requested C failure distinguishable; LEDs follow the recovered route                          | #27/#30            |
+| Return to A while B prepares                                         | Cancel B; avoid redundant reload while A is still ready, but permit necessary restoration after exclusive work                 | #27/#28            |
+| Hot bypassed RIGHT, quiet processing LEFT                            | RIGHT stays ungated and cannot hold LEFT's detector open                                                                       | #23/#29            |
+| Both processing with opposite-polarity signals                       | Linked detection does not lose both channels through cancellation; a closed gate remains in processing membership with LEDs on | #23                |
+| Sustained rapid requests during handoff                              | Bounded request/retry work and documented handoff bound; new requests cannot cause indefinite dry output                       | #4/#27/#28         |
 
 Update [requirements](../requirements.md),
 [interfaces](../interfaces.md), [architecture](../architecture.md), and affected issue acceptance

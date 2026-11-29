@@ -22,11 +22,11 @@ for this study. The left pad reaches up to y=17.10 mm, with its x range inside t
 right end of the 27 × 8 mm J1 reservation. The right pad is outside that range.
 The body reaches y=17.75 mm before adding tolerance.
 
-| Case | J1 center on panel (x, y), mm | J1 reservation below center | Projected gap to nearest pad |
-| --- | --- | --- | --- |
-| Existing trial | (20.17, 13.0) | To y=17.0 mm | 0.10 mm |
-| Narrow fitted connector at existing center | (20.17, 13.0) | To y≤16.10 mm at the switch pad | ≥1.00 mm nominal |
-| Full 8 mm reservation moved toward the rail | (20.17, 12.0) | To y=16.0 mm | 1.10 mm |
+| Case                                        | J1 center on panel (x, y), mm | J1 reservation below center     | Projected gap to nearest pad |
+| ---                                         | ---                           | ---                             | ---                          |
+| Existing trial                              | (20.17, 13.0)                 | To y=17.0 mm                    | 0.10 mm                      |
+| Narrow fitted connector at existing center  | (20.17, 13.0)                 | To y≤16.10 mm at the switch pad | ≥1.00 mm nominal             |
+| Full 8 mm reservation moved toward the rail | (20.17, 12.0)                 | To y=16.0 mm                    | 1.10 mm                      |
 
 Keep y=13.0 if the complete fitted J1 geometry, including the plug or mate, fits
 the narrower boundary at the pad. If it needs the full 8 mm reservation, use y=12.0
@@ -81,10 +81,10 @@ and a Ø7.6 × 2.9 mm recess at the skirt. The knob clears the Stereo panel edge
 The drawing qualifies retention tests with a narrower shaft tolerance than the
 encoder's full tolerance. Verify the fit and the grip at the proposed insertion.
 
-| Knob insertion from shaft tip | Rest skirt above shoulder | Skirt after 0.8 mm push | Nominal skirt clearance above bushing after press |
-| --- | ---: | ---: | ---: |
-| 9.9 mm, seated to socket depth | 5.1 mm | 4.3 mm | −0.7 mm without relying on the relief |
-| 8.0–8.5 mm, controlled mock-up insertion | 7.0–6.5 mm | 6.2–5.7 mm | 1.2–0.7 mm |
+| Knob insertion from shaft tip            | Rest skirt above shoulder | Skirt after 0.8 mm push | Nominal skirt clearance above bushing after press |
+| ---                                      |                      ---: |                    ---: |                                              ---: |
+| 9.9 mm, seated to socket depth           |                    5.1 mm |                  4.3 mm |             −0.7 mm without relying on the relief |
+| 8.0–8.5 mm, controlled mock-up insertion |                7.0–6.5 mm |              6.2–5.7 mm |                                        1.2–0.7 mm |
 
 At full insertion, the skirt-to-nut clearance after the trial push is nominally
 +0.2 mm with the FR-4 trial and +0.3 mm with 1.5 mm aluminum before tolerances. The recess

@@ -289,16 +289,16 @@ full PCB GLB, and textures before invoking the rendering recipes in
 [the hardware README](../hardware/README.md#reproducing-the-renders). Use `--out` for app sprites.
 The baseline Mac required Blender outside the filesystem sandbox for Metal initialization.
 
-| Change | Appropriate verification |
-| --- | --- |
-| Planning/docs | Readback, relative-link and issue/dependency consistency checks; no DSP rebuild or render by default. |
-| Pure control/format logic | Focused deterministic host/fixture tests, plus affected firmware/app consumers. |
-| Firmware/DSP or flags | Relevant host tests and clean firmware build(s); target timing/memory tests when behavior or budget changes. |
-| App/transport | TypeScript/Vite build, asset/base-path checks, fixture parity, and relevant browser/device flows. |
-| Schematic/PCB/pin map | ERC, physical DRC, schematic parity, reviewed exclusions, affected exports and interface cross-checks. |
-| Mechanical model/panel | Relevant CAD generation, dimension/clearance checks, changed PDF/STEP/GLB visual checks. |
-| Materials/scene/sprites | Targeted representative render(s), dimensions/alpha/assets checks; relevant sprite generation. |
-| Full rendering pipeline | Four documented native stills/postprocessing/hero composition, sprites, full 1,095-frame animation, encoding/probe/full-decode checks. |
+| Change                    | Appropriate verification                                                                                                               |
+| ---                       | ---                                                                                                                                    |
+| Planning/docs             | Readback, relative-link and issue/dependency consistency checks; no DSP rebuild or render by default.                                  |
+| Pure control/format logic | Focused deterministic host/fixture tests, plus affected firmware/app consumers.                                                        |
+| Firmware/DSP or flags     | Relevant host tests and clean firmware build(s); target timing/memory tests when behavior or budget changes.                           |
+| App/transport             | TypeScript/Vite build, asset/base-path checks, fixture parity, and relevant browser/device flows.                                      |
+| Schematic/PCB/pin map     | ERC, physical DRC, schematic parity, reviewed exclusions, affected exports and interface cross-checks.                                 |
+| Mechanical model/panel    | Relevant CAD generation, dimension/clearance checks, changed PDF/STEP/GLB visual checks.                                               |
+| Materials/scene/sprites   | Targeted representative render(s), dimensions/alpha/assets checks; relevant sprite generation.                                         |
+| Full rendering pipeline   | Four documented native stills/postprocessing/hero composition, sprites, full 1,095-frame animation, encoding/probe/full-decode checks. |
 
 Run the full animation only when needed for the issue or explicitly requested; it took about
 37 minutes in the initial baseline. Do not treat a low-resolution smoke render as a full-quality

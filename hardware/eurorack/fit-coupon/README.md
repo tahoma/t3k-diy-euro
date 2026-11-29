@@ -15,21 +15,21 @@ sheet](fit-coupon-drill-sheet.svg), [preview](fit-coupon-drill-sheet.png) and Ki
 use the front view. On the I/O
 coupon, the KiCad component side faces forward toward the faceplate.
 
-| Coupon | Faceplate | I/O coupon |
-| --- | --- | --- |
+| Coupon                | Faceplate                                                                                            | I/O coupon                                                                             |
+| ---                   | ---                                                                                                  | ---                                                                                    |
 | Stereo, 40.34 × 48 mm | [KiCad](stereo-faceplate.kicad_pcb) · [Gerber and drill ZIP](fabrication/stereo-faceplate-rev-a.zip) | [KiCad](stereo-io.kicad_pcb) · [Gerber and drill ZIP](fabrication/stereo-io-rev-a.zip) |
-| Mono, 30.18 × 120 mm | [KiCad](mono-faceplate.kicad_pcb) · [Gerber and drill ZIP](fabrication/mono-faceplate-rev-a.zip) | [KiCad](mono-io.kicad_pcb) · [Gerber and drill ZIP](fabrication/mono-io-rev-a.zip) |
+| Mono, 30.18 × 120 mm  | [KiCad](mono-faceplate.kicad_pcb) · [Gerber and drill ZIP](fabrication/mono-faceplate-rev-a.zip)     | [KiCad](mono-io.kicad_pcb) · [Gerber and drill ZIP](fabrication/mono-io-rev-a.zip)     |
 
 The Stereo set is the shorter first build. It reproduces the adjacent PRESET CV jack,
 and the Mono set reproduces the closer LOW pot and the lower PRESET CV location. Both
 sets preserve the design's right edge, 7.0 mm from the PRESET center. Use the Z dimensions
 from either build with the [stack-up worksheet](../../../docs/eurorack/front-panel-z-stackup.md).
 
-| Control | Stereo X, Y | Mono X, Y |
-| --- | ---: | ---: |
-| PRESET encoder | 33.34, 25.00 | 23.18, 25.90 |
-| Alpha pot | OUTPUT at 33.34, 43.00 | LOW at 23.18, 40.20 |
-| PRESET CV jack | 20.17, 25.90 | 15.09, 117.10 |
+| Control        |            Stereo X, Y |           Mono X, Y |
+| ---            |                   ---: |                ---: |
+| PRESET encoder |           33.34, 25.00 |        23.18, 25.90 |
+| Alpha pot      | OUTPUT at 33.34, 43.00 | LOW at 23.18, 40.20 |
+| PRESET CV jack |           20.17, 25.90 |       15.09, 117.10 |
 
 Coordinates are in mm from the product panel's upper left. The Mono coupon retains
 the earlier LOW center, 0.36 mm closer to PRESET than the current Mono sketch.
@@ -52,13 +52,13 @@ any locating feature before cutting the spacer or adding locating holes to the f
 
 ## Parts per coupon
 
-| Quantity | Part |
-| ---: | --- |
-| 1 | Same Sky `ACZ11BR2E-20FD1-20CZ-0546`, M7 nut and washer, and a 6 mm D-shaft knob. The Same Sky `SPK-023A` is the PRESET sample. [Encoder](https://www.digikey.com/en/products/detail/same-sky-formerly-cui-devices/ACZ11BR2E-20FD1-20CZ-0546/2158491) · [Knob](https://www.digikey.com/en/products/detail/same-sky-formerly-cui-devices/SPK-023A/26004449) |
-| 1 | Alpha `RD901F-40-15F-B10K`, its nut and washer, and a representative 6 mm D-shaft knob. [Pot](https://www.taydaelectronics.com/10k-ohm-linear-taper-potentiometer-d-shaft-pcb-9mm.html) |
-| 1 | Qingpu `WQP-WQP518MA` switched TS jack and separate `W-QP-NUT-H` hex nut. [Jack](https://www.taydaelectronics.com/wqp-wqp518ma-3-5mm-mono-phone-jack-without-nut.html) · [Nut](https://www.taydaelectronics.com/hex-nut-for-3-5mm-phone-jack.html) |
-| 1 | Flat 2.5 mm PRESET spacer. The drill sheet shows a 12 × 14 mm starting blank, Ø7.5 mm bushing hole and optional tab relief. Register and secure the spacer against the back of the faceplate for repeated torque tests. Account for any added fixing thickness. |
-| 4 Stereo / 5 Mono | M3 female–female standoffs, nominal 10 mm face-to-face, and two M3 screws per standoff. The coupon's Ø3.2 mm holes suit short M3 screws. Verify head diameter and usable thread depth with the hardware. |
+|          Quantity | Part                                                                                                                                                                                                                                                                                                                                                       |
+|              ---: | ---                                                                                                                                                                                                                                                                                                                                                        |
+|                 1 | Same Sky `ACZ11BR2E-20FD1-20CZ-0546`, M7 nut and washer, and a 6 mm D-shaft knob. The Same Sky `SPK-023A` is the PRESET sample. [Encoder](https://www.digikey.com/en/products/detail/same-sky-formerly-cui-devices/ACZ11BR2E-20FD1-20CZ-0546/2158491) · [Knob](https://www.digikey.com/en/products/detail/same-sky-formerly-cui-devices/SPK-023A/26004449) |
+|                 1 | Alpha `RD901F-40-15F-B10K`, its nut and washer, and a representative 6 mm D-shaft knob. [Pot](https://www.taydaelectronics.com/10k-ohm-linear-taper-potentiometer-d-shaft-pcb-9mm.html)                                                                                                                                                                    |
+|                 1 | Qingpu `WQP-WQP518MA` switched TS jack and separate `W-QP-NUT-H` hex nut. [Jack](https://www.taydaelectronics.com/wqp-wqp518ma-3-5mm-mono-phone-jack-without-nut.html) · [Nut](https://www.taydaelectronics.com/hex-nut-for-3-5mm-phone-jack.html)                                                                                                         |
+|                 1 | Flat 2.5 mm PRESET spacer. The drill sheet shows a 12 × 14 mm starting blank, Ø7.5 mm bushing hole and optional tab relief. Register and secure the spacer against the back of the faceplate for repeated torque tests. Account for any added fixing thickness.                                                                                            |
+| 4 Stereo / 5 Mono | M3 female–female standoffs, nominal 10 mm face-to-face, and two M3 screws per standoff. The coupon's Ø3.2 mm holes suit short M3 screws. Verify head diameter and usable thread depth with the hardware.                                                                                                                                                   |
 
 The encoder and jack bodies have 1.0 mm nominal clearance to the I/O PCB on this
 stack. The encoder's signal pins should reach 1.4 mm and the jack leads 0.9 mm past

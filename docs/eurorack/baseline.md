@@ -8,30 +8,30 @@ No tracked files changed during verification. All submodules remained at their r
 
 ## Sources and environment
 
-| Component | Verified revision or tool |
-| --- | --- |
-| `libDaisy` | `08087203debc646d3710ec8caa35bac6cf20ab5e` (`v9.0.0`) |
-| `embedded` | `b84b60c652cb386ea341be50b8c665ae8a489cff` (`v2.0.0`) |
-| `daisyConvol` | `1d82ae752bf2a9a1b01fc5b4280a93559a65b414` (`v0.1.0`) |
-| ARM toolchain | Arm GNU GCC/G++ `15.3.1`, with newlib and C++ libraries |
-| Host DSP tests | Homebrew GCC/G++ `15.3.0` |
+| Component          | Verified revision or tool                                         |
+| ---                | ---                                                               |
+| `libDaisy`         | `08087203debc646d3710ec8caa35bac6cf20ab5e` (`v9.0.0`)             |
+| `embedded`         | `b84b60c652cb386ea341be50b8c665ae8a489cff` (`v2.0.0`)             |
+| `daisyConvol`      | `1d82ae752bf2a9a1b01fc5b4280a93559a65b414` (`v0.1.0`)             |
+| ARM toolchain      | Arm GNU GCC/G++ `15.3.1`, with newlib and C++ libraries           |
+| Host DSP tests     | Homebrew GCC/G++ `15.3.0`                                         |
 | Python environment | Python `3.12.16`; pyserial, PyUSB, NumPy, SciPy, CadQuery, Pillow |
-| Companion app | Node `26.13.1`, npm `11.20.0`; repository CI uses Node 22 |
-| Hardware tools | KiCad `10.0.8`, Blender `5.2.5 LTS`, FFmpeg `9.1` |
+| Companion app      | Node `26.13.1`, npm `11.20.0`; repository CI uses Node 22         |
+| Hardware tools     | KiCad `10.0.8`, Blender `5.2.5 LTS`, FFmpeg `9.1`                 |
 
 ## Completed checks
 
-| Area | Result |
-| --- | --- |
-| Firmware | Clean-separated release and `LOGGING=1` builds passed. ARM ELF/BIN/HEX metadata, reset vectors, HEX checksums, and HEX-to-BIN agreement verified. Binaries were 147,036 and 152,300 bytes. Default build output was restored to release. |
-| Embedded NAM | Ten host configurations, 20 golden selftests, and 100 block comparisons passed; maximum reported absolute error was `4.17e-7`. |
-| Convolution | All four reference/CMSIS host CTest suites passed with GCC. |
-| Companion app | `npm ci`, firmware staging, and TypeScript/Vite production build passed. All 16 production files served byte-identically; WASM signature, firmware manifest hashes, and development-module HTTP responses checked. |
-| Preset tools | CLI imports/help, PyUSB backend loading, stereo 44.1 kHz IR conversion to finite normalized 4,096-tap 48 kHz mono float32, preset-bank construction/inspection, metadata IDs, bounds/alignment, and Python/TypeScript bank byte agreement passed. |
-| Native NAM tools | All four tools built against the compatible dependency pair below. Native tests plus eight example conversions, eight JSON loads, eight binary loads, and WAV rendering passed: 26 tool runs, zero failures. |
-| KiCad/CAD | Gerbers, drills/maps, schematic PDF, BOM, PCB GLB, enclosure GLB, drill templates, textures, and both component STEP generators passed. Generated STEP files imported as valid solids. |
-| Image assets | Four full 1,600×1,200/96-sample stills, JPEG postprocessing, hero/card composition, and all app sprites completed. All three committed Blender scenes loaded with packed image assets. |
-| Animation | All 1,095 native 1,920×1,080/64-sample frames passed integrity checks. Native 1080p and derived 720p videos each contain 1,095 frames at 30 fps for 36.5 seconds and fully decoded without errors. Native rendering took 37 minutes 20 seconds. |
+| Area             | Result                                                                                                                                                                                                                                            |
+| ---              | ---                                                                                                                                                                                                                                               |
+| Firmware         | Clean-separated release and `LOGGING=1` builds passed. ARM ELF/BIN/HEX metadata, reset vectors, HEX checksums, and HEX-to-BIN agreement verified. Binaries were 147,036 and 152,300 bytes. Default build output was restored to release.          |
+| Embedded NAM     | Ten host configurations, 20 golden selftests, and 100 block comparisons passed; maximum reported absolute error was `4.17e-7`.                                                                                                                    |
+| Convolution      | All four reference/CMSIS host CTest suites passed with GCC.                                                                                                                                                                                       |
+| Companion app    | `npm ci`, firmware staging, and TypeScript/Vite production build passed. All 16 production files served byte-identically; WASM signature, firmware manifest hashes, and development-module HTTP responses checked.                                |
+| Preset tools     | CLI imports/help, PyUSB backend loading, stereo 44.1 kHz IR conversion to finite normalized 4,096-tap 48 kHz mono float32, preset-bank construction/inspection, metadata IDs, bounds/alignment, and Python/TypeScript bank byte agreement passed. |
+| Native NAM tools | All four tools built against the compatible dependency pair below. Native tests plus eight example conversions, eight JSON loads, eight binary loads, and WAV rendering passed: 26 tool runs, zero failures.                                      |
+| KiCad/CAD        | Gerbers, drills/maps, schematic PDF, BOM, PCB GLB, enclosure GLB, drill templates, textures, and both component STEP generators passed. Generated STEP files imported as valid solids.                                                            |
+| Image assets     | Four full 1,600×1,200/96-sample stills, JPEG postprocessing, hero/card composition, and all app sprites completed. All three committed Blender scenes loaded with packed image assets.                                                            |
+| Animation        | All 1,095 native 1,920×1,080/64-sample frames passed integrity checks. Native 1080p and derived 720p videos each contain 1,095 frames at 30 fps for 36.5 seconds and fully decoded without errors. Native rendering took 37 minutes 20 seconds.   |
 
 ## Existing findings
 

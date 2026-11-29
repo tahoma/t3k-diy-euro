@@ -3,16 +3,16 @@
 These assets reuse the original pedal's artwork and typeface. They contain ordinary outlined panel
 artwork, with no external font, font binary, image or browser-font dependency at viewing time.
 
-| File | Purpose |
-| --- | --- |
-| [arial-narrow-labels.json](arial-narrow-labels.json) | Complete-label outlines for the two active panel studies. Each label has its source outline plus a tracked print path and width in font units. |
-| [label-texts.json](label-texts.json) | Readable list of the active component/placement labels, annotations, variant labels and display dashes represented in the outline asset. |
-| [t3k-pedal-wordmark.svg](t3k-pedal-wordmark.svg) | Exact original face wordmark, normalized to a horizontal viewBox, with white faces and transparent cutouts. |
-| [t3k-panel-wordmark.svg](t3k-panel-wordmark.svg) | T3K Mono wordmark at 16.5 mm, with printable K tips and a compact 3/K gap. |
-| [st3k-panel-wordmark.svg](st3k-panel-wordmark.svg) | ST3K Stereo wordmark at 20.45 mm, with the S joined to the T at its upper terminal. |
-| [t3k-panel-outlined-study.svg](t3k-panel-outlined-study.svg) | Earlier 16.5 mm outlined study with the restored under-T relief. |
-| [t3k-wordmark-comparison.svg](t3k-wordmark-comparison.svg) | Same-scale comparison of the original, outlined study, and both solid wordmarks. |
-| [generate_assets.py](generate_assets.py) | Reproducible authoring helper; reads the installed source font and tracked pedal artwork without changing them. |
+| File                                                         | Purpose                                                                                                                                        |
+| ---                                                          | ---                                                                                                                                            |
+| [arial-narrow-labels.json](arial-narrow-labels.json)         | Complete-label outlines for the two active panel studies. Each label has its source outline plus a tracked print path and width in font units. |
+| [label-texts.json](label-texts.json)                         | Readable list of the active component/placement labels, annotations, variant labels and display dashes represented in the outline asset.       |
+| [t3k-pedal-wordmark.svg](t3k-pedal-wordmark.svg)             | Exact original face wordmark, normalized to a horizontal viewBox, with white faces and transparent cutouts.                                    |
+| [t3k-panel-wordmark.svg](t3k-panel-wordmark.svg)             | T3K Mono wordmark at 16.5 mm, with printable K tips and a compact 3/K gap.                                                                     |
+| [st3k-panel-wordmark.svg](st3k-panel-wordmark.svg)           | ST3K Stereo wordmark at 20.45 mm, with the S joined to the T at its upper terminal.                                                            |
+| [t3k-panel-outlined-study.svg](t3k-panel-outlined-study.svg) | Earlier 16.5 mm outlined study with the restored under-T relief.                                                                               |
+| [t3k-wordmark-comparison.svg](t3k-wordmark-comparison.svg)   | Same-scale comparison of the original, outlined study, and both solid wordmarks.                                                               |
+| [generate_assets.py](generate_assets.py)                     | Reproducible authoring helper; reads the installed source font and tracked pedal artwork without changing them.                                |
 
 ## Original font evidence
 

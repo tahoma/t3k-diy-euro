@@ -170,6 +170,9 @@
 - Keep the shared overview in `README.md`, inherited pedal documentation in `README-pedal.md`,
   and Eurorack entry documentation in `README-eurorack.md`. During upstream syncs, apply upstream
   `README.md` changes to the pedal README while preserving the fork's shared/variant navigation.
+- In Markdown documentation, use spaces to align the leading, interior, and trailing pipe
+  separators across each table's header, delimiter, and data rows. Preserve cell content and
+  delimiter alignment markers. Apply the same padding in any generator that emits Markdown tables.
 - Preserve upstream intake points with immutable annotated tags named
   `upstream/main/YYYY-MM-DD-<short-upstream-sha>`. After each successful integration of a new
   `upstream/main` revision, tag that exact upstream source commit, record the full source SHA and
