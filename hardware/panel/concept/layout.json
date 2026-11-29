@@ -804,43 +804,43 @@
         {
           "id": "pot_drive",
           "x_mm": 7,
-          "y_mm": 34,
-          "label_y_mm": 27,
+          "y_mm": 23.5,
+          "label_y_mm": 17.3,
           "label_size_mm": 1.45
         },
         {
           "id": "pot_level",
           "x_mm": 33.34,
-          "y_mm": 34,
-          "label_y_mm": 27,
+          "y_mm": 23.5,
+          "label_y_mm": 17.3,
           "label_size_mm": 1.45
         },
         {
           "id": "pot_noise_gate",
           "x_mm": 20.17,
-          "y_mm": 34,
-          "label_y_mm": 27,
+          "y_mm": 23.5,
+          "label_y_mm": 17.3,
           "label_size_mm": 1.45
         },
         {
           "id": "pot_bass",
           "x_mm": 7,
-          "y_mm": 49,
-          "label_y_mm": 42,
+          "y_mm": 43.1,
+          "label_y_mm": 36.1,
           "label_size_mm": 1.45
         },
         {
           "id": "pot_mid",
           "x_mm": 20.17,
-          "y_mm": 49,
-          "label_y_mm": 42,
+          "y_mm": 43.1,
+          "label_y_mm": 36.1,
           "label_size_mm": 1.45
         },
         {
           "id": "pot_treble",
           "x_mm": 33.34,
-          "y_mm": 49,
-          "label_y_mm": 42,
+          "y_mm": 43.1,
+          "label_y_mm": 36.1,
           "label_size_mm": 1.45
         },
         {
@@ -996,6 +996,7 @@
       "jack_row_pitch_mm": 12,
       "notes": [
         "Upper-right name; display label above screen.",
+        "Knob rows 23.5 / 43.1; PRESET stays 62.7.",
         "Top row: INPUT / GATE / OUTPUT.",
         "EQ row: LOW / MID / HIGH.",
         "PRESET uses a push encoder.",
