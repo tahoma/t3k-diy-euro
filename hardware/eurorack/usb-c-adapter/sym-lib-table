@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "T3K_USB_Adapter") (type "KiCad") (uri "${KIPRJMOD}/t3k-usb-adapter.kicad_sym") (options "") (descr "T3K USB prototype connectors"))
+)

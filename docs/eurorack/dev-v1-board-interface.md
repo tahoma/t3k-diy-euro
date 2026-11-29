@@ -19,9 +19,21 @@ Connector contacts, board envelopes and power distribution here are proposed.
 | ---                    | ---                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | Shared processing      | Seed3 socketing, core decoupling and VIN service access, codec and ADC connections, the reference-side ID pull-up, and Seed-side receiver bias or protection. Hosts the DNP MIDI RX logic header and BOOT/RESET service access. The Seed3 onboard USB-C remains the USB device port.                                                                                                                                                                        |
 | All three I/O boards   | Own external-facing circuits. Put audio jack normaling, attenuation/protection and output gain/drivers here, along with parameter pot/CV selection and conditioning, PRESET CV conditioning and insertion sensing, bypass gate conditioning/normaling, encoder, display, FX LED drivers, and the ID coding resistor. Put rail entry, protection and local I/O rail generation here. Export conditioned audio/control and regulated core power across J1/J2. |
-| Dev v1 I/O (ID 0x0)    | Use accessible, current-limited bench power entry, test points, and labeled access to both codec channels, CV/pot replacement, PRESET insertion, bypass and display/encoder signals. Provide isolation or depopulation options so stages can be brought up one at a time. Mount beside the processor, with cable egress and scope access. Profile capabilities are unqualified.                                                                             |
+| Dev v1 I/O (ID 0x0)    | Use the Stereo control inventory as the bench superset. Provide accessible current-limited power, probes and default-open group links for stereo audio, six parameter pot/CV pairs, SEL encoder, SEL.CV and presence, both BYP and FX paths, and the display. Mount beside the processor with cable and scope access. Profile support remains unqualified.                                                                                                  |
 | Mono v1 I/O (ID 0x1)   | Fit the 6 HP mono controls and one set of audio, bypass and FX circuits. Give the unused right codec input a quiet, codec-compatible state. Leave its output unloaded and right FX output open, and keep unused right bypass/sense inputs at reviewed defaults. Keep the right contacts assigned to the right path for interchangeability.                                                                                                                  |
 | Stereo v1 I/O (ID 0x2) | Fit the 8 HP stereo controls with two audio paths, bypass gate/toggle pairs and FX indicators. Implement LEFT/MONO normaling when RIGHT is unpatched. The six parameter settings and PRESET selection are shared.                                                                                                                                                                                                                                           |
+
+The [Dev v1 control-section plan](dev-v1-control-sections.md) lists the full bench inventory,
+current draft coverage, inter-board signals and isolated test sequence.
+The [fixed product schematics](product-io-draft.md) carry over the captured
+audio, bypass and ID stages. The [bench serial receiver](dev-v1-midi-select-bus.md)
+uses the processor-local expansion header.
+Use the [16-position Dev selector](dev-v1-audio-and-id.md#panel-id-shunt)
+to exercise the three assigned identities and all reserved bands.
+Test the [passive PROG coupler and stock cable](usb-c-adapter.md#passive-female-to-female-option)
+in the marked orientation on Dev v1. The fixture supplies mechanical support.
+Product cable selection separately requires either front plug orientation
+and a preterminated cable. [Kit options](usb-c-adapter.md#kit-assembly)
 
 For the final Mono and Stereo assemblies, prefer parts soldered directly to a PCB and
 through-hole controls suited to hand assembly. Use panel hardware and standoffs to transfer
@@ -60,9 +72,9 @@ over its bench harness before selecting the product parts and pull-ups.
   Verify return drop, ADC loading and settling against [the permanent ID bands](frontend-identification.md).
   Repeated return contacts are the respective AGND/DGND nets. Their connection, current paths and
   any shielding are layout/power decisions, including when both boards and USB are attached.
-- Use a separate short shielded extender from the panel USB-C inlet straight to the Seed3 USB-C
-  port. The [PCB-mounted inlet option](front-panel-z-stackup.md#pcb-mounted-usb-c-inlet-option)
-  uses a short dedicated harness as the first trial. J1 still has no assigned USB contacts.
+- Route PROG independently of J1/J2 to the Seed3 USB-C port. The
+  [Dev v1 coupler](usb-c-adapter.md#passive-female-to-female-option) uses a short
+  stock cable for the bench trial. Product cable selection is open.
   [#21](https://github.com/tahoma/t3k-diy-euro/issues/21) verifies orientation, CC/data,
   VBUS/backfeed, shielding and routine updates. Keep rear access to BOOT/RESET for forced recovery.
   [#80](https://github.com/tahoma/t3k-diy-euro/issues/80) can qualify the received Seed3 standalone
@@ -176,8 +188,12 @@ with the DVM or scope.
 KiCad 10.0.8 ERC passes on both sheets. The exported power netlists confirm
 the J1 mapping, source and isolation jumper pins, diode directions, and
 the Berg probe nets. Physical backfeed and load tests are pending under #14.
-J1 signal pins and unused socket pins use explicit placeholders in these
-power drafts. Replace those markers when their circuits are captured.
+The remaining unassigned J1/J2 and Seed socket connections use explicit
+placeholders. Replace those markers as the remaining circuits are captured.
+
+Dev v1 has a [left-audio bench selector](left-audio-path.md#optional-dev-v1-analog-bypass)
+for comparing the Seed3 path with buffered analog dry. The shared J1/J2
+interface and production bypass command remain as specified below.
 
 ## Draft numbered pinout
 

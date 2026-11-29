@@ -301,6 +301,103 @@ solder projections, the J1/J2 mated bodies and pin mapping, the board-edge coppe
 standoff clearances, and the Seed3 and rail envelopes. Keep these as explicit #20/#21/#35
 fit checks before freezing the layout.
 
+## UT2D-UT4D clip and cable route
+
+The [ADT-Link UT2D-UT4D](https://www.adtlink.cn/en/product/UTT2-MF-13P.html)
+is a preterminated assembly with a low-profile right-angle Seed3 plug. The
+clip attaches directly to the front I/O PCB in both panels. The fixed 4.00 ×
+9.55 mm PROG openings remain at (25.34, 12.25) mm on 6 HP Mono and (35.50,
+12.25) mm on 8 HP Stereo, measured from the upper left of the panel. Use the
+broader I/O edge relief. The Seed3 plug must exit forward to stay within the
+39.8 mm depth target. [PROG wiring and sample checks](usb-c-adapter.md#kit-assembly)
+
+The model uses the May 7, 2026 vendor STEP for the connectors and transition
+positions. The assembly contains a separate open surface for the Seed-end
+heat-shrink. The gap between the modeled sleeves is about 24.91 mm in that
+drawing. Use the supplier's definition of ordered length as the
+exposed ribbon span for the stock lengths under comparison. Model 1.40 mm
+ribbon thickness from the product description and 8.62 mm width from the
+STEP. Use a 6 mm centerline radius as a comparison target. Verify actual free
+length, rigid transitions and permitted bending
+and twist on a sample. [Model archive and wire-length definition](https://www.adtlink.cn/en/product/UTT2-MF-13P.html)
+
+The removable clip base and keeper capture the front sleeve around its two
+axial stops. Use two 2.20 mm mechanical holes in the I/O board, at X = PROG +
+1.67 mm and Y = PROG + 8.80 mm and +12.90 mm. The keeper shares the upper M2
+screw with the base. The rear throat lets the ribbon leave the clip without
+pinching it. The I/O-board standoffs carry plug forces to the panel. The cable
+arrives terminated and passes USB signals without a carrier PCB or any
+connections on J1/J2. [Editable clip study](../../hardware/eurorack/usb_adt_13p_clip_study.py)
+
+![Direct-to-I/O clip with its keeper and mounting screws](figures/usb-adt-13p-clip.svg)
+
+The clip geometry stops the supplier sleeve in both insertion and extraction
+directions. Nominal clearance between the seated sleeve and clip is 0.064 mm
+on both variants. Before fixing the clip dimensions, use a coupon to verify
+that the sleeve fits and bears those loads without moving or loading the
+ribbon joints. Measure actual stock length and bend, check the grip on the
+Seed plug with the boards assembled, then exercise both front plug
+orientations under [#21](https://github.com/tahoma/t3k-diy-euro/issues/21).
+
+The full sleeves put the seated exit-to-exit distances at 29.46 mm on Mono
+and 32.02 mm on Stereo. A path that ignores all obstructions and twist still
+needs at least 38.04 mm on Mono and 40.45 mm on Stereo at R6 to match both exit
+directions. Even at the much tighter R2.4 used in the modeled 50 mm return,
+the necessary length on Mono is at least 32.89 mm. The 30 mm length falls
+short. The lower bound comes from the loss of forward progress while the
+cable turns away from its entry and exit tangents.
+
+The straight Seed-end heat-shrink runs forward from Z 34.35 mm to 19.35 mm.
+It crosses the existing processor PCB at Z 23.20–24.80 mm on both panels,
+regardless of cable length. The trial adds one **10.40 × 12.50 mm** slot with
+0.80 mm corner radii between the Seed socket rows. It spans X = Seed USB center
+±5.20 mm and Y = 27.60–40.10 mm on the panel. The slot carries the sleeve and
+the ribbon's return. The exact sleeve surface clears the processor at 0, 2.5
+and 5 mm of Seed plug withdrawal. Include routing, socket, and structural
+checks before adding this cutout to the processor design.
+
+The 100 mm trial used a rear loop to take up the extra ribbon. It stayed
+within 39.8 mm when seated, but touched the clip in the Mono trial and crossed
+itself on Stereo. The longer cable needs a different slack path and its own
+service check.
+
+![50 mm route on both panels showing Seed plug withdrawal](figures/usb-adt-13p-route.png)
+
+**The 50 mm route is the shortest stock length that clears in this CAD study.**
+The combined model passes the seated, 2.5 mm and 5 mm withdrawal checks on
+both panels. Across the sampled motion, the cable and clip stay within
+**38.49 mm** of the faceplate, leaving **1.31 mm** to the depth limit. The
+nearest modeled clearance to a provisional solder-side terminal envelope is
+0.15 mm on both panels. The board placement and PCB routing still need review.
+
+The ribbon passes through the clip axially, turns in behind the
+processor, and passes forward through the shared slot. A 2.40 mm centerline
+return bend brings the ribbon back to the sleeve below the board. This is the
+tightest bend in either variant. The routed span's sampled twist rate peaks at
+about 22 degrees per mm. The 5 mm withdrawal trial leaves 0.45 mm
+axial disengagement beyond the assumed 4.55 mm mating depth. The sample must
+show that the bend and twist are repeatable and that the plug can be gripped
+without loading the sleeve or the ribbon. The manufacturer provides no numeric
+bend or twist limit. [ADT-Link product notes](https://www.adtlink.cn/en/product/UTT2-MF-13P.html)
+
+[Route model](../../hardware/eurorack/usb_adt_13p_route_study.py) ·
+[50 mm cable path data](../../hardware/eurorack/usb_adt_13p_route_study.json) ·
+[100 mm trial data](../../hardware/eurorack/usb_adt_13p_100mm_trial.json) ·
+[Vector route drawing](figures/usb-adt-13p-route.svg)
+
+Run the two studies from the repository root using CadQuery, NumPy and SciPy.
+Both import the May 7, 2026 ADT STEP from the manufacturer's archive. The
+clip study exports the individual clip parts and the route study can export
+the two assemblies in the seated and withdrawn positions.
+
+```sh
+adt_step='/path/to/UT2D-UT4D 20260507.step'
+python3 hardware/eurorack/usb_adt_13p_clip_study.py /tmp/t3k-adt-clip \
+  --cable-step "$adt_step" --seed-step hardware/pcb/3d-models/ES_Daisy_Seed3_Rev5.step --assembly
+python3 hardware/eurorack/usb_adt_13p_route_study.py /tmp/t3k-adt-route \
+  --adt-step "$adt_step" --step
+```
+
 ## Full USB-C route and retainer
 
 ![USB-C route and service on both panels, with the inlet retainer load path](figures/usb-seed-route.svg)
@@ -605,7 +702,8 @@ from the repository root and point the last flag at the installed KiCad model.
 
 [Editable CadQuery study](../../hardware/eurorack/usb_gct_direct_harness_study.py) ·
 [Hirose DF13 header](https://www.hirose.com/en/product/p/CL0536-0156-0-25) ·
-[Matching cable housing](https://www.hirose.com/product/p/CL0536-0006-8-00)
+[Matching cable housing](https://www.hirose.com/product/p/CL0536-0006-8-00) ·
+[Shared USB-C adapter layout and checks](usb-c-adapter.md#routed-prototype-evidence)
 
 Build the next GCT fit prototype with the dedicated harness plugged directly
 into the shared 0.80 mm carrier. Fit the 7-position side-entry through-hole
@@ -707,7 +805,11 @@ for each variant, with the tool approach, released plug and side-travel volumes.
 #### Mechanical-only support and a rear USB-C receptacle
 
 The direct-harness trial above makes the I/O attachment mechanical only.
-The two-receptacle package below was screened separately as an alternative.
+The earlier two-receptacle package below was screened with a straight rear plug.
+The [Dev v1 coupler](usb-c-adapter.md#passive-female-to-female-option) uses a
+sideways rear receptacle and a stock low-profile cable. See the
+[preterminated kit option](usb-c-adapter.md#kit-assembly) for normal front
+plug reversibility and plug-in assembly.
 
 For a second inline GCT receptacle, the compact arrangement at a rear mouth
 depth of 18.84 mm puts the rear housing through the I/O PCB and the plug boot
@@ -725,8 +827,8 @@ wire. Simple CC1-to-CC1 and CC2-to-CC2 wiring works only when the two carrier
 plugs select the same path. With the internal plug fixed, one external
 orientation can lose host attach and VBUS. Shorting the CC pins can interfere
 with VCONN. A powered USB 2.0 hub with independent upstream and downstream
-Type-C attach and VBUS control can support a standard rear cable. For a
-passive prototype, carry both CC paths in the dedicated Seed harness.
+Type-C attach and VBUS control can support a standard rear cable. A dedicated
+Seed harness can present both CC paths without an intervening C-to-C cable.
 See [USB Type-C Release 2.5, §§2.2–2.3.1](https://usb.org/document-library/usb-type-cr-cable-and-connector-specification-release-25)
 and the [USB-IF keyed desktop front-panel cable, §3.2.1](https://www.usb.org/sites/default/files/USB3p1_Front_Panel_CabCon_Implment_Doc_Rev1p1.pdf#page=20).
 
