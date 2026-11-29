@@ -14,10 +14,11 @@ seating heights and hardware clearance for all front components.
 ![Current T3K Mono and ST3K Stereo front panels](../../hardware/panel/concept/current-layouts.png)
 
 The solid **T3K** and **ST3K** wordmarks sit at the upper right of their panels.
-The PRESET display and vertical USB-C sit side by side, with USB-C near the right edge.
-The next row centers SELECT on Mono and the SELECT.CV / SELECT pair on Stereo.
-Mono SELECT.CV stays in the lower jack bank. Component legends sit below their
-hardware. The display and USB-C legends share a y=19.15 mm baseline, and the upper
+The `PRESET` display and vertical USB-C port sit side by side. The port is labeled `PROG`
+and sits near the right edge.
+The next row centers SEL on Mono and the SEL.CV / SEL pair on Stereo.
+Mono SEL.CV stays in the lower jack bank. Component legends sit below their
+hardware. The `PRESET` and `PROG` legends share a y=19.15 mm baseline, and the upper
 selector legends share a y=35.32 mm baseline.
 
 Use the [front-panel printing requirements](panel-print-requirements.md) to check finished
@@ -25,29 +26,29 @@ ink geometry before exporting the artwork for fabrication.
 
 ## Panel labels and control positions
 
-Use **IN, GATE, OUT / LOW, MID, HIGH** in the pedal's control order. `GATE` and `GATE.CV` control
+Use **GAIN, THRESH, VOL / LOW, MID, HIGH** in the pedal's control order. `THRESH` and `THRESH.CV` control
 the noise-gate threshold.
 
-| Active variant | Parameter arrangement                                   | Preset section                                                                     |
-| ---            | ---                                                     | ---                                                                                |
-| 6 HP mono      | IN/GATE/OUT down the left, LOW/MID/HIGH down the right. | PRESET display and USB-C above centered SELECT. SELECT.CV stays in the lower bank. |
-| 8 HP stereo    | IN/GATE/OUT above LOW/MID/HIGH.                         | PRESET display and USB-C above the centered SELECT.CV / SELECT pair.               |
+| Active variant | Parameter arrangement                                       | Preset section                                                                     |
+| ---            | ---                                                         | ---                                                                                |
+| 6 HP mono      | GAIN/THRESH/VOL down the left, LOW/MID/HIGH down the right. | PRESET display and PROG above centered SEL. SEL.CV stays in the lower bank.        |
+| 8 HP stereo    | GAIN/THRESH/VOL above LOW/MID/HIGH.                         | PRESET display and PROG above the centered SEL.CV / SEL pair.                      |
 
-Both parameter-CV banks read `IN.CV`, `GATE.CV`, `OUT.CV`, then `LOW.CV`, `MID.CV`, `HIGH.CV`.
+Both parameter-CV banks read `GAIN.CV`, `THRESH.CV`, `VOL.CV`, then `LOW.CV`, `MID.CV`, `HIGH.CV`.
 The current bypass study labels the Mono switch-and-gate pair `BYP` and the Stereo pairs
-`BYP.L` and `BYP.R`. Octagonal outlines identify the gate jacks. Square outlines mark the audio jacks, whose
-labels begin with `A` for audio. Mono reads `AIN`, `SELECT.CV`, `AOUT` across its bottom row.
-Stereo reads `AIN.L`, `AIN.R`, `AOUT.L`, `AOUT.R`. `AIN.L` feeds both processing channels
-when `AIN.R` is unpatched.
+`BYP.L` and `BYP.R`. Octagonal outlines identify the gate jacks. Square outlines identify audio jacks.
+Mono reads `IN`, `SEL.CV`, `OUT` across its bottom row.
+Stereo reads `IN.L`, `IN.R`, `OUT.L`, `OUT.R`. `IN.L` feeds both processing channels
+when `IN.R` is unpatched.
 
 The current provisional centers, measured from each panel's upper-left corner, are:
 
 | Element               | 6 HP mono                   | 8 HP stereo                 |
 | ---                   | ---                         | ---                         |
 | PRESET display        | (10.5, 12.15) mm            | (10.5, 12.15) mm            |
-| USB-C                 | (25.34, 12.25) mm, vertical | (35.50, 12.25) mm, vertical |
-| SELECT encoder        | (15.09, 26.90) mm           | (26.89, 26.90) mm           |
-| SELECT.CV             | (15.09, 115.60) mm          | (12.90, 26.90) mm           |
+| USB-C (PROG)          | (25.34, 12.25) mm, vertical | (35.50, 12.25) mm, vertical |
+| SEL encoder           | (15.09, 26.90) mm           | (26.89, 26.90) mm           |
+| SEL.CV                | (15.09, 115.60) mm          | (12.90, 26.90) mm           |
 | Parameter row centers | y=40.76 / 55.58 / 70.40 mm  | y=43.0 / 62.6 mm            |
 
 Both USB-C openings sit 4.84 mm from the right edge. The provisional 16 mm-wide
@@ -66,14 +67,14 @@ Both lower sections use the same row heights:
 | Row, top to bottom | Center y  | Arrangement                                                                       |
 | ---                | ---       | ---                                                                               |
 | Bypass             | 82.85 mm  | Maintained toggles and gate inputs. Mono FX sits to the right of its bypass pair. |
-| IN / GATE / OUT CV | 94.10 mm  | Three matching parameter CV jacks.                                                |
+| GAIN/THRESH/VOL CV | 94.10 mm  | Three matching parameter CV jacks.                                                |
 | LOW/MID/HIGH CV    | 104.85 mm | Three matching EQ CV jacks.                                                       |
-| Audio              | 115.60 mm | Mono AIN, SELECT.CV, AOUT. Stereo AIN.L, AIN.R, AOUT.L, AOUT.R.                   |
+| Audio              | 115.60 mm | Mono IN, SEL.CV, OUT. Stereo IN.L, IN.R, OUT.L, OUT.R.                            |
 
 Mono FX is at (24.68, 82.85) mm, with its legend below the lens. Stereo FX.L and FX.R are at
 (10.15, 73.75) and (30.15, 73.75) mm. Each lens is centered over its bypass switch and gate jack
 pair, with its label beneath the lens. Both panels place the bottom-row labels on a
-y=122.02 mm baseline. AOUT.R sits 0.15 mm inboard for the print margin. The order puts the less-used
+y=122.02 mm baseline. OUT.R sits 0.15 mm inboard for the print margin. The order puts the less-used
 bypass gates nearest the knobs and audio cables at the bottom, with intended finger relief to
 verify in #20. The minimum jack-row pitch is 10.75 mm. These are packaging-study coordinates,
 not a qualified Seed3 alignment or manufacturing release.
@@ -82,9 +83,9 @@ Panel names preserve the inherited firmware identities and ADC scan order:
 
 | Panel label | Inherited internal name | Preserved ADC index |
 | ---         | ---                     | ---                 |
-| IN          | INPUT_GAIN              | 0                   |
-| GATE        | NOISE_GATE_THRESHOLD    | 5                   |
-| OUT         | OUTPUT_VOLUME           | 1                   |
+| GAIN        | INPUT_GAIN              | 0                   |
+| THRESH      | NOISE_GATE_THRESHOLD    | 5                   |
+| VOL         | OUTPUT_VOLUME           | 1                   |
 | LOW         | BASS                    | 2                   |
 | MID         | MID                     | 3                   |
 | HIGH        | TREBLE                  | 4                   |
@@ -110,10 +111,10 @@ literal-label outlines, the original wordmark, the outlined study, and both soli
 Generated panels embed the vector paths and open without the font installed. Component colors
 illustrate placement and appearance. The inventory and behavior contract define the actual controls.
 
-## SELECT encoder and inventory
+## SEL encoder and inventory
 
 [ADR 0008](decisions/0008-61-preset-push-encoder.md) requires a preset push encoder and a separate
-preset CV jack, labeled SELECT and SELECT.CV respectively. Both encoder sketches use an
+preset CV jack, labeled SEL and SEL.CV respectively. Both encoder sketches use an
 illustrative **13 × 14 mm rear body, 12 mm mounting envelope and 8.5 mm face**. The Same Sky
 `ACZ11BR1E-15FD1-20C` is the provisional encoder. See the [Stereo stack-up check](stereo-preset-stackup.md)
 for J1 and knob travel. The knob shows a curved arrow. A solid white 0.85 mm-wide semicircle
@@ -125,7 +126,7 @@ The stereo inventory is **26 logical assemblies**: six parameter pots, one push 
 its push), thirteen signal jacks (seven CV, four audio, two bypass gate), two maintained bypass
 toggles, two FX LEDs, one preset display and front USB-C. Mono has **21 assemblies**: the same six
 pots/encoder/seven CV jacks, one audio input/output, one bypass toggle/gate/FX LED, display and USB.
-The FX legend means lit = processing, off = dry/bypassed. OUTPUT affects processed audio; dry
+FX is lit while processing and off during dry/bypass. `VOL` affects processed audio. Dry
 bypass, fallback and temporary handoff ignore it.
 
 PRESET supports 61 stable slots, displayed 1–61, with CV centers `(display_index - 1) / 12 V`
@@ -204,14 +205,14 @@ checks a narrower inlet separately.
 | 6 HP mono    | 20                          | 13                               | 2                                               |
 | 8 HP stereo  | 19                          | 8                                | 2                                               |
 
-The cable projections stay within the panel edges and cross the display and SELECT encoder on
+The cable projections stay within the panel edges and cross the display and SEL encoder on
 both variants. Use the assembled 3D stack and a patched 1:1 prototype to check tolerance,
 cable bends, hand access, connector alignment, board relief and the Seed/header stack.
 
 The bottom pair of Mono pots clears the
 BYP GATE rear projection by 0.775 mm. The bypass-toggle-to-CV gap and the smallest
 jack-row rear gap are 0.25 mm. The bottom audio rear bodies clear the illustrative lower rail
-band by 2.40 mm. The projected hand/plug overlaps include the Mono OUT pot and bypass toggle.
+band by 2.40 mm. The projected hand/plug overlaps include the Mono VOL pot and bypass toggle.
 The display rear clears the illustrative upper rail band by 1.15 mm and the left panel edge
 by 0.50 mm. Check rail and washer tolerances, the display body and USB extender, and connector
 depth in the physical assembly under #20.

@@ -50,15 +50,15 @@ Measure and track the exact orderable part, its mating hardware, tolerance or mi
 dimension, and final location in the #20 assembly model. Parts shown for comparison remain
 candidates.
 
-| Component group                              | Mono / Stereo | Depth evidence or part state                                                                                                                                                                                                                                                                                                                  | What to verify in the stack                                                                                                                                                                                                                                                                 |
-| ---                                          |          ---: | ---                                                                                                                                                                                                                                                                                                                                           | ---                                                                                                                                                                                                                                                                                         |
-| `SELECT` push encoder and knob               |         1 / 1 | Provisional Same Sky ACZ11BR1E-15FD1-20C. 6.5 mm shoulder to PCB, 5.0 mm threaded bushing, 15 mm shaft and 0.5 mm nominal push stroke. The [Stereo check](stereo-preset-stackup.md) gives the J1 pad, knob insertion and stroke arithmetic.                                                                                                   | Reset knob insertion if the faceplate or mounting plane changes. Confirm full push and return with clearance above the nut, the grip on the D-flat, and strain at the board when pressing.                                                                                                  |
-| IN, GATE, OUT, LOW, MID, HIGH pots and knobs |         6 / 6 | [Alpha RD901F-40-15K-B50K-0057 drawing, p. 2](https://www.thonk.co.uk/wp-content/uploads/2017/12/Alpha-9mm-Vertical-T18-RD901F-40-15K-B50K-0057.pdf#page=2). Shoulder to PCB 10.0 ±0.5 mm, M7 × 0.75 bushing 5.0 mm, 2.0 mm nut and 12 mm washer OD.                                                                                          | Confirm selected electrical value has the same mechanical drawing. Measure washer thickness, terminal reach, shoulder/tab clearance, full knob rotation, skirt-to-nut clearance and shaft grip.                                                                                             |
-| CV, audio and bypass-gate jacks              |       10 / 13 | [PJ398SM reference drawing](https://www.thonk.co.uk/wp-content/uploads/2018/07/Thonkiconn_Jack_Datasheet-new.jpg) shows a 9.0 mm molded housing in the axial view, 5.5 mm bushing projection with 4.5 mm threaded, and ~3.5 mm tails. [Current Thonkiconn variants](https://www.thonk.co.uk/shop/thonkiconn/) use different shoulder details. | Measure the exact mounting shoulder and relaxed PCB seat, plus nut, washer and effective thread. Check full-depth plug seating/switch actuation, boot access, and insertion loads. Reserve the drawing's under-barrel keepout or relief for the relevant jack. Check trimmed tails near J2. |
-| Maintained bypass toggles                    |         1 / 2 | Exact switch, bushing and PCB orientation open in #18/#20.                                                                                                                                                                                                                                                                                    | Use a supported PCB-mount part, record bushing-to-board height and anti-rotation/washer stack. Check thread grip, travel and lever height in both states, and the fully patched clearance around the switch.                                                                                |
-| FX LEDs, aperture or light pipe              |         1 / 2 | Exact LED package and aperture mounting open in #18/#20.                                                                                                                                                                                                                                                                                      | Record PCB-to-emitter height, stop or retention, lens recess/protrusion and light isolation. Set a repeatable assembly depth for through-hole leads or a mechanical seat for a light pipe.                                                                                                  |
-| Preset display and window                    |         1 / 1 | Package and any display PCB, header, window or filter remain open in #8/#19.                                                                                                                                                                                                                                                                  | Set emitting-face recess, lens/retainer depth and viewing angle. Check component, header and solder projection on the I/O board. Check display tails, any carrier hardware and the mated upper inter-board connector J1 where their projections intersect.                                  |
-| Front USB-C inlet and extender               |         1 / 1 | Panel mount and preterminated extender remain open in #21.                                                                                                                                                                                                                                                                                    | Locate the receptacle mouth relative to the finished panel. Check full plug insertion with representative housings, bracket/screw clearance, connector extraction, bend and free space to the PCB, adjacent controls and Seed3. Transfer plug loads through the bracket or supported board. |
+| Component group                                  | Mono / Stereo | Depth evidence or part state                                                                                                                                                                                                                                                                                                                  | What to verify in the stack                                                                                                                                                                                                                                                                 |
+| ---                                              |          ---: | ---                                                                                                                                                                                                                                                                                                                                           | ---                                                                                                                                                                                                                                                                                         |
+| `SEL` push encoder and knob                      |         1 / 1 | Provisional Same Sky ACZ11BR1E-15FD1-20C. 6.5 mm shoulder to PCB, 5.0 mm threaded bushing, 15 mm shaft and 0.5 mm nominal push stroke. The [Stereo check](stereo-preset-stackup.md) gives the J1 pad, knob insertion and stroke arithmetic.                                                                                                   | Reset knob insertion if the faceplate or mounting plane changes. Confirm full push and return with clearance above the nut, the grip on the D-flat, and strain at the board when pressing.                                                                                                  |
+| GAIN, THRESH, VOL, LOW, MID, HIGH pots and knobs |         6 / 6 | [Alpha RD901F-40-15K-B50K-0057 drawing, p. 2](https://www.thonk.co.uk/wp-content/uploads/2017/12/Alpha-9mm-Vertical-T18-RD901F-40-15K-B50K-0057.pdf#page=2). Shoulder to PCB 10.0 ±0.5 mm, M7 × 0.75 bushing 5.0 mm, 2.0 mm nut and 12 mm washer OD.                                                                                          | Confirm selected electrical value has the same mechanical drawing. Measure washer thickness, terminal reach, shoulder/tab clearance, full knob rotation, skirt-to-nut clearance and shaft grip.                                                                                             |
+| CV, audio and bypass-gate jacks                  |       10 / 13 | [PJ398SM reference drawing](https://www.thonk.co.uk/wp-content/uploads/2018/07/Thonkiconn_Jack_Datasheet-new.jpg) shows a 9.0 mm molded housing in the axial view, 5.5 mm bushing projection with 4.5 mm threaded, and ~3.5 mm tails. [Current Thonkiconn variants](https://www.thonk.co.uk/shop/thonkiconn/) use different shoulder details. | Measure the exact mounting shoulder and relaxed PCB seat, plus nut, washer and effective thread. Check full-depth plug seating/switch actuation, boot access, and insertion loads. Reserve the drawing's under-barrel keepout or relief for the relevant jack. Check trimmed tails near J2. |
+| Maintained bypass toggles                        |         1 / 2 | Exact switch, bushing and PCB orientation open in #18/#20.                                                                                                                                                                                                                                                                                    | Use a supported PCB-mount part, record bushing-to-board height and anti-rotation/washer stack. Check thread grip, travel and lever height in both states, and the fully patched clearance around the switch.                                                                                |
+| FX LEDs, aperture or light pipe                  |         1 / 2 | Exact LED package and aperture mounting open in #18/#20.                                                                                                                                                                                                                                                                                      | Record PCB-to-emitter height, stop or retention, lens recess/protrusion and light isolation. Set a repeatable assembly depth for through-hole leads or a mechanical seat for a light pipe.                                                                                                  |
+| Preset display and window                        |         1 / 1 | Package and any display PCB, header, window or filter remain open in #8/#19.                                                                                                                                                                                                                                                                  | Set emitting-face recess, lens/retainer depth and viewing angle. Check component, header and solder projection on the I/O board. Check display tails, any carrier hardware and the mated upper inter-board connector J1 where their projections intersect.                                  |
+| Front USB-C inlet and extender                   |         1 / 1 | Panel mount and preterminated extender remain open in #21.                                                                                                                                                                                                                                                                                    | Locate the receptacle mouth relative to the finished panel. Check full plug insertion with representative housings, bracket/screw clearance, connector extraction, bend and free space to the PCB, adjacent controls and Seed3. Transfer plug loads through the bracket or supported board. |
 
 Rack screws, supports, faceplate artwork/finish and board connectors go in the same assembly
 model. Check washer and screw-head reach, the rail lip behind the faceplate, and a straight
@@ -80,7 +80,7 @@ faceplate at its bushing shoulder. Its 5.0 mm thread would have **1.5 mm** left 
 faceplate. The target plates use up that reach before the nut and washer. A longer shaft on the same
 5 mm bushing would improve knob reach only. The 10.0 mm example also leaves no allowance
 for the tall end of the pot's drawing tolerance. The chosen standoff and component heights
-must be solved together around the `SELECT` shaft centers in the
+must be solved together around the `SEL` shaft centers in the
 [current panel sketch](front-panel-sketch.md).
 
 First check exact, small-quantity parts whose shoulder heights and threaded lengths can
@@ -112,7 +112,7 @@ The earlier USB and J1 models used a 20 × 10 mm display envelope.
 This baseline screen replaces it with two dimensioned assemblies behind
 the original 16 × 6.50 mm aperture centered at (10.50, 12.15) mm on both
 panels. It checks the package, terminal and PCB geometry against the
-representative rail, faceplate, direct GCT inlet and harness, SELECT body
+representative rail, faceplate, direct GCT inlet and harness, SEL body
 and J1. The later viewing-angle trial compares the taller window now
 shown in the active sketches.
 
@@ -130,7 +130,7 @@ and 10.0 mm row spacing, with 0.50 mm from copper to the carrier edge.
 At the current center the top lands start at panel y=5.75 mm and the
 carrier at y=5.25 mm. The rail budget extends to y=6.00 mm.
 An 0.80 mm downward shift of the carrier and aperture would leave
-only 0.05 mm each to the Mono SELECT envelope and rail with this carrier.
+only 0.05 mm each to the Mono SEL envelope and rail with this carrier.
 A measured rack rail or a different pad or package geometry is needed
 for manufacture. Check any shortened solder pattern on a coupon.
 
@@ -395,7 +395,7 @@ project 0.80 mm nominally past the back of the 1.6 mm I/O board. Its rotated cop
 envelope leaves about 0.58 mm to the compact Mono J1 working envelope before
 courtyard allowances. Qualify solder fillets, standoffs and plug force in the assembly.
 The long axis of the mouth measures 9.15 ±0.20 mm, so size the existing 9 mm slot and
-recheck the USB-C legend against the final cutout at the same center. A
+recheck the `PROG` legend against the final cutout at the same center. A
 [quantity-one sample](https://www.digikey.com/en/products/detail/amphenol-cs-commercial-products/12401951E412A/13683005)
 uses SMT signal contacts and through-hole shell stakes. Restore the I/O PCB locally
 in the former sleeve opening to mount the footprint. Budget nearby rigid PCB support
@@ -498,7 +498,7 @@ To export both assemblies and travel envelopes, run from the repository root.
 
 ### Threaded extender with a lowered opening
 
-Removing the USB-C legend creates vertical room. Both openings still sit
+Omitting the port legend in this trial creates vertical room. Both openings still sit
 **4.84 mm from the right edge**. A round 11 mm mounting hole would break the
 edge by **0.66 mm** at any height. A typical 14 mm retaining nut extends
 **2.16 mm** past the edge and needs at least **2.66 mm** of inward shift with
@@ -510,18 +510,18 @@ preterminated extension needs a 12 mm hole at minimum.
 
 On Mono, even at the furthest-out legal center of a bare 11 mm hole
 (x=24.68 mm, zero edge margin), the barrel needs y≥20.73 mm to clear the
-display carrier and y≤15.35 mm to stay above SELECT. A sleeve that reaches
-J1 would need y≥21.17 mm at that x. Moving below SELECT reaches the LOW pot.
+display carrier and y≤15.35 mm to stay above SEL. A sleeve that reaches
+J1 would need y≥21.17 mm at that x. Moving below SEL reaches the LOW pot.
 A new round-bulkhead pocket would require relocation of hardware.
 
 The [SparkFun CAB-15455](https://cdn.sparkfun.com/assets/8/0/8/7/4/ACCA-2517_Model.pdf)
 has two M3 threaded inserts and an 8.0 × 26.4 mm flange. A trial y=19.70 mm
 gives 0.50 mm from the flange to the upper rail and puts the fasteners at
 y=10.70 and 28.70 mm. At the existing x, that flange reaches 0.25 mm into
-the Mono SELECT working envelope and 1.89 mm into the Stereo envelope.
-Moving 0.45 mm outward on Mono gives 0.20 mm nominal to SELECT and 0.39 mm to
+the Mono SEL working envelope and 1.89 mm into the Stereo envelope.
+Moving 0.45 mm outward on Mono gives 0.20 mm nominal to SEL and 0.39 mm to
 the edge. Even with zero edge allowance, the Stereo flange would intrude at
-least 1.05 mm into its SELECT envelope. The rigid overmold also reaches
+least 1.05 mm into its SEL envelope. The rigid overmold also reaches
 through both board planes and would require deeper reliefs. This option needs
 changes to more than the USB legend and center height to work on both variants.
 
@@ -640,7 +640,7 @@ bends still use the existing processor relief.
 | Direct carrier assembly clearance to display                   |       3.26 mm |         13.42 mm |
 | Direct carrier assembly clearance to J1                        |       4.86 mm |          8.75 mm |
 | Carrier plug withdrawal envelope to I/O pocket                 |       0.24 mm |          0.24 mm |
-| Carrier plug withdrawal envelope to SELECT rear pin budget     |       1.65 mm |          0.20 mm |
+| Carrier plug withdrawal envelope to SEL rear pin budget        |       1.65 mm |          0.20 mm |
 
 The service cutouts below allow the carrier plug to disconnect, reconnect
 and slide out of the side with both boards in place. The model checks
@@ -781,7 +781,7 @@ front face is **B − R − T**, before deducting the washer, nut and thread run
 These trials use a 1.6 mm faceplate and 1.6 mm I/O PCB. Encoder calculations include
 0.5 mm for a washer and 2.0 mm for a nut as allowances pending actual hardware.
 
-| Trial               | `SELECT` with 7 mm bushing                                                                                                                                                                                                                                                                                          | Parameter pots and jacks                                                                                                                                                                                                                                                              |
+| Trial               | `SEL` with 7 mm bushing                                                                                                                                                                                                                                                                                             | Parameter pots and jacks                                                                                                                                                                                                                                                              |
 | ---                 | ---                                                                                                                                                                                                                                                                                                                 | ---                                                                                                                                                                                                                                                                                   |
 | **10 mm I/O plane** | A 2.5 mm rear spacer leaves a 1.0 mm body gap, 1.4 mm of nominal signal lead beyond the PCB and 0.4 mm of bushing beyond the assumed nut. The 1.5 mm anodized target leaves 0.5 mm. A 2.0 mm faceplate would leave zero nominal bushing beyond the nut. Compare thinner rear spacers if the lead tolerances permit. | Standard Alpha pots sit at roughly their nominal plane. Seat the Qingpu jack shoulder against the faceplate so its body floats 1.0 mm. This leaves 0.9 mm nominal lead past the I/O PCB. Raising the PCB plane to 10.5 mm to accommodate tall pots reduces jack projection to 0.4 mm. |
 | **9 mm I/O plane**  | A 2.0 mm rear spacer leaves a 0.5 mm body gap, 1.9 mm of nominal signal lead beyond the PCB and 0.9 mm of bushing beyond the assumed nut.                                                                                                                                                                           | Qingpu jacks seat at their nominal height. The shorter CTS pot can float 0.5 mm with 1.0 mm nominal tail beyond the PCB. Check the M9 cutout, nut and washer and decide where a center detent is desirable.                                                                           |

@@ -2719,7 +2719,7 @@
         "Display and vertical USB above centered selection.",
         "Jack rows: BYP / CV / EQ CV / audio.",
         "FX lamps centered over the bypass pairs at y=73.75 mm.",
-        "Bottom: AIN.L / AIN.R / AOUT.L / AOUT.R.",
+        "Bottom: IN.L / IN.R / OUT.L / OUT.R.",
         "Body, cable / hand / rack fit unqualified."
       ],
       "optional_inventory": {},
@@ -2740,7 +2740,7 @@
     }
   ],
   "method": "2D envelope intersection; zero-clearance touching is not overlap; no z/depth fit proof.",
-  "model_sha256": "cc1f358936e74a5275b9a09ac7336444bfe20e6cd06e81aa3135906340f14fd7",
+  "model_sha256": "8ccde32dd6adf762d9a917a80d044bb315507df0363b3d08c4314a59a68b9bfc",
   "schema_version": 1,
   "units": "mm"
 }

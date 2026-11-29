@@ -33,7 +33,7 @@
     }
   },
   "additional_assumptions": [
-    "Both mono studies retain 21 required elements. Current 6 HP has six pots, one SELECT encoder, ten signal jacks, one bypass toggle, one FX LED, one display and front USB-C. Historical 4 HP retains seven pots.",
+    "Both mono studies retain 21 required elements. Current 6 HP has six pots, one SEL encoder, ten signal jacks, one bypass toggle, one FX LED, one display and front USB-C. Historical 4 HP retains seven pots.",
     "No REC, front SD or MIDI jack is included. The accepted internal RX-only future MIDI reservation does not add a panel port.",
     "SD is deferred under ADR 0006; v1 has no socket, cutout or card keepout.",
     "The 4 HP study uses offset pot/CV columns and does not fit the inherited mounting/rear envelopes. The current 6 HP layout keeps all original pot/jack sizes and uses the explicitly illustrative 13 x 14 mm encoder projection."
@@ -240,7 +240,7 @@
           "label_y_mm": 49.16,
           "label_size_mm": 1.45,
           "label_x_mm": 7,
-          "label": "IN"
+          "label": "GAIN"
         },
         {
           "id": "pot_level",
@@ -249,7 +249,7 @@
           "label_y_mm": 78.80,
           "label_size_mm": 1.45,
           "label_x_mm": 7,
-          "label": "OUT"
+          "label": "VOL"
         },
         {
           "id": "pot_bass",
@@ -281,7 +281,8 @@
           "y_mm": 55.58,
           "label_y_mm": 63.98,
           "label_size_mm": 1.45,
-          "label_x_mm": 7
+          "label_x_mm": 7,
+          "label": "THRESH"
         },
         {
           "id": "pot_preset",
@@ -291,7 +292,7 @@
           "label_size_mm": 1.45,
           "kind": "encoder",
           "label_x_mm": 15.09,
-          "label": "SELECT" },
+          "label": "SEL" },
         {
           "id": "display",
           "x_mm": 10.5,
@@ -308,16 +309,17 @@
           "rotation_deg": 90,
           "label_y_mm": 19.15,
           "label_x_mm": 25.34,
-          "label_size_mm": 1.2 },
+          "label_size_mm": 1.2,
+          "label": "PROG" },
         {
           "id": "cv_drive",
           "x_mm": 5.5,
           "y_mm": 94.10,
           "label_y_mm": 100.35,
           "label_size_mm": 1.3,
-          "label_x_mm": 5.5,
-          "label": "IN.CV",
-          "label_condensed": true
+          "label_x_mm": 5.2,
+          "label": "GAIN.CV",
+          "label_style": "compact_print"
         },
         {
           "id": "cv_level",
@@ -325,9 +327,9 @@
           "y_mm": 94.10,
           "label_y_mm": 100.35,
           "label_size_mm": 1.3,
-          "label_x_mm": 24.9,
-          "label": "OUT.CV",
-          "label_condensed": true
+          "label_x_mm": 25.30,
+          "label": "VOL.CV",
+          "label_style": "compact_print"
         },
         {
           "id": "cv_noise_gate",
@@ -335,9 +337,9 @@
           "y_mm": 94.10,
           "label_y_mm": 100.35,
           "label_size_mm": 1.3,
-          "label_x_mm": 14.53,
-          "label": "GATE.CV",
-          "label_condensed": true
+          "label_x_mm": 15.53,
+          "label": "THRESH.CV",
+          "label_style": "compact_print"
         },
         {
           "id": "cv_bass",
@@ -376,7 +378,7 @@
           "label_y_mm": 122.02,
           "label_size_mm": 1.3,
           "label_x_mm": 15.09,
-          "label": "SELECT.CV",
+          "label": "SEL.CV",
           "label_condensed": true },
         {
           "id": "audio_in_l",
@@ -385,7 +387,7 @@
           "label_y_mm": 122.02,
           "label_size_mm": 1.3,
           "label_x_mm": 5.5,
-          "label": "AIN",
+          "label": "IN",
           "label_condensed": true
         },
         {
@@ -395,7 +397,7 @@
           "label_y_mm": 122.02,
           "label_size_mm": 1.3,
           "label_x_mm": 25.2,
-          "label": "AOUT",
+          "label": "OUT",
           "label_condensed": true
         },
         {
@@ -433,12 +435,12 @@
         "Display and vertical USB above centered selection.",
         "Jack rows: BYP / CV / EQ CV / audio.",
         "FX lamp to the right of BYP GATE.",
-        "Bottom: AIN / SELECT.CV / AOUT.",
+        "Bottom: IN / SEL.CV / OUT.",
         "Body, cable / hand / rack fit unqualified."
       ],
       "document_notes": [
         "CURRENT MONO STUDY / UNVERIFIED",
-        "6 pots + SELECT encoder; 10 signal jacks.",
+        "6 pots + SEL encoder; 10 signal jacks.",
         "8.5 mm knobs; 12 mm mounting circles.",
         "Pot rear tab span: 12.5 x 11.35 mm.",
         "Encoder rear: 13 x 14 mm illustration.",

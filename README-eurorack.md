@@ -24,9 +24,9 @@ The [requirements](docs/eurorack/requirements.md) and
 The main interface goals are:
 
 - Six shared parameter pot/CV pairs in the pedal's order. The Eurorack labels are
-  **IN, GATE, OUT** and **LOW, MID, HIGH**. GATE controls the noise-gate threshold.
+  **GAIN, THRESH, VOL** and **LOW, MID, HIGH**. THRESH controls the noise-gate threshold.
   Patched parameter CV replaces the pot and unplugging returns to its current position with smoothing.
-- One shared `SELECT` push encoder and overriding `SELECT.CV` input, with **61 supported positions**.
+- One shared `SEL` push encoder and overriding `SEL.CV` input, with **61 supported positions**.
   Logical indices 0–60 display as 1–61; CV centers are `i / 12 V`, from 0 V = preset 1 to
   5 V = preset 61. Unpatched, turn to browse and short-push to request loading; startup restores the
   last successfully activated or explicitly confirmed manual selection. Patched CV owns selection
@@ -36,8 +36,9 @@ The main interface goals are:
   per-channel bypass behavior have explicit contracts.
 - One maintained bypass toggle, overriding gate input and **FX** indicator per audio channel.
   Patched gate HIGH requests dry bypass; LOW requests processing. Dry routing ignores the user
-  parameter stages, including OUTPUT. FX is lit for processing and off for dry/bypassed audio.
-- Front USB-C access for routine preset uploads and software-triggered firmware updates. Forced
+  parameter stages, including `VOL`. FX is lit for processing and off for dry/bypassed audio.
+- Front USB-C access through the port labeled `PROG` for routine preset uploads and
+  software-triggered firmware updates. Forced
   recovery may require removing the module to reach the Seed's BOOT/RESET buttons.
 - Eurorack ±12 V power with locally generated digital supplies and no rack +5 V requirement.
 - One firmware image for mono and stereo front-end profiles, identified at startup through the
@@ -47,19 +48,19 @@ The main interface goals are:
 The active panel art uses light lettering on a black field, the pedal's solid T3K letter faces,
 and Arial Narrow labels. See the [artwork reference](docs/eurorack/front-panel-sketch.md#pedal-artwork-reference).
 
-The compact studies show **T3K (6 HP Mono)** and **ST3K (8 HP Stereo)**. Panel width, selected parts,
-board stack, connector clearances and ergonomics are provisional; mono-first release order is not
-an accepted schedule. See the [working front-panel sketch](docs/eurorack/front-panel-sketch.md).
-Both active sketches place vertical USB-C near the right edge, beside the `PRESET` display.
-The Mono `SELECT` encoder is centered below them. Stereo centers the `SELECT.CV` jack and `SELECT` encoder
-as a pair. The Mono pots form three rows with IN/GATE/OUT down the left and LOW/MID/HIGH
-down the right. Stereo puts IN/GATE/OUT above LOW/MID/HIGH.
+The active sketches show **T3K (6 HP Mono)** and **ST3K (8 HP Stereo)**. Panel widths, parts, board stack,
+connector clearances and ergonomics still need physical validation. [Working front-panel sketch](docs/eurorack/front-panel-sketch.md)
+Both active sketches place the vertical `PROG` USB-C port near the right edge, beside the
+`PRESET` display.
+The Mono `SEL` encoder is centered below them. Stereo centers the `SEL.CV` jack and `SEL` encoder
+as a pair. The Mono pots form three rows with GAIN/THRESH/VOL down the left and LOW/MID/HIGH
+down the right. Stereo puts GAIN/THRESH/VOL above LOW/MID/HIGH.
 
 Below the pots, both variants place bypass and FX first, then the parameter CV and EQ CV rows,
 and finally audio. `BYP` labels the Mono switch-and-gate pair. `BYP.L` and `BYP.R` label the
 Stereo pairs. Octagons identify the bypass gate jacks. Squares identify audio, with
-`AIN`, `SELECT.CV`, and `AOUT` in the bottom Mono row and
-`AIN.L`, `AIN.R`, `AOUT.L`, and `AOUT.R` in the bottom Stereo row.
+`IN`, `SEL.CV`, and `OUT` in the bottom Mono row and
+`IN.L`, `IN.R`, `OUT.L`, and `OUT.R` in the bottom Stereo row.
 The labels preserve the pedal's parameter order and the existing ADC and pin assignments.
 #20 validates component positions, access, and fit with the shared processing board.
 Supported processing combinations and preset-switching rates also require target measurements.

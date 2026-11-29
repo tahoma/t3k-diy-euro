@@ -50,6 +50,10 @@ original vertical bounds, shifts the glyphs apart horizontally, and includes str
 converting to the fabrication layer and check the resulting spaces at 1:1. Placements with
 `label_condensed` use `condensed_print` outlines. They narrow each glyph to 92% of its original
 width, then apply the same cap height, outline stroke and inter-glyph gap as the regular artwork.
+The three Mono gain, threshold, and volume CV legends use `label_style: "compact_print"` to
+fit their shared row. This style uses 74% glyph widths and a 0.085 mm outline stroke while
+keeping the 2.02 mm cap height and 0.30 mm spacing between glyphs. The A keeps its original
+width so its counter admits a 0.30 mm probe.
 
 The original wordmark has viewBox `0 0 127.550781 41.625000`. It is the PDF's **single compound
 white-ink path**, rotated 90 degrees counterclockwise and translated to the origin. Its nonzero

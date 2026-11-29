@@ -10,33 +10,33 @@ candidates and trial connector spacing for the shared processor and three I/O bo
 
 ## Panel names and parameter order
 
-The Eurorack panel labels are **IN, GATE, OUT** and **LOW, MID, HIGH**, in the pedal's order.
-Matching CV legends append `.CV`. `GATE` controls the noise-gate threshold. The following panel
+The Eurorack panel labels are **GAIN, THRESH, VOL** and **LOW, MID, HIGH**, in the pedal's order.
+Matching CV legends append `.CV`. `THRESH` controls the noise-gate threshold. The following panel
 labels preserve the inherited firmware names, net names, and ADC scan order:
 
 | UI order | Panel label | Existing firmware / ADC net alias                 | ADC index | Daisy GPIO / ADC alias |
 | ---      | ---         | ---                                               | ---       | ---                    |
-| 1        | IN          | `INPUT_GAIN` / `CONTROL_INPUT_GAIN_ADC`           | 0         | D15 / A0               |
-| 2        | GATE        | `NOISE_GATE_THRESHOLD` / `CONTROL_NOISE_GATE_ADC` | 5         | D20 / A5               |
-| 3        | OUT         | `OUTPUT_VOLUME` / `CONTROL_OUTPUT_ADC`            | 1         | D16 / A1               |
+| 1        | GAIN        | `INPUT_GAIN` / `CONTROL_INPUT_GAIN_ADC`           | 0         | D15 / A0               |
+| 2        | THRESH      | `NOISE_GATE_THRESHOLD` / `CONTROL_NOISE_GATE_ADC` | 5         | D20 / A5               |
+| 3        | VOL         | `OUTPUT_VOLUME` / `CONTROL_OUTPUT_ADC`            | 1         | D16 / A1               |
 | 4        | LOW         | `BASS` / `CONTROL_BASS_ADC`                       | 2         | D17 / A2               |
 | 5        | MID         | `MID` / `CONTROL_MID_ADC`                         | 3         | D18 / A3               |
 | 6        | HIGH        | `TREBLE` / `CONTROL_TREBLE_ADC`                   | 4         | D19 / A4               |
 
-On both active variants, the PRESET display and USB-C sit side by side above a centered selector
-row. Mono has SELECT alone in that row and SELECT.CV in the bottom jack bank. Stereo centers
-SELECT.CV and SELECT as a pair. The panel legends refer to the preset encoder and CV interface
-documented below. Mono uses three pot rows with IN/GATE/OUT down the left and LOW/MID/HIGH down
-the right. Stereo puts IN/GATE/OUT above LOW/MID/HIGH.
+On both active variants, the `PRESET` display and the USB-C port marked `PROG` sit side by side
+above a centered selector row. Mono has SEL alone in that row and SEL.CV in the bottom jack bank. Stereo centers
+SEL.CV and SEL as a pair. The panel legends refer to the preset encoder and CV interface
+documented below. Mono uses three pot rows with GAIN/THRESH/VOL down the left and LOW/MID/HIGH down
+the right. Stereo puts GAIN/THRESH/VOL above LOW/MID/HIGH.
 
 The shared lower rows place bypass and FX nearest the knobs, with switch/gate centers at
 `y = 82.85`. Mono labels the pair `BYP` and puts FX to its right at `(24.68, 82.85)`.
 Stereo places `BYP.L` and `BYP.R` beneath their respective pairs and centers the indicators above
 them at `(10.15, 73.75)` and `(30.15, 73.75)`. Octagonal outlines identify the gate jacks.
 The next rows hold parameter CV at `y = 94.10` and EQ CV at `y = 104.85`.
-The audio row is at `y = 115.60`. Mono has `AIN` at `(5.5, 115.60)`, `SELECT.CV` at
-`(15.09, 115.60)`, and `AOUT` at `(24.68, 115.60)`. Stereo has `AIN.L`, `AIN.R`, `AOUT.L`,
-and `AOUT.R` in that row.
+The audio row is at `y = 115.60`. Mono has `IN` at `(5.5, 115.60)`, `SEL.CV` at
+`(15.09, 115.60)`, and `OUT` at `(24.68, 115.60)`. Stereo has `IN.L`, `IN.R`, `OUT.L`,
+and `OUT.R` in that row.
 The [working panel study](front-panel-sketch.md) owns the geometry. #20 verifies the component
 fit, USB cable path, processing-board stack, and access with a patched prototype.
 
@@ -144,8 +144,9 @@ after v1 acceptance #40, with no outgoing v1 gate. No REC gesture is adopted.
 The noise gate compares filtered normalized `x*x` against a power threshold. A full-scale sine has
 mean-square 0.5 (-3.0103 dB on this detector scale); do not substitute `10^(T/20)` or assume a
 full-scale-sine RMS reference. The linked detector observes eligible processing-channel audio
-before INPUT GAIN; #23 specifies its combination and attack/hold/release. INPUT is post-ADC DSP
-drive and cannot recover a clipped analog input. OUTPUT=0 never mutes any dry route.
+before the `GAIN` stage. #23 specifies the linked gate's combination and attack/hold/release.
+The `GAIN` control sets post-ADC DSP drive, so it cannot recover a clipped analog input.
+Turning `VOL` to zero leaves dry routes audible.
 
 | Control        | Accepted end-to-end target                                                                                                  |
 | ---            | ---                                                                                                                         |
@@ -223,8 +224,8 @@ returns to the current pot value with smoothing, including movement while patche
 soft-takeover or retained-pot latch is used. The accepted mappings and response bounds above
 apply; #15/#24 specify the circuit, calibration and smoothing implementation.
 
-Dry bypass takes the corresponding selected input source and skips INPUT GAIN, noise gate,
-EQ, NAM, IR and OUTPUT pot/CV processing. Processed OUTPUT at zero must not mute bypass.
+Dry bypass takes the corresponding selected input source and skips `GAIN`, noise gate,
+EQ, NAM, IR and `VOL` processing. Turning `VOL` to zero leaves dry bypass audible.
 The matching fixed analog/calibration transfer and clean 20 Vpp headroom target require validation in
 [#17](https://github.com/tahoma/t3k-diy-euro/issues/17). Each channel's LED is lit while processing
 and off while dry/bypassed, including initial fallback and temporary dry handoff. Silence from

@@ -807,7 +807,7 @@
           "y_mm": 43.0,
           "label_y_mm": 51.40,
           "label_size_mm": 1.45,
-          "label": "IN"
+          "label": "GAIN"
         },
         {
           "id": "pot_level",
@@ -815,14 +815,15 @@
           "y_mm": 43.0,
           "label_y_mm": 51.40,
           "label_size_mm": 1.45,
-          "label": "OUT"
+          "label": "VOL"
         },
         {
           "id": "pot_noise_gate",
           "x_mm": 20.17,
           "y_mm": 43.0,
           "label_y_mm": 51.40,
-          "label_size_mm": 1.45
+          "label_size_mm": 1.45,
+          "label": "THRESH"
         },
         {
           "id": "pot_bass",
@@ -852,14 +853,14 @@
           "label_y_mm": 35.32,
           "kind": "encoder",
           "label_x_mm": 26.89,
-          "label": "SELECT" },
+          "label": "SEL" },
         {
           "id": "cv_preset",
           "x_mm": 12.90,
           "y_mm": 26.90,
           "label_y_mm": 35.32,
           "label_size_mm": 1.15,
-          "label": "SELECT.CV" },
+          "label": "SEL.CV" },
         {
           "id": "display",
           "x_mm": 10.5,
@@ -876,7 +877,8 @@
           "label_y_mm": 19.15,
           "rotation_deg": 90,
           "label_x_mm": 35.50,
-          "label_size_mm": 1.2 },
+          "label_size_mm": 1.2,
+          "label": "PROG" },
         {
           "id": "cv_drive",
           "x_mm": 7,
@@ -884,7 +886,7 @@
           "label_y_mm": 100.35,
           "label_size_mm": 1.2,
           "label_x_mm": 7,
-          "label": "IN.CV",
+          "label": "GAIN.CV",
           "label_condensed": true
         },
         {
@@ -894,7 +896,7 @@
           "label_y_mm": 100.35,
           "label_size_mm": 1.2,
           "label_x_mm": 33.34,
-          "label": "OUT.CV",
+          "label": "VOL.CV",
           "label_condensed": true
         },
         {
@@ -904,7 +906,7 @@
           "label_y_mm": 100.35,
           "label_size_mm": 1.2,
           "label_x_mm": 20.17,
-          "label": "GATE.CV",
+          "label": "THRESH.CV",
           "label_condensed": true
         },
         {
@@ -941,7 +943,7 @@
           "label_y_mm": 122.02,
           "label_size_mm": 1.1,
           "label_x_mm": 5.15,
-          "label": "AIN.L",
+          "label": "IN.L",
           "label_condensed": true
         },
         {
@@ -951,7 +953,7 @@
           "label_y_mm": 122.02,
           "label_size_mm": 1.1,
           "label_x_mm": 15.15,
-          "label": "AIN.R",
+          "label": "IN.R",
           "label_condensed": true
         },
         {
@@ -961,7 +963,7 @@
           "label_y_mm": 122.02,
           "label_size_mm": 1.1,
           "label_x_mm": 25.15,
-          "label": "AOUT.L",
+          "label": "OUT.L",
           "label_condensed": true
         },
         {
@@ -971,7 +973,7 @@
           "label_y_mm": 122.02,
           "label_size_mm": 1.1,
           "label_x_mm": 35.0,
-          "label": "AOUT.R",
+          "label": "OUT.R",
           "label_condensed": true
         },
         {
@@ -1037,13 +1039,13 @@
         "Display and vertical USB above centered selection.",
         "Jack rows: BYP / CV / EQ CV / audio.",
         "FX lamps centered over the bypass pairs at y=73.75 mm.",
-        "Bottom: AIN.L / AIN.R / AOUT.L / AOUT.R.",
+        "Bottom: IN.L / IN.R / OUT.L / OUT.R.",
         "Body, cable / hand / rack fit unqualified."
       ],
       "annotations": [],
       "document_notes": [
         "CURRENT STEREO STUDY / UNVERIFIED",
-        "6 pots + SELECT encoder; 13 signal jacks.",
+        "6 pots + SEL encoder; 13 signal jacks.",
         "8.5 mm knobs; 12 mm mounting circles.",
         "Pot rear tab span: 12.5 x 11.35 mm.",
         "Encoder rear: 13 x 14 mm illustration.",

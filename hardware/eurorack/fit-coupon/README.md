@@ -34,7 +34,7 @@ Use the Z dimensions from either build with the
 
 Coordinates are in mm from the rev-A panel's upper left. The
 [current panel sketch](../../../docs/eurorack/front-panel-sketch.md) uses centered
-`SELECT` controls and the `SELECT.CV` jack legend. The coupon tops start at rev-A
+`SEL` controls and the `SEL.CV` jack legend. The coupon tops start at rev-A
 panel y = 7.0 mm. The encoder's D/E row faces up on Stereo and down on Mono. The
 standoff holes serve the coupon only. Dashed J1 and J2 projections in `User.Drawings`
 locate future connector clearance checks. The coupons contain isolated component pads

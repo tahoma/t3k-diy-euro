@@ -32,6 +32,8 @@ PRINT_CAP_HEIGHT_MM = 2.02
 PRINT_GLYPH_GAP_MM = 0.30
 PRINT_STROKE_MM = 0.05
 CONDENSED_GLYPH_WIDTH = 0.92
+COMPACT_GLYPH_WIDTH = 0.74
+COMPACT_STROKE_MM = 0.085
 
 
 def sha256(path: Path) -> str:
@@ -58,9 +60,10 @@ def load_panel_model(path: Path) -> dict:
     return model
 
 
-def active_panel_labels() -> tuple[list[str], set[str]]:
+def active_panel_labels() -> tuple[list[str], set[str], set[str]]:
     labels = {'MONO', 'STEREO', '- - -'}
     condensed = set()
+    compact = set()
     for filename, layout_id in [('mono-layout.json', '6hp-mono'), ('layout.json', '8hp-compact')]:
         model = load_panel_model(HERE.parent / filename)
         inventory = {item['id']: item for item in model['inventory']}
@@ -70,33 +73,38 @@ def active_panel_labels() -> tuple[list[str], set[str]]:
             label = item.get('label')
             if label:
                 labels.add(label)
+                if item.get('label_style') == 'compact_print':
+                    compact.add(label)
                 if item.get('label_condensed', False):
                     condensed.add(label)
         labels.update(item['text'] for item in layout.get('annotations', []))
-    return sorted(labels), condensed
+    return sorted(labels), condensed, compact
 
 
-def print_label(text, glyph_set, cmap, glyph_bounds, space_advance, scale, x_scale=1.0):
+def print_label(text, glyph_set, cmap, glyph_bounds, space_advance, scale,
+                x_scale=1.0, stroke_mm=PRINT_STROKE_MM, x_scale_overrides=None):
     """Space the actual painted glyph bounds on the panel, in font units."""
     path = SVGPathPen(glyph_set, ntos=lambda value: f'{value:.6f}'.rstrip('0').rstrip('.'))
-    stroke = PRINT_STROKE_MM / scale
+    stroke = stroke_mm / scale
     boundary_gap = PRINT_GLYPH_GAP_MM / scale + stroke
     right = None
     blank_width = 0
+    x_scale_overrides = x_scale_overrides or {}
     for character in text:
         if character == ' ':
             blank_width += space_advance
             continue
         left_edge, _, right_edge, _ = glyph_bounds[character]
         left = 0 if right is None else right + boundary_gap + blank_width
-        transform = (x_scale, 0, 0, 1, left - left_edge * x_scale, 0)
+        glyph_scale = x_scale_overrides.get(character, x_scale)
+        transform = (glyph_scale, 0, 0, 1, left - left_edge * glyph_scale, 0)
         glyph_set[cmap[ord(character)]].draw(TransformPen(path, transform))
-        right = left + (right_edge - left_edge) * x_scale
+        right = left + (right_edge - left_edge) * glyph_scale
         blank_width = 0
     return {'path': path.getCommands(), 'ink_width': right + stroke if right is not None else 0}
 
 
-def typeset_labels(font_path: Path, labels: list[str], condensed: set[str]) -> bytes:
+def typeset_labels(font_path: Path, labels: list[str], condensed: set[str], compact: set[str]) -> bytes:
     font = TTFont(font_path)
     if font_name(font, 6) != 'ArialNarrow':
         raise ValueError('Expected regular ArialNarrow; no substitute font is accepted.')
@@ -111,6 +119,7 @@ def typeset_labels(font_path: Path, labels: list[str], condensed: set[str]) -> b
         glyph_set[cmap[ord('H')]].draw(cap_bounds)
         cap_height = cap_bounds.bounds[3]
     print_scale = (PRINT_CAP_HEIGHT_MM - PRINT_STROKE_MM) / cap_height
+    compact_scale = (PRINT_CAP_HEIGHT_MM - COMPACT_STROKE_MM) / cap_height
     glyph_bounds = {}
     for character in sorted(set(''.join(labels)) - {' '}):
         if ord(character) not in cmap:
@@ -141,6 +150,13 @@ def typeset_labels(font_path: Path, labels: list[str], condensed: set[str]) -> b
                 text, glyph_set, cmap, glyph_bounds, space_advance, print_scale,
                 x_scale=CONDENSED_GLYPH_WIDTH,
             )
+        if text in compact:
+            output[text]['compact_print'] = print_label(
+                text, glyph_set, cmap, glyph_bounds, space_advance, compact_scale,
+                x_scale=COMPACT_GLYPH_WIDTH, stroke_mm=COMPACT_STROKE_MM,
+                x_scale_overrides={'A': 1.0},  # Preserve the print clearance in the counter.
+            )
+            output[text]['compact_print']['stroke_mm'] = COMPACT_STROKE_MM
     result = {
         'schema_version': 1,
         'units_per_em': font['head'].unitsPerEm,
@@ -228,10 +244,10 @@ def main() -> None:
                         help='Optional pdftocairo SVG export of the tracked original face PDF.')
     parser.add_argument('--check', action='store_true', help='Compare expected assets without writing.')
     args = parser.parse_args()
-    labels, condensed = active_panel_labels()
+    labels, condensed, compact = active_panel_labels()
     assets = {
         HERE / 'label-texts.json': (json.dumps(labels, indent=2) + '\n').encode(),
-        HERE / 'arial-narrow-labels.json': typeset_labels(args.font, labels, condensed),
+        HERE / 'arial-narrow-labels.json': typeset_labels(args.font, labels, condensed, compact),
         HERE / 't3k-pedal-wordmark.svg': original_wordmark(args.face_svg),
     }
     for path, data in assets.items():
