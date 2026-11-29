@@ -122,9 +122,33 @@ Six parameter pot/CV pairs remain; PRESET uses the encoder plus A6/D21/index6 CV
 presence. Patched CV, including 0 V, owns preset selection. A real detector and measured qualification
 are still required. The selector supports 61 stable logical indices 0–60, displayed as 1–61, with
 CV centers `V_i = i / 12 V`: 0 V is preset 1 and 5 V is preset 61. Missing slots do not rescale the
-map and no CV bank layer is required. Push/browse/confirmation gestures, unpatched startup,
-persistence and unplug/manual return remain #7/#28 decisions. #20 verifies a real push-encoder
-part and its mechanical fit; no REC gesture is adopted. PRESET CV's ADC remains assigned.
+map and no CV bank layer is required. Unpatched, encoder turns browse without loading; a short push
+requests the candidate. Unpatched startup restores the last successfully activated or explicitly
+confirmed manual preset, using display 1 only when the saved identity is missing/invalid. A valid saved ID with an unavailable
+payload is still requested with dry/error, not remapped to a neighboring preset. CV unplugging keeps
+the committed active preset rather than restoring an older manual choice; invalidate pending requests
+from the prior CV owner so they cannot publish afterward. While CV is patched, ignore encoder turns
+and pushes, keep the display following CV selection, and do not queue gestures or update a hidden
+manual candidate. On unplug, seed the candidate from the committed active preset and discard the
+pre-CV manual candidate. With no active preset, stay dry and seed from the remembered manual selection
+(or display 1 without a valid saved identity), requiring a fresh short push to load. Each clockwise
+detent advances one slot; counterclockwise retreats one. Clamp at display 1/61 without wrapping or
+acceleration. Pushing the already active candidate cancels another pending load and confirms/remembers
+that preset without reloading. V1 uses one ordinary push action at most once per physical push, with
+no added double/long/hold-repeat action. #20 verifies a real push-encoder part and its mechanical
+fit; no REC gesture is adopted. PRESET CV's ADC remains assigned.
+
+A persistent manual bookmark is new module work; the current pedal does not implement it. Update
+its saved identity only from successful manual activation or explicit confirmation of the already
+active preset, never CV selection, browsing, failure or superseded work. The persistence owner must
+define storage location/backend, save timing, wear/power-failure behavior and bank-update policy. Safe write/erase while code executes from QSPI
+is unresolved; selecting this UX does not select a flash region, extra storage IC or power budget.
+[Backend decision #69](https://github.com/tahoma/t3k-diy-euro/issues/69) precedes schematic/PCB freeze
+#34; [persistent-state implementation #70](https://github.com/tahoma/t3k-diy-euro/issues/70) blocks
+selector implementation #28. Keep persistence effects outside the audio callback and preserve the
+accepted dry/failure policy. [Long-press cancel #71](https://github.com/tahoma/t3k-diy-euro/issues/71)
+and [acceleration #72](https://github.com/tahoma/t3k-diy-euro/issues/72) are post-v1 studies blocked by
+#40; they do not gate v1 work.
 
 ## Feasibility before promising processing combinations
 
@@ -170,8 +194,12 @@ request a bounded preset selection → prepare outside the audio callback → pu
 report requested/active/loading/error status**. [ADR 0001](decisions/0001-stereo-ux-contract.md)
 accepts dry fallback before a preset is ready, retention of the last valid
 preset on failure, and skipping superseded requests. ADR 0008 preserves live patched-CV startup
-after qualification; unpatched encoder startup/persistence remain open in #7/#28. Publication uses a
-coherent stereo transaction; if exclusive preparation/activation is needed, use bounded dry-through following the pedal's audible
+after qualification. Unpatched startup requests the last successful manual bookmark, with display 1
+only for a missing/invalid saved identity; CV unplug retains the committed active preset. Manual
+pushes and stable CV addresses authorize requests to the same loader/publication boundary. Browsing
+changes only a candidate: if pushed request B is loading while C is browsed, B continues until a later
+push actually requests C. Publication
+uses a coherent stereo transaction; if exclusive preparation/activation is needed, use bounded dry-through following the pedal's audible
 policy. Exact ownership/publication and transition conditioning/duration require measured design in
 #4/#27. The existing volatile flag and fixed delay are not a completed solution.
 

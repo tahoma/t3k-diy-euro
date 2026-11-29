@@ -22,8 +22,16 @@
   Follow [ADR 0008](docs/eurorack/decisions/0008-61-preset-push-encoder.md): v1 supports 61 stable slots,
   displayed 1–61 (logical IDs 0–60), with a required push encoder and PRESET CV at one preset per
   semitone: center voltage `(display_index-1)/12` V over 0–5 V. Preserve holes and fixed voltage
-  identities; there is no separate CV performance bank. Push gestures, unpatched startup/persistence
-  and CV-unplug manual return remain #7/#28 decisions, not permission to invent defaults.
+  identities; there is no separate CV performance bank. Manual turn browses without loading; short
+  push requests the candidate. Unpatched startup restores the last successful manual slot (preset 1
+  only if no valid saved identity exists). CV removal retains the committed active preset and
+  cancels unpublished CV requests. While CV is patched, ignore turns/pushes with no queued actions;
+  keep CV requested/active/error indication. On CV unplug, seed browsing from the committed active
+  preset and discard the old candidate. With no active preset, stay dry, seed remembered manual/1
+  and wait for a fresh push. CW/CCW changes exactly one slot per detent, clamped at 1/61 without
+  wrap or acceleration. Same-active push confirms/remembers without reload and cancels different
+  pending work. Each physical push confirms at most once; no extra long/double/hold-repeat action
+  ships in v1. #71/#72 investigate long-press cancel/acceleration only after #40.
 - Accepted issue #6 jack ranges are -5 to +5 V for BASS/MID/TREBLE, with 0 V flat, and 0 to +5 V
   for INPUT/OUTPUT/GATE threshold/PRESET. Nominal stereo audio is 10 Vpp with a clean 20 Vpp design
   target and matching fixed dry gain. Rack power is +/-12 V with locally generated digital power,
@@ -45,12 +53,20 @@
   OUTPUT to zero must not mute bypass. Follow ADR 0002's dry-gain/quality targets;
   [#17](https://github.com/tahoma/t3k-diy-euro/issues/17) implements and measures analog/converter calibration.
 - Follow settled live PRESET CV when patched, including valid 0 V; qualify insertion detection on
-  required D26. Unpatched encoder startup/return policy remains open under ADR 0008.
+  required D26. Unpatched startup restores the last successful manual preset under ADR 0008;
+  CV unplug keeps the committed active preset, rather than reloading the prior manual slot.
   Until the first valid preset is ready, route
   dry; a later load failure keeps the last working preset and reports an error. The latest stable
   request wins: superseded loads cannot publish, and returning to the active preset cancels pending
   work without unnecessary reload. Publish the shared preset coherently to both channels while
   retaining each channel's bypass commands.
+- Persist only successful manual activations or same-active manual confirmations, never browsing,
+  CV changes, CV-unplug retention, failed or superseded loads.
+  A valid saved identity whose payload is now unavailable must fail visibly/dry rather than selecting
+  a neighboring slot or preset 1. The persistence backend, erase ownership, safe writes during QSPI
+  execution, power-loss window and bank-update handling require explicit design; do not assume the
+  SDK PersistentStorage helper or spare flash space already supplies a safe settings service.
+  #69 selects the backend/hardware contract before #34 freeze; #70 implements it before #28 completion.
 - Label the processing LEDs **FX** in both mono and stereo panel designs, retaining L/R identity
   for the stereo pair. A bypass LED is lit while its channel is processing and off while dry/bypassed, including the
   initial fallback; processing silence does not extinguish it. Use a linked noise-gate decision/

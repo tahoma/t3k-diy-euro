@@ -286,11 +286,48 @@ def validate_preset_selector(selector):
             'below_range': 'clamp_first_slot', 'above_range': 'clamp_last_slot',
             'boundary_filtering': 'pending_issues_24_28'},
         'source_priority': 'patched_cv_over_encoder',
-        'open_ux': ['push_gesture', 'startup', 'manual_return_after_cv_unplug', 'browse_confirm'],
+        'manual_behavior': {
+            'scope': 'manual_ownership_only', 'turn': 'browse_candidate_only',
+            'short_push': 'request_browsed_candidate',
+            'same_active_push': {'action': 'manual_confirmation', 'reload': False,
+                                 'cancel_different_pending_request': True,
+                                 'update_remembered_manual_identity': True, 'persistence_eligible': True},
+            'button_gestures': {'max_actions_per_physical_push': 1, 'long_push_extra_action': 'none',
+                                'double_push_extra_action': 'none', 'hold_repeat': False},
+            'scroll': {'clockwise': 'increment_one_per_detent',
+                       'counterclockwise': 'decrement_one_per_detent',
+                       'stable_id_min': 0, 'stable_id_max': 60, 'wrap': False, 'acceleration': False}},
+        'startup': {'cv_patched': 'follow_live_stable_cv',
+                    'cv_unpatched': 'restore_last_successful_manual_identity',
+                    'without_valid_saved_identity': {'display_slot': 1, 'stable_id': 0},
+                    'preset_load_failure': 'existing_dry_or_last_working_contract'},
+        'cv_unplug': {
+            'with_active_preset': 'retain_committed_active_preset_without_new_load',
+            'unpublished_cv_requests': 'invalidate_on_unplug',
+            'active_candidate_seed': 'committed_active_identity', 'discard_old_browse_candidate': True,
+            'without_active_preset': {'audio': 'remain_dry',
+                                      'candidate': 'remembered_manual_identity_or_stable_id0',
+                                      'load': 'fresh_manual_push_required'}},
+        'persistence': {
+            'required_for_manual_startup': True,
+            'update_only_after': 'successful_manual_activation_or_same_active_confirmation',
+            'excluded_events': ['cv_activation', 'encoder_turn', 'manual_request_before_success',
+                                'failed_request', 'superseded_request', 'cv_unplug_retention'],
+            'backend': 'unselected', 'storage_location': 'unselected',
+            'storage_area_reserved': False, 'new_hardware_reserved': False,
+            'write_coalescing_and_wear_policy': 'unselected', 'power_loss_window': 'unselected',
+            'saved_identity_validation_and_catalog_replacement_policy': 'unselected'},
+        'encoder_while_cv_patched': {'turn': 'ignore', 'push': 'ignore', 'display': 'cv_selection',
+                                     'queue_gestures': False, 'update_hidden_manual_candidate': False},
+        'open_ux': [],
+        'open_implementation': ['encoder_part_and_edge_capture_qualification',
+                                'cv_boundary_filtering_and_error_budget',
+                                'persistence_backend_and_durability_policy',
+                                'catalog_replacement_and_saved_identity_validation'],
         'recovery_binding': 'not_adopted', 'part_selected': False,
         'firmware_enabled': False, 'cv_presence_qualified': False,
-        'pending_issues': [7, 20, 24, 28]},
-        'Require the accepted 61-slot push encoder/CV contract; keep gestures, part and qualification open')
+        'pending_issues': [20, 24, 28]},
+        'Require all accepted selector UX while leaving implementation and persistence backend unselected')
     cv = selector['cv_mapping']
     ids = list(range(cv['stable_id_min'], cv['stable_id_max'] + 1))
     centers = [Fraction(slot, cv['steps_per_volt']) for slot in ids]
@@ -394,7 +431,46 @@ def self_test(data, source):
     case('selector silently enables firmware')['architecture']['preset_selector']['firmware_enabled'] = True
     case('selector silently picks an encoder part')['architecture']['preset_selector']['part_selected'] = True
     case('selector adds REC gesture')['architecture']['preset_selector']['recovery_binding'] = 'preset_push'
-    case('selector silently settles startup UX')['architecture']['preset_selector']['open_ux'].remove('startup')
+    case('no-active CV unplug loads without fresh push')['architecture']['preset_selector']['cv_unplug']['without_active_preset']['load'] = 'automatic_load'
+    case('turning encoder immediately loads a preset')['architecture']['preset_selector']['manual_behavior']['turn'] = 'request_preset'
+    case('short push requests active instead of browsed candidate')['architecture']['preset_selector']['manual_behavior']['short_push'] = 'request_active_preset'
+    case('manual gesture policy overrides patched CV')['architecture']['preset_selector']['manual_behavior']['scope'] = 'all_source_states'
+    case('CV-patched encoder turn changes candidate')['architecture']['preset_selector']['encoder_while_cv_patched']['turn'] = 'browse'
+    case('CV-patched push requests a preset')['architecture']['preset_selector']['encoder_while_cv_patched']['push'] = 'request_candidate'
+    case('CV-patched display hides CV selection')['architecture']['preset_selector']['encoder_while_cv_patched']['display'] = 'manual_candidate'
+    case('CV-patched gestures are queued')['architecture']['preset_selector']['encoder_while_cv_patched']['queue_gestures'] = True
+    case('CV-patched encoder edits hidden manual candidate')['architecture']['preset_selector']['encoder_while_cv_patched']['update_hidden_manual_candidate'] = True
+    case('unpatched startup forgets last successful manual identity')['architecture']['preset_selector']['startup']['cv_unpatched'] = 'always_slot1'
+    case('patched startup restores saved manual instead of live CV')['architecture']['preset_selector']['startup']['cv_patched'] = 'restore_manual'
+    case('startup missing saved identity defaults to display0')['architecture']['preset_selector']['startup']['without_valid_saved_identity']['display_slot'] = 0
+    case('startup missing saved identity defaults to stableID1')['architecture']['preset_selector']['startup']['without_valid_saved_identity']['stable_id'] = 1
+    case('saved preset load failure silently searches a different slot')['architecture']['preset_selector']['startup']['preset_load_failure'] = 'search_first_loadable_slot'
+    case('CV unplug reloads remembered manual preset')['architecture']['preset_selector']['cv_unplug']['with_active_preset'] = 'reload_manual'
+    case('CV request publishes after unplug')['architecture']['preset_selector']['cv_unplug']['unpublished_cv_requests'] = 'allow_to_publish'
+    case('persistence remembers requested rather than activated manual preset')['architecture']['preset_selector']['persistence']['update_only_after'] = 'manual_request'
+    for event in ['cv_activation', 'encoder_turn', 'manual_request_before_success', 'failed_request', 'superseded_request', 'cv_unplug_retention']:
+        case(f'persistence writes {event}')['architecture']['preset_selector']['persistence']['excluded_events'].remove(event)
+    case('persistence backend selected incidentally')['architecture']['preset_selector']['persistence']['backend'] = 'qspi_persistent_storage'
+    case('persistence claims a flash area')['architecture']['preset_selector']['persistence']['storage_area_reserved'] = True
+    case('persistence adds hardware')['architecture']['preset_selector']['persistence']['new_hardware_reserved'] = True
+    case('persistence silently promises immediate durability')['architecture']['preset_selector']['persistence']['power_loss_window'] = 'zero'
+    case('CV unplug seeds browse from old manual instead of committed active')['architecture']['preset_selector']['cv_unplug']['active_candidate_seed'] = 'old_manual_identity'
+    case('CV unplug preserves stale browse candidate')['architecture']['preset_selector']['cv_unplug']['discard_old_browse_candidate'] = False
+    case('no-active CV unplug guesses an audio route')['architecture']['preset_selector']['cv_unplug']['without_active_preset']['audio'] = 'process_candidate'
+    case('no-active CV unplug seeds browse from failed CV request')['architecture']['preset_selector']['cv_unplug']['without_active_preset']['candidate'] = 'latest_cv_request'
+    case('clockwise encoder movement decrements')['architecture']['preset_selector']['manual_behavior']['scroll']['clockwise'] = 'decrement_one_per_detent'
+    case('encoder scroll wraps at endpoints')['architecture']['preset_selector']['manual_behavior']['scroll']['wrap'] = True
+    case('encoder scroll adopts acceleration in v1')['architecture']['preset_selector']['manual_behavior']['scroll']['acceleration'] = True
+    case('encoder scroll skips slots per detent')['architecture']['preset_selector']['manual_behavior']['scroll']['clockwise'] = 'increment_two_per_detent'
+    case('same-active confirmation reloads processing')['architecture']['preset_selector']['manual_behavior']['same_active_push']['reload'] = True
+    case('same-active confirmation leaves different request pending')['architecture']['preset_selector']['manual_behavior']['same_active_push']['cancel_different_pending_request'] = False
+    case('same-active confirmation fails to remember manual identity')['architecture']['preset_selector']['manual_behavior']['same_active_push']['update_remembered_manual_identity'] = False
+    case('same-active confirmation cannot be persisted')['architecture']['preset_selector']['manual_behavior']['same_active_push']['persistence_eligible'] = False
+    case('one physical push dispatches twice')['architecture']['preset_selector']['manual_behavior']['button_gestures']['max_actions_per_physical_push'] = 2
+    case('long push adopts cancel in v1')['architecture']['preset_selector']['manual_behavior']['button_gestures']['long_push_extra_action'] = 'cancel_browse'
+    case('double push adopts an extra action in v1')['architecture']['preset_selector']['manual_behavior']['button_gestures']['double_push_extra_action'] = 'load_slot1'
+    case('held push repeats requests')['architecture']['preset_selector']['manual_behavior']['button_gestures']['hold_repeat'] = True
+    case('accepted manual UX returns to undecided')['architecture']['preset_selector']['open_ux'] = ['browse_confirm']
     case('selector loses patched zero detection')['architecture']['preset_selector']['cv_presence']['patched_zero_detection_required'] = False
     case('selector has 64 rather than 61 supported slots')['architecture']['preset_selector']['supported_slots'] = 64
     case('preset CV has 61 bins without endpoint centers')['architecture']['preset_selector']['cv_mapping']['steps_per_volt'] = 61 / 5

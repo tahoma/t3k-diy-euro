@@ -81,8 +81,31 @@ endpoint. Do not rescale addresses to the number of populated presets or compact
 
 PRESET CV retains A6/D21 at scan index 6. Require encoder A/B/push D3/D4/D5 and qualified D26
 insertion sensing: patched 0 V selects preset 1 and must not return ownership to the encoder.
-There is no PRESET pot. The accepted push hardware does not yet choose browse/confirm, REC gestures,
-unpatched startup/persistence or manual return on unplug; #7/#28 must settle those policies.
+There is no PRESET pot. Manual turning browses a candidate without loading; a short push requests
+its load. Unpatched startup requests the last successfully loaded manual slot, or preset 1 only
+when no valid saved selection identity exists. With CV patched, ignore encoder turns/pushes and
+continue CV requested/active/error indication; no gesture is queued. CV removal cancels unpublished
+CV loads and keeps/resumes the committed active preset without reloading the old manual slot.
+It seeds browsing from that active preset and discards the pre-CV candidate. If no preset has ever
+committed, stay dry, seed the remembered manual identity (or 1 when none is valid), and wait for a
+fresh push. CW advances/CCW decrements one preset per detent; clamp at 1/61, with no wrap/acceleration.
+Browsing changes no authorized request: a previously confirmed load may continue while another
+candidate is browsed, until a new push or source-ownership change supersedes it.
+
+Pushing the active candidate is a successful manual confirmation without reload; cancel any different
+pending request and make this slot eligible for manual persistence. Each physical push confirms at
+most once. No additional long-press/double-click/hold-repeat action is assigned in v1.
+
+Browse candidate, authorized request, committed active preset and saved manual identity are separate
+states. Save only successful manual activation or same-active confirmation, not CV events,
+browsing, unplug retention or failed/superseded requests.
+A valid saved identity with unavailable content fails visibly/dry; it does not silently fall back to
+preset 1. Backend/storage ownership, safe QSPI execution/write handling, update compatibility and
+persistence write/power-loss policy remain unselected. #69 selects that contract before #34 freeze;
+#70 implements persistence before #28 completion. #8/#28 still specify exact display/capture/debounce/
+threshold timing and qualification. [#71](https://github.com/tahoma/t3k-diy-euro/issues/71) and
+[#72](https://github.com/tahoma/t3k-diy-euro/issues/72) investigate long-press cancel/acceleration only
+after v1 acceptance #40, with no outgoing v1 gate. No REC gesture is adopted.
 
 The noise gate compares filtered normalized `x*x` against a power threshold. A full-scale sine has
 mean-square 0.5 (-3.0103 dB on this detector scale); do not substitute `10^(T/20)` or assume a
@@ -182,8 +205,10 @@ threshold-control mapping above is accepted.
 
 ## Accepted preset lifecycle
 
-- Startup follows settled live PRESET CV when patched. Unpatched encoder startup/persistence and
-  unplug/manual return remain open in ADR 0008; no absolute pot position exists. Until the first valid preset is ready,
+- Startup follows settled live PRESET CV when patched; otherwise request the last successful manual
+  slot, using preset 1 only when no valid saved identity exists. Manual browsing requires short-push
+  confirmation; CV owns requests and ignores encoder actions while patched. CV removal retains the
+  committed active preset and invalidates unpublished CV work. Until the first valid preset is ready,
   route the parameter-independent dry path; a later failed load retains the last working preset
   and reports an error.
 - The latest stable request wins. With A active, B loading and C newly selected, B cannot publish;
@@ -391,7 +416,7 @@ left/right profile, with six shared parameter pot/CV mappings and one PRESET enc
 measured stereo DSP capacity or sensing reliability. See [ADR 0005](decisions/0005-seed3-resource-allocation.md).
 
 D29/D30 are reserved presence inputs; initializing secondary USB on them would conflict. Onboard
-USB uses separate PA11/PA12. No additional USB port is reserved. PRESET push hardware is required on D5 under ADR 0008; its gesture remains open. BOOT/RESET are not on the 40-pin header.
+USB uses separate PA11/PA12. No additional USB port is reserved. PRESET push hardware is required on D5; its ordinary-push-only behavior is accepted under ADR 0008. BOOT/RESET are not on the 40-pin header.
 
 ## Required encoder and internal spare-GPIO connector
 
@@ -493,7 +518,7 @@ No MIDI event/control priority or shipping support is introduced by this reserva
 | Interface | Nominal musical range / mapping | Allowed design envelope and performance | Fault / unplugged / unpowered behavior |
 | --- | --- | --- | --- |
 | Six parameter CVs and pots | Accepted mixed voltage families and musical mappings above; patched CV replaces the ignored pot. | Nominal 100 kohm CV inputs; 95% applied gain <=10 ms, EQ/threshold-dB <=20 ms. #15/#24 allocate accuracy, stationary noise, source dependence, ADC margins and implementation. | Current-pot return with smoothing/no pickup; musical endpoint saturation; sustained +/-15 V powered/off/partial-power protection. #15 verifies insertion, injection and recovery. |
-| Preset encoder/CV | 61 stable slots; 0 to +5 V centers `id/12`, required push encoder and D26 CV priority. #7/#28 settle remaining gestures/startup/manual return and stable quantization. | Nominal 100 kohm input; 16 steps/s at 62.5 ms is an unmeasured R&D objective. #4/#27/#28 qualify bins and measure activation, dry interval, actual dwell and status latency. | Initial fallback dry; later failure keeps/restores the last working preset with error. Superseded loads cannot publish; return to a still-ready active preset avoids redundant reload. +/-15 V protection and endpoint saturation apply. |
+| Preset encoder/CV | 61 stable slots; 0 to +5 V centers `id/12`, required push encoder and D26 CV priority. Manual turn browses/short push loads; unpatched startup restores manual selection; CV unplug keeps active. Remaining edges and quantization stay #7/#28 work. | Nominal 100 kohm input; 16 steps/s at 62.5 ms is an unmeasured R&D objective. #4/#27/#28 qualify bins and measure activation, dry interval, actual dwell and status latency. | Initial fallback dry; later failure keeps/restores the last working preset with error. Superseded loads cannot publish; return to a still-ready active preset avoids redundant reload. +/-15 V protection and endpoint saturation apply. |
 | Audio L/R | Accepted input normaling, 10 Vpp nominal and clean 20 Vpp target. #17 determines independent ADC/DAC volts/dBFS/dBu calibration. | Nominal 100 kohm inputs; total output impedance <=100 ohm into loads >=10 kohm. Accepted dry quality table above; #17 verifies clipping/headroom and all quality targets. | Unpatched source cases above; sustained +/-15 V input fault envelope, including partial power. #17/#14 specify output shorts, overload recovery and power transients. |
 | Dry bypass | Skip INPUT GAIN, noise gate, EQ, NAM, IR and OUTPUT; use the selected input source with fixed matching transfer. | 0 dB +/-0.5 dB at 1 kHz and the full quality table require #17 calibration/validation. #27 defines safe temporary dry preparation/handoff and measured bounds. | Dry before the first valid preset; preserve/restore prior good preset on later failure. LED off for dry; OUTPUT=0 never mutes bypass, fallback or handoff. |
 | Bypass L/R | Unpatched follows current toggle; patched HIGH requests BYPASS, LOW requests PROCESS. LOW <=1 V, HIGH >=3 V; floating patched cable LOW. | Capture both high/low intervals >=1 ms; audible onset <=2 ms when the requested route is available. Keep commands live during loading and measure dry occupancy separately. #18 derives exact thresholds; #29 verifies timing; toggle debounce and LED latency are separate allocations. | Ignore toggle while patched; removal restores its current position. Initial LOW until qualified HIGH, including already-high boot/insertion. Sustained +/-15 V powered/off/partial-power protection applies; #18/#29 qualify insertion/noise behavior. |

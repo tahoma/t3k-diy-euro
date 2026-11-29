@@ -27,8 +27,9 @@ The main interface goals are:
   Patched parameter CV replaces the pot; unplugging returns to its current position with smoothing.
 - One shared PRESET push encoder and overriding PRESET CV input, with **61 supported positions**.
   Logical indices 0–60 display as 1–61; CV centers are `i / 12 V`, from 0 V = preset 1 to
-  5 V = preset 61. Patched 0 V retains CV ownership. Push gestures, unpatched startup/persistence
-  and return to manual selection after unplugging remain open in #7/#28.
+  5 V = preset 61. Unpatched, turn to browse and short-push to request loading; startup restores the
+  last successfully activated or explicitly confirmed manual selection. Patched CV owns selection
+  even at 0 V and encoder gestures are ignored. CV unplugging keeps the committed active preset.
 - True left/right processing in the stereo front end, with separate mutable DSP state, shared
   parameters/preset and linked noise gating across processing channels. LEFT/MONO normaling and
   per-channel bypass behavior have explicit contracts.
@@ -57,6 +58,28 @@ retains historical pot/encoder comparisons and source-backed storage examples. S
 does not guarantee that every worst-case set of 61 payloads fits the inherited flash window, or that
 all presets activate at the R&D sequencing rate. The current app and pedal selector still expose
 four presets; their compatibility is retained.
+
+While CV is patched, the display follows CV; no encoder gestures are queued or hidden manual
+candidate updated. On unplug, seed browsing from the active preset and discard the pre-CV candidate.
+With none active, stay dry with the remembered manual candidate (or display 1 without a valid saved
+identity) and wait for a fresh short push. Clockwise advances one slot per detent and counterclockwise
+retreats one, clamped at display 1/61 without wrapping or acceleration. Browsing never changes an
+authorized request: a pushed load continues while another candidate is browsed. Pushing the already
+active preset cancels any other pending load and confirms/remembers it without reloading. V1 uses
+one ordinary push action at most once per physical push, with no added double/long/hold-repeat action.
+
+The saved manual bookmark changes only after successful manual activation or explicit confirmation
+of the already active preset, never from CV selection, browsing or failed/superseded requests.
+Unpatched startup requests display 1 only without a valid saved identity. A valid saved identity whose
+payload is unavailable is still requested, with dry fallback/error rather than a neighboring preset. Persistent storage is new work:
+the pedal has no such bookmark, safe QSPI writes during execute-in-place operation remain unresolved,
+and no storage location, extra IC or power allocation is selected.
+[Backend decision #69](https://github.com/tahoma/t3k-diy-euro/issues/69) precedes PCB freeze #34;
+[persistence implementation #70](https://github.com/tahoma/t3k-diy-euro/issues/70) blocks selector
+implementation #28. Save timing and bank-update policy remain implementation work.
+[Long-press cancel #71](https://github.com/tahoma/t3k-diy-euro/issues/71) and
+[acceleration #72](https://github.com/tahoma/t3k-diy-euro/issues/72) are investigations blocked by
+v1 acceptance #40; they do not gate v1 work.
 
 SD expansion is [deferred beyond v1](docs/eurorack/decisions/0006-defer-sd-expansion.md). V1 uses front
 USB and onboard QSPI; it has no SD socket, panel opening or SD reservation. The later

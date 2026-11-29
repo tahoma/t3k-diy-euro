@@ -10,7 +10,7 @@ The current sources still implement the original pedal unless an implementation 
 | ID | Requirement | Required outcome |
 | --- | --- | --- |
 | UX-01 | Shared parameter control | INPUT GAIN, OUTPUT, BASS, MID, TREBLE, and GATE each have a pot and overriding CV jack. The six controls are shared across the stereo pair. Patched CV replaces its pot; unplugging returns to the current pot value with smoothing and no pickup. OUTPUT affects the processed path, not dry bypass. |
-| UX-02 | Shared preset selection | Replace the four-position rotary selector with a shared PRESET push encoder and overriding PRESET CV input under [ADR 0008](decisions/0008-61-preset-push-encoder.md). Six parameter pot/CV pairs remain; PRESET has no pot. Patched CV, including 0 V, owns selection. Push gestures, unpatched startup/persistence and unplug/manual-return behavior remain open in #7/#28. |
+| UX-02 | Shared preset selection | Replace the four-position rotary selector with a shared PRESET push encoder and overriding PRESET CV input under [ADR 0008](decisions/0008-61-preset-push-encoder.md). Six parameter pot/CV pairs remain; PRESET has no pot. Unpatched turning only browses; a short push requests loading that candidate. Patched CV, including 0 V, owns selection. Unplugging retains the committed active preset without returning to an older manual selection. While CV is patched, ignore encoder turns/pushes and display the CV selection; do not queue gestures or update a hidden manual candidate. On unplug, seed the candidate from the committed active preset and discard the pre-CV candidate. With none active, stay dry, seed the candidate from the remembered manual selection (or display 1 without a valid saved identity), and wait for a fresh push. Clockwise advances one slot per detent, clamped at 1/61 without acceleration. Browsing does not change the authorized load request. A push on the already active preset cancels another pending load and confirms/remembers the active selection without reloading. V1 has one ordinary push action at most once per physical push, with no additional double/long/hold-repeat action. |
 | UX-03 | True stereo audio | Expose two inputs and two outputs with separate mutable EQ/NAM/convolver histories. LEFT/MONO feeds both separate DSP channels only when RIGHT is unpatched; selected input sources are [silence, R] for RIGHT-only, [L, R] for both patched, and [silence, silence] for neither patched. These describe input excitation, not forced zero outputs or cleared tails. Do not substitute duplicated processed output for two channels. |
 | UX-04 | Paired bypass control | Provide one maintained toggle, LED indication, and overriding gate input per audio channel. While patched, ignore the toggle: high requests BYPASS and low requests PROCESS. Unplugging restores the toggle's current physical position. See [ADR 0001](decisions/0001-stereo-ux-contract.md). |
 | UX-05 | Front USB updates and service recovery | Extend the on-Seed USB-C connection for routine preset uploads and software-triggered firmware updates while the application responds, without removing the module. Forced recovery may require removal to reach the Seed's BOOT/RESET controls. No dedicated front REC control is required. The PRESET encoder push is a selector input under ADR 0008; no updater/recovery gesture is adopted. See [ADR 0003](decisions/0003-front-usb-updates-and-service-recovery.md). |
@@ -20,7 +20,7 @@ The current sources still implement the original pedal unless an implementation 
 | UX-09 | Eurorack power | Use rack +12 V, ground and -12 V with locally generated digital power and no rack +5 V requirement. Provide protection, regulation, grounding and a published current/thermal budget. |
 | UX-10 | Seed3 product target | Final electrical/mechanical acceptance uses Seed3 on the new carrier. Qualified older Seed hardware may supply explicitly identified R&D evidence without changing the target. |
 | UX-11 | Dry bypass independence | Dry bypass skips INPUT GAIN, noise gate, EQ, NAM, IR and the OUTPUT pot/CV. Processed OUTPUT at zero must not mute bypass. Fixed dry gain/quality targets are accepted in [ADR 0002](decisions/0002-electrical-interface-contract.md); [#17](https://github.com/tahoma/t3k-diy-euro/issues/17) implements and measures the analog/converter calibration. |
-| UX-12 | Preset startup and publication | Follow patched live PRESET CV after startup qualification. Unpatched encoder startup and persistence remain open in #7/#28. Route dry until the first valid preset is ready; later failures retain the last working preset and report an error. The latest stable request wins; superseded loads cannot publish, and returning to the active preset cancels pending work without unnecessary reload. Publish one shared preset coherently to both channels while retaining their bypass commands. |
+| UX-12 | Preset startup and publication | Follow patched live PRESET CV after startup qualification. Unpatched startup requests the last successfully activated or explicitly confirmed manual preset; only a missing/invalid saved identity falls back to display 1. A valid saved identity whose payload is unavailable is still requested, with dry/error rather than a neighboring preset. The saved bookmark changes only from successful manual activation or explicit confirmation of the already active preset, never CV/browse/failed/superseded requests. Backend/save timing/bank-update policy remain implementation work in #69/#70. Route dry until the first valid preset is ready; later failures retain the last working preset and report an error. The latest stable request wins; superseded loads cannot publish, and returning to the active preset cancels pending work without unnecessary reload. Publish one shared preset coherently to both channels while retaining their bypass commands. |
 | UX-13 | Processing indication | Each bypass LED is lit while its channel is processing and off while dry/bypassed, including the initial dry fallback. Silence from the noise gate or OUTPUT at zero is still processing. |
 | UX-14 | Linked noise gate | Use a common gate decision/gain envelope across channels currently processing. Bypassed audio is ungated and bypassed channels are excluded from the linked detector. This shared control does not merge the channels' EQ/NAM/convolver histories. |
 | UX-15 | Preset handoff | Keep the active preset committed and recoverable; prefer continuing its processing where safe. Required exclusive preparation or activation may use bounded temporary dry routing rather than intentional silence, using the parameter-independent dry path. Publish the latest candidate or restore the prior good preset on failure, without assuming memory for two engines. Safe synchronization and measured bounds belong to [#27](https://github.com/tahoma/t3k-diy-euro/issues/27); the pedal's fixed delay is not adopted as synchronization. |
@@ -57,7 +57,7 @@ or REC gesture.
 | --- | --- | --- |
 | Control source transition implementation | Meet the accepted 10/20 ms settling targets; establish ADC headroom, calibration/noise/source-impedance budgets and insertion-transient behavior. Preserve replacement/current-pot return and the accepted transfer laws in [ADR 0002](decisions/0002-electrical-interface-contract.md). | `cv-cell`, `adc-controls` |
 | Control transfer validation | Validate selected voltage families, linear electrical pot travel, musical laws, endpoint saturation and +/-15 V powered/unpowered input tolerance; publish component-dependent accuracy and current/rail-injection limits. | `cv-cell`, `adc-controls` |
-| Preset selection specifications | Implement the accepted 61-position push-encoder/CV contract in [ADR 0008](decisions/0008-61-preset-push-encoder.md). Resolve quantization boundaries/hysteresis/dwell, empty-slot indication, measurable stability/load latency, requested-versus-active/error indication, push/browse/confirmation gestures, unpatched startup/persistence and unplug/manual return. Initial/later failure routing and latest-stable-request publication remain accepted; patched CV owns selection even at 0 V. | `preset-contract` |
+| Preset selection specifications | Implement the accepted 61-position push-encoder/CV contract in [ADR 0008](decisions/0008-61-preset-push-encoder.md). Resolve quantization boundaries/hysteresis/dwell, empty-slot indication, measurable stability/load latency, requested-versus-active/error indication and persistence backend/save timing/bank-update policy. Preserve same-active confirmation without reload and one ordinary push action at most once per physical push, with no added double/long/hold-repeat action. V1 stepping is clamped at one slot per detent without acceleration. Preserve accepted unpatched browse/short-push loading, restore-last-successful-manual startup and active-preset retention on CV unplug. Initial/later failure routing and latest-stable-request publication remain accepted; patched CV owns selection even at 0 V. | `preset-contract` |
 | Bypass and transition implementation | Derive actual trip points/hysteresis within LOW<=1 V/HIGH>=3 V bounds and meet the accepted 1 ms pulse/2 ms onset target. Specify valid-input qualification and measured dry-handoff bounds; implement safe publication rather than copying the pedal's fixed delay. | `bypass-io`, `bypass-state`, `preset-loader` |
 | Audio electrical transfer | Validate the accepted 10 Vpp nominal/20 Vpp clean swing, fixed dry gain, loading and quality targets. Measure ADC/DAC calibration independently and record clipping, tolerances, rail and load conditions. | `audio` |
 | Supported processing and sequencing | Measure stereo NAM/IR profiles, state placement, CPU/memory margins and transition costs. Test 16-step/s sequencing, distinguishing cold/warm/cached cases, actual activation/dry/dwell and skipped steps; validate linked gating. Record a product tradeoff if targets cannot fit. | `dsp-feasibility`, `preset-loader`, `preset-selector` |
@@ -91,13 +91,46 @@ component conditioning/calibration and discrete preset quantization remain downs
 For PRESET, patched CV owns selection even at 0 V, requiring a qualified presence detector rather
 than voltage-only inference. Its centers are `V_i = i / 12 V` for logical index `i` from 0 through 60;
 0 V requests display 1 and 5 V requests display 61. Missing positions are not compacted or rescaled,
-and no CV bank layer is required. The encoder's push/browse/confirmation gestures, unpatched startup,
-persistence and return to manual selection after unplugging remain open in #7/#28. Startup with
-patched CV follows that source after qualification. If A is active, B is loading and C becomes the
-latest stable selection, B cannot publish:
-retain A as committed and recoverable while C is prepared, allowing bounded dry during required
-exclusive preparation or activation. Returning to A cancels
-B without unnecessary reload. Before any valid preset, use dry; a later failure keeps the last
+and no CV bank layer is required. Unpatched encoder turns change only the browsed candidate; a
+short push requests its load. Browsing alone does not change the sounding preset. At unpatched
+startup, request the last successfully activated or explicitly confirmed manual preset. If the saved
+identity is missing or invalid, request display 1 (logical ID 0). A valid saved ID whose payload is now missing, invalid or
+incompatible remains the requested ID: use dry/error until a valid preset is ready, without silently
+selecting a neighboring slot. Startup with patched CV follows that source after qualification.
+
+CV unplugging keeps the committed active preset and does not automatically restore an older manual
+selection. Invalidate pending requests from the former CV owner so they cannot publish after unplug.
+Seed the browsed candidate from that committed active preset and discard the pre-CV manual candidate.
+If no preset is active, remain dry and seed the candidate from the remembered manual selection, or
+display 1 only when no valid saved identity exists; wait for a fresh short push before requesting a
+load. While CV is patched, ignore encoder turns and pushes, keep the display following CV selection,
+and do not queue gestures or update a hidden manual candidate.
+
+Each clockwise detent advances one slot and each counterclockwise detent retreats one; clamp at
+displays 1 and 61, with no wrapping or acceleration. Browsing alone never changes the authorized
+load request. If a pushed request B is loading while the user browses C, B continues; only a later
+push requesting C supersedes it. A push whose candidate is already committed active cancels any
+other pending load, confirms/remembers that preset as the manual selection, and does not reload it.
+V1 uses one ordinary push action at most once per physical push; add no separate double/long/hold-repeat
+action and no REC role. [Long-press cancel #71](https://github.com/tahoma/t3k-diy-euro/issues/71)
+and [acceleration #72](https://github.com/tahoma/t3k-diy-euro/issues/72) are post-v1 investigations
+blocked by #40; they do not gate v1 work.
+
+The persistent manual bookmark represents successful manual activations or explicit confirmations
+of the already active preset. CV activity,
+browsing, failed loads and superseded requests do not update it. The current pedal has no such
+persistent manual bookmark. Backend/location, safe writes while firmware executes from QSPI,
+wear/power-failure handling, save timing and bank-update policy require design; no storage IC, power
+allocation or location is selected by this UX decision.
+[Backend decision #69](https://github.com/tahoma/t3k-diy-euro/issues/69) must be resolved before
+schematic/PCB freeze #34; [implementation #70](https://github.com/tahoma/t3k-diy-euro/issues/70)
+blocks selector implementation #28. These decisions must preserve the saved-identity/missing-payload
+distinction above.
+
+If A is active, B is loading and C becomes the latest authorized request (a stable CV address or
+a pushed manual candidate), B cannot publish: retain A as committed and recoverable while C is prepared, allowing bounded dry during required
+exclusive preparation or activation. An authorized request returning to A cancels B without
+unnecessary reload; browsing A alone does not cancel a pending request. Before any valid preset, use dry; a later failure keeps the last
 working preset and reports the error. Preserve both channels' bypass commands during loading and
 publish the shared preset coherently. See [ADR 0001](decisions/0001-stereo-ux-contract.md).
 

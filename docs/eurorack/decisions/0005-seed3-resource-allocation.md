@@ -50,7 +50,7 @@ parts remain #15/#14 choices. No extra ADC or scan mux may appear silently in im
   inputs; A8/A9/A11 are digital, while **A10/D25 remains spare and ADC-capable**. ADR 0008 requires
   encoder A/B/push D3/D4/D5 and PRESET presence D26. The four spare pads D1/D2/D6/D25 retain generic
   internal front-PCB contacts/routes with DGND; their preferred SPI3 roles do not reserve a peripheral.
-  BOOT/RESET are not header GPIO. The encoder is adopted; actual part/fit and gestures/state policies
+  BOOT/RESET are not header GPIO. The encoder is adopted; actual part/fit and behavior implementation/qualification
   still need #20/#7/#28 work.
 - Require **FRONTEND_ID_ADC on A7/D22/PA5/header contact 29**, ADC-array index **7**. A ratiometric
   resistor divider uses the fixed sixteen-code map in the
@@ -100,8 +100,13 @@ selected part or mandatory additional header zone. No SPI device, driver, periph
 budget is selected; raw GPIO roles remain unassigned on the four exposure nets.
 
 The six parameter pot/CV paths, PRESET CV ADC and eight-channel scan/ID bands stay unchanged.
-D26 is now required; its detector is not qualified yet. Patched CV has priority; push gestures,
-unpatched startup/persistence and unplug/manual return remain open. Native SDMMC is not retained
+D26 is now required; its detector is not qualified yet. Patched CV has priority and ignores encoder
+turns/pushes. Manual turn browses/short push loads; unpatched startup restores the last successful
+manual slot (default 1 only without a valid saved identity); CV unplug retains committed active.
+CV unplug seeds browsing from committed active, or remains dry with manual/1 candidate and waits
+for a fresh push if none is active. Scroll one slot/detent, clamp/no acceleration; same-active push
+confirms/remembers without reload. Each push acts at most once, with no extra long/double/hold-repeat
+v1 action. #69/#70 still select/implement persistence; #71/#72 are post-v1 gesture investigations. Native SDMMC is not retained
 alongside D4/D5 encoder inputs; later SD could use SPI with a new backend. Neither
 pin-count feasibility nor DMA2-stream availability proves bus speed, software lifecycle or physical fit.
 

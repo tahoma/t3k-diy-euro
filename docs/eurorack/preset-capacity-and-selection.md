@@ -25,9 +25,35 @@ remain pending. The other eight source-presence inputs and MIDI remain reserved.
 is 18 required, 9 reserved and 4 spare. Generic D1/D2/D6/D25 expansion exposure and SPI3 preference
 remain unchanged, without adopting a bus, device, expander or SD backend.
 
-The push gesture, browse/confirm behavior, unpatched startup, persistence and unplug/manual-return
-behavior remain open in #7/#28. The encoder push has no adopted REC or updater role. #20 must select
-and fit the actual push-encoder part; existing panel artwork still contains a preset-pot placeholder.
+Unpatched encoder turns only browse; a short push requests loading the candidate. Unpatched startup
+requests the last successfully activated or explicitly confirmed manual selection, using display 1
+(logical ID 0) only when the saved identity is missing/invalid. A valid saved ID whose payload is now unavailable stays the
+requested ID with dry/error, not a neighboring preset. CV unplugging keeps the committed active
+preset rather than restoring an older manual selection; pending requests from the former CV owner
+must not publish after unplug. While CV is patched, ignore encoder turns and pushes, keep the display
+following CV selection, and do not queue gestures or update a hidden manual candidate.
+
+On CV unplug, seed the candidate from the committed active preset and discard the pre-CV manual
+candidate. If no preset is active, stay dry, seed from the remembered manual selection (or display 1
+without a valid saved identity), and require a fresh short push before loading. Clockwise advances
+one slot per detent and counterclockwise retreats one, clamped at display 1/61 without wrapping or
+acceleration. Browsing alone does not change an authorized load request: pushed B continues loading
+while C is browsed; only a subsequent push requesting C supersedes B. Pushing the already active
+candidate cancels any other pending load and confirms/remembers that preset without reloading.
+V1 uses one ordinary push action at most once per physical push, with no added double/long/hold-repeat
+action. The encoder push has no adopted REC or updater role. #20 must select and fit the actual part;
+existing panel artwork still contains a preset-pot placeholder.
+
+The saved manual bookmark changes only from successful manual activation or explicit confirmation
+of the already active preset, never CV selection, browsing, failed loads or superseded requests.
+This is new persistent-state work: the current pedal has no manual bookmark. Storage backend/location, safe write/erase while firmware executes from QSPI,
+wear/power-failure handling, save timing and bank-update policy are unresolved. No flash location,
+extra storage IC or power allocation is selected, and existing bank free-space arithmetic does not
+allocate persistence storage. [Backend decision #69](https://github.com/tahoma/t3k-diy-euro/issues/69)
+precedes schematic/PCB freeze #34; [implementation #70](https://github.com/tahoma/t3k-diy-euro/issues/70)
+blocks selector implementation #28. [Long-press cancel #71](https://github.com/tahoma/t3k-diy-euro/issues/71)
+and [acceleration #72](https://github.com/tahoma/t3k-diy-euro/issues/72) are investigations blocked by
+v1 acceptance #40; they do not gate v1 work.
 
 The current app and rotary UI still expose four presets, and pedal compatibility remains unchanged.
 The inherited bank window is 1.75 MiB and can physically hold approximately 75 example
@@ -70,8 +96,13 @@ requested/active indication still to specify. Larger-library bank/jump/accelerat
 not adopted.
 
 The accepted encoder changes manual selection from absolute pot position to software state.
-Startup while unpatched, turning while CV is patched, unplug return, persistence and push/confirmation
-still need decisions in #7/#28. Patched CV priority, including 0 V, is accepted. A plain normalled jack
+Unpatched turning browses and a short push requests loading; startup restores the last successful
+manual selection, and CV unplug retains the committed active preset. While patched, CV owns selection
+and the display; ignore encoder turns/pushes without queuing gestures or hidden candidate updates.
+On unplug, seed the candidate from the active preset and discard the pre-CV candidate; with none
+active, remain dry with the remembered manual/default-1 candidate until a fresh push. Clamped single
+steps without acceleration replace earlier wrap/acceleration proposals. Persistence implementation
+still needs decisions in #7/#28. Patched CV priority, including 0 V, is accepted. A plain normalled jack
 cannot turn encoder events into an analog pot voltage; the required D26 detector must be real and
 qualified. The pinned encoder helper samples A/B/click with debounce at 1 kHz; fast-turn capture and
 interference from storage/display/USB need testing, not just successful helper initialization.
@@ -244,9 +275,17 @@ check largest-fitting and next-too-large examples for each profile. Derive per-G
 arithmetically without allocating a GiB-sized bank. No flashing, pot ergonomics, ADC/CV accuracy,
 SD filesystem/load behavior or preset-activation measurements have been performed for this study.
 
-ADR 0008 settles the 61 supported positions, stable numbering, push encoder and semitone-spaced
-CV centers. #7/#28 must still decide push/browse/confirmation gestures, unpatched startup,
-persistence, unplug/manual return, exact quantization/qualification and storage/admission semantics.
+ADR 0008 settles the 61 supported positions, stable numbering, push encoder, semitone-spaced CV
+centers, unpatched browse/short-push loading, restore-last-successful-manual startup, active-preset
+retention on CV unplug, ignored encoder gestures while CV is patched, same-active confirmation without
+reload, and at most one ordinary action per physical push. #7/#28 still must specify numerical
+quantization/qualification, display/error presentation and storage/admission semantics; #69/#70 own
+persistence backend/save timing/bank-update implementation. Active/no-active unplug candidate seeding,
+fresh-push loading after no-active unplug, clamped single-step detents and browsing without request
+changes are accepted. V1 has no additional double/long/hold-repeat action; later
+[long-press cancel #71](https://github.com/tahoma/t3k-diy-euro/issues/71) and
+[acceleration #72](https://github.com/tahoma/t3k-diy-euro/issues/72) studies are blocked by v1 acceptance
+#40, without gating v1 work.
 #20 must fit a real encoder and #15/#24 qualify real PRESET presence, including patched 0 V.
 #9/#33 own any later optional storage choice/backend. This study and accepted selector do not
 complete #7 or its hardware dependencies, and do not modify the current pedal firmware/app/artwork.

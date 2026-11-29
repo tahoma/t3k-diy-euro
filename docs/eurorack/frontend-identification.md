@@ -102,7 +102,8 @@ the closest code or fall back silently to another channel count or capability se
 - Mono v1 and stereo v1 require PRESET insertion detection, including a patched 0 V. #24/#28 qualify
   this capability; an identity match alone is not evidence that its detector works. The accepted
   61-slot selector retains PRESET CV at index 6, with nominal slot centers `V = stable_id / 12`
-  from 0 to +5 V. Push/startup/manual-return/browse-confirm behavior remains open in #7/#28.
+  from 0 to +5 V. Manual/CV behavior is accepted in ADR 0008; capture, display, persistence and
+  physical qualification remain implementation work in #7/#28/#69/#70.
 - A future front end with additional MIDI source sensing requires explicit qualification under #56.
   An inactive LOW from an unequipped or unqualified presence interface means unknown, not unpatched.
   Do not infer additional sensing support from the required PRESET capability.

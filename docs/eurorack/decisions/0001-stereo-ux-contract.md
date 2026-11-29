@@ -31,7 +31,8 @@ affects a given channel's audible route.
 Insertion transfers ownership to CV; removal transfers it to the pot's position at that time,
 including movement made while patched. Smoothing limits abrupt changes; it does not hold the old
 source until the pot crosses its value. PRESET keeps patched-CV priority, including 0 V, but
-its encoder gestures and unpatched startup/manual return remain open under ADR 0008. Exact filtering,
+its turn-to-browse/short-push-load, restore-manual startup and active-preset retention on CV removal
+follow ADR 0008. Encoder turns/pushes are ignored while CV is patched. Exact filtering,
 settling, voltage ranges, mappings, and clipping policies belong to
 [#6](https://github.com/tahoma/t3k-diy-euro/issues/6) and
 [#24](https://github.com/tahoma/t3k-diy-euro/issues/24); selector conditioning belongs to
@@ -114,8 +115,10 @@ handling must not quietly reapply OUTPUT gain to the dry route to hide a process
 ## Accepted: startup, loading, and failure behavior
 
 Once control inputs are valid and settled, startup requests the **live PRESET CV** when patched.
-ADR 0008 replaces the absolute preset pot; unpatched encoder startup and persistence now require an
-explicit #7/#28 policy rather than inheriting a remembered or fixed slot silently. Other controls
+ADR 0008 replaces the absolute preset pot: unpatched startup requests the last successful manual
+selection, defaulting to preset 1 only when no valid saved identity exists. An unavailable saved
+slot follows the failure policy without silently searching for another slot. Persistence storage/
+write policy remains unimplemented and requires explicit ownership. Other controls
 and both bypass sources also follow their live
 physical states; there is no restored hidden bypass latch. Before controls/audio I/O are valid,
 initialization must prevent uncontrolled output; exact startup sequencing and power-transient
