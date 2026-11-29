@@ -178,17 +178,17 @@ def label_artwork():
     return json.loads((HERE / 'artwork' / 'arial-narrow-labels.json').read_text())
 
 
-def panel_text(layout, x, y, value, size=1.5, anchor='middle', extra='', *, condensed=False):
+def panel_text(layout, x, y, value, size=1.5, anchor='middle', extra='', *, style='print'):
     if layout.get('artwork_style') != 'pedal':
         return text(x, y, value, size, anchor, extra)
     artwork = label_artwork()
     if value not in artwork['labels']:
         raise ValueError(f'Missing outlined label {value!r}; regenerate the panel label artwork')
-    style = 'condensed_print' if condensed else 'print'
     label = artwork['labels'][value][style]
     print_metrics = artwork['print']
-    scale = (print_metrics['cap_height_mm'] - print_metrics['stroke_mm']) / artwork['cap_height']
-    stroke = print_metrics['stroke_mm'] / scale
+    stroke_mm = label.get('stroke_mm', print_metrics['stroke_mm'])
+    scale = (print_metrics['cap_height_mm'] - stroke_mm) / artwork['cap_height']
+    stroke = stroke_mm / scale
     width = label['ink_width']
     offset = stroke / 2 + {'middle': -width / 2, 'end': -width, 'start': 0}[anchor]
     return (f'<g class="panel-label" aria-label="{html.escape(value, quote=True)}" {extra}>'
@@ -358,7 +358,7 @@ def panel_svg(model, layout, diag, x=0, y=0):
             if kind=='led' and p.get('label_inside_lens',False): extra+=' style="fill:#f4fcf8"'
             out.append(panel_text(
                 layout, lx, ly, label, p.get('label_size_mm', 1.35), extra=extra,
-                condensed=p.get('label_condensed', False),
+                style=p.get('label_style', 'condensed_print' if p.get('label_condensed') else 'print'),
             ))
     for annotation in layout.get('annotations',[]):
         ax,ay=annotation['x_mm'],annotation['y_mm']

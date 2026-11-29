@@ -2,7 +2,7 @@
 
 Editable millimetre-scale studies for [#20](https://github.com/tahoma/t3k-diy-euro/issues/20),
 following the initial [#44](https://github.com/tahoma/t3k-diy-euro/issues/44) sketch. Current variants
-are **T3K (6 HP Mono)** and **ST3K (8 HP Stereo)**, each with six parameter pots and one SELECT encoder.
+are **T3K (6 HP Mono)** and **ST3K (8 HP Stereo)**, each with six parameter pots and one SEL encoder.
 These are packing illustrations, not drill templates, selected parts or a manufactured fit claim.
 
 ## Current layouts
@@ -14,24 +14,25 @@ studies; it does not maintain another set of component coordinates. Its front ar
 long diagnostic columns, while the full [mono](mono/6hp-mono.svg) and [stereo](8hp-compact.svg)
 files retain the assumptions and calculated warnings.
 
-| Variant     | Parameter controls                                                | Preset section                                                                     | Panel envelope                  |
-| ---         | ---                                                               | ---                                                                                | ---                             |
-| 6 HP mono   | Contiguous three-row block: IN/GATE/OUT left, LOW/MID/HIGH right. | Display and USB above centered SELECT. SELECT.CV stays centered in the bottom row. | 30.18 x 128.5 mm, illustrative. |
-| 8 HP stereo | IN/GATE/OUT row, then LOW/MID/HIGH.                               | Display and USB above the centered SELECT.CV / SELECT pair.                        | 40.34 x 128.5 mm, illustrative. |
+| Variant     | Parameter controls                                                    | Preset section                                                               | Panel envelope                  |
+| ---         | ---                                                                   | ---                                                                          | ---                             |
+| 6 HP mono   | Contiguous three-row block: GAIN/THRESH/VOL left, LOW/MID/HIGH right. | PRESET and PROG above centered SEL. SEL.CV stays centered in the bottom row. | 30.18 x 128.5 mm, illustrative. |
+| 8 HP stereo | GAIN/THRESH/VOL row, then LOW/MID/HIGH.                               | PRESET and PROG above the centered SEL.CV / SEL pair.                        | 40.34 x 128.5 mm, illustrative. |
 
-On both panels the two-digit PRESET display sits to the left of USB-C. Its 16 × 8.5 mm
-window is centered at (10.5, 12.15) mm.
+On both panels, PROG labels the vertical USB-C port beside the two-digit PRESET display.
+The 16 × 8.5 mm display window is centered at (10.5, 12.15) mm.
 The vertical USB-C openings sit at (25.34, 12.25) mm on Mono and (35.50, 12.25) mm on Stereo,
-4.84 mm from the right edge on each panel. Mono SELECT is centered at (15.09, 26.90) mm, and
-SELECT.CV stays in the bottom row at (15.09, 115.60) mm. Stereo centers the SELECT.CV / SELECT
+4.84 mm from the right edge on each panel. Mono SEL is centered at (15.09, 26.90) mm, and
+SEL.CV stays in the bottom row at (15.09, 115.60) mm. Stereo centers the SEL.CV / SEL
 pair at y=26.90 mm, with shafts at x=12.90 and 26.89 mm respectively. Coordinates refer to the
 panel's top-left corner. The [working sketch](../../../docs/eurorack/front-panel-sketch.md)
 records the fit work for the processing-board stack.
 
 Mono parameter rows are y=40.76 / 55.58 / 70.40 mm (14.82 mm pitch). Stereo rows are
-y=43.0 / 62.6 mm (19.6 mm pitch). The lower rows carry bypass, IN/GATE/OUT CV, LOW/MID/HIGH CV,
-and audio at y=82.85 / 94.10 / 104.85 / 115.60 mm. Mono reads AIN, SELECT.CV, AOUT on the bottom row.
-Stereo reads AIN.L, AIN.R, AOUT.L, AOUT.R. Printed squares mark audio jacks and regular
+y=43.0 / 62.6 mm (19.6 mm pitch). The lower rows carry bypass, GAIN.CV / THRESH.CV / VOL.CV,
+LOW/MID/HIGH CV, and audio at y=82.85 / 94.10 / 104.85 / 115.60 mm. Mono reads IN, SEL.CV, OUT
+on the bottom row.
+Stereo reads IN.L, IN.R, OUT.L, OUT.R. Printed squares mark audio jacks and regular
 octagons mark bypass gate jacks. The inner sides touch the 7.8 mm trial nuts at their midpoints.
 
 The legends sit beneath their components. Mono centers BYP under its switch-and-gate pair
@@ -68,7 +69,7 @@ Selected-part and patched-hand access remain #20 work.
 
 ## Component assumptions and fit limits
 
-SELECT uses an explicit **13 x 14 mm centered rear encoder projection**, with an **8.5 mm face**,
+SEL uses an explicit **13 x 14 mm centered rear encoder projection**, with an **8.5 mm face**,
 **12 mm mounting circle** and **16 mm hand-access circle**. This is a provisional packaging allowance,
 not a selected encoder or a datasheet-qualified footprint. Actual tabs, pads, shaft, bushing, nut,
 knob attachment, required push travel/force and board support remain #20 work.
@@ -91,11 +92,13 @@ Use the actual extender body and bend radius to check the rail, J1, display carr
 at their assembled depths in #20 and #21.
 
 The Mono parameter rows use 14.82 mm pitch, with each horizontal legend centered below
-its shaft. The bypass and Mono FX legends share the y=89.45 mm baseline. The smallest lower-row
+its shaft. The GAIN.CV / THRESH.CV / VOL.CV row uses narrower glyphs and small centering offsets
+for at least 0.63 mm between the legends. The bypass and Mono FX legends share the y=89.45 mm
+baseline. The smallest lower-row
 rear gap is 0.25 mm. Bottom audio rear bodies clear the illustrative lower rail band by 2.40 mm.
 Print at 1:1 and check actual parts, lettering and patched access before accepting the assembly.
 
-The display illustrates preset 42. The SELECT knob illustration uses a curved arrow. The faceplate carries a white, upright 180° band outside the washer, with
+The display illustrates preset 42. The SEL knob illustration uses a curved arrow. The faceplate carries a white, upright 180° band outside the washer, with
 0.85 mm of ink thickness. Encoder push is required for manual confirmation. The fit study will
 check actual travel and force.
 
@@ -108,19 +111,19 @@ card-access envelope and keepout. Earlier `SD?` overlays remain in Git history.
 [ADR 0003](../../../docs/eurorack/decisions/0003-front-usb-updates-and-service-recovery.md) requires
 routine preset/firmware maintenance through front USB. Forced recovery may use the Seed's buttons
 after module removal. The obsolete REC placeholder is now removed from all source studies and
-previews. PRESET push is required for ordinary manual confirmation under
+previews. The SEL push confirms a manual selection under
 [ADR 0008](../../../docs/eurorack/decisions/0008-61-preset-push-encoder.md). Extra service gestures
 remain optional and are not assigned to that push by this sketch.
 
 The accepted future internal MIDI connection adds no panel jack. No SD or MIDI port is hidden in
 the current inventory. FX is lit while processing and off for dry/bypass; the green lens artwork
-does not simulate runtime state. OUTPUT affects processing, not parameter-independent dry routing.
+does not simulate runtime state. VOL adjusts the processed output level. Dry routing uses its own fixed gain.
 
 ## Historical pressure studies
 
 The older 4 HP and 6 HP stereo, and 4 HP mono studies retain the earlier PRESET pot and old packing
-positions. Their labels are updated consistently, and REC/SD are absent, but they are not the current
-encoder variants. Git history preserves the former optional-control overlays and earlier counts.
+positions. They show their earlier labels and omit REC and SD controls.
+Git history preserves the former optional-control overlays and earlier counts.
 
 | Pressure study                  | Front faces | Faces + mounting | Rear bodies | Interpretation                                                             |
 | ---                             |        ---: |             ---: |        ---: | ---                                                                        |

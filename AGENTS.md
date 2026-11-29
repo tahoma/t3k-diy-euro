@@ -17,20 +17,21 @@
 
 ## Preserve the agreed UX
 
-- Use **IN, GATE, OUT** and **LOW, MID, HIGH** as the Eurorack panel legends and preserve the
-  pedal's control order. Matching jacks append `.CV`. `GATE` is noise-gate threshold. `LOW` and
+- Use **GAIN, THRESH, VOL** and **LOW, MID, HIGH** as the Eurorack panel legends and preserve the
+  pedal's control order. Matching jacks append `.CV`. `THRESH` controls the noise-gate threshold. `LOW` and
   `HIGH` are UI aliases of BASS and TREBLE. Preserve the inherited ADC order, GPIO allocation,
   firmware mappings, and gain laws.
-- Place vertical USB-C beside the PRESET display above the six primary pots on both variants.
-  Center the SELECT encoder alone on Mono and the SELECT.CV jack/SELECT encoder pair on Stereo
-  in the row below the display. Mono keeps SELECT.CV between AIN and AOUT in the bottom row.
-  Mono aligns IN/GATE/OUT down the left and LOW/MID/HIGH down the right. Stereo puts IN/GATE/OUT
-  above LOW/MID/HIGH. SELECT and SELECT.CV are panel labels for the preset controls.
+- Label the vertical USB-C port `PROG` and place it beside the PRESET display above the six
+  primary pots on both variants.
+  Center the SEL encoder alone on Mono and the SEL.CV jack/SEL encoder pair on Stereo
+  in the row below the display. Mono keeps SEL.CV between IN and OUT in the bottom row.
+  Mono aligns GAIN/THRESH/VOL down the left and LOW/MID/HIGH down the right. Stereo puts GAIN/THRESH/VOL
+  above LOW/MID/HIGH. SEL and SEL.CV are panel labels for the preset controls.
 - Below the pots, place the bypass and FX area above the parameter CV jacks, EQ CV jacks, and audio
   jacks, in that order. Octagons identify bypass gate jacks. Place Mono FX to the right of its
-  bypass pair. Center each Stereo FX indicator over its pair. Square outlines and an `A` prefix
-  identify audio jacks. Place legends below their hardware and draw a white, upright 180° arc with
-  flat ends on the faceplate outside the SELECT washer. Follow the [working sketch](docs/eurorack/front-panel-sketch.md) for the
+  bypass pair. Center each Stereo FX indicator over its pair. Square outlines identify audio
+  jacks. Place legends below their hardware and draw a white, upright 180° arc with
+  flat ends on the faceplate outside the SEL washer. Follow the [working sketch](docs/eurorack/front-panel-sketch.md) for the
   current bypass pair and audio legends. #20 verifies front USB fit, packaging, and patched
   access. See [requirements](docs/eurorack/requirements.md).
 - Name the 6 HP Mono panel **T3K** and the 8 HP Stereo panel **ST3K**. Use the solid
@@ -69,8 +70,8 @@
   gate input. Patched high requests BYPASS; patched low requests PROCESS, regardless of the toggle.
   Unplugging restores the toggle's current physical position. A short pulse bypasses only while high;
   it does not latch. Follow the accepted table in [ADR 0001](docs/eurorack/decisions/0001-stereo-ux-contract.md).
-- Dry bypass skips INPUT GAIN, noise gate, EQ, NAM, IR and the OUTPUT pot/CV. Setting processed
-  OUTPUT to zero must not mute bypass. Follow ADR 0002's dry-gain/quality targets;
+- Dry bypass skips the `GAIN` drive, noise gate, EQ, NAM, IR and `VOL` level. Turning `VOL` to
+  zero must not mute bypass. Follow ADR 0002's dry-gain/quality targets;
   [#17](https://github.com/tahoma/t3k-diy-euro/issues/17) implements and measures analog/converter calibration.
 - Follow settled live PRESET CV when patched, including valid 0 V; qualify insertion detection on
   required D26. Unpatched startup restores the last successful manual preset under ADR 0008;

@@ -13,12 +13,12 @@
     "Current 8 HP stereo uses six parameter pots plus one PRESET encoder; 4/6 HP stereo pressure studies retain the earlier PRESET pot. Encoder rear projection 13 x 14 mm is an explicit illustration, not a selected or datasheet-qualified part.",
     "Active Eurorack labels use IN, GATE, OUT and LOW, MID, HIGH. Stable legacy component IDs and control pair keys are retained; labels do not reassign ADC or nets.",
     "The obsolete REC placeholder is omitted from all current source studies. ADR 0003 permits forced recovery using the Seed buttons after module removal.",
-    "Both mono studies retain 21 required elements. Current 6 HP has six pots, one SELECT encoder, ten signal jacks, one bypass toggle, one FX LED, one display and front USB-C. Historical 4 HP retains seven pots.",
+    "Both mono studies retain 21 required elements. Current 6 HP has six pots, one SEL encoder, ten signal jacks, one bypass toggle, one FX LED, one display and front USB-C. Historical 4 HP retains seven pots.",
     "No REC, front SD or MIDI jack is included. The accepted internal RX-only future MIDI reservation does not add a panel port.",
     "SD is deferred under ADR 0006; v1 has no socket, cutout or card keepout.",
     "The 4 HP study uses offset pot/CV columns and does not fit the inherited mounting/rear envelopes. The current 6 HP layout keeps all original pot/jack sizes and uses the explicitly illustrative 13 x 14 mm encoder projection."
   ],
-  "base_model_sha256": "cc1f358936e74a5275b9a09ac7336444bfe20e6cd06e81aa3135906340f14fd7",
+  "base_model_sha256": "8ccde32dd6adf762d9a917a80d044bb315507df0363b3d08c4314a59a68b9bfc",
   "layouts": [
     {
       "depth_cable_routing_verified": false,
@@ -1380,7 +1380,7 @@
         "Display and vertical USB above centered selection.",
         "Jack rows: BYP / CV / EQ CV / audio.",
         "FX lamp to the right of BYP GATE.",
-        "Bottom: AIN / SELECT.CV / AOUT.",
+        "Bottom: IN / SEL.CV / OUT.",
         "Body, cable / hand / rack fit unqualified."
       ],
       "optional_inventory": {},
@@ -1401,7 +1401,7 @@
     }
   ],
   "method": "2D envelope intersection; zero-clearance touching is not overlap; no z/depth fit proof.",
-  "model_sha256": "96eb5aba8d9c4133af581ed1b8c4bed590c72d549186d80ff05dee97f4bc508e",
+  "model_sha256": "2a14a5e2028e3252252eb659920f11470c612e62d5a7556c14790aceabf20a21",
   "schema_version": 1,
   "units": "mm"
 }

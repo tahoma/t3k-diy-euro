@@ -1,7 +1,7 @@
 # Stereo selector and J1 stack-up check
 
 [#20](https://github.com/tahoma/t3k-diy-euro/issues/20) uses Same Sky
-`ACZ11BR1E-15FD1-20C` as the provisional `SELECT` encoder for Mono and Stereo.
+`ACZ11BR1E-15FD1-20C` as the provisional `SEL` encoder for Mono and Stereo.
 The Stereo shaft center is **(26.89, 26.90) mm** from the upper-left panel corner.
 This drawing check for the mechanical mock-up uses the
 [front-panel models](front-panel-sketch.md) and the [trial board stack](dev-v1-board-interface.md#placement-and-spacing-study).

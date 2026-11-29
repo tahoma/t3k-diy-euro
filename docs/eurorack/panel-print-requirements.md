@@ -40,16 +40,18 @@ edges of the individual expanded glyphs. The representative straight stem is 0.2
 and the slash is approximately 0.20 mm.
 
 Both panels place legends below their associated hardware. Mono centers the parameter-pot
-legends below the shafts, using a 14.82 mm row pitch to clear the modeled 12 mm washers. Both variants use `IN.CV` and
-`OUT.CV` for the gain CV jacks. Periods connect two-part labels, including the Stereo channel
-suffixes and `BYP.L` / `BYP.R` pair labels.
+legends below the shafts, using a 14.82 mm row pitch to clear the modeled 12 mm washers.
+The parameter jacks read `GAIN.CV`, `THRESH.CV` and `VOL.CV`. Periods join two-part labels,
+including `SEL.CV` and the Stereo channel suffixes.
 
-The six Mono parameter CV labels, the Stereo `IN.CV` / `GATE.CV` / `OUT.CV` row, the audio jack
-labels, and Mono's bottom-row `SELECT.CV` use glyph outlines narrowed by 8%. Their cap height is
-2.02 mm, with a 0.05 mm outline stroke and 0.30 mm inter-glyph spacing. The tightest measured
-stroke in the condensed lettering is 0.204 mm on the M diagonal. The two Mono CV rows have at
-least 1.10 mm and 1.35 mm between adjacent labels. The shortened Stereo CV row has at least
-3.90 mm.
+The Stereo parameter CV row, Mono EQ CV row, audio jack labels and Mono `SEL.CV` use glyph
+outlines narrowed by 8%. The Mono parameter CV row uses 74% glyph widths and a 0.085 mm
+outline stroke. Its `A` retains full width for the counter. Both styles keep a 2.02 mm cap
+height and 0.30 mm between glyphs. The compact row passes a 0.20 mm connected-ink check.
+Its tightest closed counter admits a 0.31 mm round probe.
+
+The adjacent parameter CV legends have at least 0.63 mm clearance on Mono and 2.16 mm
+on Stereo. The EQ CV rows have at least 1.35 mm on Mono and 4.37 mm on Stereo.
 
 The vector bounding-box review checks at least 0.30 mm between labels and 1.0 mm to the
 outside edge. In the current layouts, the tightest label-to-hardware clearance is 0.26 mm.
@@ -60,8 +62,10 @@ artwork check. See the [current panel previews](../../hardware/panel/concept/cur
 
 The active previews draw 7.8 mm trial jack nuts. Light-ink squares mark audio jacks and
 regular octagons mark bypass gate jacks. Both use a 0.22 mm stroke whose inside edge is tangent
-to the nut circle. Confirm the printed fit with the selected nuts. The upright SELECT semicircle uses a 0.85 mm solid band that clears the drawn
-washer by 0.31 mm and the nearest top-row legend by 0.44 mm.
+to the nut circle. Confirm the printed fit with the selected nuts. The upright SEL semicircle
+uses a 0.85 mm solid band with 0.31 mm to the drawn washer. Its nearest top-row legend is
+`PRESET` at 0.44 mm on Mono and `PROG` at 2.04 mm on Stereo. The `PROG` legend clears
+the USB-C opening by 0.26 mm on both panels.
 
 ## Finished panel thickness
 

@@ -321,7 +321,7 @@ Both USB-C inlets are 4.84 mm from the right edge in the
 by 3.16 × 10.00 mm. Check a compact or asymmetric right-angle receptacle, actual display
 housing, inward cable bend, plug insertion path and J1 mating clearance in #20 and #21.
 
-J2 overlaps all three bottom-row jack envelopes on Mono, including `SELECT.CV`, and the
+J2 overlaps all three bottom-row jack envelopes on Mono, including `SEL.CV`, and the
 two inner audio jack envelopes on Stereo. The outer Stereo audio jack envelopes have
 about 0.25 mm plan-view clearance to J2.
 
