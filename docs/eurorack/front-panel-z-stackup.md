@@ -1,7 +1,7 @@
 # Front faceplate to I/O PCB stack-up
 
 This is the working depth check for [#20](https://github.com/tahoma/t3k-diy-euro/issues/20).
-It covers the 6 HP Mono and 8 HP Stereo front assemblies, with controls in the current
+It covers the T3K (6 HP Mono) and ST3K (8 HP Stereo) front assemblies, with controls in the current
 [panel positions](front-panel-sketch.md). The faceplate carries the artwork and supports
 panel hardware. Controls solder directly to the I/O PCB where practical. The product review
 needs the faceplate, fasteners, actual parts and PCB modeled together, including what the

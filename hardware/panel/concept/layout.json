@@ -799,7 +799,7 @@
     {
       "id": "8hp-compact",
       "hp": 8,
-      "title": "8 HP / stereo control-layout concept",
+      "title": "ST3K · 8 HP Stereo control-layout concept",
       "placements": [
         {
           "id": "pot_drive",
@@ -1055,14 +1055,12 @@
         "FX L/R: lit=PROCESS, off=dry."
       ],
       "panel_mark": {
-        "name": "T3K",
-        "variant": "STEREO",
+        "name": "ST3K",
         "right_inset_mm": 1.5,
         "name_y_mm": 5.08449,
         "name_size_mm": 3.8,
-        "variant_y_mm": 9.2,
-        "variant_size_mm": 1.55,
-        "wordmark_width_mm": 16.5
+        "wordmark_svg": "st3k-panel-wordmark.svg",
+        "wordmark_width_mm": 20.45
       },
       "artwork_style": "pedal"
     }
