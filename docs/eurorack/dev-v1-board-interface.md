@@ -31,6 +31,10 @@ PRESET jack presence is a separate digital signal that must detect a patched 0 V
 presence contacts are routed reserves, with no v1 sensing dependency. A low from an unequipped
 front end conveys no patch-state information.
 
+The [Daisy Pod push-encoder circuit](hardware-compatibility.md#daisy-pod-push-encoder-reference)
+is a candidate for the PRESET A/B/push inputs on J1. Dev v1 can test the contacts and debounce
+over its bench harness before selecting the product parts and pull-ups.
+
 ### Power, service and reference
 
 - Generate the proposed nominal +5 V **CORE_VIN** on the I/O PCB and qualify the full voltage window
