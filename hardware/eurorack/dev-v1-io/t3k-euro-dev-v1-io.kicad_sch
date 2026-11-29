@@ -1,0 +1,40 @@
+(kicad_sch
+  (version 20260306)
+  (generator "eeschema")
+  (generator_version "10.0")
+  (uuid "7eec7f36-aa7c-4956-9a77-f76044291138")
+  (paper "A4")
+  (title_block
+    (title "T3K Eurorack - Dev v1 I/O")
+    (rev "scaffold")
+    (comment 1 "Planning only - not for fabrication")
+  )
+  (lib_symbols)
+  (text "INITIAL SCAFFOLD: no circuits, connectors, footprints or routing are implemented."
+    (at 20 30 0)
+    (effects (font (size 1.27 1.27)) (justify left top))
+    (uuid "44b5769c-54e0-42fa-87c4-65e77336daaf")
+  )
+  (text "Development I/O board; board size and geometry are deliberately unset."
+    (at 20 40 0)
+    (effects (font (size 1.27 1.27)) (justify left top))
+    (uuid "c4a662ab-88b6-4fa3-8074-5c6611fafe7b")
+  )
+  (text "Dev v1 identity 0x0 is assigned; its operational capabilities are not qualified."
+    (at 20 50 0)
+    (effects (font (size 1.27 1.27)) (justify left top))
+    (uuid "1dc2b3ea-7d42-4aa8-913c-345661e16523")
+  )
+  (text "ID bias/return, protected inputs and a reviewed connector contract are required."
+    (at 20 60 0)
+    (effects (font (size 1.27 1.27)) (justify left top))
+    (uuid "8db391a3-ee45-47e3-94a9-82abd713c35f")
+  )
+  (text "Raw rack voltages must not reach Seed ADC/GPIO or an unprotected test header."
+    (at 20 70 0)
+    (effects (font (size 1.27 1.27)) (justify left top))
+    (uuid "d88467db-8c7d-4c74-bc97-9922f4fb5771")
+  )
+  (sheet_instances (path "/" (page "1")))
+  (embedded_fonts no)
+)

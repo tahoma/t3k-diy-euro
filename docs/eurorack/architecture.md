@@ -57,6 +57,13 @@ pin overlap; PRESET CV remains index 6 and front-end ID index 7. The board adapt
 panel control with its existing signal identity. See [requirements](requirements.md) and
 [the control mapping](interfaces.md#pin-namespaces-and-current-controls); #20 validates physical fit.
 
+## Shared processing and I/O boards
+
+The shared Seed3 processor uses interchangeable Dev v1, Mono v1 and Stereo v1 I/O boards.
+The [v1 inter-board draft](dev-v1-board-interface.md) defines board ownership, bench harness
+and trial product-stack geometry. The [KiCad project index](../../hardware/eurorack/README.md)
+is the starting point for circuit capture and placement.
+
 ## Common firmware and front-end profile
 
 The user accepted a single firmware image with a startup-latched analog resistor-divider ID for
