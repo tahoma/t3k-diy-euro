@@ -7,6 +7,9 @@ panel corner. The shaft and all panel controls keep their current coordinates.
 This is a drawing check for the mechanical mock-up. It uses the
 [front-panel models](front-panel-sketch.md) and the [trial board stack](dev-v1-board-interface.md#placement-and-spacing-study).
 
+The [all-component Z check](front-panel-z-stackup.md) compares this shoulder-seated encoder
+trial with the taller pot and jack examples before choosing a common faceplate-to-I/O plane.
+
 ## J1 in the panel plane
 
 Orient the ACZ11 with the shorter D/E push-switch row toward the top. The
