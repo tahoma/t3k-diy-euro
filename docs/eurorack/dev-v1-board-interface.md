@@ -75,6 +75,110 @@ over its bench harness before selecting the product parts and pull-ups.
   J1 with nearby DGND and no add-on supply assignment. SD, Select Bus and rack bus CV/gate have no
   allocated contacts.
 
+### Dev v1 bench power draft (#14)
+
+[Dev v1 KiCad schematic](../../hardware/eurorack/dev-v1-io/t3k-euro-dev-v1-io.kicad_sch)
+· [Dev v1 schematic preview](figures/dev-v1-bench-power-draft.png)
+· [Shared processing KiCad schematic](../../hardware/eurorack/processor/t3k-euro-processor.kicad_sch)
+· [Shared processing schematic preview](figures/processor-bench-power-draft.png)
+
+Dev v1 J3 takes **+12 V DC** from a regulated, current-limited bench supply.
+J3.1 is `BENCH_12V_IN` and J3.2 is the return. D1 protects the converter
+from reversed bench polarity. The provisional through-hole RECOM
+R-78E5.0-0.5 converts 12 V to a nominal 5 V at `CORE_5V_REG`. C1 is
+10 µF at the protected input and C2 is 100 nF at the output. J4 is a keyed,
+**+5 V-only** service input with pin 1 positive and pin 2 return. It bypasses
+the converter for independent processor testing. D2 and D3 limit reverse
+current into the respective sources. Their forward drop and reverse leakage
+need measurement. The bench supply provides overcurrent protection during
+these checks. The rack connector, −12 V analog feed and assembled rail
+budget remain downstream power work.
+[RECOM converter datasheet](https://recom-power.com/pdf/Innoline/R-78E-0.5.pdf)
+· [1N5817 datasheet](https://www.vishay.com/docs/88525/1n5817.pdf)
+
+| Dev v1 JP2 | Source routed to CORE_VIN |
+| ---------- | ------------------------- |
+| Open       | Neither source            |
+| Pins 1–2   | +12 V through U1 and D2   |
+| Pins 2–3   | +5 V service through D3   |
+
+Fit only one shunt on JP2 and move it with both supplies and USB off.
+J1.2 and J1.4 feed `CORE_VIN` across the keyed harness. J1.1/3/5/8/13/26
+return to DGND on both boards. On the processor, JP1 defaults open for
+USB-only operation and isolation. Fit JP1 with all power removed to route
+`CORE_VIN` to `SEED_VIN` at Seed3 H39. C1 provides 100 nF at H39.
+NT1 ties H20 AGND and H40 DGND outside the Seed. Keep that tie near the
+socket and review return routing during PCB layout. H21 and H38 are Seed
+regulator outputs. The Seed3 datasheet gives a 4–17 V VIN operating range
+and permits onboard USB alongside VIN. VBUS stays on the USB path and can
+be measured through a test breakout. It has no J1 contact.
+[Seed3 power and grounding, datasheet pp. 10–12](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Daisy_Seed3_datasheet.pdf#page=10)
+
+| Probe | Dev v1                   | Shared processing |
+| ----- | ------------------------ | ----------------- |
+| TP1   | BENCH_12V_IN             | CORE_VIN          |
+| TP2   | CORE_VIN after JP2       | SEED_VIN / H39    |
+| TP3   | DGND at converter        | DGND              |
+| TP4   | CORE_5V_REG before D2    |                   |
+| TP5   | CORE_5V_12V before JP2   |                   |
+| TP6   | DGND at service selector |                   |
+| TP7   | DGND at +12 V input      |                   |
+
+Use 2.54 mm male Berg posts on Dev v1 for grabber and hook clips. Keep the
+ground posts near their respective measurements and label the supply voltage
+or signal level on the PCB. Fit the shared processor's optional posts on
+bench units. Leave those posts unpopulated in the panel stack until their
+clearance is verified. As Dev v1 logic circuits are captured, group their
+probe posts with a nearby ground for the logic analyzer. Use the power posts
+with the DVM or scope.
+
+#### Bench and USB backfeed checks
+
+1. With both DC inputs and USB off and the Seed removed, verify J1
+   straight-through continuity, ground (including NT1), D1/D2/D3 polarity,
+   both JP2 selections and JP1 isolation. Leave J2 and signal harnesses
+   disconnected for the power-only checks.
+2. With JP2 and JP1 open, apply nominal +12 V to J3 at a low diagnostic
+   current limit. Check U1 output at TP4 independently. Step a dummy load
+   at TP5 through 100 and 250 mA after checking the parts and fixture
+   ratings and setting the supply limit for each step. Record converter
+   startup, ripple, load-step response, input current limit and D2 drop.
+3. With power off, select JP2 pins 1–2 and fit processor JP1. Repeat the
+   load steps at processor TP2 to include the harness and shunts. Then
+   disconnect J3, move JP2 to pins 2–3 and repeat using nominal +5 V at
+   J4. Use **4.25–5.25 V steady at H39** as the provisional bench window
+   and verify that it stays above **4.0 V** during load steps after
+   startup. Actual Seed3 current and inrush remain to be measured.
+4. To check the carrier in reverse, keep the Seed out and both bench
+   supplies disconnected, open JP1 and apply current-limited 5 V to
+   Dev v1 TP2. For each JP2 selection, monitor the corresponding inactive
+   source. Check TP4 and J3.1 in 12 V mode and J4.1 in 5 V mode. Use a
+   1 kΩ load to ground at each measurement point. The provisional pass
+   limit is **100 mV across 1 kΩ after 5 seconds** (100 µA into the load).
+   Record transient peaks and stop if an inactive branch stays powered.
+5. Repeat with the received Seed3. For **USB-only**, start with both
+   jumpers open and both external supplies disconnected. Confirm USB
+   enumeration and probe H39 and the isolated `CORE_VIN`. Repeat with
+   JP1 fitted and each JP2 selection, changing shunts with power off.
+   Apply the inactive-branch load and limit to `CORE_VIN` with JP1 open
+   and to the source-side points from step 4 with both shunts fitted.
+   For **bench-only**, test both JP2 selections with JP1 fitted and the
+   USB host disconnected. Apply the same 1 kΩ load and limit to
+   device-side VBUS using a USB-C breakout.
+6. After each single-source check passes, test **both powered** for each
+   JP2 selection, then remove each supply in turn. Monitor H39 and the
+   Seed3 3.3 V rails, verify USB enumeration with the data cable, and
+   measure voltage on the disabled branch. Use a current measurement with
+   known direction if an attached source can sink current. Measure the
+   all-off discharge. Repeat on the populated carrier with its intended
+   connections to check for injection through signal paths.
+
+KiCad 10.0.8 ERC passes on both sheets. The exported power netlists confirm
+the J1 mapping, source and isolation jumper pins, diode directions, and
+the Berg probe nets. Physical backfeed and load tests are pending under #14.
+J1 signal pins and unused socket pins use explicit placeholders in these
+power drafts. Replace those markers when their circuits are captured.
+
 ## Draft numbered pinout
 
 34 signals cross the interface. J1 adds two VIN and six DGND contacts. J2 adds eight AGND contacts.

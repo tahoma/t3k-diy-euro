@@ -8,6 +8,13 @@
 
 ## Candidates
 
+### Bench power
+
+| Part                 | Datasheet                                                                 | Candidate use                                                |
+| ---                  | ---                                                                       | ---                                                          |
+| RECOM `R-78E5.0-0.5` | [R-78E-0.5 datasheet](https://recom-power.com/pdf/Innoline/R-78E-0.5.pdf) | Through-hole 12 V-to-5 V converter for Dev v1 in #14.        |
+| Vishay `1N5817`      | [1N5817 datasheet](https://www.vishay.com/docs/88525/1n5817.pdf)          | Series bench polarity and reverse-current protection in #14. |
+
 ### Front-panel controls and jacks
 
 The [front-panel study](front-panel-sketch.md) records fixed control positions. The
