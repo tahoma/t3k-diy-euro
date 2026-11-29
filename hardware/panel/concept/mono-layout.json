@@ -285,9 +285,11 @@
         },
         {
           "id": "display",
-          "x_mm": 15.09,
-          "y_mm": 12,
-          "label_y_mm": 17.1
+          "x_mm": 11.5,
+          "y_mm": 11.25,
+          "label_y_mm": 7.1,
+          "label_x_mm": 11.5,
+          "label_size_mm": 1.2
         },
         {
           "id": "usb",
@@ -385,6 +387,7 @@
       ],
       "jack_row_pitch_mm": 11.5,
       "notes": [
+        "Upper-right name; display label above screen.",
         "LEFT: INPUT / GATE / OUTPUT.",
         "RIGHT: LOW / MID / HIGH.",
         "PRESET below pot block, on right.",
@@ -405,7 +408,16 @@
         "Front USB-C required; no REC or SD.",
         "FX LED: lit=PROCESS, off=dry.",
         "No front MIDI jack is reserved."
-      ]
+      ],
+      "panel_mark": {
+        "name": "T3K",
+        "variant": "MONO",
+        "right_inset_mm": 1.5,
+        "name_y_mm": 5.4,
+        "name_size_mm": 3.8,
+        "variant_y_mm": 8.1,
+        "variant_size_mm": 1.55
+      }
     }
   ]
 }

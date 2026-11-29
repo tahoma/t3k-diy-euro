@@ -29,6 +29,12 @@ Both CV banks read INPUT CV / GATE CV / OUTPUT CV, then LOW CV / MID CV / HIGH C
 separate. Internal IDs such as `pot_drive`, `pot_noise_gate`, `pot_level` and `pot_preset` are stable
 legacy aliases; the front legends do not reassign ADC order, nets or control meaning.
 
+The active headers place a larger T3K mark at the upper right, with MONO/STEREO below. The display
+and its PRESET legend sit at the upper left; PRESET is above the screen, clear of the first knob-row
+labels. Display centers are (11.5, 11.25) mm in both variants. Existing envelopes and all other
+component positions are unchanged. The display rear is only 0.25 mm below the illustrative upper
+rail band; selected mounting and tolerances remain unqualified. Historical headers are unchanged.
+
 The mono inventory has **21 required elements**: six pots, one encoder, ten signal jacks, one bypass
 toggle, one FX LED, one display and front USB-C. Stereo has **26**: six pots, one encoder, thirteen
 signal jacks, two bypass toggles, two FX LEDs, one display and front USB-C.
@@ -124,6 +130,11 @@ remain illustrative; manufactured dimensions and tolerances are not selected.
 front/mounting/rear/access/cable projections, `inventory` owns stable IDs and aliases, and `layouts`
 owns positions, text and notes. Placement coordinates are centers. `rotation_deg` rotates the
 footprint and its offsets by quarter turns; label coordinates affect artwork only.
+
+An optional layout-level `panel_mark` defines the active two-line product mark: name/variant text,
+right inset, baseline positions and type sizes in millimetres. Layouts without it keep the earlier
+centered `panel_legend`. Text styling is artwork and is not included in body-overlap diagnostics;
+review the rendered glyphs and print at 1:1 for real label/fastener clearance.
 
 Per-placement fields override inventory fields. The current `pot_preset` placements override its
 historical `kind: "pot"` with `kind: "encoder"`; the pressure studies retain their historical pot.

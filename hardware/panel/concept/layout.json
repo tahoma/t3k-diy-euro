@@ -859,9 +859,11 @@
         },
         {
           "id": "display",
-          "x_mm": 20.17,
-          "y_mm": 14,
-          "label_y_mm": 19.4
+          "x_mm": 11.5,
+          "y_mm": 11.25,
+          "label_y_mm": 7.1,
+          "label_x_mm": 11.5,
+          "label_size_mm": 1.2
         },
         {
           "id": "usb",
@@ -993,6 +995,7 @@
       ],
       "jack_row_pitch_mm": 12,
       "notes": [
+        "Upper-right name; display label above screen.",
         "Top row: INPUT / GATE / OUTPUT.",
         "EQ row: LOW / MID / HIGH.",
         "PRESET uses a push encoder.",
@@ -1020,7 +1023,16 @@
         "Display and USB extender unselected.",
         "No front REC control or SD opening.",
         "FX L/R: lit=PROCESS, off=dry."
-      ]
+      ],
+      "panel_mark": {
+        "name": "T3K",
+        "variant": "STEREO",
+        "right_inset_mm": 1.5,
+        "name_y_mm": 5.4,
+        "name_size_mm": 3.8,
+        "variant_y_mm": 8.1,
+        "variant_size_mm": 1.55
+      }
     }
   ]
 }

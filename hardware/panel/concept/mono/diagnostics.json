@@ -18,7 +18,7 @@
     "SD is deferred under ADR 0006; v1 has no socket, cutout or card keepout.",
     "The 4 HP study uses offset pot/CV columns and does not fit the inherited mounting/rear envelopes. The current 6 HP layout keeps all original pot/jack sizes and uses the explicitly illustrative 13 x 14 mm encoder projection."
   ],
-  "base_model_sha256": "ae47aec2a641aea4e3818066659ec30bfcaa133d6e3dc56fa019da64b9d14557",
+  "base_model_sha256": "684d13c2514f603796fa8c7fb4d7af64be5db1b9a9a8107fa936b655473ce7ca",
   "layouts": [
     {
       "depth_cable_routing_verified": false,
@@ -1082,8 +1082,8 @@
             {
               "a": "pot_drive",
               "aabb_overlap_mm": [
-                9.91,
-                1.5
+                13.5,
+                0.75
               ],
               "b": "display",
               "optional": false
@@ -1109,8 +1109,8 @@
             {
               "a": "pot_bass",
               "aabb_overlap_mm": [
-                9.91,
-                1.5
+                6.32,
+                0.75
               ],
               "b": "display",
               "optional": false
@@ -1328,6 +1328,7 @@
       "manufacturing_fit_verified": false,
       "minimum_jack_row_pitch_mm": 11.5,
       "notes": [
+        "Upper-right name; display label above screen.",
         "LEFT: INPUT / GATE / OUTPUT.",
         "RIGHT: LOW / MID / HIGH.",
         "PRESET below pot block, on right.",
@@ -1354,7 +1355,7 @@
     }
   ],
   "method": "2D envelope intersection; zero-clearance touching is not overlap; no z/depth fit proof.",
-  "model_sha256": "d0512b4833b1fcfe65635fa1df0af52a3c36dbcef556efb848d4b30a89e69ed6",
+  "model_sha256": "f2cbfe08dd8213cdb24058318affc94c472928f8840c3ebfea28886972e68670",
   "schema_version": 1,
   "units": "mm"
 }
