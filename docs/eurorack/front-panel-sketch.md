@@ -124,6 +124,9 @@ front-end ID A7/D22/index 7. No GPIO, net or ADC assignment changes with the vis
 
 ### Fixed-position encoder study
 
+[Encoder footprint comparison](figures/preset-encoder-fit.png) ·
+[Editable drawing](figures/preset-encoder-fit.svg)
+
 Both PRESET shaft centers sit 7.0 mm from the modeled right edge. Compare vertical/rear
 through-hole push encoders with a threaded panel bushing. The dimensions below use the
 vendor's terminal and mounting-slot layouts, a provisional 0.30 mm copper ring around drill

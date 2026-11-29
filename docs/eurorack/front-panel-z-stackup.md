@@ -7,6 +7,9 @@ panel hardware. Controls solder directly to the I/O PCB where practical. The pro
 needs the faceplate, fasteners, actual parts and PCB modeled together, including what the
 parts do when a user presses, turns, plugs or removes something.
 
+The [10 mm fit coupon](../../hardware/eurorack/fit-coupon/README.md) applies this worksheet
+with the long-bushing ACZ11, Alpha pot and Qingpu switched jack. Use it for the first bench check.
+
 ## Reference planes and checks
 
 Use the **back of the finished faceplate** as z=0, with positive z going into the rack.
@@ -62,6 +65,10 @@ path to align the panel holes to every installed control. Annotate keepouts for 
 solder inspection and removal before accepting the assembly.
 
 ## First common-board check
+
+![Original nominal seating-height comparison](figures/front-panel-z-comparison.png)
+
+[Editable comparison drawing](figures/front-panel-z-comparison.svg)
 
 The shoulder-seated PRESET mock-up has **S = 6.5 mm**. The Alpha reference pot needs about
 **10.0 mm**, and the reference jack drawing shows a **9.0 mm housing** before confirming the

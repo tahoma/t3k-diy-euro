@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="215.9mm" height="279.4mm" viewBox="0 0 215.9 279.4">
+<rect width="215.9" height="279.4" fill="white"/>
+<g fill="#142735" font-family="sans-serif">
+<text x="12" y="17" font-size="6" font-weight="bold">T3K · 10 mm front-panel fit coupon</text>
+<text x="12" y="25" font-size="2.5">Drill sheet · revision A · front view of both plates</text>
+<text x="12" y="31" font-size="2.5">Print at actual size (100%). Verify the 50 mm line before marking stock.</text>
+<g transform="translate(12 48)">
+<text x="0" y="-3" font-size="2.55" font-weight="bold">MONO · FACEPLATE</text>
+<rect width="30.18" height="120" fill="#eef3f6" stroke="#142735" stroke-width="0.2"/>
+<rect x="2.9" y="13.4" width="3.2" height="3.2" rx="1.6" fill="white" stroke="#142735" stroke-width="0.14"/><path d="M4.24 15 h0.52 M4.5 14.74 v0.52" stroke="#142735" stroke-width="0.10"/>
+<rect x="2.9" y="48.4" width="3.2" height="3.2" rx="1.6" fill="white" stroke="#142735" stroke-width="0.14"/><path d="M4.24 50 h0.52 M4.5 49.74 v0.52" stroke="#142735" stroke-width="0.10"/>
+<rect x="24.08" y="48.4" width="3.2" height="3.2" rx="1.6" fill="white" stroke="#142735" stroke-width="0.14"/><path d="M25.42 50 h0.52 M25.68 49.74 v0.52" stroke="#142735" stroke-width="0.10"/>
+<rect x="2.9" y="98.4" width="3.2" height="3.2" rx="1.6" fill="white" stroke="#142735" stroke-width="0.14"/><path d="M4.24 100 h0.52 M4.5 99.74 v0.52" stroke="#142735" stroke-width="0.10"/>
+<rect x="24.08" y="98.4" width="3.2" height="3.2" rx="1.6" fill="white" stroke="#142735" stroke-width="0.14"/><path d="M25.42 100 h0.52 M25.68 99.74 v0.52" stroke="#142735" stroke-width="0.10"/>
+<rect x="19.43" y="15.15" width="7.5" height="7.5" rx="3.75" fill="white" stroke="#142735" stroke-width="0.14"/><path d="M22.92 18.9 h0.52 M23.18 18.64 v0.52" stroke="#142735" stroke-width="0.10"/>
+<rect x="19.43" y="29.45" width="7.5" height="7.5" rx="3.75" fill="white" stroke="#142735" stroke-width="0.14"/><path d="M22.92 33.2 h0.52 M23.18 32.94 v0.52" stroke="#142735" stroke-width="0.10"/>
+<rect x="11.89" y="106.9" width="6.4" height="6.4" rx="3.2" fill="white" stroke="#142735" stroke-width="0.14"/><path d="M14.83 110.1 h0.52 M15.09 109.84 v0.52" stroke="#142735" stroke-width="0.10"/>
+<text x="23.18" y="10.9" font-size="1.6" text-anchor="middle">PRESET</text>
+<text x="23.18" y="25.2" font-size="1.6" text-anchor="middle">LOW</text>
+<text x="15.09" y="102.1" font-size="1.6" text-anchor="middle">PRESET CV</text>
+<text x="0" y="124" font-size="2.25">30.18 × 120 mm</text>
+</g>
+<g transform="translate(57 48)">
+<text x="0" y="-3" font-size="2.55" font-weight="bold">MONO · I/O PCB</text>
+<rect width="30.18" height="120" fill="#eef3f6" stroke="#142735" stroke-width="0.2"/>
+<rect x="1.59" y="2" width="27" height="8" fill="none" stroke="#74869a" stroke-width="0.15" stroke-dasharray="0.9 0.5"/>
+<text x="2.39" y="6.7" font-size="1.7">J1</text>
+<rect x="4.84" y="105" width="20.5" height="8" fill="none" stroke="#74869a" stroke-width="0.15" stroke-dasharray="0.9 0.5"/>
+<text x="5.64" y="109.7" font-size="1.7">J2</text>
+<rect x="2.9" y="13.4" width="3.2" height="3.2" rx="1.6" fill="white" stroke="#142735" stroke-width="0.14"/><path d="M4.24 15 h0.52 M4.5 14.74 v0.52" stroke="#142735" stroke-width="0.10"/>
+<rect x="2.9" y="48.4" width="3.2" height="3.2" rx="1.6" fill="white" stroke="#142735" stroke-width="0.14"/><path d="M4.24 50 h0.52 M4.5 49.74 v0.52" stroke="#142735" stroke-width="0.10"/>
+<rect x="24.08" y="48.4" width="3.2" height="3.2" rx="1.6" fill="white" stroke="#142735" stroke-width="0.14"/><path d="M25.42 50 h0.52 M25.68 49.74 v0.52" stroke="#142735" stroke-width="0.10"/>
+<rect x="2.9" y="98.4" width="3.2" height="3.2" rx="1.6" fill="white" stroke="#142735" stroke-width="0.14"/><path d="M4.24 100 h0.52 M4.5 99.74 v0.52" stroke="#142735" stroke-width="0.10"/>
+<rect x="24.08" y="98.4" width="3.2" height="3.2" rx="1.6" fill="white" stroke="#142735" stroke-width="0.14"/><path d="M25.42 100 h0.52 M25.68 99.74 v0.52" stroke="#142735" stroke-width="0.10"/>
+<rect x="25.08" y="25.3" width="1.2" height="1.2" rx="0.6" fill="white" stroke="#185d85" stroke-width="0.14"/><path d="M25.53 25.9 h0.3 M25.68 25.75 v0.3" stroke="#185d85" stroke-width="0.10"/>
+<rect x="20.08" y="25.3" width="1.2" height="1.2" rx="0.6" fill="white" stroke="#185d85" stroke-width="0.14"/><path d="M20.53 25.9 h0.3 M20.68 25.75 v0.3" stroke="#185d85" stroke-width="0.10"/>
+<rect x="25.08" y="10.8" width="1.2" height="1.2" rx="0.6" fill="white" stroke="#185d85" stroke-width="0.14"/><path d="M25.53 11.4 h0.3 M25.68 11.25 v0.3" stroke="#185d85" stroke-width="0.10"/>
+<rect x="22.58" y="10.8" width="1.2" height="1.2" rx="0.6" fill="white" stroke="#185d85" stroke-width="0.14"/><path d="M23.03 11.4 h0.3 M23.18 11.25 v0.3" stroke="#185d85" stroke-width="0.10"/>
+<rect x="20.08" y="10.8" width="1.2" height="1.2" rx="0.6" fill="white" stroke="#185d85" stroke-width="0.14"/><path d="M20.53 11.4 h0.3 M20.68 11.25 v0.3" stroke="#185d85" stroke-width="0.10"/>
+<rect x="26.78" y="17.35" width="2.2" height="3.1" rx="1.1" fill="white" stroke="#185d85" stroke-width="0.14"/><path d="M27.62 18.9 h0.52 M27.88 18.64 v0.52" stroke="#185d85" stroke-width="0.10"/>
+<rect x="17.38" y="17.35" width="2.2" height="3.1" rx="1.1" fill="white" stroke="#185d85" stroke-width="0.14"/><path d="M18.22 18.9 h0.52 M18.48 18.64 v0.52" stroke="#185d85" stroke-width="0.10"/>
+<rect x="20.13" y="40.15" width="1.1" height="1.1" rx="0.55" fill="white" stroke="#185d85" stroke-width="0.14"/><path d="M20.53 40.7 h0.3 M20.68 40.55 v0.3" stroke="#185d85" stroke-width="0.10"/>
+<rect x="22.63" y="40.15" width="1.1" height="1.1" rx="0.55" fill="white" stroke="#185d85" stroke-width="0.14"/><path d="M23.03 40.7 h0.3 M23.18 40.55 v0.3" stroke="#185d85" stroke-width="0.10"/>
+<rect x="25.13" y="40.15" width="1.1" height="1.1" rx="0.55" fill="white" stroke="#185d85" stroke-width="0.14"/><path d="M25.53 40.7 h0.3 M25.68 40.55 v0.3" stroke="#185d85" stroke-width="0.10"/>
+<rect x="17.13" y="32.45" width="2.5" height="1.5" rx="0.75" fill="white" stroke="#185d85" stroke-width="0.14"/><path d="M18.23 33.2 h0.3 M18.38 33.05 v0.3" stroke="#185d85" stroke-width="0.10"/>
+<rect x="26.73" y="32.45" width="2.5" height="1.5" rx="0.75" fill="white" stroke="#185d85" stroke-width="0.14"/><path d="M27.83 33.2 h0.3 M27.98 33.05 v0.3" stroke="#185d85" stroke-width="0.10"/>
+<rect x="14.19" y="104.73" width="1.8" height="0.9" rx="0.45" fill="white" stroke="#185d85" stroke-width="0.14"/><path d="M14.94 105.18 h0.3 M15.09 105.03 v0.3" stroke="#185d85" stroke-width="0.10"/>
+<rect x="14.19" y="113.03" width="1.8" height="0.9" rx="0.45" fill="white" stroke="#185d85" stroke-width="0.14"/><path d="M14.94 113.48 h0.3 M15.09 113.33 v0.3" stroke="#185d85" stroke-width="0.10"/>
+<rect x="14.29" y="116.13" width="1.6" height="0.9" rx="0.45" fill="white" stroke="#185d85" stroke-width="0.14"/><path d="M14.94 116.58 h0.3 M15.09 116.43 v0.3" stroke="#185d85" stroke-width="0.10"/>
+<rect x="13.29" y="108.3" width="3.6" height="3.6" rx="1.8" fill="white" stroke="#142735" stroke-width="0.14"/><path d="M14.83 110.1 h0.52 M15.09 109.84 v0.52" stroke="#142735" stroke-width="0.10"/>
+<text x="23.18" y="16.3" font-size="1.6" text-anchor="middle">PRESET</text>
+<text x="23.18" y="30.6" font-size="1.6" text-anchor="middle">LOW</text>
+<text x="15.09" y="103.1" font-size="1.6" text-anchor="middle">PRESET CV</text>
+<text x="0" y="124" font-size="2.25">30.18 × 120 mm</text>
+</g>
+<g transform="translate(107 48)">
+<text x="0" y="-3" font-size="2.55" font-weight="bold">STEREO · FACEPLATE</text>
+<rect width="40.34" height="48" fill="#eef3f6" stroke="#142735" stroke-width="0.2"/>
+<rect x="2.9" y="10.4" width="3.2" height="3.2" rx="1.6" fill="white" stroke="#142735" stroke-width="0.14"/><path d="M4.24 12 h0.52 M4.5 11.74 v0.52" stroke="#142735" stroke-width="0.10"/>
+<rect x="34.9" y="2.4" width="3.2" height="3.2" rx="1.6" fill="white" stroke="#142735" stroke-width="0.14"/><path d="M36.24 4 h0.52 M36.5 3.74 v0.52" stroke="#142735" stroke-width="0.10"/>
+<rect x="2.9" y="41.4" width="3.2" height="3.2" rx="1.6" fill="white" stroke="#142735" stroke-width="0.14"/><path d="M4.24 43 h0.52 M4.5 42.74 v0.52" stroke="#142735" stroke-width="0.10"/>
+<rect x="23.9" y="41.4" width="3.2" height="3.2" rx="1.6" fill="white" stroke="#142735" stroke-width="0.14"/><path d="M25.24 43 h0.52 M25.5 42.74 v0.52" stroke="#142735" stroke-width="0.10"/>
+<rect x="29.59" y="14.25" width="7.5" height="7.5" rx="3.75" fill="white" stroke="#142735" stroke-width="0.14"/><path d="M33.08 18 h0.52 M33.34 17.74 v0.52" stroke="#142735" stroke-width="0.10"/>
+<rect x="29.59" y="32.25" width="7.5" height="7.5" rx="3.75" fill="white" stroke="#142735" stroke-width="0.14"/><path d="M33.08 36 h0.52 M33.34 35.74 v0.52" stroke="#142735" stroke-width="0.10"/>
+<rect x="16.97" y="15.7" width="6.4" height="6.4" rx="3.2" fill="white" stroke="#142735" stroke-width="0.14"/><path d="M19.91 18.9 h0.52 M20.17 18.64 v0.52" stroke="#142735" stroke-width="0.10"/>
+<text x="33.34" y="10" font-size="1.6" text-anchor="middle">PRESET</text>
+<text x="33.34" y="28" font-size="1.6" text-anchor="middle">OUTPUT</text>
+<text x="20.17" y="10.9" font-size="1.6" text-anchor="middle">PRESET CV</text>
+<text x="0" y="52" font-size="2.25">40.34 × 48 mm</text>
+</g>
+<g transform="translate(162 48)">
+<text x="0" y="-3" font-size="2.55" font-weight="bold">STEREO · I/O PCB</text>
+<rect width="40.34" height="48" fill="#eef3f6" stroke="#142735" stroke-width="0.2"/>
+<rect x="6.67" y="2" width="27" height="8" fill="none" stroke="#74869a" stroke-width="0.15" stroke-dasharray="0.9 0.5"/>
+<text x="7.47" y="6.7" font-size="1.7">J1</text>
+<rect x="2.9" y="10.4" width="3.2" height="3.2" rx="1.6" fill="white" stroke="#142735" stroke-width="0.14"/><path d="M4.24 12 h0.52 M4.5 11.74 v0.52" stroke="#142735" stroke-width="0.10"/>
+<rect x="34.9" y="2.4" width="3.2" height="3.2" rx="1.6" fill="white" stroke="#142735" stroke-width="0.14"/><path d="M36.24 4 h0.52 M36.5 3.74 v0.52" stroke="#142735" stroke-width="0.10"/>
+<rect x="2.9" y="41.4" width="3.2" height="3.2" rx="1.6" fill="white" stroke="#142735" stroke-width="0.14"/><path d="M4.24 43 h0.52 M4.5 42.74 v0.52" stroke="#142735" stroke-width="0.10"/>
+<rect x="23.9" y="41.4" width="3.2" height="3.2" rx="1.6" fill="white" stroke="#142735" stroke-width="0.14"/><path d="M25.24 43 h0.52 M25.5 42.74 v0.52" stroke="#142735" stroke-width="0.10"/>
+<rect x="30.24" y="10.4" width="1.2" height="1.2" rx="0.6" fill="white" stroke="#185d85" stroke-width="0.14"/><path d="M30.69 11 h0.3 M30.84 10.85 v0.3" stroke="#185d85" stroke-width="0.10"/>
+<rect x="35.24" y="10.4" width="1.2" height="1.2" rx="0.6" fill="white" stroke="#185d85" stroke-width="0.14"/><path d="M35.69 11 h0.3 M35.84 10.85 v0.3" stroke="#185d85" stroke-width="0.10"/>
+<rect x="30.24" y="24.9" width="1.2" height="1.2" rx="0.6" fill="white" stroke="#185d85" stroke-width="0.14"/><path d="M30.69 25.5 h0.3 M30.84 25.35 v0.3" stroke="#185d85" stroke-width="0.10"/>
+<rect x="32.74" y="24.9" width="1.2" height="1.2" rx="0.6" fill="white" stroke="#185d85" stroke-width="0.14"/><path d="M33.19 25.5 h0.3 M33.34 25.35 v0.3" stroke="#185d85" stroke-width="0.10"/>
+<rect x="35.24" y="24.9" width="1.2" height="1.2" rx="0.6" fill="white" stroke="#185d85" stroke-width="0.14"/><path d="M35.69 25.5 h0.3 M35.84 25.35 v0.3" stroke="#185d85" stroke-width="0.10"/>
+<rect x="27.54" y="16.45" width="2.2" height="3.1" rx="1.1" fill="white" stroke="#185d85" stroke-width="0.14"/><path d="M28.38 18 h0.52 M28.64 17.74 v0.52" stroke="#185d85" stroke-width="0.10"/>
+<rect x="36.94" y="16.45" width="2.2" height="3.1" rx="1.1" fill="white" stroke="#185d85" stroke-width="0.14"/><path d="M37.78 18 h0.52 M38.04 17.74 v0.52" stroke="#185d85" stroke-width="0.10"/>
+<rect x="30.29" y="42.95" width="1.1" height="1.1" rx="0.55" fill="white" stroke="#185d85" stroke-width="0.14"/><path d="M30.69 43.5 h0.3 M30.84 43.35 v0.3" stroke="#185d85" stroke-width="0.10"/>
+<rect x="32.79" y="42.95" width="1.1" height="1.1" rx="0.55" fill="white" stroke="#185d85" stroke-width="0.14"/><path d="M33.19 43.5 h0.3 M33.34 43.35 v0.3" stroke="#185d85" stroke-width="0.10"/>
+<rect x="35.29" y="42.95" width="1.1" height="1.1" rx="0.55" fill="white" stroke="#185d85" stroke-width="0.14"/><path d="M35.69 43.5 h0.3 M35.84 43.35 v0.3" stroke="#185d85" stroke-width="0.10"/>
+<rect x="27.29" y="35.25" width="2.5" height="1.5" rx="0.75" fill="white" stroke="#185d85" stroke-width="0.14"/><path d="M28.39 36 h0.3 M28.54 35.85 v0.3" stroke="#185d85" stroke-width="0.10"/>
+<rect x="36.89" y="35.25" width="2.5" height="1.5" rx="0.75" fill="white" stroke="#185d85" stroke-width="0.14"/><path d="M37.99 36 h0.3 M38.14 35.85 v0.3" stroke="#185d85" stroke-width="0.10"/>
+<rect x="19.27" y="13.53" width="1.8" height="0.9" rx="0.45" fill="white" stroke="#185d85" stroke-width="0.14"/><path d="M20.02 13.98 h0.3 M20.17 13.83 v0.3" stroke="#185d85" stroke-width="0.10"/>
+<rect x="19.27" y="21.83" width="1.8" height="0.9" rx="0.45" fill="white" stroke="#185d85" stroke-width="0.14"/><path d="M20.02 22.28 h0.3 M20.17 22.13 v0.3" stroke="#185d85" stroke-width="0.10"/>
+<rect x="19.37" y="24.93" width="1.6" height="0.9" rx="0.45" fill="white" stroke="#185d85" stroke-width="0.14"/><path d="M20.02 25.38 h0.3 M20.17 25.23 v0.3" stroke="#185d85" stroke-width="0.10"/>
+<rect x="18.37" y="17.1" width="3.6" height="3.6" rx="1.8" fill="white" stroke="#142735" stroke-width="0.14"/><path d="M19.91 18.9 h0.52 M20.17 18.64 v0.52" stroke="#142735" stroke-width="0.10"/>
+<text x="33.34" y="15.4" font-size="1.6" text-anchor="middle">PRESET</text>
+<text x="33.34" y="33.4" font-size="1.6" text-anchor="middle">OUTPUT</text>
+<text x="20.17" y="11.9" font-size="1.6" text-anchor="middle">PRESET CV</text>
+<text x="0" y="52" font-size="2.25">40.34 × 48 mm</text>
+</g>
+<text x="108" y="119" font-size="2.55" font-weight="bold">PRESET spacer · front view</text>
+<text x="108" y="124" font-size="2.5">2.5 mm thick · optional key relief below</text>
+<g transform="translate(120 136)">
+<rect x="-6" y="-5.5" width="12" height="14" fill="#e2ebf0" stroke="#142735" stroke-width="0.2"/>
+<rect x="-3.75" y="-3.75" width="7.5" height="7.5" rx="3.75" fill="white" stroke="#142735" stroke-width="0.14"/><path d="M-0.26 0 h0.52 M0 -0.26 v0.52" stroke="#142735" stroke-width="0.10"/>
+<rect x="-1.3" y="4.7" width="2.6" height="2.6" rx="1.3" fill="white" stroke="#142735" stroke-width="0.14"/><path d="M-0.26 6 h0.52 M0 5.74 v0.52" stroke="#142735" stroke-width="0.10"/>
+</g>
+<text x="132" y="134" font-size="2.5">Ø7.5 shaft bushing opening</text>
+<text x="132" y="141" font-size="2.5">Ø2.6 at 6 mm from shaft axis</text>
+<text x="108" y="150" font-size="2.5">Key relief faces up on Mono and down on Stereo.</text>
+<text x="108" y="155" font-size="2.5">Check against the delivered encoder before cutting.</text>
+<text x="12" y="191" font-size="2.7">Both plates 1.6 mm · Ø3.2 standoff holes · 10 mm faceplate-to-I/O spacing</text>
+<text x="12" y="197" font-size="2.5">Dashed rectangles are J1/J2 projections on the I/O drawing only.</text>
+<text x="12" y="203" font-size="2.5">Blue outlines are plated holes or slots. Use the KiCad board for fabrication.</text>
+<text x="12" y="209" font-size="2.5">For hand drilling, use the sheet for center marks and check the actual terminals.</text>
+<path d="M12 226 h50 M12 224 v4 M62 224 v4" fill="none" stroke="#142735" stroke-width="0.25"/>
+<text x="12" y="233" font-size="2.5">50 mm print scale</text>
+</g>
+</svg>

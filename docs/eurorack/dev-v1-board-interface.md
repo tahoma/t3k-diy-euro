@@ -180,6 +180,9 @@ Product connector choice is open.
 
 ## Placement and spacing study
 
+[Connector and processor envelope study](figures/interboard-envelope-study.png) ·
+[Editable drawing](figures/interboard-envelope-study.svg)
+
 Panel coordinates follow the [working front-panel study](front-panel-sketch.md), measured in mm
 from the upper-left corner. Trial processor outline is **28.0 × 113.0 mm**, centered horizontally
 on each panel with its top at panel y = 8.0 and bottom at y = 121.0. This leaves 1.09 mm per side

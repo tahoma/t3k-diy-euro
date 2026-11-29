@@ -131,6 +131,9 @@
 - Add each Eurorack component considered for the design to the [component datasheet index](docs/eurorack/component-datasheets.md)
   with its exact part number when known, datasheet or drawing link, and intended use. Move the
   entry to Finalized parts at the top when the part is selected and link the recorded decision.
+- Keep diagrams, renders, and photos created for Eurorack design documentation in the repo.
+  Preserve editable drawing sources and a rendered preview when available. Link figures and
+  fit-test photos from the document that records the design or measurements.
 - Power must follow the agreed Eurorack electrical interface and measured power budget.
 - Keep the active 6 HP mono and 8 HP stereo targets; 4 HP and stereo 6 HP studies are historical. Use the evolving
   [front-panel sketch](docs/eurorack/front-panel-sketch.md) to discuss layout early and update it as

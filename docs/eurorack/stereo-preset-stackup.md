@@ -12,6 +12,8 @@ trial with the taller pot and jack examples before choosing a common faceplate-t
 
 ## J1 in the panel plane
 
+![Stereo PRESET and projected J1 clearance](figures/stereo-preset-j1-clearance.png)
+
 Orient the ACZ11 with the shorter D/E push-switch row toward the top. The
 [encoder drawing, sheet 4](https://www.sameskydevices.com/product/resource/acz11.pdf#page=4)
 puts that row 7.0 mm from the shaft and 5.0 mm between the two pins. Its centers are
