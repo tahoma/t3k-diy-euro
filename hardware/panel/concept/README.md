@@ -31,9 +31,16 @@ legacy aliases; the front legends do not reassign ADC order, nets or control mea
 
 The active headers place a larger T3K mark at the upper right, with MONO/STEREO below. The display
 and its PRESET legend sit at the upper left; PRESET is above the screen, clear of the first knob-row
-labels. Display centers are (11.5, 11.25) mm in both variants. Existing envelopes and all other
+labels. Display centers are (11.5, 11.25) mm in both variants. Existing envelopes are unchanged. The stereo pot-row spacing is described below; all other
 component positions are unchanged. The display rear is only 0.25 mm below the illustrative upper
 rail band; selected mounting and tolerances remain unqualified. Historical headers are unchanged.
+
+Stereo parameter rows are at y=23.5 and 43.1 mm, with PRESET pinned at y=62.7 mm: 19.6 mm center
+spacing between rows and from EQ to PRESET. The INPUT/GATE/OUTPUT row aligns with mono's first
+row. USB, encoder, display, jacks and LEDs retain their prior positions. Mono geometry is unchanged.
+The hand-access proxy now has 13 stereo overlaps: four vertical pot-pair conflicts were removed,
+while moving the upper row closer to the display adds two display/access warnings. These require
+1:1 review rather than interpreting the improved spacing as validated ergonomics.
 
 The mono inventory has **21 required elements**: six pots, one encoder, ten signal jacks, one bypass
 toggle, one FX LED, one display and front USB-C. Stereo has **26**: six pots, one encoder, thirteen
@@ -53,7 +60,7 @@ Other controls keep their inherited envelopes: 8.5 mm pot knobs, 12 mm washers a
 | Current study | Front overlaps / outside | Mounting overlaps / outside | Rear overlaps / outside | Hand/plug overlaps / outside | USB cable-to-body conflicts / outside |
 | --- | --- | --- | --- | --- | --- |
 | [6 HP mono](mono/6hp-mono.png) | 0 / 0 | 0 / 0 | 0 / 0 | 20 / 13 | 4 / 1 |
-| [8 HP stereo](8hp-compact.png) | 0 / 0 | 0 / 0 | 0 / 0 | 15 / 8 | 4 / 1 |
+| [8 HP stereo](8hp-compact.png) | 0 / 0 | 0 / 0 | 0 / 0 | 13 / 8 | 4 / 1 |
 
 These results concern conservative **2D projected envelopes**. They do not establish pad routing,
 assembly tolerance, engraving clearance, actual cable bends, finger access, push support or Z-stack.

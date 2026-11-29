@@ -15,7 +15,7 @@ The preset display sits toward the upper left, with its PRESET legend above the 
 than beside the first knob-row labels. Both active display centers are (11.5, 11.25) mm, using
 the same provisional envelope. The mono display-to-pot rear clearance is now 1.575 mm; the display
 rear has only 0.25 mm clearance beyond the illustrative upper rail band, so real mounting and
-manufacturing tolerance still require #20 review. Knobs, encoder, USB and signal jacks keep their
+manufacturing tolerance still require #20 review. Encoder, USB and signal jacks keep their
 previous positions.
 
 ## Accepted labels and control positions
@@ -47,6 +47,11 @@ These are panel and UI names, not changes to firmware enums, nets or ADC scan or
 
 The [interface map](interfaces.md#panel-names-and-parameter-order) gives the corresponding pins and
 nets. Stable legacy sketch IDs such as `pot_drive` are source identifiers, not proposed face labels.
+
+The stereo knob rows now sit at 23.5 mm (INPUT/GATE/OUTPUT) and 43.1 mm (LOW/MID/HIGH), with
+PRESET still at 62.7 mm. This gives 19.6 mm center spacing both between the two parameter rows and
+from EQ to PRESET. The upper row aligns with the mono upper row. All mono positions and the shared
+USB location remain unchanged. Display/hand access and real parts still need physical review.
 
 ## PRESET encoder and inventory
 
@@ -93,7 +98,7 @@ of 0.5 mm or less under these assumptions. Hand/plug and USB cable projections s
 | Active study | Hand/plug-envelope overlaps | Hand/plug envelopes beyond panel | USB cable-to-rear-body projection intersections |
 | --- | --- | --- | --- |
 | 6 HP mono | 20 | 13 | 4 |
-| 8 HP stereo | 15 | 8 | 4 |
+| 8 HP stereo | 13 | 8 | 4 |
 
 Access and cable projections are warnings to investigate in 3D and with a patched 1:1 prototype,
 not proof that all bodies occupy the same depth. Conversely, clear 2D bodies do not validate

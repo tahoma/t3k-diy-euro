@@ -2328,9 +2328,9 @@
             {
               "bounds_mm": [
                 -1.0,
-                26.0,
+                15.5,
                 15.0,
-                42.0
+                31.5
               ],
               "id": "pot_drive",
               "optional": false
@@ -2338,9 +2338,9 @@
             {
               "bounds_mm": [
                 25.34,
-                26.0,
+                15.5,
                 41.34,
-                42.0
+                31.5
               ],
               "id": "pot_level",
               "optional": false
@@ -2348,9 +2348,9 @@
             {
               "bounds_mm": [
                 -1.0,
-                41.0,
+                35.1,
                 15.0,
-                57.0
+                51.1
               ],
               "id": "pot_bass",
               "optional": false
@@ -2358,9 +2358,9 @@
             {
               "bounds_mm": [
                 25.34,
-                41.0,
+                35.1,
                 41.34,
-                57.0
+                51.1
               ],
               "id": "pot_treble",
               "optional": false
@@ -2419,10 +2419,10 @@
             {
               "a": "pot_drive",
               "aabb_overlap_mm": [
-                16.0,
-                1.0
+                13.5,
+                0.75
               ],
-              "b": "pot_bass",
+              "b": "display",
               "optional": false
             },
             {
@@ -2435,21 +2435,12 @@
               "optional": false
             },
             {
-              "a": "pot_level",
-              "aabb_overlap_mm": [
-                16.0,
-                1.0
-              ],
-              "b": "pot_treble",
-              "optional": false
-            },
-            {
               "a": "pot_noise_gate",
               "aabb_overlap_mm": [
-                16.0,
-                1.0
+                9.33,
+                0.75
               ],
-              "b": "pot_mid",
+              "b": "display",
               "optional": false
             },
             {
@@ -2468,15 +2459,6 @@
                 16.0
               ],
               "b": "pot_treble",
-              "optional": false
-            },
-            {
-              "a": "pot_mid",
-              "aabb_overlap_mm": [
-                16.0,
-                2.3
-              ],
-              "b": "pot_preset",
               "optional": false
             },
             {
@@ -2545,7 +2527,7 @@
           ],
           "rear_clearance_at_most_0_5_mm": [],
           "required_out_of_panel_count": 8,
-          "required_overlap_count": 15
+          "required_overlap_count": 13
         },
         "cable": {
           "illustrative_rail_band_intrusions": [],
@@ -2621,6 +2603,7 @@
       "minimum_jack_row_pitch_mm": 12,
       "notes": [
         "Upper-right name; display label above screen.",
+        "Knob rows 23.5 / 43.1; PRESET stays 62.7.",
         "Top row: INPUT / GATE / OUTPUT.",
         "EQ row: LOW / MID / HIGH.",
         "PRESET uses a push encoder.",
@@ -2647,7 +2630,7 @@
     }
   ],
   "method": "2D envelope intersection; zero-clearance touching is not overlap; no z/depth fit proof.",
-  "model_sha256": "684d13c2514f603796fa8c7fb4d7af64be5db1b9a9a8107fa936b655473ce7ca",
+  "model_sha256": "dde63bc1945df808137e62f32055df2a818a4c299a8dee1e538d41e364e1fefd",
   "schema_version": 1,
   "units": "mm"
 }
