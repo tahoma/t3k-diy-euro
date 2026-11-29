@@ -32,10 +32,10 @@
   identify audio jacks. Follow the [working sketch](docs/eurorack/front-panel-sketch.md) for the
   current bypass pair and audio legends. #20 verifies front USB fit, packaging, and patched
   access. See [requirements](docs/eurorack/requirements.md).
-- Keep the active panel artwork tied to the pedal: light lettering on a black field, the original
-  outlined T3K mark, and regular Arial Narrow control labels. Use the committed vector artwork in
-  [the artwork source guide](hardware/panel/concept/artwork/README.md); preserve upstream originals
-  and avoid font substitution. Physical part colors in the sketch remain illustrative, not BOM choices.
+- Keep the active panel artwork tied to the pedal's light lettering on a black field, solid
+  T3K letter faces, and regular Arial Narrow labels. Use the 16.5 mm panel wordmark and the
+  vector sources in the [artwork source guide](hardware/panel/concept/artwork/README.md).
+  Preserve upstream originals and avoid font substitution. Physical part colors illustrate the layout.
 - The six parameter pot/CV controls and PRESET selector are shared across the stereo pair. A patched
   parameter CV replaces its pot; unplugging returns to the current pot with smoothing and no pickup.
   Follow [ADR 0008](docs/eurorack/decisions/0008-61-preset-push-encoder.md): v1 supports 61 stable slots,

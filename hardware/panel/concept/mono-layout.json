@@ -294,10 +294,10 @@
         },
         {
           "id": "display",
-          "x_mm": 11.5,
-          "y_mm": 11.25,
-          "label_y_mm": 7.1,
-          "label_x_mm": 11.5,
+          "x_mm": 10.5,
+          "y_mm": 12.65,
+          "label_y_mm": 9.0,
+          "label_x_mm": 10.5,
           "label_size_mm": 1.2
         },
         {
@@ -454,11 +454,11 @@
         "name": "T3K",
         "variant": "MONO",
         "right_inset_mm": 1.5,
-        "name_y_mm": 5.4,
+        "name_y_mm": 5.08449,
         "name_size_mm": 3.8,
-        "variant_y_mm": 8.1,
+        "variant_y_mm": 9.2,
         "variant_size_mm": 1.55,
-        "wordmark_width_mm": 11.2
+        "wordmark_width_mm": 16.5
       },
       "artwork_style": "pedal"
     }
