@@ -28,6 +28,9 @@ ROOT = HERE.parents[3]
 FONT_DEFAULT = Path('/System/Library/Fonts/Supplemental/Arial Narrow.ttf')
 SVG_NS = 'http://www.w3.org/2000/svg'
 EXPECTED_LOGO_BOUNDS = (249.492188, 230.140625, 291.117188, 357.691406)
+PRINT_CAP_HEIGHT_MM = 2.02
+PRINT_GLYPH_GAP_MM = 0.30
+PRINT_STROKE_MM = 0.05
 
 
 def sha256(path: Path) -> str:
@@ -68,6 +71,25 @@ def active_panel_labels() -> list[str]:
     return sorted(labels)
 
 
+def print_label(text, glyph_set, cmap, glyph_bounds, space_advance, scale):
+    """Space the actual painted glyph bounds on the panel, in font units."""
+    path = SVGPathPen(glyph_set, ntos=lambda value: f'{value:.6f}'.rstrip('0').rstrip('.'))
+    stroke = PRINT_STROKE_MM / scale
+    boundary_gap = PRINT_GLYPH_GAP_MM / scale + stroke
+    right = None
+    blank_width = 0
+    for character in text:
+        if character == ' ':
+            blank_width += space_advance
+            continue
+        left_edge, _, right_edge, _ = glyph_bounds[character]
+        left = 0 if right is None else right + boundary_gap + blank_width
+        glyph_set[cmap[ord(character)]].draw(TransformPen(path, (1, 0, 0, 1, left - left_edge, 0)))
+        right = left + right_edge - left_edge
+        blank_width = 0
+    return {'path': path.getCommands(), 'ink_width': right + stroke if right is not None else 0}
+
+
 def typeset_labels(font_path: Path, labels: list[str]) -> bytes:
     font = TTFont(font_path)
     if font_name(font, 6) != 'ArialNarrow':
@@ -77,6 +99,20 @@ def typeset_labels(font_path: Path, labels: list[str]) -> bytes:
     metrics = font['hmtx'].metrics
     if labels != sorted(set(labels)) or any(not isinstance(text, str) for text in labels):
         raise ValueError('label-texts.json must be a sorted, unique list of literal strings.')
+    cap_height = getattr(font['OS/2'], 'sCapHeight', None)
+    if cap_height is None:
+        cap_bounds = BoundsPen(glyph_set)
+        glyph_set[cmap[ord('H')]].draw(cap_bounds)
+        cap_height = cap_bounds.bounds[3]
+    print_scale = (PRINT_CAP_HEIGHT_MM - PRINT_STROKE_MM) / cap_height
+    glyph_bounds = {}
+    for character in sorted(set(''.join(labels)) - {' '}):
+        if ord(character) not in cmap:
+            raise ValueError(f'Font has no character {character!r}.')
+        bounds = BoundsPen(glyph_set)
+        glyph_set[cmap[ord(character)]].draw(bounds)
+        glyph_bounds[character] = bounds.bounds
+    space_advance = metrics[cmap[ord(' ')]][0]
     output = {}
     for text in labels:
         outline = SVGPathPen(glyph_set)
@@ -91,18 +127,17 @@ def typeset_labels(font_path: Path, labels: list[str]) -> bytes:
             glyph_set[glyph_name].draw(TransformPen(bounds, transform))
             advance += metrics[glyph_name][0]
         output[text] = {'advance': advance, 'path': outline.getCommands(),
-                        'bounds': list(bounds.bounds) if bounds.bounds else None}
-    cap_height = getattr(font['OS/2'], 'sCapHeight', None)
-    if cap_height is None:
-        cap_bounds = BoundsPen(glyph_set)
-        glyph_set[cmap[ord('H')]].draw(cap_bounds)
-        cap_height = cap_bounds.bounds[3]
+                        'bounds': list(bounds.bounds) if bounds.bounds else None,
+                        'print': print_label(text, glyph_set, cmap, glyph_bounds,
+                                             space_advance, print_scale)}
     result = {
         'schema_version': 1,
         'units_per_em': font['head'].unitsPerEm,
         'cap_height': cap_height,
         'coordinate_system': 'Font units; baseline y=0; positive y is up.',
         'kerning_applied': False,
+        'print': {'cap_height_mm': PRINT_CAP_HEIGHT_MM, 'glyph_gap_mm': PRINT_GLYPH_GAP_MM,
+                  'stroke_mm': PRINT_STROKE_MM},
         'source_word_list': 'label-texts.json',
         'font': {
             'family': font_name(font, 1),

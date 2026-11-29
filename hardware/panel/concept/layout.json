@@ -847,8 +847,9 @@
           "id": "pot_preset",
           "x_mm": 33.34,
           "y_mm": 25,
-          "label_y_mm": 18.8,
-          "kind": "encoder"
+          "label_y_mm": 18.65,
+          "kind": "encoder",
+          "label_x_mm": 33.34
         },
         {
           "id": "cv_preset",
@@ -878,85 +879,97 @@
           "id": "cv_drive",
           "x_mm": 7,
           "y_mm": 94.6,
-          "label_y_mm": 89.0,
-          "label_size_mm": 1.2
+          "label_y_mm": 89.65,
+          "label_size_mm": 1.2,
+          "label_x_mm": 7.1
         },
         {
           "id": "cv_level",
           "x_mm": 33.34,
           "y_mm": 94.6,
-          "label_y_mm": 89.0,
-          "label_size_mm": 1.2
+          "label_y_mm": 89.65,
+          "label_size_mm": 1.2,
+          "label_x_mm": 32.32
         },
         {
           "id": "cv_noise_gate",
           "x_mm": 20.17,
           "y_mm": 94.6,
-          "label_y_mm": 89.0,
-          "label_size_mm": 1.2
+          "label_y_mm": 89.65,
+          "label_size_mm": 1.2,
+          "label_x_mm": 19.25
         },
         {
           "id": "cv_bass",
           "x_mm": 7,
           "y_mm": 105.85,
-          "label_y_mm": 100.25,
-          "label_size_mm": 1.2
+          "label_y_mm": 101.1,
+          "label_size_mm": 1.2,
+          "label_x_mm": 7.0
         },
         {
           "id": "cv_mid",
           "x_mm": 20.17,
           "y_mm": 105.85,
-          "label_y_mm": 100.25,
-          "label_size_mm": 1.2
+          "label_y_mm": 101.1,
+          "label_size_mm": 1.2,
+          "label_x_mm": 20.17
         },
         {
           "id": "cv_treble",
           "x_mm": 33.34,
           "y_mm": 105.85,
-          "label_y_mm": 100.25,
-          "label_size_mm": 1.2
+          "label_y_mm": 101.1,
+          "label_size_mm": 1.2,
+          "label_x_mm": 33.34
         },
         {
           "id": "audio_in_l",
           "x_mm": 5.15,
           "y_mm": 117.1,
-          "label_y_mm": 111.5,
-          "label_size_mm": 1.1
+          "label_y_mm": 112.35,
+          "label_size_mm": 1.1,
+          "label_x_mm": 7.15
         },
         {
           "id": "audio_in_r",
           "x_mm": 15.15,
           "y_mm": 117.1,
-          "label_y_mm": 111.5,
-          "label_size_mm": 1.1
+          "label_y_mm": 112.15,
+          "label_size_mm": 1.1,
+          "label_x_mm": 16.75
         },
         {
           "id": "audio_out_l",
           "x_mm": 25.15,
           "y_mm": 117.1,
-          "label_y_mm": 111.5,
-          "label_size_mm": 1.1
+          "label_y_mm": 112.25,
+          "label_size_mm": 1.1,
+          "label_x_mm": 25.15
         },
         {
           "id": "audio_out_r",
           "x_mm": 35.15,
           "y_mm": 117.1,
-          "label_y_mm": 111.5,
-          "label_size_mm": 1.1
+          "label_y_mm": 112.35,
+          "label_size_mm": 1.1,
+          "label_x_mm": 35.15
         },
         {
           "id": "toggle_l",
           "x_mm": 5.15,
           "y_mm": 83,
-          "label_y_mm": 77.8,
+          "label_y_mm": 78.36,
           "label_size_mm": 1.1
         },
         {
           "id": "gate_l",
           "x_mm": 15.15,
           "y_mm": 83,
-          "label_y_mm": 77.8,
-          "label_size_mm": 1.0
+          "label_y_mm": 78.36,
+          "label_size_mm": 1.0,
+          "label_x_mm": 15.15,
+          "label": "GATE L"
         },
         {
           "id": "led_l",
@@ -964,7 +977,7 @@
           "y_mm": 74.8,
           "label_y_mm": 75.2,
           "label_size_mm": 1.1,
-          "label_x_mm": 9.0,
+          "label_x_mm": 9.16,
           "label": "FX L",
           "label_inside_lens": false
         },
@@ -972,15 +985,17 @@
           "id": "toggle_r",
           "x_mm": 25.15,
           "y_mm": 83,
-          "label_y_mm": 77.8,
+          "label_y_mm": 78.36,
           "label_size_mm": 1.1
         },
         {
           "id": "gate_r",
           "x_mm": 35.15,
           "y_mm": 83,
-          "label_y_mm": 77.8,
-          "label_size_mm": 1.0
+          "label_y_mm": 78.36,
+          "label_size_mm": 1.0,
+          "label_x_mm": 34.74,
+          "label": "GATE R"
         },
         {
           "id": "led_r",
@@ -988,7 +1003,7 @@
           "y_mm": 74.8,
           "label_y_mm": 75.2,
           "label_size_mm": 1.1,
-          "label_x_mm": 29.0,
+          "label_x_mm": 29.3,
           "label": "FX R",
           "label_inside_lens": false
         }

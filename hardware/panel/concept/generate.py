@@ -177,13 +177,17 @@ def panel_text(layout, x, y, value, size=1.5, anchor='middle', extra=''):
     artwork = label_artwork()
     if value not in artwork['labels']:
         raise ValueError(f'Missing outlined label {value!r}; regenerate the panel label artwork')
-    label = artwork['labels'][value]
-    scale = size / artwork['units_per_em']
-    offset = {'middle': -label['advance'] / 2, 'end': -label['advance'], 'start': 0}[anchor]
+    label = artwork['labels'][value]['print']
+    print_metrics = artwork['print']
+    scale = (print_metrics['cap_height_mm'] - print_metrics['stroke_mm']) / artwork['cap_height']
+    stroke = print_metrics['stroke_mm'] / scale
+    width = label['ink_width']
+    offset = stroke / 2 + {'middle': -width / 2, 'end': -width, 'start': 0}[anchor]
     return (f'<g class="panel-label" aria-label="{html.escape(value, quote=True)}" {extra}>'
             f'<title>{html.escape(value)}</title>'
             f'<g transform="translate({x:.3f} {y:.3f}) scale({scale:.9f} {-scale:.9f})">'
-            f'<path transform="translate({offset:.6f} 0)" d="{label["path"]}" fill="{PANEL_INK}"/>'
+            f'<path transform="translate({offset:.6f} 0)" d="{label["path"]}" fill="{PANEL_INK}" '
+            f'stroke="{PANEL_INK}" stroke-width="{stroke:.6f}" stroke-linejoin="round"/>'
             '</g></g>')
 
 
