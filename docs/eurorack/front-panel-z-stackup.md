@@ -90,8 +90,9 @@ the cable in its installed bend. Check both alongside the standoffs and mated J1
 ## Through-hole parts to compare on a fit coupon
 
 Keep the PRESET shaft center and the current ACZ11 footprint orientations on both panels.
-The orderable parts below support nominal depth trials. The exact pot resistance remains a
-circuit decision for #15. The prices are quantity-one listings checked 2026-11-28.
+The orderable parts below support nominal depth trials. See the
+[component datasheet index](component-datasheets.md) for the broader shortlist. The exact
+pot resistance remains a circuit decision for #15. The prices are quantity-one listings checked 2026-11-28.
 
 | Part | Mechanical dimensions | Small-quantity source |
 | --- | --- | --- |
