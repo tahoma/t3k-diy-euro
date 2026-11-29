@@ -15,7 +15,8 @@ with the long-bushing ACZ11, Alpha pot and Qingpu switched jack. Use it for the 
 Use the **back of the finished faceplate** as z=0, with positive z going into the rack.
 The faceplate's user-facing surface is z=−T, using the finished thickness T at each cutout.
 The panel-facing I/O PCB surface is z=S, where S is the standoff distance from the back of
-the faceplate. Use 1.6 mm FR-4 and 2.0 mm aluminum as thickness trials. Include any bezel,
+the faceplate. Target 1.6 mm finished FR-4 or 1.5 mm
+black anodized aluminum. Include any bezel,
 lens, washers, counterbores or artwork overlay in the local depth where it is present.
 
 For each through-hole control, record the depth h from its panel seating shoulder to its
@@ -76,7 +77,7 @@ exact seating details. A 6.5 mm I/O spacing would put the pot shoulder and refer
 
 At the pot's nominal 10.0 mm plane, a seated ACZ11 would have a 3.5 mm gap behind the
 faceplate at its bushing shoulder. Its 5.0 mm thread would have **1.5 mm** left before the
-faceplate, which is shorter than the 1.6 mm trial plate alone. A longer shaft on the same
+faceplate. The target plates use up that reach before the nut and washer. A longer shaft on the same
 5 mm bushing would improve knob reach only. The 10.0 mm example also leaves no allowance
 for the tall end of the pot's drawing tolerance. The chosen standoff and component heights
 must be solved together, with the current PRESET shaft center retained.
@@ -120,7 +121,7 @@ These trials use a 1.6 mm faceplate and 1.6 mm I/O PCB. Encoder calculations inc
 
 | Trial | PRESET with 7 mm bushing | Parameter pots and jacks |
 | --- | --- | --- |
-| **10 mm I/O plane** | A 2.5 mm rear spacer leaves a 1.0 mm body gap, 1.4 mm of nominal signal lead beyond the PCB and 0.4 mm of bushing beyond the assumed nut. With a 2.0 mm faceplate, the same dimensions leave zero nominal bushing beyond the nut. Compare thinner rear spacers if the lead tolerances permit. | Standard Alpha pots sit at roughly their nominal plane. Seat the Qingpu jack shoulder against the faceplate so its body floats 1.0 mm. This leaves 0.9 mm nominal lead past the I/O PCB. Raising the PCB plane to 10.5 mm to accommodate tall pots reduces jack projection to 0.4 mm. |
+| **10 mm I/O plane** | A 2.5 mm rear spacer leaves a 1.0 mm body gap, 1.4 mm of nominal signal lead beyond the PCB and 0.4 mm of bushing beyond the assumed nut. The 1.5 mm anodized target leaves 0.5 mm. A 2.0 mm faceplate would leave zero nominal bushing beyond the nut. Compare thinner rear spacers if the lead tolerances permit. | Standard Alpha pots sit at roughly their nominal plane. Seat the Qingpu jack shoulder against the faceplate so its body floats 1.0 mm. This leaves 0.9 mm nominal lead past the I/O PCB. Raising the PCB plane to 10.5 mm to accommodate tall pots reduces jack projection to 0.4 mm. |
 | **9 mm I/O plane** | A 2.0 mm rear spacer leaves a 0.5 mm body gap, 1.9 mm of nominal signal lead beyond the PCB and 0.9 mm of bushing beyond the assumed nut. | Qingpu jacks seat at their nominal height. The shorter CTS pot can float 0.5 mm with 1.0 mm nominal tail beyond the PCB. Check the M9 cutout, nut and washer and decide where a center detent is desirable. |
 
 Start with the 10 mm trial and the standard Alpha/Qingpu parts. Compare the 9 mm trial

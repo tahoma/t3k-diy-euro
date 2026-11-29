@@ -45,6 +45,9 @@ jacks, two bypass toggles, two FX LEDs, one display and front USB.
 
 ## Pedal artwork
 
+[FR-4 and aluminum printing requirements](../../../docs/eurorack/panel-print-requirements.md)
+define the common target for cap height, ink width and spacing.
+
 Active layouts set `artwork_style: "pedal"`: black panel, light regular Arial Narrow label outlines
 and the exact original T3K compound wordmark. The normalized mark uses `wordmark_width_mm` under
 `panel_mark`; current width is 11.2 mm. [Artwork sources and regeneration](artwork/README.md) record

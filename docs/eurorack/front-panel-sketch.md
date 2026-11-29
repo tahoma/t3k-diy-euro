@@ -18,6 +18,9 @@ The preset display remains at the upper left, centered at (11.5, 11.25) mm, with
 The encoder and front USB now sit above the six parameter pots, grouped with the display. The
 stereo PRESET CV joins this upper section; mono PRESET CV remains in the lower jack bank.
 
+Use the [front-panel printing requirements](panel-print-requirements.md) to check finished
+ink geometry before exporting the artwork for fabrication.
+
 ## Accepted labels and control positions
 
 Use the pedal's six primary labels and order: **INPUT, GATE, OUTPUT / LOW, MID, HIGH**.
@@ -29,10 +32,13 @@ GATE means noise-gate threshold, distinct from BYP gate inputs. Keep the six pot
 | 8 HP stereo | First parameter row INPUT/GATE/OUTPUT, then LOW/MID/HIGH. | Display, encoder, USB and centered PRESET CV above the pots. |
 
 Both parameter-CV banks follow INPUT CV / GATE CV / OUTPUT CV, then LOW CV / MID CV / HIGH CV.
+Mono abbreviates the first and last legends on the first row to IN CV and OUT CV. Its
+full knob names are staggered vertically between the two columns to clear the washers.
 The lower section starts with bypass controls and FX status, then the parameter-CV rows.
 The bottom mono audio/preset row is **IN, PRESET CV, OUT**
 from left to right, so PRESET CV is centered in both variants while remaining low on mono.
-Stereo keeps its separate IN L/MONO, IN R, OUT L, OUT R row and L/R FX identity.
+Stereo keeps its separate IN L/MONO, IN R, OUT L, OUT R row and L/R FX identity. The
+bypass gate jacks read GATE L and GATE R beside BYP L and BYP R.
 
 The current provisional centers, measured from each panel's upper-left corner, are:
 

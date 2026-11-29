@@ -134,6 +134,9 @@
 - Keep diagrams, renders, and photos created for Eurorack design documentation in the repo.
   Preserve editable drawing sources and a rendered preview when available. Link figures and
   fit-test photos from the document that records the design or measurements.
+- Apply the [front-panel print dimensions](docs/eurorack/panel-print-requirements.md) to
+  actual vector ink geometry. Verify the exported art and an actual-size print with the
+  candidate hardware before panel release.
 - Power must follow the agreed Eurorack electrical interface and measured power budget.
 - Keep the active 6 HP mono and 8 HP stereo targets; 4 HP and stereo 6 HP studies are historical. Use the evolving
   [front-panel sketch](docs/eurorack/front-panel-sketch.md) to discuss layout early and update it as

@@ -1,0 +1,68 @@
+# Front-panel printing requirements
+
+Use positive light ink on black FR-4 solder mask for the prototype and on a dark anodized
+aluminum finish for a metal panel. The drawings use the actual ink geometry in millimetres.
+A font's point or em size alone does not describe the printed capital height.
+
+| Published process | Capital height | Ink width | Clear gap | Source |
+| --- | ---: | ---: | ---: | --- |
+| JLCPCB standard FR-4 legend | 1.0 mm (1.5 mm for hollow fonts) | 0.15 mm (0.20 mm recommended and for hollow fonts) | 0.15 mm between letters, over 0.20 mm within outlined type | [Ordering guide](https://jlcpcb.com/help/article/instructions-for-ordering#silkscreen-texts), [character design guide](https://jlcpcb.com/blog/character-design-specifications) |
+| PCBWay standard FR-4 legend | 0.80 mm | 0.15 mm | See engineering review | [PCBWay legend guidance](https://www.pcbway.com/helpcenter/design_instruction/How_to_make_my_silkscreen_clear_and_beautiful_on_PCB__.html) |
+| JLCCNC sheet-metal screen printing and marking | 2.0 mm | 0.20 mm | 0.30 mm between characters, 1.0 mm to outside edge | [JLCCNC sheet-metal rules](https://jlccnc.com/help/article/sheet-metal-fabrication-file-requirements) |
+
+For common artwork, use **2.0 mm actual uppercase letter height**, **0.20 mm minimum
+ink width**, **0.30 mm clear spacing**, and **1.0 mm from the panel perimeter**. Check the
+clear gaps in the outlined logo as well as between letters. Reserve at least 0.25 mm at
+mask openings. Keep labels readable in the populated panel, including under screws,
+knob skirts and jack nuts. Use a separate manufacturing layer for the positive ink.
+
+Direct UV print is another option for anodized aluminum. Front Panel Express documents
+white ink on a dark anodized panel and recommends vector artwork. The published FPE
+manual does not give numeric line/gap limits. If the compact design needs a smaller
+feature, get the chosen printer's limit and inspect a printed sample of that feature.
+[Front Panel Express manual](https://www.frontpanelexpress.com/downloads/manuals/FPE/Print-Files.pdf)
+
+The exact source T3K logo is retained in the design assets. At the current 11.2 mm width,
+its main outline is about 0.116 mm and narrow extrusion gaps taper much smaller than the
+0.30 mm target. It needs a print derivative with wider ink and open gaps or a successful
+proof of the target process. Review the converted artwork at 1:1 in the fabricator's
+preview and on the printed prototype before #20 closes.
+
+## Current artwork check
+
+Mono and Stereo use regular Arial Narrow contours with a nominal 2.02 mm printed cap
+height and a small 0.05 mm outline stroke. The additional print spacing is based on the
+edges of the individual expanded glyphs. The representative straight stem is 0.26 mm
+and the slash is approximately 0.20 mm. The logo retains the separate print issue above.
+
+The enlarged Mono pot legends are staggered vertically between the two columns so the
+stock 12 mm washers can stay. Mono uses `IN CV` and `OUT CV` at the INPUT and OUTPUT CV
+jacks. Stereo uses `GATE L` and `GATE R` inside the bypass row, beside the corresponding
+`BYP L` and `BYP R` toggles. The knob and jack centers are the same as the mechanical
+study, and the six pot names retain the pedal's wording.
+
+The vector bounding-box review checks at least 0.30 mm between labels and 1.0 mm to the
+outside edge. With the stock 12 mm pot washers and the 7.8 mm Qingpu trial jack nuts,
+the labels clear the modeled visible hardware by at least 0.25 mm. The check includes
+the rack slots. Validate the installed washer, nut and LED dimensions, the internal
+spaces in letters, and the final logo on a printed proof. Larger nuts require another
+artwork check. See the [current panel previews](../../hardware/panel/concept/current-layouts.png).
+
+## Finished panel thickness
+
+- **PCB-based faceplate.** 1.6 mm finished FR-4 is the coupon baseline. JLCPCB lists
+  1.0, 1.2, 1.6, and 2.0 mm for common two-layer boards, as well as thinner FR-4
+  options in its broader capabilities. PCBWay lists 2.4 and 3.2 mm among its options.
+  Both PCB vendors publish ±10% thickness tolerance at 1.0 mm and above. For nominal
+  1.6 mm, that is 1.44–1.76 mm. Measure the delivered plates at the hardware.
+  [JLCPCB thickness options](https://jlcpcb.com/help/article/pcb-dimensions),
+  [JLCPCB tolerances](https://jlcpcb.com/capabilities/pcb-capabilities),
+  [PCBWay capabilities](https://www.pcbway.com/capabilities.html)
+- **Anodized aluminum.** Doepfer uses 2.0 mm anodized aluminum for its A-100 panels.
+  Front Panel Express lists black anodized stock at 1.5, 2.0, 2.5, 3.0 and 4.0 mm.
+  Target 1.5 mm black anodized aluminum. At the same 10 mm spacing, it leaves about
+  0.5 mm bushing beyond the trial encoder nut versus 0.4 mm for 1.6 mm FR-4. At 2.0 mm,
+  the hardware calculation leaves zero nominal margin.
+  Recheck the actual printer's finished material thickness and the spacer stack before
+  changing materials. [Doepfer A-100 mechanical details](https://doepfer.de/a100_man/a100m_e.htm),
+  [Front Panel Express material table](https://www.frontpanelexpress.com/downloads/FPE/Aluminum-Datasheet.pdf)

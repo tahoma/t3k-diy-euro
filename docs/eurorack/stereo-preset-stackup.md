@@ -66,9 +66,10 @@ encoder has a 5.0 mm M7 × 0.75 bushing, a 15.0 mm released shaft tip, an 8.0 mm
 and a 0.5 mm nominal push stroke. Budget 0.8 mm for the first mock-up. That is a trial
 allowance based on the drawing's general dimension tolerance. Measure actual stroke.
 
-Use 1.6 mm FR-4 for the first faceplate trial and check 2.0 mm aluminum as an alternate.
-With a 0.5 mm washer and 2.0 mm nut **assumed for trial**, those panels nominally
-leave 0.9 and 0.5 mm of bushing above the nut, respectively. Same Sky names the
+Use 1.6 mm FR-4 for the first faceplate trial and target 1.5 mm black anodized aluminum
+for a metal faceplate. With a 0.5 mm washer and 2.0 mm nut **assumed for trial**, those
+plates leave 0.9 and 1.0 mm of bushing above the nut in this shoulder-seated 5 mm-bushing
+study. A 2.0 mm plate would leave 0.5 mm. Same Sky names the
 replacement nut and washer but does not dimension them on the encoder drawing.
 Verify the actual nut, washer, thread engagement and shoulder seating.
 
@@ -86,7 +87,7 @@ encoder's full tolerance. Verify the fit and the grip at the proposed insertion.
 | 8.0–8.5 mm, controlled mock-up insertion | 7.0–6.5 mm | 6.2–5.7 mm | 1.2–0.7 mm |
 
 At full insertion, the skirt-to-nut clearance after the trial push is nominally
-+0.2 mm with the FR-4 trial and −0.2 mm with aluminum before tolerances. The recess
++0.2 mm with the FR-4 trial and +0.3 mm with 1.5 mm aluminum before tolerances. The recess
 can surround a bushing in nominal geometry, but the nut can stop the skirt. For the
 mock-up, set the measured insertion to 8.0–8.5 mm with a removable depth gauge or stop.
 This nominally leaves about 5.1–5.6 mm of D-flat contact past the recess and places

@@ -62,7 +62,9 @@ The encoder and jack bodies have 1.0 mm nominal clearance to the I/O PCB on this
 stack. The encoder's signal pins should reach 1.4 mm and the jack leads 0.9 mm past
 the rear I/O surface. The Alpha pot seats close to the board at nominal dimensions.
 For the encoder, the calculated 0.4 mm bushing margin assumes a 0.5 mm washer and a
-2.0 mm nut. Measure the actual hardware and lead lengths before soldering.
+2.0 mm nut. Measure the actual hardware and lead lengths before soldering. The
+1.5 mm black anodized faceplate target would leave 0.5 mm at the same spacer and
+nut dimensions. These Gerber files describe the 1.6 mm FR-4 trial.
 
 ## Bench fit check
 

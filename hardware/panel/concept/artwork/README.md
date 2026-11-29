@@ -5,7 +5,7 @@ artwork, with no external font, font binary, image or browser-font dependency at
 
 | File | Purpose |
 | --- | --- |
-| [arial-narrow-labels.json](arial-narrow-labels.json) | Complete-label outlines for the two active panel studies. Each label has `advance`, `path` and `bounds` in font units. |
+| [arial-narrow-labels.json](arial-narrow-labels.json) | Complete-label outlines for the two active panel studies. Each label has its source outline plus a tracked print path and width in font units. |
 | [label-texts.json](label-texts.json) | Readable list of the active component/placement labels, annotations, variant labels and display dashes represented in the outline asset. |
 | [t3k-pedal-wordmark.svg](t3k-pedal-wordmark.svg) | Exact original face wordmark, normalized to a horizontal viewBox, with white faces and transparent cutouts. |
 | [generate_assets.py](generate_assets.py) | Reproducible authoring helper; reads the installed source font and tracked pedal artwork without changing them. |
@@ -29,10 +29,10 @@ An in-memory contour comparison found identical outlines for all 14 distinct let
 six knob legends (`ADEGHILMNOPTUW`) between the PDF's embedded subset and this installed face.
 
 The JSON records its source metadata, hash, 2,048 units per em and 1,466-unit cap height. This is
-regular weight artwork: an SVG `font-weight` attribute cannot make these fixed paths bold. Labels
-are composed with the font's ordinary advances and **no kerning or additional tracking**. The PDF's
-original GATE label includes an explicit pair adjustment; that spacing is not automatically imposed
-on new panel labels.
+regular weight artwork: an SVG `font-weight` attribute does not alter fixed paths. The source labels retain
+the font's ordinary advances with no kerning. The print paths use measured glyph edges for the
+[panel printing dimensions](../../../../docs/eurorack/panel-print-requirements.md). The original
+GATE label in the pedal PDF includes its own explicit pair adjustment.
 
 ## Using the outlines
 
@@ -40,7 +40,10 @@ Look up the complete literal string in `labels`; do not silently substitute anot
 missing label. Paths use a baseline at zero with positive Y up. For an em size `em_mm`, scale by
 `em_mm / units_per_em` and negate the Y scale in the panel's SVG coordinate system. To specify a
 capital-letter height instead, scale by `height_mm / cap_height`. `advance` supplies alignment width;
-`bounds` is `[xmin, ymin, xmax, ymax]` for the actual ink.
+`bounds` is `[xmin, ymin, xmax, ymax]` for the original ink. The print data uses the
+original vertical bounds, shifts the glyphs apart horizontally, and includes stroke width in
+`ink_width`. The preview adds that centered stroke explicitly. Expand it to ink regions when
+converting to the fabrication layer and check the resulting spaces at 1:1.
 
 The wordmark has viewBox `0 0 127.550781 41.625000`. It is the original PDF's **single compound
 white-ink path**, rotated 90 degrees counterclockwise and translated to the origin. Its nonzero
