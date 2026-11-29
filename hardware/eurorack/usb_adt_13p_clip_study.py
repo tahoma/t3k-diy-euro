@@ -8,11 +8,14 @@ from pathlib import Path
 
 import cadquery as cq
 
-from usb_amphenol_harness_study import VARIANTS, export_assembly
 from usb_j1_stack_study import FACE_BACK, IO_BACK, IO_FRONT, box, centered, panel_geometry
 from usb_seed_route_study import PORT_Y, PORT_Z, seat_parts
 
 
+VARIANTS = (
+    ("mono-layout.json", "6hp-mono", "t3k-mono"),
+    ("layout.json", "8hp-compact", "st3k-stereo"),
+)
 ORIGIN = (0, 0, 0)
 DEPTH_LIMIT = 39.8
 PROG_OPENING = (4.0, 9.55)
@@ -20,6 +23,14 @@ FRONT_SEAT = 4.25
 BACK_SEAT = 23.55
 MATING_DEPTH = 4.55
 EPSILON = 1e-6
+
+
+def export_assembly(path, groups):
+    assembly = cq.Assembly(name=path.stem)
+    for color, solids in groups:
+        for name, part in solids.items():
+            assembly.add(part, name=name.replace(" ", "_"), color=cq.Color(*color))
+    assembly.export(str(path))
 
 
 @lru_cache(maxsize=256)

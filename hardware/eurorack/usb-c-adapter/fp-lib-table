@@ -1,4 +1,0 @@
-(fp_lib_table
-	(version 7)
-	(lib (name "T3K_USB_Adapter") (type "KiCad") (uri "${KIPRJMOD}/t3k-usb-adapter.pretty") (options "") (descr "T3K USB adapter footprints"))
-)

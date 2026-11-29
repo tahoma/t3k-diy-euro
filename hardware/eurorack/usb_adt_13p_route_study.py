@@ -16,10 +16,9 @@ import cadquery as cq
 import numpy as np
 from scipy.interpolate import BSpline
 
-from usb_adt_13p_clip_study import BACK_SEAT, io_mounted_clip
-from usb_amphenol_harness_study import VARIANTS, export_assembly
-from usb_ff_coupler_study import bounds, box_distance, fits_panel, ribbon_solids, self_intersections
-from usb_gct_carrier_study import OPENING_HEIGHT
+from usb_adt_13p_clip_study import (
+    BACK_SEAT, DEPTH_LIMIT, PROG_OPENING, VARIANTS, export_assembly, io_mounted_clip,
+)
 from usb_j1_stack_study import FACE_BACK, IO_BACK, box, centered, panel_geometry
 from usb_seed_route_study import PORT_Y, PORT_Z, seat_parts
 
@@ -69,7 +68,7 @@ def setup_stack(filename, layout, seed, vendor_cable):
     x, y = usb["x_mm"], usb["y_mm"]
     seed_x, _, stock, *_ = seat_parts(width, usb, display, selector, seed)
     female, male, sleeve, front, inlet = manufacturer_ends(vendor_cable, x, y, seed_x)
-    stock["faceplate"] = stock["faceplate"].cut(centered(x, y, 4, OPENING_HEIGHT, -.10, FACE_BACK + .10))
+    stock["faceplate"] = stock["faceplate"].cut(centered(x, y, *PROG_OPENING, -.10, FACE_BACK + .10))
     base, keeper, screw_heads, drilled_io, _, throat, *_ = io_mounted_clip(x, y, stock["I/O PCB"])
     stock["I/O PCB"] = drilled_io
     stock["SEL pins"] = centered(selector["x_mm"], selector["y_mm"], 13, 14, IO_BACK, 15.60)
@@ -133,6 +132,40 @@ def ribbon_points(control, rolls, bend, end, stations=241, hold_throat_roll=True
              "main_end_roll_deg": math.degrees(angle),
              "main_maximum_roll_rate_deg_per_mm": float(np.max(np.abs(np.gradient(np.degrees(roll), arc))))}
     return p, sections, stats
+
+
+def ribbon_solids(sections):
+    wires = [cq.Wire.makePolygon([cq.Vector(*point) for point in section], close=True) for section in sections]
+    return [cq.Solid.makeLoft(wires[i:i + 13], ruled=True) for i in range(0, len(wires) - 1, 12)]
+
+
+def bounds(shape):
+    b = shape.BoundingBox()
+    return (b.xmin, b.ymin, b.zmin), (b.xmax, b.ymax, b.zmax)
+
+
+def box_distance(a, b):
+    low, high = a
+    other_low, other_high = b
+    return math.sqrt(sum(max(0, l - oh, ol - h) ** 2 for l, h, ol, oh in zip(low, high, other_low, other_high)))
+
+
+def self_intersections(sections):
+    collisions = []
+    extents = [bounds(piece) for piece in sections]
+    # Adjacent chunks intentionally share the boundary cross-section.
+    for i, first in enumerate(sections):
+        for j in range(i + 2, len(sections)):
+            if box_distance(extents[i], extents[j]) < CLASH_TOLERANCE:
+                volume = first.intersect(sections[j]).Volume()
+                if volume > CLASH_TOLERANCE:
+                    collisions.append([i, j, volume])
+    return collisions
+
+
+def fits_panel(extents, width):
+    low, high = extents
+    return bool(low[0] >= 0 and high[0] <= width and high[2] <= DEPTH_LIMIT)
 
 
 def check_male_sleeve(unmodified, relieved, sleeve, travel):

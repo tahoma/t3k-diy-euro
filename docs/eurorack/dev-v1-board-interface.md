@@ -30,10 +30,10 @@ audio, bypass and ID stages. The [bench serial receiver](dev-v1-midi-select-bus.
 uses the processor-local expansion header.
 Use the [16-position Dev selector](dev-v1-audio-and-id.md#panel-id-shunt)
 to exercise the three assigned identities and all reserved bands.
-Test the [passive PROG coupler and stock cable](usb-c-adapter.md#passive-female-to-female-option)
-in the marked orientation on Dev v1. The fixture supplies mechanical support.
-Product cable selection separately requires either front plug orientation
-and a preterminated cable. [Kit options](usb-c-adapter.md#kit-assembly)
+Use the onboard Seed3 USB-C port for the first Dev v1 tests. Then qualify the
+[factory PROG extender and clip](usb-c-adapter.md#kit-assembly) on a fixture
+that reproduces the product I/O mounting and processor clearance. Test both
+external plug orientations.
 
 For the final Mono and Stereo assemblies, prefer parts soldered directly to a PCB and
 through-hole controls suited to hand assembly. Use panel hardware and standoffs to transfer
@@ -72,9 +72,9 @@ over its bench harness before selecting the product parts and pull-ups.
   Verify return drop, ADC loading and settling against [the permanent ID bands](frontend-identification.md).
   Repeated return contacts are the respective AGND/DGND nets. Their connection, current paths and
   any shielding are layout/power decisions, including when both boards and USB are attached.
-- Route PROG independently of J1/J2 to the Seed3 USB-C port. The
-  [Dev v1 coupler](usb-c-adapter.md#passive-female-to-female-option) uses a short
-  stock cable for the bench trial. Product cable selection is open.
+- Route PROG independently of J1/J2 to the Seed3 USB-C port with the
+  [factory-terminated extender](usb-c-adapter.md#kit-assembly). The clip
+  mounts directly to the I/O board.
   [#21](https://github.com/tahoma/t3k-diy-euro/issues/21) verifies orientation, CC/data,
   VBUS/backfeed, shielding and routine updates. Keep rear access to BOOT/RESET for forced recovery.
   [#80](https://github.com/tahoma/t3k-diy-euro/issues/80) can qualify the received Seed3 standalone
@@ -360,11 +360,11 @@ that clearance review and hardware evidence.
 
 ### Compact product J1 and USB relief trial
 
-The [USB-C and J1 stack study](front-panel-z-stackup.md#usb-c-and-j1-3d-stack-trial) keeps
+The [PROG and clip study](front-panel-z-stackup.md#ut2d-ut4d-clip-and-cable-route) keeps
 the panel jack centers at (25.34, 12.25) mm on Mono and (35.50, 12.25) mm on Stereo. The
-ADT-Link UT2H-UT4F sleeve clears the display rear envelope in plan and crosses the old
-centered J1 reservation and board slabs in depth. For the product trial, use a more compact
-J1 and a relief at the upper right of both boards.
+50 mm ADT-Link UT2D-UT4D model clears the display and compact J1 at those centers.
+The upper-right board edge reliefs make room for the front sleeve and clip. A
+separate slot in the shared processor clears the Seed-end sleeve and ribbon return.
 
 | Item                    | Product trial                                                                                                                                                                                                                                                                          |
 | ---                     | ---                                                                                                                                                                                                                                                                                    |
@@ -380,9 +380,10 @@ the two mating orientations. Use an adapter to mate the Dev v1 harness to a popu
 product J1. Leave ten positions unassigned in the trial. Review polarization,
 wrong-mate prevention, standoffs, footprint assembly, contact-current derating and rail drop.
 Choose a J2 pair that matches the final mated height. The
-[full USB-C routing trial](front-panel-z-stackup.md#full-usb-c-route-and-retainer) places
+[50 mm USB-C route](front-panel-z-stackup.md#ut2d-ut4d-clip-and-cable-route) places
 the Seed3 USB mouth at processor-local x=10.50 mm, panel y=42.00 mm, pointing toward the
-panel top. It uses an 8.50 mm socket seating budget and a rearward exit from the right-angle plug.
+panel top. It uses an 8.50 mm socket seating budget, a right-angle cable exit toward
+the faceplate and a proposed 10.4 × 12.5 mm processor slot.
 Check the depth against the target case and power connection before fixing Seed placement. Confirm the physical display tails,
 carrier, Seed3, regulator, strain relief and cable service path with the selected parts under
 [#20](https://github.com/tahoma/t3k-diy-euro/issues/20),

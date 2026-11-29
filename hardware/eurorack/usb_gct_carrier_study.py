@@ -9,7 +9,7 @@ import cadquery as cq
 
 from usb_amphenol_harness_study import VARIANTS, check_harness, export_assembly
 from usb_j1_stack_study import FACE_BACK, IO_BACK, IO_FRONT, board_pair, box, centered, panel_geometry
-from usb_seed_route_study import PORT_Y, PORT_Z, WITHDRAWAL, checked_clear, seat_parts
+from usb_seed_route_study import checked_clear, seat_parts
 
 
 # KiCad's USB4085 model has the front normal along -Y and its seating plane at Z=0.
@@ -114,7 +114,7 @@ def check_variant(filename, layout, name, seed_step, gct_step, output):
     summary = check_harness(width, usb, display, name, output, seed_x, seed_pcb, stack, inlet,
                             "gct", "structural joint keepout")
     summary["inline_female_to_female_screen"] = inline_coupler_screen(
-        width, x, y, seed_x, gct, stack, output / f"{name}-gct-inline-coupler.step"
+        x, y, gct, stack, output / f"{name}-gct-inline-coupler.step"
     )
     summary.update({
         "receptacle_depth_mm": gct.BoundingBox().zmax,
@@ -133,7 +133,7 @@ def check_variant(filename, layout, name, seed_step, gct_step, output):
     return summary
 
 
-def inline_coupler_screen(width, x, y, seed_x, front_socket, stack, output):
+def inline_coupler_screen(x, y, front_socket, stack, output):
     """Screen a second socket with a straight rear plug, using only rigid envelopes."""
     body_depth = front_socket.BoundingBox().zmax
     compact_mouth = 2 * body_depth + 0.50
@@ -184,52 +184,6 @@ def inline_coupler_screen(width, x, y, seed_x, front_socket, stack, output):
         "compact_overlaps_mm3": compact_overlaps,
         "screened_rear_mouth_depth_mm": separated_mouth,
         "rear_plug_cable_exit_depth_mm": boot.BoundingBox().zmax,
-        "right_angle_plug_envelopes": right_angle_plug_screen(
-            width, x, y, seed_x, separated_mouth,
-            stack | surrounding | {"rear receptacle": rear, "coupler board budget": extension},
-        ),
-    }
-
-
-def right_angle_plug_screen(width, x, y, seed_x, rear_mouth, obstacles):
-    """Estimate the rigid ends only, using envelopes from the Adafruit cable photos."""
-    # The observed flange width is about 12.4–12.9 mm, parallel to the long
-    # axis of the USB shell. The ribbon leaves along the short shell axis.
-    half_wide, exit_reach, far_shoulder = 6.45, 4.30, 3.20
-    exposed_nose, mated_projection = 2.10, 7.00
-    depth_limit, rear_travel = 39.80, 5.00
-
-    rear = box(x - exit_reach, x + far_shoulder, y - half_wide, y + half_wide,
-               rear_mouth + exposed_nose, rear_mouth + mated_projection)
-    rear_sweep = box(x - exit_reach, x + far_shoulder, y - half_wide, y + half_wide,
-                     rear_mouth + exposed_nose, rear_mouth + mated_projection + rear_travel)
-    seed = box(seed_x - half_wide, seed_x + half_wide,
-               PORT_Y - mated_projection, PORT_Y - exposed_nose,
-               PORT_Z - exit_reach, PORT_Z + far_shoulder)
-    seed_sweep = box(seed_x - half_wide, seed_x + half_wide,
-                     PORT_Y - mated_projection - WITHDRAWAL, PORT_Y - exposed_nose,
-                     PORT_Z - exit_reach, PORT_Z + far_shoulder)
-
-    def screen(part):
-        extent = part.BoundingBox()
-        overlap = {}
-        for name, obstacle in obstacles.items():
-            volume = part.intersect(obstacle).Volume()
-            if volume > 1e-6:
-                overlap[name] = round(volume, 4)
-        return {
-            "depth_mm": extent.zmax,
-            "depth_margin_mm": depth_limit - extent.zmax,
-            "side_margin_mm": min(extent.xmin, width - extent.xmax),
-            "overlaps_mm3": overlap,
-        }
-
-    return {
-        "rear": screen(rear),
-        "rear_withdrawal": screen(rear_sweep),
-        "seed": screen(seed),
-        "seed_withdrawal": screen(seed_sweep),
-        "flipped_seed_ribbon_start_depth_mm": PORT_Z + exit_reach,
     }
 
 

@@ -232,6 +232,9 @@ and a JSON report covering all cuts and direct-mount conflicts.
 
 ## Compact USB-C extender trial
 
+This earlier study evaluated the UT2H-UT4F. Use the
+[UT2D-UT4D clip and cable route](#ut2d-ut4d-clip-and-cable-route) for the product.
+
 Use the existing vertical jack centers at (25.34, 12.25) mm on Mono and (35.50, 12.25) mm
 on Stereo. The Mono display carrier ends at x=20.50 mm and the panel ends at x=30.18 mm.
 This leaves 4.84 mm on each side of the jack center. Allowing 0.25 mm per side gives a
@@ -239,7 +242,7 @@ This leaves 4.84 mm on each side of the jack center. Allowing 0.25 mm per side g
 plane. A centered 12.00 mm-high package also leaves 0.25 mm to the illustrative upper rail
 band at y=6.00 mm.
 
-The first sample candidate is the [ADT-Link UT2H-UT4F](https://www.adtlink.cn/en/product/UTT2-MF-12P.html),
+The earlier study used the [ADT-Link UT2H-UT4F](https://www.adtlink.cn/en/product/UTT2-MF-12P.html),
 a USB 2.0 flat extender with a right-angle male end for the Seed3. The supplier lists short
 lengths and [offers samples](https://www.adt.link/product/UTT2-MF-12P-Shop.html). Confirm the
 required lead length along the actual route before ordering. Measured in CadQuery from
@@ -400,6 +403,8 @@ python3 hardware/eurorack/usb_adt_13p_route_study.py /tmp/t3k-adt-route \
 
 ## Full USB-C route and retainer
 
+This comparison predates the [current I/O clip and 50 mm extender](#ut2d-ut4d-clip-and-cable-route).
+
 ![USB-C route and service on both panels, with the inlet retainer load path](figures/usb-seed-route.svg)
 
 [CadQuery source](../../hardware/eurorack/usb_seed_route_study.py)
@@ -409,8 +414,8 @@ The USB-C openings remain at their established centers. The model uses the
 fixed ends and the right-angle male projecting toward the back of the module. Its cable
 center is offset 1.10 mm inboard at the vertical inlet. The supplier STEP shows a
 7.83 × 1.44 mm free ribbon cross-section. The checked model rounds it to 8.00 × 1.50 mm.
-Specify **88 mm of bendable span between rigid sleeves** to the supplier for both
-variants. The archived 50 mm drawing only has about 29.43 mm between sleeves, and the
+The earlier route assumed **88 mm of bendable span between rigid sleeves** for both
+variants. The model's 50 mm drawing only has about 29.43 mm between sleeves, and the
 supplier's catalog cable length does not establish the usable length of a different sample.
 
 Place the [official Seed3 Rev5 model](https://docs.daisy.audio/hardware/Seed3/#cad-files)
@@ -470,6 +475,8 @@ Use the fit and electrical checks in #20, #21 and #35 before releasing the board
 
 ## PCB-mounted USB-C inlet option
 
+This is a historical comparison. The product [uses a factory extender and I/O-mounted clip](#ut2d-ut4d-clip-and-cable-route).
+
 The fixed inlet centers allow a centered body up to 9.18 × 12.00 mm, with 0.25 mm
 nominal clearance to the panel edge, Mono display carrier and illustrative upper rail.
 The smallest threaded barrel found in this search was the
@@ -481,7 +488,7 @@ places its screw holes 18 mm apart. Rotating it for our opening puts its upper f
 at panel y=3.25 mm, in the rail band. No catalog threaded extender was verified for both
 panels at the current openings.
 
-The lead PCB-mounted candidate is the **Amphenol 12401951E412A**. The
+This comparison modeled the **Amphenol 12401951E412A**. The
 [manufacturer drawing](https://cdn.amphenol-cs.com/media/wysiwyg/files/drawing/12401951.pdf)
 gives 12.00 ±0.15 mm from PCB seating plane to mouth. At the trial I/O front plane,
 11.60 mm behind the finished 1.6 mm FR-4 face, the mouth sits 0.40 mm proud nominally.
@@ -527,8 +534,6 @@ needs a connection to the Seed3 plug. The onboard USB data pair does not appear 
 the Seed3's 40-pin headers. Using D29/D30 instead would change the reserved pin plan
 and the application and DFU path. See the
 [Seed3 interface map](interfaces.md) and [Daisy's bootloader builds](https://daisy.audio/blogs/blog/daisy-bootloader-now-open-source).
-Keep direct harness routing as the first #20/#21 prototype to compare with the
-existing ADT-Link route.
 
 ### Fixed-opening Amphenol harness trial
 
@@ -537,8 +542,8 @@ existing ADT-Link route.
 [CadQuery trial source](../../hardware/eurorack/usb_amphenol_harness_study.py) ·
 [Official Seed3 Rev5 CAD](https://docs.daisy.audio/hardware/Seed3/#cad-files)
 
-Use the Amphenol 12401951E412A at the existing center for the PCB-mounted
-prototype. The STEP trial uses a provisional **4.00 × 9.55 mm** opening at
+The Amphenol 12401951E412A model kept the existing inlet centers. The STEP
+trial uses a provisional **4.00 × 9.55 mm** opening at
 (25.34, 12.25) mm on Mono and (35.50, 12.25) mm on Stereo, 90° rotated.
 The visible face remains the depth datum. Restore the I/O PCB at the connector.
 Keep the shared processor's upper-right relief. Check the actual shell, panel
@@ -702,15 +707,13 @@ from the repository root and point the last flag at the installed KiCad model.
 
 [Editable CadQuery study](../../hardware/eurorack/usb_gct_direct_harness_study.py) ·
 [Hirose DF13 header](https://www.hirose.com/en/product/p/CL0536-0156-0-25) ·
-[Matching cable housing](https://www.hirose.com/product/p/CL0536-0006-8-00) ·
-[Shared USB-C adapter layout and checks](usb-c-adapter.md#routed-prototype-evidence)
+[Matching cable housing](https://www.hirose.com/product/p/CL0536-0006-8-00)
 
-Build the next GCT fit prototype with the dedicated harness plugged directly
-into the shared 0.80 mm carrier. Fit the 7-position side-entry through-hole
-DF13-7P-1.25DS(25) on the carrier's inboard face. Rotate its pin row along
-module depth and point the keyed DF13-7S-1.25C cable housing toward the
-module top. Extend the same carrier through the I/O plane on both variants.
-The front GCT pose and the 4.00 × 9.55 mm trial slot keep their locations.
+This earlier GCT model plugged a dedicated harness directly into a 0.80 mm
+carrier. Its inboard face held the 7-position DF13-7P-1.25DS(25), with the
+pin row along module depth and the matching keyed housing toward the module
+top. The modeled carrier extended through the I/O plane on both variants
+while keeping the 4.00 × 9.55 mm front opening fixed.
 
 The I/O PCB captures the carrier at its two locating tabs. Use isolated
 mechanical retention and an I/O-to-panel standoff load path. Remove the seven
@@ -804,12 +807,9 @@ for each variant, with the tool approach, released plug and side-travel volumes.
 
 #### Mechanical-only support and a rear USB-C receptacle
 
-The direct-harness trial above makes the I/O attachment mechanical only.
-The earlier two-receptacle package below was screened with a straight rear plug.
-The [Dev v1 coupler](usb-c-adapter.md#passive-female-to-female-option) uses a
-sideways rear receptacle and a stock low-profile cable. See the
-[preterminated kit option](usb-c-adapter.md#kit-assembly) for normal front
-plug reversibility and plug-in assembly.
+This earlier two-receptacle package was screened with a straight rear plug.
+The [product extender and clip](usb-c-adapter.md#kit-assembly) carry the two
+CC contacts independently through the factory assembly.
 
 For a second inline GCT receptacle, the compact arrangement at a rear mouth
 depth of 18.84 mm puts the rear housing through the I/O PCB and the plug boot
