@@ -128,6 +128,7 @@ See the [MIDI evaluation](docs/eurorack/midi-evaluation.md) and
 | [Decisions](docs/eurorack/decisions/README.md) | Accepted choices, proposals, evidence and consequences. |
 | [Roadmap](docs/eurorack/roadmap.md) | Issue scopes, status snapshots and dependencies; coordinated in [#1](https://github.com/tahoma/t3k-diy-euro/issues/1). |
 | [Front-panel studies](docs/eurorack/front-panel-sketch.md) | Editable concepts, assumed envelopes and unresolved fit/access questions. |
+| [Component datasheets](docs/eurorack/component-datasheets.md) | Datasheets and mechanical drawings for finalized and candidate parts. |
 | [Front-end identification](docs/eurorack/frontend-identification.md) | Fixed analog ID bands and profile assignments. |
 | [Selector/capacity study](docs/eurorack/preset-capacity-and-selection.md) | Accepted 61-position selector, historical comparisons and source-backed storage calculations. |
 | [Hardware compatibility](docs/eurorack/hardware-compatibility.md) | Qualified R&D boards and limits of legacy-hardware evidence. |
