@@ -80,6 +80,12 @@ At a hypothetical exact 3.3 V reference, adjacent nominal centers are 206.25 mV 
 accepted window extends 51.5625 mV either side of its center. These are illustrations of the ratios,
 not independent millivolt specifications or measured error margins.
 
+The [Dev v1 panel ID selector](dev-v1-audio-and-id.md#panel-id-shunt) provides
+one shunt position for each of the 16 voltage bands. Positions `0x0`–`0x2`
+emulate the three assigned identities. Positions `0x3`–`0xF` let the bench
+fixture exercise the reserved codes and their rejection path. An empty
+selector exercises invalid-high.
+
 ## Invalid and unsupported readings
 
 `raw < 1024` and `raw >= 64512` are invalid rail zones. Open/short divider connections are intended
