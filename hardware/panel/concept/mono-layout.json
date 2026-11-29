@@ -303,97 +303,99 @@
         {
           "id": "cv_drive",
           "x_mm": 5.5,
-          "y_mm": 79.3,
-          "label_y_mm": 74.2,
+          "y_mm": 94.6,
+          "label_y_mm": 89.5,
           "label_size_mm": 1.3
         },
         {
           "id": "cv_level",
           "x_mm": 24.68,
-          "y_mm": 79.3,
-          "label_y_mm": 74.2,
+          "y_mm": 94.6,
+          "label_y_mm": 89.5,
           "label_size_mm": 1.3
         },
         {
           "id": "cv_noise_gate",
           "x_mm": 15.09,
-          "y_mm": 79.3,
-          "label_y_mm": 74.2,
+          "y_mm": 94.6,
+          "label_y_mm": 89.5,
           "label_size_mm": 1.3
         },
         {
           "id": "cv_bass",
           "x_mm": 5.5,
-          "y_mm": 90.8,
-          "label_y_mm": 85.7,
+          "y_mm": 105.85,
+          "label_y_mm": 100.75,
           "label_size_mm": 1.3
         },
         {
           "id": "cv_mid",
           "x_mm": 15.09,
-          "y_mm": 90.8,
-          "label_y_mm": 85.7,
+          "y_mm": 105.85,
+          "label_y_mm": 100.75,
           "label_size_mm": 1.3
         },
         {
           "id": "cv_treble",
           "x_mm": 24.68,
-          "y_mm": 90.8,
-          "label_y_mm": 85.7,
+          "y_mm": 105.85,
+          "label_y_mm": 100.75,
           "label_size_mm": 1.3
         },
         {
           "id": "cv_preset",
           "x_mm": 15.09,
-          "y_mm": 102.3,
-          "label_y_mm": 97.2,
+          "y_mm": 117.1,
+          "label_y_mm": 112.0,
           "label_size_mm": 1.3
         },
         {
           "id": "audio_in_l",
           "x_mm": 5.5,
-          "y_mm": 102.3,
-          "label_y_mm": 97.2,
+          "y_mm": 117.1,
+          "label_y_mm": 112.0,
           "label_size_mm": 1.3
         },
         {
           "id": "audio_out_l",
           "x_mm": 24.68,
-          "y_mm": 102.3,
-          "label_y_mm": 97.2,
+          "y_mm": 117.1,
+          "label_y_mm": 112.0,
           "label_size_mm": 1.3
         },
         {
           "id": "toggle_l",
           "x_mm": 5.5,
-          "y_mm": 114.5,
-          "label_y_mm": 109.3,
+          "y_mm": 83,
+          "label_y_mm": 77.8,
           "label_size_mm": 1.3
         },
         {
           "id": "gate_l",
           "x_mm": 15.09,
-          "y_mm": 114.5,
-          "label_y_mm": 109.3,
+          "y_mm": 83,
+          "label_y_mm": 77.8,
           "label_size_mm": 1.3
         },
         {
           "id": "led_l",
-          "x_mm": 24.68,
-          "y_mm": 114.5,
-          "label_y_mm": 110.5,
-          "label_size_mm": 1.3
+          "x_mm": 5.5,
+          "y_mm": 74.8,
+          "label_y_mm": 75.2,
+          "label_size_mm": 1.2,
+          "label": "FX",
+          "label_x_mm": 9.3,
+          "label_inside_lens": false
         }
       ],
-      "jack_row_pitch_mm": 11.5,
+      "jack_row_pitch_mm": 11.25,
       "notes": [
-        "Preset display / encoder above parameter pots.",
-        "USB left / encoder right above pots.",
-        "LEFT: INPUT / GATE / OUTPUT.",
-        "RIGHT: LOW / MID / HIGH.",
-        "Lower row: IN / PRESET CV / OUT.",
-        "PRESET CV centered, still in lower bank.",
-        "Actual stack / cable / hand access remain #20."
+        "Original T3K / Arial Narrow on black.",
+        "Upper presets; contiguous parameter block.",
+        "Jack rows: BYP / CV / EQ CV / audio.",
+        "FX lamps aligned at y=74.8 mm.",
+        "Bottom: IN / PRESET CV / OUT.",
+        "Body, cable / hand / rack fit unqualified."
       ],
       "document_notes": [
         "CURRENT MONO STUDY / UNVERIFIED",
@@ -415,8 +417,10 @@
         "name_y_mm": 5.4,
         "name_size_mm": 3.8,
         "variant_y_mm": 8.1,
-        "variant_size_mm": 1.55
-      }
+        "variant_size_mm": 1.55,
+        "wordmark_width_mm": 11.2
+      },
+      "artwork_style": "pedal"
     }
   ]
 }

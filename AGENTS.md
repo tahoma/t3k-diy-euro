@@ -28,7 +28,16 @@
   GATE means noise-gate threshold,
   distinct from BYP gate inputs. LOW/HIGH are UI aliases of internal BASS/TREBLE; preserve gain laws.
   This visual order does not change ADC scan indices, GPIO assignments or firmware mappings. Keep
-  the inherited six-parameter ADC order and overlap. See [requirements](docs/eurorack/requirements.md).
+  the inherited six-parameter ADC order and overlap. Below the pots, order the shared zones from
+  top to bottom as bypass toggles/gates and FX indication, INPUT/GATE/OUTPUT CV, LOW/MID/HIGH CV,
+  then audio. Keep mono IN/PRESET CV/OUT across the bottom row. Use a matching FX zone in both
+  variants, with mono FX at the left like stereo FX L. This spacing aims to relieve finger/cable
+  crowding near the pots; #20 must verify access with a patched physical prototype.
+  See [requirements](docs/eurorack/requirements.md).
+- Keep the active panel artwork tied to the pedal: light lettering on a black field, the original
+  outlined T3K mark, and regular Arial Narrow control labels. Use the committed vector artwork in
+  [the artwork source guide](hardware/panel/concept/artwork/README.md); preserve upstream originals
+  and avoid font substitution. Physical part colors in the sketch remain illustrative, not BOM choices.
 - The six parameter pot/CV controls and PRESET selector are shared across the stereo pair. A patched
   parameter CV replaces its pot; unplugging returns to the current pot with smoothing and no pickup.
   Follow [ADR 0008](docs/eurorack/decisions/0008-61-preset-push-encoder.md): v1 supports 61 stable slots,

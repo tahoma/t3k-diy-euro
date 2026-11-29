@@ -31,10 +31,17 @@ INPUT/GATE/OUTPUT, then LOW/MID/HIGH.
 
 Current study positions in panel millimetres are USB `(7, 25.9)`, unrotated, on both variants; PRESET
 encoder `(23.18, 25.9)` on mono and `(33.34, 25)` on stereo. Mono's display is `(11.5, 11.25)` and its
-pot rows are at `y = 40.2, 53.6, 67.0`; stereo's pot rows are at `y = 40.2, 59.8`. Mono jack rows
-remain at `y = 79.3, 90.8, 102.3`; the lower row is IN `(5.5, 102.3)`, PRESET CV `(15.09, 102.3)`,
-OUT `(24.68, 102.3)`. Stereo PRESET CV is centered at `(20.17, 25.9)`. These are packaging candidates, not
-frozen hole coordinates or a validated fit. [The working panel study](front-panel-sketch.md) owns their
+pot rows are at `y = 40.2, 53.6, 67.0`; stereo's pot rows are at `y = 43.0, 62.6`. Both lower sections
+put bypass toggles/gates and FX indication nearest the knobs, then INPUT/GATE/OUTPUT CV,
+LOW/MID/HIGH CV, and audio at the bottom. Mono's bottom row remains IN/PRESET CV/OUT.
+
+The shared provisional row positions are FX LEDs at `y = 74.8`, bypass toggles/gates at `y = 83.0`,
+INPUT/GATE/OUTPUT CV at `y = 94.6`, LOW/MID/HIGH CV at `y = 105.85`, and audio at `y = 117.1`.
+Mono FX is `(5.5, 74.8)`, matching the left-side stereo FX L zone; stereo FX L/R are `(5.15, 74.8)`
+and `(25.15, 74.8)`. Mono's bottom row is IN `(5.5, 117.1)`, PRESET CV `(15.09, 117.1)`, OUT
+`(24.68, 117.1)`. Stereo PRESET CV stays upper-center at `(20.17, 25.9)`. This separation aims to
+relieve finger/cable crowding near the pots; access must be checked with a fully patched prototype.
+These are packaging candidates, not frozen hole coordinates or a validated fit. [The working panel study](front-panel-sketch.md) owns their
 source geometry/envelopes; #20 still qualifies actual parts, clearance, USB cable path and the
 processing-board stack. Spatial/UI ordering does not change electrical roles, transfer laws,
 control indices or the shared PRESET behavior.

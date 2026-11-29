@@ -26,7 +26,8 @@ GATE means noise-gate threshold, distinct from BYP gate inputs. Keep the six pot
 | 8 HP stereo | First parameter row INPUT/GATE/OUTPUT, then LOW/MID/HIGH. | Display, encoder, USB and centered PRESET CV above the pots. |
 
 Both parameter-CV banks follow INPUT CV / GATE CV / OUTPUT CV, then LOW CV / MID CV / HIGH CV.
-Mono keeps the established lower jack grid. Its audio/preset row is now **IN, PRESET CV, OUT**
+The lower section starts with bypass controls and FX status, then the parameter-CV rows.
+The bottom mono audio/preset row is **IN, PRESET CV, OUT**
 from left to right, so PRESET CV is centered in both variants while remaining low on mono.
 Stereo keeps its separate IN L/MONO, IN R, OUT L, OUT R row and L/R FX identity.
 
@@ -36,13 +37,27 @@ The current provisional centers, measured from each panel's upper-left corner, a
 | --- | --- | --- |
 | USB-C | (7, 25.9) mm, unrotated | (7, 25.9) mm, unrotated |
 | PRESET encoder | (23.18, 25.9) mm | (33.34, 25) mm |
-| PRESET CV | (15.09, 102.3) mm | (20.17, 25.9) mm |
-| Parameter row centers | y=40.2 / 53.6 / 67.0 mm | y=40.2 / 59.8 mm |
+| PRESET CV | (15.09, 117.1) mm | (20.17, 25.9) mm |
+| Parameter row centers | y=40.2 / 53.6 / 67.0 mm | y=43.0 / 62.6 mm |
 
-Stereo retains 19.6 mm vertical parameter-row spacing. Mono retains its 13.4 mm pitch and original
-jack-row heights (79.3 / 90.8 / 102.3 mm); only the IN/OUT/PRESET CV positions within the last row
-are reordered. Bypass toggles, gates and FX LEDs retain their positions. These coordinates are a
-#20 packaging study, not a qualified Seed3 alignment or manufacturing release.
+Stereo retains 19.6 mm vertical parameter-row spacing, with the block moved down 2.8 mm to
+separate it from the preset region. Its USB-to-first-pot rear gap is now 3.425 mm under the
+assumed envelopes. Mono retains its 13.4 mm parameter-pot pitch.
+
+Both lower sections use the same row heights:
+
+| Row, top to bottom | Center y | Arrangement |
+| --- | --- | --- |
+| Bypass | 83.0 mm | Maintained toggles and gate inputs; FX status sits just above. |
+| INPUT/GATE/OUTPUT CV | 94.6 mm | Three matching parameter CV jacks. |
+| LOW/MID/HIGH CV | 105.85 mm | Three matching EQ CV jacks. |
+| Audio | 117.1 mm | Mono IN/PRESET CV/OUT; stereo IN L/MONO/IN R/OUT L/OUT R. |
+
+FX LEDs share y=74.8 mm: mono at x=5.5, stereo left/right at x=5.15/25.15, above their matching
+bypass toggles. FX, FX L and FX R legends are beside the lenses. The order puts the less-used
+bypass gates nearest the knobs and audio cables at the bottom, with intended finger relief to
+verify in #20. The minimum jack-row pitch is 11.25 mm. These are packaging-study coordinates,
+not a qualified Seed3 alignment or manufacturing release.
 
 Panel names preserve the inherited firmware identities and ADC scan order:
 
@@ -57,6 +72,21 @@ Panel names preserve the inherited firmware identities and ADC scan order:
 
 The [interface map](interfaces.md#panel-names-and-parameter-order) gives the corresponding pins and
 nets. Stable legacy sketch IDs such as `pot_drive` are source identifiers, not proposed face labels.
+
+## Pedal artwork reference
+
+The active panels use light lettering on a black field, following the
+[original pedal presentation](https://www.tone3000.com/blog/tone3000-daisy-diy-pedal-kit).
+The T3K name is the exact compound vector outline from the upstream print artwork, with its
+transparent cutouts preserved. The six original knob labels use **Arial Narrow regular**, as
+confirmed by the embedded font objects in [face-artwork.pdf](../../hardware/enclosure/face-artwork.pdf).
+Other panel legends use that same face; the LCD placeholder remains a separate display graphic.
+
+[Native artwork assets and provenance](../../hardware/panel/concept/artwork/README.md) include
+literal-label outlines and the normalized wordmark. Generated panels embed their paths, so readers
+do not need the font installed. Upstream originals remain untouched. Both active panels adopt this
+artwork; historical pressure studies retain their earlier presentation. Colors of drawn knobs,
+nuts and LEDs are illustrations, not selected components or a new LED-behavior decision.
 
 ## PRESET encoder and inventory
 
@@ -102,8 +132,8 @@ of 0.5 mm or less under these assumptions. Hand/plug and USB cable projections s
 
 | Active study | Hand/plug-envelope overlaps | Hand/plug envelopes beyond panel | USB cable-to-rear-body projection intersections |
 | --- | --- | --- | --- |
-| 6 HP mono | 20 | 13 | 1 |
-| 8 HP stereo | 12 | 8 | 2 |
+| 6 HP mono | 19 | 13 | 1 |
+| 8 HP stereo | 17 | 8 | 2 |
 
 Access and cable projections are warnings to investigate in 3D and with a patched 1:1 prototype,
 not proof that all bodies occupy the same depth. Clear 2D bodies do not validate assembly tolerance,
@@ -113,7 +143,10 @@ rear bodies in stereo. The top USB/encoder grouping is intended to simplify a sh
 board and sandwich, but #20 still needs actual connector alignment, a board opening/notch if
 required, cable routing, mating access and the full Seed/header stack.
 
-The mono USB-to-first-pot and final-pot-to-CV rear gaps are only 0.625 mm under the assumptions.
+The mono USB-to-first-pot and OUTPUT-to-FX-LED rear gaps are only 0.625 mm under the assumptions.
+The upper bypass-toggle-to-CV gap is 0.6 mm; the bottom audio rear bodies clear the illustrative
+lower rail band by only 0.9 mm. The rearrangement improves intended access around the knobs but
+keeps a dense patch field, as the hand/plug warnings above show.
 The display rear remains 0.25 mm beyond the illustrative upper rail band; actual rail/washer,
 mounting and manufacturing tolerances remain unqualified. None of these margins is a selected
 part or physical-fit result.
