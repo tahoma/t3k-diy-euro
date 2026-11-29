@@ -100,6 +100,136 @@ on both panels and overlaps the Mono display rear body by 3.16 × 10.00 mm. Chec
 compact or asymmetric right-angle receptacle, actual display housing, inward cable exit
 and bend alongside the standoffs and mated J1/J2 in #20/#21.
 
+## Preset display package fit screen
+
+![Rail, aperture and display package comparison](figures/preset-display-fit-screen.svg)
+
+[Editable CadQuery screen](../../hardware/eurorack/display_stack_study.py) ·
+[Kingbright mechanical drawing](https://www.kingbrightusa.com/images/catalog/spec/acdc02-41surkwa-f01.pdf) ·
+[Houkem 2521 family drawing](https://img.waimaoniu.net/538/538-202108192048050973.jpg)
+
+The earlier USB and J1 models used a 20 × 10 mm display envelope.
+This baseline screen replaces it with two dimensioned assemblies behind
+the original 16 × 6.50 mm aperture centered at (10.50, 12.15) mm on both
+panels. It checks the package, terminal and PCB geometry against the
+representative rail, faceplate, direct GCT inlet and harness, SELECT body
+and J1. The later viewing-angle trial compares the taller window now
+shown in the active sketches.
+
+| Original-opening screening result              | Kingbright ACDC02-41SURKWA-F01                                                     | Houkem 2521                                                |
+| ---                                            | ---                                                                                | ---                                                        |
+| Digit height                                   | 5.08 mm                                                                            | 6.00 mm                                                    |
+| Package and recommended lands                  | 14.1 × 8 mm visible reflector, 14.1 × 10 mm terminal substrate, 12.80 mm land span | 12 × 7 × 6.5 mm body, nine 0.45 mm leads on a 2.54 mm grid |
+| Upper rail clearance on either panel           | 0.25 mm pad intrusion and 0.75 mm carrier intrusion                                | 1.65 mm                                                    |
+| Nearest assembly surface to J1 on either panel | 7.55 mm                                                                            | 1.60 mm, including rear support/connector budgets          |
+| Minimum to direct USB assembly, Mono / Stereo  | 3.86 / 14.02 mm                                                                    | 3.86 / 14.02 mm                                            |
+| Nominal vertical sightline to the full digit   | ±22°                                                                               | ±8°                                                        |
+
+The Kingbright landing geometry uses the published 2.8 mm land length
+and 10.0 mm row spacing, with 0.50 mm from copper to the carrier edge.
+At the current center the top lands start at panel y=5.75 mm and the
+carrier at y=5.25 mm. The rail budget extends to y=6.00 mm.
+An 0.80 mm downward shift of the carrier and aperture would leave
+only 0.05 mm each to the Mono SELECT envelope and rail with this carrier.
+A measured rack rail or a different pad or package geometry is needed
+for manufacture. Check any shortened solder pattern on a coupon.
+
+The Houkem screen uses a 0.8 mm carrier and assumes trimmed tails and
+solder no more than 0.50 mm beyond it. Those features stop at z=9.55 mm.
+Front-side guide and lead-landing budgets extend to the I/O face at
+z=11.60 mm. The public drawing omits lead length and tolerances and
+shows digits without decimal points. The support and cable landing
+are placement budgets. They need an actual mounting and connector design.
+
+The sightlines use a straight aperture and centered illuminated segments
+at a 1.75 mm face setback, with no lens or tolerance allowance. For example,
+a nominal ±25° unobstructed vertical view of the 6.0 mm digits at that
+setback would take about 7.63 mm aperture height. #8 owns the readable
+viewing requirement and status presentation. #19 selects the exact display,
+housing, driver and mounting, including any lens and area for the cable.
+#20 validates the populated stack and real rail/light conditions on a fit
+coupon. Switch selection and travel checks remain under #18/#20.
+
+```sh
+.venv/bin/python hardware/eurorack/display_stack_study.py /tmp/t3k-display-fit \
+  --seed-step hardware/pcb/3d-models/ES_Daisy_Seed3_Rev5.step \
+  --gct-step /path/to/USB_C_Receptacle_GCT_USB4085.step
+```
+
+### Houkem viewing-angle and lead-reach trial
+
+![Houkem display setback and sightlines](figures/preset-display-viewing.svg)
+
+The active sketches use the 16 × 8.50 mm window and show a two-digit
+readout. The Houkem 2521 and Kingbright ACDC02-41SURKWA-F01 both cover
+preset numbers 1–61. #8 still owns how loading and error states use
+the segments.
+
+Keep the display centered at (10.50, 12.15) mm and keep each USB-C inlet
+at its current center. In this CAD trial, depth is measured from the
+**finished front surface**. Thus on the 1.6 mm FR-4 stack the back of the
+faceplate is at 1.60 mm, the I/O front at 11.60 mm and the I/O rear at
+13.20 mm. The 0.75 mm case recesses the emitting face below the front
+while inserting the display body 0.85 mm into the cutout.
+
+| Centered opening (mm) | Emitting face setback (mm) | Nominal vertical view | With trial allowance | CAD result on both         |
+| ---                   | ---:                       | ---:                  | ---:                 | ---                        |
+| 16 × 6.50             | 1.75                       | ±8.1°                 | 0°                   | Baseline fits              |
+| 16 × 6.50             | 0.75                       | ±18.4°                | 0°                   | Body intersects faceplate  |
+| 16 × 8.50             | 1.75                       | ±35.5°                | ±26.6°               | Fits                       |
+| 16 × 8.50             | 0.75                       | ±59.0°                | ±45.0°               | Fits                       |
+| 16 × 9.00             | 1.75                       | ±40.6°                | ±32.0°               | Fits, smaller print margin |
+
+Angles are vertical half-angles for the entire centered 6 mm glyph
+through an open, straight-edged window. The trial allowance consumes
+0.25 mm at the worse vertical edge and adds 0.25 mm of effective setback.
+It exposes sensitivity to alignment and depth and is an illustrative
+budget. A filter, bezel, device brightness and contrast at an angle
+still need checking with a powered sample.
+
+The 8.50 mm aperture runs from panel y=7.90 to 16.40 mm and leaves
+0.72 mm to the actual PRESET text outline, or 0.61 mm if the concept's
+0.22 mm window outline is retained. It gives 0.75 mm above and below the
+7.0 mm package, 1.90 mm from the aperture to the modeled upper rail
+edge and preserves the stock 16.00 mm opening width. The 9.00 mm
+aperture leaves 0.47 mm to the PRESET text, or 0.36 mm with the concept
+outline. Both 8.50 mm options clear the assembled display-to-rail budget
+by 1.65 mm and J1 by 1.60 mm, and leave 3.86 mm to the direct USB
+assembly on Mono and 14.02 mm on Stereo. They also clear the modeled
+USB harness and service withdrawal positions.
+
+A direct I/O mount buys depth only by standing the display off the
+board. At the original setback this takes a 3.35 mm body-to-board gap
+and at least 5.45 mm of free lead. At 0.75 mm setback it takes a
+4.35 mm gap and at least 6.45 mm of free lead. Each lead length
+includes 1.60 mm through the I/O PCB and a 0.50 mm solder-side
+projection. The manufacturer's drawing specifies pitch and diameter
+and leaves usable free lead length unqualified. Even with long
+enough leads, the modeled J1 keepout catches 9 of 9 pin tails on Mono
+and 7 of 9 on Stereo.
+
+A front-side 0.80 mm carrier with a hard mechanical seat uses only
+1.30 mm of free lead for the same solder projection. In the 0.75 mm
+setback case, its rear is 3.55 mm forward of the I/O face and the
+trimmed tails stop 3.05 mm forward. The carrier can be supported off
+the I/O PCB and route to an I/O landing below J1. The modeled landing
+starts at y=17.65 mm, 0.65 mm beyond the rear J1 edge in plan. The
+carrier supports and cable or interconnect landing are placement
+budgets. Put the display insertion depth on a spacer or frame and
+keep assembly loads off the bare leads. Preserve the tested aperture
+if a dark bezel or filter is used.
+
+For the #20 coupon, start with 16 × 8.50 mm and the 1.75 mm setback.
+Compare against a 0.75 mm shim position on the same fixture. Measure
+lead length from the package seating feet, check trim and solder after
+assembly, and view the lit digits at both angles and under rack
+lighting. Check the actual rail, connector, and any filter with the
+stack assembled. The active panel drawings remain provisional.
+
+Run the existing [CAD study](../../hardware/eurorack/display_stack_study.py)
+with `--viewing-trial` to export both 8.50 mm assemblies for each panel
+and a JSON report covering all cuts and direct-mount conflicts.
+
 ## Compact USB-C extender trial
 
 Use the existing vertical jack centers at (25.34, 12.25) mm on Mono and (35.50, 12.25) mm

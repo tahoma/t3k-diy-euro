@@ -103,6 +103,7 @@ enclosed. The six original knob labels use **Arial Narrow regular**, as
 confirmed by the embedded font objects in [face-artwork.pdf](../../hardware/enclosure/face-artwork.pdf).
 Other panel legends use that same face. Both sketches show a two-digit seven-segment
 readout in a 16 × 8.5 mm window with 42 as the example preset.
+[Display viewing-angle study](front-panel-z-stackup.md#houkem-viewing-angle-and-lead-reach-trial).
 
 [Native artwork assets and provenance](../../hardware/panel/concept/artwork/README.md) include
 literal-label outlines, the original wordmark, the outlined study, and both solid wordmarks.

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="530" viewBox="0 0 1040 530">
+<title>Preset display fit screen at the existing openings</title>
+<desc>The stock Kingbright land pattern and carrier crowd the upper rail reservation. A smaller through-hole assembly fits in the nominal CAD stack but the existing display window narrows its unobstructed vertical viewing angle.</desc>
+<style>
+text{font-family:system-ui,sans-serif;fill:#edf5fa}
+.h1{font-size:29px;font-weight:680}.h2{font-size:18px;font-weight:650}
+.p{font-size:13px;fill:#c9dbe9}.small{font-size:11px;fill:#d4e3ee}
+.bad{font-size:16px;font-weight:700;fill:#ffac98}.good{font-size:16px;font-weight:700;fill:#7ce3cc}
+</style>
+<rect width="1040" height="530" rx="18" fill="#102032"/>
+
+<text x="32" y="44" class="h1" text-anchor="start">Preset display fit at the current openings</text>
+<text x="32" y="70" class="p" text-anchor="start">6 HP T3K Mono and 8 HP ST3K Stereo · common display center and 16 × 6.5 mm window</text>
+<rect x="30.00" y="96.00" width="471.00" height="345.00" fill="#193247" rx="8"/>
+<text x="49" y="126" class="h2" text-anchor="start">Kingbright ACDC02 series</text>
+<text x="49" y="147" class="small" text-anchor="start">Stock surface-mount footprint</text>
+<rect x="539.00" y="96.00" width="471.00" height="345.00" fill="#193247" rx="8"/>
+<text x="558" y="126" class="h2" text-anchor="start">Houkem 2521 series</text>
+<text x="558" y="147" class="small" text-anchor="start">Compact through-hole candidate</text>
+<rect x="95.58" y="161.80" width="339.84" height="33.63" fill="#526c82"/>
+<text x="108" y="178" class="small" text-anchor="start">Illustrative upper rail</text>
+<rect x="154.58" y="186.58" width="221.84" height="162.84" fill="#32756d" fill-opacity=".55" stroke="#77bdaa" rx="3"/>
+<rect x="182.31" y="220.80" width="166.38" height="94.40" fill="#638596" rx="3"/>
+<rect x="171.10" y="229.65" width="188.80" height="76.70" fill="none" stroke="#e7eff6" stroke-dasharray="4 3"/>
+<rect x="183.73" y="192.48" width="10.62" height="33.04" fill="#ffc47d"/>
+<rect x="200.72" y="192.48" width="10.62" height="33.04" fill="#ffc47d"/>
+<rect x="217.71" y="192.48" width="10.62" height="33.04" fill="#ffc47d"/>
+<rect x="234.70" y="192.48" width="10.62" height="33.04" fill="#ffc47d"/>
+<rect x="251.69" y="192.48" width="10.62" height="33.04" fill="#ffc47d"/>
+<rect x="268.69" y="192.48" width="10.62" height="33.04" fill="#ffc47d"/>
+<rect x="285.68" y="192.48" width="10.62" height="33.04" fill="#ffc47d"/>
+<rect x="302.67" y="192.48" width="10.62" height="33.04" fill="#ffc47d"/>
+<rect x="319.66" y="192.48" width="10.62" height="33.04" fill="#ffc47d"/>
+<rect x="336.65" y="192.48" width="10.62" height="33.04" fill="#ffc47d"/>
+<rect x="183.73" y="310.48" width="10.62" height="33.04" fill="#ffc47d"/>
+<rect x="200.72" y="310.48" width="10.62" height="33.04" fill="#ffc47d"/>
+<rect x="217.71" y="310.48" width="10.62" height="33.04" fill="#ffc47d"/>
+<rect x="234.70" y="310.48" width="10.62" height="33.04" fill="#ffc47d"/>
+<rect x="251.69" y="310.48" width="10.62" height="33.04" fill="#ffc47d"/>
+<rect x="268.69" y="310.48" width="10.62" height="33.04" fill="#ffc47d"/>
+<rect x="285.68" y="310.48" width="10.62" height="33.04" fill="#ffc47d"/>
+<rect x="302.67" y="310.48" width="10.62" height="33.04" fill="#ffc47d"/>
+<rect x="319.66" y="310.48" width="10.62" height="33.04" fill="#ffc47d"/>
+<rect x="336.65" y="310.48" width="10.62" height="33.04" fill="#ffc47d"/>
+<rect x="154.58" y="186.58" width="221.84" height="8.85" fill="#fc827b" fill-opacity=".82"/>
+<text x="265.5" y="278" class="h2" text-anchor="middle">5.08 mm digits</text>
+<text x="49" y="378" class="bad" text-anchor="start">0.75 mm carrier overlap with rail</text>
+<text x="49" y="402" class="p" text-anchor="start">Recommended pads themselves overlap by 0.25 mm.</text>
+<text x="49" y="424" class="p" text-anchor="start">Current aperture gives nominal ±22° vertical sightline.</text>
+<rect x="604.58" y="161.80" width="339.84" height="33.63" fill="#526c82"/>
+<text x="617" y="178" class="small" text-anchor="start">Illustrative upper rail</text>
+<rect x="663.58" y="214.90" width="221.84" height="106.20" fill="#32756d" fill-opacity=".55" stroke="#77bdaa" rx="3"/>
+<rect x="703.70" y="226.70" width="141.60" height="82.60" fill="#638596" rx="3"/>
+<rect x="680.10" y="229.65" width="188.80" height="76.70" fill="none" stroke="#e7eff6" stroke-dasharray="4 3"/>
+<rect x="708.07" y="246.52" width="12.98" height="12.98" fill="#ffc47d" rx="6"/>
+<rect x="738.04" y="246.52" width="12.98" height="12.98" fill="#ffc47d" rx="6"/>
+<rect x="768.01" y="246.52" width="12.98" height="12.98" fill="#ffc47d" rx="6"/>
+<rect x="797.98" y="246.52" width="12.98" height="12.98" fill="#ffc47d" rx="6"/>
+<rect x="827.95" y="246.52" width="12.98" height="12.98" fill="#ffc47d" rx="6"/>
+<rect x="708.07" y="276.50" width="12.98" height="12.98" fill="#ffc47d" rx="6"/>
+<rect x="738.04" y="276.50" width="12.98" height="12.98" fill="#ffc47d" rx="6"/>
+<rect x="768.01" y="276.50" width="12.98" height="12.98" fill="#ffc47d" rx="6"/>
+<rect x="797.98" y="276.50" width="12.98" height="12.98" fill="#ffc47d" rx="6"/>
+<text x="774.5" y="278" class="h2" text-anchor="middle">6.0 mm digits</text>
+<text x="558" y="378" class="good" text-anchor="start">Package and carrier clear in CAD</text>
+<text x="558" y="402" class="p" text-anchor="start">Current aperture gives only ±8° vertically.</text>
+<text x="558" y="424" class="p" text-anchor="start">Published drawing omits lead length and tolerances.</text>
+<text x="32" y="476" class="p" text-anchor="start">White dashes show the visible aperture. Gold marks show solder lands or pin envelopes.</text>
+<text x="32" y="501" class="small" text-anchor="start">Sightlines assume a centered display face 1.75 mm behind the panel and an open aperture. No physical fit test.</text>
+</svg>
