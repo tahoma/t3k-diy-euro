@@ -18,11 +18,14 @@
 ## Preserve the agreed UX
 
 - Use the pedal's primary parameter labels and order: **INPUT, GATE, OUTPUT** and **LOW, MID, HIGH**.
-  In the active 6 HP mono sketch, three aligned rows group INPUT/GATE/OUTPUT down the left and
-  LOW/MID/HIGH down the right, with PRESET below the six-pot block. In the active 8 HP stereo sketch,
-  the top row is INPUT/GATE/OUTPUT, the middle row is LOW/MID/HIGH and PRESET is below.
-  Keep the six primary pots together. The common middle-left USB location is a #20 packaging study,
-  subject to actual extender/cable and processing-board validation. GATE means noise-gate threshold,
+  On both active variants, group the PRESET encoder, display and front USB above the six primary
+  pots. Align USB in the left column, PRESET CV in the center column and the encoder in the right
+  column on both variants. Keep mono's lower-half jack grid, with its lower row ordered IN,
+  PRESET CV, OUT from left to right; stereo places PRESET CV in its upper section's center column. In 6 HP mono, three aligned rows group INPUT/GATE/OUTPUT down the left and
+  LOW/MID/HIGH down the right. The 8 HP stereo primary block has INPUT/GATE/OUTPUT above LOW/MID/HIGH.
+  Keep the six primary pots together. The shared upper USB position/orientation remains a #20
+  packaging study, subject to actual extender/cable and processing-board validation.
+  GATE means noise-gate threshold,
   distinct from BYP gate inputs. LOW/HIGH are UI aliases of internal BASS/TREBLE; preserve gain laws.
   This visual order does not change ADC scan indices, GPIO assignments or firmware mappings. Keep
   the inherited six-parameter ADC order and overlap. See [requirements](docs/eurorack/requirements.md).

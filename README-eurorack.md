@@ -47,9 +47,13 @@ The main interface goals are:
 The compact studies include **6 HP mono** and **8 HP stereo** concepts. Panel width, selected parts,
 board stack, connector clearances and ergonomics are provisional; mono-first release order is not
 an accepted schedule. See the [working front-panel sketch](docs/eurorack/front-panel-sketch.md).
-The 6 HP mono pots form a three-row block: INPUT/GATE/OUTPUT down the left and LOW/MID/HIGH down
-the right, with PRESET below. The 8 HP stereo rows run INPUT/GATE/OUTPUT above LOW/MID/HIGH, with PRESET
-below. LOW/HIGH are UI aliases for internal BASS/TREBLE; this visual order preserves the existing
+Both active sketches group the PRESET encoder, display and front USB above the six primary pots.
+Both use USB in the left column, PRESET CV in the center column and the encoder in the right
+column. Mono retains its lower-half jack grid with IN, PRESET CV, OUT across the lower row; stereo
+places PRESET CV in its upper section's center column. The 6 HP mono pots
+form a three-row block: INPUT/GATE/OUTPUT down the left and LOW/MID/HIGH down the right. The 8 HP stereo primary rows run INPUT/GATE/OUTPUT above LOW/MID/HIGH. These are provisional
+positions pending #20 packaging checks. LOW/HIGH are UI aliases for internal BASS/TREBLE; this visual
+order preserves the existing
 ADC scan and pin assignments. A common processing board and alternative front ends require full
 mechanical/interface validation. Supported processing combinations and preset-switching rates also
 require target measurements.
