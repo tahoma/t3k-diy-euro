@@ -23,23 +23,20 @@ labels preserve the inherited firmware names, net names, and ADC scan order:
 | 5        | MID         | `MID` / `CONTROL_MID_ADC`                         | 3         | D18 / A3               |
 | 6        | HIGH        | `TREBLE` / `CONTROL_TREBLE_ADC`                   | 4         | D19 / A4               |
 
-On both active variants, the PRESET encoder, display, and front USB sit above the six-pot block.
-Align USB left, PRESET CV center, and PRESET right. Mono uses three aligned pot rows with
-IN/GATE/OUT down the left and LOW/MID/HIGH down the right. Stereo puts IN/GATE/OUT above LOW/MID/HIGH.
-
-Current study positions in panel millimetres are USB `(7, 25.9)`, unrotated, on both variants, and
-PRESET encoder `(23.18, 25.9)` on Mono and `(33.34, 25)` on Stereo. The display is
-`(10.5, 12.65)` on both. Mono's pot rows are at `y = 40.56, 55.23, 69.90`, and Stereo's are at
-`y = 43.0, 62.6`.
+On both active variants, the PRESET display and USB-C sit side by side above a centered selector
+row. Mono has SELECT alone in that row and SELECT.CV in the bottom jack bank. Stereo centers
+SELECT.CV and SELECT as a pair. The panel legends refer to the preset encoder and CV interface
+documented below. Mono uses three pot rows with IN/GATE/OUT down the left and LOW/MID/HIGH down
+the right. Stereo puts IN/GATE/OUT above LOW/MID/HIGH.
 
 The shared lower rows place bypass and FX nearest the knobs, with switch/gate centers at
-`y = 83.0`. Mono labels the pair `BYP` and puts FX to its right at `(24.68, 83.0)`.
-Stereo places `BYP.L` and `BYP.R` over their respective pairs and centers the indicators above
+`y = 82.85`. Mono labels the pair `BYP` and puts FX to its right at `(24.68, 82.85)`.
+Stereo places `BYP.L` and `BYP.R` beneath their respective pairs and centers the indicators above
 them at `(10.15, 73.75)` and `(30.15, 73.75)`. Octagonal outlines identify the gate jacks.
-The next rows hold parameter CV at `y = 94.6` and EQ CV at `y = 105.85`.
-The audio row is at `y = 117.1`. Mono has `AIN` at `(5.5, 117.1)`, `PRESET.CV` at
-`(15.09, 117.1)`, and `AOUT` at `(24.68, 117.1)`. Stereo has `AIN.L`, `AIN.R`, `AOUT.L`,
-and `AOUT.R`, with `PRESET.CV` at `(20.17, 25.9)`.
+The next rows hold parameter CV at `y = 94.10` and EQ CV at `y = 104.85`.
+The audio row is at `y = 115.60`. Mono has `AIN` at `(5.5, 115.60)`, `SELECT.CV` at
+`(15.09, 115.60)`, and `AOUT` at `(24.68, 115.60)`. Stereo has `AIN.L`, `AIN.R`, `AOUT.L`,
+and `AOUT.R` in that row.
 The [working panel study](front-panel-sketch.md) owns the geometry. #20 verifies the component
 fit, USB cable path, processing-board stack, and access with a patched prototype.
 

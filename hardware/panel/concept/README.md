@@ -2,7 +2,7 @@
 
 Editable millimetre-scale studies for [#20](https://github.com/tahoma/t3k-diy-euro/issues/20),
 following the initial [#44](https://github.com/tahoma/t3k-diy-euro/issues/44) sketch. Current variants
-are **T3K (6 HP Mono)** and **ST3K (8 HP Stereo)**, each with six parameter pots and one PRESET encoder.
+are **T3K (6 HP Mono)** and **ST3K (8 HP Stereo)**, each with six parameter pots and one SELECT encoder.
 These are packing illustrations, not drill templates, selected parts or a manufactured fit claim.
 
 ## Current layouts
@@ -14,30 +14,34 @@ studies; it does not maintain another set of component coordinates. Its front ar
 long diagnostic columns, while the full [mono](mono/6hp-mono.svg) and [stereo](8hp-compact.svg)
 files retain the assumptions and calculated warnings.
 
-| Variant     | Parameter controls                                                | Preset section                                                   | Panel envelope                  |
-| ---         | ---                                                               | ---                                                              | ---                             |
-| 6 HP mono   | Contiguous three-row block: IN/GATE/OUT left, LOW/MID/HIGH right. | Display/encoder/USB above; PRESET CV stays lower, in the center. | 30.18 x 128.5 mm, illustrative. |
-| 8 HP stereo | IN/GATE/OUT row, then LOW/MID/HIGH.                               | Display/encoder/USB/centered PRESET CV above the pots.           | 40.34 x 128.5 mm, illustrative. |
+| Variant     | Parameter controls                                                | Preset section                                                                     | Panel envelope                  |
+| ---         | ---                                                               | ---                                                                                | ---                             |
+| 6 HP mono   | Contiguous three-row block: IN/GATE/OUT left, LOW/MID/HIGH right. | Display and USB above centered SELECT. SELECT.CV stays centered in the bottom row. | 30.18 x 128.5 mm, illustrative. |
+| 8 HP stereo | IN/GATE/OUT row, then LOW/MID/HIGH.                               | Display and USB above the centered SELECT.CV / SELECT pair.                        | 40.34 x 128.5 mm, illustrative. |
 
-Both USB centers are **(7, 25.9) mm, unrotated**, measured from the panel's top-left corner. Mono
-encoder is (23.18,25.9); stereo is (33.34,25). Mono PRESET CV remains in the lower bank at
-(15.09,117.1), with **AIN / PRESET.CV / AOUT** across that row. Stereo PRESET CV is (20.17,25.9).
-The shared top interface is a processing-board study; Seed3 alignment, cable routing and the
-complete board sandwich remain #20 work.
+On both panels the two-digit PRESET display sits to the left of USB-C. Its 16 × 8.5 mm
+window is centered at (10.5, 12.15) mm.
+The vertical USB-C openings sit at (25.34, 12.25) mm on Mono and (35.50, 12.25) mm on Stereo,
+4.84 mm from the right edge on each panel. Mono SELECT is centered at (15.09, 26.90) mm, and
+SELECT.CV stays in the bottom row at (15.09, 115.60) mm. Stereo centers the SELECT.CV / SELECT
+pair at y=26.90 mm, with shafts at x=12.90 and 26.89 mm respectively. Coordinates refer to the
+panel's top-left corner. The [working sketch](../../../docs/eurorack/front-panel-sketch.md)
+records the fit work for the processing-board stack.
 
-Mono parameter rows are y=40.56 / 55.23 / 69.90 mm (14.67 mm pitch). Stereo rows are
+Mono parameter rows are y=40.76 / 55.58 / 70.40 mm (14.82 mm pitch). Stereo rows are
 y=43.0 / 62.6 mm (19.6 mm pitch). The lower rows carry bypass, IN/GATE/OUT CV, LOW/MID/HIGH CV,
-and audio at y=83 / 94.6 / 105.85 / 117.1 mm. Mono reads AIN, PRESET.CV, AOUT on the bottom row.
+and audio at y=82.85 / 94.10 / 104.85 / 115.60 mm. Mono reads AIN, SELECT.CV, AOUT on the bottom row.
 Stereo reads AIN.L, AIN.R, AOUT.L, AOUT.R. Printed squares mark audio jacks and regular
 octagons mark bypass gate jacks. The inner sides touch the 7.8 mm trial nuts at their midpoints.
 
-Mono places the BYP legend over the switch-and-gate pair and FX to its right at (24.68, 83) mm.
-Stereo places BYP.L and BYP.R above their pairs, with the labeled FX LEDs centered above them
-at y=73.75 mm. Check access with patch cables under #20.
+The legends sit beneath their components. Mono centers BYP under its switch-and-gate pair
+and FX under the lens at (24.68, 82.85) mm. Stereo places BYP.L and BYP.R under their pairs.
+Its FX lenses are centered over the pairs at y=73.75 mm, with labels below each lens. Check
+access with patch cables under #20.
 
-The solid T3K and ST3K marks sit at the upper right of their panels. Both display centers
-sit at (10.5, 12.65) mm with PRESET above the screen. The display's rear envelope clears the
-illustrative upper rail band by 1.65 mm. Verify the mounting tolerance in #20. Legacy component IDs
+The solid T3K and ST3K marks sit at the upper right of their panels. PRESET labels the display.
+The display's rear envelope clears the illustrative upper rail band by 1.15 mm.
+Verify the mounting tolerance in #20. Legacy component IDs
 such as `pot_drive` preserve the inherited ADC and net names.
 
 Mono has **21 required assemblies**: six pots, one encoder, ten signal jacks, one bypass toggle,
@@ -58,14 +62,13 @@ the upstream PDF/AI and font evidence. Generated SVGs embed paths, with literal 
 the Python standard library; changing the outlined legend assets uses the separate artwork helper.
 Historical layouts retain their earlier metal/text style. Physical hardware colors remain illustrations.
 
-Stereo parameter pots move down 2.8 mm as a block, preserving 19.6 mm row pitch. The assumed USB
-rear-to-INPUT rear gap grows from 0.625 to 3.425 mm. The current FX LED row has at least
-3.975 mm of rear clearance to the EQ pots and 1.75 mm to the bypass gate jack bodies.
+Stereo parameter pots use a 19.6 mm row pitch. The current FX LED row has at least
+3.975 mm of rear clearance to the EQ pots and 1.60 mm to the bypass gate jack bodies.
 Selected-part and patched-hand access remain #20 work.
 
 ## Component assumptions and fit limits
 
-PRESET uses an explicit **13 x 14 mm centered rear encoder projection**, with an **8.5 mm face**,
+SELECT uses an explicit **13 x 14 mm centered rear encoder projection**, with an **8.5 mm face**,
 **12 mm mounting circle** and **16 mm hand-access circle**. This is a provisional packaging allowance,
 not a selected encoder or a datasheet-qualified footprint. Actual tabs, pads, shaft, bushing, nut,
 knob attachment, required push travel/force and board support remain #20 work.
@@ -76,30 +79,25 @@ Other controls keep their inherited envelopes: 8.5 mm pot knobs, 12 mm washers a
 
 | Current study                  | Front overlaps / outside | Mounting overlaps / outside | Rear overlaps / outside | Hand/plug overlaps / outside | USB cable-to-body conflicts / outside |
 | ---                            | ---                      | ---                         | ---                     | ---                          | ---                                   |
-| [6 HP mono](mono/6hp-mono.png) | 0 / 0                    | 0 / 0                       | 0 / 0                   | 19 / 13                      | 1 / 1                                 |
-| [8 HP stereo](8hp-compact.png) | 0 / 0                    | 0 / 0                       | 0 / 0                   | 17 / 8                       | 2 / 1                                 |
+| [6 HP mono](mono/6hp-mono.png) | 0 / 0                    | 0 / 0                       | 1 / 1                   | 20 / 13                      | 2 / 0                                 |
+| [8 HP stereo](8hp-compact.png) | 0 / 0                    | 0 / 0                       | 0 / 1                   | 19 / 8                       | 2 / 0                                 |
 
 These results concern conservative **2D projected envelopes**. They do not establish pad routing,
 assembly tolerance, engraving clearance, actual cable bends, finger access, push support or Z-stack.
-The display and USB rear envelopes are 0.25 mm apart on both active panels. The display and USB
-rear envelopes clear the left panel edge by 0.50 mm and 1 mm respectively, and the Mono encoder
-rear projection clears the right edge by 0.50 mm. Verify carrier and PCB clearances during #20.
+The rotated 16 mm USB rear proxy extends 3.16 mm beyond the right edge of both panels.
+It also overlaps the Mono display carrier by 3.16 × 10.00 mm in projection. The inward cable
+projection stays within the panel width and crosses the display and encoder on both variants.
+Use the actual extender body and bend radius to check the rail, J1, display carrier and encoder
+at their assembled depths in #20 and #21.
 
-The 6 HP parameter rows use 14.67 mm pitch. Each horizontal legend is centered over its
-shaft. The bypass and FX legends share the y=78.30 mm baseline.
-The Mono rear USB-to-first-pot gap is 0.985 mm. The first bypass-toggle to CV gap is 0.6 mm. Bottom audio rear bodies clear the illustrative lower rail band by 0.9 mm.
+The Mono parameter rows use 14.82 mm pitch, with each horizontal legend centered below
+its shaft. The bypass and Mono FX legends share the y=89.45 mm baseline. The smallest lower-row
+rear gap is 0.25 mm. Bottom audio rear bodies clear the illustrative lower rail band by 2.40 mm.
 Print at 1:1 and check actual parts, lettering and patched access before accepting the assembly.
-The rearranged, tighter jack rows trade space near the knobs for crowding lower down; access
-projections remain warnings, not a claim of validated ergonomics.
 
-The unchanged USB cable envelope is 16 x 26 mm, centered 9 mm below its jack. It projects 1 mm
-beyond the left panel edge in both variants. Mono intersects the INPUT pot body; stereo intersects
-INPUT and GATE. These warnings remain visible rather than shrinking the envelope. Real
-cable bends, Seed3/carrier, power ribbon, connectors and the full Z-stack remain unverified.
-
-The displayed `- - -` does not select a display part or digit count. The encoder's curved-arrow
-artwork distinguishes its function from the pot pointer. PRESET push is required; the actual encoder
-part and switch travel/force remain unselected.
+The display illustrates preset 42. The SELECT knob illustration uses a curved arrow. The faceplate carries a white, upright 180° band outside the washer, with
+0.85 mm of ink thickness. Encoder push is required for manual confirmation. The fit study will
+check actual travel and force.
 
 ## SD and service controls
 

@@ -26,7 +26,8 @@
   "OUT",
   "OUT.CV",
   "PRESET",
-  "PRESET.CV",
+  "SELECT",
+  "SELECT.CV",
   "STEREO",
   "USB-C"
 ]

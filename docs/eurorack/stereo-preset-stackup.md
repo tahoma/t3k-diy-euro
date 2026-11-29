@@ -1,10 +1,9 @@
-# Stereo PRESET and J1 stack-up check
+# Stereo selector and J1 stack-up check
 
 [#20](https://github.com/tahoma/t3k-diy-euro/issues/20) uses Same Sky
-`ACZ11BR1E-15FD1-20C` as the provisional PRESET encoder for Mono and Stereo. This check
-covers Stereo at its existing shaft center **(33.34, 25.0) mm** from the upper-left
-panel corner. The shaft and all panel controls keep their current coordinates.
-This is a drawing check for the mechanical mock-up. It uses the
+`ACZ11BR1E-15FD1-20C` as the provisional `SELECT` encoder for Mono and Stereo.
+The Stereo shaft center is **(26.89, 26.90) mm** from the upper-left panel corner.
+This drawing check for the mechanical mock-up uses the
 [front-panel models](front-panel-sketch.md) and the [trial board stack](dev-v1-board-interface.md#placement-and-spacing-study).
 
 The [all-component Z check](front-panel-z-stackup.md) compares this shoulder-seated encoder
@@ -12,33 +11,31 @@ trial with the taller pot and jack examples before choosing a common faceplate-t
 
 ## J1 in the panel plane
 
-![Stereo PRESET and projected J1 clearance](figures/stereo-preset-j1-clearance.png)
+![Earlier Stereo PRESET and projected J1 clearance study](figures/stereo-preset-j1-clearance.png)
+
+The figure shows the original 7.0 mm setback used before the illustrated panel rearrangement.
 
 Orient the ACZ11 with the shorter D/E push-switch row toward the top. The
 [encoder drawing, sheet 4](https://www.sameskydevices.com/product/resource/acz11.pdf#page=4)
-puts that row 7.0 mm from the shaft and 5.0 mm between the two pins. Its centers are
-(30.84, 18.00) and (35.84, 18.00). Model Ø1.2 mm drills with 0.30 mm radial copper
-for this study. The left pad reaches up to y=17.10 mm, with its x range inside the
-right end of the 27 × 8 mm J1 reservation. The right pad is outside that range.
-The body reaches y=17.75 mm before adding tolerance.
+puts that row 7.0 mm from the shaft and 5.0 mm between the two pins. In the current sketch
+their centers are (24.39, 19.90) and (29.39, 19.90) mm. With Ø1.2 mm drills and 0.30 mm
+radial copper, both pads reach up to y=19.00 mm. The body reaches y=19.65 mm before tolerance.
 
-| Case                                        | J1 center on panel (x, y), mm | J1 reservation below center     | Projected gap to nearest pad |
-| ---                                         | ---                           | ---                             | ---                          |
-| Existing trial                              | (20.17, 13.0)                 | To y=17.0 mm                    | 0.10 mm                      |
-| Narrow fitted connector at existing center  | (20.17, 13.0)                 | To y≤16.10 mm at the switch pad | ≥1.00 mm nominal             |
-| Full 8 mm reservation moved toward the rail | (20.17, 12.0)                 | To y=16.0 mm                    | 1.10 mm                      |
+| J1 trial center on panel (x, y), mm         | Lower edge of 27 × 8 mm reservation | Gap to nearest switch pad |
+| ---                                         | ---                                 | ---                       |
+| (20.17, 13.0)                               | y=17.0 mm                           | 2.00 mm                   |
+| (20.17, 12.0), earlier railward alternative | y=16.0 mm                           | 3.00 mm                   |
 
-Keep y=13.0 if the complete fitted J1 geometry, including the plug or mate, fits
-the narrower boundary at the pad. If it needs the full 8 mm reservation, use y=12.0
-in the next CAD trial on the shared processor and both matching product I/O boards.
-The cabled Dev fixture can place its connector independently. This puts J1 at
-processor-local (14.0, 4.0) mm and
-changes the distance to J2 to 104.0 mm. The reservation then reaches the trial
-processor top edge at panel y=8.0, 2.0 mm below the illustrative rail band. Check
-actual connector pads, copper-to-edge and the cable or mating path against that edge.
-Both placements still project over the display. Resolve its depth independently.
-The existing 103.0 mm connector spacing remains the source datum until the stack
-and mating hardware are reviewed.
+The earlier (32.59, 25.0) mm shaft trial had 0.10 mm to the closest pad at J1 y=13.0.
+The current selector location gives more room at the switch pads. Both J1 trial locations
+still project over the display and the vertical USB-C inlet. The right-edge inlet at
+(35.50, 12.25) mm has a provisional rear body that extends 3.16 mm past the panel
+edge. In #20/#21, check a compact or asymmetric right-angle receptacle, the installed
+connector and display depths, and the inward USB cable bend and extraction path.
+Use the 103.0 mm source spacing for the current J1/J2 trial. The earlier railward
+alternative would put J1 at processor-local (14.0, 4.0) mm and change the J1/J2
+spacing to 104.0 mm. Its reservation would reach the processor top edge at panel y=8.0,
+2.0 mm below the illustrative rail band. The cabled Dev fixture can place J1 independently.
 
 ## Rear clearance and board faces
 
@@ -75,8 +72,8 @@ Verify the actual nut, washer, thread engagement and shoulder seating.
 
 The [Same Sky SPK-023A drawing](https://www.sameskydevices.com/product/resource/spk-023a.pdf)
 gives an unmarked 10.8 × 13 mm push-on D-shaft knob with 9.9 mm nominal socket depth,
-and a Ø7.6 × 2.9 mm recess at the skirt. The knob clears the Stereo panel edge by
-1.6 mm in plan at the fixed center. It is a
+and a Ø7.6 × 2.9 mm recess at the skirt. The knob clears the Stereo right panel edge
+by 8.05 mm nominal at the current center. It is a
 [quantity-one mock-up part](https://www.digikey.com/en/products/detail/same-sky-formerly-cui-devices/SPK-023A/26004449).
 The drawing qualifies retention tests with a narrower shaft tolerance than the
 encoder's full tolerance. Verify the fit and the grip at the proposed insertion.

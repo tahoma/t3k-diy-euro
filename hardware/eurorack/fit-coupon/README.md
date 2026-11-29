@@ -20,10 +20,11 @@ coupon, the KiCad component side faces forward toward the faceplate.
 | Stereo, 40.34 × 48 mm | [KiCad](stereo-faceplate.kicad_pcb) · [Gerber and drill ZIP](fabrication/stereo-faceplate-rev-a.zip) | [KiCad](stereo-io.kicad_pcb) · [Gerber and drill ZIP](fabrication/stereo-io-rev-a.zip) |
 | Mono, 30.18 × 120 mm  | [KiCad](mono-faceplate.kicad_pcb) · [Gerber and drill ZIP](fabrication/mono-faceplate-rev-a.zip)     | [KiCad](mono-io.kicad_pcb) · [Gerber and drill ZIP](fabrication/mono-io-rev-a.zip)     |
 
-The Stereo set is the shorter first build. It reproduces the adjacent PRESET CV jack,
-and the Mono set reproduces the closer LOW pot and the lower PRESET CV location. Both
-sets preserve the design's right edge, 7.0 mm from the PRESET center. Use the Z dimensions
-from either build with the [stack-up worksheet](../../../docs/eurorack/front-panel-z-stackup.md).
+The Stereo set is the shorter first build. The rev-A Stereo layout reproduces the earlier
+adjacent preset CV jack. The rev-A Mono layout reproduces the earlier closer LOW pot
+and lower preset CV jack. Both sets put the right edge 7.0 mm from the encoder center.
+Use the Z dimensions from either build with the
+[stack-up worksheet](../../../docs/eurorack/front-panel-z-stackup.md).
 
 | Control        |            Stereo X, Y |           Mono X, Y |
 | ---            |                   ---: |                ---: |
@@ -31,10 +32,10 @@ from either build with the [stack-up worksheet](../../../docs/eurorack/front-pan
 | Alpha pot      | OUTPUT at 33.34, 43.00 | LOW at 23.18, 40.20 |
 | PRESET CV jack |           20.17, 25.90 |       15.09, 117.10 |
 
-Coordinates are in mm from the product panel's upper left. The Mono coupon retains
-the earlier LOW center, 0.36 mm closer to PRESET than the current Mono sketch.
-The coupon tops start at
-product y = 7.0 mm. The encoder's D/E row faces up on Stereo and down on Mono. The
+Coordinates are in mm from the rev-A panel's upper left. The
+[current panel sketch](../../../docs/eurorack/front-panel-sketch.md) uses centered
+`SELECT` controls and the `SELECT.CV` jack legend. The coupon tops start at rev-A
+panel y = 7.0 mm. The encoder's D/E row faces up on Stereo and down on Mono. The
 standoff holes serve the coupon only. Dashed J1 and J2 projections in `User.Drawings`
 locate future connector clearance checks. The coupons contain isolated component pads
 and omit the processor board, production connectors, and other front-panel components.

@@ -26,7 +26,7 @@ The main interface goals are:
 - Six shared parameter pot/CV pairs in the pedal's order. The Eurorack labels are
   **IN, GATE, OUT** and **LOW, MID, HIGH**. GATE controls the noise-gate threshold.
   Patched parameter CV replaces the pot and unplugging returns to its current position with smoothing.
-- One shared PRESET push encoder and overriding PRESET CV input, with **61 supported positions**.
+- One shared `SELECT` push encoder and overriding `SELECT.CV` input, with **61 supported positions**.
   Logical indices 0–60 display as 1–61; CV centers are `i / 12 V`, from 0 V = preset 1 to
   5 V = preset 61. Unpatched, turn to browse and short-push to request loading; startup restores the
   last successfully activated or explicitly confirmed manual selection. Patched CV owns selection
@@ -50,14 +50,15 @@ and Arial Narrow labels. See the [artwork reference](docs/eurorack/front-panel-s
 The compact studies show **T3K (6 HP Mono)** and **ST3K (8 HP Stereo)**. Panel width, selected parts,
 board stack, connector clearances and ergonomics are provisional; mono-first release order is not
 an accepted schedule. See the [working front-panel sketch](docs/eurorack/front-panel-sketch.md).
-Both active sketches group the PRESET encoder, display, and front USB above the six primary pots.
-USB sits left, PRESET CV center, and the encoder right. The Mono pots form three rows with
-IN/GATE/OUT down the left and LOW/MID/HIGH down the right. Stereo puts IN/GATE/OUT above LOW/MID/HIGH.
+Both active sketches place vertical USB-C near the right edge, beside the `PRESET` display.
+The Mono `SELECT` encoder is centered below them. Stereo centers the `SELECT.CV` jack and `SELECT` encoder
+as a pair. The Mono pots form three rows with IN/GATE/OUT down the left and LOW/MID/HIGH
+down the right. Stereo puts IN/GATE/OUT above LOW/MID/HIGH.
 
 Below the pots, both variants place bypass and FX first, then the parameter CV and EQ CV rows,
 and finally audio. `BYP` labels the Mono switch-and-gate pair. `BYP.L` and `BYP.R` label the
 Stereo pairs. Octagons identify the bypass gate jacks. Squares identify audio, with
-`AIN`, `PRESET.CV`, and `AOUT` in the bottom Mono row and
+`AIN`, `SELECT.CV`, and `AOUT` in the bottom Mono row and
 `AIN.L`, `AIN.R`, `AOUT.L`, and `AOUT.R` in the bottom Stereo row.
 The labels preserve the pedal's parameter order and the existing ADC and pin assignments.
 #20 validates component positions, access, and fit with the shared processing board.
