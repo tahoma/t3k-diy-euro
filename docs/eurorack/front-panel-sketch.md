@@ -11,30 +11,40 @@ not fabrication-ready layouts.
 ![Current 6 HP mono and 8 HP stereo front panels](../../hardware/panel/concept/current-layouts.png)
 
 The active header uses a larger **T3K** mark at the upper right, with MONO/STEREO beneath it.
-The preset display sits toward the upper left, with its PRESET legend above the screen rather
-than beside the first knob-row labels. Both active display centers are (11.5, 11.25) mm, using
-the same provisional envelope. The mono display-to-pot rear clearance is now 1.575 mm; the display
-rear has only 0.25 mm clearance beyond the illustrative upper rail band, so real mounting and
-manufacturing tolerance still require #20 review. Encoder, USB and signal jacks keep their
-previous positions.
+The preset display remains at the upper left, centered at (11.5, 11.25) mm, with PRESET above it.
+The encoder and front USB now sit above the six parameter pots, grouped with the display. The
+stereo PRESET CV joins this upper section; mono PRESET CV remains in the lower jack bank.
 
 ## Accepted labels and control positions
 
-Use the pedal's six primary parameter labels and order: **INPUT, GATE, OUTPUT / LOW, MID, HIGH**.
-GATE means noise-gate threshold; the BYP gate inputs control bypass separately.
+Use the pedal's six primary labels and order: **INPUT, GATE, OUTPUT / LOW, MID, HIGH**.
+GATE means noise-gate threshold, distinct from BYP gate inputs. Keep the six pots together.
 
-| Active variant | First column or row | Second column or row | PRESET |
-| --- | --- | --- | --- |
-| 6 HP mono | Left, top to bottom: INPUT, GATE, OUTPUT | Right, top to bottom: LOW, MID, HIGH | Below the six-pot block, on the right in the current study; USB-C is on the left. |
-| 8 HP stereo | Top row, left to right: INPUT, GATE, OUTPUT | Middle row, left to right: LOW, MID, HIGH | Bottom control row, centered. |
+| Active variant | Parameter arrangement | Preset section |
+| --- | --- | --- |
+| 6 HP mono | Three aligned rows: INPUT/GATE/OUTPUT down the left, LOW/MID/HIGH down the right. | Display/encoder/USB above the pots; PRESET CV centered in the lower bank. |
+| 8 HP stereo | First parameter row INPUT/GATE/OUTPUT, then LOW/MID/HIGH. | Display, encoder, USB and centered PRESET CV above the pots. |
 
-Both CV banks follow INPUT CV / GATE CV / OUTPUT CV, then LOW CV / MID CV / HIGH CV from left
-to right. The six mono pots form a contiguous two-column, three-row block, with PRESET below. This
-arrangement needs lookup to its three-column CV bank. The stereo arrangement aligns each parameter
-knob and CV in the same column. PRESET CV
-remains separate in both variants. The central stereo FX LEDs retain L/R identity.
+Both parameter-CV banks follow INPUT CV / GATE CV / OUTPUT CV, then LOW CV / MID CV / HIGH CV.
+Mono keeps the established lower jack grid. Its audio/preset row is now **IN, PRESET CV, OUT**
+from left to right, so PRESET CV is centered in both variants while remaining low on mono.
+Stereo keeps its separate IN L/MONO, IN R, OUT L, OUT R row and L/R FX identity.
 
-These are panel and UI names, not changes to firmware enums, nets or ADC scan order:
+The current provisional centers, measured from each panel's upper-left corner, are:
+
+| Element | 6 HP mono | 8 HP stereo |
+| --- | --- | --- |
+| USB-C | (7, 25.9) mm, unrotated | (7, 25.9) mm, unrotated |
+| PRESET encoder | (23.18, 25.9) mm | (33.34, 25) mm |
+| PRESET CV | (15.09, 102.3) mm | (20.17, 25.9) mm |
+| Parameter row centers | y=40.2 / 53.6 / 67.0 mm | y=40.2 / 59.8 mm |
+
+Stereo retains 19.6 mm vertical parameter-row spacing. Mono retains its 13.4 mm pitch and original
+jack-row heights (79.3 / 90.8 / 102.3 mm); only the IN/OUT/PRESET CV positions within the last row
+are reordered. Bypass toggles, gates and FX LEDs retain their positions. These coordinates are a
+#20 packaging study, not a qualified Seed3 alignment or manufacturing release.
+
+Panel names preserve the inherited firmware identities and ADC scan order:
 
 | Panel label | Inherited internal name | Preserved ADC index |
 | --- | --- | --- |
@@ -47,11 +57,6 @@ These are panel and UI names, not changes to firmware enums, nets or ADC scan or
 
 The [interface map](interfaces.md#panel-names-and-parameter-order) gives the corresponding pins and
 nets. Stable legacy sketch IDs such as `pot_drive` are source identifiers, not proposed face labels.
-
-The stereo knob rows now sit at 23.5 mm (INPUT/GATE/OUTPUT) and 43.1 mm (LOW/MID/HIGH), with
-PRESET still at 62.7 mm. This gives 19.6 mm center spacing both between the two parameter rows and
-from EQ to PRESET. The upper row aligns with the mono upper row. All mono positions and the shared
-USB location remain unchanged. Display/hand access and real parts still need physical review.
 
 ## PRESET encoder and inventory
 
@@ -97,20 +102,21 @@ of 0.5 mm or less under these assumptions. Hand/plug and USB cable projections s
 
 | Active study | Hand/plug-envelope overlaps | Hand/plug envelopes beyond panel | USB cable-to-rear-body projection intersections |
 | --- | --- | --- | --- |
-| 6 HP mono | 20 | 13 | 4 |
-| 8 HP stereo | 13 | 8 | 4 |
+| 6 HP mono | 20 | 13 | 1 |
+| 8 HP stereo | 12 | 8 | 2 |
 
 Access and cable projections are warnings to investigate in 3D and with a patched 1:1 prototype,
-not proof that all bodies occupy the same depth. Conversely, clear 2D bodies do not validate
-assembly tolerances, cable bends, hand access or the Seed3/carrier stack. Each assumed USB cable
-projection also extends 1 mm beyond the left panel edge. The current study places USB-C at the
-same middle-left location and orientation on both front
-panels, as a candidate common processing-board interface. Mono PRESET sits below the pot block on
-the right. This regularity is intended to simplify a shared carrier, but the connector/cable route,
-board opening or notch and actual Seed/header stack still need #20 validation. An end-of-panel
-route remains an alternative if the common middle-left position proves impractical.
-The stereo encoder is raised slightly above the former pot center to clear the central FX LEDs
-under its assumed larger rear body.
+not proof that all bodies occupy the same depth. Clear 2D bodies do not validate assembly tolerance,
+cable bends, hand access or the Seed3/carrier stack. Each assumed USB cable projection still
+extends 1 mm beyond the left edge. It crosses INPUT's rear body in mono, and INPUT/GATE
+rear bodies in stereo. The top USB/encoder grouping is intended to simplify a shared processing
+board and sandwich, but #20 still needs actual connector alignment, a board opening/notch if
+required, cable routing, mating access and the full Seed/header stack.
+
+The mono USB-to-first-pot and final-pot-to-CV rear gaps are only 0.625 mm under the assumptions.
+The display rear remains 0.25 mm beyond the illustrative upper rail band; actual rail/washer,
+mounting and manufacturing tolerances remain unqualified. None of these margins is a selected
+part or physical-fit result.
 
 The detailed [mono preview](../../hardware/panel/concept/mono/6hp-mono.png) and
 [stereo preview](../../hardware/panel/concept/8hp-compact.png) include diagnostic sidebars. Historical

@@ -804,57 +804,57 @@
         {
           "id": "pot_drive",
           "x_mm": 7,
-          "y_mm": 23.5,
-          "label_y_mm": 17.3,
+          "y_mm": 40.2,
+          "label_y_mm": 33.2,
           "label_size_mm": 1.45
         },
         {
           "id": "pot_level",
           "x_mm": 33.34,
-          "y_mm": 23.5,
-          "label_y_mm": 17.3,
+          "y_mm": 40.2,
+          "label_y_mm": 33.2,
           "label_size_mm": 1.45
         },
         {
           "id": "pot_noise_gate",
           "x_mm": 20.17,
-          "y_mm": 23.5,
-          "label_y_mm": 17.3,
+          "y_mm": 40.2,
+          "label_y_mm": 33.2,
           "label_size_mm": 1.45
         },
         {
           "id": "pot_bass",
           "x_mm": 7,
-          "y_mm": 43.1,
-          "label_y_mm": 36.1,
+          "y_mm": 59.8,
+          "label_y_mm": 52.8,
           "label_size_mm": 1.45
         },
         {
           "id": "pot_mid",
           "x_mm": 20.17,
-          "y_mm": 43.1,
-          "label_y_mm": 36.1,
+          "y_mm": 59.8,
+          "label_y_mm": 52.8,
           "label_size_mm": 1.45
         },
         {
           "id": "pot_treble",
           "x_mm": 33.34,
-          "y_mm": 43.1,
-          "label_y_mm": 36.1,
+          "y_mm": 59.8,
+          "label_y_mm": 52.8,
           "label_size_mm": 1.45
         },
         {
           "id": "pot_preset",
-          "x_mm": 20.17,
-          "y_mm": 62.7,
-          "label_y_mm": 56.5,
+          "x_mm": 33.34,
+          "y_mm": 25,
+          "label_y_mm": 18.8,
           "kind": "encoder"
         },
         {
           "id": "cv_preset",
-          "x_mm": 35.15,
-          "y_mm": 64,
-          "label_y_mm": 58.5,
+          "x_mm": 20.17,
+          "y_mm": 25.9,
+          "label_y_mm": 20.4,
           "label_size_mm": 1.15
         },
         {
@@ -868,8 +868,8 @@
         {
           "id": "usb",
           "x_mm": 7,
-          "y_mm": 64.7,
-          "label_y_mm": 59.1,
+          "y_mm": 25.9,
+          "label_y_mm": 20.3,
           "rotation_deg": 0,
           "label_x_mm": 7,
           "label_size_mm": 1.2
@@ -995,15 +995,13 @@
       ],
       "jack_row_pitch_mm": 12,
       "notes": [
-        "Upper-right name; display label above screen.",
-        "Knob rows 23.5 / 43.1; PRESET stays 62.7.",
-        "Top row: INPUT / GATE / OUTPUT.",
-        "EQ row: LOW / MID / HIGH.",
-        "PRESET uses a push encoder.",
-        "USB at (7, 64.7), same as mono.",
-        "Cable projection overhangs left 1 mm.",
-        "USB cable: 4 body conflicts; 1 mm left overhang.",
-        "Access, cable and depth remain unverified."
+        "Preset section above six parameter pots.",
+        "USB left / PRESET CV center / encoder right.",
+        "Top pots: INPUT / GATE / OUTPUT.",
+        "Lower pots: LOW / MID / HIGH.",
+        "Parameter-row pitch remains 19.6 mm.",
+        "USB shares mono position (7, 25.9).",
+        "Actual stack / cable / hand access remain #20."
       ],
       "annotations": [
         {

@@ -14,37 +14,30 @@ studies; it does not maintain another set of component coordinates. Its front ar
 long diagnostic columns, while the full [mono](mono/6hp-mono.svg) and [stereo](8hp-compact.svg)
 files retain the assumptions and calculated warnings.
 
-| Variant | Parameter controls | PRESET | Panel envelope |
+| Variant | Parameter controls | Preset section | Panel envelope |
 | --- | --- | --- | --- |
-| 6 HP mono | Contiguous three-row block: LEFT INPUT, GATE, OUTPUT; RIGHT LOW, MID, HIGH. USB beside PRESET below that block. | Encoder below the block, on the right. | 30.18 x 128.5 mm, illustrative. |
-| 8 HP stereo | Top row: INPUT, GATE, OUTPUT. Middle row: LOW, MID, HIGH. | Encoder below the parameter rows. | 40.34 x 128.5 mm, illustrative. |
+| 6 HP mono | Contiguous three-row block: INPUT/GATE/OUTPUT left, LOW/MID/HIGH right. | Display/encoder/USB above; PRESET CV stays lower, in the center. | 30.18 x 128.5 mm, illustrative. |
+| 8 HP stereo | INPUT/GATE/OUTPUT row, then LOW/MID/HIGH. | Display/encoder/USB/centered PRESET CV above the pots. | 40.34 x 128.5 mm, illustrative. |
 
-The mono parameter rows sit at y = 23.5 / 36.9 / 50.3 mm, with PRESET at (23.18, 64.7) mm.
-Both active variants place USB at **(7, 64.7) mm, unrotated**, measured from the panel's top-left
-corner. This common middle-left location is a processing-board packaging study, not a verified
-Seed3 connector alignment or pass-through route. #20 must validate the full Seed3, front/carrier
-board stack, extender and cable route before adopting the position.
+Both USB centers are **(7, 25.9) mm, unrotated**, measured from the panel's top-left corner. Mono
+encoder is (23.18,25.9); stereo is (33.34,25). Mono PRESET CV remains in the lower bank at
+(15.09,102.3), with **IN / PRESET CV / OUT** across that row. Stereo PRESET CV is (20.17,25.9).
+The shared top interface is a processing-board study; Seed3 alignment, cable routing and the
+complete board sandwich remain #20 work.
 
-Both CV banks read INPUT CV / GATE CV / OUTPUT CV, then LOW CV / MID CV / HIGH CV. PRESET CV remains
-separate. Internal IDs such as `pot_drive`, `pot_noise_gate`, `pot_level` and `pot_preset` are stable
-legacy aliases; the front legends do not reassign ADC order, nets or control meaning.
+Mono parameter rows are y=40.2 / 53.6 / 67.0 mm (13.4 mm pitch); stereo rows are y=40.2 / 59.8 mm
+(19.6 mm pitch). Mono retains the existing lower jack grid/row heights; only the audio/preset row
+is reordered. Parameter CV rows retain INPUT/GATE/OUTPUT then LOW/MID/HIGH in both variants.
+Bypass toggles/gates/FX LEDs keep their positions. Envelopes and signal identities are unchanged.
 
-The active headers place a larger T3K mark at the upper right, with MONO/STEREO below. The display
-and its PRESET legend sit at the upper left; PRESET is above the screen, clear of the first knob-row
-labels. Display centers are (11.5, 11.25) mm in both variants. Existing envelopes are unchanged. The stereo pot-row spacing is described below; all other
-component positions are unchanged. The display rear is only 0.25 mm below the illustrative upper
-rail band; selected mounting and tolerances remain unqualified. Historical headers are unchanged.
+The larger T3K mark remains upper right with MONO/STEREO beneath it. Display centers stay at
+(11.5,11.25) mm with PRESET above the screen. The display's rear envelope has only 0.25 mm clearance
+beyond the illustrative upper rail band; actual mounting tolerances remain unqualified. Historical
+pressure studies are unchanged. Legacy component IDs such as `pot_drive` do not rename ADCs/nets.
 
-Stereo parameter rows are at y=23.5 and 43.1 mm, with PRESET pinned at y=62.7 mm: 19.6 mm center
-spacing between rows and from EQ to PRESET. The INPUT/GATE/OUTPUT row aligns with mono's first
-row. USB, encoder, display, jacks and LEDs retain their prior positions. Mono geometry is unchanged.
-The hand-access proxy now has 13 stereo overlaps: four vertical pot-pair conflicts were removed,
-while moving the upper row closer to the display adds two display/access warnings. These require
-1:1 review rather than interpreting the improved spacing as validated ergonomics.
-
-The mono inventory has **21 required elements**: six pots, one encoder, ten signal jacks, one bypass
-toggle, one FX LED, one display and front USB-C. Stereo has **26**: six pots, one encoder, thirteen
-signal jacks, two bypass toggles, two FX LEDs, one display and front USB-C.
+Mono has **21 required assemblies**: six pots, one encoder, ten signal jacks, one bypass toggle,
+one FX LED, one display and front USB. Stereo has **26**: six pots, one encoder, thirteen signal
+jacks, two bypass toggles, two FX LEDs, one display and front USB.
 
 ## Component assumptions and fit limits
 
@@ -59,8 +52,8 @@ Other controls keep their inherited envelopes: 8.5 mm pot knobs, 12 mm washers a
 
 | Current study | Front overlaps / outside | Mounting overlaps / outside | Rear overlaps / outside | Hand/plug overlaps / outside | USB cable-to-body conflicts / outside |
 | --- | --- | --- | --- | --- | --- |
-| [6 HP mono](mono/6hp-mono.png) | 0 / 0 | 0 / 0 | 0 / 0 | 20 / 13 | 4 / 1 |
-| [8 HP stereo](8hp-compact.png) | 0 / 0 | 0 / 0 | 0 / 0 | 13 / 8 | 4 / 1 |
+| [6 HP mono](mono/6hp-mono.png) | 0 / 0 | 0 / 0 | 0 / 0 | 20 / 13 | 1 / 1 |
+| [8 HP stereo](8hp-compact.png) | 0 / 0 | 0 / 0 | 0 / 0 | 12 / 8 | 2 / 1 |
 
 These results concern conservative **2D projected envelopes**. They do not establish pad routing,
 assembly tolerance, engraving clearance, actual cable bends, finger access, push support or Z-stack.
@@ -68,14 +61,14 @@ There are no current rear-body pairs at 0.5 mm or less, but edge clearance is li
 encoder rear projection is only 0.5 mm from the right edge, and both USB rear projections are
 1 mm from the left edge. Panel edge is not a validated PCB edge or carrier clearance.
 
-The 6 HP parameter rows use 13.4 mm pitch, leaving 1.4 mm between the modeled 12 mm washers for
-inter-row labels. This is still dense; engraving, selected mounting hardware and 1:1 access require
-review. The unchanged USB cable envelope is 16 x 26 mm, centered 9 mm below its jack; at the
-common location it projects **1 mm beyond the left panel edge in both variants**. Its projection
-intersects INPUT CV, GATE CV, LOW CV and MID CV rear bodies in mono; stereo intersects PRESET
-encoder, left FX LED, INPUT CV and LOW CV. These warnings remain visible rather than shrinking
-an unqualified envelope. A real depth/cable route must resolve them. Full Seed3, carrier,
-connector, power-ribbon and inter-board assemblies remain to be placed and validated.
+The 6 HP parameter rows retain 13.4 mm pitch, leaving 1.4 mm between 12 mm washers for labels.
+The rear USB-to-first-pot and final-pot-to-CV gaps are only 0.625 mm. Print at 1:1 and check actual
+parts, push support, lettering and patched hand access before accepting the assembly.
+
+The unchanged USB cable envelope is 16 x 26 mm, centered 9 mm below its jack. It projects 1 mm
+beyond the left panel edge in both variants. Mono intersects the INPUT pot body; stereo intersects
+INPUT and GATE. These warnings remain visible rather than shrinking the envelope. Real
+cable bends, Seed3/carrier, power ribbon, connectors and the full Z-stack remain unverified.
 
 The displayed `- - -` does not select a display part or digit count. The encoder's curved-arrow
 artwork distinguishes its function from the pot pointer. PRESET push is required; the actual encoder

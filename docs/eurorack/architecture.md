@@ -36,13 +36,17 @@ live CV preset selection remains the separate transaction path below.
 
 Use the pedal's primary parameter labels/order: **INPUT, GATE, OUTPUT** and **LOW, MID, HIGH**.
 GATE is noise-gate threshold, distinct from BYP gate inputs. LOW/HIGH are UI aliases for internal
-BASS/TREBLE, with the accepted transfer functions unchanged.
+BASS/TREBLE, with the accepted transfer functions unchanged. Both variants align USB left,
+PRESET CV center and the encoder right; this is column alignment, with mono PRESET CV retained in
+the lower jack bank.
 
 | Active sketch | Control arrangement |
 | --- | --- |
-| 6 HP mono | Three aligned rows: INPUT/GATE/OUTPUT down the left, LOW/MID/HIGH down the right; PRESET below the six-pot block. |
-| 8 HP stereo | Top row: INPUT, GATE, OUTPUT. Middle row: LOW, MID, HIGH. PRESET below. |
+| 6 HP mono | PRESET encoder/display and front USB above a three-row primary block: INPUT/GATE/OUTPUT down the left, LOW/MID/HIGH down the right. Keep the lower-half jack grid, with IN, PRESET CV, OUT left to right across its lower row. |
+| 8 HP stereo | PRESET encoder/display and front USB above the primary rows: INPUT, GATE, OUTPUT, then LOW, MID, HIGH. PRESET CV joins the upper section's center column. |
 
+Keep the six primary pots contiguous. Component positions and the common upper USB placement are
+provisional #20 studies, subject to actual body, hand/plug, cable and processing-board validation.
 This physical order does not reorder the ADC scan, GPIO allocation or firmware enums. Retain the
 original ADC indices 0–5 for INPUT, OUTPUT, BASS, MID, TREBLE and GATE respectively, preserving pedal
 pin overlap; PRESET CV remains index 6 and front-end ID index 7. The board adapter associates each

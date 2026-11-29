@@ -22,11 +22,22 @@ firmware/net names and ADC scan order:
 | 5 | MID | `MID` / `CONTROL_MID_ADC` | 3 | D18 / A3 |
 | 6 | HIGH | `TREBLE` / `CONTROL_TREBLE_ADC` | 4 | D19 / A4 |
 
-The 6 HP mono pots form a contiguous three-row block: INPUT/GATE/OUTPUT down the left and
-LOW/MID/HIGH down the right, with PRESET below. The 8 HP stereo knob rows are INPUT/GATE/OUTPUT, then LOW/MID/HIGH,
-then PRESET. [The working panel study](front-panel-sketch.md) owns provisional positions/envelopes;
-#20 still qualifies the actual parts and packaging. Spatial/UI ordering does not change electrical
-roles, transfer laws, control indices or the shared PRESET behavior.
+On both active variants, the PRESET encoder, display and front USB sit above the contiguous six-pot
+block. Align USB left, PRESET CV center and the encoder right in both variants. Keep mono's
+lower-half jack grid, with its lower row ordered IN, PRESET CV, OUT from left to right; stereo places
+PRESET CV in its upper section's center column. In 6 HP mono, the three aligned pot rows have
+INPUT/GATE/OUTPUT down the left and LOW/MID/HIGH down the right. The 8 HP stereo primary rows are
+INPUT/GATE/OUTPUT, then LOW/MID/HIGH.
+
+Current study positions in panel millimetres are USB `(7, 25.9)`, unrotated, on both variants; PRESET
+encoder `(23.18, 25.9)` on mono and `(33.34, 25)` on stereo. Mono's display is `(11.5, 11.25)` and its
+pot rows are at `y = 40.2, 53.6, 67.0`; stereo's pot rows are at `y = 40.2, 59.8`. Mono jack rows
+remain at `y = 79.3, 90.8, 102.3`; the lower row is IN `(5.5, 102.3)`, PRESET CV `(15.09, 102.3)`,
+OUT `(24.68, 102.3)`. Stereo PRESET CV is centered at `(20.17, 25.9)`. These are packaging candidates, not
+frozen hole coordinates or a validated fit. [The working panel study](front-panel-sketch.md) owns their
+source geometry/envelopes; #20 still qualifies actual parts, clearance, USB cable path and the
+processing-board stack. Spatial/UI ordering does not change electrical roles, transfer laws,
+control indices or the shared PRESET behavior.
 
 ## Accepted electrical design targets
 
