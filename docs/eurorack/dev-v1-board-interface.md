@@ -211,6 +211,9 @@ The common panel USB center at x = 7.0 has a 5.08 mm difference in x relative to
 processor between variants. Use a flexible extender path or revisit the board datum if the
 actual cable and Seed3 position require it.
 
+Use the [front-panel Z check](front-panel-z-stackup.md) to set the separate faceplate-to-I/O
+spacing from the actual controls and mounting hardware.
+
 Start with connector bodies on the inward PCB faces, controls to the panel side and Seed3
 facing outward. Sketch the 18 × 51 mm Seed3 body with its long axis vertical and reserve more
 room for sockets and USB plug travel. See the [Seed3 dimension drawing, p. 8](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Daisy_Seed3_datasheet.pdf).

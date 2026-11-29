@@ -8,6 +8,9 @@ physical scale. These are evolving spatial references. Actual parts, the common 
 envelope, board stack and patched ergonomics remain subject to #20 validation; the drawings are
 not fabrication-ready layouts.
 
+The [faceplate-to-I/O Z check](front-panel-z-stackup.md) tracks the shared mechanical datum,
+seating heights and hardware clearance for all front components.
+
 ![Current 6 HP mono and 8 HP stereo front panels](../../hardware/panel/concept/current-layouts.png)
 
 The active header uses a larger **T3K** mark at the upper right, with MONO/STEREO beneath it.
