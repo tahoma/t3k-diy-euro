@@ -95,9 +95,11 @@ nuts and LEDs are illustrations, not selected components or a new LED-behavior d
 
 [ADR 0008](decisions/0008-61-preset-push-encoder.md) requires a PRESET push encoder plus a separate
 PRESET CV jack. Both active sketches now draw an encoder, with an explicitly illustrative **13 ×
-14 mm rear body, 12 mm mounting envelope and 8.5 mm face**. No encoder part or datasheet-qualified
-fit is selected. Unlike the six absolute parameter pots, the encoder has no position pointer.
-#20 must qualify the real body, tabs/pads, bushing, knob, push travel/force, support and depth.
+14 mm rear body, 12 mm mounting envelope and 8.5 mm face**. The Same Sky
+`ACZ11BR1E-15FD1-20C` is the provisional encoder for the two variants. Keep both shaft
+centers. The [Stereo stack-up check](stereo-preset-stackup.md) compares J1 and knob travel
+using the vendor drawings. Unlike the six parameter pots, PRESET has no position pointer.
+#20 qualifies the chosen parts and the assembled fit, and the sketch still shows its trial envelope.
 
 The stereo inventory is **26 logical assemblies**: six parameter pots, one push encoder (including
 its push), thirteen signal jacks (seven CV, four audio, two bypass gate), two maintained bypass

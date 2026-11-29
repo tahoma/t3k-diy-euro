@@ -198,6 +198,11 @@ standoffs and latch/finger access require additional clearance. For Dev v1, use 
 on a flat, side-by-side fixture and place the mating ends independently for probe and cable
 access. Use the shortest practical harness and record the tested length and topology.
 
+The [Stereo PRESET stack-up check](stereo-preset-stackup.md#j1-in-the-panel-plane) gives
+the minimum fitted-edge clearance for J1 at y=13.0 mm and a y=12.0 mm alternative
+if it needs the full 8 mm reservation. Use the same final center on both mates.
+
+
 The two trial zones clear the illustrative rack rail bands at y = 0–6 and 122.5–128.5 mm.
 On both panels, J1 overlaps the rear display envelope in projection. J2 overlaps all three
 bottom-row jack envelopes on Mono, including PRESET CV, and the two inner audio jack envelopes on
