@@ -379,12 +379,12 @@
         },
         {
           "id": "led_l",
-          "x_mm": 5.5,
-          "y_mm": 74.8,
-          "label_y_mm": 75.2,
+          "x_mm": 24.68,
+          "y_mm": 83,
+          "label_y_mm": 77.8,
           "label_size_mm": 1.2,
           "label": "FX",
-          "label_x_mm": 9.3,
+          "label_x_mm": 24.68,
           "label_inside_lens": false
         }
       ],
@@ -393,7 +393,7 @@
         "Original T3K / Arial Narrow on black.",
         "Upper presets; contiguous parameter block.",
         "Jack rows: BYP / CV / EQ CV / audio.",
-        "FX lamps aligned at y=74.8 mm.",
+        "FX lamp to the right of BYP GATE.",
         "Bottom: IN / PRESET CV / OUT.",
         "Body, cable / hand / rack fit unqualified."
       ],

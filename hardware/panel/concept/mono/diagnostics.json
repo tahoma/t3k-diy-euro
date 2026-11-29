@@ -1320,7 +1320,7 @@
         "Original T3K / Arial Narrow on black.",
         "Upper presets; contiguous parameter block.",
         "Jack rows: BYP / CV / EQ CV / audio.",
-        "FX lamps aligned at y=74.8 mm.",
+        "FX lamp to the right of BYP GATE.",
         "Bottom: IN / PRESET CV / OUT.",
         "Body, cable / hand / rack fit unqualified."
       ],
@@ -1342,7 +1342,7 @@
     }
   ],
   "method": "2D envelope intersection; zero-clearance touching is not overlap; no z/depth fit proof.",
-  "model_sha256": "3f9cfedd682fcd8077c40353c4dc9bd5993669e7f1be1516d6d2b211a73c79f4",
+  "model_sha256": "8d1c64d62b9ce008863d4da9022d1a2916788e051b8feb530c4c35185ea16a82",
   "schema_version": 1,
   "units": "mm"
 }

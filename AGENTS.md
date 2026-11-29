@@ -30,8 +30,9 @@
   This visual order does not change ADC scan indices, GPIO assignments or firmware mappings. Keep
   the inherited six-parameter ADC order and overlap. Below the pots, order the shared zones from
   top to bottom as bypass toggles/gates and FX indication, INPUT/GATE/OUTPUT CV, LOW/MID/HIGH CV,
-  then audio. Keep mono IN/PRESET CV/OUT across the bottom row. Use a matching FX zone in both
-  variants, with mono FX at the left like stereo FX L. This spacing aims to relieve finger/cable
+  then audio. Keep mono IN/PRESET CV/OUT across the bottom row. Retain the shared upper FX/bypass
+  zone; place mono FX to the right of BYP GATE on the same row, with its label above. Stereo FX
+  positions remain separate and unchanged. This spacing aims to relieve finger/cable
   crowding near the pots; #20 must verify access with a patched physical prototype.
   See [requirements](docs/eurorack/requirements.md).
 - Keep the active panel artwork tied to the pedal: light lettering on a black field, the original

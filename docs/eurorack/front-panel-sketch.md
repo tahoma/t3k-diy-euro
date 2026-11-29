@@ -48,13 +48,16 @@ Both lower sections use the same row heights:
 
 | Row, top to bottom | Center y | Arrangement |
 | --- | --- | --- |
-| Bypass | 83.0 mm | Maintained toggles and gate inputs; FX status sits just above. |
+| Bypass | 83.0 mm | Maintained toggles and gate inputs. Mono FX sits to the right of BYP GATE. |
 | INPUT/GATE/OUTPUT CV | 94.6 mm | Three matching parameter CV jacks. |
 | LOW/MID/HIGH CV | 105.85 mm | Three matching EQ CV jacks. |
 | Audio | 117.1 mm | Mono IN/PRESET CV/OUT; stereo IN L/MONO/IN R/OUT L/OUT R. |
 
-FX LEDs share y=74.8 mm: mono at x=5.5, stereo left/right at x=5.15/25.15, above their matching
-bypass toggles. FX, FX L and FX R legends are beside the lenses. The order puts the less-used
+Mono FX is at (24.68, 83) mm, with its legend above the lens. This uses the open position in
+the bypass row and gives the mono front PCB more room between the LED and the parameter pots.
+Stereo FX L and FX R are at
+(5.15, 74.8) and (25.15, 74.8) mm above their respective bypass toggles, with legends beside
+the lenses. The order puts the less-used
 bypass gates nearest the knobs and audio cables at the bottom, with intended finger relief to
 verify in #20. The minimum jack-row pitch is 11.25 mm. These are packaging-study coordinates,
 not a qualified Seed3 alignment or manufacturing release.
@@ -143,7 +146,7 @@ rear bodies in stereo. The top USB/encoder grouping is intended to simplify a sh
 board and sandwich, but #20 still needs actual connector alignment, a board opening/notch if
 required, cable routing, mating access and the full Seed/header stack.
 
-The mono USB-to-first-pot and OUTPUT-to-FX-LED rear gaps are only 0.625 mm under the assumptions.
+The modeled mono USB-to-first-pot rear gap is 0.625 mm.
 The upper bypass-toggle-to-CV gap is 0.6 mm; the bottom audio rear bodies clear the illustrative
 lower rail band by only 0.9 mm. The rearrangement improves intended access around the knobs but
 keeps a dense patch field, as the hand/plug warnings above show.

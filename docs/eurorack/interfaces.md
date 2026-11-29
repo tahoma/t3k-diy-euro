@@ -35,10 +35,10 @@ pot rows are at `y = 40.2, 53.6, 67.0`; stereo's pot rows are at `y = 43.0, 62.6
 put bypass toggles/gates and FX indication nearest the knobs, then INPUT/GATE/OUTPUT CV,
 LOW/MID/HIGH CV, and audio at the bottom. Mono's bottom row remains IN/PRESET CV/OUT.
 
-The shared provisional row positions are FX LEDs at `y = 74.8`, bypass toggles/gates at `y = 83.0`,
-INPUT/GATE/OUTPUT CV at `y = 94.6`, LOW/MID/HIGH CV at `y = 105.85`, and audio at `y = 117.1`.
-Mono FX is `(5.5, 74.8)`, matching the left-side stereo FX L zone; stereo FX L/R are `(5.15, 74.8)`
-and `(25.15, 74.8)`. Mono's bottom row is IN `(5.5, 117.1)`, PRESET CV `(15.09, 117.1)`, OUT
+The shared provisional row positions are bypass toggles/gates at `y = 83.0`, INPUT/GATE/OUTPUT CV
+at `y = 94.6`, LOW/MID/HIGH CV at `y = 105.85`, and audio at `y = 117.1`. Within the shared upper
+FX/bypass zone, mono FX is `(24.68, 83.0)`, to the right of BYP GATE on the same row, with its label
+above. Stereo FX L/R remain `(5.15, 74.8)` and `(25.15, 74.8)`. Mono's bottom row is IN `(5.5, 117.1)`, PRESET CV `(15.09, 117.1)`, OUT
 `(24.68, 117.1)`. Stereo PRESET CV stays upper-center at `(20.17, 25.9)`. This separation aims to
 relieve finger/cable crowding near the pots; access must be checked with a fully patched prototype.
 These are packaging candidates, not frozen hole coordinates or a validated fit. [The working panel study](front-panel-sketch.md) owns their

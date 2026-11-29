@@ -29,7 +29,8 @@ Mono parameter rows are y=40.2 / 53.6 / 67.0 mm (13.4 mm pitch); stereo rows are
 (19.6 mm pitch). Both lower fields now read BYP / INPUT-GATE-OUTPUT CV / LOW-MID-HIGH CV / audio at
 y=83 / 94.6 / 105.85 / 117.1 mm. The mono bottom row remains IN/PRESET CV/OUT; stereo audio is
 IN L/MONO/IN R/OUT L/OUT R. The 11.25 mm minimum row pitch keeps the assumed bodies in bounds.
-FX LEDs align at y=74.8, above matching bypass toggles, with external FX / FX L / FX R legends.
+Mono FX sits to the right of BYP GATE at (24.68, 83) mm. Stereo FX L and FX R sit above their
+respective bypass toggles at y=74.8 mm.
 The ordering is intended to clear patch cables from the knobs; physical ergonomics remain open.
 Envelopes and signal identities are unchanged.
 
@@ -80,8 +81,7 @@ encoder rear projection is only 0.5 mm from the right edge, and both USB rear pr
 1 mm from the left edge. Panel edge is not a validated PCB edge or carrier clearance.
 
 The 6 HP parameter rows retain 13.4 mm pitch, leaving 1.4 mm between 12 mm washers for labels.
-Mono rear USB-to-first-pot and OUTPUT-to-FX-LED gaps are only 0.625 mm; the first bypass-toggle
-to CV gap is 0.6 mm. Bottom audio rear bodies clear the illustrative lower rail band by 0.9 mm.
+The mono rear USB-to-first-pot gap is 0.625 mm. The first bypass-toggle to CV gap is 0.6 mm. Bottom audio rear bodies clear the illustrative lower rail band by 0.9 mm.
 Print at 1:1 and check actual parts, lettering and patched access before accepting the assembly.
 The rearranged, tighter jack rows trade space near the knobs for crowding lower down; access
 projections remain warnings, not a claim of validated ergonomics.
