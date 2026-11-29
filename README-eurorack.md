@@ -122,7 +122,7 @@ See the [MIDI evaluation](docs/eurorack/midi-evaluation.md) and
 | --- | --- |
 | [Requirements](docs/eurorack/requirements.md) | Accepted product intent and remaining decisions. |
 | [Architecture](docs/eurorack/architecture.md) | Inherited behavior, subsystem boundaries and feasibility gates. |
-| [Interfaces](docs/eurorack/interfaces.md) | Electrical/control contracts and proposed resource allocation. |
+| [Interfaces](docs/eurorack/interfaces.md) | Electrical/control contracts and frozen v1 resource allocation. |
 | [Decisions](docs/eurorack/decisions/README.md) | Accepted choices, proposals, evidence and consequences. |
 | [Roadmap](docs/eurorack/roadmap.md) | Issue scopes, status snapshots and dependencies; coordinated in [#1](https://github.com/tahoma/t3k-diy-euro/issues/1). |
 | [Front-panel studies](docs/eurorack/front-panel-sketch.md) | Editable concepts, assumed envelopes and unresolved fit/access questions. |

@@ -1,7 +1,7 @@
 # Seed3 pinout evidence and source discrepancies
 
 Issue owner: [#5](https://github.com/tahoma/t3k-diy-euro/issues/5). Audited 2026-11-28.
-The proposed module assignments live in [the resource allocation](resource-allocation.json).
+The frozen v1 header assignments live in [the resource allocation](resource-allocation.json).
 This note establishes the published header contract, its independent cross-checks and its limits.
 It does not claim an owned board, a bare-module PCB revision or SD signal integrity was measured.
 
@@ -38,7 +38,7 @@ Together these groups account for all 40 physical contacts:
 
 Every exposed GPIO's MCU pad in the official CSV agrees with pinned `seed::D0`–`D30` in
 [`daisy_seed.h`](../../libDaisy/src/daisy_seed.h), lines 210–240. Correct the CSV's malformed final
-row using the ground identification above. The proposed resource file carries individual contacts.
+row using the ground identification above. The resource file carries individual contacts.
 
 All twelve exposed ADC aliases are cross-checked against the same header definitions and pinned
 [`adc.cpp`](../../libDaisy/src/per/adc.cpp), lines 12–28, 228. The hardware channel below is the
@@ -98,10 +98,10 @@ internal schematic/layout.
   footprints, not that module circuit/layout. The checklist's “exact board schematic” cross-check
   is supplied only at carrier level here; there is **no module-native verification result**.
 
-The allocation can use the consistently published header/MCU contract without pretending that the
-missing module-native check passed. Keep per-bit internal trace/via provenance, final socket/card
-wiring and SD timing/signal-integrity qualification visible in [#22](https://github.com/tahoma/t3k-diy-euro/issues/22)
-and [#39](https://github.com/tahoma/t3k-diy-euro/issues/39). Obtain a corrected manufacturer mapping or
+The verified published header/MCU contract is the basis for the v1 design freeze. The received-
+module test is tracked in [#80](https://github.com/tahoma/t3k-diy-euro/issues/80) and carrier testing
+in [#81](https://github.com/tahoma/t3k-diy-euro/issues/81). Keep per-bit internal trace/via provenance,
+socket wiring and SD signal-integrity qualification in later [#22](https://github.com/tahoma/t3k-diy-euro/issues/22) work. Obtain a corrected manufacturer mapping or
 module-layout evidence before using the conflicting per-DAT trace/via values as routing constraints.
 Do not infer a card socket, operating clock or tested bus rate from a reserved SDMMC pin set.
 

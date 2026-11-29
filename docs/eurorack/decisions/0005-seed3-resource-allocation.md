@@ -1,6 +1,6 @@
-# Proposed Seed3 resource allocation
+# Seed3 resource allocation
 
-- Status: Proposed; not a firmware/netlist implementation or a frozen hardware design
+- Status: Frozen for v1 schematic and firmware design. Hardware verification pending in #80 and #81.
 - Owning issue: [#5](https://github.com/tahoma/t3k-diy-euro/issues/5)
 - Date: 2026-11-28
 - Prepared for: Tahoma
@@ -17,18 +17,18 @@ former status LED **D28**. Right FX reuses retired preset LED4 **D27**. The four
 is replaced by the required push encoder; its separate PRESET CV input is **A6/D21**, ADC-array index **6**, not A11 or an assumed
 last ADC channel. The separate right audio circuits are new work: pedal contacts 17/19 were NC.
 
-The complete before/after table is in [interfaces](../interfaces.md#proposed-seed3-resource-allocation),
+The complete before/after table is in [interfaces](../interfaces.md#seed3-resource-allocation),
 backed by [resource-allocation.json](../resource-allocation.json). The
 [source audit](../pinout-evidence.md) records the actual pedal header/native schematic and vendor
 pin-mux reference. Pin-role reuse does not make the pedal's carrier electronics or firmware a safe
 unchanged Eurorack implementation. In particular, D24 changes from LED output to right bypass input.
 
-## Proposed architecture
+## Selected architecture
 
 | Option | Resource and behavior consequences |
 | --- | --- |
 | **Six hardware-normalled parameter paths plus PRESET encoder/CV** | Parameters use A0–A5 with matched pot/CV travel and current-pot return. PRESET CV uses A6 independently of required encoder A/B/push D3/D4/D5, with required D26 presence for patched-0 V priority. A7 is ID. Eight ADC paths, no scan mux/external ADC; no ADC is freed by removing the PRESET pot. |
-| Fourteen independently sampled pot/CV sources | Exceeds twelve exposed direct ADC pads. Two shared-address analog muxes could use two ADCs plus three select GPIOs, or an external ADC could supply channels. Adds circuit, acquisition-settling/crosstalk, scan and ownership work without an accepted need to combine pot and CV. Not selected by this proposal. |
+| Thirteen independently sampled pot/CV sources plus front-end ID | Fourteen channels exceed the twelve exposed direct ADC pads. Two shared-address analog muxes could use two ADCs plus three select GPIOs, or an external ADC could supply channels. Adds circuit, acquisition-settling/crosstalk, scan and ownership work without an accepted need to combine pot and CV. The selected hardware normaling keeps acquisition to eight ADC paths. |
 | Two normalled bypass command paths | Each toggle supplies the gate jack's unpatched source, then one protected/qualified effective command reaches its fast GPIO. Debounce the manual toggle before source selection in hardware or local logic, independently of any MCU source-presence detection. Never debounce the combined external gate as a mechanical switch. |
 
 For the six parameter pairs, the jack's normal contact performs pot/CV selection; the MCU reads only the resulting command and
@@ -176,24 +176,43 @@ all references, buffers/conditioners, LED/display, SD and regulator losses, and 
 pot/rail circuit. I2C pull-up low-state current is V/R per line. #14 must derive the actual whole
 budget, including ADR 0004's separately accepted 3.3 V/10 mA expansion allowance.
 
-## Source verification and remaining acceptance
+## Evidence for the design freeze
 
-The [pinout audit](../pinout-evidence.md) resolves the published SD header ordering and documents
-three source errors, including reversed per-DAT routing rows and an analog/digital 3.3 V label.
-Published module pinout, pinned library and native Dev Kit carrier connectivity agree on the
-header contract. The **bare Seed3 module schematic/layout was not available**, and its exact
-internal trace/via associations were not verified. The carrier uses a generic legacy-named Seed
-symbol; it is not the missing module-native source. No owned board was examined.
+The [source audit](../pinout-evidence.md) records the official Seed3 datasheet v2.1.0, pinout PDF and
+CSV, pinned libDaisy v9.0.0 (`08087203`), and the native Eurorack Dev Kit Rev3 carrier project
+(`b4479f99`). The current vendor downloads match the recorded asset hashes. All 31 published
+GPIO contact/alias/MCU-pad entries and the eight active A-aliases agree with the checked map. The
+Rev3 carrier netlist was re-exported and its 125 nets matched the earlier native export. The fixed
+audio, power and ground contacts agree with the published diagram. The Seed3 codec uses internal
+SAI1 and reset PB11 in the pinned BSP, leaving the selected I2C1 display pins available.
 
-The earlier #5 SD “exact board schematic” cross-check remains unavailable: this audit supplies the
-Rev3 carrier schematic, not a bare-module schematic. With no SD data wires assigned in v1, ADR 0006
-moves SD-specific source/routing acceptance to later #22 work; it is not a passing cross-check or
-an assertion that missing sources were inspected. General resource/source review and physical
-qualification remain open with their owners. The historical SD audit stays available for future work.
+These sources are sufficient to freeze the standard Seed3 header mapping, active directions,
+ADC scan order, peripheral ownership and reservations for v1 design. The map has 18 required,
+nine reserved and four spare GPIOs, with no selected pad or DMA-stream conflict. This review
+found the same published errata. Contact 40 is DGND. Contact 21 is analog 3.3 V and contact 38 is
+digital 3.3 V. The page-33 per-DAT trace/via table remains ambiguous and belongs to the later
+SD work in #22. The bare Seed3 schematic/layout remains unavailable. The public carrier files
+verify external connectivity and the module's internal routing provenance remains open.
 
-A later acceptance can freeze the allocation while explicitly deciding the adequate published
-header evidence and keeping physical routing/timing qualification downstream. That is a recorded
-scope/evidence decision, not permission to imply that the unavailable schematic was inspected.
+## Hardware verification and release gates
+
+- [#80](https://github.com/tahoma/t3k-diy-euro/issues/80) verifies an actual received Seed3
+  revision against the frozen header map. It covers orientation, fixed rails and audio channel
+  order, eight ADC inputs, digital GPIO roles, I2C1 and USB on a reviewed bench fixture. Seed3
+  modules are on backorder for a few weeks per the project owner. Schematic, placement and routing
+  work may proceed. Fabrication-package approval in #37 waits for the received-module results
+  and disposition of any mapping deviation.
+- [#81](https://github.com/tahoma/t3k-diy-euro/issues/81) verifies the assembled carrier and the
+  mono/stereo front ends against the #34 connector table. It covers wiring, defaults and
+  power-state behavior, ADC acquisition/ID, encoder and patched-0 V sensing, bypass/FX,
+  display I2C, and the reserved/spare routes. It measures ADC freshness, I2C behavior, bypass
+  edge capture/latency and audio deadlines during concurrent load. #39 consumes this evidence
+  alongside its calibration and fault checks.
+
+A physical finding that contradicts the map triggers a coordinated review of the resource file,
+schematic and firmware before the affected release gate. Numeric internal connector contacts,
+parts, thresholds, display choice and measured acquisition and callback budgets stay with their
+downstream owners.
 
 ## Reproduce and hand off
 
@@ -205,5 +224,4 @@ python3 tools/check_eurorack_resources.py --check
 The checker validates the machine table against pinned aliases/ADC/I2C/UART sources (with SD retained as historical SDK evidence), original
 pedal role/net/order, fixed power/audio contacts, unique pads/indexes and distinct EXTI lines. Its
 negative cases check real allocation mistakes, not on-device timing or electrical behavior.
-#8/#9/#14/#15/#18/#19/#20/#21/#22/#23/#24/#29/#30/#39/#55/#56 consume the proposal with its status
-and limitations visible; no native dependency is removed merely because this document exists.
+#8/#9/#14/#15/#18/#19/#20/#21/#22/#23/#24/#29/#30/#39/#55/#56 consume the frozen map and the applicable verification evidence.

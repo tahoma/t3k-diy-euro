@@ -1,10 +1,9 @@
 # Electrical and logical interfaces
 
 The accepted product inventory is in [requirements](requirements.md). This document separates accepted
-electrical/behavior targets and ADR reservations, verified pedal assignments, and the **proposed #5
-resource allocation** below. `TBD` remains a downstream engineering choice; the proposed map is not
-a firmware/netlist implementation or a claim of physical validation. Only explicitly accepted
-records establish a frozen contract.
+electrical/behavior targets and ADR reservations, verified pedal assignments, and the **frozen v1
+Seed3 resource allocation** below. `TBD` marks downstream choices such as component values,
+connector contact numbers and firmware implementation. Hardware checks remain in #80 and #81.
 
 ## Panel names and parameter order
 
@@ -89,7 +88,7 @@ levels and calibration remain #5/#15/#18 allocations, with #17 owning audio cali
 | `AUDIO_OUT_L`, `AUDIO_OUT_R` | Corresponding jack outputs, instantaneous V; level in Vpp | Separate channels; clean 20 Vpp target, total impedance <=100 ohm into loads >=10 kohm. |
 | `BYPASS_GATE_L`, `BYPASS_GATE_R` | Jack input, V DC; qualified logical LOW/HIGH | HIGH requests BYPASS, LOW requests PROCESS, independent of conditioned GPIO inversion. |
 | `BYPASS_TOGGLE_L`, `BYPASS_TOGGLE_R` | Maintained logical request: BYPASS or PROCESS | Effective only when the corresponding gate jack is unpatched; electrical levels/pins remain unassigned. |
-| `PROCESS_LED_L`, `PROCESS_LED_R` | Logical indication: ON or OFF | ON for the processing route; OFF for dry/bypassed, including fallback/handoff. Drive polarity/current remain open; the proposed GPIOs are D28 left and D27 right. |
+| `PROCESS_LED_L`, `PROCESS_LED_R` | Logical indication: ON or OFF | ON for the processing route; OFF for dry/bypassed, including fallback/handoff. Drive polarity/current remain open; the assigned GPIOs are D28 left and D27 right. |
 
 ## Musical mappings and response
 
@@ -284,7 +283,7 @@ The following mapping is verified in current [`t3k_pedal.h`](../../t3k_pedal.h),
 | MID | 3 | A3 / D18 | 25 | `/MID` | TBD: shared pot/CV pair |
 | TREBLE | 4 | A4 / D19 | 26 | `/TREBLE` | TBD: shared pot/CV pair |
 | GATE | 5 | A5 / D20 | 27 | `/NOISE_GATE` | TBD: shared pot/CV pair |
-| PRESET | None: digital rotary today | None assigned | None assigned | Four rotary nets | Required push encoder plus CV on A6/D21/index6 under ADR 0008; see the proposed map below |
+| PRESET | None: digital rotary today | None assigned | None assigned | Four rotary nets | Required push encoder plus CV on A6/D21/index6 under ADR 0008; see the v1 map below |
 
 | Current function | Logical pins | Physical header positions | Planning consequence |
 | --- | --- | --- | --- |
@@ -299,19 +298,24 @@ paths, PRESET CV and front-end ID: eight ADC channels. Independently sampling si
 plus all seven CVs would already require thirteen channels before ID; that architecture is not selected.
 See [the source audit](pinout-evidence.md) for aliases and source limitations.
 
-## Proposed Seed3 resource allocation
+<a id="proposed-seed3-resource-allocation"></a>
 
-[#5](https://github.com/tahoma/t3k-diy-euro/issues/5)'s checked proposal preserves all six pedal ADC
+## Seed3 resource allocation
+
+The v1 allocation accepted in [#5](https://github.com/tahoma/t3k-diy-euro/issues/5) preserves all six pedal ADC
 pins and their array order, D23 for left bypass, and D28 for left FX/status. It adds PRESET on
 A6/D21/index6, reuses D27 for right FX, and retires the rotary/preset-indicator roles. See
 [ADR 0005](decisions/0005-seed3-resource-allocation.md) for architecture, timing/DMA and population
 limits, and [source evidence](pinout-evidence.md) for the official reference diagram, native carrier
-cross-check and original pedal schematic. Exact bare-module schematic evidence remains unavailable;
-#5 remains open and the proposed allocation is not frozen.
+cross-check and original pedal schematic. Use this header contract for design. The module-native
+schematic remains unavailable. [#80](https://github.com/tahoma/t3k-diy-euro/issues/80) verifies the
+received Seed3 before #37 fabrication-package approval, and
+[#81](https://github.com/tahoma/t3k-diy-euro/issues/81) verifies wiring and timing on the carrier
+before #39 bring-up completion.
 
 [resource-allocation.json](resource-allocation.json) is the machine-readable table below. Run
 `python3 tools/check_eurorack_resources.py --check` from the repository root to check its pinned-source
-consistency and this rendered table. `required` is a proposed v1 role; `reserved` holds a pad for an
+consistency and this rendered table. `required` is an assigned v1 role. `reserved` holds a pad for an
 optional/future feature without asserting a populated circuit. Status here is not GitHub workflow.
 
 <!-- RESOURCE_ALLOCATION_START -->
@@ -536,7 +540,7 @@ input and has no ±15 V external-jack fault guarantee.
 | 3 | `+3V3_EXP` | Nominal digital 3.3 V, 10 mA allocation target. #14 selects/qualifies the source and total current; do not use `3V3A` or assume spare Seed-regulator capacity. |
 
 Reserve USART1 for this protocol and PB7 from competing functions, including alternate I2C use.
-PB6/`D13` is reserved for noise-gate CV presence by the proposed resource map; no TX contact or
+PB6/`D13` is reserved for noise-gate CV presence by the frozen resource map; no TX contact or
 signal is promised. The pinned MIDI helper defaults to TX_RX, so future firmware must explicitly
 use an RX-only adaptation.
 

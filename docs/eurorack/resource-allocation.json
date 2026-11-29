@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "module": "Daisy Seed3 standard 40-pin header",
-  "allocation_status": "proposed",
+  "allocation_status": "frozen_for_v1_design",
   "issue": 5,
   "units": {
     "physical": "1-based header position",
@@ -30,7 +30,7 @@
       "url": "https://github.com/daisyaudio/Seed3-DevKit-Eurorack/tree/b4479f9938ebb5b6cdeb446fa8534d8f54540957/pcb/Seed3-DevKit-Eurorack-Rev3"
     },
     "module_native_schematic_available": false,
-    "hardware_validation": "not performed; datasheet/official pinout/pinned SDK/native carrier cross-check, not measurement or inspection of an owned Seed3",
+    "hardware_validation": "pending on a received Seed3 (#80) and the assembled carrier (#81)",
     "details": "pinout-evidence.md",
     "pedal_reference_commit": "14fe64fd85b2ea644d2a51442739a7dbb7c0a676"
   },
