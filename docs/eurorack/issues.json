@@ -430,7 +430,8 @@
       "area": "hardware",
       "optional": false,
       "blocked_by": [
-        36
+        36,
+        80
       ]
     },
     {
@@ -456,7 +457,8 @@
         23,
         24,
         29,
-        30
+        30,
+        81
       ]
     },
     {
@@ -580,6 +582,31 @@
       "optional": true,
       "blocked_by": [
         40
+      ]
+    },
+    {
+      "key": "seed3-received-pin-verification",
+      "number": 80,
+      "title": "Verify the frozen pin map on a received Seed3",
+      "url": "https://github.com/tahoma/t3k-diy-euro/issues/80",
+      "area": "verification",
+      "optional": false,
+      "blocked_by": [
+        5
+      ]
+    },
+    {
+      "key": "seed3-carrier-pin-verification",
+      "number": 81,
+      "title": "Verify Seed3 resource wiring and timing on the assembled carrier",
+      "url": "https://github.com/tahoma/t3k-diy-euro/issues/81",
+      "area": "verification",
+      "optional": false,
+      "blocked_by": [
+        38,
+        24,
+        29,
+        30
       ]
     }
   ],

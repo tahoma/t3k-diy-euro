@@ -178,10 +178,12 @@
 
 ## Hardware and firmware contracts
 
-- Consult the proposed [resource map](docs/eurorack/interfaces.md#proposed-seed3-resource-allocation)
-  and [ADR 0005](docs/eurorack/decisions/0005-seed3-resource-allocation.md) during #5 review. Keep its
-  proposed status and missing bare-module evidence visible; do not treat the table as implemented
-  firmware or a frozen netlist. Run `python3 tools/check_eurorack_resources.py --self-test --check`
+- Use the frozen v1 [resource map](docs/eurorack/interfaces.md#seed3-resource-allocation) and
+  [ADR 0005](docs/eurorack/decisions/0005-seed3-resource-allocation.md) for schematic and firmware
+  design. Track received-module checks in #80 before fabrication-package approval in #37 and
+  assembled-carrier verification in #81 before bring-up completion in #39. Review any hardware
+  discrepancy against the frozen map before releasing the affected design.
+  Run `python3 tools/check_eurorack_resources.py --self-test --check`
   after changing the machine map, and regenerate its marked table with the checker's `--table` output.
 
 - Use hardware-normalled pot/CV replacement for the six parameter pairs; match their ranges in #15.
