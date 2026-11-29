@@ -41,8 +41,8 @@ acceleration. Browsing alone does not change an authorized load request: pushed 
 while C is browsed; only a subsequent push requesting C supersedes B. Pushing the already active
 candidate cancels any other pending load and confirms/remembers that preset without reloading.
 V1 uses one ordinary push action at most once per physical push, with no added double/long/hold-repeat
-action. The encoder push has no adopted REC or updater role. #20 must select and fit the actual part;
-existing panel artwork still contains a preset-pot placeholder.
+action. The encoder push has no REC or updater role. Active panel sketches draw the push encoder,
+and #20 owns the physical fit check.
 
 The saved manual bookmark changes only from successful manual activation or explicit confirmation
 of the already active preset, never CV selection, browsing, failed loads or superseded requests.
@@ -61,6 +61,119 @@ NAM-plus-full-IR presets, or 228 NAM-only presets. Those historical storage calc
 implemented catalog sizes or guaranteed processing profiles. The accepted 61 positions do not
 promise that every worst-case set of 61 payloads fits, nor that every requested step activates within
 the 16-step/s R&D objective. CV accuracy, library bytes and activation rate require separate qualification.
+
+## Proposed preset-CV qualification budget
+
+For [#7](https://github.com/tahoma/t3k-diy-euro/issues/7), the proposed allocations below are
+starting points for circuit and selector bring-up. [ADR 0008](decisions/0008-61-preset-push-encoder.md)
+sets the 61 fixed addresses. [ADR 0002](decisions/0002-electrical-interface-contract.md) sets the
+nominal 0–5 V range and R&D timing objective. #15 will prototype a buffered 2.2 MΩ nominal
+input for PRESET CV only, with a low-impedance driver for the Seed ADC. The six parameter
+CV inputs retain their nominal 100 kΩ target. Production PRESET impedance depends on
+qualification. Use loaded, jack-referred voltages for accuracy measurements and record
+source compatibility separately.
+
+### Address margin
+
+Centers are 83.333 mV apart. For every center, require the worst-case jack error, calibrated
+readback error, peak noise, quantization, and boundary hysteresis to total less than 41.667 mV.
+The table proposes a starting allocation in input-referred millivolts.
+
+| Contributor                      | Proposed absolute limit | Scope                                                                                                                                   |
+| ---                              |                    ---: | ---                                                                                                                                     |
+| Delivered source error           |                   15 mV | Difference between the requested center and the steady DC voltage measured at the connected jack. Includes source accuracy and loading. |
+| Calibrated static readback error |                    8 mV | Conditioner and ADC offset, gain, nonlinearity, and drift over the qualified operating envelope.                                        |
+| Peak stationary noise            |                    4 mV | Post-filter measurement at the selector input, including expected digital and load activity.                                            |
+| Quantization allowance           |                    1 mV | Maximum input-referred rounding error from ADC representation through the selector's fixed-point conversion.                            |
+| Hysteresis offset                |                    6 mV | Offset on each side of the nominal boundary. The full band is 12 mV.                                                                    |
+| **Total / reserve**              |    **34 mV / 7.667 mV** | Sum of absolute contributions and remaining margin to the nearest nominal boundary.                                                     |
+
+Use the nominal 100 kΩ only for the loading estimate below. Measure the real input impedance
+and the unloaded and loaded source voltages. For source resistance `R_s` and input impedance
+`R_in`, the unloaded voltage drops by the fraction `R_s / (R_s + R_in)` when patched.
+
+| Source resistance | Drop from an unloaded 5.000 V into 100 kΩ | Loaded voltage |
+| ---               |                                      ---: |           ---: |
+| 0 Ω               |                                  0.000 mV |     5.000000 V |
+| 100 Ω             |                                  4.995 mV |     4.995005 V |
+| 1 kΩ              |                                 49.505 mV |     4.950495 V |
+
+The nominal boundary between display presets 60 and 61 is 4.958333 V. A 1 kΩ source set
+to 5.000 V unloaded can therefore address preset 60 at 100 kΩ. At 2.2 MΩ, the nominal
+divider drops 2.272 mV. At the proposed low extreme of 4.990 V for the 5 V center, the
+nominal divider delivers 4.987733 V. This leaves 2.733 mV in the draft source allocation
+before accounting for tolerances and leakage.
+
+### Impedance comparison for the prototype
+
+Limit the magnitude of total settled DC current to **4.0 µA at the populated PRESET jack**
+across the intended powered temperature and supply range. Check the nominal 0–5 V span
+and the endpoint excursions of −15 mV and 5.015 V. With a 1 kΩ source, this bounds source
+loading to 4 mV. Combined with the proposed ±10 mV unloaded-source error, it leaves at
+least 1 mV inside the draft ±15 mV delivered-source allocation.
+
+The two lower impedances show the trade-off that led to the 2.2 MΩ prototype target.
+
+| Nominal resistive path | Current at 5 V, with resistance 1% low | Additional same-direction current allowed under 4.0 µA |
+| ---                    |                                   ---: |                                                   ---: |
+| 1.2 MΩ                 |                                4.21 µA |               Exceeds target by 0.21 µA before leakage |
+| 1.5 MΩ                 |                                3.37 µA |                                                0.63 µA |
+| 2.2 MΩ                 |                                2.30 µA |                                                1.70 µA |
+
+These are divider calculations. Measure the actual net current in both directions with
+protection, sensing and buffer populated. Record supplier maximum leakage over the relevant
+voltage and temperature, including any series-resistor drop at the buffer input in the
+separate 8 mV readback allocation. Use buffered or verified ≥100 MΩ metrology, or account
+for the instrument load. At 5 V, a 100 MΩ probe draws about 0.05 µA. Verify the ±15 V
+protection and power-off/partial-power behavior separately.
+
+Use the measured results to choose the PRESET CV impedance for production. Verify the
+current limit, source and readback budgets, and all 61 selector checks on the prototype.
+
+For the prototype check, connect one characterized 1 kΩ source directly. Verify all 61
+unloaded centers at `i/12 V`, then record loaded jack voltages and calibrated ADC samples
+in both directions. Exercise the proposed ±10 mV unloaded source error. With the source
+set to unloaded 0 V, physically patch it and verify D26 qualifies CV presence and that CV
+takes ownership and selects display preset 1. Confirm 5 V selects display preset 61. Verify
+accepted requests 1–61 on the qualified selector. Measure preset activation timing separately.
+
+### Thresholds, dwell, and endpoints
+
+- Use nominal boundary `B_i = (2i + 1) / 24 V` between logical slots `i` and `i+1`.
+  On initial valid CV acquisition, choose the nearest slot, with an exact midpoint assigned
+  to the upper slot. For a qualified slot `i`, retain that request from `B_(i−1) − 6 mV`
+  through `B_i + 6 mV`, including equality. Omit the lower threshold at slot 0 and the
+  upper threshold at slot 60. Beyond that band, qualify the nearest slot directly. A
+  large step can skip intermediate addresses.
+- Prototype a 4 ms continuous dwell for one candidate. Restart dwell when the candidate
+  changes, and clear it on return to the retained band or loss of qualified CV presence.
+  Start fresh on the next insertion, including patched 0 V. Measure at most 10 ms from a
+  valid settled jack step to an accepted request, as proposed in ADR 0002. The remaining 6 ms
+  allocation covers acquisition, filtering, and sample phase. Storage and processing
+  activation are measured separately under the 62.5 ms sequence test.
+- Prototype unclipped calibrated readback over at least −30 mV to 5.030 V input-referred.
+  This covers the 28 mV pre-hysteresis sum with a small guard. Measure the actual analog
+  limits and calibration residual before setting their acceptance values. Selector output
+  clamps at slots 1 and 61 outside the nominal 0–5 V span. Qualify D26 independently so
+  patched 0 V requests slot 1 and an unplug event follows the accepted manual handoff.
+
+### Arithmetic checks
+
+A host check using exact rational voltages evaluated 60,512 center cases covering every slot,
+every initial or retained state, and all sign combinations of the proposed source, readback,
+noise and quantization limits. All selected the intended address. It also checked 300 exact
+midpoint and hysteresis edge cases, including immediately outside each retained band, and
+366 nominal resistive loading cases for the 2.2 MΩ input across all 61 centers, both
+source-error extremes and 0 Ω, 100 Ω and 1 kΩ source resistances. #15/#24/#28 qualify
+the ADC, timing, insertion detection and source behavior on hardware.
+
+### Qualification handoff
+
+| Owner                                                                                                                                                                     | Evidence                                                                                                                                                                                                                                                                                                                                         |
+| ---                                                                                                                                                                       | ---                                                                                                                                                                                                                                                                                                                                              |
+| [#15](https://github.com/tahoma/t3k-diy-euro/issues/15) / [#24](https://github.com/tahoma/t3k-diy-euro/issues/24)                                                         | Verify the 4.0 µA populated jack-current limit and characterize loaded jack voltage, input impedance, calibrated residual, post-filter noise, effective quantization, rail headroom, and patched 0 V for the buffered PRESET prototype. Compare 0 Ω, 100 Ω, and 1 kΩ source cases. Measure the complete 61-center transfer from the 1 kΩ source. |
+| [#28](https://github.com/tahoma/t3k-diy-euro/issues/28)                                                                                                                   | Verify all 61 accepted requests from the characterized 1 kΩ source. Check up/down boundary sweeps, tie behavior, endpoint clamping, dwell resets, and jumps across multiple slots. Time the accepted request independently of preset activation.                                                                                                 |
+| [#4](https://github.com/tahoma/t3k-diy-euro/issues/4) / [#27](https://github.com/tahoma/t3k-diy-euro/issues/27) / [#39](https://github.com/tahoma/t3k-diy-euro/issues/39) | Measure the complete sequence on qualified hardware, including load/activation latency, output dwell, superseded requests, and the calibration and electrical results of the assembled carrier.                                                                                                                                                  |
 
 ## Historical linear-pot, CV and encoder comparison
 
@@ -185,6 +298,7 @@ Direct `.namb` inputs may have larger padding than the browser emits. The
 | Scenario with full 4,096-tap IR          | Total bank bytes | Bytes remaining in 1.75 MiB |
 | ---                                      |             ---: |                        ---: |
 | 61 × example 7,980-byte NAM              |        1,490,172 |                     344,836 |
+| 61 × 8,192-byte candidate canonical NAM  |        1,503,104 |                     331,904 |
 | 61 × 73,104-byte browser-envelope NAM    |        5,462,736 |                  -3,627,728 |
 | 75 × example 7,980-byte NAM (historical) |        1,832,164 |                       2,844 |
 | 75 × 8,016-byte NAM                      |        1,834,864 |                         144 |
@@ -194,7 +308,9 @@ Direct `.namb` inputs may have larger padding than the browser emits. The
 
 8,016 bytes is the largest four-byte-aligned per-model cap that would guarantee 75 full-IR examples
 in the inherited bank. A hypothetical 8 KiB canonical container cap would support 74, while a
-64-slot target leaves about 252 KiB. **No new container cap is accepted by these calculations.**
+64-slot target leaves about 252 KiB. The existing 61-position design leaves 331,904 bytes
+with 8 KiB models and full IRs, before any additional partition or staging requirements.
+The 8 KiB cap remains a candidate for evaluation.
 #7/#25/#26/#32 must agree explicit model/IR/bank byte limits and canonicalization/rejection behavior
 before promising a fixed fully populated count. Validate total bank bytes as well as individual blobs.
 The accepted product count is 61 logical positions. The historical 64/75 comparisons do not change
@@ -220,13 +336,13 @@ The existing V2 builder accepts variable entry counts and the DFU writer operate
 The current firmware holds only its active processing chain; a 61-position catalog does not allocate
 61 NAM engines, and the browser also previews only the selected preset.
 
-| Owner     | Required work                                                                                                                                                                                                                                                                                  |
-| ---       | ---                                                                                                                                                                                                                                                                                            |
-| #7 / #25  | Enforce the accepted 61 stable positions (indices 0–60/display 1–61), payload/region limits, valid profiles and capability negotiation. Reject out-of-range indices instead of silently loading slot zero; preserve holes without rescaling CV.                                                |
-| #28 / #30 | Replace four-position selection/LED assumptions with the accepted push encoder and semitone-spaced CV map; qualify required D26 presence including patched 0 V, and display requested versus active identity. Resolve the remaining manual/push/startup/return behavior before implementation. |
-| #31       | Replace the firmware's 16-row directory truncation with validated complete reporting and device capabilities. Bound work and errors rather than dropping the safety cap without replacement.                                                                                                   |
-| #32       | Keep the four-slot pedal UI; add a module picker, variant/catalog-aware versioned persistence and migration. Validate directory version/count/indices/completeness instead of truncating to four.                                                                                              |
-| #26 / #32 | Apply the same limits in Python/browser packing; bound/cancel/cache asset preparation and show progress for larger banks.                                                                                                                                                                      |
+| Owner     | Required work                                                                                                                                                                                                                                                                                          |
+| ---       | ---                                                                                                                                                                                                                                                                                                    |
+| #7 / #25  | Enforce the accepted 61 stable positions (indices 0–60/display 1–61), payload/region limits, valid profiles and capability negotiation. Reject out-of-range indices instead of silently loading slot zero; preserve holes without rescaling CV.                                                        |
+| #28 / #30 | Replace four-position selection/LED assumptions with the accepted push encoder and semitone-spaced CV map; qualify required D26 presence including patched 0 V, and display requested versus active identity. Implement the accepted manual behavior in ADR 0008 and verify the numerical CV contract. |
+| #31       | Replace the firmware's 16-row directory truncation with validated complete reporting and device capabilities. Bound work and errors rather than dropping the safety cap without replacement.                                                                                                           |
+| #32       | Keep the four-slot pedal UI; add a module picker, variant/catalog-aware versioned persistence and migration. Validate directory version/count/indices/completeness instead of truncating to four.                                                                                                      |
+| #26 / #32 | Apply the same limits in Python/browser packing; bound/cancel/cache asset preparation and show progress for larger banks.                                                                                                                                                                              |
 
 `NUM_PRESETS = 4` controls creation, restore and sync, but the illustrated pedal selector separately
 hardcodes four angles. Changing the constant alone is insufficient and would break legacy pedal

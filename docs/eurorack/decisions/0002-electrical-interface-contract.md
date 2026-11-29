@@ -161,6 +161,11 @@ an audible PROCESS transition merely by changing a status bit.
 | Parameter/preset CV outside its musical span | Saturate to the nearest valid endpoint; do not wrap, become non-finite, or switch source ownership                                  |
 | Unpowered/partially powered interfaces       | No damage or unintended operation/back-powering; document pin/rail injection, leakage and rail rise against actual component limits |
 
+The 100 kΩ row records the original baseline. [#7](https://github.com/tahoma/t3k-diy-euro/issues/7)
+and [#15](https://github.com/tahoma/t3k-diy-euro/issues/15) specify a PRESET-only prototype with
+a buffered 2.2 MΩ nominal input and a 4.0 µA settled jack-current limit across powered operating
+conditions. Prototype measurements inform the production impedance.
+
 Normal audio remains within the accepted clean 20 Vpp target. The +/-15 V envelope is survivability,
 not linear audio operation or a wider parameter range. #15/#17/#18 must demonstrate protection,
 recovery and device pin limits; software saturation is not electrical protection. Include insertion
