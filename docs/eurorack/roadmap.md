@@ -1,6 +1,6 @@
 # Eurorack roadmap
 
-The [roadmap issue](https://github.com/tahoma/t3k-diy-euro/issues/1) tracks **44 bounded work items** for the shared-control stereo module. Each is a native sub-issue of that roadmap; prerequisites are stored as native GitHub **blocked by / blocking** relationships and mirrored below. Native issue status and state are authoritative for progress. Every new issue must also be added to the roadmap issue's description and this index; native relationships do not replace the description entry. Keep this index and the native links consistent when dependencies change.
+The [roadmap issue](https://github.com/tahoma/t3k-diy-euro/issues/1) tracks **48 bounded work items** for the shared-control stereo module. Each is a native sub-issue of that roadmap; prerequisites are stored as native GitHub **blocked by / blocking** relationships and mirrored below. Native issue status and state are authoritative for progress. Every new issue must also be added to the roadmap issue's description and this index; native relationships do not replace the description entry. Keep this index and the native links consistent when dependencies change.
 
 Read [requirements](requirements.md), [architecture](architecture.md), [interfaces](interfaces.md), [hardware compatibility](hardware-compatibility.md), [development procedures](../development.md), and [AGENTS.md](../../AGENTS.md) before starting related work. The original pedal remains the implemented baseline; planning does not claim the Eurorack hardware exists.
 
@@ -94,8 +94,15 @@ The old SD pinout audit remains reference evidence, not v1 wiring or a passing p
 [ADR 0008](decisions/0008-61-preset-push-encoder.md), under [#7](https://github.com/tahoma/t3k-diy-euro/issues/7),
 selects 61 stable logical slots 0–60/display numbers 1–61 and a required push encoder. PRESET CV
 uses one semitone per slot over 0–5 V: center `V=(display_index-1)/12`. No CV performance-bank
-indirection or renumbering of holes is introduced. Push gestures, unpatched startup/persistence and
-CV-unplug manual return remain #7/#28 decisions; payload bounds and hardware qualification remain open.
+indirection or renumbering of holes is introduced. Manual turn browses/short push loads; unpatched
+startup restores the last successful manual selection (default 1 only without a valid saved identity).
+CV removal keeps the committed active preset; while patched, ignore turns/pushes with no queued
+manual actions. Unplug seeds browsing from active; without active, remain dry with manual/1 candidate
+and wait for a fresh push. Browse one slot/detent, clamp/no acceleration; same-active push confirms/
+remembers without reload. Ordinary pushes act at most once, with no extra long/double/hold-repeat.
+#69 selects persistence storage/hardware before #34 freeze, and #70 implements it before #28 completion.
+#71/#72 investigate cancel/acceleration only after v1 #40. Remaining #7 work is payload/format and
+numerical tolerance/qualification policy, rather than unsettled manual UX.
 
 [#5](https://github.com/tahoma/t3k-diy-euro/issues/5) promotes encoder D3/D4/D5 and PRESET presence D26
 to required. PRESET CV keeps A6/D21/index6; ID keeps A7/D22/index7. There are still eight active ADC
@@ -109,6 +116,19 @@ SPI3 MISO/SCLK/MOSI/software-CS selects no peripheral/device/driver or power. Lo
 4-signal/2-ground/no-power DNP header remain optional if they fit. #20/#34 assign the full connector;
 #39 verifies the carrier. No bus CV/Gate, Select Bus, GPIO expander or SD provision is adopted.
 
+
+## Manual-preset persistence and later encoder studies
+
+[#69](https://github.com/tahoma/t3k-diy-euro/issues/69) selects persistent-settings storage and its
+hardware/update/erase ownership; it follows #7 and blocks schematic integration #34 before freeze.
+[#70](https://github.com/tahoma/t3k-diy-euro/issues/70) implements the selected service after #69/#25/#27
+and blocks #28. The inherited QSPI application has no safe settings service to reuse unchanged;
+no memory chip, flash region, extra pins or power allowance is selected by these issues.
+
+[#71](https://github.com/tahoma/t3k-diy-euro/issues/71) evaluates long-press cancel and
+[#72](https://github.com/tahoma/t3k-diy-euro/issues/72) compares acceleration models. Both are optional
+post-v1 studies blocked by #40, with no outgoing v1 gate; v1 retains its ordinary-push-only,
+one-slot-per-detent, clamped/no-acceleration contract.
 
 ## MIDI hardware decision before freeze
 
@@ -129,6 +149,7 @@ The optional control/receiver requirements decision [#56](https://github.com/tah
 | [#5](https://github.com/tahoma/t3k-diy-euro/issues/5) | [In progress](https://github.com/tahoma/t3k-diy-euro/issues/5) | Allocate Seed3 pins, ADC channels and interface resources | [#2](https://github.com/tahoma/t3k-diy-euro/issues/2), [#52](https://github.com/tahoma/t3k-diy-euro/issues/52) |
 | [#6](https://github.com/tahoma/t3k-diy-euro/issues/6) | [Done](https://github.com/tahoma/t3k-diy-euro/issues/6) | Define the Eurorack electrical and control interface contract | [#2](https://github.com/tahoma/t3k-diy-euro/issues/2) |
 | [#7](https://github.com/tahoma/t3k-diy-euro/issues/7) | [In progress](https://github.com/tahoma/t3k-diy-euro/issues/7) | Specify the expanded preset catalog and compatibility contract | [#4](https://github.com/tahoma/t3k-diy-euro/issues/4), [#6](https://github.com/tahoma/t3k-diy-euro/issues/6) |
+| [#69](https://github.com/tahoma/t3k-diy-euro/issues/69) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/69) | Choose persistent-settings storage and its hardware requirements | [#7](https://github.com/tahoma/t3k-diy-euro/issues/7) |
 | [#8](https://github.com/tahoma/t3k-diy-euro/issues/8) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/8) | Choose the preset indicator UX and display architecture | [#7](https://github.com/tahoma/t3k-diy-euro/issues/7), [#5](https://github.com/tahoma/t3k-diy-euro/issues/5) |
 | [#9](https://github.com/tahoma/t3k-diy-euro/issues/9) | [Done](https://github.com/tahoma/t3k-diy-euro/issues/9) | Decide whether and how to include optional front-panel microSD | [#7](https://github.com/tahoma/t3k-diy-euro/issues/7), [#5](https://github.com/tahoma/t3k-diy-euro/issues/5) |
 
@@ -170,7 +191,8 @@ component choices remain open, and #20 validates final panel/board mechanics.
 | [#25](https://github.com/tahoma/t3k-diy-euro/issues/25) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/25) | Validate preset-bank bounds and compatibility before dereferencing data | [#7](https://github.com/tahoma/t3k-diy-euro/issues/7) |
 | [#26](https://github.com/tahoma/t3k-diy-euro/issues/26) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/26) | Extend CLI preset generation and validation to the approved catalog format | [#7](https://github.com/tahoma/t3k-diy-euro/issues/7), [#11](https://github.com/tahoma/t3k-diy-euro/issues/11) |
 | [#27](https://github.com/tahoma/t3k-diy-euro/issues/27) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/27) | Make preset loading a bounded transaction with explicit audio ownership | [#25](https://github.com/tahoma/t3k-diy-euro/issues/25), [#23](https://github.com/tahoma/t3k-diy-euro/issues/23) |
-| [#28](https://github.com/tahoma/t3k-diy-euro/issues/28) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/28) | Select 61 presets from the push encoder and semitone CV input | [#24](https://github.com/tahoma/t3k-diy-euro/issues/24), [#27](https://github.com/tahoma/t3k-diy-euro/issues/27) |
+| [#28](https://github.com/tahoma/t3k-diy-euro/issues/28) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/28) | Select 61 presets from the push encoder and semitone CV input | [#24](https://github.com/tahoma/t3k-diy-euro/issues/24), [#27](https://github.com/tahoma/t3k-diy-euro/issues/27), [#70](https://github.com/tahoma/t3k-diy-euro/issues/70) |
+| [#70](https://github.com/tahoma/t3k-diy-euro/issues/70) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/70) | Implement safe persistence and restoration of manual preset selection | [#69](https://github.com/tahoma/t3k-diy-euro/issues/69), [#25](https://github.com/tahoma/t3k-diy-euro/issues/25), [#27](https://github.com/tahoma/t3k-diy-euro/issues/27) |
 | [#29](https://github.com/tahoma/t3k-diy-euro/issues/29) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/29) | Implement paired bypass switches, override inputs and state indicators | [#18](https://github.com/tahoma/t3k-diy-euro/issues/18), [#23](https://github.com/tahoma/t3k-diy-euro/issues/23) |
 | [#30](https://github.com/tahoma/t3k-diy-euro/issues/30) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/30) | Drive the selected preset indicator without disturbing audio | [#19](https://github.com/tahoma/t3k-diy-euro/issues/19), [#28](https://github.com/tahoma/t3k-diy-euro/issues/28) |
 | [#31](https://github.com/tahoma/t3k-diy-euro/issues/31) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/31) | Report complete preset catalogs and device capabilities over USB serial | [#7](https://github.com/tahoma/t3k-diy-euro/issues/7), [#27](https://github.com/tahoma/t3k-diy-euro/issues/27) |
@@ -180,7 +202,7 @@ component choices remain open, and #20 validates final panel/board mechanics.
 
 | Issue | Status | Outcome | Blocked by |
 | --- | --- | --- | --- |
-| [#34](https://github.com/tahoma/t3k-diy-euro/issues/34) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/34) | Integrate the Eurorack circuit blocks and review the full schematic | [#16](https://github.com/tahoma/t3k-diy-euro/issues/16), [#17](https://github.com/tahoma/t3k-diy-euro/issues/17), [#18](https://github.com/tahoma/t3k-diy-euro/issues/18), [#19](https://github.com/tahoma/t3k-diy-euro/issues/19), [#21](https://github.com/tahoma/t3k-diy-euro/issues/21), [#20](https://github.com/tahoma/t3k-diy-euro/issues/20), [#55](https://github.com/tahoma/t3k-diy-euro/issues/55) |
+| [#34](https://github.com/tahoma/t3k-diy-euro/issues/34) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/34) | Integrate the Eurorack circuit blocks and review the full schematic | [#16](https://github.com/tahoma/t3k-diy-euro/issues/16), [#17](https://github.com/tahoma/t3k-diy-euro/issues/17), [#18](https://github.com/tahoma/t3k-diy-euro/issues/18), [#19](https://github.com/tahoma/t3k-diy-euro/issues/19), [#21](https://github.com/tahoma/t3k-diy-euro/issues/21), [#20](https://github.com/tahoma/t3k-diy-euro/issues/20), [#55](https://github.com/tahoma/t3k-diy-euro/issues/55), [#69](https://github.com/tahoma/t3k-diy-euro/issues/69) |
 | [#35](https://github.com/tahoma/t3k-diy-euro/issues/35) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/35) | Review PCB placement against panel, electrical and service constraints | [#34](https://github.com/tahoma/t3k-diy-euro/issues/34), [#20](https://github.com/tahoma/t3k-diy-euro/issues/20) |
 | [#36](https://github.com/tahoma/t3k-diy-euro/issues/36) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/36) | Route and electrically verify the Eurorack PCB | [#35](https://github.com/tahoma/t3k-diy-euro/issues/35) |
 | [#37](https://github.com/tahoma/t3k-diy-euro/issues/37) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/37) | Prepare and review the Eurorack fabrication and assembly package | [#36](https://github.com/tahoma/t3k-diy-euro/issues/36) |
@@ -197,6 +219,8 @@ pot/CV, preset and bypass contracts until a separately accepted change says othe
 | Issue | Status | Outcome | Blocked by |
 | --- | --- | --- | --- |
 | [#47](https://github.com/tahoma/t3k-diy-euro/issues/47) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/47) | Investigate audio-rate CV modulation of continuous parameters | [#40](https://github.com/tahoma/t3k-diy-euro/issues/40) |
+| [#71](https://github.com/tahoma/t3k-diy-euro/issues/71) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/71) | Explore long-press cancel for manual preset browsing after v1 | [#40](https://github.com/tahoma/t3k-diy-euro/issues/40) |
+| [#72](https://github.com/tahoma/t3k-diy-euro/issues/72) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/72) | Compare encoder acceleration models after v1 | [#40](https://github.com/tahoma/t3k-diy-euro/issues/40) |
 | [#56](https://github.com/tahoma/t3k-diy-euro/issues/56) (optional) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/56) | Define the optional UART MIDI expansion control contract after v1; bound UX/protocol/receiver requirements before any later implementation | [#40](https://github.com/tahoma/t3k-diy-euro/issues/40), [#55](https://github.com/tahoma/t3k-diy-euro/issues/55) |
 | [#22](https://github.com/tahoma/t3k-diy-euro/issues/22) (optional) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/22) | Implement the selected optional front-panel microSD hardware | [#9](https://github.com/tahoma/t3k-diy-euro/issues/9), [#14](https://github.com/tahoma/t3k-diy-euro/issues/14), [#40](https://github.com/tahoma/t3k-diy-euro/issues/40) |
 | [#33](https://github.com/tahoma/t3k-diy-euro/issues/33) (optional) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/33) | Load preset catalogs from the optional front-panel SD interface | [#22](https://github.com/tahoma/t3k-diy-euro/issues/22), [#27](https://github.com/tahoma/t3k-diy-euro/issues/27), [#31](https://github.com/tahoma/t3k-diy-euro/issues/31) |

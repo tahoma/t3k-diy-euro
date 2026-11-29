@@ -515,21 +515,93 @@
         "boundary_filtering": "pending_issues_24_28"
       },
       "source_priority": "patched_cv_over_encoder",
-      "open_ux": [
-        "push_gesture",
-        "startup",
-        "manual_return_after_cv_unplug",
-        "browse_confirm"
-      ],
+      "open_ux": [],
       "recovery_binding": "not_adopted",
       "part_selected": false,
       "firmware_enabled": false,
       "cv_presence_qualified": false,
       "pending_issues": [
-        7,
         20,
         24,
         28
+      ],
+      "manual_behavior": {
+        "scope": "manual_ownership_only",
+        "turn": "browse_candidate_only",
+        "short_push": "request_browsed_candidate",
+        "same_active_push": {
+          "action": "manual_confirmation",
+          "reload": false,
+          "cancel_different_pending_request": true,
+          "update_remembered_manual_identity": true,
+          "persistence_eligible": true
+        },
+        "button_gestures": {
+          "max_actions_per_physical_push": 1,
+          "long_push_extra_action": "none",
+          "double_push_extra_action": "none",
+          "hold_repeat": false
+        },
+        "scroll": {
+          "clockwise": "increment_one_per_detent",
+          "counterclockwise": "decrement_one_per_detent",
+          "stable_id_min": 0,
+          "stable_id_max": 60,
+          "wrap": false,
+          "acceleration": false
+        }
+      },
+      "startup": {
+        "cv_patched": "follow_live_stable_cv",
+        "cv_unpatched": "restore_last_successful_manual_identity",
+        "without_valid_saved_identity": {
+          "display_slot": 1,
+          "stable_id": 0
+        },
+        "preset_load_failure": "existing_dry_or_last_working_contract"
+      },
+      "cv_unplug": {
+        "with_active_preset": "retain_committed_active_preset_without_new_load",
+        "unpublished_cv_requests": "invalidate_on_unplug",
+        "active_candidate_seed": "committed_active_identity",
+        "discard_old_browse_candidate": true,
+        "without_active_preset": {
+          "audio": "remain_dry",
+          "candidate": "remembered_manual_identity_or_stable_id0",
+          "load": "fresh_manual_push_required"
+        }
+      },
+      "persistence": {
+        "required_for_manual_startup": true,
+        "update_only_after": "successful_manual_activation_or_same_active_confirmation",
+        "excluded_events": [
+          "cv_activation",
+          "encoder_turn",
+          "manual_request_before_success",
+          "failed_request",
+          "superseded_request",
+          "cv_unplug_retention"
+        ],
+        "backend": "unselected",
+        "storage_location": "unselected",
+        "storage_area_reserved": false,
+        "new_hardware_reserved": false,
+        "write_coalescing_and_wear_policy": "unselected",
+        "power_loss_window": "unselected",
+        "saved_identity_validation_and_catalog_replacement_policy": "unselected"
+      },
+      "encoder_while_cv_patched": {
+        "turn": "ignore",
+        "push": "ignore",
+        "display": "cv_selection",
+        "queue_gestures": false,
+        "update_hidden_manual_candidate": false
+      },
+      "open_implementation": [
+        "encoder_part_and_edge_capture_qualification",
+        "cv_boundary_filtering_and_error_budget",
+        "persistence_backend_and_durability_policy",
+        "catalog_replacement_and_saved_identity_validation"
       ]
     }
   },
@@ -596,7 +668,7 @@
       "exti": null,
       "pedal_function": "ROTARY_3",
       "pedal_net": "/ROTARY2",
-      "notes": "Required push-quadrature PRESET encoder input under issue #7; no part or firmware implementation is selected. Push gesture, startup, manual return after CV unplug and browse/confirm remain open in #7/#28; no REC/recovery binding is adopted. Six parameter pot/CV ADC paths remain hardware-normalled; A6/D21/index6 is PRESET CV-only, with required patched-zero-safe D26 presence detection still to qualify in #24/#28."
+      "notes": "Required push-quadrature PRESET encoder input under issue #7; no part or firmware implementation is selected. During manual ownership, turn one slot per detent (clockwise up), clamp IDs 0-60 without acceleration, and short push requests the browsed candidate. Confirming the committed active identity cancels a different pending request, updates remembered manual identity and is persistence-eligible without reload. One ordinary action at most per physical push; no extra long/double/hold-repeat actions or REC/recovery binding in v1. Unpatched startup restores the last successful manual identity, or logical slot 0 / display 1 without a valid saved identity. CV unplug retains a committed active preset without reload, invalidates unpublished CV requests and seeds browse from the active identity, discarding old browse state. Without an active preset, remain dry and seed browse from remembered manual identity or ID0; require a fresh push to load. While PRESET CV is patched, ignore turns/pushes and show CV selection, with no gesture queue or hidden manual edits. Persistence backend/write/durability policy remains unselected. Six parameter pot/CV paths, retained A6/D21/index6 PRESET CV and unqualified required D26 presence remain unchanged."
     },
     {
       "logical": "D4",
@@ -612,7 +684,7 @@
       "exti": null,
       "pedal_function": "ROTARY_4",
       "pedal_net": "/ROTARY1",
-      "notes": "Required push-quadrature PRESET encoder input under issue #7; no part or firmware implementation is selected. Push gesture, startup, manual return after CV unplug and browse/confirm remain open in #7/#28; no REC/recovery binding is adopted. Six parameter pot/CV ADC paths remain hardware-normalled; A6/D21/index6 is PRESET CV-only, with required patched-zero-safe D26 presence detection still to qualify in #24/#28."
+      "notes": "Required push-quadrature PRESET encoder input under issue #7; no part or firmware implementation is selected. During manual ownership, turn one slot per detent (clockwise up), clamp IDs 0-60 without acceleration, and short push requests the browsed candidate. Confirming the committed active identity cancels a different pending request, updates remembered manual identity and is persistence-eligible without reload. One ordinary action at most per physical push; no extra long/double/hold-repeat actions or REC/recovery binding in v1. Unpatched startup restores the last successful manual identity, or logical slot 0 / display 1 without a valid saved identity. CV unplug retains a committed active preset without reload, invalidates unpublished CV requests and seeds browse from the active identity, discarding old browse state. Without an active preset, remain dry and seed browse from remembered manual identity or ID0; require a fresh push to load. While PRESET CV is patched, ignore turns/pushes and show CV selection, with no gesture queue or hidden manual edits. Persistence backend/write/durability policy remains unselected. Six parameter pot/CV paths, retained A6/D21/index6 PRESET CV and unqualified required D26 presence remain unchanged."
     },
     {
       "logical": "D5",
@@ -628,7 +700,7 @@
       "exti": null,
       "pedal_function": null,
       "pedal_net": null,
-      "notes": "Required push-quadrature PRESET encoder input under issue #7; no part or firmware implementation is selected. Push gesture, startup, manual return after CV unplug and browse/confirm remain open in #7/#28; no REC/recovery binding is adopted. Six parameter pot/CV ADC paths remain hardware-normalled; A6/D21/index6 is PRESET CV-only, with required patched-zero-safe D26 presence detection still to qualify in #24/#28."
+      "notes": "Required push-quadrature PRESET encoder input under issue #7; no part or firmware implementation is selected. During manual ownership, turn one slot per detent (clockwise up), clamp IDs 0-60 without acceleration, and short push requests the browsed candidate. Confirming the committed active identity cancels a different pending request, updates remembered manual identity and is persistence-eligible without reload. One ordinary action at most per physical push; no extra long/double/hold-repeat actions or REC/recovery binding in v1. Unpatched startup restores the last successful manual identity, or logical slot 0 / display 1 without a valid saved identity. CV unplug retains a committed active preset without reload, invalidates unpublished CV requests and seeds browse from the active identity, discarding old browse state. Without an active preset, remain dry and seed browse from remembered manual identity or ID0; require a fresh push to load. While PRESET CV is patched, ignore turns/pushes and show CV selection, with no gesture queue or hidden manual edits. Persistence backend/write/durability policy remains unselected. Six parameter pot/CV paths, retained A6/D21/index6 PRESET CV and unqualified required D26 presence remain unchanged."
     },
     {
       "logical": "D6",
@@ -884,7 +956,7 @@
       "exti": null,
       "pedal_function": null,
       "pedal_net": null,
-      "notes": "Required PRESET CV-only ADC on retained A6/D21 at scan index 6; PRESET manual selection uses the push encoder, not a potentiometer. Fixed 61-slot 0 to +5 V mapping has one slot per semitone: nominal center V = (display slot - 1)/12 = stable ID/12; 0 V selects display slot 1/ID0 and 5 V slot61/ID60. Out-of-range CV clamps at the nearest endpoint; population does not rescale the mapping. Filtering/boundaries and source transitions remain #24/#28. Raw rack voltage needs the protected #15 interface. D26 must distinguish patched 0 V from unplugged; detection remains unqualified."
+      "notes": "Required PRESET CV-only ADC on retained A6/D21 at scan index 6; PRESET manual selection uses the push encoder, not a potentiometer. Fixed 61-slot 0 to +5 V mapping has one slot per semitone: nominal center V = (display slot - 1)/12 = stable ID/12; 0 V selects display logical slot 0 / display 1/ID0 and 5 V slot61/ID60. Out-of-range CV clamps at the nearest endpoint; population does not rescale the mapping. Filtering/boundaries and source transitions remain #24/#28. Raw rack voltage needs the protected #15 interface. D26 must distinguish patched 0 V from unplugged; detection remains unqualified."
     },
     {
       "logical": "D22",
@@ -964,7 +1036,7 @@
       "exti": null,
       "pedal_function": "LED_PRESET_3",
       "pedal_net": "/LED3",
-      "notes": "Required Seed GPIO plus inter-PCB contact and route for PRESET CV source ownership with the push encoder. A patched 0 V selects logical slot 0 / display 1 and must be distinguished from unplugged; detector circuitry and sensing remain unqualified under #20/#24/#28/#34. Internal active-high 3.3 V with core default-low bias. LOW on an unequipped frontend means unknown, not unpatched. The mono_v1/stereo_v1 profiles require this capability before they can be qualified; their identity code alone does not prove detection. Manual return/startup/push gestures remain open in #7/#28; future MIDI may reuse this flag after #56 qualification."
+      "notes": "Required Seed GPIO plus inter-PCB contact and route for PRESET CV source ownership with the push encoder. A patched 0 V selects logical slot 0 / display 1 and must be distinguished from unplugged; detector circuitry and sensing remain unqualified under #20/#24/#28/#34. Internal active-high 3.3 V with core default-low bias. LOW on an unequipped frontend means unknown, not unpatched. The mono_v1/stereo_v1 profiles require this capability before qualification; identity alone does not prove detection. CV unplug invalidates unpublished CV requests and retains/uses a committed active identity as the browse seed; with no active preset remain dry, seed remembered manual identity or ID0, and await a fresh push. While CV is patched, ignore turns/pushes without queued gestures or hidden manual edits. Future MIDI may reuse this flag after #56 qualification."
     },
     {
       "logical": "D27",

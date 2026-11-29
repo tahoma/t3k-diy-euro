@@ -1,6 +1,6 @@
 # Adopt 61 preset slots with a push encoder and semitone CV addressing
 
-- Status: Accepted hardware, catalog size and CV addressing; remaining selector gestures/state policy open
+- Status: Accepted v1 selector hardware, catalog/CV map and manual behavior; engineering implementation and qualification pending
 - Owning issue: [#7](https://github.com/tahoma/t3k-diy-euro/issues/7)
 - Resource allocation: [#5](https://github.com/tahoma/t3k-diy-euro/issues/5)
 - Date: 2026-11-28
@@ -17,8 +17,11 @@ levels. Extending the same mapping to 64 levels would put the final center at 5.
 accepted nominal range and the reach of a source limited to 5 V.
 
 The user accepted **61 supported logical preset slots, a rotary encoder with a push switch, and
-one preset per semitone over 0–5 V**. This chooses the selector hardware and address map without
-choosing the push gesture or the encoder's unpatched startup/persistence policy.
+one preset per semitone over 0–5 V**. Manual selection turns to browse and uses a short push to
+request loading. Unpatched startup restores the last successful manual selection, including same-active confirmation, defaulting
+to preset 1 only when no valid saved selection identity exists. Removing CV keeps the committed
+active preset. The complete v1 manual/source behavior is specified below; persistence, debounce,
+indication and electrical/timing implementation still require engineering work.
 
 ## Accepted catalog and CV map
 
@@ -90,27 +93,86 @@ four generic internal exposures `EXP_GPIO_D1/D2/D6/D25` and nearby DGND remain r
 GPIOs remain functionally spare with the same preferred SPI3 roles. No SPI peripheral, target,
 add-on power, expander, bus CV/gate, Select Bus or SD feature is adopted.
 
-## Preserved behavior and open UX
+## Accepted manual browsing and confirmation
 
-While PRESET CV is patched, it owns preset requests; encoder activity must not override that
-ownership. At startup with qualified CV present, follow its live stable address. Retain coherent
-shared preset publication, initial dry fallback, the last working preset on later failure, distinct
-requested/active/error indication and latest-stable-request wins from ADR 0001. Per-channel bypass
-commands and the parameter-independent dry path also remain unchanged.
+When manual selection owns the selector, **turning browses a candidate; a short push requests its
+load**. Clockwise advances one slot per detent, counterclockwise decreases one slot per detent,
+and browsing clamps at display presets **1 and 61**. V1 has **no wrap or acceleration**. Browsing
+alone does not request a new audible preset or change the saved manual selection. Keep the browse
+candidate, authorized load request and committed active preset distinct; a requested or displayed
+candidate is not active until successful coherent publication. Existing last-working and latest-request
+rules apply to confirmed requests.
 
-Choosing a push encoder does **not** choose turn-to-browse/press-to-load or a recovery gesture.
-#7 still must decide:
+A push on the **already-active preset confirms it as the manual selection without reloading**.
+It cancels any different authorized load that is still pending, under the existing return-to-active
+contract. Preserve/resume the committed preset rather than publishing the canceled request; if
+exclusive preparation disturbed readiness, apply the existing bounded recovery contract rather
+than interpreting the confirmation as a redundant new load.
 
-- Whether turning loads immediately or browses a candidate, and what short/long push actions do.
-- Whether turning/pushing while CV owns the selector changes a pending manual value or only its
-  display, without stealing CV ownership.
-- The manual startup slot/state when CV is unpatched and whether/how manual state persists.
-- The manual return policy after PRESET CV removal, including pending/active selection and any
-  confirmation behavior. The removed pot's “current position” cannot define this policy.
-- Any acceleration, wrap/end-stop behavior and requested-versus-active indication needed for
-  scrolling 61 slots.
+V1 supports **ordinary push confirmation only, at most once per physical push**. Do not add a
+double-click action, long-press action or hold repeat. Recognition/debounce timing remains an
+implementation decision, without adding further gestures. Long-press cancellation
+[#71](https://github.com/tahoma/t3k-diy-euro/issues/71) and encoder acceleration
+[#72](https://github.com/tahoma/t3k-diy-euro/issues/72) are optional post-v1 investigations, each
+blocked by [#40](https://github.com/tahoma/t3k-diy-euro/issues/40), with no outgoing v1 release gate.
+Neither is an enabled v1 feature.
 
-The encoder push is required hardware; its use for REC/DFU is not adopted. Dedicated front REC,
+The saved manual identity records **only successful manual confirmations**: either a manual load
+that has been coherently published or confirmation of the already-active preset without a reload.
+CV selections, browsing turns, uncompleted load requests, failed loads and superseded requests
+must not replace it. This includes confirming a preset that became active through CV: a subsequent
+valid manual confirmation can remember it, while CV ownership/removal alone cannot.
+
+Choosing that stored identity is accepted; storage backend, write scheduling/endurance, integrity
+handling and the guaranteed save window around power loss remain implementation/qualification
+work. [#69](https://github.com/tahoma/t3k-diy-euro/issues/69) selects the persistence design before
+[#34](https://github.com/tahoma/t3k-diy-euro/issues/34)'s PCB freeze; implementation
+[#70](https://github.com/tahoma/t3k-diy-euro/issues/70) blocks the selector implementation in
+[#28](https://github.com/tahoma/t3k-diy-euro/issues/28). This record does not promise that an
+uncompleted save survives an immediate power interruption.
+
+## Accepted CV ownership, startup and removal
+
+While PRESET CV is patched, **ignore both encoder turns and pushes**. The display continues to
+show CV-requested/active/error state under the existing indication contract; do not queue encoder
+gestures or update a hidden browse candidate for later replay. A push ignored under CV ownership
+must not become a deferred confirmation after unplugging.
+
+At startup with qualified PRESET CV present, follow its live stable address. At startup with CV
+unpatched, **request the last successful manual selection, including same-active confirmation**. If no valid saved selection
+identity exists, request **logical slot 0/display preset 1**. Identity validity is separate from
+payload availability: if a valid remembered slot now contains missing, invalid or incompatible
+assets, request that same slot, report its failure and use the accepted initial dry fallback. Do
+not silently substitute preset 1 or a neighboring populated slot.
+
+On CV removal, cancel/invalidate unpublished CV loads so a completion after removal cannot change
+the sound. Resolve the manual state as follows:
+
+| State at removal | Audio and pending work | Manual browse candidate |
+| --- | --- | --- |
+| A committed active preset exists | Keep/resume that preset; do not load a remembered or pending CV slot. No new load is needed when the committed preset remains ready. | Start from the committed active slot; discard the old pre-CV candidate. |
+| No preset has ever become active | Remain dry; cancel pending CV work and wait for a **fresh manual push** before requesting a load. | Seed from the valid remembered manual identity, or logical 0/display 1 if none exists. |
+
+Any recovery after exclusive preparation follows the existing bounded dry/last-working contract.
+CV removal and candidate seeding do not themselves rewrite the saved manual identity. In the
+no-active case, seeding an unavailable remembered slot still preserves its identity; a later push
+requests it and follows the existing failure rules rather than choosing a neighboring slot.
+
+## Preserved behavior and remaining engineering work
+
+While PRESET CV is patched, it owns preset requests, including 0 V; encoder activity must not
+override that ownership. CV takeover must prevent unpublished manual work from publishing afterward.
+Retain coherent shared publication, initial dry fallback, the last working preset on later failure,
+distinct requested/active/error indication and latest-stable-request wins from ADR 0001. Per-channel
+bypass commands and the parameter-independent dry path remain unchanged.
+
+The v1 manual gestures, scroll bounds, startup and CV-removal policies above are accepted.
+Remaining work includes button/encoder debounce and timing, display presentation, numerical CV
+thresholds/tie treatment/hysteresis/dwell, detector qualification, loading/publication measurements
+and the persistence design/implementation in #69/#70. These engineering details must implement the
+accepted behavior rather than inventing new gestures, startup defaults or source priorities.
+
+Short push is accepted for manual preset loading; a REC/DFU role is not adopted. Dedicated front REC,
 RUN/BOOT or RESET controls remain optional under ADR 0003. Routine front-USB preset/software updates
 and removal for forced recovery retain their existing contract.
 
@@ -133,9 +195,13 @@ fast-turn performance, detector circuit or new selector firmware is implemented 
 - #5 updates the machine map/checker and interfaces for the four promoted required inputs, unchanged
   ADC indices, reserved/spare counts and fixed profile semantics. #24 acquires encoder/presence/CV
   without interpreting unqualified front-end capabilities as valid detection.
-- #7 records the remaining gestures/manual-state policies and the numerical threshold/error/dwell
-  contract. #28 implements common slot identities, exact-center selection, saturation, stable holes,
-  automatic patched-0 V priority, latest-request handling and the accepted manual policy.
+- #7 records numerical threshold/error/dwell allocations and remaining engineering acceptance.
+  #69 selects persistence before #34 freezes the board; #70 implements it as a blocker of #28.
+  #28 implements clamped one-slot browsing, ordinary push confirmation, successful-manual startup,
+  both CV-removal cases, same-active confirmation without a reload, stable slot identities, saturation,
+  patched-0 V priority and latest-request handling. Verify that failed/superseded requests cannot
+  overwrite manual memory or publish after an ownership change, and that ignored CV-owned gestures
+  cannot replay later.
 - #15/#34 provide the protected PRESET CV path and qualified cable-presence circuit/connector routes.
   Verify unplugged, patched 0 V, all centers, boundaries, noise/offset/loading and powered/unpowered
   cases; #29 checks that preset work preserves bypass commands and timing.

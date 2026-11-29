@@ -316,7 +316,8 @@
       "optional": false,
       "blocked_by": [
         24,
-        27
+        27,
+        70
       ]
     },
     {
@@ -394,7 +395,8 @@
         19,
         21,
         20,
-        55
+        55,
+        69
       ]
     },
     {
@@ -532,6 +534,52 @@
       "blocked_by": [
         40,
         55
+      ]
+    },
+    {
+      "key": "manual-persistence-backend",
+      "number": 69,
+      "title": "Choose persistent-settings storage and its hardware requirements",
+      "url": "https://github.com/tahoma/t3k-diy-euro/issues/69",
+      "area": "decision",
+      "optional": false,
+      "blocked_by": [
+        7
+      ]
+    },
+    {
+      "key": "manual-persistence",
+      "number": 70,
+      "title": "Implement safe persistence and restoration of manual preset selection",
+      "url": "https://github.com/tahoma/t3k-diy-euro/issues/70",
+      "area": "firmware",
+      "optional": false,
+      "blocked_by": [
+        69,
+        25,
+        27
+      ]
+    },
+    {
+      "key": "encoder-long-press",
+      "number": 71,
+      "title": "Explore long-press cancel for manual preset browsing after v1",
+      "url": "https://github.com/tahoma/t3k-diy-euro/issues/71",
+      "area": "decision",
+      "optional": true,
+      "blocked_by": [
+        40
+      ]
+    },
+    {
+      "key": "encoder-acceleration",
+      "number": 72,
+      "title": "Compare encoder acceleration models after v1",
+      "url": "https://github.com/tahoma/t3k-diy-euro/issues/72",
+      "area": "decision",
+      "optional": true,
+      "blocked_by": [
+        40
       ]
     }
   ],

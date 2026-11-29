@@ -26,8 +26,20 @@ Required encoder A/B/PUSH are D3/D4/D5, with required PRESET presence on D26 and
 A6/D21/ADC index6. A patched 0 V must own CV; the real detector and hardware qualification remain
 pending. The six parameter ADCs plus PRESET CV and front-end ID still use eight ADC channels.
 The other eight source-presence inputs and MIDI remain reserved; the GPIO budget is 18 required,
-9 reserved and 4 spare. Push gestures, browse/confirmation, unpatched startup/persistence and
-unplug/manual return remain #7/#28 decisions. No REC gesture is adopted.
+9 reserved and 4 spare. Unpatched turns browse and a short push requests loading; unpatched startup
+restores the last successful or explicitly confirmed manual preset (display 1 only for a missing/invalid
+saved identity).
+CV unplugging keeps the committed active preset instead of restoring an older manual selection.
+While CV is patched, ignore encoder turns/pushes and display the CV selection, without queued gestures
+or hidden manual candidate changes. On unplug, seed browsing from the active preset and discard the
+pre-CV candidate. With none active, remain dry with the remembered manual candidate (or display 1
+without a valid saved identity) until a fresh short push. Clockwise advances one slot per detent;
+counterclockwise retreats one, clamped at display 1/61 without wrapping or acceleration. Browsing
+never changes an authorized load request. Pushing the already active candidate cancels another pending
+load and confirms/remembers that preset without reloading. V1 uses one ordinary push action at most
+once per physical push, with no added double/long/hold-repeat action. Persistence backend and hardware
+implications remain [#69](https://github.com/tahoma/t3k-diy-euro/issues/69) work before PCB freeze #34;
+no extra storage IC, power or location is selected here. No REC gesture is adopted.
 
 ## V1 SD deferral
 
@@ -123,8 +135,12 @@ MIDI receiver/control operation remains deferred to the later optional contract 
 [ADR 0003](decisions/0003-front-usb-updates-and-service-recovery.md) requires routine preset updates
 through front USB with a responsive application and Daisy bootloader. Forced recovery may require
 removing the module to reach the Seed's BOOT/RESET controls. A front `REC` control is not required.
-The PRESET push encoder is now required for preset selection under ADR 0008, but its push gesture
-remains open in #7/#28 and has no adopted REC, bootloader or updater role.
+The PRESET push encoder is required for preset selection under ADR 0008. With PRESET CV unpatched,
+turning browses and a short push requests loading; while patched, encoder turns and pushes are ignored.
+Pushing the already active candidate confirms/remembers it without reloading and cancels another
+pending load. V1 has at most one ordinary action per physical push, with no added double/long/hold-repeat
+action.
+No REC, bootloader or updater role is adopted.
 
 An optional RUN/BOOT toggle beside a RESET push button is another candidate, instead of or in
 addition to any separately reviewed service use of PRESET push. #20/#21 must verify its extra panel
@@ -172,7 +188,7 @@ refer to the historical pot study, not a validated push-encoder assembly.
 | LEVEL | OUTPUT pot/CV; affects processed audio, while dry ignores it |
 | BASS, MID, TREBLE | Shared bipolar EQ pot/CV pairs; 0 V is flat |
 | NG THR | Shared noise-gate-threshold pot/CV, distinct from bypass gates |
-| PRESET | Shared push encoder plus overriding CV; 61 positions displayed 1–61, with `i / 12 V` centers. Push gesture and selected part/fit remain #7/#28/#20; display part remains #8. |
+| PRESET | Shared push encoder plus overriding CV; 61 positions displayed 1–61, with `i / 12 V` centers. Unpatched turn browses/short push requests loading; patched turn/push are ignored. Selected part/fit remain #20; display part remains #8. |
 | IN L/MONO, IN R, OUT L, OUT R | Two separate audio paths, with accepted LEFT-to-RIGHT input normaling |
 | BYP L, BYP R | Independent held-gate bypass inputs and maintained toggles |
 | FX LED | Lit while the corresponding channel processes; off for dry/bypass |
