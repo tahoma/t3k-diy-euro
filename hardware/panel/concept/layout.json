@@ -859,15 +859,18 @@
         },
         {
           "id": "display",
-          "x_mm": 12,
+          "x_mm": 20.17,
           "y_mm": 14,
           "label_y_mm": 19.4
         },
         {
           "id": "usb",
-          "x_mm": 32,
-          "y_mm": 14,
-          "label_y_mm": 19.4
+          "x_mm": 7,
+          "y_mm": 64.7,
+          "label_y_mm": 59.1,
+          "rotation_deg": 0,
+          "label_x_mm": 7,
+          "label_size_mm": 1.2
         },
         {
           "id": "cv_drive",
@@ -955,11 +958,11 @@
         },
         {
           "id": "led_l",
-          "x_mm": 14.67,
+          "x_mm": 15.17,
           "y_mm": 71.8,
           "label_y_mm": 72.14,
           "label_size_mm": 1.1,
-          "label_x_mm": 14.67,
+          "label_x_mm": 15.17,
           "label": "L",
           "label_inside_lens": true
         },
@@ -979,11 +982,11 @@
         },
         {
           "id": "led_r",
-          "x_mm": 25.67,
+          "x_mm": 25.17,
           "y_mm": 71.8,
           "label_y_mm": 72.14,
           "label_size_mm": 1.1,
-          "label_x_mm": 25.67,
+          "label_x_mm": 25.17,
           "label": "R",
           "label_inside_lens": true
         }
@@ -993,8 +996,9 @@
         "Top row: INPUT / GATE / OUTPUT.",
         "EQ row: LOW / MID / HIGH.",
         "PRESET uses a push encoder.",
-        "Encoder rear: 13 x 14 mm assumed.",
-        "No REC or SD control is reserved.",
+        "USB at (7, 64.7), same as mono.",
+        "Cable projection overhangs left 1 mm.",
+        "USB cable: 4 body conflicts; 1 mm left overhang.",
         "Access, cable and depth remain unverified."
       ],
       "annotations": [

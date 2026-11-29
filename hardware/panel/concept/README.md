@@ -16,8 +16,14 @@ files retain the assumptions and calculated warnings.
 
 | Variant | Parameter controls | PRESET | Panel envelope |
 | --- | --- | --- | --- |
-| 6 HP mono | LEFT below PRESET: INPUT, GATE, OUTPUT. RIGHT: LOW, MID, HIGH; USB below. | Top left encoder. | 30.18 x 128.5 mm, illustrative. |
+| 6 HP mono | Contiguous three-row block: LEFT INPUT, GATE, OUTPUT; RIGHT LOW, MID, HIGH. USB beside PRESET below that block. | Encoder below the block, on the right. | 30.18 x 128.5 mm, illustrative. |
 | 8 HP stereo | Top row: INPUT, GATE, OUTPUT. Middle row: LOW, MID, HIGH. | Encoder below the parameter rows. | 40.34 x 128.5 mm, illustrative. |
+
+The mono parameter rows sit at y = 23.5 / 36.9 / 50.3 mm, with PRESET at (23.18, 64.7) mm.
+Both active variants place USB at **(7, 64.7) mm, unrotated**, measured from the panel's top-left
+corner. This common middle-left location is a processing-board packaging study, not a verified
+Seed3 connector alignment or pass-through route. #20 must validate the full Seed3, front/carrier
+board stack, extender and cable route before adopting the position.
 
 Both CV banks read INPUT CV / GATE CV / OUTPUT CV, then LOW CV / MID CV / HIGH CV. PRESET CV remains
 separate. Internal IDs such as `pot_drive`, `pot_noise_gate`, `pot_level` and `pot_preset` are stable
@@ -38,21 +44,24 @@ Other controls keep their inherited envelopes: 8.5 mm pot knobs, 12 mm washers a
 12.5 x 11.35 mm rear tab-span boxes; jack nuts are an assumed 8.7 mm and rear bodies 9 x 10.5 mm,
 6 mm above / 4.5 mm below the axis. Nothing is shrunk to manufacture a passing result.
 
-| Current study | Front overlaps / outside | Mounting overlaps / outside | Rear overlaps / outside | Hand/plug overlaps / outside | USB cable-to-body projection conflicts |
+| Current study | Front overlaps / outside | Mounting overlaps / outside | Rear overlaps / outside | Hand/plug overlaps / outside | USB cable-to-body conflicts / outside |
 | --- | --- | --- | --- | --- | --- |
-| [6 HP mono](mono/6hp-mono.png) | 0 / 0 | 0 / 0 | 0 / 0 | 21 / 13 | 6 |
-| [8 HP stereo](8hp-compact.png) | 0 / 0 | 0 / 0 | 0 / 0 | 14 / 8 | 2 |
+| [6 HP mono](mono/6hp-mono.png) | 0 / 0 | 0 / 0 | 0 / 0 | 20 / 13 | 4 / 1 |
+| [8 HP stereo](8hp-compact.png) | 0 / 0 | 0 / 0 | 0 / 0 | 15 / 8 | 4 / 1 |
 
 These results concern conservative **2D projected envelopes**. They do not establish pad routing,
 assembly tolerance, engraving clearance, actual cable bends, finger access, push support or Z-stack.
-There are no current rear-body pairs at 0.5 mm or less, but edge clearance is also limited: the mono
-USB rear projection touches the illustrative panel boundary, and the encoder projection is only
-0.5 mm from the left edge. Panel edge is not a validated PCB edge or carrier clearance.
+There are no current rear-body pairs at 0.5 mm or less, but edge clearance is limited: the mono
+encoder rear projection is only 0.5 mm from the right edge, and both USB rear projections are
+1 mm from the left edge. Panel edge is not a validated PCB edge or carrier clearance.
 
 The 6 HP parameter rows use 13.4 mm pitch, leaving 1.4 mm between the modeled 12 mm washers for
 inter-row labels. This is still dense; engraving, selected mounting hardware and 1:1 access require
-review. The USB cable projection intersects OUTPUT, GATE, HIGH and the first three CV bodies in mono, and INPUT-
-row pots in stereo. A real depth/cable route must resolve these warnings. Full Seed3, carrier,
+review. The unchanged USB cable envelope is 16 x 26 mm, centered 9 mm below its jack; at the
+common location it projects **1 mm beyond the left panel edge in both variants**. Its projection
+intersects INPUT CV, GATE CV, LOW CV and MID CV rear bodies in mono; stereo intersects PRESET
+encoder, left FX LED, INPUT CV and LOW CV. These warnings remain visible rather than shrinking
+an unqualified envelope. A real depth/cable route must resolve them. Full Seed3, carrier,
 connector, power-ribbon and inter-board assemblies remain to be placed and validated.
 
 The displayed `- - -` does not select a display part or digit count. The encoder's curved-arrow

@@ -22,8 +22,8 @@ firmware/net names and ADC scan order:
 | 5 | MID | `MID` / `CONTROL_MID_ADC` | 3 | D18 / A3 |
 | 6 | HIGH | `TREBLE` / `CONTROL_TREBLE_ADC` | 4 | D19 / A4 |
 
-The 6 HP mono knob columns are PRESET/INPUT/GATE/OUTPUT on the left and LOW/MID/HIGH on the
-right, each top-to-bottom. The 8 HP stereo knob rows are INPUT/GATE/OUTPUT, then LOW/MID/HIGH,
+The 6 HP mono pots form a contiguous three-row block: INPUT/GATE/OUTPUT down the left and
+LOW/MID/HIGH down the right, with PRESET below. The 8 HP stereo knob rows are INPUT/GATE/OUTPUT, then LOW/MID/HIGH,
 then PRESET. [The working panel study](front-panel-sketch.md) owns provisional positions/envelopes;
 #20 still qualifies the actual parts and packaging. Spatial/UI ordering does not change electrical
 roles, transfer laws, control indices or the shared PRESET behavior.

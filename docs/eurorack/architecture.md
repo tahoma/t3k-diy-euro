@@ -40,7 +40,7 @@ BASS/TREBLE, with the accepted transfer functions unchanged.
 
 | Active sketch | Control arrangement |
 | --- | --- |
-| 6 HP mono | Left top-to-bottom: PRESET, INPUT, GATE, OUTPUT. Right top-to-bottom: LOW, MID, HIGH. |
+| 6 HP mono | Three aligned rows: INPUT/GATE/OUTPUT down the left, LOW/MID/HIGH down the right; PRESET below the six-pot block. |
 | 8 HP stereo | Top row: INPUT, GATE, OUTPUT. Middle row: LOW, MID, HIGH. PRESET below. |
 
 This physical order does not reorder the ADC scan, GPIO allocation or firmware enums. Retain the

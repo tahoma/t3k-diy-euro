@@ -2480,6 +2480,15 @@
               "optional": false
             },
             {
+              "a": "pot_preset",
+              "aabb_overlap_mm": [
+                0.83,
+                10.0
+              ],
+              "b": "usb",
+              "optional": false
+            },
+            {
               "a": "audio_in_l",
               "aabb_overlap_mm": [
                 2.0,
@@ -2536,24 +2545,45 @@
           ],
           "rear_clearance_at_most_0_5_mm": [],
           "required_out_of_panel_count": 8,
-          "required_overlap_count": 14
+          "required_overlap_count": 15
         },
         "cable": {
           "illustrative_rail_band_intrusions": [],
           "optional_overlap_count": 0,
-          "out_of_panel": [],
+          "out_of_panel": [
+            {
+              "bounds_mm": [
+                -1.0,
+                60.7,
+                15.0,
+                86.7
+              ],
+              "id": "usb",
+              "optional": false
+            }
+          ],
           "overlaps": [],
           "rear_clearance_at_most_0_5_mm": [],
-          "required_out_of_panel_count": 0,
+          "required_out_of_panel_count": 1,
           "required_overlap_count": 0,
           "versus_rear_bodies": [
             {
-              "body": "pot_level",
+              "body": "pot_preset",
               "cable": "usb",
               "optional": false
             },
             {
-              "body": "pot_noise_gate",
+              "body": "cv_drive",
+              "cable": "usb",
+              "optional": false
+            },
+            {
+              "body": "cv_bass",
+              "cable": "usb",
+              "optional": false
+            },
+            {
+              "body": "led_l",
               "cable": "usb",
               "optional": false
             }
@@ -2593,8 +2623,9 @@
         "Top row: INPUT / GATE / OUTPUT.",
         "EQ row: LOW / MID / HIGH.",
         "PRESET uses a push encoder.",
-        "Encoder rear: 13 x 14 mm assumed.",
-        "No REC or SD control is reserved.",
+        "USB at (7, 64.7), same as mono.",
+        "Cable projection overhangs left 1 mm.",
+        "USB cable: 4 body conflicts; 1 mm left overhang.",
         "Access, cable and depth remain unverified."
       ],
       "optional_inventory": {},
@@ -2615,7 +2646,7 @@
     }
   ],
   "method": "2D envelope intersection; zero-clearance touching is not overlap; no z/depth fit proof.",
-  "model_sha256": "e7d9d8fafbd842758ae343bfe3461c653c1dff5dee4dafea9abd330a8d6ab1e2",
+  "model_sha256": "ae47aec2a641aea4e3818066659ec30bfcaa133d6e3dc56fa019da64b9d14557",
   "schema_version": 1,
   "units": "mm"
 }

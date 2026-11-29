@@ -17,12 +17,13 @@ GATE means noise-gate threshold; the BYP gate inputs control bypass separately.
 
 | Active variant | First column or row | Second column or row | PRESET |
 | --- | --- | --- | --- |
-| 6 HP mono | Left, top to bottom: PRESET, INPUT, GATE, OUTPUT | Right, top to bottom: LOW, MID, HIGH | Top left; USB-C occupies the lower-right control cell. |
+| 6 HP mono | Left, top to bottom: INPUT, GATE, OUTPUT | Right, top to bottom: LOW, MID, HIGH | Below the six-pot block, on the right in the current study; USB-C is on the left. |
 | 8 HP stereo | Top row, left to right: INPUT, GATE, OUTPUT | Middle row, left to right: LOW, MID, HIGH | Bottom control row, centered. |
 
 Both CV banks follow INPUT CV / GATE CV / OUTPUT CV, then LOW CV / MID CV / HIGH CV from left
-to right. The mono two-column control arrangement therefore needs lookup to its three-column CV
-bank. The stereo arrangement aligns each parameter knob and CV in the same column. PRESET CV
+to right. The six mono pots form a contiguous two-column, three-row block, with PRESET below. This
+arrangement needs lookup to its three-column CV bank. The stereo arrangement aligns each parameter
+knob and CV in the same column. PRESET CV
 remains separate in both variants. The central stereo FX LEDs retain L/R identity.
 
 These are panel and UI names, not changes to firmware enums, nets or ADC scan order:
@@ -83,13 +84,18 @@ of 0.5 mm or less under these assumptions. Hand/plug and USB cable projections s
 
 | Active study | Hand/plug-envelope overlaps | Hand/plug envelopes beyond panel | USB cable-to-rear-body projection intersections |
 | --- | --- | --- | --- |
-| 6 HP mono | 21 | 13 | 6 |
-| 8 HP stereo | 14 | 8 | 2 |
+| 6 HP mono | 20 | 13 | 4 |
+| 8 HP stereo | 15 | 8 | 4 |
 
 Access and cable projections are warnings to investigate in 3D and with a patched 1:1 prototype,
 not proof that all bodies occupy the same depth. Conversely, clear 2D bodies do not validate
-assembly tolerances, cable bends, hand access or the Seed3/carrier stack. The mono USB-C port is
-vertical in the lower-right control cell; the selected extender and cable must support that route.
+assembly tolerances, cable bends, hand access or the Seed3/carrier stack. Each assumed USB cable
+projection also extends 1 mm beyond the left panel edge. The current study places USB-C at the
+same middle-left location and orientation on both front
+panels, as a candidate common processing-board interface. Mono PRESET sits below the pot block on
+the right. This regularity is intended to simplify a shared carrier, but the connector/cable route,
+board opening or notch and actual Seed/header stack still need #20 validation. An end-of-panel
+route remains an alternative if the common middle-left position proves impractical.
 The stereo encoder is raised slightly above the former pot center to clear the central FX LEDs
 under its assumed larger rear body.
 
