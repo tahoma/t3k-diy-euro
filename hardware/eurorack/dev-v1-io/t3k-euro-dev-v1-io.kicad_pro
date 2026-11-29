@@ -1,0 +1,42 @@
+{
+  "board": {
+    "design_settings": {
+      "defaults": {},
+      "diff_pair_dimensions": [],
+      "drc_exclusions": [],
+      "rules": {},
+      "track_widths": [],
+      "via_dimensions": []
+    }
+  },
+  "boards": [],
+  "libraries": {
+    "pinned_footprint_libs": [],
+    "pinned_symbol_libs": []
+  },
+  "meta": {
+    "filename": "t3k-euro-dev-v1-io.kicad_pro",
+    "version": 3
+  },
+  "net_settings": {
+    "classes": [],
+    "meta": {
+      "version": 0
+    }
+  },
+  "pcbnew": {
+    "page_layout_descr_file": ""
+  },
+  "sheets": [
+    [
+      "7eec7f36-aa7c-4956-9a77-f76044291138",
+      "Root"
+    ]
+  ],
+  "text_variables": {
+    "PROJECT_STATUS": "Initial scaffold - not for fabrication"
+  },
+  "erc": {
+    "erc_exclusions": []
+  }
+}

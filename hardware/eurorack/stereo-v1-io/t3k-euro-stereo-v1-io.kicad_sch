@@ -1,0 +1,40 @@
+(kicad_sch
+  (version 20260306)
+  (generator "eeschema")
+  (generator_version "10.0")
+  (uuid "7216be87-4c7e-4f09-b7c2-2ad3c0e1da91")
+  (paper "A4")
+  (title_block
+    (title "T3K Eurorack - stereo v1 I/O")
+    (rev "scaffold")
+    (comment 1 "Planning only - not for fabrication")
+  )
+  (lib_symbols)
+  (text "INITIAL SCAFFOLD: no circuits, connectors, footprints or routing are implemented."
+    (at 20 30 0)
+    (effects (font (size 1.27 1.27)) (justify left top))
+    (uuid "3bd53604-6f6c-4438-ada3-b41ce6a54be1")
+  )
+  (text "8 HP stereo is a front-panel study, not an accepted I/O PCB outline."
+    (at 20 40 0)
+    (effects (font (size 1.27 1.27)) (justify left top))
+    (uuid "fe668cdd-e226-41d2-91dc-c9634d71703e")
+  )
+  (text "PCB size, mounting, parts, stack and cable/hand clearances remain unqualified."
+    (at 20 50 0)
+    (effects (font (size 1.27 1.27)) (justify left top))
+    (uuid "27f133ee-bb19-4c22-8bd8-4f3e96be54bc")
+  )
+  (text "Keep separate left/right audio and bypass paths with shared controls/presets."
+    (at 20 60 0)
+    (effects (font (size 1.27 1.27)) (justify left top))
+    (uuid "400eca3a-1666-4bcc-ad63-c6e50af94238")
+  )
+  (text "Profile ID, protection, conditioning and connector assignments remain to implement."
+    (at 20 70 0)
+    (effects (font (size 1.27 1.27)) (justify left top))
+    (uuid "faa8bd62-ce8a-478b-9664-b0bf29f4a063")
+  )
+  (sheet_instances (path "/" (page "1")))
+  (embedded_fonts no)
+)

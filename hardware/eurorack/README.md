@@ -1,0 +1,18 @@
+# T3K Eurorack PCB projects
+
+Open each project in KiCad 10. Its schematic and PCB are alongside the project file.
+
+| Project | Role |
+| --- | --- |
+| [Shared processing board](processor/t3k-euro-processor.kicad_pro) | Seed3 and the common processing circuitry. Includes the provisional 28 × 113 mm outline. |
+| [Dev v1 I/O](dev-v1-io/t3k-euro-dev-v1-io.kicad_pro) | Bench fixture with harnesses and test access. Front-end ID 0x0. |
+| [Mono v1 I/O](mono-v1-io/t3k-euro-mono-v1-io.kicad_pro) | 6 HP product front end. Front-end ID 0x1. |
+| [Stereo v1 I/O](stereo-v1-io/t3k-euro-stereo-v1-io.kicad_pro) | 8 HP product front end. Front-end ID 0x2. |
+
+Use the [inter-board draft](../../docs/eurorack/dev-v1-board-interface.md) for board ownership,
+candidate connector numbering and spacing. Use the [panel studies](../../docs/eurorack/front-panel-sketch.md)
+for control positions and provisional envelopes.
+
+These starter projects contain schematic scope notes. The three I/O PCB outlines are open pending
+bench and packaging work. Schematic capture, footprint selection, stack-up, placement and routing
+are pending. A blank-project ERC or DRC does not qualify the hardware for fabrication.

@@ -1,0 +1,40 @@
+(kicad_sch
+  (version 20260306)
+  (generator "eeschema")
+  (generator_version "10.0")
+  (uuid "0ec62006-6ea7-422e-a961-b54f741078bd")
+  (paper "A4")
+  (title_block
+    (title "T3K Eurorack - mono v1 I/O")
+    (rev "scaffold")
+    (comment 1 "Planning only - not for fabrication")
+  )
+  (lib_symbols)
+  (text "INITIAL SCAFFOLD: no circuits, connectors, footprints or routing are implemented."
+    (at 20 30 0)
+    (effects (font (size 1.27 1.27)) (justify left top))
+    (uuid "e140b803-c4eb-48ba-bbfa-1e8e3fa31ab1")
+  )
+  (text "6 HP mono is a front-panel study, not an accepted I/O PCB outline."
+    (at 20 40 0)
+    (effects (font (size 1.27 1.27)) (justify left top))
+    (uuid "e8100c37-c8f9-499f-98ce-3f3027243ae7")
+  )
+  (text "PCB size, mounting, parts, stack and cable/hand clearances remain unqualified."
+    (at 20 50 0)
+    (effects (font (size 1.27 1.27)) (justify left top))
+    (uuid "50817e8b-1acc-4bc3-8085-60f8dd604ecd")
+  )
+  (text "Keep the shared six parameter pot/CV paths and PRESET encoder/CV contract."
+    (at 20 60 0)
+    (effects (font (size 1.27 1.27)) (justify left top))
+    (uuid "5d04a429-7da0-4ab8-bfef-a8efd80102d7")
+  )
+  (text "Profile ID, protection, conditioning and connector assignments remain to implement."
+    (at 20 70 0)
+    (effects (font (size 1.27 1.27)) (justify left top))
+    (uuid "e347c9b9-5bb9-4ff6-b174-2ccf9fe4696a")
+  )
+  (sheet_instances (path "/" (page "1")))
+  (embedded_fonts no)
+)

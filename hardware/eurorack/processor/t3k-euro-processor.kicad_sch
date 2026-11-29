@@ -1,0 +1,40 @@
+(kicad_sch
+  (version 20260306)
+  (generator "eeschema")
+  (generator_version "10.0")
+  (uuid "63ebadd7-d169-41b8-bfc5-65c296eb725c")
+  (paper "A4")
+  (title_block
+    (title "T3K Eurorack - shared processor")
+    (rev "scaffold")
+    (comment 1 "Planning only - not for fabrication")
+  )
+  (lib_symbols)
+  (text "INITIAL SCAFFOLD: no circuits, connectors, footprints or routing are implemented."
+    (at 20 30 0)
+    (effects (font (size 1.27 1.27)) (justify left top))
+    (uuid "2e2e1c17-ca1a-4a10-82af-8e86f2e9dd0b")
+  )
+  (text "Common Seed3 processing board; interface and board partition are under design."
+    (at 20 40 0)
+    (effects (font (size 1.27 1.27)) (justify left top))
+    (uuid "5676a56e-6826-4861-8daf-dcbfc3de48fc")
+  )
+  (text "PCB has only a provisional 28.0 x 113.0 mm Edge.Cuts rectangle."
+    (at 20 50 0)
+    (effects (font (size 1.27 1.27)) (justify left top))
+    (uuid "db481da2-3ed1-40f8-9d09-106539a77ba6")
+  )
+  (text "That packaging envelope is not a verified Seed/socket/connector/cable fit."
+    (at 20 60 0)
+    (effects (font (size 1.27 1.27)) (justify left top))
+    (uuid "e0859474-c825-41f1-80e2-e0b66411adc8")
+  )
+  (text "Power, protection, connector pinout and PCB stack-up remain downstream work."
+    (at 20 70 0)
+    (effects (font (size 1.27 1.27)) (justify left top))
+    (uuid "8754fc32-2be1-4d8e-badc-11e5600297a0")
+  )
+  (sheet_instances (path "/" (page "1")))
+  (embedded_fonts no)
+)

@@ -5,6 +5,9 @@ electrical/behavior targets and ADR reservations, verified pedal assignments, an
 Seed3 resource allocation** below. `TBD` marks downstream choices such as component values,
 connector contact numbers and firmware implementation. Hardware checks remain in #80 and #81.
 
+The [v1 inter-board draft](dev-v1-board-interface.md) assigns PCB ownership, numbered contact
+candidates and trial connector spacing for the shared processor and three I/O boards.
+
 ## Panel names and parameter order
 
 Use the inherited pedal's front-panel names and UI groups: **INPUT, GATE, OUTPUT** and
