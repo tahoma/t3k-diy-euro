@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 870" role="img" aria-labelledby="title description">
+  <title id="title">Upper-panel fit trial for T3K and ST3K</title>
+  <desc id="description">Same-scale plans show the existing display window, a raised display directly on the I/O board, a relocated J1, and a screw-mounted PROG trial. Both SparkFun cable ends exceed the target depth.</desc>
+  <defs>
+    <style>
+      text { font-family: sans-serif; fill: #182337; }
+      .heading { font-size: 30px; font-weight: bold; }
+      .section { font-size: 21px; font-weight: bold; }
+      .copy { font-size: 15px; }
+      .caption { font-size: 14px; fill: #3d5067; }
+      .part { font-size: 1.34px; text-anchor: middle; font-weight: bold; }
+      .board { fill: #f8fafc; stroke: #57697d; stroke-width: 0.13; }
+      .rail { fill: #dfe4ea; }
+      .window { fill: none; stroke: #3064a2; stroke-width: 0.14; stroke-dasharray: 0.5 0.3; }
+      .display { fill: #dbeafd; stroke: #3064a2; stroke-width: 0.13; }
+      .j1 { fill: #fff0c4; stroke: #9f671c; stroke-width: 0.14; }
+      .flange { fill: #dff3e9; stroke: #267358; stroke-width: 0.13; }
+      .boot { fill: #9bd0b8; stroke: #267358; stroke-width: 0.13; }
+      .hole { fill: #fff; stroke: #267358; stroke-width: 0.13; }
+      .selector { fill: #ede6fa; stroke: #7854a0; stroke-width: 0.13; }
+      .depth { stroke: #49617b; stroke-width: 10; stroke-linecap: butt; }
+      .failure { stroke: #b43d35; stroke-width: 10; stroke-linecap: butt; }
+      .depth-text { fill: #8c3029; font-size: 15px; font-weight: bold; }
+    </style>
+    <g id="display">
+      <rect class="window" x="2.50" y="7.90" width="16" height="8.50" rx="0.16"/>
+      <rect class="display" x="4.50" y="8.65" width="12" height="7" rx="0.14"/>
+      <text class="part" x="10.50" y="11.82">DISPLAY</text>
+      <text class="part" x="10.50" y="13.53" style="font-size:1.14px">ON I/O PCB</text>
+    </g>
+    <g id="j1">
+      <rect class="j1" x="-9.64" y="-2.54" width="19.28" height="5.08" rx="0.2"/>
+      <text class="part" x="0" y="0.56">J1</text>
+    </g>
+    <g id="prog">
+      <rect class="flange" x="-4.00" y="-13.20" width="8" height="26.40" rx="0.8"/>
+      <rect class="boot" x="-4.00" y="-7" width="8" height="14" rx="0.35"/>
+      <rect x="-1.58" y="-4.47" width="3.16" height="8.94" rx="1.15" fill="#fff" stroke="#14533f" stroke-width="0.15"/>
+      <circle class="hole" cx="0" cy="-9" r="1.50"/>
+      <circle class="hole" cx="0" cy="9" r="1.50"/>
+      <text class="part" x="0" y="11.98" style="font-size:1.01px">PROG</text>
+    </g>
+    <g id="selector">
+      <rect class="selector" x="-7.00" y="-6.50" width="14" height="13" rx="0.35"/>
+      <text class="part" x="0" y="-1.20">SEL</text>
+      <path d="M -0.55,0 h 1.10 M 0,-0.55 v 1.10" stroke="#7854a0" stroke-width="0.13"/>
+    </g>
+  </defs>
+  <rect width="1200" height="870" fill="#fff"/>
+  <text x="52" y="54" class="heading">Upper-panel fit trial</text>
+  <text x="52" y="80" class="copy">Same-scale plan projections through the first 38 mm of each panel. Trial positions and part envelopes are provisional.</text>
+
+  <text x="52" y="122" class="section">T3K · 6 HP Mono</text>
+  <g transform="translate(52 141) scale(10)">
+    <rect class="board" x="0" y="0" width="30.18" height="38"/>
+    <rect class="rail" x="0.07" y="0.07" width="30.04" height="5.93"/>
+    <text x="1" y="3.65" font-size="1.40">Upper rack rail</text>
+    <use href="#j1" x="10.89" y="17.64"/>
+    <use href="#display"/>
+    <use href="#prog" x="25.55" y="20.25"/>
+    <use href="#selector" x="12.55" y="27.40"/>
+  </g>
+  <text x="402" y="122" class="section">ST3K · 8 HP Stereo</text>
+  <g transform="translate(402 141) scale(10)">
+    <rect class="board" x="0" y="0" width="40.34" height="38"/>
+    <rect class="rail" x="0.07" y="0.07" width="40.20" height="5.93"/>
+    <text x="1" y="3.65" font-size="1.40">Upper rack rail</text>
+    <use href="#j1" x="15.97" y="17.64"/>
+    <use href="#display"/>
+    <use href="#prog" x="35.50" y="20.25"/>
+    <use href="#selector" x="22.50" y="27.40"/>
+  </g>
+
+  <g transform="translate(850 157)">
+    <rect x="0" y="0" width="19" height="13" rx="2" fill="#dbeafd" stroke="#3064a2"/>
+    <text x="28" y="12" class="copy">Display body, 12 × 7 mm</text>
+    <rect x="0" y="37" width="19" height="13" rx="2" fill="none" stroke="#3064a2" stroke-dasharray="4 2"/>
+    <text x="28" y="49" class="copy">Fixed window, 16 × 8.5 mm</text>
+    <rect x="0" y="74" width="19" height="13" rx="2" fill="#fff0c4" stroke="#9f671c"/>
+    <text x="28" y="86" class="copy">Through-hole J1 body budget</text>
+    <rect x="0" y="111" width="19" height="13" rx="2" fill="#dff3e9" stroke="#267358"/>
+    <text x="28" y="123" class="copy">Shallow PROG screw flange</text>
+    <rect x="0" y="148" width="19" height="13" rx="2" fill="#9bd0b8" stroke="#267358"/>
+    <text x="28" y="160" class="copy">Deeper PROG boot budget</text>
+    <rect x="0" y="185" width="19" height="13" rx="2" fill="#ede6fa" stroke="#7854a0"/>
+    <text x="28" y="197" class="copy">Rotated SEL body envelope</text>
+    <text x="0" y="246" class="caption">Plan overlaps can be separated in depth.</text>
+    <text x="0" y="267" class="caption">The exact extender remains open.</text>
+  </g>
+
+  <path d="M 52,553 H 1148" stroke="#d0dae5"/>
+  <text x="52" y="590" class="section">Depth from the finished front face · SparkFun cable screen</text>
+  <text x="52" y="615" class="caption">The panel-side check assumes an 8.6 mm bend radius. The Seed-end mold exceeds the limit before any cable bend.</text>
+
+  <g>
+    <!-- 17.5 px/mm with a common zero at x=250. -->
+    <rect x="946.5" y="654" width="108.5" height="147" fill="#fff0ee"/>
+    <path d="M 250,801 H 1055 M 250,795 v 12 M 425,795 v 12 M 600,795 v 12 M 775,795 v 12 M 950,795 v 12" stroke="#91a3b6" fill="none"/>
+    <text x="250" y="827" text-anchor="middle" class="caption">0</text>
+    <text x="425" y="827" text-anchor="middle" class="caption">10</text>
+    <text x="600" y="827" text-anchor="middle" class="caption">20</text>
+    <text x="775" y="827" text-anchor="middle" class="caption">30</text>
+    <text x="950" y="827" text-anchor="middle" class="caption">40 mm</text>
+    <path d="M 946.5,654 V 801" stroke="#8c3029" stroke-width="1.6" stroke-dasharray="5 3"/>
+    <text x="946.5" y="645" text-anchor="middle" class="depth-text">39.8 mm limit</text>
+
+    <text x="52" y="692" class="copy">Panel-side boot and bend</text>
+    <path class="depth" d="M 250,687 H 946.5"/>
+    <path class="failure" d="M 946.5,687 H 1027"/>
+    <circle cx="1027" cy="687" r="5" fill="#b43d35"/>
+    <text x="1040" y="692" class="depth-text">44.4 mm</text>
+    <path d="M 838,690 v 14" stroke="#49617b" stroke-width="1.2"/>
+    <text x="838" y="722" text-anchor="middle" class="caption">Boot ends at 33.6 mm</text>
+
+    <text x="52" y="754" class="copy">Straight Seed-end plug mold</text>
+    <path d="M 250,749 H 825.4" stroke="#bdcad8" stroke-width="2" stroke-dasharray="5 4"/>
+    <path class="depth" d="M 825.4,749 H 946.5"/>
+    <path class="failure" d="M 946.5,749 H 954.9"/>
+    <circle cx="954.9" cy="749" r="5" fill="#b43d35"/>
+    <text x="968" y="754" class="depth-text">40.28 mm</text>
+    <path d="M 890.15,753 v 12" stroke="#49617b" stroke-width="1.2"/>
+    <text x="890.15" y="782" text-anchor="end" class="caption">Seed receptacle axis at 36.58 mm</text>
+  </g>
+</svg>

@@ -1,0 +1,38 @@
+Product AD823ANZ output stage, first-order headroom screen
+* Independent DAC stimulus, no converter, distortion or parasitic model.
+* Check the calculated amplitude against the rail allowance separately.
+* AD823 Rev E Table 3 at +/-15 V: 12 MHz minimum unity bandwidth, 30 pA
+* room-temperature maximum bias and 1.8 pF input capacitance.
+.param frequency=1000 amplitude=1.00824477641
+Vdac dac 0 SIN(0 {amplitude} {frequency})
+Rin dac sum 10k
+Rfeedback amp sum 100k
+Cfeedback amp sum 15p
+Rseries amp jack 82
+Rload jack 0 10k
+Cload jack 0 2n
+Cinput sum 0 1.8p
+Ibias sum 0 30p
+Eopen drive 0 value={55000*(0.7m-v(sum))}
+Rdominant drive filtered 1k
+Cdominant filtered 0 875.352187n
+Ebuffer source 0 filtered 0 1
+Routput source amp 10
+
+.control
+tran 0.5u 10m 8m
+meas tran jack_1k_vpp pp v(jack) from=8m to=10m
+meas tran amp_1k_max max v(amp) from=8m to=10m
+meas tran amp_1k_min min v(amp) from=8m to=10m
+alterparam frequency=20000
+reset
+tran 0.1u 10m 8m
+meas tran jack_20k_vpp pp v(jack) from=8m to=10m
+* Allow for the loss of the existing 15 pF feedback capacitor at 20 kHz.
+alterparam amplitude=1.02595463173
+reset
+tran 0.1u 10m 8m
+meas tran jack_20k_compensated_vpp pp v(jack) from=8m to=10m
+quit
+.endc
+.end

@@ -26,6 +26,42 @@ Keep the bench service headers and posts separate from panel controls. The
 describe captured circuits and their bench jumpers. The [#15 CV prototypes](protected-cv-prototypes.md)
 provide separate parameter and SEL.CV circuit drafts for characterization.
 
+## Passive tuning on the bench
+
+Dev v1 uses dual through-hole and 1206 hand-solder footprints where the bench
+tests may call for repeated value swaps. Use the through-hole part for the first
+build or fit the 1206 part for easier swaps with soldering tweezers. Fit just one
+part per reference designator. The nominal values in the schematic apply to either
+package. The [Dev v1 footprint library](../../hardware/eurorack/dev-v1-io/T3K_Dev_Tuning.pretty)
+uses top-side SMT lands with no stencil openings.
+[Axial resistor footprint preview](figures/dev-v1-axial-or-1206.png) ·
+[Radial capacitor footprint preview](figures/dev-v1-radial-or-1206.png)
+
+| Tuning function                  | Left       | Right      |
+| -------------------------------- | ---------- | ---------- |
+| Audio input stage gain           | R2         | R9         |
+| Codec input divider              | R3, R4     | R10, R11   |
+| Audio output stage gain          | R6         | R13        |
+| Output cable isolation           | R7         | R14        |
+| Input and output compensation    | C5, C6     | C12, C13   |
+| Bypass comparator reference      | R26        | R56        |
+| Bypass comparator hysteresis     | R27        | R57        |
+| Bypass toggle and gate filtering | C7, C8     | C50, C51   |
+
+When #16 brings the CV conditioners onto Dev v1, select tuning positions for
+gain, offset or filtering as needed. Keep fault-limiting parts fixed and review
+stray capacitance and leakage on the high-impedance SEL.CV node before adding lands.
+
+At layout, route both lands for each pad number with continuous copper. The pad
+numbers identify the shared net. Leave KiCad's duplicate-pad jumper setting off
+so DRC checks those connections. Leave room for both tweezer tips and keep the
+feedback branches short. Use C0G for the pF compensation capacitors in either
+package and recheck audio stability after swapping them. Check the output
+isolation resistor's pulse and dissipation ratings before substituting 1206, then
+repeat the cable-load and short checks. Recheck codec headroom after divider
+changes and capture 1 ms high and low intervals again after bypass tuning.
+[KiCad pad connectivity](https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html#jumper-pads)
+
 ## Signal groups and isolation
 
 Bring the conditioned signal from each section to a labeled removable header
