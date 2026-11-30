@@ -34,16 +34,16 @@ live CV preset selection remains the separate transaction path below.
 
 ## Panel labels and signal identity
 
-The Eurorack legends follow the pedal's control order with **GAIN, THRESH, VOL** and **LOW, MID, HIGH**.
-THRESH controls the noise-gate threshold. LOW and HIGH map to the internal BASS and TREBLE
+The Eurorack legends follow the pedal's control order with **GAIN, THRSH, VOL** and **LOW, MID, HIGH**.
+THRSH controls the noise-gate threshold. LOW and HIGH map to the internal BASS and TREBLE
 parameters. Both variants place the `PRESET` display on the left and a vertical USB-C
 inlet labeled `PROG` near the right edge. Mono centers the `SEL` encoder below them. Stereo
 centers the `SEL.CV` jack and `SEL` encoder as a pair.
 
 | Active sketch | Control arrangement                                                                                                                  |
 | ---           | ---                                                                                                                                  |
-| 6 HP Mono     | Centered `SEL` above GAIN/THRESH/VOL down the left and LOW/MID/HIGH down the right. `IN`, `SEL.CV`, and `OUT` across the bottom.     |
-| 8 HP Stereo   | Centered `SEL.CV` and `SEL` above GAIN/THRESH/VOL, then LOW/MID/HIGH. `IN.L`, `IN.R`, `OUT.L`, and `OUT.R` across the bottom.        |
+| 6 HP Mono     | Centered `SEL` above GAIN/THRSH/VOL down the left and LOW/MID/HIGH down the right. `IN`, `SEL.CV`, and `OUT` across the bottom.      |
+| 8 HP Stereo   | Centered `SEL.CV` and `SEL` above GAIN/THRSH/VOL, then LOW/MID/HIGH. `IN.L`, `IN.R`, `OUT.L`, and `OUT.R` across the bottom.         |
 
 Below the pots, both variants put bypass and FX first, followed by parameter CV, EQ CV, and audio.
 Mono labels the switch-and-gate pair BYP and puts FX to its right. Stereo labels the pairs BYP.L
@@ -59,9 +59,9 @@ panel control with its existing signal identity. See [requirements](requirements
 
 ## Shared processing and I/O boards
 
-The shared Seed3 processor uses interchangeable Dev v1, Mono v1 and Stereo v1 I/O boards.
-The [v1 inter-board draft](dev-v1-board-interface.md) defines board ownership, bench harness
-and trial product-stack geometry. The [KiCad project index](../../hardware/eurorack/README.md)
+The shared Seed3 processor mates directly to Dev v1, Mono v1 and Stereo v1 I/O boards.
+The [v1 inter-board draft](dev-v1-board-interface.md) defines board ownership, common
+mating geometry and optional bench breakout use. The [KiCad project index](../../hardware/eurorack/README.md)
 is the starting point for circuit capture and placement.
 
 ## Common firmware and front-end profile
