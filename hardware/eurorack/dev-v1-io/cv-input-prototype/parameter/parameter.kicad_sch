@@ -3,7 +3,7 @@
 	(generator "eeschema")
 	(generator_version "10.0")
 	(uuid "c6e06481-bcd4-585b-b722-dd0bf8ba99ce")
-	(paper "A3")
+	(paper "USLedger")
 	(title_block
 		(title "Dev v1 · Parameter CV and processor isolation")
 		(rev "CV-A")
@@ -2056,7 +2056,7 @@
 	)
 	(text "SEL = 0 when the core rail is below threshold, so D1 is grounded.\nWith the core supply off, the mux isolates the ADC and R7 discharges it.\nKeep the 100 nF analog filter on the I/O side of the mux."
 		(exclude_from_sim no)
-		(at 264.16 244 0)
+		(at 105.41 244 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2087,7 +2087,7 @@
 	)
 	(wire
 		(pts
-			(xy 300.99 232.41) (xy 300.99 229.87)
+			(xy 300.99 222.25) (xy 300.99 219.71)
 		)
 		(stroke
 			(width 0)
@@ -2157,7 +2157,7 @@
 	)
 	(wire
 		(pts
-			(xy 264.16 240.03) (xy 264.16 242.57)
+			(xy 264.16 229.87) (xy 264.16 232.41)
 		)
 		(stroke
 			(width 0)
@@ -2597,7 +2597,7 @@
 	)
 	(wire
 		(pts
-			(xy 300.99 240.03) (xy 300.99 242.57)
+			(xy 300.99 229.87) (xy 300.99 232.41)
 		)
 		(stroke
 			(width 0)
@@ -2857,7 +2857,7 @@
 	)
 	(wire
 		(pts
-			(xy 264.16 232.41) (xy 264.16 229.87)
+			(xy 264.16 222.25) (xy 264.16 219.71)
 		)
 		(stroke
 			(width 0)
@@ -3066,7 +3066,7 @@
 		(uuid "3143fb18-35d8-53d0-8199-b0bd22d02e03")
 	)
 	(label "AGND"
-		(at 264.16 242.57 0)
+		(at 264.16 232.41 0)
 		(effects
 			(font
 				(size 1.1 1.1)
@@ -3366,7 +3366,7 @@
 		(uuid "83e1fe51-13da-5f99-bb76-2711569435f6")
 	)
 	(label "AGND"
-		(at 300.99 242.57 0)
+		(at 300.99 232.41 0)
 		(effects
 			(font
 				(size 1.1 1.1)
@@ -3676,7 +3676,7 @@
 		(uuid "f2df2375-36f9-5a30-b9aa-c4352647f3f5")
 	)
 	(label "SEED_3V3A"
-		(at 300.99 229.87 0)
+		(at 300.99 219.71 0)
 		(effects
 			(font
 				(size 1.1 1.1)
@@ -3726,7 +3726,7 @@
 		(uuid "f6395043-95a2-563d-86a3-06cb730f27ad")
 	)
 	(label "SEED_3V3A"
-		(at 264.16 229.87 0)
+		(at 264.16 219.71 0)
 		(effects
 			(font
 				(size 1.1 1.1)
@@ -3767,7 +3767,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 264.16 236.22 0)
+		(at 264.16 226.06 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3777,7 +3777,7 @@
 		(dnp no)
 		(uuid "00bfe6e2-9ed7-544d-b344-84f97a922fae")
 		(property "Reference" "C6"
-			(at 273.05 234.95 0)
+			(at 273.05 224.79 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3787,7 +3787,7 @@
 			)
 		)
 		(property "Value" "100 nF"
-			(at 273.05 237.49 0)
+			(at 273.05 227.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3797,7 +3797,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
-			(at 264.16 236.22 0)
+			(at 264.16 226.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3808,7 +3808,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 264.16 236.22 0)
+			(at 264.16 226.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3819,7 +3819,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 264.16 236.22 0)
+			(at 264.16 226.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4806,7 +4806,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 300.99 236.22 0)
+		(at 300.99 226.06 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4816,7 +4816,7 @@
 		(dnp no)
 		(uuid "a4d99714-6f0f-5aa4-b07f-607193e056a0")
 		(property "Reference" "C7"
-			(at 309.88 234.95 0)
+			(at 309.88 224.79 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4826,7 +4826,7 @@
 			)
 		)
 		(property "Value" "100 nF"
-			(at 309.88 237.49 0)
+			(at 309.88 227.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4836,7 +4836,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
-			(at 300.99 236.22 0)
+			(at 300.99 226.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4847,7 +4847,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 300.99 236.22 0)
+			(at 300.99 226.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4858,7 +4858,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 300.99 236.22 0)
+			(at 300.99 226.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

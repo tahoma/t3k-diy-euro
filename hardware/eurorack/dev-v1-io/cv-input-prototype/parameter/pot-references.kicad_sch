@@ -3,7 +3,7 @@
 (generator "eeschema")
 (generator_version "10.0")
 (uuid "ca4e9310-0097-517a-852b-b9c5414fe8bf")
-(paper "A3")
+(paper "USLedger")
 (title_block (title "Dev v1 · Pot reference supply") (rev "CV-A") (comment 1 "Issue 15 test fixture"))
 (lib_symbols
 (symbol "Device:C"
