@@ -90,11 +90,11 @@ approximately 8 KiB even when their downloadable JSON sizes differ substantially
 establish an upper percentile or maximum across the catalog, prove every possible accepted
 configuration fits 8 KiB, or turn 75 example presets into a guaranteed product capacity.
 
-An **8 KiB canonical-container cap** is a candidate to evaluate: all eleven observed files fit,
-with 212 bytes above their current 7,980-byte size. It remains a proposal. Adopting it would require
-an explicit encoding/padding/compatibility decision and matching validation in firmware, CLI and
-browser, rather than silently rejecting previously accepted inputs or relying on corpus averages.
-The sample cannot replace those enforced bounds.
+The pilot supported the **8 KiB canonical-container cap** later accepted in
+[#7](https://github.com/tahoma/t3k-diy-euro/issues/7). All eleven observed files fit, with
+212 bytes above their 7,980-byte size. The [catalog contract](preset-catalog-contract.md#admit-payloads-against-a-bounded-profile)
+records the limit and the evidence that would trigger a review. Firmware, CLI and browser
+still need matching validation.
 
 A broader corpus review should record its selection method, catalog/date coverage, compatibility
 failures and conversion version, then measure converted bytes as well as raw bytes. Existing

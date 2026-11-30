@@ -48,8 +48,16 @@ The main interface goals are:
 The active panel art uses light lettering on a black field, the pedal's solid T3K letter faces,
 and Arial Narrow labels. See the [artwork reference](docs/eurorack/front-panel-sketch.md#pedal-artwork-reference).
 
-The active sketches show **T3K (6 HP Mono)** and **ST3K (8 HP Stereo)**. Panel widths, parts, board stack,
-connector clearances and ergonomics still need physical validation. [Working front-panel sketch](docs/eurorack/front-panel-sketch.md)
+**T3K (6 HP Mono)** is the initial MVP and follows the pedal's single-channel DSP
+architecture. First bring up Mono audio and USB preset loading with the existing
+[pedal firmware and four-slot companion app](docs/eurorack/dev-v1-board-interface.md#first-mono-audio-with-the-pedal-firmware).
+Then test the push encoder with the same four presets in
+[#95](https://github.com/tahoma/t3k-diy-euro/issues/95).
+**ST3K (8 HP Stereo)** follows after
+[#4](https://github.com/tahoma/t3k-diy-euro/issues/4) qualifies its processing
+profiles and any required DSP changes are complete.
+Panel widths, parts, board stack, connector clearances and ergonomics still need
+physical validation. [Working front-panel sketch](docs/eurorack/front-panel-sketch.md)
 Both active sketches place the vertical `PROG` USB-C port near the right edge, beside the
 `PRESET` display.
 The Mono `SEL` encoder is centered below them. Stereo centers the `SEL.CV` jack and `SEL` encoder

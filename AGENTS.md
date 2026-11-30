@@ -149,10 +149,20 @@
   actual vector ink geometry. Verify the exported art and an actual-size print with the
   candidate hardware before panel release.
 - Power must follow the agreed Eurorack electrical interface and measured power budget.
-- Keep the active 6 HP mono and 8 HP stereo targets; 4 HP and stereo 6 HP studies are historical. Use the evolving
+- Build **6 HP T3K Mono** as the initial MVP using the pedal's single-channel DSP
+  architecture. Qualify the **8 HP ST3K Stereo** processing profiles separately in
+  [#4](https://github.com/tahoma/t3k-diy-euro/issues/4). The 4 HP studies and the
+  6 HP stereo study are historical. Use the evolving
   [front-panel sketch](docs/eurorack/front-panel-sketch.md) to discuss layout early and update it as
   component/display/SD decisions develop. Keep assumed envelopes and packing conflicts visible;
   #20 owns final component, cable/hand clearance, board-stack and manufactured-width validation.
+- Start hardware bring-up for 6 HP T3K Mono with the unchanged pedal firmware,
+  companion app, and four-slot bank on a verified, pedal-compatible bench fixture.
+  Then verify the push encoder on the same four slots with the existing app in
+  [#95](https://github.com/tahoma/t3k-diy-euro/issues/95). Keep expanded presets,
+  target negotiation, and Eurorack UI changes tracked for later iteration.
+  See the [bench plan](docs/eurorack/dev-v1-board-interface.md#first-mono-audio-with-the-pedal-firmware)
+  and [#7](https://github.com/tahoma/t3k-diy-euro/issues/7).
 - Follow ADR 0002's retained musical transfer functions, gate LOW/HIGH bounds, loading, +/-15 V
   input fault envelope and dry-audio quality targets. Component-dependent trip points, calibration,
   power budgets, measured preset-handoff bounds, display and storage remain with their named owners.

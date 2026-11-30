@@ -308,6 +308,17 @@
       ]
     },
     {
+      "key": "mono-four-slot-encoder",
+      "number": 95,
+      "title": "Bring up the Mono push encoder with the four-slot pedal bank",
+      "url": "https://github.com/tahoma/t3k-diy-euro/issues/95",
+      "area": "firmware",
+      "optional": false,
+      "blocked_by": [
+        5
+      ]
+    },
+    {
       "key": "preset-selector",
       "number": 28,
       "title": "Select 61 presets from the push encoder and semitone CV input",
@@ -317,7 +328,8 @@
       "blocked_by": [
         24,
         27,
-        70
+        70,
+        95
       ]
     },
     {

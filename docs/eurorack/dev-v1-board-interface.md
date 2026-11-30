@@ -54,6 +54,30 @@ The [Daisy Pod push-encoder circuit](hardware-compatibility.md#daisy-pod-push-en
 is a candidate for the PRESET A/B/push inputs on J1. Dev v1 can test the contacts and debounce
 before selecting the product parts and pull-ups.
 
+### First Mono audio with the pedal firmware
+
+Use the Dev v1 I/O fixture or a pedal-compatible bench harness to exercise the Mono
+signal path with an unchanged pedal build and the existing four-slot companion app.
+Follow [hardware qualification](hardware-compatibility.md#board-qualification-checklist)
+for supply, target identification, and restoration before applying power or flashing.
+
+- Check continuity and GPIO direction with all power removed. The pedal firmware drives
+  D24–D27 as preset LEDs. Disconnect any I/O drivers on D24 (right bypass), D25 (SPI spare),
+  and D26 (PRESET CV presence). Leave D27 open or verify its right FX load is suitable.
+  Isolate the encoder phases on D3/D4 and leave the four pedal selector inputs D1–D4 open
+  to boot preset 1. A temporary selector that grounds one input at a time can check all
+  four positions.
+- Start with the conditioned left audio input and output, the six shared ADC channels
+  A0–A5, and D23 held inactive or wired to a pedal-style momentary switch. Check dry and
+  processed audio with a known working bank containing a model in slot 1. Exercise the
+  pots, upload the four-slot bank with the existing app, and verify it loads after reboot.
+- Record the board and firmware revisions, the fixture, and what passed under
+  [#3](https://github.com/tahoma/t3k-diy-euro/issues/3).
+- In [#95](https://github.com/tahoma/t3k-diy-euro/issues/95), use the production push
+  encoder with a Mono test build and the same four-slot app and bank format. Verify
+  turn-to-browse and push-to-load on a bank with four populated slots. Test the display,
+  preset CV, and maintained bypass once their firmware is available.
+
 ### Power, service and reference
 
 - Generate the proposed nominal +5 V **CORE_VIN** on the I/O PCB and qualify the full voltage window

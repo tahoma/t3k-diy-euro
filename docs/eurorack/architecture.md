@@ -86,8 +86,8 @@ when that exact profile and its detector implementation have been qualified.
 The mono profile processes the left path with the shared six parameter controls and preset selector;
 stereo retains independent left/right state and the accepted linked-gate behavior. Do not allocate a second active DSP chain
 merely to keep the firmware binary common. Supported profiles still require measured resource and
-timing budgets. This decision does not freeze the proposed two-board construction, panel widths,
-release order or unused-channel analog termination. See
+timing budgets. The proposed two-board construction, panel widths and unused-channel
+analog termination still need qualification. See
 [interfaces](interfaces.md#analog-front-end-identification) and
 [ADR 0005](decisions/0005-seed3-resource-allocation.md).
 
@@ -189,8 +189,13 @@ The upstream [performance table](../../README-pedal.md#performance) reports mono
 48 frames/48 kHz and 480 MHz. These were not remeasured on a physical device in the initial baseline.
 Naively doubling those percentages is only a warning about feasibility, not a stereo measurement.
 
-The `dsp-feasibility` issue must produce a supported-profile matrix with worst-case callback cycles,
-actual clock/deadline, memory-region usage, audio/control/storage load, and transition behavior.
+The 6 HP T3K Mono is the initial MVP. It follows the pedal's single-channel DSP
+architecture while the 8 HP ST3K Stereo qualifies independent processing paths.
+Start [#4](https://github.com/tahoma/t3k-diy-euro/issues/4) with one A2-Lite NAM
+per channel and no IR. Then run the same cab IR on both channels with independent
+convolution histories at trial lengths of 256, 512, 1,024, 2,048 and 4,096 taps. Record a supported-profile matrix with worst-case callback
+cycles, remaining deadline margin, overruns, memory-region usage, audio/control
+load and preset transitions.
 Include the 16-step/s preset-sequencing R&D objective from ADR 0002: measure qualification,
 request-to-active time, temporary dry intervals, processed dwell and skipped steps under cold/warm
 and cache-hit/miss cases. Treat warm-state caching as an option to evaluate with explicit memory
@@ -245,8 +250,10 @@ carrier connector/routing details remain #20/#34.
 
 The [selector/capacity study](preset-capacity-and-selection.md) records the accepted 61-position
 push-encoder/CV selector alongside historical pot comparisons, 64/75-slot storage examples and
-per-GiB SD estimates. Those examples are not a worst-case 61-payload guarantee or an accepted 8 KiB
-container cap. The variable-count bank format does not require a power-of-two count.
+per-GiB SD estimates. The [catalog contract](preset-catalog-contract.md#admit-payloads-against-a-bounded-profile)
+records the accepted caps of 8 KiB per canonically packed NAM, 4,096 mono IR taps at 48 kHz
+and 1.75 MiB per V2 bank. ST3K Stereo runtime limits are pending #4. The variable-count
+bank format supports 61 rows.
 
 Qualify the accepted 61 positions against CV accuracy/noise, quantization stability, display
 presentation, storage space, load latency and supported processing profiles. More SD capacity alone
