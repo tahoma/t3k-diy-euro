@@ -56,4 +56,19 @@ layer count.
 KiCad physical DRC reported zero findings. Schematic parity reports six
 missing footprints only, for J4, J1701, SW1, SW2, U1103 and U1221. The XML
 comparison verified all 1,333 logical pad assignments on the placed parts.
-The draft has 499 unrouted connections. It is a placement review source.
+KiCad's DRC report lists 499 unrouted entries. The board connectivity API
+counts 1,133 open pairs in the placement baseline. It is a placement review
+source.
+
+## First routing pass
+
+The raw ±12 V input has seven 1.00 mm front-copper segments without vias.
+J5 pins 1 and 2 reach D81.1. J5 pins 9 and 10 reach D80.2 and D82.2.
+That reduces the connectivity count to 1,128 open pairs. Physical DRC still
+reports zero violations and the same six footprint omissions.
+[Raw input copper](figures/dev-v1-raw-power-routing.png)
+
+Route the J5 returns, protected rail and regulator loops, ground reference,
+and VIN links before first-power review. Confirm the copper thickness,
+thermal margin and regulator placement as part of that review. The
+source remains an unrouted design outside the raw entry paths.
