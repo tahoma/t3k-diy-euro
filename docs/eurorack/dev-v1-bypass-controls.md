@@ -8,14 +8,13 @@ conditioner and output driver. See the [#17 left-audio draft](left-audio-path.md
 and [issue #18](https://github.com/tahoma/t3k-diy-euro/issues/18).
 
 Open the [Dev v1 project](../../hardware/eurorack/dev-v1-io/t3k-euro-dev-v1-io.kicad_pro).
-Page 1 is bench power. Use the sheet boxes at upper right to open
-**Left audio bench** on page 2, **Left bypass controls** on page 3, or
-**Right bypass controls** on page 6.
+From **Board overview**, open **Left bypass controls** or **Right bypass controls**.
+The JP5 audio connection for the plug-in adapter is on **Left audio bench**.
 
 - [Dev v1 bypass controls](../../hardware/eurorack/dev-v1-io/t3k-euro-dev-v1-bypass-controls.kicad_sch) · [Schematic preview](figures/dev-v1-bypass-controls-draft.png)
 - [Plug-in adapter project](../../hardware/eurorack/dev-v1-io/optional-bypass-adapter/t3k-euro-dev-v1-bypass-adapter.kicad_pro) · [Schematic preview](figures/dev-v1-bypass-adapter-draft.png)
 - [Plug-in adapter schematic](../../hardware/eurorack/dev-v1-io/optional-bypass-adapter/t3k-euro-dev-v1-bypass-adapter.kicad_sch)
-- [Shared processor D23 preview](figures/processor-left-bypass-draft.png) · [Schematic](../../hardware/eurorack/processor/t3k-euro-processor.kicad_sch)
+- [Shared processor project](../../hardware/eurorack/processor/t3k-euro-processor.kicad_pro), **Seed3 carrier and power** · [D23 draft preview](figures/processor-left-bypass-draft.png)
 
 ## One command, two links
 

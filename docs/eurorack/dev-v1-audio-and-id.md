@@ -8,15 +8,15 @@ covers the rest of the Mono/Stereo front-panel inventory and isolation
 points.
 
 Open the [Dev v1 project](../../hardware/eurorack/dev-v1-io/t3k-euro-dev-v1-io.kicad_pro).
-The sheet boxes at upper right open **Left audio bench** on page 2,
-**Left bypass controls** on page 3, **Right audio bench** on page 4 and
-**Panel ID selector** on page 5, and **Right bypass controls** on page 6.
+From **Board overview**, open **Left audio bench** for the left circuit and J2,
+**Right audio bench** for the right circuit, or **Panel ID selector** to review
+the 16 settings. The bypass circuits have separate left and right sheets.
 
-- [Six-sheet Dev v1 overview](figures/dev-v1-io-overview-draft.png)
+- [Dev v1 board overview preview](figures/dev-v1-io-overview-draft.png)
 - [Left audio and test points](left-audio-path.md)
 - [Right audio schematic](../../hardware/eurorack/dev-v1-io/t3k-euro-dev-v1-audio-right.kicad_sch) · [Preview](figures/dev-v1-right-audio-draft.png)
 - [ID selector schematic](../../hardware/eurorack/dev-v1-io/t3k-euro-dev-v1-panel-id.kicad_sch) · [Preview](figures/dev-v1-panel-id-draft.png)
-- [Shared processor schematic](../../hardware/eurorack/processor/t3k-euro-processor.kicad_sch) · [Preview](figures/processor-stereo-id-draft.png)
+- [Shared processor project](../../hardware/eurorack/processor/t3k-euro-processor.kicad_pro), **Seed3 carrier and power** · [Audio and ID draft preview](figures/processor-stereo-id-draft.png)
 
 ## Audio links
 
