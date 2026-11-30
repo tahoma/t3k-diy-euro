@@ -41,7 +41,7 @@ and the slash is approximately 0.20 mm.
 
 Both panels place legends below their associated hardware. Mono centers the parameter-pot
 legends below the shafts, using a 14.82 mm row pitch to clear the modeled 12 mm washers.
-The parameter jacks read `GAIN.CV`, `THRESH.CV` and `VOL.CV`. Periods join two-part labels,
+The parameter jacks read `GAIN.CV`, `THRSH.CV` and `VOL.CV`. Periods join two-part labels,
 including `SEL.CV` and the Stereo channel suffixes.
 
 The Stereo parameter CV row, Mono EQ CV row, audio jack labels and Mono `SEL.CV` use glyph
