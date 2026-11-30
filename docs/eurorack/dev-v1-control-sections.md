@@ -32,6 +32,49 @@ Keep the bench service headers and posts separate from panel controls. The
 describe captured circuits and their bench jumpers. The [#15 CV prototypes](protected-cv-prototypes.md)
 provide separate parameter and SEL.CV circuit drafts for characterization.
 
+## Standalone parameter input draft
+
+The [Dev v1 schematic](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_pro)
+uses one repeated sheet for GAIN/LOW, THRSH/MID and VOL/HIGH. Each section
+buffers an Alpha 10 kΩ linear pot with a through-hole AD823ANZ candidate.
+The Qingpu switched jack selects the buffered wiper with the jack empty and
+the external CV when patched. A 2.20 kΩ series resistor limits current during
+contact overlap. Use AGND for the references, pots and jack sleeves.
+[Parameter bank overview](figures/dev-v1-parameter-controls-draft.png) ·
+[Unipolar and bipolar pair](figures/dev-v1-parameter-pair-draft.png)
+
+J950 accepts the provisional ±5.11 V pot references and AGND. The three unipolar
+pots use AGND at their low end. The EQ pots use the negative reference at their
+low end. The buffer stages run from the protected analog rails.
+
+Each channel exposes a raw send and a separate bounded return through keyed
+headers. Start with each ADC link open. A 47 kΩ pull-down on the
+Seed side defines the disconnected ADC input. The raw send can carry the full
+jack voltage. Close an ADC link only after verifying the protected return in the
+powered, power-off and partial-power cases. Use the [#15 ordinary-cell fixture and
+test limits](protected-cv-prototypes.md#bench-verification) for those checks.
+
+| Parameter | Raw send and probe | Conditioned return and probe | ADC link |
+| --------- | ------------------ | ---------------------------- | -------- |
+| GAIN      | J901 / TP900       | J902 / TP901                 | JP900    |
+| THRSH     | J931 / TP930       | J932 / TP931                 | JP930    |
+| VOL       | J961 / TP960       | J962 / TP961                 | JP960    |
+| LOW       | J973 / TP972       | J974 / TP973                 | JP972    |
+| MID       | J1003 / TP1002     | J1004 / TP1003               | JP1002   |
+| HIGH      | J1033 / TP1032     | J1034 / TP1033               | JP1032   |
+
+Pin 1 carries the signal and pin 2 is AGND at both headers. Pin 3 is
+unconnected on the return. The four-pin J950 uses pin 1 for +5.11 V, pin 2 for
+AGND and pin 3 for −5.11 V. Pin 4 is unconnected. The temporary bench hookup
+provides the references and protection for testing individual channels before
+that circuitry is integrated.
+
+The next design step adds onboard references, attenuation and fault isolation,
+then verifies both range options before qualifying all six channels. SEL.CV and
+its independent insertion signal are separate work. For stock firmware, arrange
+defined, usable levels for all six ADCs during the [first audio bench
+pass](dev-v1-board-interface.md#first-mono-audio-with-the-pedal-firmware).
+
 ## Passive tuning on the bench
 
 Use dual through-hole and 1206 hand-solder footprints on Dev v1 where the bench
