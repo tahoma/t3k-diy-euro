@@ -1,0 +1,190 @@
+# Standalone Dev v1 first power and stock pedal smoke
+
+Use this sequence on an assembled, reviewed standalone Dev v1 under
+[#109](https://github.com/tahoma/t3k-diy-euro/issues/109). The first milestone
+is conditioned left-channel audio and the unchanged four-slot pedal workflow
+under [#3](https://github.com/tahoma/t3k-diy-euro/issues/3). Hand that evidence to
+[#95](https://github.com/tahoma/t3k-diy-euro/issues/95) before exercising the
+encoder with Eurorack firmware.
+
+Start from the [Dev v1 KiCad project](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_pro),
+the as-built BOM and the [hardware qualification checklist](hardware-compatibility.md#board-qualification-checklist).
+Record the PCB/Seed3 revision, stuffing options, approved supply/load limits, bench
+instruments, host and app version, pedal binary hash, bootloader version, and a
+known recovery procedure. Back up any existing user bank and identify independent
+firmware and bank regions before writing either. Schematics, models and host checks
+are design evidence. This worksheet records hardware measurements after assembly.
+
+## Unpowered inspection and initial link state
+
+Remove the Seed, USB, bench power and all patches. Inspect orientation, solder joints,
+electrolytic and diode polarity, feedback part values, and the power connector key.
+Measure rail-to-return resistance, regulator shorts, connector pin continuity,
+and the carrier's intended AGND–DGND bond. Use one controlled scope ground reference
+or isolated probes so instrumentation preserves the measured return path.
+
+| Circuit                   | Initial state and stock compatibility                                                                                                                                                             |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Power                     | Start with JP80 and JP1 open. Disconnect J5 and J6 while changing either shunt.                                                                                                                   |
+| Left audio                | Start with JP3, JP4 and JP201 open. Fit JP3 and JP4 and select JP201 1–2 for the codec path after checking the isolated stages.                                                                   |
+| Right audio               | JP8 and JP9 open at inspection. For the stock Mono run, use JP8 2–3 to terminate the right input stage at AGND once verified. Leave JP9 open.                                                     |
+| Bypass                    | JP6 and JP7 open for the stock run. Keep JP11 open, as stock drives D24/H31 as a preset LED output. JP202 and JP252 open during the stock run to isolate both gate-command supply sections.       |
+| Analog bypass experiment  | Leave the optional parts unpopulated where specified and JP610 and JP611 open. Keep JP201 in the verified codec-direct position for stock audio.                                                  |
+| Encoder and SEL.CV        | JP31–JP33, JP1101 and JP1102 open. Stock uses D3/D4 as rotary inputs and drives D26/H33 as a preset LED output.                                                                                   |
+| FX, display and expansion | JP1200, JP1210 and JP1220–JP1222 open. Leave JP1701 and JP1710 open and SPI circuits disconnected. Check all drivers on stock LED pins D24–D27/H31–H34, including anything on D25/H32 or D27/H34. |
+| Panel ID                  | JP10 open during inspection. The stock application reads six ADCs and ignores this ID. After the section is checked, fit one JP10 shunt at 1–2 for Dev code 0x0 if capturing the ID measurement.  |
+| Parameter ADCs            | Leave all six links in the ADC table below open until the isolated source or stock-compatible harness has been checked. Leave external CV jacks empty for the first smoke.                        |
+
+Confirm references, pad numbers and shunt orientation against the assembled variant.
+Use DGND for digital switches and AGND for audio and ADC stimulus. Preserve the
+documented [return and section-isolation plan](dev-v1-control-sections.md).
+
+## First power and USB isolation
+
+1. With the Seed out and both VIN shunts open, connect a verified keyed,
+   current-limited bipolar bench supply to J5. Pins 1–2 carry −12 V, pins 3–8
+   are DGND, and pins 9–10 carry +12 V. Verify polarity at the cable and board.
+   Ramp from zero with the reviewed current limits. Measure the protected analog
+   rails at TP481 and TP482, local `CTRL_5V` at TP80 and the return at TP81.
+   Record voltage, current, ripple and inrush. The protected analog and control
+   rails can be live with both VIN links open.
+2. With power disconnected, verify JP80 independently. J5 feeds the local
+   converter and D83 through JP80 1–2. J6 is the optional +5 V Seed-only service input
+   through D84 and JP80 2–3. Use a current-limited supply for that check.
+   Verify J6 pin 1 positive and pin 2 return if that branch is stuffed. Apply
+   one supply at a time. Measure `CORE_VIN` at TP1 relative to TP3/DGND.
+   With JP1 open, TP2 verifies the isolated `SEED_VIN` side. With power removed,
+   fit JP1 for the selected branch and repeat the voltage and load-step check
+   at TP2/H39 using the reviewed Seed load. The existing provisional check is
+   4.25–5.25 V steady at H39 and above 4.0 V during load steps. Record actual
+   drop and headroom using the received Seed3 revision's limits.
+3. Remove all supplies and fit the verified Seed orientation. Start with USB
+   only and JP1 open. Use a known data-capable lead on the onboard Seed3 USB-C
+   port. Confirm enumeration and record H39/TP2, H21/3V3A, H38/3V3D and the
+   supposedly inactive local rails. If a measurement shows unexpected rail rise,
+   limiting, wrong polarity, or unexplained current, stop at that state and
+   resolve it before powering another domain.
+4. Exercise the following states in order. Power down before changing links.
+   Confirm isolation of the unused inputs and VBUS, probe return potentials,
+   and measure overshoot while attaching/removing USB and the chosen supply
+   in both orders. Prove allowable VBUS direction with a suitable USB test
+   fixture before attaching a host in combinations that could backfeed it.
+   Check the provisional inactive protected-source limit of 100 mV across
+   1 kΩ after five seconds, including enumeration. Record any pulse above
+   steady-state limits separately. Repeat the cases with the intended stock
+   stuffing and shunts before the audio run.
+
+| State                         | VIN selection        | Evidence to capture                                                                                                                             |
+| ----------------------------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| All off                       | Sources disconnected | Verify stored charge has decayed and note any rail residual.                                                                                    |
+| USB only                      | JP80 and JP1 open    | Verify Seed startup and USB enumeration with unpowered carrier analog blocks.                                                                   |
+| J6 service only, if populated | JP80 2–3, JP1 closed | Verify +5 V service and inactive J5/analog supply paths.                                                                                        |
+| J5 only                       | JP80 1–2, JP1 closed | Verify protected analog rails, VIN, and qualified load steps with no USB VBUS injection.                                                        |
+| J5 and USB, separate VIN      | JP80 and JP1 open    | J5 powers the carrier; USB powers the Seed. Verify isolation and current before using this state for audio and upload.                          |
+| J5 and USB, shared VIN        | JP80 1–2, JP1 closed | Repeat in both attachment orders and measure sharing and USB VBUS. Use only after qualifying this VIN/USB combination.                          |
+| J6 and USB, if applicable     | JP80 2–3, JP1 closed | Repeat in both attachment orders for the service branch, with J5 off.                                                                           |
+
+See the [standalone power design and targets](dev-v1-board-interface.md#dev-v1-bench-power-draft-14).
+J6 or USB alone can exercise Seed startup and transport. The left analog stages
+need qualified bipolar rails at J5 for the audio test.
+
+## Set known ADC inputs before enabling audio
+
+The [stock pin map](../../t3k_pedal.h) and [control loop](../../t3k_pedal.cpp)
+consume the normalized raw ADC values. Approximately half measured full scale
+is a bench starting point where the table calls for 0.5. Treat 1.65 V as an
+illustration for a 3.3 V converter full-scale reference, then verify actual
+voltages and, where available, reported samples on the received hardware.
+
+| Panel control | Stock ADC / Seed header | Open link | Stock smoke starting value                                                                                  |
+| ------------- | ----------------------- | --------- | ----------------------------------------------------------------------------------------------------------- |
+| GAIN          | A0 / H22                | JP900     | 0.5 full scale gives unity input gain because stock applies twice the ADC value.                            |
+| VOL           | A1 / H23                | JP960     | 0.5 full scale initially. The ADC value scales both dry and processed audio. Raise with headroom if needed. |
+| LOW           | A2 / H24                | JP972     | 0.5 full scale gives nominally flat bass EQ.                                                                |
+| MID           | A3 / H25                | JP1002    | 0.5 full scale gives nominally flat mid EQ.                                                                 |
+| HIGH          | A4 / H26                | JP1032    | 0.5 full scale gives nominally flat treble EQ.                                                              |
+| THRSH         | A5 / H27                | JP930     | 0 V to AGND disables the gate. Stock uses a gate-off threshold of at most 0.02 full scale.                  |
+
+The 47 kΩ Seed-side pull-downs drive the disconnected ADCs toward zero.
+That is useful for isolation, but an all-open bank makes GAIN and VOL zero.
+A stock audio smoke needs a deliberate bounded stimulus on GAIN, VOL and the
+three EQ channels. Full CCW on an uncalibrated conditioner can leave A5 above
+the stock gate-off zone. Measure A5 directly or use the reviewed zero reference.
+
+Prefer a qualified, measured conditioner for pot testing. For the first
+fixed-level run, use a reviewed passive divider harness derived from the
+qualified Seed analog rail and referenced to AGND, or an isolated tracking
+test source with equivalent behavior. Verify that every temporary source
+follows the analog rail through startup and shutdown, remains within the ADC
+voltage range, and can settle with the 47 kΩ load and ADC sampling. Budget
+divider and probe loading on H21. With all power off, use continuity to
+identify the Seed-side pin 2 of the corresponding ADC header before
+connecting the harness. Keep its shunt open so only the temporary source
+can drive the ADC. Tie A5 to AGND only at this isolated test node. Leave every
+raw send on the jack side disconnected from the harness and ADC.
+
+Close a channel link for a pot sweep only after removing its temporary
+source and checking the actual conditioner in the powered, unpowered and
+partial-power states. Record fixed-input smoke and pot sweeps separately.
+The [section drawing and refs](dev-v1-control-sections.md#standalone-parameter-input-draft)
+identify the raw sends and conditioned returns.
+
+## Stock mono audio and four-slot bank
+
+1. Inspect the [left audio path](left-audio-path.md#first-bench-pass). After
+   qualifying the stages, fit JP3 and JP4 and one JP201 shunt at 1–2 while
+   unpowered. Drive J106 with a low-level, zero-DC mono test tone. Observe the
+   conditioned input at TP201/H16, the Seed output at TP203/H18, driver input
+   at TP202, and J7/TP106 with the reviewed load and AGND return. Check for
+   clipping, unexpected offset and oscillation before increasing signal.
+2. Verify a recoverable, compatible pedal image. Connect the onboard USB-C
+   port and use the stock [firmware procedure](../../README-pedal.md#flashing)
+   only when an install is needed and approved for this module. Record the
+   enumerated runtime port and bootloader/DFU state. Leave stock D1–D4/H2–H5
+   unasserted to boot display preset 1 (internal index 0). With JP6 open,
+   D23/H30 idles high. To exercise stock bypass use a reviewed
+   momentary-to-DGND control on D23, fitted with power off. The stock
+   firmware toggles on the debounced release. Record dry and active audio
+   using the same left input. Use a known working model in slot 1 to
+   distinguish true processing from the stock model-failure dry fallback.
+3. Use the existing companion app to upload a known four-slot V2 bank using
+   the [stock app procedure](../../README-pedal.md#loading-presets). Keep the
+   software DFU trigger available, verify USB returns to runtime after the
+   write, read the bank back with **Sync from pedal**, and confirm preset 1
+   reloads after a cold restart. Record bank identity, slot structures,
+   observed active slot and audio. Repeat an upload with a known changed
+   slot or bank identifier to verify persistence, using authorized test
+   data. Changing the bank and installing firmware are separate operations.
+4. A temporary passive stock selector can assert exactly one D1–D4/H2–H5
+   input to DGND after its pin directions and isolation are verified. Test
+   all four positions with a known bank if this harness is available.
+   Record slot 1 only when that is the tested selection. Leave JP31–JP33
+   open during any stock selector test. Record in [#3](https://github.com/tahoma/t3k-diy-euro/issues/3)
+   and [#109](https://github.com/tahoma/t3k-diy-euro/issues/109) the supply
+   and shunt state, actual pot/ADC values, scope amplitudes and the USB
+   transitions. Attach the bank and firmware identifiers to the result.
+
+The stock callback copies left input to both channels and applies VOL even
+in its dry branch. Treat the result as a stock audio/transport milestone.
+Stereo independence, parameter-independent Eurorack dry routing, and
+mounted product USB are separate checks. Use the measured board clock, sample
+rate and block size if collecting supplemental timing in #3. See the
+[compatibility notes](hardware-compatibility.md#firmware-and-bootloader-compatibility).
+
+## Handoff after the stock smoke
+
+The [encoder milestone](https://github.com/tahoma/t3k-diy-euro/issues/95)
+uses the same bank and app with the Mono test firmware. Retire the
+temporary rotary harness before fitting JP31–JP33. Confirm that firmware
+has stopped driving the four stock preset LED outputs, including during
+DFU entry, before connecting the affected Eurorack paths. Keep SEL.CV
+JP1101/JP1102 isolated until its analog and insertion checks are complete.
+Then stage right audio, the six pot/CV cells, SEL.CV including a patched
+0 V source, bypass, FX and display individually. Report power/audio and
+control evidence to [#105](https://github.com/tahoma/t3k-diy-euro/issues/105)
+and [#106](https://github.com/tahoma/t3k-diy-euro/issues/106).
+
+Record each case as pass, fail or pending with relevant scope captures,
+meter loading, bank identity, and any substitutions. Open fit, current,
+backfeed, or hardware measurements remain visible under #109 and the
+corresponding subsystem issue.

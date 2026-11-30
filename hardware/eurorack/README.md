@@ -79,6 +79,8 @@ positions before #95. See the [pedal pin definitions](../../t3k_pedal.h) and
 [#108](https://github.com/tahoma/t3k-diy-euro/issues/108)'s planned bench configuration.
 
 The schematic captures both audio and bypass paths, the SEL encoder and all 16 ID positions.
+Review the [standalone placement draft](../../docs/eurorack/dev-v1-placement.md)
+and [first-power plan](../../docs/eurorack/dev-v1-bringup.md) before layout release.
 The six parameter pots and normalled CV jacks have separate raw sends, conditioned returns
 and default-open ADC links. SEL.CV uses its own high-impedance buffer and jack detector.
 The optional left analog bypass shares the gate or toggle command. The
