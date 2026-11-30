@@ -11,7 +11,7 @@ remain with [#8](https://github.com/tahoma/t3k-diy-euro/issues/8) and
 | ------ | ------------------- | --------------------------------------------------------- |
 | JP1200 | D28/H35             | Left FX LED command.                                      |
 | JP1210 | D27/H34             | Right FX LED command.                                     |
-| JP1220 | Protected CTRL_5V   | Power for the dedicated MCP1700 display regulator.         |
+| JP1220 | Protected CTRL_5V   | Power for the dedicated MCP1700 display regulator.        |
 | JP1221 | D11/H12             | Seed3 I²C clock through the powered-off-safe buffer.      |
 | JP1222 | D12/H13             | Seed3 I²C data through the powered-off-safe buffer.       |
 

@@ -68,7 +68,18 @@ That reduces the connectivity count to 1,128 open pairs. Physical DRC still
 reports zero violations and the same six footprint omissions.
 [Raw input copper](figures/dev-v1-raw-power-routing.png)
 
-Route the J5 returns, protected rail and regulator loops, ground reference,
-and VIN links before first-power review. Confirm the copper thickness,
-thermal margin and regulator placement as part of that review. The
-source remains an unrouted design outside the raw entry paths.
+## Regulator and decoupling
+
+C82 and C83 sit below U80. Moving three resistors to their own signal blocks
+made room for the short capacitor paths while keeping J5, U80, D82, D83 and
+the seven existing raw-input traces in place. Seventeen new 1.00 mm traces
+connect D82 to the regulator input, the output to D83, and each capacitor to
+U80's supply and return pads. Through-hole pads connect layers at the
+component leads. The measured copper path including return is 13.37 mm for
+C82 and 10.08 mm for C83. Physical DRC still reports zero findings. The
+board connectivity API counts 1,122 open pairs.
+[Regulator copper](figures/dev-v1-converter-routing.png)
+
+Complete the J5 and regulator returns, ground reference, protected ±12 V
+distribution and VIN links before first-power review. Confirm copper
+thickness, thermal margin and switching behavior in that review.
