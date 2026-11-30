@@ -28,6 +28,11 @@ separate powered-off-safe insertion output. These needs may justify surface-moun
 if the through-hole options cannot meet them. Record the specific limitation and proposed
 assembly method before building either fixture.
 
+The captured bench footprints include 0.65 mm TSSOP for the ADG5412F and
+TMUX1574, 0.65 mm VSSOP for the OPA2391, and 0805 passives in the SEL.CV fixture.
+These are draft fixture assignments. Under #16, qualify the product through-hole
+implementation against the same fault, leakage and settling tests before reusing a cell.
+
 The [parameter fixture](../../hardware/eurorack/dev-v1-io/cv-input-prototype/parameter/README.md)
 uses a switched TS jack with a buffered 10 kΩ pot on
 the normal contact. The patch tip drives the nominal 100 kΩ attenuator and
