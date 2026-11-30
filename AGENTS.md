@@ -131,8 +131,11 @@
   On Dev v1, provide large hand-solder SMT pads alongside through-hole pads at passive tuning sites
   where there is room to swap parts with soldering tweezers. Fit one package per site. For other
   hand-soldered SMT on Dev v1, record why through-hole or preassembled parts cannot practically
-  exercise the feature and favor the largest practical package. Review any
-  product exceptions before PCB freeze. Favor board-mounted connections and preterminated plug-in
+  exercise the feature and favor the largest practical package. For a product circuit with a
+  demonstrated placement or routing constraint, evaluate targeted large or medium hand-solderable
+  SMT passives alongside the through-hole alternative. Compare fit, routing, parts cost and DIY
+  assembly effort. Get project-owner approval before selecting an SMT alternative for the product
+  BOM or committing it at PCB freeze. Favor board-mounted connections and preterminated plug-in
   cables to minimize flying wires.
 - Check with the project owner before adopting or budgeting any extra custom-fabricated part,
   tooling, or paid fabrication step beyond the planned PCBs and faceplates, including for prototypes.
@@ -177,6 +180,10 @@
   **description as part of the same task**. A native sub-issue relationship does not replace that
   description entry. Keep `docs/eurorack/roadmap.md` and `docs/eurorack/issues.json` synchronized,
   and add the appropriate native sub-issue and blocked-by relationships as well.
+- Separate first-board design from tests that require fabricated or powered hardware. Close design
+  issues on reviewable drawings, schematic/layout verification, justified margins, and a named test
+  plan. Put the measurements, pass/fail targets and test evidence in separate post-fabrication
+  issues blocked by assembly. Those issues gate hardware qualification and release.
 - Use the issue's native GitHub **status** as the workflow source of truth: Backlog, Todo,
   In progress, In review, Done, Not planned or Duplicate. Read the native `status` field; open/closed
   state alone does not distinguish these values. Use In progress when work starts, In review when
@@ -229,14 +236,31 @@
   common supply rails, and the occasional long connection that would otherwise obscure the circuit.
   Keep useful test-point and interface net names on the drawn network. For redraws, compare the
   project netlist and run ERC to verify the pin connections and named interfaces.
+- Build Dev v1 as one bench PCB with the Seed3 and the Mono/Stereo I/O superset. Use the
+  [dedicated KiCad project](hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_pro), retain the
+  Seed-side signal names and domains, and provide all 16 panel-ID settings, default-open section
+  shunts and accessible male-header probes. Start with isolated bench power and stock left
+  audio plus USB via the Seed3 port. Add four-slot encoder testing in #95 and stage right audio,
+  CV and bypass with individual isolation. Keep design verification in #108 and fabrication,
+  assembly and powered bench qualification in #109.
+- Keep the shared processor, Mono v1 and Stereo v1 schematic and placement work moving in
+  parallel with Dev v1. Use the product stack and its own verification gates for release.
 - Use the same [through-hole direct J1/J2 mating interface](docs/eurorack/dev-v1-board-interface.md)
-  on Dev v1, Mono v1 and Stereo v1 with the shared processor. Carry the selected connector pair,
-  orientation, placement datums, spacing and logical pin mapping across all three layouts.
-  A bench extension may plug into that interface for probing or isolation.
-- Keep common rack power, codec audio stages and Seed-side bypass receivers on the processor.
-  Keep jack normaling, gate qualification, physical controls and the ID coding resistor on the
-  I/O boards. J1 supplies panel power from the processor and J2 carries rack-level audio.
-  Follow the current interface pinout.
+  for Mono v1, Stereo v1 and processor-mated Dev v2. Carry the selected connector pair,
+  orientation, placement datums, spacing and logical pin mapping across those layouts.
+  Track the passive J1/J2 coupon design in #110 and physical mating, clearance and continuity
+  checks in #111. Use Dev v2 (#112) for powered processor-mated exercise of the product interface.
+  The mated bench schematic in `hardware/eurorack/dev-v1-io/` is the reference for Dev v2.
+- Keep rack power, the left codec audio stage, encoder bias/filtering and Seed-side bypass
+  pull-ups on the processor in the mated stack. Dev v2 and Stereo carry the right audio stage
+  and its bypass receiver on their I/O boards.
+  Hardwire the regulated rack supply through its protection diode to Seed3 VIN and connect
+  Seed3 H18 directly to the left output stage. Keep the VIN source selector JP80, Seed VIN
+  isolation JP1, and left codec output bridge JP201 on standalone Dev v1 only.
+  Keep jack normaling, gate qualification, physical controls and ID coding on the I/O boards. J1
+  supplies panel power. J2 carries left rack-level and right codec-level audio. Follow the interface
+  pinout. Trial processor-side CV conditioning within the common THT envelope before committing
+  its connector signal domains.
 - Use the frozen v1 [resource map](docs/eurorack/interfaces.md#seed3-resource-allocation) and
   [ADR 0005](docs/eurorack/decisions/0005-seed3-resource-allocation.md) for schematic and firmware
   design. Track received-module checks in #80 before fabrication-package approval in #37 and

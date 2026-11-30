@@ -1,0 +1,5 @@
+(fp_lib_table
+    (version 7)
+    (lib (name "T3K_Processor")(type "KiCad")(uri "${KIPRJMOD}/../processor/T3K_Processor.pretty")(options "")(descr "Shared Seed3 socket footprint"))
+    (lib (name "T3K_Dev_Tuning")(type "KiCad")(uri "${KIPRJMOD}/../dev-v1-io/T3K_Dev_Tuning.pretty")(options "")(descr "Bench alternative through-hole and hand-solder tuning footprints"))
+)

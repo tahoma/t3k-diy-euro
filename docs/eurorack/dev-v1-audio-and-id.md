@@ -1,14 +1,17 @@
 # Dev v1 audio and panel ID
 
-Dev v1 brings out separate left and right rack jacks and isolation shunts for
+Single-board Dev v1 brings out separate left and right rack jacks and isolation shunts for
 [#17](https://github.com/tahoma/t3k-diy-euro/issues/17). Leave sections open
 for bench injection, configure a single codec channel to emulate T3K Mono,
-or connect both for ST3K Stereo. The common processor supplies the active audio stages.
+or connect both for ST3K Stereo. Dev v1 houses both stages on its own PCB. Reuse the
+audio cells and all 16 ID coding resistor values below when capturing local links and
+returns in #108. Measure the assembled board under #109.
 The [Dev v1 control-section plan](dev-v1-control-sections.md)
 covers the rest of the Mono/Stereo front-panel inventory and isolation
 points.
 
-Open the [Dev v1 project](../../hardware/eurorack/dev-v1-io/t3k-euro-dev-v1-io.kicad_pro).
+The diagrams, designators and J2 references below describe the earlier mated Dev draft,
+retained for Dev v2. Open the [mated reference project](../../hardware/eurorack/dev-v1-io/t3k-euro-dev-v1-io.kicad_pro).
 From **Board overview**, open **Left audio bench** or **Right audio bench** for jacks
 and isolation, **Processing board interface** for J2, or **Panel ID selector** for
 the 16 settings. The bypass circuits have separate left and right sheets.
@@ -21,20 +24,22 @@ the 16 settings. The bypass circuits have separate left and right sheets.
 
 ## Audio links
 
-The common processor carries both through-hole AD823 stages and their supply.
+The common processor and Dev I/O each carry one through-hole AD823 stage.
 Dev JP3/JP4 isolate the left rack jacks and JP8/JP9 isolate the right. TP108
 and TP118 probe the jack-side rack inputs. TP106 and TP116 probe the rack
 outputs with their respective links closed. TP107 and TP117 provide AGND.
-Use the processor's TP201/TP211 to probe the codec inputs and TP202/TP212 to
-inject at the output drivers with the Seed removed or its output isolated.
+Use product TP201 for the left codec input and TP203 for the left codec output.
+Use TP211/TP212 on the mated Dev draft for the corresponding right signals. Inject at a
+product output test point only with the Seed removed. On standalone Dev v1, open JP201
+before injecting at the left driver input TP202 with a Seed fitted.
 [Shared stage and test points](left-audio-path.md)
 
-| Bench setup                  | JP10 ID   | JP8 right input               | JP9 right output |
-| ---------------------------- | --------- | ----------------------------- | ---------------- |
-| Dev v1, isolated first power | 1–2 · 0x0 | Open                          | Open             |
-| Emulate Mono v1              | 3–4 · 0x1 | 2–3 · RACK_AUDIO_IN_R to AGND | Open             |
-| Emulate Stereo v1            | 5–6 · 0x2 | 1–2 · route IN.R              | Closed           |
-| Invalid-ID startup check     | Open      | Open                          | Open             |
+| Bench setup                  | JP10 ID   | JP8 right input                 | JP9 right output |
+| ---------------------------- | --------- | ------------------------------- | ---------------- |
+| Bench ID, isolated power-up  | 1–2 · 0x0 | Open                            | Open             |
+| Emulate Mono v1              | 3–4 · 0x1 | 2–3 · right stage input to AGND | Open             |
+| Emulate Stereo v1            | 5–6 · 0x2 | 1–2 · route IN.R                | Closed           |
+| Invalid-ID startup check     | Open      | Open                            | Open             |
 
 Fit the left shunts when the processor stages are qualified and the jack
 path is needed. Change shunts with audio, USB and bench sources disconnected.
@@ -47,8 +52,8 @@ JP10 is a through-hole **2 × 16** header with one removable 2.54 mm shunt.
 Each numbered row connects J2.19 through its own coding leg to J2.20 AGND.
 Place the shunt **across one row** labeled `0`–`F`. Seed3 reads the divider
 at H29 (A7 / D22 / PA5, ADC index 7). The 10 kΩ upper resistor on the
-shared processor uses H21 / 3V3A as its provisional reference. The Dev v1
-fixture supplies the lower leg.
+shared processor uses H21 / 3V3A as its provisional reference. In the mated draft the I/O
+board supplies the lower leg. In single-board Dev v1 both legs are local.
 
 | Code  | JP10 pins | Refdes | Coding resistor | Nominal % FS | Initial tolerance % FS |
 | ---   | ---       | ---    | ---             | ---          | ---                    |
@@ -143,5 +148,6 @@ PRESET presence still determine which functions the fixture can exercise.
    report unsupported codes. Test open/high, a deliberate short/low and power/USB
    sequencing. Repeat on the assembled carrier under [#81](https://github.com/tahoma/t3k-diy-euro/issues/81).
 
-The KiCad draft covers both analog channels and all sixteen ID settings. Component fit, assembly, firmware and bench evidence remain
-open under #17, #24, #34 and #39.
+The mated KiCad draft covers both analog channels and all sixteen ID settings. Single-board
+capture and bench measurements are tracked in #108 and #109. Product evidence remains open in
+#17, #24, #34 and #39.

@@ -2,6 +2,8 @@
 
 The removable bench receiver tests how TRS MIDI Type A or the Eurorack
 Select Bus arrive at Seed3 USART1 RX. Each can be exercised on its own.
+Single-board Dev v1 can exercise these separate receiver drafts through a local
+isolated RX header. The hookup below applies to the mated Dev reference.
 The shared processor uses its #55 DNP JST SH J4. Fit it on a bench unit
 when needed, with power off. The production pin allocation, Mono/Stereo
 front panels, and J1/J2 interface follow the existing contract.

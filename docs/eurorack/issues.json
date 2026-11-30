@@ -79,7 +79,6 @@
       "area": "decision",
       "optional": false,
       "blocked_by": [
-        7,
         5
       ]
     },
@@ -134,7 +133,7 @@
     {
       "key": "power",
       "number": 14,
-      "title": "Design and validate the Eurorack power subsystem",
+      "title": "Design the Eurorack power subsystem",
       "url": "https://github.com/tahoma/t3k-diy-euro/issues/14",
       "area": "hardware",
       "optional": false,
@@ -147,7 +146,7 @@
     {
       "key": "cv-cell",
       "number": 15,
-      "title": "Design and prototype one protected pot/CV override channel",
+      "title": "Design protected parameter and PRESET CV cells",
       "url": "https://github.com/tahoma/t3k-diy-euro/issues/15",
       "area": "hardware",
       "optional": false,
@@ -160,7 +159,7 @@
     {
       "key": "cv-bank",
       "number": 16,
-      "title": "Apply the validated circuits to six parameter pairs and preset CV",
+      "title": "Integrate the six parameter pairs, PRESET CV and encoder",
       "url": "https://github.com/tahoma/t3k-diy-euro/issues/16",
       "area": "hardware",
       "optional": false,
@@ -208,7 +207,7 @@
     {
       "key": "panel",
       "number": 20,
-      "title": "Prototype the Eurorack front panel and board packaging",
+      "title": "Design the Eurorack front panel and board packaging",
       "url": "https://github.com/tahoma/t3k-diy-euro/issues/20",
       "area": "mechanical",
       "optional": false,
@@ -458,6 +457,39 @@
       ]
     },
     {
+      "key": "prototype-power-audio",
+      "number": 105,
+      "title": "Qualify prototype power and audio after assembly",
+      "url": "https://github.com/tahoma/t3k-diy-euro/issues/105",
+      "area": "verification",
+      "optional": false,
+      "blocked_by": [
+        38
+      ]
+    },
+    {
+      "key": "prototype-panel-controls",
+      "number": 106,
+      "title": "Qualify fabricated CV, encoder, bypass and display circuits",
+      "url": "https://github.com/tahoma/t3k-diy-euro/issues/106",
+      "area": "verification",
+      "optional": false,
+      "blocked_by": [
+        38
+      ]
+    },
+    {
+      "key": "prototype-panel-prog",
+      "number": 107,
+      "title": "Qualify assembled panel fit and PROG workflow",
+      "url": "https://github.com/tahoma/t3k-diy-euro/issues/107",
+      "area": "verification",
+      "optional": false,
+      "blocked_by": [
+        38
+      ]
+    },
+    {
       "key": "bringup",
       "number": 39,
       "title": "Bring up and calibrate the Eurorack hardware prototype",
@@ -470,7 +502,10 @@
         24,
         29,
         30,
-        81
+        81,
+        105,
+        106,
+        107
       ]
     },
     {
@@ -557,9 +592,7 @@
       "url": "https://github.com/tahoma/t3k-diy-euro/issues/69",
       "area": "decision",
       "optional": false,
-      "blocked_by": [
-        7
-      ]
+      "blocked_by": []
     },
     {
       "key": "manual-persistence",
@@ -619,6 +652,63 @@
         24,
         29,
         30
+      ]
+    },
+    {
+      "key": "dev-v1-board-design",
+      "number": 108,
+      "title": "Design the standalone Dev v1 bench board",
+      "url": "https://github.com/tahoma/t3k-diy-euro/issues/108",
+      "area": "hardware",
+      "optional": false,
+      "blocked_by": [
+        5,
+        6
+      ]
+    },
+    {
+      "key": "dev-v1-board-bringup",
+      "number": 109,
+      "title": "Assemble and bring up the standalone Dev v1 bench board",
+      "url": "https://github.com/tahoma/t3k-diy-euro/issues/109",
+      "area": "verification",
+      "optional": false,
+      "blocked_by": [
+        108
+      ]
+    },
+    {
+      "key": "interboard-coupon-design",
+      "number": 110,
+      "title": "Design an early J1/J2 mating coupon",
+      "url": "https://github.com/tahoma/t3k-diy-euro/issues/110",
+      "area": "hardware",
+      "optional": false,
+      "blocked_by": [
+        5
+      ]
+    },
+    {
+      "key": "interboard-coupon-test",
+      "number": 111,
+      "title": "Build and check the J1/J2 mating coupon",
+      "url": "https://github.com/tahoma/t3k-diy-euro/issues/111",
+      "area": "verification",
+      "optional": false,
+      "blocked_by": [
+        110
+      ]
+    },
+    {
+      "key": "dev-v2-mated-fixture",
+      "number": 112,
+      "title": "Design the processor-mated Dev v2 bench fixture",
+      "url": "https://github.com/tahoma/t3k-diy-euro/issues/112",
+      "area": "hardware",
+      "optional": false,
+      "blocked_by": [
+        35,
+        110
       ]
     }
   ],
