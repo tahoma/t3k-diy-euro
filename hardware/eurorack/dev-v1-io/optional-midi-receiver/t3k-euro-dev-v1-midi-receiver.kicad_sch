@@ -3,7 +3,7 @@
 	(generator "eeschema")
 	(generator_version "10.0")
 	(uuid "3c509d6d-3205-4d23-a469-24fe431c7a4b")
-	(paper "A4")
+	(paper "USLetter")
 	(title_block (title "T3K Eurorack - Dev v1 optional MIDI receiver") (rev "RX-A") (comment 1 "Removable receive-only bench draft"))
 	(lib_symbols
 		(symbol "Connector_Audio:AudioJack3"
