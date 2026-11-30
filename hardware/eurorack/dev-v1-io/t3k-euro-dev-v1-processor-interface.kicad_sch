@@ -3,7 +3,7 @@
 	(generator "eeschema")
 	(generator_version "10.0")
 	(uuid "6aed12fe-a4d4-5b92-b198-44f36c181b0d")
-	(paper "A3")
+	(paper "USLetter")
 	(title_block (title "Dev v1 I/O - Processing board interface") (rev "PWR-B") (comment 1 "Draft circuits - qualification pending"))
 	(lib_symbols
 	(symbol "Connector_Generic:Conn_02x15_Odd_Even"
