@@ -1,0 +1,1904 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "009f0dde-10ea-5c6b-939b-d0e5b753087a")
+	(paper "USLetter")
+	(title_block (title "Dev v1 — SEL.CV — Jack insertion detector") (rev "Draft") (comment 1 "#108 isolated bench candidate. Qualification in #109."))
+	(lib_symbols
+(symbol "Connector:TestPoint"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.762)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "TP"
+				(at 0 6.858 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TestPoint"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "test point"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "test point tp"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Pin* Test*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TestPoint_0_1"
+				(circle
+					(center 0 3.302)
+					(radius 0.762)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TestPoint_1_1"
+				(pin passive line
+					(at 0 0 90)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+(symbol "Device:C"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 0.635 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "C"
+				(at 0.635 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0.9652 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Unpolarized capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "cap capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "C_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "C_0_1"
+				(polyline
+					(pts
+						(xy -2.032 0.762) (xy 2.032 0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.032 -0.762) (xy 2.032 -0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "C_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+(symbol "Device:R"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "R"
+				(at 0 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at -1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "R res resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_0_1"
+				(rectangle
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+(symbol "T3K_Selector_CV:BAV199_pair"
+			(pin_names
+				(offset 0.62)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "D"
+				(at 0 8.89 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.08 1.08)
+					)
+				)
+			)
+			(property "Value" "BAV199_pair"
+				(at 0 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.08 1.08)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "BAV199_pair_0_1"
+				(rectangle
+					(start -5.08 3.81)
+					(end 5.08 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "BAV199_pair_1_1"
+				(pin passive line
+					(at -7.62 1.27 0)
+					(length 2.54)
+					(name "A1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -7.62 -1.27 0)
+					(length 2.54)
+					(name "K2"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 1.27 180)
+					(length 2.54)
+					(name "K1/A2"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+(symbol "T3K_Selector_CV:TLV7011"
+			(pin_names
+				(offset 0.62)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at 0 10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.08 1.08)
+					)
+				)
+			)
+			(property "Value" "TLV7011"
+				(at 0 7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.08 1.08)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TLV7011_0_1"
+				(rectangle
+					(start -11.43 5.08)
+					(end 11.43 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "TLV7011_1_1"
+				(pin output line
+					(at 13.97 2.54 180)
+					(length 2.54)
+					(name "OUT"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -13.97 -2.54 0)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -13.97 2.54 0)
+					(length 2.54)
+					(name "IN+"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -13.97 0 0)
+					(length 2.54)
+					(name "IN−"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 13.97 0 180)
+					(length 2.54)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(wire
+		(pts
+			(xy 205.74 52.07) (xy 195.58 52.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2d07e592-d69d-5b24-9108-5048a46b81a9")
+	)
+	(wire
+		(pts
+			(xy 44.45 120.65) (xy 34.29 120.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3ed00364-4501-57e9-a6c0-8e3bf469d718")
+	)
+	(wire
+		(pts
+			(xy 44.45 115.57) (xy 34.29 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "468be434-4af3-5be5-94d3-ff140f590972")
+	)
+	(wire
+		(pts
+			(xy 77.47 135.89) (xy 68.58 135.89)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "47c84760-7d97-5cbb-8170-153ccde72d3f")
+	)
+	(wire
+		(pts
+			(xy 72.39 118.11) (xy 82.55 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "705ad87f-9a78-541e-9a5c-a33eeec78a0f")
+	)
+	(wire
+		(pts
+			(xy 220.98 52.07) (xy 231.14 52.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "711d3efb-52fc-5987-9730-9ce7768ca3cb")
+	)
+	(wire
+		(pts
+			(xy 46.99 73.66) (xy 39.37 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7ecbe98c-fbc0-5d38-9ac7-3c7829edd32d")
+	)
+	(wire
+		(pts
+			(xy 85.09 135.89) (xy 93.98 135.89)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "97a21c9d-c93b-5358-a730-2136180ab8b0")
+	)
+	(wire
+		(pts
+			(xy 41.91 53.34) (xy 33.02 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a4018401-e522-5427-94e6-caa8c6a7f510")
+	)
+	(wire
+		(pts
+			(xy 151.13 71.12) (xy 142.24 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a9394390-bbed-50e9-bdca-9e2c34a10864")
+	)
+	(wire
+		(pts
+			(xy 44.45 118.11) (xy 34.29 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b928b49d-f0c0-5896-94f0-ec704845623c")
+	)
+	(wire
+		(pts
+			(xy 158.75 53.34) (xy 167.64 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b9f9df5a-2dfb-59cb-9b03-e6e42740e344")
+	)
+	(wire
+		(pts
+			(xy 158.75 71.12) (xy 167.64 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cc4cf790-9255-5942-8429-236e6723608a")
+	)
+	(wire
+		(pts
+			(xy 95.25 71.12) (xy 86.36 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d28a40b1-9608-5232-85b5-cd90529afdcd")
+	)
+	(wire
+		(pts
+			(xy 102.87 53.34) (xy 111.76 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d6cf86d5-0a76-5be6-903c-be16e93c5abb")
+	)
+	(wire
+		(pts
+			(xy 102.87 71.12) (xy 111.76 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d9efafa3-e18a-571c-b15f-e45e350b8144")
+	)
+	(wire
+		(pts
+			(xy 125.73 118.11) (xy 118.11 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dc39a804-a5a6-53d3-a550-70bdcd1004c2")
+	)
+	(wire
+		(pts
+			(xy 151.13 53.34) (xy 142.24 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dd788d73-fc80-539f-8087-1c952b809f5a")
+	)
+	(wire
+		(pts
+			(xy 205.74 54.61) (xy 195.58 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e5a9638b-b0c5-56d7-830a-5d66e56aea21")
+	)
+	(wire
+		(pts
+			(xy 95.25 53.34) (xy 86.36 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e67a8994-5b3d-5caa-9b42-01b1bdef3af1")
+	)
+	(wire
+		(pts
+			(xy 72.39 115.57) (xy 82.55 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f225a85d-c73c-5b04-a596-0956fc86752d")
+	)
+	(wire
+		(pts
+			(xy 49.53 53.34) (xy 58.42 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f7f2dacd-b898-5457-8508-46fa78b6a88b")
+	)
+	(label "PRESENCE_IO"
+		(at 118.11 118.11 0)
+		(effects
+			(font
+				(size 1.06 1.06)
+			)
+			(justify left bottom)
+		)
+		(uuid "0097e5b6-1a21-5f20-a51c-8b4dc691da86")
+	)
+	(label "DET_REF"
+		(at 167.64 53.34 180)
+		(effects
+			(font
+				(size 1.06 1.06)
+			)
+			(justify right bottom)
+		)
+		(uuid "021ad7ee-7b53-5531-b61b-e55288370ccc")
+	)
+	(label "DET_REF"
+		(at 195.58 52.07 0)
+		(effects
+			(font
+				(size 1.06 1.06)
+			)
+			(justify left bottom)
+		)
+		(uuid "09caf4cc-9338-5e78-ae9c-9a1dc00fede0")
+	)
+	(label "DET_IN"
+		(at 111.76 53.34 180)
+		(effects
+			(font
+				(size 1.06 1.06)
+			)
+			(justify right bottom)
+		)
+		(uuid "130137e0-a698-5dda-89f3-ec1651f0f229")
+	)
+	(label "SEL_3V0"
+		(at 142.24 53.34 0)
+		(effects
+			(font
+				(size 1.06 1.06)
+			)
+			(justify left bottom)
+		)
+		(uuid "2a6fe5f7-0eb2-59b2-aa3d-9d653e2e7827")
+	)
+	(label "DET_IN"
+		(at 34.29 115.57 0)
+		(effects
+			(font
+				(size 1.06 1.06)
+			)
+			(justify left bottom)
+		)
+		(uuid "546b2dcf-56ab-5669-96d7-659bd7a7965c")
+	)
+	(label "DET_REF"
+		(at 142.24 71.12 0)
+		(effects
+			(font
+				(size 1.06 1.06)
+			)
+			(justify left bottom)
+		)
+		(uuid "607cbd81-b650-5e8d-a73d-ee689ab14fb6")
+	)
+	(label "AGND"
+		(at 111.76 71.12 180)
+		(effects
+			(font
+				(size 1.06 1.06)
+			)
+			(justify right bottom)
+		)
+		(uuid "77d801a2-0479-5074-bc34-f1ff32eb5086")
+	)
+	(label "SEL_NORMAL"
+		(at 39.37 73.66 0)
+		(effects
+			(font
+				(size 1.06 1.06)
+			)
+			(justify left bottom)
+		)
+		(uuid "7c64fb97-ef67-5bd0-8936-d172b91abb5f")
+	)
+	(label "DET_REF"
+		(at 34.29 118.11 0)
+		(effects
+			(font
+				(size 1.06 1.06)
+			)
+			(justify left bottom)
+		)
+		(uuid "7de654a8-db6b-5fd7-98a5-019dd071cc52")
+	)
+	(label "PRESENCE_IO"
+		(at 82.55 115.57 180)
+		(effects
+			(font
+				(size 1.06 1.06)
+			)
+			(justify right bottom)
+		)
+		(uuid "876da18f-abae-5bcc-be02-49fd1356c3e1")
+	)
+	(label "SEL_NORMAL"
+		(at 58.42 53.34 180)
+		(effects
+			(font
+				(size 1.06 1.06)
+			)
+			(justify right bottom)
+		)
+		(uuid "897bd12b-af9d-5c6d-8bdb-206214fd035f")
+	)
+	(label "SEL_3V0"
+		(at 33.02 53.34 0)
+		(effects
+			(font
+				(size 1.06 1.06)
+			)
+			(justify left bottom)
+		)
+		(uuid "a1751e8b-149d-5509-959a-d43a201a90c3")
+	)
+	(label "DET_IN"
+		(at 86.36 71.12 0)
+		(effects
+			(font
+				(size 1.06 1.06)
+			)
+			(justify left bottom)
+		)
+		(uuid "a8785a7e-6cf9-527f-b53b-649df10fd7ed")
+	)
+	(label "AGND"
+		(at 167.64 71.12 180)
+		(effects
+			(font
+				(size 1.06 1.06)
+			)
+			(justify right bottom)
+		)
+		(uuid "ae76c2ae-a933-5d70-a725-a0d2ee49ba0a")
+	)
+	(label "SEL_NORMAL"
+		(at 86.36 53.34 0)
+		(effects
+			(font
+				(size 1.06 1.06)
+			)
+			(justify left bottom)
+		)
+		(uuid "b03eb752-cec7-5dc4-a1d9-3faa6226b0fe")
+	)
+	(label "AGND"
+		(at 34.29 120.65 0)
+		(effects
+			(font
+				(size 1.06 1.06)
+			)
+			(justify left bottom)
+		)
+		(uuid "bbd7c292-aeed-5b61-9915-31b81f95707e")
+	)
+	(label "SEL_3V0"
+		(at 68.58 135.89 0)
+		(effects
+			(font
+				(size 1.06 1.06)
+			)
+			(justify left bottom)
+		)
+		(uuid "c7fe082e-86c0-5826-8fd7-fc3a511d8a57")
+	)
+	(label "SEL_3V0"
+		(at 82.55 118.11 180)
+		(effects
+			(font
+				(size 1.06 1.06)
+			)
+			(justify right bottom)
+		)
+		(uuid "da6c8cb8-7109-555e-80d6-b0d351a90f61")
+	)
+	(label "DET_IN"
+		(at 231.14 52.07 180)
+		(effects
+			(font
+				(size 1.06 1.06)
+			)
+			(justify right bottom)
+		)
+		(uuid "dc13f5b8-4a43-5d5e-8df7-8df52a585a84")
+	)
+	(label "DET_REF"
+		(at 195.58 54.61 0)
+		(effects
+			(font
+				(size 1.06 1.06)
+			)
+			(justify left bottom)
+		)
+		(uuid "f06a65ce-96d3-5ceb-9549-2ba573d40a7a")
+	)
+	(label "AGND"
+		(at 93.98 135.89 180)
+		(effects
+			(font
+				(size 1.06 1.06)
+			)
+			(justify right bottom)
+		)
+		(uuid "f9f4ec95-ac31-5e0d-9d68-3c067a6e6e81")
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 125.73 118.11 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0f134ff0-18cc-576f-a61c-a53bace48f0f")
+		(property "Reference" "TP1104"
+			(at 125.73 111.76 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Value" "PRESENCE"
+			(at 125.73 114.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical"
+			(at 125.73 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 125.73 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 125.73 118.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1c9ee758-6ad5-540a-a183-075556eb115b")
+		)
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/4648746d-3058-5e1a-a7e6-cee3061e815f/176f064e-0662-588b-8fbe-305bf0b831f2" (reference "TP1104") (unit 1))))
+)
+	(symbol
+		(lib_id "Device:R")
+		(at 99.06 53.34 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "155828fb-5ce8-5f7b-af9d-a189b6adbaac")
+		(property "Reference" "R1113"
+			(at 99.06 48 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Value" "1.00M"
+			(at 99.06 50.54 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 99.06 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 99.06 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 99.06 53.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a202ef89-4ffb-50c7-8f15-88951ca32aec")
+		)
+		(pin "2"
+			(uuid "83f696ef-dedd-5ec5-b24e-739bb4962439")
+		)
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/4648746d-3058-5e1a-a7e6-cee3061e815f/176f064e-0662-588b-8fbe-305bf0b831f2" (reference "R1113") (unit 1))))
+)
+	(symbol
+		(lib_id "Device:C")
+		(at 81.28 135.89 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1e3eea1d-db6d-5347-8d17-b455783833b9")
+		(property "Reference" "C1112"
+			(at 81.28 130.55 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Value" "100n X7R"
+			(at 81.28 133.09 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
+			(at 81.28 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 81.28 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 81.28 135.89 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "415b5cac-b722-5137-8bae-3f27463986b1")
+		)
+		(pin "2"
+			(uuid "1409adf0-2f28-5173-9afb-c34d5a5a3001")
+		)
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/4648746d-3058-5e1a-a7e6-cee3061e815f/176f064e-0662-588b-8fbe-305bf0b831f2" (reference "C1112") (unit 1))))
+)
+	(symbol
+		(lib_id "Device:R")
+		(at 154.94 53.34 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3cc23229-a96b-5fcc-827e-8e6453b61e41")
+		(property "Reference" "R1114"
+			(at 154.94 48 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Value" "20.0k"
+			(at 154.94 50.54 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 154.94 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 154.94 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 154.94 53.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b52959f3-4a7d-5177-b0cb-6bafec085b75")
+		)
+		(pin "2"
+			(uuid "cda8865c-20c4-5d41-a18a-4199030adc0f")
+		)
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/4648746d-3058-5e1a-a7e6-cee3061e815f/176f064e-0662-588b-8fbe-305bf0b831f2" (reference "R1114") (unit 1))))
+)
+	(symbol
+		(lib_id "Device:R")
+		(at 45.72 53.34 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "503fcc6d-6585-537f-88ec-fa0e7b3ae1a5")
+		(property "Reference" "R1112"
+			(at 45.72 48 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Value" "6.80M"
+			(at 45.72 50.54 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 45.72 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 45.72 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 45.72 53.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b5e7b1e3-6704-5e7c-b5df-7060ce2b6921")
+		)
+		(pin "2"
+			(uuid "212fab8b-55d3-5116-992c-927844979da8")
+		)
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/4648746d-3058-5e1a-a7e6-cee3061e815f/176f064e-0662-588b-8fbe-305bf0b831f2" (reference "R1112") (unit 1))))
+)
+	(symbol
+		(lib_id "Device:R")
+		(at 154.94 71.12 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "50932796-9b83-5910-8f89-c46a3560aee7")
+		(property "Reference" "R1115"
+			(at 154.94 65.78 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Value" "100k"
+			(at 154.94 68.32 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 154.94 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 154.94 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 154.94 71.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "788592f9-40e5-5350-b1c0-c0e0a3948692")
+		)
+		(pin "2"
+			(uuid "4d200dfe-9a21-53ce-adcf-135c483bde59")
+		)
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/4648746d-3058-5e1a-a7e6-cee3061e815f/176f064e-0662-588b-8fbe-305bf0b831f2" (reference "R1115") (unit 1))))
+)
+	(symbol
+		(lib_id "Device:C")
+		(at 99.06 71.12 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5caacbc2-7656-55e6-8b99-0b51be0d5c5f")
+		(property "Reference" "C1108"
+			(at 99.06 65.78 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Value" "100p C0G"
+			(at 99.06 68.32 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
+			(at 99.06 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 99.06 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 99.06 71.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f5fa5457-7523-5632-8dcd-a708f99c6528")
+		)
+		(pin "2"
+			(uuid "8d1b8929-9182-59e7-8175-f96b81641f5f")
+		)
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/4648746d-3058-5e1a-a7e6-cee3061e815f/176f064e-0662-588b-8fbe-305bf0b831f2" (reference "C1108") (unit 1))))
+)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 46.99 73.66 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "60d996c4-6dbc-5ea6-97c3-4e189934c8a6")
+		(property "Reference" "TP1103"
+			(at 46.99 67.31 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Value" "NORMAL"
+			(at 46.99 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical"
+			(at 46.99 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 46.99 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 46.99 73.66 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "87fb8f94-4a3e-5584-87ed-61cee72e9e62")
+		)
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/4648746d-3058-5e1a-a7e6-cee3061e815f/176f064e-0662-588b-8fbe-305bf0b831f2" (reference "TP1103") (unit 1))))
+)
+	(symbol
+		(lib_id "T3K_Selector_CV:BAV199_pair")
+		(at 213.36 53.34 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6111fb81-2fb5-5276-acfe-67611802ff03")
+		(property "Reference" "D1103"
+			(at 213.36 44.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Value" "BAV199"
+			(at 213.36 46.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 213.36 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BAV199.pdf"
+			(at 213.36 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 213.36 53.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fee3fab6-8a97-514a-9514-c35abfd53b7e")
+		)
+		(pin "2"
+			(uuid "c2032ae1-3547-5bb3-8c5c-e395eeb4b1c9")
+		)
+		(pin "3"
+			(uuid "1ec67e1c-8cc0-5c50-9395-2d0343988ce4")
+		)
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/4648746d-3058-5e1a-a7e6-cee3061e815f/176f064e-0662-588b-8fbe-305bf0b831f2" (reference "D1103") (unit 1))))
+)
+	(symbol
+		(lib_id "T3K_Selector_CV:TLV7011")
+		(at 58.42 118.11 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ce922364-0b9c-513f-a038-5d03bd247623")
+		(property "Reference" "U1104"
+			(at 58.42 106.37 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Value" "TLV7011DBVR"
+			(at 58.42 108.91 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+			(at 58.42 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlv7011.pdf"
+			(at 58.42 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 58.42 118.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "3"
+			(uuid "2023bc18-69e2-5844-a2f3-cd35ce1cee54")
+		)
+		(pin "4"
+			(uuid "4030d63d-4772-57a3-b9c7-60fd9bb7024c")
+		)
+		(pin "2"
+			(uuid "1a3da244-197a-50e5-823d-e3c5bc4945eb")
+		)
+		(pin "1"
+			(uuid "9f794da2-57d9-5514-8616-02ef6bea960a")
+		)
+		(pin "5"
+			(uuid "8f650e2f-32a2-5556-b6e9-e5595202b4ff")
+		)
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/4648746d-3058-5e1a-a7e6-cee3061e815f/176f064e-0662-588b-8fbe-305bf0b831f2" (reference "U1104") (unit 1))))
+)
+	(text "Dev v1 / SEL.CV / Jack insertion detector" (at 19.05 16.51 0) (effects (font (size 2.1 2.1) (bold yes)) (justify left top)) (uuid "30a0f2e4-d23b-5135-b0b7-b86f556d535d"))
+	(hierarchical_label "AGND" (shape passive) (at 55.88 25.4 180) (effects (font (size 1.05 1.05)) (justify right)) (uuid "482f15c0-5906-54a1-9f55-cc92db810c45"))
+	(wire (pts (xy 55.88 25.4) (xy 74.93 25.4)) (stroke (width 0) (type default)) (uuid "8c0de6f2-e1d7-5caf-8038-28983dca15b7"))
+	(label "AGND" (at 74.93 25.4 0) (effects (font (size 1.05 1.05)) (justify left bottom)) (uuid "e825f315-e31f-577e-891e-1218c39027c9"))
+	(hierarchical_label "SEL_3V0" (shape input) (at 55.88 29.21 180) (effects (font (size 1.05 1.05)) (justify right)) (uuid "eef2b006-226e-504a-b318-10af032870ea"))
+	(wire (pts (xy 55.88 29.21) (xy 74.93 29.21)) (stroke (width 0) (type default)) (uuid "f0707466-9717-5e6a-bd15-124e10bd655a"))
+	(label "SEL_3V0" (at 74.93 29.21 0) (effects (font (size 1.05 1.05)) (justify left bottom)) (uuid "29dbbf98-595d-5d64-8639-2d54bd648ade"))
+	(hierarchical_label "SEL_NORMAL" (shape input) (at 55.88 33.02 180) (effects (font (size 1.05 1.05)) (justify right)) (uuid "c966a585-f8cb-5f41-abb0-25d3518de9c3"))
+	(wire (pts (xy 55.88 33.02) (xy 74.93 33.02)) (stroke (width 0) (type default)) (uuid "e942ce2a-315d-5bf9-8b7c-6a2ba0de0230"))
+	(label "SEL_NORMAL" (at 74.93 33.02 0) (effects (font (size 1.05 1.05)) (justify left bottom)) (uuid "fda768c0-437c-541b-ada3-0afec50f5a64"))
+	(hierarchical_label "PRESENCE_IO" (shape output) (at 55.88 36.83 180) (effects (font (size 1.05 1.05)) (justify right)) (uuid "65976591-03c6-5e97-b5bd-1e286133eade"))
+	(wire (pts (xy 55.88 36.83) (xy 74.93 36.83)) (stroke (width 0) (type default)) (uuid "3f315f94-a728-5d90-a18f-76702e68a27c"))
+	(label "PRESENCE_IO" (at 74.93 36.83 0) (effects (font (size 1.05 1.05)) (justify left bottom)) (uuid "dd6664e4-13d1-5728-a833-ac53a1340b10"))
+	(wire (pts (xy 58.42 53.34) (xy 86.36 53.34)) (stroke (width 0) (type default)) (uuid "e6591919-9a39-53bc-8fbb-f20a90a2b742"))
+	(text "The empty jack closes normal to tip. Insertion opens the contact, including a patch at 0 V." (at 19.05 88.9 0) (effects (font (size 1.1 1.1)) (justify left top)) (uuid "0bebc726-5194-5b52-9b42-07121f591632"))
+	(text "Check contact interruption, leakage at temperature, and empty stability with a high-impedance probe." (at 19.05 93.98 0) (effects (font (size 1.1 1.1)) (justify left top)) (uuid "c4e13a4e-e8d6-595d-b7e9-f7fac2376458"))
+	(text "TLV7011 intrinsic hysteresis is a candidate. Check reset and intermediate rails with the D26 link open." (at 19.05 147.32 0) (effects (font (size 1.1 1.1)) (justify left top)) (uuid "10c074f6-6f3f-5916-a166-29be76293635"))
+	(embedded_fonts no)
+)
