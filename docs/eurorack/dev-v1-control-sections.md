@@ -1,23 +1,29 @@
 # Dev v1 controls and section isolation
 
-Use the Stereo inventory as the bench superset. Dev v1 has room to expose both
+Use the Stereo inventory as the bench superset. Single-board Dev v1 has room to expose both
 audio channels and bypass pairs, the six shared parameter controls, and the
 shared preset controls so each section can be tested on its own. The front-end
 identity selects a diagnostic or firmware profile. It does not supply missing
-I/O circuitry or establish support for a product profile. See the
-[shared board interface](dev-v1-board-interface.md) and [frozen pin allocation](decisions/0005-seed3-resource-allocation.md).
+I/O circuitry or establish support for a product profile. Use the J1/J2 and reference
+designator columns below to cross-check the earlier mated schematic and eventual Dev v2.
+Dev v1 implements the same signal domains as local nets and uses its own reference designators.
+Start with isolated bench power, onboard Seed3 USB and the stock left-audio path before the
+four-slot encoder milestone. [Dev v1 design](https://github.com/tahoma/t3k-diy-euro/issues/108) ·
+[Dev v1 assembly](https://github.com/tahoma/t3k-diy-euro/issues/109) ·
+[Frozen pin allocation](decisions/0005-seed3-resource-allocation.md) ·
+[Mated interface](dev-v1-board-interface.md)
 
 ## Inventory and capture status
 
-| Section           | Bench superset                                                                  | Current scope and owner                                                         |
-| ----------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| Audio             | IN.L, IN.R, OUT.L and OUT.R. Mono uses IN and OUT on the left path.             | Left/right drafts and shunts in #17. Product jack normaling remains open.       |
-| Parameters        | GAIN, THRSH, VOL, LOW, MID and HIGH pots and their six matching CV jacks.       | #15 defines the protected cell. #16 replicates it. #24 qualifies acquisition.   |
-| Manual preset     | One preset encoder with phase A, phase B and a push, labeled SEL.               | Group and access planned. #95 owns the four-slot test. #28 owns final behavior. |
-| Preset CV         | One SEL.CV jack and separate insertion detection.                               | #15/#16 own its conditioner and sensing. #24/#28 qualify patched 0 V.           |
-| Bypass and FX     | BYP.L and BYP.R maintained toggles and held-gate jacks, plus two FX indicators. | #18 left/right command drafts. FX drivers remain follow-on.                     |
-| Preset indication | Shared two-digit PRESET display.                                                | #8/#19 select and build the electrical interface. #30 drives it.                |
-| USB and recovery  | USB-C access labeled PROG, with service access to the Seed3 BOOT/RESET.         | Use Seed3 onboard USB-C at the bench. #21 owns the product inlet/harness.       |
+| Section           | Bench superset                                                                  | Current scope and owner                                                                    |
+| ----------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Audio             | IN.L, IN.R, OUT.L and OUT.R. Mono uses IN and OUT on the left path.             | Left/right drafts and shunts in #17. Product jack normaling remains open.                  |
+| Parameters        | GAIN, THRSH, VOL, LOW, MID and HIGH pots and their six matching CV jacks.       | #15 defines the protected cell. #16 replicates it. #24 qualifies acquisition.              |
+| Manual preset     | One preset encoder with phase A, phase B and a push, labeled SEL.               | Reuse the mated contact circuit. #95 owns the four-slot test. #28 owns final behavior.     |
+| Preset CV         | One SEL.CV jack and separate insertion detection.                               | #15/#16 own its conditioner and sensing. #24/#28 qualify patched 0 V.                      |
+| Bypass and FX     | BYP.L and BYP.R maintained toggles and held-gate jacks, plus two FX indicators. | #18 left/right command drafts. FX drivers remain follow-on.                                |
+| Preset indication | Shared two-digit PRESET display.                                                | #8/#19 select and build the electrical interface. #30 drives it.                           |
+| USB and recovery  | USB-C access labeled PROG, with service access to the Seed3 BOOT/RESET.         | Use Seed3 onboard USB-C at the bench. #21 owns the product inlet/harness.                  |
 
 These sections account for six parameter pots, one push encoder, thirteen signal
 jacks, two bypass toggles, two FX LEDs, one display and one USB-C access point.
@@ -28,12 +34,13 @@ provide separate parameter and SEL.CV circuit drafts for characterization.
 
 ## Passive tuning on the bench
 
-Dev v1 uses dual through-hole and 1206 hand-solder footprints where the bench
+Use dual through-hole and 1206 hand-solder footprints on Dev v1 where the bench
 tests may call for repeated value swaps. Use the through-hole part for the first
 build or fit the 1206 part for easier swaps with soldering tweezers. Fit just one
 part per reference designator. The nominal values in the schematic apply to either
-package. The [Dev v1 footprint library](../../hardware/eurorack/dev-v1-io/T3K_Dev_Tuning.pretty)
-uses top-side SMT lands with no stencil openings.
+package. The reusable [bench tuning footprint library](../../hardware/eurorack/dev-v1-io/T3K_Dev_Tuning.pretty)
+uses top-side SMT lands with no stencil openings. Reference designators below are from the mated
+draft.
 [Axial resistor footprint preview](figures/dev-v1-axial-or-1206.png) ·
 [Radial capacitor footprint preview](figures/dev-v1-radial-or-1206.png)
 
@@ -50,9 +57,8 @@ stray capacitance and leakage on the high-impedance SEL.CV node before adding la
 At layout, route both lands for each pad number with continuous copper. The pad
 numbers identify the shared net. Leave KiCad's duplicate-pad jumper setting off
 so DRC checks those connections. Leave room for both tweezer tips and capture 1 ms high and low intervals
-again after bypass tuning. Audio gain and stability components now use through-hole
-parts on the shared processor. Access them through the revised processor bench
-procedure.
+again after bypass tuning. Use the through-hole audio gain and stability parts from
+the processor reference for the Dev v1 bench circuits.
 [KiCad pad connectivity](https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html#jumper-pads)
 
 ## Signal groups and isolation
@@ -61,9 +67,9 @@ Bring the conditioned signal from each section to a labeled removable header
 or shunt bank. Default-open links isolate a section during first power-up.
 Give each listed signal its own link within the bank so it can be measured,
 removed or exercised independently. Keep the associated return connected
-while probing a signal. Mating orientation, footprint and link references
-remain part of capture. The contact numbers below are the existing J1/J2
-contract.
+while probing a signal. The contact numbers below identify equivalent signals in
+the product and Dev v2 J1/J2 contract. Dev v1 runs these signals locally through
+its shunts.
 
 | Panel control | Conditioned ADC net and group contact | Seed3 / scan index | Reserved presence route |
 | ------------- | ------------------------------------- | ------------------ | ----------------------- |
@@ -81,20 +87,25 @@ control set for both channels. The six parameter-presence contacts are
 reserved independently of analog normaling. See the
 [electrical contract](decisions/0002-electrical-interface-contract.md).
 
+The [mated Dev selector sheet](figures/dev-v1-sel-encoder-draft.png) keeps all three
+contact links independent. Apply the processor reference bias and optional edge
+filtering locally on Dev v1. Verify the ACZ11 footprint from the drawing and measure
+direction, detent tracking, switch bounce and startup behavior on the bench.
+
 | Group            | Existing assignment                                      | Bench use and disconnected behavior                                                              |
 | ---------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| SEL encoder      | J1.9 A D3/H4, J1.10 B D4/H5, J1.11 push D5/H6, with DGND | Separate three-signal group. Open for the stock rotary fixture. Qualify idle bias and events.    |
+| SEL encoder      | J1.9 A D3/H4, J1.10 B D4/H5, J1.11 push D5/H6, with DGND | JP31–JP33 isolate the contacts. Open for the stock rotary fixture. Qualify idle bias and events. |
 | SEL.CV analog    | J2.17, A6/D21/H28, index 6, with AGND on J2.18           | Independent link and conditioner-side probe. Qualify voltage, loading and settling first.        |
 | SEL.CV presence  | J1.12, D26/H33, with DGND                                | Independent link. Prove patched 0 V differs from unplugged. Leave open with stock firmware.      |
 | BYP.L command    | J1.14, receiver → D23/H30, with DGND                     | Separate command group. Use JP6 open for default dry on the #18 draft.                           |
-| BYP.R command    | J1.15, receiver → D24/H31, with DGND                     | JP11 open for default dry. Leave open with stock firmware.                                       |
+| BYP.R command    | I/O receiver → J1.15 → D24/H31, with DGND                | JP11 open for default dry. Leave open with stock firmware.                                       |
 | BYP.L/R presence | Reserved J1.24 D29/H36 and J1.25 D30/H37, with DGND      | Preserve the routes for later sensing. Each channel already resolves its gate or toggle locally. |
 | FX.L / FX.R      | J1.16 D28/H35 and J1.17 D27/H34, with DGND               | Keep separate driver paths and probe access. Qualify loading and power-off isolation.            |
 | PRESET display   | J1.6 SCL D11/H12 and J1.7 SDA D12/H13, with DGND         | Isolate both lines together for staged testing. Qualify one pull-up set and its power states.    |
 | PROG USB-C       | Direct Seed3 USB-C path, with no J1/J2 USB assignment    | Use the Seed3 port for device communications. Qualify cable and dual-source behavior in #21.     |
 
-[Optional TRS MIDI and Select Bus receivers](dev-v1-midi-select-bus.md) use the
-processor-local RX header and remain outside the shared pot/CV groups.
+[Optional TRS MIDI and Select Bus receivers](dev-v1-midi-select-bus.md) use an
+isolated Seed-side RX connection and remain outside the shared pot/CV groups.
 
 Condition the BYP gate before delivering its effective command. An unpatched
 jack follows the maintained toggle. A patched HIGH requests dry and a
@@ -106,10 +117,9 @@ evidence.
 
 Use AGND for rack audio, conditioned ADC signals and the ID divider return.
 Use DGND for encoder, bypass logic, presence, FX and display. Keep the
-reviewed processor ground bond and a controlled bench return path. The
-reserved D1/D2/D6/D25 expansion contacts on J1.27–30 and processor-local D14
-UART provision do not power or control these sections. The ID divider retains
-its own J2.19 sense and J2.20 AGND return.
+reviewed ground bond and a controlled bench return path. The reserved D1/D2/D6/D25
+expansion signals and D14 UART provision remain independent of these sections.
+Give the ID divider its own sense net and quiet AGND return.
 
 ## Power-off and isolated checks
 
@@ -118,11 +128,11 @@ its own J2.19 sense and J2.20 AGND return.
    AGND/DGND return and link orientation before reconnecting power. Use the
    existing [power procedure](dev-v1-board-interface.md#dev-v1-bench-power-draft-14).
 2. With the section still isolated, verify its local rails and safe
-   disconnected behavior. Rack-level audio crosses J2 to the processor stages.
-   The Seed3 receives codec-level audio, bounded ADC levels and qualified logic.
+   disconnected behavior. Check rack-level and codec-level audio at their respective
+   local nodes. The Seed3 receives codec-level audio, bounded ADC levels and qualified logic.
    Use a reviewed safe reference when a test needs a known disconnected ADC level. A disconnected section
    must not report a preset source, gate edge or supported profile.
-3. Measure with both boards off, Seed USB-only, I/O-only and both powered.
+3. Measure with all power off, Seed USB-only, analog bench supply only and both sources on.
    Check rail rise and injected current in the unpowered domain, including
    while a patch is present, during plug insertion and while either supply
    is removed. Keep an isolated line from falsely reporting presence,

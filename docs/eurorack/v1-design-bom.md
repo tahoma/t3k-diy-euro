@@ -12,7 +12,7 @@ shared processor, and factory PROG cable orders. Price each I/O PCB
 and art panel separately.
 
 Update this sheet as schematic references, fitted/DNP options, connector families,
-counts, footprints and Gerbers settle. Use the [four design projects](../../hardware/eurorack/README.md),
+counts, footprints and Gerbers settle. Use the [design projects](../../hardware/eurorack/README.md),
 [PROG assembly](usb-c-adapter.md#kit-assembly), [component datasheet index](component-datasheets.md),
 and [product draft](product-io-draft.md) to reconcile the inputs. The totals
 include allowances for planned circuits. They are a planning budget for hand-built
@@ -23,20 +23,27 @@ baseline. Show the cash outlay at one and five builds, including order minimums
 and special tools, and get owner approval before budgeting it.
 
 The figures below reflect the earlier circuit arrangement, with active audio
-and rack power on the I/O boards. The current schematics place both AD823ANZ
-audio stages, rack power and both bypass receivers on the shared processor.
+and rack power on the I/O boards. The current schematics place rack power and the left AD823ANZ stage on the
+shared processor. The mated Dev reference and Stereo fit the right AD823ANZ and right bypass receiver
+on their I/O PCB. Mono skips those parts. Account for the common encoder bias and
+optional filter passives in the next estimate.
 Reconcile part counts, board routing and placement with the
 [current interface](dev-v1-board-interface.md) before using these figures for procurement.
+
+The mated Dev figures are retained as estimates for the bench reference from which
+Dev v2 will be developed. Price the single-board Dev v1 separately once #108 has a
+reviewable netlist, fitted/DNP parts list and bare PCB dimensions. Its estimate will
+use one bare bench PCB, onboard Seed3 USB-C and no J1/J2 mating hardware.
 
 ## Hardware budget per build before PROG
 
 | Configuration                    |       1 |       5 |      25 |     100 |     300 |    500 |  1,000 |
 | -------------------------------- | ------: | ------: | ------: | ------: | ------: | -----: | -----: |
-| Dev v1 bench fixture + processor | $163.83 | $125.65 | $108.71 |  $96.72 |  $88.84 | $86.06 | $83.08 |
+| Mated Dev fixture + processor    | $163.83 | $125.65 | $108.71 |  $96.72 |  $88.84 | $86.06 | $83.08 |
 | T3K Mono hardware set            | $155.16 | $121.73 | $105.14 |  $93.48 |  $86.36 | $84.27 | $81.23 |
 | ST3K Stereo hardware set         | $185.23 | $139.88 | $121.88 | $109.97 | $101.26 | $98.38 | $95.44 |
 
-Dev v1 uses the Seed3 onboard USB-C and off-board current-limited supplies already
+The mated reference uses the Seed3 onboard USB-C and off-board current-limited supplies already
 available at the bench. Its budget includes stereo control inventory, bench
 isolation hardware, a display on the I/O board, and the common direct-mating I/O
 connector pair. Price one stock PROG extender when qualifying the product
@@ -57,7 +64,7 @@ its own processor order.
 
 | Configuration                    |       1 |       5 |        25 |        100 |        300 |        500 |      1,000 |
 | -------------------------------- | ------: | ------: | --------: | ---------: | ---------: | ---------: | ---------: |
-| Dev v1 bench fixture + processor | $163.83 | $628.25 | $2,717.75 |  $9,672.00 | $26,653.00 | $43,029.64 | $83,079.14 |
+| Mated Dev fixture + processor    | $163.83 | $628.25 | $2,717.75 |  $9,672.00 | $26,653.00 | $43,029.64 | $83,079.14 |
 | ↳ Bare PCB orders included       |  $32.00 |  $32.00 |    $75.00 |    $175.00 |    $415.00 |    $655.00 |  $1,255.00 |
 | T3K Mono hardware set            | $155.16 | $608.65 | $2,628.40 |  $9,348.28 | $25,908.41 | $42,136.50 | $81,231.03 |
 | ↳ Bare PCB orders included       |  $30.00 |  $30.00 |    $70.00 |    $150.00 |    $340.00 |    $530.00 |  $1,005.00 |
@@ -71,20 +78,20 @@ allocated bare-board share. The share divides the appropriate fabrication order
 totals by the number of builds. Parts, board shares and subtotals each round
 independently for display. Complete hardware totals use the unrounded subtotals.
 
-| Assembly                              |       1 |      5 |     25 |    100 |    300 |    500 |  1,000 |
-| ------------------------------------- | ------: | -----: | -----: | -----: | -----: | -----: | -----: |
-| **Shared processor with Seed3 65 MB** |  $55.59 | $44.89 | $42.14 | $39.39 | $37.39 | $36.36 | $34.34 |
-| ↳ Parts                               |  $43.59 | $42.49 | $40.94 | $38.74 | $36.89 | $35.89 | $33.89 |
-| ↳ Bare PCB share                      |  $12.00 |  $2.40 |  $1.20 |  $0.65 |  $0.50 |  $0.47 |  $0.45 |
-| **Dev v1 I/O, full bench inventory**  | $108.24 | $80.76 | $66.57 | $57.33 | $51.45 | $49.70 | $48.74 |
-| ↳ Parts                               |  $88.24 | $76.76 | $64.77 | $56.23 | $50.57 | $48.86 | $47.93 |
-| ↳ Bare PCB share                      |  $20.00 |  $4.00 |  $1.80 |  $1.10 |  $0.88 |  $0.84 |  $0.81 |
-| **T3K Mono I/O and art**              |  $99.57 | $76.84 | $63.00 | $54.09 | $48.97 | $47.91 | $46.89 |
-| ↳ Parts                               |  $81.57 | $73.24 | $61.40 | $53.24 | $48.34 | $47.32 | $46.34 |
-| ↳ Bare PCB share                      |  $18.00 |  $3.60 |  $1.60 |  $0.85 |  $0.63 |  $0.59 |  $0.56 |
-| **ST3K Stereo I/O and art**           | $129.64 | $94.99 | $79.74 | $70.58 | $63.87 | $62.02 | $61.10 |
-| ↳ Parts                               | $107.64 | $90.59 | $77.82 | $69.53 | $63.05 | $61.25 | $60.37 |
-| ↳ Bare PCB share                      |  $22.00 |  $4.40 |  $1.92 |  $1.05 |  $0.82 |  $0.77 |  $0.74 |
+| Assembly                                |       1 |      5 |     25 |    100 |    300 |    500 |  1,000 |
+| --------------------------------------- | ------: | -----: | -----: | -----: | -----: | -----: | -----: |
+| **Shared processor with Seed3 65 MB**   |  $55.59 | $44.89 | $42.14 | $39.39 | $37.39 | $36.36 | $34.34 |
+| ↳ Parts                                 |  $43.59 | $42.49 | $40.94 | $38.74 | $36.89 | $35.89 | $33.89 |
+| ↳ Bare PCB share                        |  $12.00 |  $2.40 |  $1.20 |  $0.65 |  $0.50 |  $0.47 |  $0.45 |
+| **Mated Dev I/O, full bench inventory** | $108.24 | $80.76 | $66.57 | $57.33 | $51.45 | $49.70 | $48.74 |
+| ↳ Parts                                 |  $88.24 | $76.76 | $64.77 | $56.23 | $50.57 | $48.86 | $47.93 |
+| ↳ Bare PCB share                        |  $20.00 |  $4.00 |  $1.80 |  $1.10 |  $0.88 |  $0.84 |  $0.81 |
+| **T3K Mono I/O and art**                |  $99.57 | $76.84 | $63.00 | $54.09 | $48.97 | $47.91 | $46.89 |
+| ↳ Parts                                 |  $81.57 | $73.24 | $61.40 | $53.24 | $48.34 | $47.32 | $46.34 |
+| ↳ Bare PCB share                        |  $18.00 |  $3.60 |  $1.60 |  $0.85 |  $0.63 |  $0.59 |  $0.56 |
+| **ST3K Stereo I/O and art**             | $129.64 | $94.99 | $79.74 | $70.58 | $63.87 | $62.02 | $61.10 |
+| ↳ Parts                                 | $107.64 | $90.59 | $77.82 | $69.53 | $63.05 | $61.25 | $60.37 |
+| ↳ Bare PCB share                        |  $22.00 |  $4.40 |  $1.92 |  $1.05 |  $0.82 |  $0.77 |  $0.74 |
 
 ## Design BOM by assembly
 
@@ -98,7 +105,7 @@ and TS jacks carry published retail prices at all tiers. The jack total includes
 the separately priced nut. Confirm supply for 3,000–6,000 pots and 5,000–13,000
 jacks before relying on those retail prices.
 
-Dev v1 uses the OPA1652 and LM393B SOIC parts. The Mono and Stereo budgets
+The prior mated Dev configuration budgets the OPA1652 and LM393B SOIC parts. The Mono and Stereo budgets
 carry the Analog Devices AD823ANZ audio amplifier and TI LM2903P bypass
 comparator in PDIP-8. Bench qualification of the product circuits remains open.
 [Product package review](product-io-draft.md#through-hole-package-review)
@@ -108,15 +115,17 @@ comparator in PDIP-8. Bench qualification of the product circuits remains open.
 | Part or group                                    | Qty    | Basis                                              |      1 |      5 |     25 |    100 |    300 |    500 |  1,000 |
 | ------------------------------------------------ | ------ | -------------------------------------------------- | -----: | -----: | -----: | -----: | -----: | -----: | -----: |
 | Seed3 65 MB                                      | 1      | Daisy published breaks                             | $34.99 | $34.99 | $34.99 | $33.99 | $32.99 | $31.99 | $29.99 |
-| Seed3 socket strips, VIN link and small passives | 1 set  | Draft; header height still open                    |  $3.60 |  $3.00 |  $2.35 |  $1.85 |  $1.50 |  $1.50 |  $1.50 |
+| Seed3 socket strips and small passives           | 1 set  | Draft; header height still open                    |  $3.60 |  $3.00 |  $2.35 |  $1.85 |  $1.50 |  $1.50 |  $1.50 |
 | J1/J2 connector halves on processor              | 1 pair | Both processor-side halves, one each for J1 and J2 |  $5.00 |  $4.50 |  $3.60 |  $2.90 |  $2.40 |  $2.40 |  $2.40 |
 
 The 65 MB Seed3 is the budgeting configuration. Daisy also publishes 1 MB
 pricing at $5 less per module, including $26.99 at 500 and $24.99 at 1,000.
 Keep the memory variant subject to
 qualified firmware and DSP headroom. Core R4/R5/R6 and ordinary components are
-included in the passive group. The optional ID filter, MIDI connector and
-processor Berg posts are DNP in the product baseline.
+included in the passive group. The product uses bare VIN and ground probe pads.
+The optional ID filter and MIDI connector are DNP in the product baseline.
+Price the standalone Dev v1 power inlet, probe posts and shunts in its own BOM
+when the design is ready to source.
 [Daisy direct prices and breaks](https://daisy.audio/products/seed3)
 
 ### I/O circuit assemblies and mechanical hardware
@@ -124,11 +133,11 @@ processor Berg posts are DNP in the product baseline.
 | Part or group                                | Basis                                       | Dev qty | Mono qty | Stereo qty |        1 |         5 |        25 |      100 |      300 |                            500 |                          1,000 |
 | -------------------------------------------- | ------------------------------------------- | ------: | -------: | ---------: | -------: | --------: | --------: | -------: | -------: | -----------------------------: | -----------------------------: |
 | RECOM R-78E5.0-0.5                           | / captured                                  |       1 |        1 |          1 |    $3.76 |     $3.62 |     $3.49 |    $3.38 |    $3.30 |                          $2.95 |                          $2.95 |
-| OPA1652AIDR dual audio op-amp                | / Dev v1 SOIC                               |       2 |        — |          — |    $2.64 |     $2.20 |     $1.80 |    $1.53 |    $1.35 |                          $1.31 |                          $1.31 |
+| OPA1652AIDR dual audio op-amp                | / Mated Dev SOIC                            |       2 |        — |          — |    $2.64 |     $2.20 |     $1.80 |    $1.53 |    $1.35 |                          $1.31 |                          $1.31 |
 | AD823ANZ dual audio op-amp                   | / Mono PDIP                                 |       — |        1 |          — |   $14.67 |    $14.67 | $11.58300 | $9.96220 | $9.55752 |                       $9.31366 |                       $9.11296 |
 | AD823ANZ dual audio op-amp                   | / Stereo PDIP                               |       — |        — |          2 |   $14.67 | $11.58300 | $10.34540 | $9.96220 | $9.31366 |                       $9.11296 |                       $9.11296 |
 | BAT46-TAP small-signal clamps                | / captured                                  |      10 |        5 |         10 |    $0.57 |     $0.35 |     $0.29 |    $0.22 |    $0.18 |       $0.111 / $0.126 / $0.111 |       $0.088 / $0.111 / $0.088 |
-| LM393BIDR comparator                         | / Dev v1 SOIC                               |       2 |        — |          — |    $0.24 |     $0.20 |     $0.16 |    $0.14 |    $0.12 |                       $0.10059 |                       $0.10059 |
+| LM393BIDR comparator                         | / Mated Dev SOIC                            |       2 |        — |          — |    $0.24 |     $0.20 |     $0.16 |    $0.14 |    $0.12 |                       $0.10059 |                       $0.10059 |
 | LM2903P comparator                           | / Mono PDIP                                 |       — |        1 |          — |    $0.40 |     $0.40 |  $0.27800 | $0.21380 | $0.19780 |                       $0.18816 |                       $0.18020 |
 | LM2903P comparator                           | / Stereo PDIP                               |       — |        — |          2 |    $0.40 |  $0.27800 |  $0.22900 | $0.21380 | $0.18816 |                       $0.18020 |                       $0.18020 |
 | Yageo MFR-25FBF52-4K02 reference resistor    | / Mono 4.02 kΩ 1% axial                     |       — |        1 |          — | $0.10000 |  $0.10000 |  $0.03480 | $0.02680 | $0.02272 |                       $0.02016 |                       $0.01799 |
@@ -166,7 +175,7 @@ stays flat.
 [Header price](https://www.digikey.com/en/products/detail/samtec-inc/TSW-116-07-G-D/1101261) ·
 [Quantity-one resistor sources](dev-v1-audio-and-id.md#panel-id-shunt)
 
-Dev v1, Mono and Stereo budget one common through-hole J1/J2 direct-mating pair
+The mated Dev reference, Mono and Stereo budget one common through-hole J1/J2 direct-mating pair
 on the I/O board. The shared processor budget counts its two mating halves
 once. Exact connector prices follow the shared footprint and fit decision.
 The optional flat-test accessory below has a separate cable example.
@@ -218,7 +227,7 @@ At 500 and 1,000 builds, these are the other component pricing assumptions.
 - The RECOM converter uses Future Electronics' $2.95 break at 200 pieces.
   Confirm stock and factory-order minimums for the selected lot.
   [RECOM volume listing](https://www.futureelectronics.com/p/electromechanical--power-supplies--dc-dc/r-78e5-0-0-5-recom-7202057)
-- The Dev v1 OPA1652 and LM393B use cut tape at the fitted count's applicable break.
+- The mated Dev OPA1652 and LM393B use cut tape at the fitted count's applicable break.
   A full 2,500-piece reel costs more per batch at these fitted counts.
   [OPA1652 volume listing](https://www.mouser.com/en/ProductDetail/Texas-Instruments/OPA1652AIDR?qs=3jfYfyvUSwCn1BQIxNPzZA%3D%3D) ·
   [LM393B volume listing](https://www.digikey.com/en/products/detail/texas-instruments/LM393BIDR/11502345?s=N4Ig7CBcoIYE5QIwA5EGYA0IYBcmZAAcBLKATgBYA2AJirGQF9Gg)
@@ -265,7 +274,7 @@ the production files.
 | PCB                           | Budget construction                 |      1 |      5 |     25 |     100 |     300 |     500 |   1,000 |
 | ----------------------------- | ----------------------------------- | -----: | -----: | -----: | ------: | ------: | ------: | ------: |
 | Shared processor              | 28 × 113 mm, 4-layer                | $12.00 | $12.00 | $30.00 |  $65.00 | $150.00 | $235.00 | $447.50 |
-| Dev v1 I/O circuit board      | 100 × 130 mm, 2-layer allowance     | $20.00 | $20.00 | $45.00 | $110.00 | $265.00 | $420.00 | $807.50 |
+| Mated Dev I/O circuit board   | 100 × 130 mm, 2-layer allowance     | $20.00 | $20.00 | $45.00 | $110.00 | $265.00 | $420.00 | $807.50 |
 | 6 HP Mono I/O circuit board   | 30 × 113 mm, 2-layer allowance      |  $8.00 |  $8.00 | $20.00 |  $45.00 | $100.00 | $155.00 | $292.50 |
 | 6 HP Mono front art           | 30.18 × 128.5 mm, 1.6 mm black FR-4 | $10.00 | $10.00 | $20.00 |  $40.00 |  $90.00 | $140.00 | $265.00 |
 | 8 HP Stereo I/O circuit board | 40 × 113 mm, 2-layer allowance      | $10.00 | $10.00 | $23.00 |  $55.00 | $130.00 | $205.00 | $392.50 |
@@ -307,7 +316,7 @@ the budget retains the 1- and 5-build scenarios.
 | TRS MIDI/Select Bus receiver   | Selector PCB, TRS jack, optocoupler, buffer and keyed cables |  $15–25 |         $8–15 |
 | Raw Select Bus bench interface | Protected conditioner PCB and dedicated backplane breakout   |  $12–24 |         $6–13 |
 
-Add the fitting JST SH header and processor probe posts for bench use as needed.
+Fit the corresponding JST SH header and Dev v1 probe posts for bench use as needed.
 [Analog bypass](dev-v1-bypass-controls.md) · [MIDI and Select Bus](dev-v1-midi-select-bus.md)
 
 ### Optional engineering flat-test accessory

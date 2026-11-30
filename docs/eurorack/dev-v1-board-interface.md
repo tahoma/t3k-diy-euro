@@ -7,8 +7,11 @@ bench controls, section shunts and probe posts. Mate or exchange boards with all
 including USB. The original `hardware/eurorack/dev-v1-io/` project and figures under its name are
 the starting point for Dev v2.
 
-This page specifies the J1/J2 product and Dev v2 interface. The single-board Dev v1
-bench circuit is tracked separately in [#108](https://github.com/tahoma/t3k-diy-euro/issues/108).
+[Single-board Dev v1](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_pro) carries equivalent
+circuits and Seed3 interfaces on local nets with bench isolation. This page specifies the detachable
+J1/J2 implementation for the products and Dev v2. [#108](https://github.com/tahoma/t3k-diy-euro/issues/108)
+owns the Dev v1 design, [#109](https://github.com/tahoma/t3k-diy-euro/issues/109) owns its assembly and checks,
+and [#3](https://github.com/tahoma/t3k-diy-euro/issues/3) owns the initial stock-audio and USB smoke test.
 
 Start design work from the [KiCad project index](../../hardware/eurorack/README.md). The
 [frozen Seed3 allocation](decisions/0005-seed3-resource-allocation.md) and
@@ -37,7 +40,7 @@ The [product schematics](product-io-draft.md) show how the fixed jack, bypass an
 uses the processor-local expansion header.
 Use the [16-position Dev selector](dev-v1-audio-and-id.md#panel-id-shunt)
 to exercise the three assigned identities and all reserved bands.
-Use the onboard Seed3 USB-C port for stock bench tests. Qualify the
+Use the onboard Seed3 USB-C port for the first Dev v1 tests. Then qualify the
 [factory-terminated PROG connection and mount](usb-c-adapter.md#kit-assembly) on a fixture
 that reproduces the product I/O mounting and processor clearance. Test both
 external plug orientations.
@@ -64,13 +67,13 @@ J1.9–11 carry the three contact signals. The processor's **Front-end connector
 sheet biases them from Seed H38 through 10 kΩ per line and uses 1 kΩ in series
 with each GPIO. C60–C62 allow optional 10 nF edge filtering at the GPIO ends.
 Start with those capacitors unpopulated and qualify bias, reset and fast turns
-with the selected encoder and #95 firmware. In the mated reference, JP31–JP33 isolate
-the encoder contacts from the processor for stock-firmware testing.
+with the selected encoder and #95 firmware. Leave the three encoder links open during stock
+pedal bring-up on Dev v1. In the mated reference, these links are JP31–JP33.
 [Processor connector and encoder sheet](figures/processor-interface-encoder-draft.png)
 
 ### First Mono audio with the pedal firmware
 
-Use a pedal-compatible bench fixture to exercise the Mono
+Use standalone Dev v1, or another qualified pedal-compatible fixture, to exercise the Mono
 signal path with an unchanged pedal build and the existing four-slot companion app.
 Follow [hardware qualification](hardware-compatibility.md#board-qualification-checklist)
 for supply, target identification, and restoration before applying power or flashing.
@@ -119,7 +122,7 @@ for supply, target identification, and restoration before applying power or flas
   [#21](https://github.com/tahoma/t3k-diy-euro/issues/21) verifies orientation, CC/data,
   VBUS/backfeed, shielding and routine updates. Keep rear access to BOOT/RESET for forced recovery.
   [#80](https://github.com/tahoma/t3k-diy-euro/issues/80) can qualify the received Seed3 standalone
-  before attaching a carrier. Verify the connected USB-only, rack-only, both-supplied and off states
+  before attaching Dev v1. Verify the connected USB-only, rack-only, both-supplied and off states
   before treating the assembled circuit as qualified.
 - Keep the separate processor-local DNP MIDI logic header with pin 1 `DGND`, pin 2
   `MIDI_RX_EXP` (D14/H15) and pin 3 `+3V3_EXP` (10 mA allocation subject to #14).
@@ -130,10 +133,37 @@ for supply, target identification, and restoration before applying power or flas
 
 ### Dev v1 bench power draft (#14)
 
-The [original bench power draft](figures/dev-v1-bench-power-draft.png) records the
-power-source selection and VIN isolation for the bench. These checks and their probe access
-belong to the single-board Dev v1 in [#108](https://github.com/tahoma/t3k-diy-euro/issues/108)
-and [#109](https://github.com/tahoma/t3k-diy-euro/issues/109).
+Open **Bench power and service** and **Seed3 carrier** in the
+[single-board Dev v1 project](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_pro).
+The [earlier bench power draft](figures/dev-v1-bench-power-draft.png) documents
+the origins of the standalone bench circuit.
+
+On Dev v1, use J5 for current-limited bipolar bench power through a verified rack-style
+fixture. J6 permits isolated +5 V Seed-only bring-up. JP80 selects the regulated
+rack-derived supply (1–2) or service input (2–3). Leave it open to disconnect both
+feeds. JP1 separately disconnects Seed VIN at H39. Set shunts with USB and external power
+removed. The service input powers only the Seed path when selected and JP1 is closed.
+With bipolar power present, the local analog and control rails remain live regardless
+of JP80 and JP1. The Schottky drops, converter headroom and USB backfeed limits need
+bench measurement.
+[RECOM converter](https://recom-power.com/pdf/Innoline/R-78E-0.5.pdf) ·
+[Seed3 power, datasheet pp. 10–12](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Daisy_Seed3_datasheet.pdf#page=10)
+
+1. With USB and supplies disconnected and Seed removed, verify the J5 negative stripe,
+   continuity through the protection circuits and the AGND/DGND bond. Start with the
+   signal links and both VIN jumpers open.
+2. Current-limit rack-style bipolar power and prove the protected analog rails plus
+   `CTRL_5V`. Measure DC, drop/ripple, startup and load steps. Confirm rail margin
+   for 20 Vpp into 10 kΩ.
+3. With all power off, select normal VIN at JP80 and close JP1. Repeat the VIN load steps
+   up to the qualified budget. Disconnect rack power and check the +5 V service selection
+   separately. Use **4.25–5.25 V steady at H39** and above **4.0 V** during load steps as
+   provisional bench targets. Record dropout and Schottky drop.
+4. Exercise USB-only, rack-only, +5 V-only, dual-source and all-off cases with the received
+   Seed. Check startup and disconnection in both orders, VBUS and disabled-input backfeed,
+   rail injection, and the DNP expansion allowance. For an inactive protected source, test
+   the provisional 100 mV across 1 kΩ limit after five seconds. Repeat during USB enumeration.
+   Record standalone results under [#109](https://github.com/tahoma/t3k-diy-euro/issues/109).
 
 ### Product rack-power checkout
 
@@ -142,7 +172,7 @@ Use **Rack power** and **Seed3 carrier and power** in the
 The product feeds H39 from D83 without a configuration step. TP2 probes the resulting
 `CORE_VIN` rail and TP3 provides DGND. The bench +5 V inlet and both power shunts belong
 to standalone Dev v1. The product left codec output also connects directly to its driver
-stage, with [the isolation experiment tracked in #18](https://github.com/tahoma/t3k-diy-euro/issues/18).
+stage, with [the isolation experiment on Dev v1](left-audio-path.md#optional-dev-v1-analog-bypass).
 See [#34](https://github.com/tahoma/t3k-diy-euro/issues/34) for the product integration decision.
 [Product rack power](figures/processor-rack-power-draft.png) ·
 [Seed3 VIN connection](figures/processor-bench-power-draft.png)

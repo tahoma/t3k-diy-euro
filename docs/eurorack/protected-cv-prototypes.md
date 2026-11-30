@@ -7,6 +7,8 @@ high-impedance conditioner and a separate insertion signal. The circuits use
 the [v1 board interface](dev-v1-control-sections.md#signal-groups-and-isolation).
 [#16](https://github.com/tahoma/t3k-diy-euro/issues/16) owns replication and
 encoder integration after the prototype is reviewed and characterized.
+Use the [control placement screen](dev-v1-board-interface.md#common-control-circuitry-on-the-processor)
+to compare processor-side conditioning with the standalone fixture's split.
 
 - [Parameter cell KiCad project](../../hardware/eurorack/dev-v1-io/cv-input-prototype/parameter/parameter.kicad_pro)
 - [Buffered SEL.CV and insertion detection KiCad project](../../hardware/eurorack/dev-v1-io/cv-input-prototype/selector/t3k-euro-dev-v1-selector-cv.kicad_pro)

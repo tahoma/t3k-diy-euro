@@ -59,15 +59,43 @@ panel control with its existing signal identity. See [requirements](requirements
 
 ## Shared processing and I/O boards
 
-The shared Seed3 processor mates directly to Dev v1, Mono v1 and Stereo v1 I/O boards.
-It carries rack power and local regulation, both audio gain/protection/driver stages,
-and both GPIO bypass receivers. The I/O boards carry the jacks,
-normaling, gate qualification, controls and their variant ID. J1 carries panel power
-from the processor and receives the bounded PROCESS commands. J2 carries rack audio
-between jack and processor. Existing Seed3 pin assignments stay downstream of those stages.
+The shared Seed3 processor mates directly to Mono v1 and Stereo v1 I/O boards. The planned Dev v2
+fixture uses the same processor and direct-mate interface with additional probe and isolation access.
+The processor carries rack power and local regulation, the left audio gain/protection/driver stage,
+the left bypass receiver, both Seed-side bypass pull-ups and the encoder's 3.3 V bias
+and filtering. The Dev v2 and Stereo I/O boards carry the right audio stage and bypass receiver.
+The product processor hardwires the protected rack-derived supply to Seed3 VIN and the Seed3
+left codec output to its driver stage. Standalone Dev v1 carries the bench source selector, VIN
+isolation and left codec output bridge so those experiments do not add parts to the product.
+Mated I/O boards carry the jacks, normaling, gate qualification, controls and their
+variant ID. J1 carries panel power, the left PROCESS command and the right open-drain
+bypass signal. J2 carries left rack-level audio and right codec-level audio. Seed3
+pin assignments are unchanged.
 The [v1 inter-board draft](dev-v1-board-interface.md) defines board ownership, common
-mating geometry and optional bench breakout use. The [KiCad project index](../../hardware/eurorack/README.md)
-is the starting point for circuit capture and placement.
+mating geometry and optional bench breakout use. A separate passive coupon checks mating,
+orientation, continuity and access before committing to the mated Dev v2 fixture.
+The [control placement screen](dev-v1-board-interface.md#common-control-circuitry-on-the-processor)
+records the #16 trial for common CV conditioning and the area recovered by moving
+right-channel circuitry to the mated Stereo I/O board.
+Develop the processor, Mono and Stereo schematics and placement in parallel with Dev v1.
+Start with through-hole placement in the 6 HP processor stack. If that screen shows a
+routing or area limit, compare targeted large or medium hand-solderable SMT passives with
+the through-hole implementation. Record fit, routing, costs and kit assembly steps for owner
+review before selecting a product package.
+
+## Single-board Dev v1
+
+Dev v1 puts the Seed3, bench power and the full Mono/Stereo I/O inventory on one PCB.
+Size it for through-hole access and bench probes. Preserve the product circuit functions,
+voltage domains and Seed3 pin map with local nets between sheets. Provide separate, default-open
+isolation shunts and header probe points plus a passive, selectable divider for all 16 ID codes.
+The staged bench plan starts with isolated power, stock left-channel audio and the Seed3 USB port,
+then adds the four-slot encoder test in [#95](https://github.com/tahoma/t3k-diy-euro/issues/95).
+Build right audio and bypass, parameter and preset CV, and the optional serial-input tests as
+individually isolatable sections. Dev v1 results cover the individual circuits and the bench
+assembly. The coupon and Dev v2 cover the product mating interface. Start from the
+[KiCad project index](../../hardware/eurorack/README.md) and the
+[bench inventory](dev-v1-control-sections.md).
 
 ## Common firmware and front-end profile
 
@@ -91,8 +119,8 @@ when that exact profile and its detector implementation have been qualified.
 The mono profile processes the left path with the shared six parameter controls and preset selector;
 stereo retains independent left/right state and the accepted linked-gate behavior. Do not allocate a second active DSP chain
 merely to keep the firmware binary common. Supported profiles still require measured resource and
-timing budgets. The proposed two-board construction, panel widths and unused-channel
-analog termination still need qualification. See
+timing budgets. This decision does not freeze the proposed two-board construction, panel widths,
+release order or unused-channel analog termination. See
 [interfaces](interfaces.md#analog-front-end-identification) and
 [ADR 0005](decisions/0005-seed3-resource-allocation.md).
 
