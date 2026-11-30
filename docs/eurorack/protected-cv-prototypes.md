@@ -54,6 +54,21 @@ digital links provide independent power-off protection candidates.
 
 ## Bench verification
 
+Standalone Dev v1 now includes the SEL.CV trial circuit on the main PCB.
+It keeps the 2.2 MΩ buffer and separate insertion detector from the #15
+prototype. JP1101 isolates A6/H28 and JP1102 isolates D26/H33. Both links start
+open. Keep JP1102 open with stock pedal firmware, which drives D26 as a preset
+LED. Probe the tip with an instrument of at least 100 MΩ. At the jack-normal
+sense node, use at least 1 GΩ where practical and record probe leakage.
+
+The jack footprint is a trial mapping. Verify the exact Qingpu body,
+contact operation and pad assignment. Carry the 4.0 µA total current ceiling,
+all 61 positions from a 1 kΩ source, patched 0 V, and differential power-state
+checks into the assembled Dev v1 qualification in #109.
+[Standalone SEL.CV overview](figures/dev-v1-sel-cv-overview.png) ·
+[High-impedance section](figures/dev-v1-sel-cv-buffer.png) ·
+[Seed isolation links](figures/dev-v1-sel-cv-isolation.png)
+
 Keep the Seed-facing SEL.CV and D26 links open for initial tests with stock
 pedal firmware. Verify the positive-slope conditioned response, both powered and with
 the processor and I/O rails sequenced independently. Keep the analog and

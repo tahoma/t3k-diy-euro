@@ -10,6 +10,121 @@
 		(comment 1 "VIN isolation, Seed3 socket, bypass and ID bias, MIDI RX")
 	)
 	(lib_symbols
+		(symbol "power:PWR_FLAG"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#FLG"
+			(at 0 1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 0 3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "flag power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_0"
+			(pin power_out line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
 		(symbol "Connector_Generic_MountingPin:Conn_01x03_MountingPin"
 			(pin_names
 				(offset 1.016)
@@ -2278,7 +2393,6 @@
 	(hierarchical_label "CONTROL_TREBLE_ADC" (shape input) (at 212.09 97.79 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "c1c1f708-35f9-5c50-997d-8c4f8a963b93"))
 	(wire (pts (xy 204.47 95.25) (xy 212.09 95.25)) (stroke (width 0) (type default)) (uuid "24f8db2f-af39-5dc3-9ca8-0991488deed4"))
 	(hierarchical_label "CONTROL_NOISE_GATE_ADC" (shape input) (at 212.09 95.25 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "deea9d3f-e313-58bc-ba8a-3dbcb75f8acc"))
-	(no_connect (at 204.47 92.71) (uuid "507b77b9-884e-5a08-93b4-9bf4a9853c68"))
 	(wire (pts (xy 204.47 90.17) (xy 212.09 90.17)) (stroke (width 0) (type default)) (uuid "c368a6eb-9af3-517b-a82e-3f6035392b87"))
 	(hierarchical_label "FRONTEND_ID_ADC" (shape passive) (at 212.09 90.17 0) (effects (font (size 1.13 1.13)) (justify left)) (uuid "b7046e63-3b1c-58df-a266-e99396a8cc40"))
 	(wire (pts (xy 204.47 87.63) (xy 212.09 87.63)) (stroke (width 0) (type default)) (uuid "9e08fe8a-86d2-5fd4-9a9b-cd3533396019"))
@@ -2286,7 +2400,6 @@
 	(wire (pts (xy 204.47 85.09) (xy 212.09 85.09)) (stroke (width 0) (type default)) (uuid "78081008-732e-5f7a-a40e-d30f75ddf21f"))
 	(hierarchical_label "BYPASS_EFFECTIVE_R" (shape passive) (at 212.09 85.09 0) (effects (font (size 1.13 1.13)) (justify left)) (uuid "06e65d76-2ec6-56d7-9587-dcd99e2904bf"))
 	(no_connect (at 204.47 82.55) (uuid "b304ef93-ee32-5e7d-8d6f-503b6dae5bab"))
-	(no_connect (at 204.47 80.01) (uuid "72b5b40f-567d-5ac5-a32d-2f2e47b5da99"))
 	(no_connect (at 204.47 77.47) (uuid "a18e0e07-4c1f-556f-a3c0-8c9c1f3e3b7f"))
 	(no_connect (at 204.47 74.93) (uuid "94a01b74-131b-5df7-8da6-d15f53ec04d1"))
 	(no_connect (at 204.47 72.39) (uuid "e3336ad6-7186-5da9-8f2e-5ef7c6c7256d"))
@@ -2570,5 +2683,32 @@
 	(wire (pts (xy 118.11 193.04) (xy 120.65 193.04)) (stroke (width 0) (type default)) (uuid "22a0b751-8476-5d58-83e1-b05649067fa3"))
 	(label "+3V3_EXP" (at 120.65 193.04 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "80f24aca-1f42-5322-85f2-e1aa8ed64492"))
 	(text "Conditioned 3.3 V only.\nMate powered off.\nCheck H38 at 10 mA (#14).\nCheck idle and injection (#39)." (at 12.7 184.15 0) (effects (font (size 1.0 1.0)) (justify left top)) (uuid "da2b23b8-eef6-59d0-8346-5bca06313876"))
+	(wire (pts (xy 204.47 92.71) (xy 212.09 92.71)) (stroke (width 0) (type default)) (uuid "fee1af45-cdbf-5a92-886f-ca05c7b9cd55"))
+	(hierarchical_label "CONTROL_PRESET_ADC" (shape input) (at 212.09 92.71 0) (effects (font (size 1.03 1.03)) (justify left)) (uuid "88b57894-d634-57ec-bbe1-6709d5fd3b6e"))
+	(wire (pts (xy 204.47 80.01) (xy 212.09 80.01)) (stroke (width 0) (type default)) (uuid "660c2968-9f35-5446-bd16-1d8f121adb11"))
+	(hierarchical_label "CV_PRESET_PRESENT" (shape input) (at 212.09 80.01 0) (effects (font (size 1.03 1.03)) (justify left)) (uuid "ebeb0725-3c68-5b50-981b-14d6e38597d8"))
+	(wire (pts (xy 212.09 110.49) (xy 224.79 110.49)) (stroke (width 0) (type default)) (uuid "fc708797-53cf-5cc9-8f1c-13e2527ff8f2"))
+	(hierarchical_label "SEED_3V3A" (shape output) (at 224.79 110.49 0) (effects (font (size 1.03 1.03)) (justify left)) (uuid "993a8561-1bd0-5001-a0ce-3798e5a7c9ec"))
+	(symbol (lib_id "power:PWR_FLAG") (at 172.72 120.65 0) (unit 1)
+        (in_bom no) (on_board yes) (dnp no) (uuid "8a3fd6e7-49e8-5852-b51d-09af8c2a8fcc")
+        (property "Reference" "#FLG620" (at 172.72 118.11 0) (effects (font (size 1 1)) (hide yes)))
+        (property "Value" "PWR_FLAG" (at 172.72 116.84 0) (effects (font (size 1 1)) (hide yes)))
+        (pin "1" (uuid "05d914dc-022f-53f3-89fb-35766ff24e82"))
+        (instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/72f3f22e-76b5-5eaa-8224-c06be3a5dc40" (reference "#FLG620") (unit 1))))
+    )
+	(symbol (lib_id "power:PWR_FLAG") (at 212.09 110.49 0) (unit 1)
+        (in_bom no) (on_board yes) (dnp no) (uuid "13d29113-57ab-567e-9a2e-284cc3733107")
+        (property "Reference" "#FLG621" (at 212.09 107.95 0) (effects (font (size 1 1)) (hide yes)))
+        (property "Value" "PWR_FLAG" (at 212.09 106.68 0) (effects (font (size 1 1)) (hide yes)))
+        (pin "1" (uuid "df30f070-0d9f-5fca-a185-8d6ac52c9ea3"))
+        (instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/72f3f22e-76b5-5eaa-8224-c06be3a5dc40" (reference "#FLG621") (unit 1))))
+    )
+	(symbol (lib_id "power:PWR_FLAG") (at 212.09 67.31 0) (unit 1)
+        (in_bom no) (on_board yes) (dnp no) (uuid "7bb194f4-2fe8-5e3f-8862-404fa2a6bc44")
+        (property "Reference" "#FLG622" (at 212.09 64.77 0) (effects (font (size 1 1)) (hide yes)))
+        (property "Value" "PWR_FLAG" (at 212.09 63.5 0) (effects (font (size 1 1)) (hide yes)))
+        (pin "1" (uuid "c6fccc6a-5b7b-5ef9-8821-4ac9fcc29ede"))
+        (instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/72f3f22e-76b5-5eaa-8224-c06be3a5dc40" (reference "#FLG622") (unit 1))))
+    )
 	(embedded_fonts no)
 )
