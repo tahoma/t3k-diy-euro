@@ -99,6 +99,53 @@ Measure the Seed plug rise against 3.22 mm maximum or 2.72 mm with a 0.50 mm
 clearance allowance. Check front-plug seating through the 1.6 mm plate, then
 meter CC wiring and test USB in both orientations as below.
 
+### Moving the Seed3 toward the face
+
+A 7.11 mm carrier-to-Seed seating height moves the USB-C mouth **1.39 mm
+toward the face** on both panels. The photo-derived heel moves to
+**38.29–38.69 mm** from the face, leaving at least **1.11 mm** to the 39.8 mm
+plane. Straight withdrawal is along the panel length, toward the top rail.
+It adds no depth to the rigid plug. About 0.78 mm forward would meet a 0.50 mm
+rear allowance for the largest estimated heel alone.
+
+A stock through-hole seating trial uses Samtec `TSW-120-05-G-S` pin strips
+and `SLW-120-01-G-S` sockets. The nominal height adds the 2.54 mm header
+insulator and 4.57 mm socket. The 2.67 mm mating posts are in the SLW
+insertion range. Fit the short posts on an unheadered sample or verify
+rework and fit before modifying a Seed3 with factory headers.
+[TSW drawing](https://suddendocs.samtec.com/catalog_english/tsw_th.pdf) ·
+[SLW drawing](https://suddendocs.samtec.com/catalog_english/slw.pdf) ·
+[Seed3 technical drawing, p. 8](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Daisy_Seed3_datasheet.pdf#page=8)
+
+![UF006446 heel and J1 clearance through axial withdrawal](figures/uf006446-seed-clearance.png)
+
+[Editable section](figures/uf006446-seed-clearance.svg) ·
+[Screening script](../../hardware/eurorack/usb_uf006446_clearance_study.py)
+
+The forward leg still crosses the processor PCB plane. With the Seed3 at
+its present panel Y = 42 mm, a 10 mm service pull also places the estimated
+elbow envelope inside J1. Moving the Seed **4.5 mm down the panel** as part
+of the trial leaves **1.32 mm** to J1 at full pull. At that position the
+round cable leaves the mold below the old ribbon relief. If it immediately
+turns rearward at the assumed R8.6, a conservative cutout sweep runs from
+about **Y = 21 to 58.2 mm**. It can narrow below the plug to a cable passage.
+The modeled width between the under-Seed socket rows is **11.18 mm** with
+0.5 mm per side reserved. Measure the actual mold and check copper routing,
+board strength, header engagement and access to grip the plug before drawing
+a cutout. The 10 mm is a service screening stroke, including clearance past a
+standard 6.65 mm nominal USB-C plug blade.
+[USBFever connector photo](https://www.usbfever.com/image/cache/catalog/USB%20Cables/006446_2-500x500.jpg) ·
+[USB-IF plug dimensions](https://www.usb.org/sites/default/files/USB%20Type-C_Compliance%20Document_Rev_2_1b_June_2021.pdf)
+
+The independent faceplate bend is still **38.4–40.4 mm** by the photo estimates.
+With the 1.6 mm FR-4 plate, Ø4.4 mm jacket and assumed R8.6, first flex must
+start within **26.9 mm of the back of the faceplate** to leave a 0.5 mm depth
+reserve. Verify the exact bend, route for the 300 mm lead at both end
+positions, tool access with the boards assembled and USB operation in both
+orientations. The front screw positions still use the y = 20.25 mm trial.
+A lower Seed socket makes the rear depth credible for #20/#21; the complete
+cable and service path still require a sample.
+
 ## Bench qualification
 
 1. Establish direct-to-Seed3 USB behavior as the control. With the assembly
