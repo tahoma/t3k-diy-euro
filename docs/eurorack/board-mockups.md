@@ -15,10 +15,11 @@ proxies, and the exploded gaps are exaggerated.
 
 ## Processor-mated Dev v2
 
-![Dev v2 PCB with the central Processor footprint and bench circuits beside it](figures/dev-v2-placement-isometric.png)
+![Dev v2 control side and Processor mating side with the J1 and J2 trial sockets](figures/dev-v2-with-control-models.png)
 
 [KiCad board](../../hardware/eurorack/dev-v2/t3k-euro-dev-v2.kicad_pcb) ·
-[Fixture notes](dev-v2-mated-fixture.md)
+[Fixture notes](dev-v2-mated-fixture.md) ·
+[Earlier render](figures/dev-v2-placement-isometric.png)
 
 ## Shared Processor v1
 
