@@ -58,9 +58,10 @@ parts remain #15/#14 choices. No extra ADC or scan mux may appear silently in im
   initial development board (channel count/capabilities not yet specified), code 1 is `mono_v1`
   requiring PRESET-only sensing, code 2 is `stereo_v1` with the same requirement, and codes 3–F are reserved.
   The PRESET requirement is not measured qualification or permission to enable other future flags. The user-directed
-  initial planning correction shifted the module assignments before ID firmware implementation;
-  all voltage windows remain unchanged. The contract defines
-  every center, valid window and invalid guard band now; assigned codes must never be reassigned.
+  initial planning correction shifted the module assignments before ID firmware implementation.
+  The later single-E24 design recentered the reserved windows before fabrication and keeps the
+  assigned acceptance windows and invalid rails. The contract defines every valid window and
+  invalid guard band. Assigned codes must never be reassigned.
   Accept only a stable known code before audio startup and latch the profile for that boot. Do not
   hot-swap front ends. Invalid rail/guard readings are not a guaranteed diagnosis of an open or
   short circuit and must not start an assumed mono profile. Future assignments require explicit

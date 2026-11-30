@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "T3K_Dev_Bypass") (type "KiCad") (uri "${KIPRJMOD}/T3K_Dev_Bypass.kicad_sym") (options "") (descr "Dev v1 optional audio selector"))
+)
