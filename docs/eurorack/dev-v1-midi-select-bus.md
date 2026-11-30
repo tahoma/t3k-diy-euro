@@ -11,7 +11,7 @@ front panels, and J1/J2 interface follow the existing contract.
 
 - [Receiver KiCad project](../../hardware/eurorack/dev-v1-io/optional-midi-receiver/t3k-euro-dev-v1-midi-receiver.kicad_pro) · [Preview](figures/dev-v1-midi-receiver-draft.png)
 - [Raw Select Bus conditioner KiCad project](../../hardware/eurorack/dev-v1-io/optional-midi-receiver/t3k-euro-dev-v1-select-bus-conditioner.kicad_pro) · [Preview](figures/dev-v1-select-bus-conditioner-draft.png)
-- [Shared processor schematic](../../hardware/eurorack/processor/t3k-euro-processor.kicad_sch) · [Preview](figures/processor-stereo-id-draft.png)
+- [Shared processor project](../../hardware/eurorack/processor/t3k-euro-processor.kicad_pro), **Seed3 carrier and power** · [Draft preview](figures/processor-stereo-id-draft.png)
 
 Both bench fixtures use leaded 100 nF supply bypass capacitors. Before building, check
 through-hole or preassembled options for the active stages. Qualify MIDI input current

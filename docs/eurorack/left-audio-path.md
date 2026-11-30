@@ -10,8 +10,8 @@ after the power and signal checks. The
 right counterpart and both bench configurations. Product normaling, final
 analog supply design and physical measurements remain open.
 
-- [Dev v1 schematic](../../hardware/eurorack/dev-v1-io/t3k-euro-dev-v1-io.kicad_sch) · [left-audio page preview](figures/dev-v1-left-audio-draft.png)
-- [Shared processing schematic](../../hardware/eurorack/processor/t3k-euro-processor.kicad_sch) · [preview](figures/processor-left-audio-draft.png)
+- [Dev v1 project](../../hardware/eurorack/dev-v1-io/t3k-euro-dev-v1-io.kicad_pro), **Left audio bench** · [Left audio draft preview](figures/dev-v1-left-audio-draft.png)
+- [Shared processing project](../../hardware/eurorack/processor/t3k-euro-processor.kicad_pro), **Seed3 carrier and power** · [Left audio draft preview](figures/processor-left-audio-draft.png)
 - [Bench power and USB checks](dev-v1-board-interface.md#dev-v1-bench-power-draft-14)
 
 ## Input and output
