@@ -26,15 +26,18 @@ ink geometry before exporting the artwork for fabrication.
 
 ## Panel labels and control positions
 
-Use **GAIN, THRESH, VOL / LOW, MID, HIGH** in the pedal's control order. `THRESH` and `THRESH.CV` control
+Use **GAIN, THRSH, VOL / LOW, MID, HIGH** in the pedal's control order. `THRSH` and `THRSH.CV` control
 the noise-gate threshold.
 
 | Active variant | Parameter arrangement                                       | Preset section                                                                     |
 | ---            | ---                                                         | ---                                                                                |
-| 6 HP mono      | GAIN/THRESH/VOL down the left, LOW/MID/HIGH down the right. | PRESET display and PROG above centered SEL. SEL.CV stays in the lower bank.        |
-| 8 HP stereo    | GAIN/THRESH/VOL above LOW/MID/HIGH.                         | PRESET display and PROG above the centered SEL.CV / SEL pair.                      |
+| 6 HP mono      | GAIN/THRSH/VOL down the left, LOW/MID/HIGH down the right.  | PRESET display and PROG above centered SEL. SEL.CV stays in the lower bank.        |
+| 8 HP stereo    | GAIN/THRSH/VOL above LOW/MID/HIGH.                          | PRESET display and PROG above the centered SEL.CV / SEL pair.                      |
 
-Both parameter-CV banks read `GAIN.CV`, `THRESH.CV`, `VOL.CV`, then `LOW.CV`, `MID.CV`, `HIGH.CV`.
+Both parameter-CV banks read `GAIN.CV`, `THRSH.CV`, `VOL.CV`, then `LOW.CV`, `MID.CV`, `HIGH.CV`.
+At the same print height, the shorter `THRSH.CV` legend increases the nearest ink-to-ink
+gap in its row from 0.63 to 1.26 mm on Mono and from 2.17 to 2.90 mm on Stereo.
+[#20](https://github.com/tahoma/t3k-diy-euro/issues/20) covers the actual-size print check.
 The current bypass study labels the Mono switch-and-gate pair `BYP` and the Stereo pairs
 `BYP.L` and `BYP.R`. Octagonal outlines identify the gate jacks. Square outlines identify audio jacks.
 Mono reads `IN`, `SEL.CV`, `OUT` across its bottom row.
@@ -67,7 +70,7 @@ Both lower sections use the same row heights:
 | Row, top to bottom | Center y  | Arrangement                                                                       |
 | ---                | ---       | ---                                                                               |
 | Bypass             | 82.85 mm  | Maintained toggles and gate inputs. Mono FX sits to the right of its bypass pair. |
-| GAIN/THRESH/VOL CV | 94.10 mm  | Three matching parameter CV jacks.                                                |
+| GAIN/THRSH/VOL CV  | 94.10 mm  | Three matching parameter CV jacks.                                                |
 | LOW/MID/HIGH CV    | 104.85 mm | Three matching EQ CV jacks.                                                       |
 | Audio              | 115.60 mm | Mono IN, SEL.CV, OUT. Stereo IN.L, IN.R, OUT.L, OUT.R.                            |
 
@@ -84,7 +87,7 @@ Panel names preserve the inherited firmware identities and ADC scan order:
 | Panel label | Inherited internal name | Preserved ADC index |
 | ---         | ---                     | ---                 |
 | GAIN        | INPUT_GAIN              | 0                   |
-| THRESH      | NOISE_GATE_THRESHOLD    | 5                   |
+| THRSH       | NOISE_GATE_THRESHOLD    | 5                   |
 | VOL         | OUTPUT_VOLUME           | 1                   |
 | LOW         | BASS                    | 2                   |
 | MID         | MID                     | 3                   |

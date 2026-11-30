@@ -16,8 +16,8 @@ files retain the assumptions and calculated warnings.
 
 | Variant     | Parameter controls                                                    | Preset section                                                               | Panel envelope                  |
 | ---         | ---                                                                   | ---                                                                          | ---                             |
-| 6 HP mono   | Contiguous three-row block: GAIN/THRESH/VOL left, LOW/MID/HIGH right. | PRESET and PROG above centered SEL. SEL.CV stays centered in the bottom row. | 30.18 x 128.5 mm, illustrative. |
-| 8 HP stereo | GAIN/THRESH/VOL row, then LOW/MID/HIGH.                               | PRESET and PROG above the centered SEL.CV / SEL pair.                        | 40.34 x 128.5 mm, illustrative. |
+| 6 HP mono   | Contiguous three-row block: GAIN/THRSH/VOL left, LOW/MID/HIGH right.  | PRESET and PROG above centered SEL. SEL.CV stays centered in the bottom row. | 30.18 x 128.5 mm, illustrative. |
+| 8 HP stereo | GAIN/THRSH/VOL row, then LOW/MID/HIGH.                                | PRESET and PROG above the centered SEL.CV / SEL pair.                        | 40.34 x 128.5 mm, illustrative. |
 
 On both panels, PROG labels the vertical USB-C port beside the two-digit PRESET display.
 The 16 × 8.5 mm display window is centered at (10.5, 12.15) mm.
@@ -29,7 +29,7 @@ panel's top-left corner. The [working sketch](../../../docs/eurorack/front-panel
 records the fit work for the processing-board stack.
 
 Mono parameter rows are y=40.76 / 55.58 / 70.40 mm (14.82 mm pitch). Stereo rows are
-y=43.0 / 62.6 mm (19.6 mm pitch). The lower rows carry bypass, GAIN.CV / THRESH.CV / VOL.CV,
+y=43.0 / 62.6 mm (19.6 mm pitch). The lower rows carry bypass, GAIN.CV / THRSH.CV / VOL.CV,
 LOW/MID/HIGH CV, and audio at y=82.85 / 94.10 / 104.85 / 115.60 mm. Mono reads IN, SEL.CV, OUT
 on the bottom row.
 Stereo reads IN.L, IN.R, OUT.L, OUT.R. Printed squares mark audio jacks and regular
@@ -92,7 +92,7 @@ Use the actual extender body and bend radius to check the rail, J1, display carr
 at their assembled depths in #20 and #21.
 
 The Mono parameter rows use 14.82 mm pitch, with each horizontal legend centered below
-its shaft. The GAIN.CV / THRESH.CV / VOL.CV row uses narrower glyphs and small centering offsets
+its shaft. The GAIN.CV / THRSH.CV / VOL.CV row uses narrower glyphs and small centering offsets
 for at least 0.63 mm between the legends. The bypass and Mono FX legends share the y=89.45 mm
 baseline. The smallest lower-row
 rear gap is 0.25 mm. Bottom audio rear bodies clear the illustrative lower rail band by 2.40 mm.

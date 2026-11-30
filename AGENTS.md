@@ -17,15 +17,15 @@
 
 ## Preserve the agreed UX
 
-- Use **GAIN, THRESH, VOL** and **LOW, MID, HIGH** as the Eurorack panel legends and preserve the
-  pedal's control order. Matching jacks append `.CV`. `THRESH` controls the noise-gate threshold. `LOW` and
+- Use **GAIN, THRSH, VOL** and **LOW, MID, HIGH** as the Eurorack panel legends and preserve the
+  pedal's control order. Matching jacks append `.CV`. `THRSH` controls the noise-gate threshold. `LOW` and
   `HIGH` are UI aliases of BASS and TREBLE. Preserve the inherited ADC order, GPIO allocation,
   firmware mappings, and gain laws.
 - Label the vertical USB-C port `PROG` and place it beside the PRESET display above the six
   primary pots on both variants.
   Center the SEL encoder alone on Mono and the SEL.CV jack/SEL encoder pair on Stereo
   in the row below the display. Mono keeps SEL.CV between IN and OUT in the bottom row.
-  Mono aligns GAIN/THRESH/VOL down the left and LOW/MID/HIGH down the right. Stereo puts GAIN/THRESH/VOL
+  Mono aligns GAIN/THRSH/VOL down the left and LOW/MID/HIGH down the right. Stereo puts GAIN/THRSH/VOL
   above LOW/MID/HIGH. SEL and SEL.CV are panel labels for the preset controls.
 - Below the pots, place the bypass and FX area above the parameter CV jacks, EQ CV jacks, and audio
   jacks, in that order. Octagons identify bypass gate jacks. Place Mono FX to the right of its
