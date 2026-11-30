@@ -10,14 +10,14 @@ candidates and trial connector spacing for the shared processor and three I/O bo
 
 ## Panel names and parameter order
 
-The Eurorack panel labels are **GAIN, THRESH, VOL** and **LOW, MID, HIGH**, in the pedal's order.
-Matching CV legends append `.CV`. `THRESH` controls the noise-gate threshold. The following panel
+The Eurorack panel labels are **GAIN, THRSH, VOL** and **LOW, MID, HIGH**, in the pedal's order.
+Matching CV legends append `.CV`. `THRSH` controls the noise-gate threshold. The following panel
 labels preserve the inherited firmware names, net names, and ADC scan order:
 
 | UI order | Panel label | Existing firmware / ADC net alias                 | ADC index | Daisy GPIO / ADC alias |
 | ---      | ---         | ---                                               | ---       | ---                    |
 | 1        | GAIN        | `INPUT_GAIN` / `CONTROL_INPUT_GAIN_ADC`           | 0         | D15 / A0               |
-| 2        | THRESH      | `NOISE_GATE_THRESHOLD` / `CONTROL_NOISE_GATE_ADC` | 5         | D20 / A5               |
+| 2        | THRSH       | `NOISE_GATE_THRESHOLD` / `CONTROL_NOISE_GATE_ADC` | 5         | D20 / A5               |
 | 3        | VOL         | `OUTPUT_VOLUME` / `CONTROL_OUTPUT_ADC`            | 1         | D16 / A1               |
 | 4        | LOW         | `BASS` / `CONTROL_BASS_ADC`                       | 2         | D17 / A2               |
 | 5        | MID         | `MID` / `CONTROL_MID_ADC`                         | 3         | D18 / A3               |
@@ -26,8 +26,8 @@ labels preserve the inherited firmware names, net names, and ADC scan order:
 On both active variants, the `PRESET` display and the USB-C port marked `PROG` sit side by side
 above a centered selector row. Mono has SEL alone in that row and SEL.CV in the bottom jack bank. Stereo centers
 SEL.CV and SEL as a pair. The panel legends refer to the preset encoder and CV interface
-documented below. Mono uses three pot rows with GAIN/THRESH/VOL down the left and LOW/MID/HIGH down
-the right. Stereo puts GAIN/THRESH/VOL above LOW/MID/HIGH.
+documented below. Mono uses three pot rows with GAIN/THRSH/VOL down the left and LOW/MID/HIGH down
+the right. Stereo puts GAIN/THRSH/VOL above LOW/MID/HIGH.
 
 The shared lower rows place bypass and FX nearest the knobs, with switch/gate centers at
 `y = 82.85`. Mono labels the pair `BYP` and puts FX to its right at `(24.68, 82.85)`.
