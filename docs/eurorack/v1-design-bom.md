@@ -30,7 +30,10 @@ optional filter passives in the next estimate.
 Reconcile part counts, board routing and placement with the
 [current interface](dev-v1-board-interface.md) before using these figures for procurement.
 
-The mated Dev figures remain estimates for the Dev v2 starting point.
+The mated Dev figures remain estimates for the Dev v2 starting point. The
+[current Dev v2 draft](dev-v2-mated-fixture.md) places two LM2903P PDIP-8
+comparators. The cost tables retain the earlier LM393B baseline pending a
+complete fixture BOM.
 The standalone Dev v1 draft uses one PCB, direct Seed3 USB-C and no J1/J2
 mating hardware.
 

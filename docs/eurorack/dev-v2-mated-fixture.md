@@ -6,7 +6,7 @@ draft. The 180 × 145 mm placement keeps bench controls and probe access
 outside the 28 × 113 mm Processor projection. The four outer holes are
 for holding the bench fixture. Product standoff locations and connector
 height still need the fit and mating review.
-[3D placement](figures/dev-v2-placement-isometric.png) ·
+[3D placement](figures/dev-v2-with-control-models.png) ·
 [Design #112](https://github.com/tahoma/t3k-diy-euro/issues/112) ·
 [Physical build #128](https://github.com/tahoma/t3k-diy-euro/issues/128)
 
@@ -41,12 +41,12 @@ standoffs and seating height with the coupon before selecting a pair.
 
 ## Staged scope
 
-The initial ten-sheet draft places all 124 electrical footprints and
+The ten-sheet draft places all 126 electrical footprints and
 four mounting holes. KiCad 10.0.8 reports zero configured ERC, physical
 DRC and schematic parity findings. The board has zero routed segments
-and 250 unrouted pairs. The 3D preview shows the bodies available in the
-KiCad libraries. Custom bench controls and connector trials appear as
-landing patterns.
+and 252 unrouted pairs. Both bypass inputs use the product LM2903P
+circuit with fixture isolation preserved. The 3D preview includes the
+[datasheet-derived controls and trial sockets](../../hardware/eurorack/3d-models/README.md).
 
 Keep the codec-side shunts open on first power. Probe each return separately
 and preserve the Processor's AGND/DGND bond. With all sources removed, check

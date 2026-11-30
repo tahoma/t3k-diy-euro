@@ -198,4 +198,9 @@
     (uuid "453cae40-74b6-5de8-a7c4-ade653d3cd8b")
   )
   (embedded_fonts no)
+  (model "${KIPRJMOD}/../3d-models/Trial_J1_SLM.step"
+    (offset (xyz 0 0 0))
+    (scale (xyz 1 1 1))
+    (rotate (xyz 0 0 0))
+  )
 )
