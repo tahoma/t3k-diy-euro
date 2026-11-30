@@ -59,8 +59,9 @@ panel control with its existing signal identity. See [requirements](requirements
 
 ## Shared processing and I/O boards
 
-The shared Seed3 processor mates directly to Mono v1 and Stereo v1 I/O boards. The planned Dev v2
-fixture uses the same processor and direct-mate interface with additional probe and isolation access.
+The shared Seed3 processor mates directly to Mono v1 and Stereo v1 I/O boards. The
+[Dev v2 fixture draft](dev-v2-mated-fixture.md) uses the same processor and direct-mate
+interface with additional probe and isolation access.
 The processor carries rack power and local regulation, the left audio gain/protection/driver stage,
 the left bypass receiver, both Seed-side bypass pull-ups and the encoder's 3.3 V bias
 and filtering. The Dev v2 and Stereo I/O boards carry the right audio stage and bypass receiver.
@@ -77,7 +78,8 @@ orientation, continuity and access before committing to the mated Dev v2 fixture
 The [control placement screen](dev-v1-board-interface.md#common-control-circuitry-on-the-processor)
 records the #16 trial for common CV conditioning and the area recovered by moving
 right-channel circuitry to the mated Stereo I/O board.
-Develop the processor, Mono and Stereo schematics and placement in parallel with Dev v1.
+Develop Dev v2, Processor, Mono and Stereo in parallel with Dev v1. Follow the
+[fabrication waves](fabrication-waves.md) for physical builds and feedback between them.
 Start with through-hole placement in the 6 HP processor stack. If that screen shows a
 routing or area limit, compare targeted large or medium hand-solderable SMT passives with
 the through-hole implementation. Record fit, routing, costs and kit assembly steps for owner

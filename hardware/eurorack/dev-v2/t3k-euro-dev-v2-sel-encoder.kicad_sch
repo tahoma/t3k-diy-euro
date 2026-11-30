@@ -1,0 +1,651 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "ddc64028-0cbb-5735-9b80-a6060a053685")
+	(paper "USLetter")
+	(title_block (title "Dev v2 I/O - SEL encoder"))
+	(lib_symbols
+		(symbol "Device:RotaryEncoder_Switch"
+			(pin_names
+				(offset 0.254)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "SW"
+				(at 0 6.604 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "RotaryEncoder_Switch"
+				(at 0 -6.604 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at -3.81 4.064 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 6.604 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Rotary encoder, dual channel, incremental quadrate outputs, with switch"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "rotary switch encoder switch push button"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "RotaryEncoder*Switch*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "RotaryEncoder_Switch_0_1"
+				(rectangle
+					(start -5.08 5.08)
+					(end 5.08 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy -5.08 2.54) (xy -3.81 2.54) (xy -3.81 2.032)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -5.08 0) (xy -3.81 0) (xy -3.81 -1.016) (xy -3.302 -2.032)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -5.08 -2.54) (xy -3.81 -2.54) (xy -3.81 -2.032)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -4.318 0) (xy -3.81 0) (xy -3.81 1.016) (xy -3.302 2.032)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center -3.81 0)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.635 -1.778) (xy -0.635 1.778)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center -0.381 0)
+					(radius 1.905)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.381 -1.778) (xy -0.381 1.778)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -0.381 -2.794)
+					(mid -3.0988 -0.0635)
+					(end -0.381 2.667)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.127 1.778) (xy -0.127 -1.778)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.254 2.921) (xy -0.508 2.667) (xy 0.127 2.286)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.254 -3.048) (xy -0.508 -2.794) (xy 0.127 -2.413)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.81 1.016) (xy 3.81 -1.016)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.81 0) (xy 3.429 0)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 4.318 1.016)
+					(radius 0.127)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 4.318 -1.016)
+					(radius 0.127)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 5.08 2.54) (xy 4.318 2.54) (xy 4.318 1.016)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 5.08 -2.54) (xy 4.318 -2.54) (xy 4.318 -1.016)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "RotaryEncoder_Switch_1_1"
+				(pin passive line
+					(at -7.62 2.54 0)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -7.62 -2.54 0)
+					(length 2.54)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -7.62 0 0)
+					(length 2.54)
+					(name "C"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "C"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 2.54 180)
+					(length 2.54)
+					(name "S1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "S1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 -2.54 180)
+					(length 2.54)
+					(name "S2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "S2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Jumper:Jumper_2_Open"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "JP"
+				(at 0 2.794 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Jumper_2_Open"
+				(at 0 -2.286 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Jumper, 2-pole, open"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "Jumper SPST"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Jumper* TestPoint*2Pads* TestPoint*Bridge*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Jumper_2_Open_0_0"
+				(circle
+					(center -2.032 0)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.032 0)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Jumper_2_Open_0_1"
+				(arc
+					(start -1.524 1.27)
+					(mid 0 1.778)
+					(end 1.524 1.27)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Jumper_2_Open_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(text "SEL  /  Preset encoder" (at 20.32 22.86 0) (effects (font (size 2.54 2.54) (bold yes)) (justify left top)) (uuid "a3ba4fc6-f336-50b3-99e9-94d34a2d12ae"))
+	(text "Passive contacts. Bias and signal conditioning are on the processor." (at 20.32 30.48 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "e80487f7-dc75-5bd1-8b0f-315af87cccbc"))
+	(text "Leave JP31–JP33 open for the stock pedal firmware. Fit the three shunts with power off for SEL tests." (at 20.32 40.64 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "b768d76e-e788-53e4-aa1c-a847d77a2a0a"))
+	(symbol (lib_id "Device:RotaryEncoder_Switch") (at 139.7 87.63 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "a2532b5a-847b-5a28-80dd-dd0fba5ddc50")
+		(property "Reference" "SW31" (at 139.7 74.93 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "SEL" (at 139.7 77.47 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "T3K_Dev_Controls:Encoder_Same_Sky_ACZ11BR2E-20FD1-20CZ-0546" (at 139.7 87.63 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 139.7 87.63 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "The provisional ACZ11 must be verified on the fit coupon before footprint assignment." (at 139.7 87.63 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "A" (uuid "6257dfbd-c24d-55ae-acf6-e37a7c69c847"))
+		(pin "B" (uuid "16af6cf4-f599-5f34-bea0-ab4424f34639"))
+		(pin "C" (uuid "dabf378a-9b3c-5b96-9395-e867ab607e6b"))
+		(pin "S1" (uuid "9f2eb0c6-f1a6-5da7-954e-f47bd3f73e39"))
+		(pin "S2" (uuid "d8c2bc9c-87fe-54b4-a289-73cbf7f663d2"))
+		(instances (project "t3k-euro-dev-v2" (path "/13042eb3-eb45-587c-b320-c80b4bfafb77/ddc64028-0cbb-5735-9b80-a6060a053685" (reference "SW31") (unit 1))))
+	)
+	(wire (pts (xy 116.84 87.63) (xy 132.08 87.63)) (stroke (width 0) (type default)) (uuid "ec7f23e6-75dc-5c9e-b0e9-325e1cc645df"))
+	(label "DGND" (at 116.84 87.63 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c91d3bd5-dfdc-5098-9b8e-2e65aea44d7c"))
+	(wire (pts (xy 147.32 90.17) (xy 165.1 90.17)) (stroke (width 0) (type default)) (uuid "377f88d7-4a4b-56c4-81fb-eea263aabded"))
+	(wire (pts (xy 165.1 90.17) (xy 165.1 111.76)) (stroke (width 0) (type default)) (uuid "c09a581f-9deb-57d0-8aa0-9f353dda6e8b"))
+	(wire (pts (xy 165.1 111.76) (xy 182.88 111.76)) (stroke (width 0) (type default)) (uuid "1f6d6404-e62f-5360-a1f6-34d8e8b0bf62"))
+	(hierarchical_label "DGND" (shape passive) (at 182.88 111.76 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "881deb5e-c05d-571b-87b4-23aadb2cfd6d"))
+	(wire (pts (xy 132.08 85.09) (xy 109.22 85.09)) (stroke (width 0) (type default)) (uuid "2bba26e3-7f7b-5ce6-9d1a-7acdf669c75a"))
+	(wire (pts (xy 109.22 85.09) (xy 109.22 63.5)) (stroke (width 0) (type default)) (uuid "d48aeb0a-a379-5400-92b1-0278b5d273c3"))
+	(symbol (lib_id "Jumper:Jumper_2_Open") (at 76.2 63.5 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "d29babea-ce1c-50fc-af79-e14a1426bfbf")
+		(property "Reference" "JP31" (at 76.2 58.42 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "SEL A" (at 76.2 60.96 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical" (at 76.2 63.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 76.2 63.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "Independent shunt. Leave open when using stock pedal firmware." (at 76.2 63.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "00cbf706-d3be-5450-bfa2-ce30b77ee282"))
+		(pin "2" (uuid "e3b8072a-5737-5763-a1a5-80eb6a8a2efc"))
+		(instances (project "t3k-euro-dev-v2" (path "/13042eb3-eb45-587c-b320-c80b4bfafb77/ddc64028-0cbb-5735-9b80-a6060a053685" (reference "JP31") (unit 1))))
+	)
+	(wire (pts (xy 109.22 63.5) (xy 81.28 63.5)) (stroke (width 0) (type default)) (uuid "fe4269f2-7b5e-556d-a187-bf095ebad002"))
+	(wire (pts (xy 71.12 63.5) (xy 33.02 63.5)) (stroke (width 0) (type default)) (uuid "d846d1a8-d348-51b1-ba99-cdc902a68ba9"))
+	(hierarchical_label "SEL_CONTACT_A" (shape passive) (at 33.02 63.5 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "ced61b08-b73b-5279-948d-6908c22e15d2"))
+	(wire (pts (xy 132.08 90.17) (xy 109.22 90.17)) (stroke (width 0) (type default)) (uuid "eb46aa9f-86ef-5669-ba48-269cb4e9183b"))
+	(wire (pts (xy 109.22 90.17) (xy 109.22 111.76)) (stroke (width 0) (type default)) (uuid "c0ef4544-6d61-5164-8794-563d66d22688"))
+	(symbol (lib_id "Jumper:Jumper_2_Open") (at 76.2 111.76 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "df311fb3-5745-54cd-8724-6862d16da916")
+		(property "Reference" "JP32" (at 76.2 106.68 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "SEL B" (at 76.2 109.22 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical" (at 76.2 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 76.2 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "Independent shunt. Leave open when using stock pedal firmware." (at 76.2 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "31fd79bb-0e2d-5ab1-b45b-a4b8465db463"))
+		(pin "2" (uuid "d85d6d89-310c-56cc-a627-29d3ce918a63"))
+		(instances (project "t3k-euro-dev-v2" (path "/13042eb3-eb45-587c-b320-c80b4bfafb77/ddc64028-0cbb-5735-9b80-a6060a053685" (reference "JP32") (unit 1))))
+	)
+	(wire (pts (xy 109.22 111.76) (xy 81.28 111.76)) (stroke (width 0) (type default)) (uuid "37c3f512-8252-5d58-a038-835dbb09a132"))
+	(wire (pts (xy 71.12 111.76) (xy 33.02 111.76)) (stroke (width 0) (type default)) (uuid "fdb6f681-3bb9-5c5d-b93d-e4fa368e4462"))
+	(hierarchical_label "SEL_CONTACT_B" (shape passive) (at 33.02 111.76 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "5b59554a-67ad-5886-908a-75521a6d4de9"))
+	(symbol (lib_id "Jumper:Jumper_2_Open") (at 203.2 85.09 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "5e9bc374-4f81-539d-855d-6ff4177cbb50")
+		(property "Reference" "JP33" (at 203.2 80.01 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "SEL PUSH" (at 203.2 82.55 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical" (at 203.2 85.09 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 203.2 85.09 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "Independent shunt. Leave open when using stock pedal firmware." (at 203.2 85.09 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "b6e765ca-6594-5106-834a-3878c926a59f"))
+		(pin "2" (uuid "4640950a-bd02-5b10-aa4c-a45b80fadac8"))
+		(instances (project "t3k-euro-dev-v2" (path "/13042eb3-eb45-587c-b320-c80b4bfafb77/ddc64028-0cbb-5735-9b80-a6060a053685" (reference "JP33") (unit 1))))
+	)
+	(wire (pts (xy 147.32 85.09) (xy 198.12 85.09)) (stroke (width 0) (type default)) (uuid "124a1897-a8b5-55ee-b77c-ec30f32ea006"))
+	(wire (pts (xy 208.28 85.09) (xy 241.3 85.09)) (stroke (width 0) (type default)) (uuid "4aa57825-71ad-5505-9dc1-4b8e40b84b53"))
+	(hierarchical_label "SEL_CONTACT_PUSH" (shape passive) (at 241.3 85.09 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "b265186a-7869-5b6f-bea2-b31fb95baf97"))
+	(text "Confirm the chosen ACZ11 contact order and footprint on the fit coupon before assigning land patterns." (at 20.32 140.97 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "848d6a4f-365b-5b9b-b85f-bc545478abde"))
+	(embedded_fonts no)
+)

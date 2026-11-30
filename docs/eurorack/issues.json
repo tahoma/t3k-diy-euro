@@ -453,7 +453,8 @@
       "area": "hardware",
       "optional": false,
       "blocked_by": [
-        37
+        37,
+        128
       ]
     },
     {
@@ -505,7 +506,8 @@
         81,
         105,
         106,
-        107
+        107,
+        130
       ]
     },
     {
@@ -709,6 +711,43 @@
       "blocked_by": [
         35,
         110
+      ]
+    },
+    {
+      "key": "dev-v2-processor-bringup",
+      "number": 128,
+      "title": "Build and qualify the Dev v2 and Processor v1 bench pair",
+      "url": "https://github.com/tahoma/t3k-diy-euro/issues/128",
+      "area": "verification",
+      "optional": false,
+      "blocked_by": [
+        80,
+        109,
+        111,
+        112
+      ]
+    },
+    {
+      "key": "mono-powered-smoke",
+      "number": 129,
+      "title": "Run the powered T3K Mono v1 smoke test and feed back findings",
+      "url": "https://github.com/tahoma/t3k-diy-euro/issues/129",
+      "area": "verification",
+      "optional": false,
+      "blocked_by": [
+        38
+      ]
+    },
+    {
+      "key": "stereo-v1-fabrication",
+      "number": 130,
+      "title": "Fabricate and assemble the first ST3K Stereo v1 stack",
+      "url": "https://github.com/tahoma/t3k-diy-euro/issues/130",
+      "area": "hardware",
+      "optional": false,
+      "blocked_by": [
+        129,
+        4
       ]
     }
   ],

@@ -243,14 +243,19 @@
   audio plus USB via the Seed3 port. Add four-slot encoder testing in #95 and stage right audio,
   CV and bypass with individual isolation. Keep design verification in #108 and fabrication,
   assembly and powered bench qualification in #109.
-- Keep the shared processor, Mono v1 and Stereo v1 schematic and placement work moving in
-  parallel with Dev v1. Use the product stack and its own verification gates for release.
+- Keep Dev v1, Dev v2, Processor v1, Mono v1 and Stereo v1 design work moving in parallel.
+  The [fabrication waves](docs/eurorack/fabrication-waves.md) start with Dev v1 and continue
+  through Dev v2 + Processor v1, T3K Mono and ST3K Stereo. Apply earlier build findings
+  before releasing the next package. Keep physical milestones and purchase authorization
+  separate from design acceptance.
 - Use the same [through-hole direct J1/J2 mating interface](docs/eurorack/dev-v1-board-interface.md)
   for Mono v1, Stereo v1 and processor-mated Dev v2. Carry the selected connector pair,
   orientation, placement datums, spacing and logical pin mapping across those layouts.
   Track the passive J1/J2 coupon design in #110 and physical mating, clearance and continuity
-  checks in #111. Use Dev v2 (#112) for powered processor-mated exercise of the product interface.
-  The mated bench schematic in `hardware/eurorack/dev-v1-io/` is the reference for Dev v2.
+  checks in #111. Design Dev v2 in `hardware/eurorack/dev-v2/` under #112, with the older
+  mated draft as reference. #128 owns powered exercise of that fixture and Processor v1.
+  Run `tools/check_dev_v2_mating.py` in KiCad's Python environment after editing trial
+  connector footprints or locations.
 - Keep rack power, the left codec audio stage, encoder bias/filtering and Seed-side bypass
   pull-ups on the processor in the mated stack. Dev v2 and Stereo carry the right audio stage
   and its bypass receiver on their I/O boards.

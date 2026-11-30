@@ -1,0 +1,564 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "d11c5080-5c3a-52c7-98a1-f9e7c03c9890")
+	(paper "USLetter")
+	(title_block (title "T3K Eurorack - Dev v2 left audio jacks") (comment 1 "#17 rack jack connections"))
+	(lib_symbols
+		(symbol "Connector:TestPoint"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.762)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "TP"
+			(at 0 6.858 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TestPoint"
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 5.08 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 5.08 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "test point tp"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Pin* Test*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "TestPoint_0_1"
+			(circle
+				(center 0 3.302)
+				(radius 0.762)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "TestPoint_1_1"
+			(pin passive line
+				(at 0 0 90)
+				(length 2.54)
+				(name "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "Connector_Audio:AudioJack2"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "J"
+			(at 0 8.89 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "AudioJack2"
+			(at 0 6.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Audio Jack, 2 Poles (Mono / TS)"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "audio jack receptacle mono phone headphone TS connector"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Jack*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "AudioJack2_0_1"
+			(rectangle
+				(start -3.81 0)
+				(end -2.54 -2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(rectangle
+				(start -2.54 3.81)
+				(end 2.54 -2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 0) (xy 0.635 -0.635) (xy 1.27 0) (xy 2.54 0)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 2.54) (xy -0.635 2.54) (xy -0.635 0) (xy -1.27 -0.635) (xy -1.905 0)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "AudioJack2_1_1"
+			(pin passive line
+				(at 5.08 2.54 180)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "S"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 0 180)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "T"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "Jumper:Jumper_2_Open"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "JP"
+			(at 0 2.794 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Jumper_2_Open"
+			(at 0 -2.286 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Jumper, 2-pole, open"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "Jumper SPST"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Jumper* TestPoint*2Pads* TestPoint*Bridge*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "Jumper_2_Open_0_0"
+			(circle
+				(center -2.032 0)
+				(radius 0.508)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.032 0)
+				(radius 0.508)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "Jumper_2_Open_0_1"
+			(arc
+				(start -1.524 1.27)
+				(mid 0 1.778)
+				(end 1.524 1.27)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "Jumper_2_Open_1_1"
+			(pin passive line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 0 180)
+				(length 2.54)
+				(name "B"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	)
+	(text "Dev v2 I/O  /  left audio jacks" (at 20.32 20.32 0) (effects (font (size 2.29 2.29) (bold yes)) (justify left top)) (uuid "10a81988-3993-5d01-9dfa-990eae92c7a1"))
+	(text "Draft #17  •  The shared processor owns the rack-to-codec audio stages." (at 20.32 26.67 0) (effects (font (size 1.27 1.27) ) (justify left top)) (uuid "df4e99be-261a-5d16-8d01-afedd4102518"))
+	(text "Rack input to processing board" (at 20.32 46.99 0) (effects (font (size 1.65 1.65) (bold yes)) (justify left top)) (uuid "8cfaf057-27bf-5876-8695-435c09f36257"))
+	(text "Processing board output to rack jack" (at 20.32 97.79 0) (effects (font (size 1.65 1.65) (bold yes)) (justify left top)) (uuid "203ef369-df99-525b-bc83-447d6b424112"))
+	(symbol (lib_id "Connector_Audio:AudioJack2") (at 45.72 66.04 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "cc398a21-3e58-54c9-b0c9-9dc5ff2f3e60")
+		(property "Reference" "J6" (at 45.72 58.42 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "IN L (TS)" (at 45.72 60.96 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "T3K_Dev_Controls:Jack_Qingpu_WQP518MA_TS" (at 45.72 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 45.72 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "Unbalanced TS bench audio jack. Qingpu WQP518MA fit trial." (at 45.72 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "S" (uuid "e2e109d4-f050-58b6-ab97-665b4f5f95b7"))
+		(pin "T" (uuid "c228d528-0a18-5c74-9951-98fe129da635"))
+		(instances (project "t3k-euro-dev-v2" (path "/13042eb3-eb45-587c-b320-c80b4bfafb77/c7370ea4-bba3-5e2f-bf00-a3cf7f1cbf6d" (reference "J6") (unit 1))))
+	)
+	(symbol (lib_id "Connector_Audio:AudioJack2") (at 198.12 115.57 180) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "f42d2ecd-5131-515c-86ef-124f774d4227")
+		(property "Reference" "J7" (at 198.12 105.41 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "OUT L (TS)" (at 198.12 107.95 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "T3K_Dev_Controls:Jack_Qingpu_WQP518MA_TS" (at 198.12 115.57 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 198.12 115.57 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "Unbalanced TS bench audio jack. Qingpu WQP518MA fit trial." (at 198.12 115.57 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "S" (uuid "56cc474f-d84f-5c27-a9e2-ca1afd838d30"))
+		(pin "T" (uuid "d3ef6593-3419-5f38-8d79-10f796723014"))
+		(instances (project "t3k-euro-dev-v2" (path "/13042eb3-eb45-587c-b320-c80b4bfafb77/c7370ea4-bba3-5e2f-bf00-a3cf7f1cbf6d" (reference "J7") (unit 1))))
+	)
+	(wire (pts (xy 50.8 63.5) (xy 73.66 63.5)) (stroke (width 0) (type default)) (uuid "fcf710d4-d6b4-56a6-890b-f5cd328dd0d9"))
+	(hierarchical_label "AGND" (shape passive) (at 73.66 63.5 0) (effects (font (size 1.13 1.13)) (justify left)) (uuid "85bbf4f5-7b47-52f6-b521-31fb523446b7"))
+	(wire (pts (xy 193.04 118.11) (xy 181.61 118.11)) (stroke (width 0) (type default)) (uuid "2218448a-9f51-5829-bc59-39ab6f532510"))
+	(wire (pts (xy 181.61 118.11) (xy 181.61 128.27)) (stroke (width 0) (type default)) (uuid "6b33a022-4e87-5f87-9bb0-2a0f983c9373"))
+	(wire (pts (xy 181.61 128.27) (xy 163.83 128.27)) (stroke (width 0) (type default)) (uuid "c7a91fa1-9b87-5502-a064-04056bdfea68"))
+	(label "AGND" (at 163.83 128.27 0) (effects (font (size 1.02 1.02)) (justify left bottom)) (uuid "fe81e918-637f-54b3-ae18-7bf46f2e2559"))
+	(hierarchical_label "RACK_AUDIO_OUT_L" (shape input) (at 58.42 115.57 180) (effects (font (size 1.13 1.13)) (justify right)) (uuid "11b876ac-431a-53de-8819-b21cb11735b2"))
+	(symbol (lib_id "Connector:TestPoint") (at 91.44 66.04 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "8c2552d4-149b-582e-b739-2f261703b700")
+		(property "Reference" "TP108" (at 91.44 60.96 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "RACK_AUDIO_IN_L" (at 91.44 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical" (at 91.44 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 91.44 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "2.54 mm male bench probe post for grabber leads" (at 91.44 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "9d026cf3-47c3-5e55-b630-55a44d079d2c"))
+		(instances (project "t3k-euro-dev-v2" (path "/13042eb3-eb45-587c-b320-c80b4bfafb77/c7370ea4-bba3-5e2f-bf00-a3cf7f1cbf6d" (reference "TP108") (unit 1))))
+	)
+	(symbol (lib_id "Connector:TestPoint") (at 157.48 115.57 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "92021d7a-56e6-5ea1-a9e1-8ecb0374e8fb")
+		(property "Reference" "TP106" (at 157.48 110.49 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "RACK_AUDIO_OUT_L" (at 157.48 115.57 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical" (at 157.48 115.57 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 157.48 115.57 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "2.54 mm male bench probe post for grabber leads" (at 157.48 115.57 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "38204951-6c0a-52ce-b7e3-d47e42a101ee"))
+		(instances (project "t3k-euro-dev-v2" (path "/13042eb3-eb45-587c-b320-c80b4bfafb77/c7370ea4-bba3-5e2f-bf00-a3cf7f1cbf6d" (reference "TP106") (unit 1))))
+	)
+	(symbol (lib_id "Connector:TestPoint") (at 163.83 128.27 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "85e020fb-5f6e-5437-9cfc-8364e90dee3a")
+		(property "Reference" "TP107" (at 163.83 123.19 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "AGND" (at 163.83 128.27 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical" (at 163.83 128.27 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 163.83 128.27 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "2.54 mm male bench probe post for grabber leads" (at 163.83 128.27 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "410472d1-df7d-5351-b3e1-e309eb59c315"))
+		(instances (project "t3k-euro-dev-v2" (path "/13042eb3-eb45-587c-b320-c80b4bfafb77/c7370ea4-bba3-5e2f-bf00-a3cf7f1cbf6d" (reference "TP107") (unit 1))))
+	)
+	(junction (at 91.44 66.04) (diameter 0) (color 0 0 0 0) (uuid "be9d1c2d-940a-519c-8fee-a29917e41e6e"))
+	(junction (at 157.48 115.57) (diameter 0) (color 0 0 0 0) (uuid "fad1acb4-5456-5a21-8004-5bfce9ea8496"))
+	(wire (pts (xy 50.8 66.04) (xy 91.44 66.04)) (stroke (width 0) (type default)) (uuid "67ae4e01-ce2c-58bf-b304-a132b78864a6"))
+	(wire (pts (xy 91.44 66.04) (xy 104.14 66.04)) (stroke (width 0) (type default)) (uuid "d0065ae5-6601-55a7-9fed-546355c67a95"))
+	(wire (pts (xy 58.42 115.57) (xy 104.14 115.57)) (stroke (width 0) (type default)) (uuid "5a277f3b-aa94-52a2-8d11-13c89ea28d91"))
+	(wire (pts (xy 114.3 115.57) (xy 157.48 115.57)) (stroke (width 0) (type default)) (uuid "6a884221-885e-5b2c-afcc-41d713f6b79e"))
+	(wire (pts (xy 157.48 115.57) (xy 193.04 115.57)) (stroke (width 0) (type default)) (uuid "5b00240e-31ec-5713-802e-c7db7a07c296"))
+	(wire (pts (xy 114.3 66.04) (xy 163.83 66.04)) (stroke (width 0) (type default)) (uuid "501dbeff-e5a3-54ab-82d6-ad20f6f4c579"))
+	(symbol (lib_id "Jumper:Jumper_2_Open") (at 109.22 66.04 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "a7de3681-f598-58cd-ac57-bd1e3189a4e9")
+		(property "Reference" "JP3" (at 109.22 60.96 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "INPUT LINK (OPEN)" (at 109.22 63.50 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical" (at 109.22 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 109.22 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "Fit the shunt to connect the input jack to the processor. Open for isolation." (at 109.22 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "0b5e377a-b1b6-50de-8d9d-1c4d7794ed1c"))
+		(pin "2" (uuid "2ff05947-b2e1-5a6c-b493-1b771063b3fc"))
+		(instances (project "t3k-euro-dev-v2" (path "/13042eb3-eb45-587c-b320-c80b4bfafb77/c7370ea4-bba3-5e2f-bf00-a3cf7f1cbf6d" (reference "JP3") (unit 1))))
+	)
+	(symbol (lib_id "Jumper:Jumper_2_Open") (at 109.22 115.57 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "97a62a38-392a-55d5-8246-0c4d32fe1b04")
+		(property "Reference" "JP4" (at 109.22 110.49 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "OUT LINK (OPEN)" (at 109.22 113.03 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical" (at 109.22 115.57 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 109.22 115.57 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "Fit the shunt to connect the processor driver to the output jack. Open for isolation." (at 109.22 115.57 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "4381b2d3-e20c-5d94-b8cc-fcfd048b8fda"))
+		(pin "2" (uuid "9e673cdc-24d1-5b3c-a6a0-e419989dc9fe"))
+		(instances (project "t3k-euro-dev-v2" (path "/13042eb3-eb45-587c-b320-c80b4bfafb77/c7370ea4-bba3-5e2f-bf00-a3cf7f1cbf6d" (reference "JP4") (unit 1))))
+	)
+	(text "Fit JP3 and JP4 with all power removed. Leave the shunts off for isolated rack-jack tests." (at 20.32 148.59 0) (effects (font (size 1.27 1.27) ) (justify left top)) (uuid "aade3a82-7cdf-5ed5-8034-52d2994af84e"))
+	(hierarchical_label "RACK_AUDIO_IN_L" (shape output) (at 163.83 66.04 0) (effects (font (size 1.13 1.13)) (justify left)) (uuid "13eeced2-8333-5a57-b5d4-b8d01cb70005"))
+	(embedded_fonts no)
+)
