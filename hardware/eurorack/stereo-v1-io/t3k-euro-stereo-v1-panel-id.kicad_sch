@@ -3,7 +3,7 @@
 	(generator "eeschema")
 	(generator_version "10.0")
 	(uuid "e400e56a-7a4f-563d-8246-a6df56b04048")
-	(paper "A4")
+	(paper "USLetter")
 	(title_block (title "T3K Eurorack - Stereo v1 panel ID") (rev "ID-A") (comment 1 "Draft - qualify the divider with the processor"))
 	(lib_symbols
 		(symbol "Device:R"
@@ -272,7 +272,7 @@
 	)
 	(text "Stereo v1 fixed front-end ID • 0x2" (at 25.4 24.13 0) (effects (font (size 2.29 2.29) (bold yes)) (justify left top)) (uuid "100e2f8b-ef74-5dc2-a3d7-c3a123425e8d"))
 	(text "J2.19 sense to Seed A7 / D22 / H29, J2.20 analog return" (at 25.4 31.75 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "b163b648-80ac-58fe-8a2e-72299796c004"))
-	(hierarchical_label "FRONTEND_ID_ADC" (shape passive) (at 83.82 73.66 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "a55e1d97-3c70-5c7e-9b3f-0a1299228592"))
+	(hierarchical_label "FRONTEND_ID_ADC" (shape passive) (at 83.82 73.66 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "a55e1d97-3c70-5c7e-9b3f-0a1299228592"))
 	(wire (pts (xy 83.82 73.66) (xy 129.54 73.66)) (stroke (width 0) (type default)) (uuid "21b0fc33-2e58-504a-b44e-ddd4d46c8fe9"))
 	(junction (at 129.54 73.66) (diameter 0) (color 0 0 0 0) (uuid "9971166e-7dc3-5512-adfd-f2ad7053d4e1"))
 	(wire (pts (xy 129.54 73.66) (xy 129.54 80.01)) (stroke (width 0) (type default)) (uuid "81bfa8eb-9814-5188-8a56-2c851ac09146"))
@@ -302,7 +302,7 @@
 	)
 	(wire (pts (xy 129.54 87.63) (xy 129.54 104.14)) (stroke (width 0) (type default)) (uuid "af186514-7f7c-53e7-ab70-9c27310a7a7e"))
 	(wire (pts (xy 129.54 104.14) (xy 83.82 104.14)) (stroke (width 0) (type default)) (uuid "f00cd8fe-0698-5a43-a636-6b5fd4f6e0ff"))
-	(hierarchical_label "AGND" (shape passive) (at 83.82 104.14 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "cbd78d96-ee3f-5a2c-9df0-884704918f51"))
+	(hierarchical_label "AGND" (shape passive) (at 83.82 104.14 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "cbd78d96-ee3f-5a2c-9df0-884704918f51"))
 	(text "The processor supplies the reference-side pull-up.\nThe fixed ID resistor returns the sense node to AGND.\nQualify the assembled divider and settled ADC code on actual hardware." (at 25.4 116.84 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "558e06c5-eb50-5b0b-b6c4-23dd1ac30c7c"))
 	(embedded_fonts no)
 )
