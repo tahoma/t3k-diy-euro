@@ -124,3 +124,18 @@ schematic-parity reports are clear. The 73 existing segments are unchanged.
 Including the six newly placed footprints, the board connectivity API counts
 1,133 open pairs. Copper routing and mechanical qualification remain in
 progress.
+
+## Left amplifier placement
+
+Move C204 next to the U20 output amplifier, put the source selector
+JP201 closer to the Seed, and move the R205 summing resistor and R204
+shunt toward their respective signal nodes. The two C204 pad-to-U20
+distances fall from 20.2 mm and 23.6 mm to 4.0 mm each. The H18-to-JP201
+input distance falls from 43.6 mm to 20.2 mm. JP201 output to R205 grows
+from 23.8 mm to 34.1 mm, so the combined wet-side selector path improves
+from 67.3 mm to 54.3 mm. These are straight-line distances between pad
+centers. The change preserves all 73 routed segments.
+
+Bring the input feedback and clamps nearer U20 before routing the
+active stage. Place the R203/R204 codec divider and local decoupling as
+a group and give the low-level signal nodes a quiet analog return.
