@@ -92,3 +92,15 @@ Complete the J5, U80 and J6 system returns, the AGND bond, negative
 protection and remaining rail probes, JP80 common to JP1, and JP1 to the
 Seed. Confirm copper thickness, thermal margin and switching behavior
 before first power.
+
+## Left audio jack isolation
+
+The input tip connects to JP3.1 and TP108. The output tip connects to JP4.2
+and TP106. Fifteen 0.80 mm front-copper segments make these two routes without
+vias and leave the existing power copper untouched. The board connectivity API
+counts 1,106 open pairs. The shunts still isolate the left audio stage.
+
+The jack sleeves, analog return and codec-side signal paths remain open.
+Group the left input amplifier and its feedback parts and the output driver
+and its feedback parts before routing those nodes. Check guard and reference
+current paths with the return layout.
