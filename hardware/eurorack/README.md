@@ -84,8 +84,9 @@ and default-open ADC links. SEL.CV uses its own high-impedance buffer and jack d
 The optional left analog bypass shares the gate or toggle command. The
 [FX and display bench interface](../../docs/eurorack/dev-v1-indicators.md)
 has five independently isolated links. The ordinary control bank includes the provisional
-onboard references and protection alongside the external bench routes. The serial receiver
-experiments remain a follow-up. See the
+onboard references and protection alongside the external bench routes. The optional
+[serial receiver](../../docs/eurorack/dev-v1-midi-select-bus.md#standalone-dev-v1)
+supports isolated MIDI and raw Select Bus trials. See the
 [#14 power draft](../../docs/eurorack/dev-v1-board-interface.md#dev-v1-bench-power-draft-14),
 [audio and ID guide](../../docs/eurorack/dev-v1-audio-and-id.md) and
 [#18 bypass guide](../../docs/eurorack/dev-v1-bypass-controls.md). The [control-section plan](../../docs/eurorack/dev-v1-control-sections.md)

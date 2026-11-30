@@ -1,15 +1,36 @@
 # Dev v1 MIDI and Select Bus receiver
 
-The removable bench receiver tests how TRS MIDI Type A or the Eurorack
-Select Bus arrive at Seed3 USART1 RX. Each can be exercised on its own.
-Single-board Dev v1 can exercise these separate receiver drafts through a local
-isolated RX header. The hookup below applies to the mated Dev reference.
+The bench receiver tests how TRS MIDI Type A or Eurorack Select Bus reaches
+Seed3 USART1 RX. Standalone Dev v1 has the optional circuits onboard. The
+earlier plug-in fixtures remain available for the mated Dev reference.
 The shared processor uses its #55 DNP JST SH J4. Fit it on a bench unit
 when needed, with power off. The production pin allocation, Mono/Stereo
 front panels, and J1/J2 interface follow the existing contract.
 [ADR 0004](decisions/0004-midi-expansion-reservation.md) ·
 [#55](https://github.com/tahoma/t3k-diy-euro/issues/55) ·
 [#56](https://github.com/tahoma/t3k-diy-euro/issues/56)
+
+## Standalone Dev v1
+
+Leave the receiver parts and J4 unpopulated for the baseline build. JP1701
+and JP1710 start open. Fit JP1701 at 1–2 for isolated TRS MIDI Type A or 2–3
+for the local Select Bus conditioner. JP1710 enables the receiver's digital
+3.3 V feed from R6. D14/H15 sees the selected conditioned input through R4.
+Keep J4 unpopulated when using the onboard option so only one source drives RX.
+
+J1751 is the receive-only raw Select Bus breakout input with DGND on pin 1
+and INT.CV on pin 2. J1752 takes a separate current-limited 5 V at pin 2 and
+DGND at pin 1. Pin 3 is unconnected. Use TP1751 to check the raw conditioner
+output and TP1701 to check RX. The normal Dev v1 rack power connector carries
+no Select Bus signal.
+
+Confirm the TRS jack mapping, isolation, 31,250 bit/s timing and the
+10 mA supply allowance in #109. For Select Bus, measure loading, leakage,
+thresholds and both power orders before a rack connection.
+[Onboard receiver](figures/dev-v1-onboard-midi-draft.png) ·
+[Onboard raw conditioner](figures/dev-v1-onboard-select-bus-draft.png)
+
+## Earlier mated fixture
 
 - [Receiver KiCad project](../../hardware/eurorack/dev-v1-io/optional-midi-receiver/t3k-euro-dev-v1-midi-receiver.kicad_pro) · [Preview](figures/dev-v1-midi-receiver-draft.png)
 - [Raw Select Bus conditioner KiCad project](../../hardware/eurorack/dev-v1-io/optional-midi-receiver/t3k-euro-dev-v1-select-bus-conditioner.kicad_pro) · [Preview](figures/dev-v1-select-bus-conditioner-draft.png)
