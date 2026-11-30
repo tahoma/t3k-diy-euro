@@ -3,7 +3,7 @@
   (generator "eeschema")
   (generator_version "10.0")
   (uuid "7f7f1632-528c-4e7d-b823-e7d73f8097cc")
-  (paper "A4")
+  (paper "USLetter")
   (title_block (title "T3K Eurorack - Dev v1 panel ID") (rev "ID-B") (comment 1 "Bench draft - qualification pending"))
 	(lib_symbols
 	(symbol "Connector_Generic:Conn_02x16_Odd_Even"
