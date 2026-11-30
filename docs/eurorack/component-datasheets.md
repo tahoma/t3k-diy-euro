@@ -24,6 +24,14 @@
 | TE Connectivity `YR1B10KCC`         | [Neohm YR1 specifications and drawing](https://www.te.com/en/product-1622796-6.html)                   | 10 kΩ ±0.1% axial ID pull-up on the processor. [DigiKey](https://www.digikey.com/en/products/detail/te-connectivity-passive-product/YR1B10KCC/2389737). |
 | Yageo `MFR-25FBF52` / `MFR-25FRF52` | [MFR axial metal-film family](https://yageogroup.com/content/datasheet/asset/file/YAGEO-MFR_DATASHEET) | 1% E24 axial coding resistors for all 16 Dev v1 codes and both fixed product IDs. [Exact parts and sources](dev-v1-audio-and-id.md#panel-id-shunt).     |
 
+### Through-hole product package candidates
+
+| Part                     | Manufacturer reference                                                                                                                                                                                   | Candidate use                                                                                              |
+| ---                      | ---                                                                                                                                                                                                      | ---                                                                                                        |
+| Vishay `K104K15X7RF5TL2` | [Radial MLCC family](https://www.vishay.com/docs/45163/geninfmlleadedgenpurp.pdf) · [DigiKey](https://www.digikey.com/en/products/detail/vishay-beyschlag-draloric-bc-components/K104K15X7RF5TL2/286538) | 2.50 mm lead pitch, 100 nF, 50 V X7R. Candidate C1/C2 on the processor and C83 on both product I/O boards. |
+| TI `OPA2134PA`           | [OPA2134PA package and datasheet](https://www.ti.com/product/OPA2134/part-details/OPA2134PA)                                                                                                             | PDIP-8 option for product audio. #17 checks headroom, stability, noise and distortion.                     |
+| TI `LM393P`              | [LM393P package and datasheet](https://www.ti.com/product/LM393/part-details/LM393P)                                                                                                                     | PDIP-8 option for product bypass conditioning, pending #18 timing and thresholds.                          |
+
 ### Front-panel controls and jacks
 
 The [front-panel study](front-panel-sketch.md) records fixed control positions. The
