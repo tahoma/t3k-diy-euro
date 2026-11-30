@@ -2104,7 +2104,7 @@
 		(in_bom yes) (on_board yes) (dnp no) (uuid "1123ba06-e7c1-588c-8f12-adafea1e5cb7")
 		(property "Reference" "U1221" (at 220.98 151.13 0) (effects (font (size 1.1 1.1))))
 		(property "Value" "TCA9800DGKR" (at 220.98 153.67 0) (effects (font (size 1.1 1.1))))
-		(property "Footprint" "Package_SO:VSSOP-8_3x3mm_P0.65mm" (at 208.28 133.35 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(property "Footprint" "Package_SO:Texas_S-PDSO-G8_3x3mm_P0.65mm" (at 208.28 133.35 0) (effects (font (size 1.1 1.1)) (hide yes)))
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tca9800.pdf" (at 208.28 133.35 0) (effects (font (size 1.1 1.1)) (hide yes)))
 		(property "Description" "Bench I2C buffer candidate, VSSOP. B side uses integrated current-source pull-ups. No through-hole equivalent established." (at 208.28 133.35 0) (effects (font (size 1.1 1.1)) (hide yes)))
 		(pin "1" (uuid "1853e4cb-00ff-5ad1-9ad9-4c44a739f4a5"))

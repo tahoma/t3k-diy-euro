@@ -840,6 +840,229 @@
 			)
 		)
 	)
+	(footprint "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical"
+		(layer "F.Cu")
+		(uuid "030e003c-577f-4bac-9d07-bca11aef1894")
+		(at 78.4 49.357142)
+		(descr "Through hole straight pin header, 1x01, 2.54mm pitch, single row")
+		(tags "Through hole pin header THT 1x01 2.54mm single row")
+		(property "Reference" "TP481"
+			(at 0 -2.38 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "82d15d5e-d04f-4565-b093-9d4be3c49f63")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "AUDIO_+12V"
+			(at 0 2.38 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "177c95a1-21ab-4257-8ce7-9a2689e9afdf")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dfcd0304-23f5-4dfa-ae68-49a4697140a5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "58e974a7-1fc7-4ab9-bd8c-e615fa8c17bb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "connector/pin_header_socket"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "5d2974bc-f1f3-4f80-9145-a971aeffdfc4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/5b1fc33d-c7c2-5590-8cbd-32dd148113be/183ad5bb-c17b-5a97-ba8d-83f4f8717ed8")
+		(sheetname "Bench power and service")
+		(sheetfile "t3k-euro-dev-v1-power.kicad_sch")
+		(attr through_hole)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1.38 -1.38)
+			(end 0 -1.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "07fa413a-8af2-4a14-a5c5-f88c043d5adb")
+		)
+		(fp_line
+			(start -1.38 0)
+			(end -1.38 -1.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "892d8087-9069-4537-8d10-79d6d4ab2465")
+		)
+		(fp_line
+			(start -1.38 1.27)
+			(end -1.38 1.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "2b8612e8-b488-407e-b0fe-871cfcc833d4")
+		)
+		(fp_line
+			(start -1.38 1.27)
+			(end 1.38 1.27)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "d5a6eb3e-f446-483d-9e77-870a00b7ebe3")
+		)
+		(fp_line
+			(start -1.38 1.38)
+			(end 1.38 1.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "772286ae-9163-40be-bb2c-de45f71c723e")
+		)
+		(fp_line
+			(start 1.38 1.27)
+			(end 1.38 1.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "d07bbdf5-0ad8-4eb4-8b6c-75b5fbcc46ea")
+		)
+		(fp_rect
+			(start -1.77 -1.77)
+			(end 1.77 1.77)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "b56accdd-960e-4f0e-a4a6-7de6b38ac890")
+		)
+		(fp_line
+			(start -1.27 -0.635)
+			(end -0.635 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "47bd0341-13b9-4983-8ddd-16d51b6f21c1")
+		)
+		(fp_line
+			(start -1.27 1.27)
+			(end -1.27 -0.635)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "67b19af1-ebf1-4c0b-b075-7df821246fb2")
+		)
+		(fp_line
+			(start -0.635 -1.27)
+			(end 1.27 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "41fd1484-6a14-4269-bb3e-3bae7dabfb60")
+		)
+		(fp_line
+			(start 1.27 -1.27)
+			(end 1.27 1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "fd5d1dc8-7973-4810-afc8-ff8210e6539f")
+		)
+		(fp_line
+			(start 1.27 1.27)
+			(end -1.27 1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "9fdb9ad4-3e37-46ca-98a5-d88b753fc36c")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(uuid "f47eb0b6-d0a6-4bcb-8c9a-0f5da56f3edc")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" thru_hole rect
+			(at 0 0)
+			(size 1.7 1.7)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/AUDIO_+12V")
+			(uuid "5ea9da4e-514a-4f44-807c-6e2e4053fd6c")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x01_P2.54mm_Vertical.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "T3K_Dev_Tuning:R_Axial_P7.62mm_or_1206"
 		(layer "F.Cu")
 		(uuid "0329b0ec-cfe9-4de6-8f30-66e814f4d783")
@@ -1218,108 +1441,6 @@
 				(xyz 0 0 0)
 			)
 		)
-	)
-	(footprint "TestPoint:TestPoint_Pad_D1.5mm"
-		(layer "F.Cu")
-		(uuid "03f1fa88-9abc-43a1-a67c-c07abe07ef7f")
-		(at 78.4 56)
-		(descr "SMD pad as test Point, diameter 1.5mm")
-		(tags "test point SMD pad")
-		(property "Reference" "TP482"
-			(at 0 -1.648 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "576f1fbe-0dad-4c81-a519-2d8f5d977a08")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "AUDIO_-12V"
-			(at 0 1.75 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "a5552c84-f4cc-401f-8eaf-6ac9243d8c04")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "ab4a55a4-2ee8-4d4b-8d4f-91ab9b395f27")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "d8871cba-2395-4cd2-a8aa-37d93deb8212")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/5b1fc33d-c7c2-5590-8cbd-32dd148113be/f890bc2e-80cf-58d4-b971-6b4afe6d8507")
-		(sheetname "Bench power and service")
-		(sheetfile "t3k-euro-dev-v1-power.kicad_sch")
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 0 0.95)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.SilkS")
-			(uuid "c63b200d-b4e9-45f6-93c8-d28557262b31")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1.25 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "e8ade041-c8d1-41c4-a8fc-0b9b2387e3d7")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 -1.65 0)
-			(layer "F.Fab")
-			(uuid "c3d2110b-cc84-47cb-9b20-092dfdd542a5")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 1.5 1.5)
-			(layers "F.Cu" "F.Mask")
-			(net "/AUDIO_-12V")
-			(uuid "90182f31-7063-4d97-b33c-1de8f0abf22e")
-		)
-		(embedded_fonts no)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 		(layer "F.Cu")
@@ -15120,109 +15241,6 @@
 			)
 		)
 	)
-	(footprint "TestPoint:TestPoint_Pad_D1.5mm"
-		(layer "F.Cu")
-		(uuid "252cf578-5fbd-4950-b1b4-7af82eb2d1b2")
-		(at 191.965 92.982142)
-		(descr "SMD pad as test Point, diameter 1.5mm")
-		(tags "test point SMD pad")
-		(property "Reference" "TP202"
-			(at 0 -1.648 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "6719948e-3f32-49a4-a737-8c4d308e1872")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "AUDIO_DRIVER_IN_L"
-			(at 0 1.75 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "124afd62-e996-4b5c-86f8-6df6259608e0")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "6335aa3f-25d6-4e0d-a77a-b5baf2a11bd7")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" "Exposed output driver input for isolated bench injection."
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "36ed77ee-8ef5-4306-8ab4-c791e8855e2d")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/557a6515-aaf4-5372-85b2-7e6251bddc45/d32a174b-0074-58f5-a4cc-0afa16400eac")
-		(sheetname "Left audio stage")
-		(sheetfile "t3k-euro-dev-v1-audio-left-stage.kicad_sch")
-		(attr exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 0 0.95)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.SilkS")
-			(uuid "5e90dc92-23a0-4ad1-8149-7c47fde77da1")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1.25 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "e026b8e8-c630-4325-a163-9edd868b4f9a")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 -1.65 0)
-			(layer "F.Fab")
-			(uuid "24e0e052-36b0-411e-821d-6816b9e23086")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 1.5 1.5)
-			(layers "F.Cu" "F.Mask")
-			(net "/Left audio stage/AUDIO_DRIVER_IN_L")
-			(uuid "3c94d57f-3397-4f8e-b21f-bee0f210d64f")
-		)
-		(embedded_fonts no)
-	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 		(layer "F.Cu")
 		(uuid "259592c4-885b-4c7c-a96f-4723333aa919")
@@ -18247,109 +18265,6 @@
 				(xyz 0 0 0)
 			)
 		)
-	)
-	(footprint "TestPoint:TestPoint_Pad_D1.5mm"
-		(layer "F.Cu")
-		(uuid "2b73547d-f6d6-417d-ae97-7d7f81849662")
-		(at 152.275 86.102857)
-		(descr "SMD pad as test Point, diameter 1.5mm")
-		(tags "test point SMD pad")
-		(property "Reference" "TP201"
-			(at 0 -1.648 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "3da3e924-fe0a-4355-ae7e-763c1644c725")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "SEED_AUDIO_IN_L"
-			(at 0 1.75 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "67ed6200-5131-43d2-b82f-cc07b286bf7b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "3a8b6a9b-1f6e-4af2-a21a-8360def737f9")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" "Exposed codec ADC bench test pad. No component fitted."
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "0407797a-233f-42ec-8493-62d07f459601")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/557a6515-aaf4-5372-85b2-7e6251bddc45/c1b7079f-e51c-5d9f-ad7f-50450dec8aa3")
-		(sheetname "Left audio stage")
-		(sheetfile "t3k-euro-dev-v1-audio-left-stage.kicad_sch")
-		(attr exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 0 0.95)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.SilkS")
-			(uuid "da97a1da-8d1f-499b-89ae-49312bfc04b4")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1.25 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "7e7bed45-cc7e-46a5-a7cd-ea78e84220f9")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 -1.65 0)
-			(layer "F.Fab")
-			(uuid "711115e8-51bc-4b87-afba-f031b5f0f6f3")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 1.5 1.5)
-			(layers "F.Cu" "F.Mask")
-			(net "/SEED_AUDIO_IN_L")
-			(uuid "3c202441-a169-4dd6-bf06-655f58264177")
-		)
-		(embedded_fonts no)
 	)
 	(footprint "Package_TO_SOT_SMD:SOT-23-6"
 		(layer "F.Cu")
@@ -35457,109 +35372,6 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "TestPoint:TestPoint_Pad_D1.5mm"
-		(layer "F.Cu")
-		(uuid "4d70befa-bf1e-4147-9879-50ea4d9b6d4c")
-		(at 195.685 92.982142)
-		(descr "SMD pad as test Point, diameter 1.5mm")
-		(tags "test point SMD pad")
-		(property "Reference" "TP203"
-			(at 0 -1.648 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "45525ed3-b293-4b29-b22f-c194ae90841c")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "SEED_AUDIO_OUT_L"
-			(at 0 1.75 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "2f01c9ad-2bd7-4313-b863-c7ab2b30a28f")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "0e75f800-e08c-4149-8d3d-0cb83f0b972e")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" "Exposed Seed3 H18 codec output for wet audio bench measurements."
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "028a8ebe-dd38-497c-b834-05e11e3ab53a")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/557a6515-aaf4-5372-85b2-7e6251bddc45/81a9d87b-49e1-49f3-93f5-562ecd59095a")
-		(sheetname "Left audio stage")
-		(sheetfile "t3k-euro-dev-v1-audio-left-stage.kicad_sch")
-		(attr exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 0 0.95)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.SilkS")
-			(uuid "df3add1e-b0e6-4129-bf49-795d19e4f313")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1.25 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "fb261d1a-c85e-4a9d-8e52-73acf66ecc4f")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 -1.65 0)
-			(layer "F.Fab")
-			(uuid "bb3c62ad-e364-41cf-b3f6-8e018cee8e34")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 1.5 1.5)
-			(layers "F.Cu" "F.Mask")
-			(net "/SEED_AUDIO_OUT_L")
-			(uuid "e48fcc5f-6f59-4372-aa1d-95681325e384")
-		)
-		(embedded_fonts no)
-	)
 	(footprint "Capacitor_THT:C_Rect_L7.0mm_W3.5mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "4dff2ea3-f700-4c84-af45-95d48bc45cce")
@@ -35732,108 +35544,6 @@
 				(xyz 0 0 0)
 			)
 		)
-	)
-	(footprint "TestPoint:TestPoint_Pad_D1.5mm"
-		(layer "F.Cu")
-		(uuid "4edc1577-3b83-412e-9ae7-531ec42361c1")
-		(at 78.4 42.714285)
-		(descr "SMD pad as test Point, diameter 1.5mm")
-		(tags "test point SMD pad")
-		(property "Reference" "TP81"
-			(at 0 -1.648 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "3e01800d-f0a4-4bd1-b054-83f198413947")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "DGND"
-			(at 0 1.75 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "a7a946f2-07d1-4e94-9aea-aa9be29ab3cb")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "dc53f720-48d1-4650-9526-4479cf51e250")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "42fa463d-8905-40b6-8312-278b59b3346e")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/5b1fc33d-c7c2-5590-8cbd-32dd148113be/6355e1a2-f314-5b57-ac54-7c3d632ea6f9")
-		(sheetname "Bench power and service")
-		(sheetfile "t3k-euro-dev-v1-power.kicad_sch")
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 0 0.95)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.SilkS")
-			(uuid "176bfebc-0601-408e-b1a6-e4b5835ac5e8")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1.25 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "87be3fd3-dfdd-4ba6-94ff-9f5a9d2cf9a0")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 -1.65 0)
-			(layer "F.Fab")
-			(uuid "fde00e2d-a1ca-4415-a053-e3e0b55bcab2")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 1.5 1.5)
-			(layers "F.Cu" "F.Mask")
-			(net "/DGND")
-			(uuid "58d4be29-33c5-4e1c-86bb-af1945b8e408")
-		)
-		(embedded_fonts no)
 	)
 	(footprint "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical"
 		(layer "F.Cu")
@@ -46673,6 +46383,229 @@
 			)
 		)
 	)
+	(footprint "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical"
+		(layer "F.Cu")
+		(uuid "659bd1b0-ecec-4f1a-950a-8d145a2700ca")
+		(at 195.685 92.982142)
+		(descr "Through hole straight pin header, 1x01, 2.54mm pitch, single row")
+		(tags "Through hole pin header THT 1x01 2.54mm single row")
+		(property "Reference" "TP203"
+			(at 0 -2.38 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "a99a1b49-992c-424f-8ef5-50f542f7a04c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "SEED_AUDIO_OUT_L"
+			(at 0 2.38 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d5822898-eab2-4067-898a-edbf1ee2847e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2429c159-40ed-4799-92b0-9794eb6e207c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Seed3 H18 codec output header post for wet audio measurements."
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "344c8440-0bbe-4389-b25d-0abe9740a8a0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "connector/pin_header_socket"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "abbc92f3-b446-4b5c-82e7-d9d8c83f6a04")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/557a6515-aaf4-5372-85b2-7e6251bddc45/81a9d87b-49e1-49f3-93f5-562ecd59095a")
+		(sheetname "Left audio stage")
+		(sheetfile "t3k-euro-dev-v1-audio-left-stage.kicad_sch")
+		(attr through_hole)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1.38 -1.38)
+			(end 0 -1.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "1fa3b965-e9ca-4c11-8eba-19973053b822")
+		)
+		(fp_line
+			(start -1.38 0)
+			(end -1.38 -1.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "6f81ffa3-9298-4841-a6ea-6f330cd66749")
+		)
+		(fp_line
+			(start -1.38 1.27)
+			(end -1.38 1.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "ee8700d9-0c98-4a0b-b2ff-49b9ac54795d")
+		)
+		(fp_line
+			(start -1.38 1.27)
+			(end 1.38 1.27)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "ce2d2556-d748-4b20-af18-2fa1909f228a")
+		)
+		(fp_line
+			(start -1.38 1.38)
+			(end 1.38 1.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "a4496814-ea41-41eb-b54d-a75296242012")
+		)
+		(fp_line
+			(start 1.38 1.27)
+			(end 1.38 1.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "e90e50c8-76da-4f03-b27d-b6e16a14a34d")
+		)
+		(fp_rect
+			(start -1.77 -1.77)
+			(end 1.77 1.77)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "e8b51db4-3f53-4bc4-843b-6eb582ce2bc3")
+		)
+		(fp_line
+			(start -1.27 -0.635)
+			(end -0.635 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "63fb48fb-c1ad-4b04-bf1e-7edb3d31dfe5")
+		)
+		(fp_line
+			(start -1.27 1.27)
+			(end -1.27 -0.635)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "07d66fb6-d39b-42e6-b2a5-54e61d8cb4ac")
+		)
+		(fp_line
+			(start -0.635 -1.27)
+			(end 1.27 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "33beda31-e1ef-422d-9da9-bc84400ef4b0")
+		)
+		(fp_line
+			(start 1.27 -1.27)
+			(end 1.27 1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "93f9eb1b-a42e-404a-8a88-b913491ce0c4")
+		)
+		(fp_line
+			(start 1.27 1.27)
+			(end -1.27 1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "c43772d9-cb3f-46b3-af4b-ea716caad2ce")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(uuid "db414387-b773-4dad-ad03-bdbd06bd994e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" thru_hole rect
+			(at 0 0)
+			(size 1.7 1.7)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/SEED_AUDIO_OUT_L")
+			(uuid "4e2fe0dc-61a6-403f-a808-3512f1e8d07a")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x01_P2.54mm_Vertical.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
 		(layer "F.Cu")
 		(uuid "667fc934-a949-480b-9482-84aad6c40776")
@@ -50477,6 +50410,406 @@
 				(xyz 0 0 0)
 			)
 		)
+	)
+	(footprint "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical"
+		(layer "F.Cu")
+		(uuid "6ea0ff94-a5cc-4a5a-8904-ed8d487b4273")
+		(at 78.4 56)
+		(descr "Through hole straight pin header, 1x01, 2.54mm pitch, single row")
+		(tags "Through hole pin header THT 1x01 2.54mm single row")
+		(property "Reference" "TP482"
+			(at 0 -2.38 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "54bb9d58-1350-4154-ae76-113bdec6c999")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "AUDIO_-12V"
+			(at 0 2.38 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a22142ab-c996-4e3c-a334-0d65efd5fae2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "41631ebf-fe2d-4d47-a8d9-57a5ca6c2f6d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5a6c51a9-3c0c-4e32-ad46-bb553b123a62")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "connector/pin_header_socket"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "4bbf812f-d68d-465c-bfd6-f7a3a79b9d08")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/5b1fc33d-c7c2-5590-8cbd-32dd148113be/f890bc2e-80cf-58d4-b971-6b4afe6d8507")
+		(sheetname "Bench power and service")
+		(sheetfile "t3k-euro-dev-v1-power.kicad_sch")
+		(attr through_hole)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1.38 -1.38)
+			(end 0 -1.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "5f17cb61-689f-42ca-b15c-c9204073fb80")
+		)
+		(fp_line
+			(start -1.38 0)
+			(end -1.38 -1.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "e8dffb7e-0bdb-4cb8-90a0-68b274c9d5a3")
+		)
+		(fp_line
+			(start -1.38 1.27)
+			(end -1.38 1.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "e125e61f-f5d8-411e-85ad-570662237990")
+		)
+		(fp_line
+			(start -1.38 1.27)
+			(end 1.38 1.27)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "753b648d-2035-466b-83cd-f9a01edc40cc")
+		)
+		(fp_line
+			(start -1.38 1.38)
+			(end 1.38 1.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "37da956f-6816-495e-a29e-0191f3574704")
+		)
+		(fp_line
+			(start 1.38 1.27)
+			(end 1.38 1.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "31f3f5c8-3215-44c4-ba98-4e75f502b8f8")
+		)
+		(fp_rect
+			(start -1.77 -1.77)
+			(end 1.77 1.77)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "0fcbe437-e65b-4726-9a3f-2071f487f413")
+		)
+		(fp_line
+			(start -1.27 -0.635)
+			(end -0.635 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "2a6335c7-7a43-4919-8574-cd403d1ff2a9")
+		)
+		(fp_line
+			(start -1.27 1.27)
+			(end -1.27 -0.635)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "b0c594c5-7cd3-45a1-a83f-10b75a1cf5aa")
+		)
+		(fp_line
+			(start -0.635 -1.27)
+			(end 1.27 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "b86044d3-0cab-4904-8bc1-22aab7416ae3")
+		)
+		(fp_line
+			(start 1.27 -1.27)
+			(end 1.27 1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "650064f2-ce67-4cba-bb70-2d401b2cf38d")
+		)
+		(fp_line
+			(start 1.27 1.27)
+			(end -1.27 1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "3156bf43-e752-4adc-8435-16cafdebe479")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(uuid "c64382cb-1624-439b-857e-306aab51e6db")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" thru_hole rect
+			(at 0 0)
+			(size 1.7 1.7)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/AUDIO_-12V")
+			(uuid "1a226a23-9b91-416f-9779-a4cb9b308113")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x01_P2.54mm_Vertical.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "T3K_Dev_Controls:Jack_Same_Sky_SJ3-350103A_TRS"
+		(layer "F.Cu")
+		(uuid "6ebe7483-70c3-409e-ba25-1507221a05e5")
+		(at 44.3 112.464286)
+		(descr "Same Sky SJ3-350103A, vertical 3.5 mm TRS. Datasheet top-view drill pattern. Symbol pad S=mfr 1, R=mfr 2, T=mfr 3. The unplated hole is the plastic locating boss.")
+		(tags "Same Sky CUI SJ3 350103A 3.5mm TRS MIDI THT vertical")
+		(property "Reference" "J1701"
+			(at 0 -5.05 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "b8ab2f32-6504-4b6c-9824-a3df9999eb96")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "TRS MIDI IN · Type A"
+			(at 0 5.05 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bffdce32-7ff3-4f32-a839-9599bc4a7ba4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.sameskydevices.com/product/resource/sj3-350103a.pdf"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6ffe55ef-bc30-43ae-892b-2250fa1131e3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Use insulated jack hardware. Ring is DIN 4, tip is DIN 5, sleeve is DIN 2 and left isolated."
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "639dfdf2-5014-4f45-8179-fdd0a5b4e8c4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/06399d30-3d9c-5031-b739-1eaa121776d2/3fb52543-0b76-52f8-9565-d63562b5d079")
+		(sheetname "Optional MIDI and Select Bus")
+		(sheetfile "t3k-euro-dev-v1-midi.kicad_sch")
+		(attr through_hole dnp)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -3.3 -4.17)
+			(end -3.3 4.17)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "66631cb8-60a0-4578-9bc0-86fabbfe18b9")
+		)
+		(fp_line
+			(start -3.3 -4.17)
+			(end 3.42 -4.17)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "60cb1d29-ce9b-46a9-b943-3e7932404bbb")
+		)
+		(fp_line
+			(start -3.3 4.17)
+			(end 3.42 4.17)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "2422c1d8-a7c8-492d-bbff-119a7e17fa76")
+		)
+		(fp_line
+			(start 3.42 -4.17)
+			(end 3.42 -1.4)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "949d5583-337f-451a-95f7-41f0338ff8dc")
+		)
+		(fp_line
+			(start 3.42 1.4)
+			(end 3.42 4.17)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "cc4e65d8-012b-433a-925e-7cd676995f40")
+		)
+		(fp_rect
+			(start -3.55 -4.5)
+			(end 3.6 4.5)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "2f4f413a-448f-4da9-8245-3e56cf8d0a8c")
+		)
+		(fp_rect
+			(start -3 -4)
+			(end 3 4)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "eaf7b99f-4dc9-40a5-86a6-314d1dd90893")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.75 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "8ff53d8d-4363-4797-9cae-b40fe8c58d48")
+		)
+		(pad "" np_thru_hole circle
+			(at -2.4 0)
+			(size 1.2 1.2)
+			(drill 1.2)
+			(layers "*.Cu" "*.Mask")
+			(uuid "f74d52fe-f459-450f-ae91-277fd69f7e0e")
+		)
+		(pad "R" thru_hole oval
+			(at 0.9 2.25)
+			(size 2.1 1.4)
+			(drill oval 1.5 0.8)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/Optional MIDI and Select Bus/MIDI_RING_4")
+			(uuid "a68c3bab-8301-4623-9386-60e5cb6e8c2b")
+		)
+		(pad "S" thru_hole oval
+			(at 0.9 -2.25)
+			(size 2.1 1.4)
+			(drill oval 1.5 0.8)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "unconnected-(J1701-PadS)")
+			(uuid "720bd660-9936-4b1b-94c2-773c45d339e9")
+		)
+		(pad "T" thru_hole oval
+			(at 2.3 0)
+			(size 1.4 2.1)
+			(drill oval 0.8 1.5)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/Optional MIDI and Select Bus/MIDI_TIP_5")
+			(uuid "6b23c521-eea5-45fb-8a7b-aa2c7a47dfe9")
+		)
+		(embedded_fonts no)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 		(layer "F.Cu")
@@ -56642,6 +56975,298 @@
 			)
 		)
 	)
+	(footprint "Package_SO:Texas_S-PDSO-G8_3x3mm_P0.65mm"
+		(layer "F.Cu")
+		(uuid "7f042ac0-54ef-4e55-a9f2-96143e03a095")
+		(at 180.5 133 -90)
+		(descr "plastic small outline, https://www.ti.com/lit/ml/mpds028d/mpds028d.pdf, https://www.ti.com/lit/ds/symlink/dac8552.pdf#page=23")
+		(tags "DGK VSSOP SO")
+		(property "Reference" "U1103"
+			(at 0 -2.45 270)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "d944c13f-ced5-4e44-9afb-b6c3effa8955")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "OPA2391DGKR"
+			(at 0 2.45 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f93ad4e7-8c3e-4778-86da-e1a8736c292f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa391.pdf"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b8619ed0-7a2f-4d38-86d3-05a9e4e2ebbc")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "606d7121-cd92-481d-919e-9ec0d9b196ae")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/4648746d-3058-5e1a-a7e6-cee3061e815f/01d502e3-0d32-5afa-9cbc-62d6f797087f/66bcda9a-f2a7-5960-813c-ceda3ac25ed1")
+		(sheetname "High impedance buffer")
+		(sheetfile "t3k-euro-dev-v1-sel-cv-buffer.kicad_sch")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start 0 1.61)
+			(end -1.5 1.61)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "e5769360-1e91-45c1-8fa9-67af0b493519")
+		)
+		(fp_line
+			(start 0 1.61)
+			(end 1.5 1.61)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "4f73c1f0-3cc7-4943-85b4-9abfa8d2bdb2")
+		)
+		(fp_line
+			(start 0 -1.61)
+			(end -1.5 -1.61)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "add7206c-0f71-483a-8ef5-438bc948ad34")
+		)
+		(fp_line
+			(start 0 -1.61)
+			(end 1.5 -1.61)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "ccacf28b-3177-4c74-9e9d-311a5c21a376")
+		)
+		(fp_poly
+			(pts
+				(xy -2.2 -1.46) (xy -2.44 -1.79) (xy -1.96 -1.79) (xy -2.2 -1.46)
+			)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill yes)
+			(layer "F.SilkS")
+			(uuid "68230c48-e2ad-4fd5-8af2-6d7cc1985d47")
+		)
+		(fp_line
+			(start -3.18 1.75)
+			(end 3.18 1.75)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "72749485-b922-4fd3-afc8-b7a9fd62225f")
+		)
+		(fp_line
+			(start 3.18 1.75)
+			(end 3.18 -1.75)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "1481752c-baff-4f73-ab8f-bdaec3eae949")
+		)
+		(fp_line
+			(start -3.18 -1.75)
+			(end -3.18 1.75)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "85bb15ba-eb45-4430-ad97-201d6f1af236")
+		)
+		(fp_line
+			(start 3.18 -1.75)
+			(end -3.18 -1.75)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "26004bed-eab1-48b0-814e-38f06d99804e")
+		)
+		(fp_line
+			(start -1.5 1.5)
+			(end -1.5 -0.75)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "3296acef-97b0-4c7c-a1e7-1f6455d3e78d")
+		)
+		(fp_line
+			(start 1.5 1.5)
+			(end -1.5 1.5)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "e6b56470-42c1-4d9e-9dfc-b1b53907288a")
+		)
+		(fp_line
+			(start -1.5 -0.75)
+			(end -0.75 -1.5)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "d8cd0b67-b054-44a6-8ebd-bea3552bf792")
+		)
+		(fp_line
+			(start -0.75 -1.5)
+			(end 1.5 -1.5)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "18f0155e-a4a0-41c5-bc12-7ed927935f48")
+		)
+		(fp_line
+			(start 1.5 -1.5)
+			(end 1.5 1.5)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "d5a9f3a0-debf-484b-b063-d85dcd2ca004")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(uuid "7850d5c9-c396-4504-96b6-e87d9470bc12")
+			(effects
+				(font
+					(size 0.75 0.75)
+					(thickness 0.11)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at -2.2 -0.975 270)
+			(size 1.45 0.45)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "/SEL.CV and insertion/High impedance buffer/SEL_INV")
+			(uuid "569f6670-ac66-48d1-be66-1170463adbb1")
+		)
+		(pad "2" smd roundrect
+			(at -2.2 -0.325 270)
+			(size 1.45 0.45)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "/SEL.CV and insertion/High impedance buffer/SEL_SUM_A")
+			(uuid "03ffad6c-c973-47de-815d-ed37482155ff")
+		)
+		(pad "3" smd roundrect
+			(at -2.2 0.325 270)
+			(size 1.45 0.45)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "/SEL.CV and insertion/SEL_REF_A")
+			(uuid "a1927370-64aa-43c5-b8b7-cf3b7fe4670c")
+		)
+		(pad "4" smd roundrect
+			(at -2.2 0.975 270)
+			(size 1.45 0.45)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "/AGND")
+			(uuid "0dadfd8c-dc8f-44d8-b44b-eeb47156b7a1")
+		)
+		(pad "5" smd roundrect
+			(at 2.2 0.975 270)
+			(size 1.45 0.45)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "/SEL.CV and insertion/SEL_REF_B")
+			(uuid "65c9428c-99b1-4b02-9d7c-321fd9dbf690")
+		)
+		(pad "6" smd roundrect
+			(at 2.2 0.325 270)
+			(size 1.45 0.45)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "/SEL.CV and insertion/High impedance buffer/SEL_SUM_B")
+			(uuid "0e5b09ee-5b55-4674-a841-f8cb7a68a8c9")
+		)
+		(pad "7" smd roundrect
+			(at 2.2 -0.325 270)
+			(size 1.45 0.45)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "/SEL.CV and insertion/High impedance buffer/SEL_BUF")
+			(uuid "4b16a509-4c0f-4646-b3cb-e15334700d9e")
+		)
+		(pad "8" smd roundrect
+			(at 2.2 -0.975 270)
+			(size 1.45 0.45)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "/SEL.CV and insertion/SEL_3V0")
+			(uuid "ea90412a-15b4-4c18-ae82-80a20187ca23")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/Texas_S-PDSO-G8_3x3mm_P0.65mm.step"
+			(hide yes)
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 		(layer "F.Cu")
 		(uuid "7f1bddbb-e68f-4011-b19b-cf3981b2fb10")
@@ -59234,6 +59859,229 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical"
+		(layer "F.Cu")
+		(uuid "840b7729-1fa6-4d45-8882-92c123c2168a")
+		(at 152.275 86.102857)
+		(descr "Through hole straight pin header, 1x01, 2.54mm pitch, single row")
+		(tags "Through hole pin header THT 1x01 2.54mm single row")
+		(property "Reference" "TP201"
+			(at 0 -2.38 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "aa3550d6-8e0b-4ecf-9c87-002e1bfaa658")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "SEED_AUDIO_IN_L"
+			(at 0 2.38 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ab64ebd5-7737-47c8-ad6d-c001a507bd05")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a137adce-4703-45f1-8c0c-c6bb74266448")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Codec ADC header post for isolated measurement."
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2e002526-94ab-461a-88aa-525727ddf4f3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "connector/pin_header_socket"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "e31b22e3-b8b2-48b0-96d9-849582e95d18")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/557a6515-aaf4-5372-85b2-7e6251bddc45/c1b7079f-e51c-5d9f-ad7f-50450dec8aa3")
+		(sheetname "Left audio stage")
+		(sheetfile "t3k-euro-dev-v1-audio-left-stage.kicad_sch")
+		(attr through_hole)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1.38 -1.38)
+			(end 0 -1.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "50fd733b-34c8-4958-9716-5d1a2fe80c8a")
+		)
+		(fp_line
+			(start -1.38 0)
+			(end -1.38 -1.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "bef9d1f9-dc00-435c-905a-d422a1364a4e")
+		)
+		(fp_line
+			(start -1.38 1.27)
+			(end -1.38 1.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "c5624614-e210-4f85-9bf0-88e639a7c43b")
+		)
+		(fp_line
+			(start -1.38 1.27)
+			(end 1.38 1.27)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "30fa1d10-468f-41ed-a05a-3372e35b7e0a")
+		)
+		(fp_line
+			(start -1.38 1.38)
+			(end 1.38 1.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "fcc9c496-89e3-464e-b664-75ca3ea06d87")
+		)
+		(fp_line
+			(start 1.38 1.27)
+			(end 1.38 1.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "4414f882-3a7c-4093-99d0-be82aa18d8e9")
+		)
+		(fp_rect
+			(start -1.77 -1.77)
+			(end 1.77 1.77)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "d6215d02-8c94-4d23-8ae6-420f82df433e")
+		)
+		(fp_line
+			(start -1.27 -0.635)
+			(end -0.635 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "91138252-1ee8-45d0-9d91-2f18ff618d56")
+		)
+		(fp_line
+			(start -1.27 1.27)
+			(end -1.27 -0.635)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "0a124f8b-a872-429d-a47a-e419c8483922")
+		)
+		(fp_line
+			(start -0.635 -1.27)
+			(end 1.27 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "ed12ce82-a0c7-4fc1-a1a4-e43f0ac5f751")
+		)
+		(fp_line
+			(start 1.27 -1.27)
+			(end 1.27 1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "ba06134a-ac47-49cb-a493-4ef724a47ed5")
+		)
+		(fp_line
+			(start 1.27 1.27)
+			(end -1.27 1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "86015f8f-8ce6-4f15-a8d1-d0a1d3c74ce7")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(uuid "8fcdd8db-3dee-4415-91e5-833b544c2bd3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" thru_hole rect
+			(at 0 0)
+			(size 1.7 1.7)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/SEED_AUDIO_IN_L")
+			(uuid "7be9503c-958f-4382-9544-8369da678942")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x01_P2.54mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -63344,6 +64192,147 @@
 				(xyz 0 0 0)
 			)
 		)
+	)
+	(footprint "T3K_Dev_Controls:Toggle_E-Switch_100SP1T1B1M2REH"
+		(layer "F.Cu")
+		(uuid "8e010e2f-5441-4e86-add9-560ab00bfb45")
+		(at 66.3 87 90)
+		(descr "E-Switch 100SP1T1B1M2REH gold SPDT maintained toggle, M2 straight through hole, shaft at pad 2. The bushing keyway faces pad 3. Toggling toward the keyway selects terminal pair 2–1.")
+		(tags "E-Switch 100 M2 SP1 toggle through hole Dev-v1")
+		(property "Reference" "SW1"
+			(at 0 -4.65 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "08b829d2-ea36-4149-866b-f2ce23994bf3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "Maintained BYP"
+			(at 0 4.65 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "44c10ca4-d6cf-4ac6-a8c4-5cca6028a830")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" "https://configured-product-images.s3.amazonaws.com/Datasheets/100.pdf"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1864f2ff-d2eb-4e29-b532-0ba79b6ebd8b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Break-before-make. Pin 1 BYPASS, pin 3 PROCESS."
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2a8c86a1-95f2-45fb-b296-95ca2f17279c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/24f8e232-3590-500c-8f8c-2bebec4b0490/3193d397-5dfa-5b45-9303-62b2c9d53fc7")
+		(sheetname "Left bypass command")
+		(sheetfile "t3k-euro-dev-v1-bypass-left.kicad_sch")
+		(attr through_hole)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -6.45 -3.53)
+			(end 6.45 3.53)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "aa9d8923-c93a-414e-bd5a-b50962c1cb83")
+		)
+		(fp_rect
+			(start -6.65 -3.75)
+			(end 6.65 3.75)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "79425d77-6de0-4d7d-859a-a1020e3241bf")
+		)
+		(fp_line
+			(start 2.8 0)
+			(end 3.175 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "cb773a5e-07fe-4d44-801a-692fa7cdfda7")
+		)
+		(fp_rect
+			(start -6.35 -3.43)
+			(end 6.35 3.43)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "096edce3-262c-44b1-a975-e1d5ba055fab")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 3.175 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "4ac38620-6352-4197-88f9-2167d14630d7")
+		)
+		(pad "1" thru_hole rect
+			(at -4.7 0 90)
+			(size 2.7 2.7)
+			(drill 1.85)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/Left bypass command/TOGGLE_HIGH")
+			(uuid "2b2ed8d6-0b98-4bc9-9261-07bea1ae47df")
+		)
+		(pad "2" thru_hole circle
+			(at 0 0 90)
+			(size 2.7 2.7)
+			(drill 1.85)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/Left bypass command/TOGGLE_RAW")
+			(uuid "b3fd2065-2ac6-426b-b076-45099ab91207")
+		)
+		(pad "3" thru_hole circle
+			(at 4.7 0 90)
+			(size 2.7 2.7)
+			(drill 1.85)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/DGND")
+			(uuid "bc1636c6-8f4f-4113-90e0-dddbde2a8bd7")
+		)
+		(embedded_fonts no)
 	)
 	(footprint "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal"
 		(layer "F.Cu")
@@ -70755,6 +71744,430 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical"
+		(layer "F.Cu")
+		(uuid "9e5526d2-5b8a-4ed2-a192-9a9bf8a55041")
+		(at 124 77.6)
+		(descr "JST PH series connector, B3B-PH-K (http://www.jst-mfg.com/product/pdf/eng/ePH.pdf)")
+		(tags "connector JST PH vertical")
+		(property "Reference" "J4"
+			(at 2 -2.9 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "1db8f3b3-32a5-468e-974a-c145cd5e9aea")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "B3B-PH-K-S"
+			(at 2 4 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "85fc111f-deb0-4fed-a051-94724f55ac3b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/ePH.pdf"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b6b0e252-42e0-4e7d-a84c-cf3b6565fa2a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "DNP keyed 2.00 mm JST PH top-entry. Mates PHR-3. Conditioned 3.3 V RX only."
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5fc10126-01dc-4bb2-9159-f06a89af3c94")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "connector/JST"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "a78a7ee4-c687-47aa-8233-e605d3ce0bed")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/72f3f22e-76b5-5eaa-8224-c06be3a5dc40/d16c4109-41da-5970-877d-35d221a21b82")
+		(sheetname "Seed3 carrier")
+		(sheetfile "t3k-euro-dev-v1-seed3.kicad_sch")
+		(attr through_hole dnp)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -2.36 -2.11)
+			(end -2.36 -0.86)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "c60bf80f-a4d7-455e-8845-943ecee28ef4")
+		)
+		(fp_line
+			(start -2.06 -0.5)
+			(end -1.45 -0.5)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "cc1d1db7-e7b0-4683-8e57-60d30b0c3ba7")
+		)
+		(fp_line
+			(start -2.06 0.8)
+			(end -1.45 0.8)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "b3c87d68-9e3b-4677-a3cb-2bcd96d499af")
+		)
+		(fp_line
+			(start -1.45 -1.2)
+			(end -1.45 2.3)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "2fd0c024-0c8c-4ac1-84cc-379af8d4c71a")
+		)
+		(fp_line
+			(start -1.45 2.3)
+			(end 5.45 2.3)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "d6783178-f6b0-4e1e-9d48-0909bcd23fe9")
+		)
+		(fp_line
+			(start -1.11 -2.11)
+			(end -2.36 -2.11)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "3816bb23-c186-447a-9fcf-23ffde201fa7")
+		)
+		(fp_line
+			(start -0.6 -2.01)
+			(end -0.6 -1.81)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "52cf514b-59b8-493a-84fa-50bea4fddc5c")
+		)
+		(fp_line
+			(start -0.3 -2.01)
+			(end -0.6 -2.01)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "e336649d-fa05-40eb-bfa8-3eae8857a93f")
+		)
+		(fp_line
+			(start -0.3 -1.91)
+			(end -0.6 -1.91)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "7250aefe-5151-4c1c-a8e7-0e4922b0dbb5")
+		)
+		(fp_line
+			(start -0.3 -1.81)
+			(end -0.3 -2.01)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "1ad41f9f-cf4d-4ae2-9430-f9ce72ea91be")
+		)
+		(fp_line
+			(start 0.5 -1.81)
+			(end 0.5 -1.2)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "64676c4f-7419-489f-b8e2-080dad4070bd")
+		)
+		(fp_line
+			(start 0.5 -1.2)
+			(end -1.45 -1.2)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "be713d74-60ae-404c-afb4-12eb208c058f")
+		)
+		(fp_line
+			(start 0.9 1.8)
+			(end 1.1 1.8)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "a9cf302e-2508-4f56-b86b-c993d78a3853")
+		)
+		(fp_line
+			(start 0.9 2.3)
+			(end 0.9 1.8)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "9367cc42-5408-4c25-93f6-f2b4b8161f75")
+		)
+		(fp_line
+			(start 1 2.3)
+			(end 1 1.8)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "049aa5ed-3c22-4969-8fa1-8d0f45a87ae1")
+		)
+		(fp_line
+			(start 1.1 1.8)
+			(end 1.1 2.3)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "98ffdbe8-cf91-4229-9df0-a09a1b6dbebd")
+		)
+		(fp_line
+			(start 2.9 1.8)
+			(end 3.1 1.8)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "340a861b-bfc5-4464-8bf4-b73b2ddc1306")
+		)
+		(fp_line
+			(start 2.9 2.3)
+			(end 2.9 1.8)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "d64c21cd-41a9-465c-9f95-dd615a4b951a")
+		)
+		(fp_line
+			(start 3 2.3)
+			(end 3 1.8)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "f2049b15-e1b6-442e-b63d-8d9bf0ab37ac")
+		)
+		(fp_line
+			(start 3.1 1.8)
+			(end 3.1 2.3)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "8319b4d7-a9d4-4927-91cd-fa5cd00c7114")
+		)
+		(fp_line
+			(start 3.5 -1.2)
+			(end 3.5 -1.81)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "da41afbb-6b7d-45b4-beb3-4e96ac85a0d7")
+		)
+		(fp_line
+			(start 5.45 -1.2)
+			(end 3.5 -1.2)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "1e181cd3-9f73-4fe4-a07c-b8259ff75484")
+		)
+		(fp_line
+			(start 5.45 2.3)
+			(end 5.45 -1.2)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "54cb9ea7-0208-4430-8ae0-1de49fe76bb2")
+		)
+		(fp_line
+			(start 6.06 -0.5)
+			(end 5.45 -0.5)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "b18dc40a-ef82-457d-9a04-41e36133962f")
+		)
+		(fp_line
+			(start 6.06 0.8)
+			(end 5.45 0.8)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "f3f720eb-1da3-429b-863a-8493dfc3e3c3")
+		)
+		(fp_rect
+			(start -2.06 -1.81)
+			(end 6.06 2.91)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "462b4a90-5d10-41a8-91ab-cd7bc771fc71")
+		)
+		(fp_rect
+			(start -2.45 -2.2)
+			(end 6.45 3.3)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "84585f95-a6fe-4998-a5a2-282c47ff8d7f")
+		)
+		(fp_line
+			(start -2.36 -2.11)
+			(end -2.36 -0.86)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "ad66b719-62c6-43c6-95e0-1447d0373768")
+		)
+		(fp_line
+			(start -1.11 -2.11)
+			(end -2.36 -2.11)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "3a9a9334-7eaf-470b-8f9b-e4a161843741")
+		)
+		(fp_rect
+			(start -1.95 -1.7)
+			(end 5.95 2.8)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "3ab37060-48de-486b-84ff-6bb43bdffda5")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 2 1.5 0)
+			(layer "F.Fab")
+			(uuid "7d55ded8-c788-4404-b54d-8568646d3bb0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" thru_hole roundrect
+			(at 0 0)
+			(size 1.2 1.75)
+			(drill 0.75)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(roundrect_rratio 0.208333)
+			(net "/DGND")
+			(uuid "6e139be6-3be4-4332-a644-bda4120919e5")
+		)
+		(pad "2" thru_hole oval
+			(at 2 0)
+			(size 1.2 1.75)
+			(drill 0.75)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/MIDI_RX_EXP")
+			(uuid "3ddc6173-fd7a-48a4-b758-b2da95feb805")
+		)
+		(pad "3" thru_hole oval
+			(at 4 0)
+			(size 1.2 1.75)
+			(drill 0.75)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/+3V3_EXP")
+			(uuid "7c86f173-16b4-490f-b781-f6e0ca0b4910")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -85819,6 +87232,229 @@
 			)
 		)
 	)
+	(footprint "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical"
+		(layer "F.Cu")
+		(uuid "bec854c0-92d7-4230-8398-78470668a910")
+		(at 78.4 36.071428)
+		(descr "Through hole straight pin header, 1x01, 2.54mm pitch, single row")
+		(tags "Through hole pin header THT 1x01 2.54mm single row")
+		(property "Reference" "TP80"
+			(at 0 -2.38 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "0907103d-251f-440d-ad95-20ca0ac73e32")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "CTRL_5V"
+			(at 0 2.38 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8eb2d01e-88ba-4c8b-a137-e77cf8a349bb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b884cce7-a2d8-4834-b51e-53ed2a8b3139")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "14f8f0fe-b936-41c2-89fa-f6cdd17cae67")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "connector/pin_header_socket"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "4f8243bc-1511-4fbd-93c4-dd1866a8662d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/5b1fc33d-c7c2-5590-8cbd-32dd148113be/e8c907ad-5bb2-56cf-929c-9a275ca6f853")
+		(sheetname "Bench power and service")
+		(sheetfile "t3k-euro-dev-v1-power.kicad_sch")
+		(attr through_hole)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1.38 -1.38)
+			(end 0 -1.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "21a8a1f3-bf73-4f10-8cfb-8e69764b41cf")
+		)
+		(fp_line
+			(start -1.38 0)
+			(end -1.38 -1.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "69c678b8-4424-40f3-a363-f14840adbde8")
+		)
+		(fp_line
+			(start -1.38 1.27)
+			(end -1.38 1.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "5ab876c4-bc9b-4b3b-bb22-2f17dc18a687")
+		)
+		(fp_line
+			(start -1.38 1.27)
+			(end 1.38 1.27)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "3d736750-ad9e-42ed-aeda-a3ff943af589")
+		)
+		(fp_line
+			(start -1.38 1.38)
+			(end 1.38 1.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "56967811-42a2-404c-9935-f0bceae0cffa")
+		)
+		(fp_line
+			(start 1.38 1.27)
+			(end 1.38 1.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "b27979b4-d789-4bd7-90f0-d413084471aa")
+		)
+		(fp_rect
+			(start -1.77 -1.77)
+			(end 1.77 1.77)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "c9f8e71c-670a-4cb4-b968-4ff36c7fcc53")
+		)
+		(fp_line
+			(start -1.27 -0.635)
+			(end -0.635 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "12e23426-ee41-416e-92ea-1e86e433396c")
+		)
+		(fp_line
+			(start -1.27 1.27)
+			(end -1.27 -0.635)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "fe1df55e-0f9f-4f85-b5f1-a487f44e0104")
+		)
+		(fp_line
+			(start -0.635 -1.27)
+			(end 1.27 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "6dd70b55-3fcb-4c67-b740-10dbdc50642a")
+		)
+		(fp_line
+			(start 1.27 -1.27)
+			(end 1.27 1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "605a3287-7a79-45ff-b36c-23e82ce01af8")
+		)
+		(fp_line
+			(start 1.27 1.27)
+			(end -1.27 1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "4986eefe-de52-474b-beb0-9d0a158fd136")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(uuid "7895553e-3f47-453e-b73c-d53411bbf32a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" thru_hole rect
+			(at 0 0)
+			(size 1.7 1.7)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/CTRL_5V")
+			(uuid "d253e85c-1484-49a6-b50e-e74b485d00d0")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x01_P2.54mm_Vertical.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 		(layer "F.Cu")
 		(uuid "bf527120-dbe5-4bd4-bb88-7f478be5f0df")
@@ -98113,6 +99749,229 @@
 			)
 		)
 	)
+	(footprint "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical"
+		(layer "F.Cu")
+		(uuid "d570cc5a-5fdb-47f4-861f-4e801a04fecf")
+		(at 191.965 92.982142)
+		(descr "Through hole straight pin header, 1x01, 2.54mm pitch, single row")
+		(tags "Through hole pin header THT 1x01 2.54mm single row")
+		(property "Reference" "TP202"
+			(at 0 -2.38 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "b888771c-aa55-4498-a5cd-1eb9982e3c45")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "AUDIO_DRIVER_IN_L"
+			(at 0 2.38 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0fcb6e87-b07d-4bcf-8143-775629c99205")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c335a4d9-60d3-47a1-b21d-b9971e44089d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Output driver header post for isolated bench injection."
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8a1df55a-f423-4aac-8ebb-3d77cba217e9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "connector/pin_header_socket"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "5f3a8c37-0dc4-468a-87f2-aee1f07f8cdc")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/557a6515-aaf4-5372-85b2-7e6251bddc45/d32a174b-0074-58f5-a4cc-0afa16400eac")
+		(sheetname "Left audio stage")
+		(sheetfile "t3k-euro-dev-v1-audio-left-stage.kicad_sch")
+		(attr through_hole)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1.38 -1.38)
+			(end 0 -1.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "d470153e-147e-49bf-bfa7-bb9182868c77")
+		)
+		(fp_line
+			(start -1.38 0)
+			(end -1.38 -1.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "d532cea9-0e2c-41fb-a818-a523eeced3e0")
+		)
+		(fp_line
+			(start -1.38 1.27)
+			(end -1.38 1.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "c69f3a80-4dce-4142-a65c-15770be084ca")
+		)
+		(fp_line
+			(start -1.38 1.27)
+			(end 1.38 1.27)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "0ad1dd73-efc2-400f-86b7-54694e027c56")
+		)
+		(fp_line
+			(start -1.38 1.38)
+			(end 1.38 1.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "f4f1ec82-f0be-474e-9211-95c746276c0d")
+		)
+		(fp_line
+			(start 1.38 1.27)
+			(end 1.38 1.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "d749b688-dcd3-4c08-9736-9ce7bd3e489b")
+		)
+		(fp_rect
+			(start -1.77 -1.77)
+			(end 1.77 1.77)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "7999f7b2-3687-4931-8b96-4147562b65cf")
+		)
+		(fp_line
+			(start -1.27 -0.635)
+			(end -0.635 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "2ff39594-c28d-4cdc-8c40-2f12866e6fca")
+		)
+		(fp_line
+			(start -1.27 1.27)
+			(end -1.27 -0.635)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "18d8bdbe-98a6-482c-9612-40fa9b330226")
+		)
+		(fp_line
+			(start -0.635 -1.27)
+			(end 1.27 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "718c3721-2200-4015-84da-b55b6060ed66")
+		)
+		(fp_line
+			(start 1.27 -1.27)
+			(end 1.27 1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "bb16ed39-f295-49d9-ac55-44512a178a3b")
+		)
+		(fp_line
+			(start 1.27 1.27)
+			(end -1.27 1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "69b816b6-64eb-461c-81c9-e7f95861dd25")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(uuid "5bfdd756-b432-4039-bb3c-82d39ea4a093")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" thru_hole rect
+			(at 0 0)
+			(size 1.7 1.7)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/Left audio stage/AUDIO_DRIVER_IN_L")
+			(uuid "345929a9-6b9a-4d24-bcb7-e91a53af4204")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x01_P2.54mm_Vertical.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 		(layer "F.Cu")
 		(uuid "d57f2b20-2a39-4171-b23d-94025d9483c0")
@@ -101875,6 +103734,147 @@
 				(xyz 0 0 0)
 			)
 		)
+	)
+	(footprint "T3K_Dev_Controls:Toggle_E-Switch_100SP1T1B1M2REH"
+		(layer "F.Cu")
+		(uuid "dce35858-803b-4f62-9154-0cadc1dee31c")
+		(at 112 88.5 90)
+		(descr "E-Switch 100SP1T1B1M2REH gold SPDT maintained toggle, M2 straight through hole, shaft at pad 2. The bushing keyway faces pad 3. Toggling toward the keyway selects terminal pair 2–1.")
+		(tags "E-Switch 100 M2 SP1 toggle through hole Dev-v1")
+		(property "Reference" "SW2"
+			(at 0 -4.65 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "9cf64b39-0de0-439c-aa5a-1b561cba6c64")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "Maintained BYP.R"
+			(at 0 4.65 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d090c5fa-7f10-4104-94e9-b49a00bacb0c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" "https://configured-product-images.s3.amazonaws.com/Datasheets/100.pdf"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c1a3a0c4-8f0d-4c15-b592-e316d2b835eb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Break-before-make. Pin 1 BYPASS, pin 3 PROCESS."
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "30c35b95-f4d5-4e81-b69f-8c1c930b28f0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/b60db0b3-478a-562a-82c8-01fb4c6ab72a/0f3021c7-cc42-5184-9748-9c4fbb7cad18")
+		(sheetname "Right bypass command")
+		(sheetfile "t3k-euro-dev-v1-bypass-right.kicad_sch")
+		(attr through_hole)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -6.45 -3.53)
+			(end 6.45 3.53)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "deb2cc82-b599-4044-8c29-ada4772d6af8")
+		)
+		(fp_rect
+			(start -6.65 -3.75)
+			(end 6.65 3.75)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "1b03d81f-06ee-4e34-9e99-40f30a5df5ff")
+		)
+		(fp_line
+			(start 2.8 0)
+			(end 3.175 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "6186dd02-c85a-4ea7-8173-53cce74358ac")
+		)
+		(fp_rect
+			(start -6.35 -3.43)
+			(end 6.35 3.43)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "9e6c2df9-3262-457c-ba79-185c27a449f8")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 3.175 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "fdf9525b-7a9b-41dd-8c82-a4e991653c2a")
+		)
+		(pad "1" thru_hole rect
+			(at -4.7 0 90)
+			(size 2.7 2.7)
+			(drill 1.85)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/Right bypass command/TOGGLE_HIGH")
+			(uuid "9e4625b7-30e4-407b-babd-d9889fb34b13")
+		)
+		(pad "2" thru_hole circle
+			(at 0 0 90)
+			(size 2.7 2.7)
+			(drill 1.85)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/Right bypass command/TOGGLE_RAW")
+			(uuid "da3376c5-41b3-411e-a18b-3e9e58e281c3")
+		)
+		(pad "3" thru_hole circle
+			(at 4.7 0 90)
+			(size 2.7 2.7)
+			(drill 1.85)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/DGND")
+			(uuid "2444b9e0-90b0-445c-a8ee-42a9f0ccf606")
+		)
+		(embedded_fonts no)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 		(layer "F.Cu")
@@ -111258,108 +113258,6 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "TestPoint:TestPoint_Pad_D1.5mm"
-		(layer "F.Cu")
-		(uuid "f2e38b5b-0871-40d2-93c8-8ee3cce871b7")
-		(at 78.4 49.357142)
-		(descr "SMD pad as test Point, diameter 1.5mm")
-		(tags "test point SMD pad")
-		(property "Reference" "TP481"
-			(at 0 -1.648 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "d5f6375a-9dce-4914-822a-49da32c1bfac")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "AUDIO_+12V"
-			(at 0 1.75 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "7457cae5-48d2-42bd-8702-30f4c3e8f5b2")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "e69200f8-05ea-4088-8838-8784787f11d5")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "e8453b0e-c840-4adf-9b23-e187e6318604")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/5b1fc33d-c7c2-5590-8cbd-32dd148113be/183ad5bb-c17b-5a97-ba8d-83f4f8717ed8")
-		(sheetname "Bench power and service")
-		(sheetfile "t3k-euro-dev-v1-power.kicad_sch")
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 0 0.95)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.SilkS")
-			(uuid "ccc4c64c-3fad-4119-a50b-7b896cd53230")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1.25 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "07f64fab-aef5-4a12-9084-f18ea83a9f58")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 -1.65 0)
-			(layer "F.Fab")
-			(uuid "a6ba8776-5f06-48d5-9ef0-77abdd73ec7a")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 1.5 1.5)
-			(layers "F.Cu" "F.Mask")
-			(net "/AUDIO_+12V")
-			(uuid "36bf1914-b3ad-42be-bf60-68efce14e5cd")
-		)
-		(embedded_fonts no)
-	)
 	(footprint "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical"
 		(layer "F.Cu")
 		(uuid "f3529b11-d7fc-4a63-880e-efdfafe1ca98")
@@ -111796,17 +113694,17 @@
 			)
 		)
 	)
-	(footprint "TestPoint:TestPoint_Pad_D1.5mm"
+	(footprint "Package_SO:Texas_S-PDSO-G8_3x3mm_P0.65mm"
 		(layer "F.Cu")
-		(uuid "f3d4089a-1aca-45b0-a444-f5734ee28c69")
-		(at 78.4 36.071428)
-		(descr "SMD pad as test Point, diameter 1.5mm")
-		(tags "test point SMD pad")
-		(property "Reference" "TP80"
-			(at 0 -1.648 0)
+		(uuid "f49ac60f-226f-46b7-bf8a-45fce16a82c2")
+		(at 202 30)
+		(descr "plastic small outline, https://www.ti.com/lit/ml/mpds028d/mpds028d.pdf, https://www.ti.com/lit/ds/symlink/dac8552.pdf#page=23")
+		(tags "DGK VSSOP SO")
+		(property "Reference" "U1221"
+			(at 0 -2.45 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "de2eda69-54c0-4869-9c58-262573a85fb7")
+			(uuid "58e2b68e-7d65-4d55-a807-d9555575ae5a")
 			(effects
 				(font
 					(size 1 1)
@@ -111814,11 +113712,11 @@
 				)
 			)
 		)
-		(property "Value" "CTRL_5V"
-			(at 0 1.75 0)
+		(property "Value" "TCA9800DGKR"
+			(at 0 2.45 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "5bdad3fc-4ce5-4e62-a091-aa934f3acf7a")
+			(uuid "86e62d69-95d9-4b11-9dc4-26a597359b0b")
 			(effects
 				(font
 					(size 1 1)
@@ -111826,12 +113724,12 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tca9800.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "bcc8204b-171b-418b-9784-7183f0dbc845")
+			(uuid "7ced61cd-cb16-4df7-942c-fc24d8a797bd")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -111839,12 +113737,12 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Bench I2C buffer candidate, VSSOP. B side uses integrated current-source pull-ups. No through-hole equivalent established."
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "62e3561b-f0f1-4052-98b4-48112bd4ed53")
+			(uuid "60e1f574-e07d-4eed-a828-7356ec996cb5")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -111852,51 +113750,241 @@
 				)
 			)
 		)
-		(path "/5b1fc33d-c7c2-5590-8cbd-32dd148113be/e8c907ad-5bb2-56cf-929c-9a275ca6f853")
-		(sheetname "Bench power and service")
-		(sheetfile "t3k-euro-dev-v1-power.kicad_sch")
+		(path "/47f239ea-dfbf-5fa7-839a-e49d40290375/1123ba06-e7c1-588c-8f12-adafea1e5cb7")
+		(sheetname "Display and FX")
+		(sheetfile "t3k-euro-dev-v1-indicators.kicad_sch")
+		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 0 0.95)
+		(fp_line
+			(start 0 -1.61)
+			(end -1.5 -1.61)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
-			(fill no)
 			(layer "F.SilkS")
-			(uuid "b932e9a0-d1d9-4e48-b5c2-ceef257d6fec")
+			(uuid "a8867a4e-8403-488d-ab9c-9d691f55482e")
 		)
-		(fp_circle
-			(center 0 0)
-			(end 1.25 0)
+		(fp_line
+			(start 0 -1.61)
+			(end 1.5 -1.61)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "1b293bc7-7a0e-4148-b3ef-36cd95026d2a")
+		)
+		(fp_line
+			(start 0 1.61)
+			(end -1.5 1.61)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "c94c9dd8-1ac2-4662-9fc7-08cade3767e9")
+		)
+		(fp_line
+			(start 0 1.61)
+			(end 1.5 1.61)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "6c334d7e-f8fc-4236-86c4-d7a710a3bdad")
+		)
+		(fp_poly
+			(pts
+				(xy -2.2 -1.46) (xy -2.44 -1.79) (xy -1.96 -1.79) (xy -2.2 -1.46)
+			)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill yes)
+			(layer "F.SilkS")
+			(uuid "31b0fd9b-2351-49e4-8f0d-e8e61434d1f2")
+		)
+		(fp_line
+			(start -3.18 -1.75)
+			(end -3.18 1.75)
 			(stroke
 				(width 0.05)
 				(type solid)
 			)
-			(fill no)
 			(layer "F.CrtYd")
-			(uuid "136ff4ba-e171-4c22-ab6b-aba38e457b3d")
+			(uuid "fb215d60-82f2-4c3d-8983-64f7e7177751")
+		)
+		(fp_line
+			(start -3.18 1.75)
+			(end 3.18 1.75)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "a333afba-eabb-42da-b237-cef133ab0448")
+		)
+		(fp_line
+			(start 3.18 -1.75)
+			(end -3.18 -1.75)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "d1b8f544-5264-4db4-9dbb-a68ea940cf79")
+		)
+		(fp_line
+			(start 3.18 1.75)
+			(end 3.18 -1.75)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "820d3e04-9c88-403d-9df0-34841b9fd657")
+		)
+		(fp_line
+			(start -1.5 -0.75)
+			(end -0.75 -1.5)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "d5cf001c-098a-4079-b5c6-7d5533f017a7")
+		)
+		(fp_line
+			(start -1.5 1.5)
+			(end -1.5 -0.75)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "5a1de71d-478d-4284-87f5-174dc1bf334c")
+		)
+		(fp_line
+			(start -0.75 -1.5)
+			(end 1.5 -1.5)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "6ca70c45-0278-4663-bac4-64b7af264e7e")
+		)
+		(fp_line
+			(start 1.5 -1.5)
+			(end 1.5 1.5)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "6e115993-b701-4303-9389-65dbfda82d6d")
+		)
+		(fp_line
+			(start 1.5 1.5)
+			(end -1.5 1.5)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "b50db6a5-3302-445c-848f-5abf350b56b3")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 -1.65 0)
+			(at 0 0 0)
 			(layer "F.Fab")
-			(uuid "31c5369b-eb3d-4de1-b54c-ddd182261a3d")
+			(uuid "ce9fc7e9-2775-44c7-8bbb-1be39e52116a")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.75 0.75)
+					(thickness 0.11)
 				)
 			)
 		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 1.5 1.5)
-			(layers "F.Cu" "F.Mask")
-			(net "/CTRL_5V")
-			(uuid "4919bae2-c28e-4a6e-9902-ec1f92d05d00")
+		(pad "1" smd roundrect
+			(at -2.2 -0.975)
+			(size 1.45 0.45)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "/Display and FX/DISPLAY_3V3")
+			(uuid "6b644c90-529c-46c9-bb75-42154941e899")
+		)
+		(pad "2" smd roundrect
+			(at -2.2 -0.325)
+			(size 1.45 0.45)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "/Display and FX/DISP_SCL")
+			(uuid "ac13d942-1d60-4916-adb0-a50af9343f1c")
+		)
+		(pad "3" smd roundrect
+			(at -2.2 0.325)
+			(size 1.45 0.45)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "/Display and FX/DISP_SDA")
+			(uuid "b2285869-1c61-4554-8e79-aacd4bc0fc77")
+		)
+		(pad "4" smd roundrect
+			(at -2.2 0.975)
+			(size 1.45 0.45)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "/DGND")
+			(uuid "e1778df5-cff3-435e-b75d-111131c88fb7")
+		)
+		(pad "5" smd roundrect
+			(at 2.2 0.975)
+			(size 1.45 0.45)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "/Display and FX/DISPLAY_3V3")
+			(uuid "9ab639c2-6f6a-4166-8d68-7606a6da4ff8")
+		)
+		(pad "6" smd roundrect
+			(at 2.2 0.325)
+			(size 1.45 0.45)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "Net-(JP1222-A)")
+			(uuid "cd14b457-38bc-4e45-9140-d20feb877a66")
+		)
+		(pad "7" smd roundrect
+			(at 2.2 -0.325)
+			(size 1.45 0.45)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "Net-(JP1221-A)")
+			(uuid "ae714037-9a4d-4a27-b6a8-7ad505fceb9b")
+		)
+		(pad "8" smd roundrect
+			(at 2.2 -0.975)
+			(size 1.45 0.45)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "/SEED_3V3D")
+			(uuid "d4129f0c-2717-40cb-9bda-63761a333f95")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/Texas_S-PDSO-G8_3x3mm_P0.65mm.step"
+			(hide yes)
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 		(layer "F.Cu")
@@ -116232,6 +118320,229 @@
 			)
 		)
 	)
+	(footprint "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical"
+		(layer "F.Cu")
+		(uuid "ff17636b-0852-4f5b-8f33-2c06573baf01")
+		(at 78.4 42.714285)
+		(descr "Through hole straight pin header, 1x01, 2.54mm pitch, single row")
+		(tags "Through hole pin header THT 1x01 2.54mm single row")
+		(property "Reference" "TP81"
+			(at 0 -2.38 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "dc798376-9017-4b44-aa27-b8b39361c8be")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "DGND"
+			(at 0 2.38 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2135dc71-d5c8-476b-8ce7-1ca88115b72a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5d7f93f5-cffb-4ea2-a06c-09576ab9de16")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bd9dad69-0647-4a7e-8569-ef93d0782bb0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "connector/pin_header_socket"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "c05e4cb7-e330-43d5-bca6-25082f82d671")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/5b1fc33d-c7c2-5590-8cbd-32dd148113be/6355e1a2-f314-5b57-ac54-7c3d632ea6f9")
+		(sheetname "Bench power and service")
+		(sheetfile "t3k-euro-dev-v1-power.kicad_sch")
+		(attr through_hole)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1.38 -1.38)
+			(end 0 -1.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "fcddc0fe-0464-40a3-a8f4-1dac520ac7a4")
+		)
+		(fp_line
+			(start -1.38 0)
+			(end -1.38 -1.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "ad6f5521-25d5-4a1c-bb97-a61f8c368f98")
+		)
+		(fp_line
+			(start -1.38 1.27)
+			(end -1.38 1.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "45b241d2-93f4-4172-aae8-9b6022e428ed")
+		)
+		(fp_line
+			(start -1.38 1.27)
+			(end 1.38 1.27)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "b81628a6-380f-4ad6-85e7-dd3c13ea66f3")
+		)
+		(fp_line
+			(start -1.38 1.38)
+			(end 1.38 1.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "298ec844-b939-42c1-9f71-d11d8dc06dc6")
+		)
+		(fp_line
+			(start 1.38 1.27)
+			(end 1.38 1.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "46561811-8034-473a-bad5-1f56c3e9e868")
+		)
+		(fp_rect
+			(start -1.77 -1.77)
+			(end 1.77 1.77)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "81abd306-5745-48ca-9f68-c3e52452fd74")
+		)
+		(fp_line
+			(start -1.27 -0.635)
+			(end -0.635 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "00069c29-dd53-489a-9ea8-fe7f5ea8e585")
+		)
+		(fp_line
+			(start -1.27 1.27)
+			(end -1.27 -0.635)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "44709793-35e0-4b39-8e96-b43affba7358")
+		)
+		(fp_line
+			(start -0.635 -1.27)
+			(end 1.27 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "04f370e3-cef6-4fbd-ab41-4863dd1d3669")
+		)
+		(fp_line
+			(start 1.27 -1.27)
+			(end 1.27 1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "5b96d776-3ce0-4954-b975-81c823485a1b")
+		)
+		(fp_line
+			(start 1.27 1.27)
+			(end -1.27 1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "7b43b904-6494-4345-95da-3733a6e9b2d4")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(uuid "9036464e-d6c1-4c18-96fa-63633ce3305c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" thru_hole rect
+			(at 0 0)
+			(size 1.7 1.7)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/DGND")
+			(uuid "fccafa2f-5b50-415c-85bf-c9306e032973")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x01_P2.54mm_Vertical.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "T3K_Dev_Tuning:R_Axial_P7.62mm_or_1206"
 		(layer "F.Cu")
 		(uuid "ff60b59c-7c37-4297-9306-eb02c5145a81")
@@ -117158,6 +119469,17 @@
 				(thickness 0.15)
 			)
 			(justify left top)
+		)
+	)
+	(gr_text "RX EXP"
+		(at 125.9 82 0)
+		(layer "Dwgs.User")
+		(uuid "291fe33f-3fee-41e4-b18d-9f7e4dcccbe1")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
 		)
 	)
 	(segment

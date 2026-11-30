@@ -17,6 +17,9 @@ and JP1710 start open. Fit JP1701 at 1–2 for isolated TRS MIDI Type A or 2–3
 for the local Select Bus conditioner. JP1710 enables the receiver's digital
 3.3 V feed from R6. D14/H15 sees the selected conditioned input through R4.
 Keep J4 unpopulated when using the onboard option so only one source drives RX.
+Standalone J4 uses a through-hole JST PH `B3B-PH-K-S` with a `PHR-3` mate.
+Its pin order is DGND, conditioned 3.3 V RX, then expansion 3.3 V.
+The earlier mated fixture uses the processor's JST SH.
 
 J1751 is the receive-only raw Select Bus breakout input with DGND on pin 1
 and INT.CV on pin 2. J1752 takes a separate current-limited 5 V at pin 2 and

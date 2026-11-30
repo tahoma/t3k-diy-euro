@@ -155,3 +155,20 @@ for [#20](https://github.com/tahoma/t3k-diy-euro/issues/20).
 | KEMET `C322C225K5R5TA`       | [Datasheet](https://search.kemet.com/component-documentation/download/specsheet/C322C225K5R5TA)                                           | Leaded LDO output capacitor candidate.                           |
 | JST PH `B4B-PH-K-S`          | [Series drawing](https://www.jst-mfg.com/product/pdf/eng/ePH.pdf)                                                                         | Through-hole bench display port.                                 |
 | Adafruit `4440` and `4424`   | [OLED module](https://www.adafruit.com/product/4440) · [Cable](https://www.adafruit.com/product/4424)                                     | Stock display and cable for bench transport tests.               |
+
+## Dev v1 bypass and serial control fit trial
+
+| Part                       | Primary document                                                                        | Dev v1 trial use                                                             |
+| -------------------------- | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| E-Switch `100SP1T1B1M2REH` | [Series drawing](https://configured-product-images.s3.amazonaws.com/Datasheets/100.pdf) | Maintained PCB-mounted bypass toggle, SW1 and SW2.                           |
+| Same Sky `SJ3-350103A`     | [Mechanical drawing](https://www.sameskydevices.com/product/resource/sj3-350103a.pdf)   | Optional PCB-mounted Type A TRS MIDI input, J1701.                           |
+| JST `B3B-PH-K-S` + `PHR-3` | [Series drawing](https://www.jst-mfg.com/product/pdf/eng/ePH.pdf)                       | Optional keyed through-hole conditioned RX connector and mating housing, J4. |
+
+## Dev v1 larger-pitch alternatives
+
+| Part                           | Primary document                                                            | Dev v1 alternative                                                                                     |
+| ------------------------------ | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| TI `OPA2392DGKR` / `OPA2392DR` | [Datasheet](https://www.ti.com/lit/ds/symlink/opa2392.pdf)                  | Pin-compatible SEL.CV fallback in DGK or wider SOIC. Requalify supply current, settling and stability. |
+| Microchip `MCP6022-I/P`        | [Datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/20001685E.pdf) | Through-hole SEL.CV amplifier alternative. Requalify leakage, settling, noise and backfeed.            |
+| TI `TCA9517DR`                 | [Datasheet](https://www.ti.com/lit/ds/symlink/tca9517.pdf)                  | Larger-pitch I²C alternative requires pull-up and rail-order changes. Keep TCA9800 in the trial.       |
+| TI `ISO1640BDR`                | [Datasheet](https://www.ti.com/lit/ds/symlink/iso1640.pdf)                  | Larger-pitch I²C alternative requires a different pinout, pull-ups and bus loading review.             |

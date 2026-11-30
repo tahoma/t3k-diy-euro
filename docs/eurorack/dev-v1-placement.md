@@ -29,15 +29,8 @@ USB handling, tall components, soldering access and clips need a physical fit
 check. The trial geometry does not establish a fabricated outline or a final
 layer count.
 
-## Before routing
+## Layout checks
 
-- Confirm the two bypass toggle footprints and the optional TRS MIDI jack.
-  Decide whether the DNP J4 connector needs its existing footprint or a
-  through-hole live-bench alternative. Park the DNP devices outside the
-  basic signal-routing assumption until the configuration is reviewed.
-- Resolve the two VSSOP footprint sites which have 0.15 mm land spacing
-  against the 0.20 mm board clearance rule. Keep the provisional U1103 and
-  U1221 off the placement until the package or fabrication rule is decided.
 - Keep the J5 supply entry, regulator loop and rail decoupling close.
   Preserve the single AGND/DGND bond, clean codec returns and quiet H21
   reference. Leave room for guarded SEL.CV routing and for the return paths
@@ -51,7 +44,7 @@ layer count.
   assembled board. Final BOM, DRC, polarity and netlist review belong to #108.
   Record powered rail, backfeed and signal results in #109.
 
-## Placement verification
+## Initial placement verification
 
 KiCad physical DRC reported zero findings. Schematic parity reports six
 missing footprints only, for J4, J1701, SW1, SW2, U1103 and U1221. The XML
@@ -104,3 +97,30 @@ The jack sleeves, analog return and codec-side signal paths remain open.
 Group the left input amplifier and its feedback parts and the output driver
 and its feedback parts before routing those nodes. Check guard and reference
 current paths with the return layout.
+
+## Full footprint trial
+
+The [control fit trial](dev-v1-control-footprints.md#remaining-bench-controls-and-connectors)
+adds the two through-hole toggles, optional TRS MIDI jack and through-hole
+J4. J4 and J1701 remain DNP. The trial adds both original active parts with
+KiCad's TI DGK footprint `Package_SO:Texas_S-PDSO-G8_3x3mm_P0.65mm`. Its
+0.45 mm lands at 0.65 mm pitch meet the 0.20 mm copper rule without a
+clearance exception. This footprint still calls for fine-pitch soldering.
+Check the chosen fab's copper and solder-mask limits and the bench soldering
+method. Confirm availability and review any alternative before changing
+the amplifier or translator.
+[TI OPA2391 datasheet and DGK drawing](https://www.ti.com/lit/ds/symlink/opa391.pdf) ·
+[TI TCA9800 datasheet and DGK drawing](https://www.ti.com/lit/ds/symlink/tca9800.pdf)
+
+TP80, TP81, TP201–TP203, TP481 and TP482 use 2.54 mm through-hole header
+posts in place of the seven inherited flat test pads. This gives the draft
+54 posts for hook probes. Check probe access and exposed conductive hardware
+with modules, cables and adjacent shunts installed.
+
+All 508 electrical footprints and four mounting holes now have trial
+positions. Regroup the SEL.CV summing-node parts and confirm cleaning and
+leakage controls before routing that high-impedance path. The physical and
+schematic-parity reports are clear. The 73 existing segments are unchanged.
+Including the six newly placed footprints, the board connectivity API counts
+1,133 open pairs. Copper routing and mechanical qualification remain in
+progress.
