@@ -1,0 +1,59 @@
+# Standalone Dev v1 placement draft
+
+Open the [standalone KiCad project](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_pro)
+or the [native placement](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_pcb).
+The current bench envelope is **220 × 155 mm**. The board has four M3 clearance
+holes, an approach at the top edge for the Seed's onboard USB cable, and
+six control columns that keep each CV jack with its pot and probes.
+[Annotated floorplan](figures/dev-v1-pcb-floorplan.png) ·
+[Editable diagram](figures/dev-v1-pcb-floorplan.svg) ·
+[KiCad 3D study](figures/dev-v1-pcb-iso.png)
+
+In the first size comparison, all 500 eligible electrical footprints fit
+at 220 × 155 mm. The 200 × 140 mm and 210 × 150 mm trials left 127 and 38
+of those candidates unplaced. This screen held packing style and access
+reservations constant, before mapping the new jack and encoder footprints.
+Recheck the envelope after parts and routing are settled. The area-only
+[pricing model](v1-design-bom.md#standalone-dev-v1-pcb-allowance) compares the
+three sizes on the same basis.
+
+After assigning the 14 control footprints and sharing the ordinary CV fault
+switches, the draft contains 502 of 508 electrical footprints and all four M3
+holes. Sharing the fault switches recovered 320 mm² of courtyard area with
+the surviving components kept in place.
+
+The initial placement keeps power and VIN service near the supply entry,
+leaves probe-post access around the signal groups, and keeps the optional
+raw Select Bus input and standalone 5 V feed away from the Seed receiver.
+USB handling, tall components, soldering access and clips need a physical fit
+check. The trial geometry does not establish a fabricated outline or a final
+layer count.
+
+## Before routing
+
+- Confirm the two bypass toggle footprints and the optional TRS MIDI jack.
+  Decide whether the DNP J4 connector needs its existing footprint or a
+  through-hole live-bench alternative. Park the DNP devices outside the
+  basic signal-routing assumption until the configuration is reviewed.
+- Resolve the two VSSOP footprint sites which have 0.15 mm land spacing
+  against the 0.20 mm board clearance rule. Keep the provisional U1103 and
+  U1221 off the placement until the package or fabrication rule is decided.
+- Keep the J5 supply entry, regulator loop and rail decoupling close.
+  Preserve the single AGND/DGND bond, clean codec returns and quiet H21
+  reference. Leave room for guarded SEL.CV routing and for the return paths
+  of the optional display and serial receiver.
+- Reserve access for ADC-source shunts and a temporary bounded test harness.
+  Verify USB cable reach, insert/remove stroke and hand clearance with the
+  received Seed and real controls. Route and verify in stages, beginning
+  with supply and left audio. Check stock pedal compatibility before enabling
+  optional sections.
+- Use the [first-power and stock smoke plan](dev-v1-bringup.md) for the
+  assembled board. Final BOM, DRC, polarity and netlist review belong to #108.
+  Record powered rail, backfeed and signal results in #109.
+
+## Placement verification
+
+KiCad physical DRC reported zero findings. Schematic parity reports six
+missing footprints only, for J4, J1701, SW1, SW2, U1103 and U1221. The XML
+comparison verified all 1,333 logical pad assignments on the placed parts.
+The draft has 499 unrouted connections. It is a placement review source.

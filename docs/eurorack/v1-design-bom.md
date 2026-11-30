@@ -30,10 +30,39 @@ optional filter passives in the next estimate.
 Reconcile part counts, board routing and placement with the
 [current interface](dev-v1-board-interface.md) before using these figures for procurement.
 
-The mated Dev figures are retained as estimates for the bench reference from which
-Dev v2 will be developed. Price the single-board Dev v1 separately once #108 has a
-reviewable netlist, fitted/DNP parts list and bare PCB dimensions. Its estimate will
-use one bare bench PCB, onboard Seed3 USB-C and no J1/J2 mating hardware.
+The mated Dev figures remain estimates for the Dev v2 starting point.
+The standalone Dev v1 draft uses one PCB, direct Seed3 USB-C and no J1/J2
+mating hardware.
+
+### Standalone Dev v1 PCB allowance
+
+The current placement trial is 220 × 155 mm. Until the stack and manufacturing
+files settle, model the bare-board lot by scaling the earlier two-layer
+100 × 130 mm mated Dev allowance by area. This isolates the cost of the
+outline decision. Use an actual fabricator quote once layer count, drill
+slots and tolerances are fixed.
+
+| Trial outline | Amount basis |      1 |      5 |      25 |     100 |     300 |       500 |     1,000 |
+| ------------- | ------------ | -----: | -----: | ------: | ------: | ------: | --------: | --------: |
+| 200 × 140 mm  | Bare PCB lot | $43.08 | $43.08 |  $96.92 | $236.92 | $570.77 |   $904.62 | $1,739.23 |
+| 210 × 150 mm  | Bare PCB lot | $48.46 | $48.46 | $109.04 | $266.54 | $642.12 | $1,017.69 | $1,956.63 |
+| 220 × 155 mm  | Bare PCB lot | $52.46 | $52.46 | $118.04 | $288.54 | $695.12 | $1,101.69 | $2,118.13 |
+
+Keep the whole minimum PCB lot in the one-build cash estimate. Populate
+power, left audio and the stock bench controls first. Price optional
+experiments from their recorded fitting plan, including any remaining
+precision parts and connector choices.
+
+### Ordinary CV fault-switch cost
+
+The first protection capture uses six ADG5412F packages. At the listed cut-tape
+price it adds $90.12 in these ICs for one fully populated board. The current
+draft shares one package per unipolar/bipolar pair and brings that to $45.06. Starting with one
+pair costs $30.04 with separate packages or $15.02 with a shared package.
+These figures cover the protection switches, with other components and
+fabrication priced separately. Compare package sharing for cost and hand
+assembly against common-package fault behavior in #109.
+[ADG5412FBRUZ-RL7 cut-tape listing](https://www.digikey.com/en/products/detail/analog-devices-inc/ADG5412FBRUZ-RL7/14562103)
 
 ## Hardware budget per build before PROG
 
@@ -301,7 +330,10 @@ either one or five builds, before freight, mount and interconnect hardware.
 The baseline now uses the I/O PCB for the display. Any separate carrier would
 need owner review of the full cost and assembly steps before it is budgeted.
 
-## Optional Dev v1 experiments
+## Earlier mated fixture experiments
+
+The rows below are historical accessory options for the mated reference.
+Standalone Dev v1 integrates the optional circuits and uses its one bench PCB.
 
 Each row includes one small PCB allocated from its own minimum order, the
 named electronics and typical cable or bench lead materials. Testing raw Select
