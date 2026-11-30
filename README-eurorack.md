@@ -45,10 +45,10 @@ The main interface goals are:
   [analog front-end ID contract](docs/eurorack/frontend-identification.md). Standalone Dev v1
   provides both audio paths and all 16 ID settings for bench tests of the assigned profiles.
 
-Standalone Dev v1 and the product board designs advance in parallel. The first Dev v1 milestone
-is stock four-slot pedal audio and USB operation through the Seed's onboard USB-C port. The
-J1/J2 mating coupon and the later processor-mated Dev v2 fixture have separate
-[roadmap entries](docs/eurorack/roadmap.md#development-fixtures).
+Design work advances in parallel. Build standalone Dev v1 first and check stock four-slot pedal
+audio and the Seed's onboard USB-C. Follow it with Dev v2 and Processor v1, then Mono v1 and
+Stereo v1. Keep the passive J1/J2 mating coupon as a separate check.
+[Fabrication waves](docs/eurorack/fabrication-waves.md) · [Early 3D views](docs/eurorack/board-mockups.md)
 
 The active panel art uses light lettering on a black field, the pedal's solid T3K letter faces,
 and Arial Narrow labels. See the [artwork reference](docs/eurorack/front-panel-sketch.md#pedal-artwork-reference).
@@ -135,7 +135,7 @@ See the [MIDI evaluation](docs/eurorack/midi-evaluation.md) and
 | [Architecture](docs/eurorack/architecture.md)                             | Inherited behavior, subsystem boundaries and feasibility gates.                                                        |
 | [Interfaces](docs/eurorack/interfaces.md)                                 | Electrical/control contracts and frozen v1 resource allocation.                                                        |
 | [Inter-board interface draft](docs/eurorack/dev-v1-board-interface.md)    | Shared processor, I/O board responsibilities, pinout and trial connector spacing.                                      |
-| [KiCad projects](hardware/eurorack/README.md)                             | Standalone Dev v1, shared Processing, Mono v1, Stereo v1 and the mated Dev v2 starting draft.                          |
+| [KiCad projects](hardware/eurorack/README.md)                             | Standalone Dev v1, processor-mated Dev v2, shared Processor, Mono v1 and Stereo v1.                                    |
 | [V1 design BOM and cost model](docs/eurorack/v1-design-bom.md)            | Component allowances and PCB fabrication budgets from one to 1,000 units.                                              |
 | [Decisions](docs/eurorack/decisions/README.md)                            | Accepted choices, proposals, evidence and consequences.                                                                |
 | [Roadmap](docs/eurorack/roadmap.md)                                       | Issue scopes, status snapshots and dependencies; coordinated in [#1](https://github.com/tahoma/t3k-diy-euro/issues/1). |

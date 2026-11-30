@@ -1,11 +1,11 @@
 # Shared processing board and mated I/O interface
 
-One Seed3 processing PCB will mate directly to Mono v1, Stereo v1 and the future Dev v2 fixture.
+One Seed3 processing PCB will mate directly to Mono v1, Stereo v1 and Dev v2.
 Use the same through-hole J1/J2 mating parts, relative connector centers, orientation, board spacing
 and pin mapping on those three I/O boards. Dev v2 can extend past the module footprint to expose
 bench controls, section shunts and probe posts. Mate or exchange boards with all power removed,
-including USB. The original `hardware/eurorack/dev-v1-io/` project and figures under its name are
-the starting point for Dev v2.
+including USB. The [Dev v2 project](../../hardware/eurorack/dev-v2/t3k-euro-dev-v2.kicad_pro)
+starts from the original mated draft in `hardware/eurorack/dev-v1-io/`.
 
 [Single-board Dev v1](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_pro) carries equivalent
 circuits and Seed3 interfaces on local nets with bench isolation. This page specifies the detachable
@@ -22,7 +22,9 @@ The current KiCad symbols capture the logical contacts. Exact connectors, physic
 mapping, board envelopes and stack height remain to be selected and verified in #20/#34/#35.
 [#110](https://github.com/tahoma/t3k-diy-euro/issues/110) designs the passive connector coupon and
 [#111](https://github.com/tahoma/t3k-diy-euro/issues/111) measures its mating, clearance and continuity.
-[#112](https://github.com/tahoma/t3k-diy-euro/issues/112) develops the powered, processor-mated Dev v2.
+[#112](https://github.com/tahoma/t3k-diy-euro/issues/112) develops the processor-mated
+[Dev v2 fixture](dev-v2-mated-fixture.md). [#128](https://github.com/tahoma/t3k-diy-euro/issues/128)
+measures the first populated pair.
 
 ## Board ownership
 

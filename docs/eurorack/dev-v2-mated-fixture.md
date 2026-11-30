@@ -1,0 +1,64 @@
+# Processor-mated Dev v2 bench fixture
+
+Open the [Dev v2 KiCad project](../../hardware/eurorack/dev-v2/t3k-euro-dev-v2.kicad_pro).
+It has its own schematic and PCB, seeded from the earlier mated Dev I/O
+draft. The 180 × 145 mm placement keeps bench controls and probe access
+outside the 28 × 113 mm Processor projection. The four outer holes are
+for holding the bench fixture. Product standoff locations and connector
+height still need the fit and mating review.
+[3D placement](figures/dev-v2-placement-isometric.png) ·
+[Design #112](https://github.com/tahoma/t3k-diy-euro/issues/112) ·
+[Physical build #128](https://github.com/tahoma/t3k-diy-euro/issues/128)
+
+| Area                    | Current capture                                                                |
+| ----------------------- | ------------------------------------------------------------------------------ |
+| Processor interface     | J1 and J2 trial lands on the back-face mating side.                            |
+| Power and returns       | TP1/TP2 protected ±12 V, TP3 CTRL_5V, TP4 DGND and TP5 AGND.                   |
+| Audio                   | Left rack-level paths, local right codec stage and four jack links.            |
+| Right codec isolation   | JP12 connects the local input stage to J2.3. JP13 connects J2.7 to the driver. |
+| Bypass                  | Both gate/toggle circuits, independent bench supply shunts and test posts.     |
+| SEL and panel ID        | Three encoder links and a 16-position single-shunt resistor selector.          |
+
+## Check the opposing mating faces
+
+The two trial mating footprints use 1.27 mm pitch within a row, 2.54 mm
+between rows and 0.80 mm drills. They use the same projected centers as
+the current Processor copper. In that PCB's coordinate frame J1 is
+(110.15, 39.64) mm at 0° and J2 is (114.75, 121.50) mm at 180°.
+The trial socket footprint reverses its local rows so that placing it on
+Dev v2 B.Cu puts each numbered pad directly over its matching Processor
+F.Cu pad. A standard back-side flip of the Processor pattern would pair
+adjacent odd and even contacts, including rack rails with ground.
+
+Run the [mating checker](../../tools/check_dev_v2_mating.py) using KiCad's
+`pcbnew` Python environment whenever either footprint or its placement changes.
+It compares the 50 same-number pad centers, mating sides, paired net names
+and the J1 power assignments. The draft has 26 connected contacts and 24
+contacts open on both boards. Check the real connector pin-1 marks,
+standoffs and seating height with the coupon before selecting a pair.
+[Coupon design #110](https://github.com/tahoma/t3k-diy-euro/issues/110) ·
+[Physical checks #111](https://github.com/tahoma/t3k-diy-euro/issues/111)
+
+## Staged scope
+
+The initial ten-sheet draft places all 124 electrical footprints and
+four mounting holes. KiCad 10.0.8 reports zero configured ERC, physical
+DRC and schematic parity findings. The board has zero routed segments
+and 250 unrouted pairs. The 3D preview shows the bodies available in the
+KiCad libraries. Custom bench controls and connector trials appear as
+landing patterns.
+
+Keep the codec-side shunts open on first power. Probe each return separately
+and preserve the Processor's AGND/DGND bond. With all sources removed, check
+every rail and return contact through the mated pair before fitting the Seed.
+Use the Processor rack inlet. The two local bypass supply selectors can be
+opened or configured to use the qualified bench supply, following the
+[inter-board power and shunt notes](dev-v1-board-interface.md).
+
+Ordinary pot/CV, SEL.CV and its presence detector, FX, display and reserved
+presence/expansion wiring remain open on the two mated schematics. Resolve
+where the CV conditioning lives before assigning drive and reference nets
+to those contacts. J1/J2 carry no Seed 3.3 V reference rail in this draft.
+Record supply and power-off behavior before reusing any standalone circuit
+that needs one. Evaluate remaining layout and circuit choices against the
+[fabrication waves](fabrication-waves.md).

@@ -1,0 +1,517 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "120ccef1-961b-55f9-a896-a8957877e354")
+	(paper "USLetter")
+	(title_block (title "Dev v2 I/O - Right bypass output"))
+	(lib_symbols
+		(symbol "Device:R"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "R"
+				(at 0 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at -1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "R res resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_0_1"
+				(rectangle
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Transistor_FET:2N7000"
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "Q"
+				(at 5.08 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "2N7000"
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_THT:TO-92_Inline"
+				(at 5.08 -1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+					(justify left)
+				)
+			)
+			(property "Datasheet" "https://www.vishay.com/docs/70226/70226.pdf"
+				(at 5.08 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Description" "0.2A Id, 200V Vds, N-Channel MOSFET, 2.6V Logic Level, TO-92"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "N-Channel MOSFET Logic-Level"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "TO?92*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "2N7000_0_1"
+				(polyline
+					(pts
+						(xy 0.254 1.905) (xy 0.254 -1.905)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.254 0) (xy -2.54 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 2.286) (xy 0.762 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 0.508) (xy 0.762 -0.508)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 -1.27) (xy 0.762 -2.286)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 -1.778) (xy 3.302 -1.778) (xy 3.302 1.778) (xy 0.762 1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.016 0) (xy 2.032 0.381) (xy 2.032 -0.381) (xy 1.016 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(circle
+					(center 1.651 0)
+					(radius 2.794)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 2.54) (xy 2.54 1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.54 1.778)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(circle
+					(center 2.54 -1.778)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 -2.54) (xy 2.54 0) (xy 0.762 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.794 0.508) (xy 2.921 0.381) (xy 3.683 0.381) (xy 3.81 0.254)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.302 0.381) (xy 2.921 -0.254) (xy 3.683 -0.254) (xy 3.302 0.381)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "2N7000_1_1"
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(name "S"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "G"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 5.08 270)
+					(length 2.54)
+					(name "D"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(text "J1.15 carries the open-drain command. The shared processor provides the pull-up." (at 20.32 25.4 0) (effects (font (size 1.13 1.13)) (justify left top)) (uuid "b09e33c8-26ee-54e0-870e-2dd34f3f8bd0"))
+	(text "Seed3 open-drain bypass output" (at 52.07 45.72 0) (effects (font (size 1.75 1.75) (bold yes)) (justify left top)) (uuid "cd77a384-1ef7-534f-810c-25db58e5eb29"))
+	(symbol (lib_id "Transistor_FET:2N7000") (at 105.41 81.28 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "4d965731-3204-5cc6-9e42-4048323f8a85")
+		(property "Reference" "Q702" (at 113.03 80.01 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "2N7000" (at 114.94 82.55 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Package_TO_SOT_THT:TO-92_Inline" (at 105.41 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 105.41 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 105.41 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "7deb54c5-65f3-5c53-aff9-1ef80cf291f1"))
+		(pin "2" (uuid "e8c02345-b246-5608-8548-76c5df9e6856"))
+		(pin "3" (uuid "1d157bbf-75db-5a67-b686-98f8db4d745b"))
+		(instances (project "t3k-euro-dev-v2" (path "/13042eb3-eb45-587c-b320-c80b4bfafb77/c9894091-4178-5afc-a740-eceebd0426b6/120ccef1-961b-55f9-a896-a8957877e354" (reference "Q702") (unit 1))))
+	)
+	(symbol (lib_id "Device:R") (at 82.55 92.71 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "86e1b349-cf26-5c99-ac9d-99e8b58b4cf4")
+		(property "Reference" "R703" (at 88.9 91.44 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "100 kΩ" (at 88.9 93.98 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal" (at 82.55 92.71 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 82.55 92.71 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "1%" (at 82.55 92.71 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "a4dfc7d8-5534-5dd1-a876-e087b5e3c2e4"))
+		(pin "2" (uuid "009cc0b7-aa9e-5e4d-9b94-28118af03403"))
+		(instances (project "t3k-euro-dev-v2" (path "/13042eb3-eb45-587c-b320-c80b4bfafb77/c9894091-4178-5afc-a740-eceebd0426b6/120ccef1-961b-55f9-a896-a8957877e354" (reference "R703") (unit 1))))
+	)
+	(symbol (lib_id "Device:R") (at 124.46 66.04 90) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "a362d857-d033-5fae-9a58-db9ce07be8c3")
+		(property "Reference" "R704" (at 124.46 71.12 90) (effects (font (size 1.27 1.27))))
+		(property "Value" "2.2 kΩ" (at 124.46 73.66 90) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal" (at 124.46 66.04 90) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 124.46 66.04 90) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "1%. Limits contention current and preserves LOW with the processor pull-up." (at 124.46 66.04 90) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "fa58e358-a795-545e-aa0b-56c347e0044c"))
+		(pin "2" (uuid "69940c79-8961-5830-aee9-e24d554803de"))
+		(instances (project "t3k-euro-dev-v2" (path "/13042eb3-eb45-587c-b320-c80b4bfafb77/c9894091-4178-5afc-a740-eceebd0426b6/120ccef1-961b-55f9-a896-a8957877e354" (reference "R704") (unit 1))))
+	)
+	(hierarchical_label "PROCESS_CMD_R" (shape input) (at 62.23 81.28 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "5166638e-1d4d-5ef7-af3c-f2e2384ce72e"))
+	(wire (pts (xy 62.23 81.28) (xy 82.55 81.28)) (stroke (width 0) (type default)) (uuid "c2c7f51b-7cf0-5c2b-bc37-2e71bf045751"))
+	(wire (pts (xy 82.55 81.28) (xy 100.33 81.28)) (stroke (width 0) (type default)) (uuid "8289d517-efcd-5aba-9a98-b8f39a57b072"))
+	(junction (at 82.55 81.28) (diameter 0) (color 0 0 0 0) (uuid "3cad56bb-1b52-5b6f-976f-dfe7c3e7f1d4"))
+	(wire (pts (xy 82.55 81.28) (xy 82.55 88.9)) (stroke (width 0) (type default)) (uuid "c15d8af5-1010-5c4a-b045-1bf78ec9a3ed"))
+	(wire (pts (xy 82.55 96.52) (xy 82.55 101.6)) (stroke (width 0) (type default)) (uuid "169a6a4d-71f2-5a64-ade2-ce46a9726d5d"))
+	(wire (pts (xy 107.95 86.36) (xy 107.95 101.6)) (stroke (width 0) (type default)) (uuid "054113b4-5232-58d0-a27e-a1dfd100c461"))
+	(wire (pts (xy 82.55 101.6) (xy 95.25 101.6)) (stroke (width 0) (type default)) (uuid "049365f7-bef4-56c9-9a47-3b4b7f6d7793"))
+	(wire (pts (xy 107.95 76.2) (xy 107.95 66.04)) (stroke (width 0) (type default)) (uuid "bb9baf34-91f2-5948-b797-db712f45da11"))
+	(wire (pts (xy 107.95 66.04) (xy 120.65 66.04)) (stroke (width 0) (type default)) (uuid "74e33cd0-b3ea-5d05-ac25-5bfd21299f04"))
+	(wire (pts (xy 128.27 66.04) (xy 139.7 66.04)) (stroke (width 0) (type default)) (uuid "27fb2ecc-1853-5946-b817-9caa369b6e7b"))
+	(hierarchical_label "BYPASS_EFFECTIVE_R" (shape passive) (at 139.7 66.04 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "e7a691ae-6666-559e-8fbc-cde23f966ce5"))
+	(wire (pts (xy 95.25 101.6) (xy 107.95 101.6)) (stroke (width 0) (type default)) (uuid "1a669538-a3a6-518d-84ca-41d2d6584b8d"))
+	(wire (pts (xy 95.25 101.6) (xy 95.25 111.76)) (stroke (width 0) (type default)) (uuid "1eef9907-b0d7-520e-a389-0c29a3d2eebf"))
+	(junction (at 95.25 101.6) (diameter 0) (color 0 0 0 0) (uuid "2ef69ccc-e942-5c4a-8885-595b1d7f7453"))
+	(hierarchical_label "DGND" (shape passive) (at 95.25 111.76 0) (effects (font (size 1.13 1.13)) (justify left)) (uuid "6299aa2d-bb92-5e3c-a923-01e431e49d09"))
+	(embedded_fonts no)
+)

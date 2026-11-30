@@ -1,0 +1,23 @@
+# Eurorack prototype fabrication waves
+
+Build the standalone Dev v1 first, then the processor-mated Dev v2 and shared Processor v1, then 6 HP T3K Mono, and finally 8 HP ST3K Stereo. Use findings from the bench and each assembled wave to revise every affected design before committing its next build. Build only the board revisions needed for each wave.
+
+Keep schematics, layout, mechanical checks, and fabrication-package preparation moving in parallel. Complete design tasks when their drawings, analyses, checks, and test plans are reviewable. Keep powered and assembled-hardware checks in their own issues. The sequence applies to fabrication and assembly decisions. Each purchase requires separate authorization. [Roadmap](roadmap.md) · [Architecture](architecture.md)
+
+## 1. Standalone Dev v1
+
+Review the single-board design, BOM, DRC/ERC dispositions, fabrication outputs, and first-power plan in [#108](https://github.com/tahoma/t3k-diy-euro/issues/108). In [#109](https://github.com/tahoma/t3k-diy-euro/issues/109), check current-limited rails, VIN isolation and USB backfeed, then demonstrate stock left audio and onboard USB with the existing four-slot bank and updater. Hand that baseline to [#95](https://github.com/tahoma/t3k-diy-euro/issues/95) for the first encoder firmware iteration. Exercise CV, bypass, and right audio in isolated stages, and carry the measurements and any resulting circuit changes into Dev v2, Processor v1, Mono v1, and Stereo v1. [First-power plan](dev-v1-bringup.md)
+
+## 2. Dev v2 and shared Processor v1
+
+Before ordering the pair, incorporate Dev v1 findings that affect the build and review the common J1/J2 mapping, orientation, spacing, and assembly plan. Design the fixture in [#112](https://github.com/tahoma/t3k-diy-euro/issues/112). The passive J1/J2 coupon can proceed independently of Dev v1. Bring its continuity, engagement, and clearance evidence into the mated-stack review. On the powered pair, measure connector drop, reference shift, crosstalk, ADC behavior, and power/USB coexistence before committing the relevant product circuits. [Coupon design #110](https://github.com/tahoma/t3k-diy-euro/issues/110) · [Coupon measurements #111](https://github.com/tahoma/t3k-diy-euro/issues/111) · [Physical build #128](https://github.com/tahoma/t3k-diy-euro/issues/128) · [Dev v2 fixture](dev-v2-mated-fixture.md)
+
+## 3. T3K Mono v1
+
+Apply the mated bench findings before ordering the 6 HP stack and faceplate. Build a revised Dev or Processor board with this wave if those findings require it. On the assembled Mono, verify left audio, rack power and USB, front-panel fit and access, and four-slot encoder operation with the existing bank and updater. Mono is the hardware MVP. Use the product workflow to review the exact fabrication package, identify the assembled lot, and record measured bring-up separately. [Package review #37](https://github.com/tahoma/t3k-diy-euro/issues/37) · [Assembly #38](https://github.com/tahoma/t3k-diy-euro/issues/38) · [Powered Mono smoke #129](https://github.com/tahoma/t3k-diy-euro/issues/129)
+
+## 4. ST3K Stereo v1
+
+Apply Mono and bench findings before ordering the 8 HP stack. Include further Dev or Processor re-spins where the evidence warrants them. Use the measured stereo profiles to settle any design implications before the build. On assembled Stereo hardware, verify both audio paths, per-channel bypass, and the shared controls against the [electrical interface](interfaces.md). [Stereo DSP qualification #4](https://github.com/tahoma/t3k-diy-euro/issues/4) · [Stereo fabrication #130](https://github.com/tahoma/t3k-diy-euro/issues/130) · [Bring-up #39](https://github.com/tahoma/t3k-diy-euro/issues/39)
+
+Before ordering each wave, identify the reviewed source and fabrication package, BOM and stuffing options, and evidence from preceding builds that affects the proposed hardware. Record the decision to proceed or hold. If a measurement is missing or a failure could change that build, record the affected board, the required evidence, and the issue that owns it. Continue independent design work while it is resolved.
