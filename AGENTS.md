@@ -209,6 +209,10 @@
   circuit sheets. Keep circuit details on named child sheets. Use a consistent order for equivalent
   I/O sections, with bench-specific names on Dev v1 where appropriate. Keep standalone bench
   prototypes and optional adapters in their own projects.
+- Use landscape US Letter (8.5 × 11 in) for Eurorack schematics so they print at actual size
+  on a home printer. Use one paper size for the full hierarchy, including the overview and all
+  child sheets. If a layout requires more space to stay legible, use a larger standard US size
+  throughout the project and record the choice in the hardware project index.
 - Draw local circuit networks with explicit wires and junctions so a reader can follow the signal
   path, feedback, biasing and protection on the sheet. Group related parts and use visible branches
   for their shared nodes. Use hierarchical ports and net labels primarily for sheet boundaries,
