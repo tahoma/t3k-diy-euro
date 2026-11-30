@@ -2344,7 +2344,7 @@
 		(in_bom yes) (on_board yes) (dnp no) (uuid "d4c3dd04-9372-53dc-92ff-aef8ef376cb0")
 		(property "Reference" "J27" (at 41.91 124.46 0) (effects (font (size 1.27 1.27))))
 		(property "Value" "BYP.R gate (TS)" (at 41.91 127 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "" (at 41.91 135.89 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "T3K_Dev_Controls:Jack_Qingpu_WQP518MA_Normalled" (at 41.91 135.89 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 41.91 135.89 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Description" "Tip normal connects to tip when unpatched. Verify the actual jack's contact sequence." (at 41.91 135.89 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "S" (uuid "4c839fd6-1a13-518b-a46e-3e6cd1baed9f"))
