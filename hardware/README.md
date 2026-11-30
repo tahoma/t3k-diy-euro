@@ -71,7 +71,7 @@ Fourteen wires connect the board to the enclosure-mounted parts. Pads are labell
 
 | Board pads | Connect to | Wires |
 | --- | --- | --- |
-| AUDIO IN: T, TN, S | Input jack: tip, tip-switch (normal), sleeve | 3 |
+| AUDIO IN: T, TN, S | Input jack: tip, ring, sleeve | 3 |
 | AUDIO OUT: T, S | Output jack: tip, sleeve | 2 |
 | DC IN 9V: +, − | DC jack: + to the barrel lug, − to the centre-pin lug (centre-negative) | 2 |
 | FTSW (two pads) | Footswitch: common and one throw of a single pole | 2 |

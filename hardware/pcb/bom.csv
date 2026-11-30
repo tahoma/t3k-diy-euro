@@ -2,11 +2,11 @@ Reference,Qty,Value,Footprint,Datasheet,URL,Alternative URL,Price per unit
 A1,1,Electrosmith_Daisy_Seed_Rev4,Module:Electrosmith_Daisy_Seed,https://static1.squarespace.com/static/58d03fdc1b10e3bf442567b8/t/6227e6236f02fb68d1577146/1646781988478/Daisy_Seed_datasheet_v1.0.3.pdf,https://daisy.audio/products/seed3,,$29.99
 C1,1,100p,Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm,,https://www.taydaelectronics.com/10-x-100pf-50v-ceramic-disc-capacitor-pkg-of-10.html,,0.01 (pack of 10)
 "C2,C4,C5",3,1u,Capacitor_THT:C_Rect_L7.2mm_W2.5mm_P5.00mm,,https://www.taydaelectronics.com/1uf-63v-5-kemet-polyester-film-box-type-capacitor.html,,$0.21
-"C3,C10,C11",3,100u/16V,Capacitor_THT:CP_Radial_D5.0mm_P2.00mm,,https://www.taydaelectronics.com/capacitors/electrolytic-capacitors/100uf-16v-105c-aluminum-radial-electrolytic-capacitor-multicomp-pro.html,,$0.04
+"C3,C10,C11",3,100u/25V,Capacitor_THT:CP_Radial_D5.0mm_P2.00mm,,https://www.taydaelectronics.com/100uf-25v-105c-jrb-radial-electrolytic-capacitor-6-3x11mm.html,,$0.03
 "C6,C7,C8,C9",4,100n,Capacitor_THT:C_Rect_L7.2mm_W2.5mm_P5.00mm,,https://www.taydaelectronics.com/100nf-63v-5-polyester-film-box-type-capacitor-faratronic.html,,$0.07
 D1,1,1N5817,Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal,http://www.vishay.com/docs/88525/1n5817.pdf,https://www.taydaelectronics.com/1n5817-diode-schottky-1a-20v.html,,$0.06
 "D2,D3,D4,D5,D6",5,LED,LED_THT:LED_D3.0mm,,https://www.taydaelectronics.com/flat-top-red-led-3mm-diffuse-lens.html,,$0.05
-"J2,J3",2,JACK_TRS_SWITCHING,Connector_Audio:Jack_6.35mm_Neutrik_NMJ6HCD2_Horizontal,,https://www.taydaelectronics.com/6-35mm-1-4-stereo-chassis-socket-jack-4-terminals.html,https://www.taydaelectronics.com/6-35mm-1-4-stereo-chassis-socket-jack-3-terminals.html,$0.49
+"J2,J3",2,JACK_TRS_SWITCHING,Connector_Audio:Jack_6.35mm_Neutrik_NMJ6HCD2_Horizontal,,https://www.taydaelectronics.com/6-35mm-1-4-stereo-chassis-socket-jack-3-terminals.html,,$1.16
 J8,1,Barrel_Jack_Switch,Connector_BarrelJack:BarrelJack_Wuerth_6941xx301002,,https://www.taydaelectronics.com/dc-power-jack-2-1mm-enclosed-frame-with-switch-external.html,,$0.16
 R1,1,1k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,,https://www.taydaelectronics.com/10-x-resistor-1k-ohm-1-4w-1-metal-film-pkg-of-10.html,,	$0.015 (pack of 10)
 "R2,R3,R5,R6",4,1M,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,,https://www.taydaelectronics.com/10-x-resistor-1m-ohm-1-4w-1-metal-film-pkg-of-10.html,,	$0.015 (pack of 10)
