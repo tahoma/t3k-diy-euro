@@ -37,16 +37,11 @@ uses top-side SMT lands with no stencil openings.
 [Axial resistor footprint preview](figures/dev-v1-axial-or-1206.png) ·
 [Radial capacitor footprint preview](figures/dev-v1-radial-or-1206.png)
 
-| Tuning function                  | Left       | Right      |
-| -------------------------------- | ---------- | ---------- |
-| Audio input stage gain           | R2         | R9         |
-| Codec input divider              | R3, R4     | R10, R11   |
-| Audio output stage gain          | R6         | R13        |
-| Output cable isolation           | R7         | R14        |
-| Input and output compensation    | C5, C6     | C12, C13   |
-| Bypass comparator reference      | R26        | R56        |
-| Bypass comparator hysteresis     | R27        | R57        |
-| Bypass toggle and gate filtering | C7, C8     | C50, C51   |
+| Tuning function                  | Left   | Right    |
+| -------------------------------- | ------ | -------- |
+| Bypass comparator reference      | R26    | R56      |
+| Bypass comparator hysteresis     | R27    | R57      |
+| Bypass toggle and gate filtering | C7, C8 | C50, C51 |
 
 When #16 brings the CV conditioners onto Dev v1, select tuning positions for
 gain, offset or filtering as needed. Keep fault-limiting parts fixed and review
@@ -54,12 +49,10 @@ stray capacitance and leakage on the high-impedance SEL.CV node before adding la
 
 At layout, route both lands for each pad number with continuous copper. The pad
 numbers identify the shared net. Leave KiCad's duplicate-pad jumper setting off
-so DRC checks those connections. Leave room for both tweezer tips and keep the
-feedback branches short. Use C0G for the pF compensation capacitors in either
-package and recheck audio stability after swapping them. Check the output
-isolation resistor's pulse and dissipation ratings before substituting 1206, then
-repeat the cable-load and short checks. Recheck codec headroom after divider
-changes and capture 1 ms high and low intervals again after bypass tuning.
+so DRC checks those connections. Leave room for both tweezer tips and capture 1 ms high and low intervals
+again after bypass tuning. Audio gain and stability components now use through-hole
+parts on the shared processor. Access them through the revised processor bench
+procedure.
 [KiCad pad connectivity](https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html#jumper-pads)
 
 ## Signal groups and isolation
@@ -93,8 +86,8 @@ reserved independently of analog normaling. See the
 | SEL encoder      | J1.9 A D3/H4, J1.10 B D4/H5, J1.11 push D5/H6, with DGND | Separate three-signal group. Open for the stock rotary fixture. Qualify idle bias and events.    |
 | SEL.CV analog    | J2.17, A6/D21/H28, index 6, with AGND on J2.18           | Independent link and conditioner-side probe. Qualify voltage, loading and settling first.        |
 | SEL.CV presence  | J1.12, D26/H33, with DGND                                | Independent link. Prove patched 0 V differs from unplugged. Leave open with stock firmware.      |
-| BYP.L command    | J1.14, D23/H30, with DGND                                | Separate command group. Use JP6 open for default dry on the #18 draft.                           |
-| BYP.R command    | J1.15, D24/H31, with DGND                                | JP11 open for default dry. Leave open with stock firmware.                                       |
+| BYP.L command    | J1.14, receiver → D23/H30, with DGND                     | Separate command group. Use JP6 open for default dry on the #18 draft.                           |
+| BYP.R command    | J1.15, receiver → D24/H31, with DGND                     | JP11 open for default dry. Leave open with stock firmware.                                       |
 | BYP.L/R presence | Reserved J1.24 D29/H36 and J1.25 D30/H37, with DGND      | Preserve the routes for later sensing. Each channel already resolves its gate or toggle locally. |
 | FX.L / FX.R      | J1.16 D28/H35 and J1.17 D27/H34, with DGND               | Keep separate driver paths and probe access. Qualify loading and power-off isolation.            |
 | PRESET display   | J1.6 SCL D11/H12 and J1.7 SDA D12/H13, with DGND         | Isolate both lines together for staged testing. Qualify one pull-up set and its power states.    |
@@ -111,7 +104,7 @@ Qualify each channel independently. The optional Dev v1 analog adapter
 remains a separate fixture and the Seed3 path supplies product acceptance
 evidence.
 
-Use AGND for codec audio, conditioned ADC signals and the ID divider return.
+Use AGND for rack audio, conditioned ADC signals and the ID divider return.
 Use DGND for encoder, bypass logic, presence, FX and display. Keep the
 reviewed processor ground bond and a controlled bench return path. The
 reserved D1/D2/D6/D25 expansion contacts on J1.27–30 and processor-local D14
@@ -125,10 +118,9 @@ its own J2.19 sense and J2.20 AGND return.
    AGND/DGND return and link orientation before reconnecting power. Use the
    existing [power procedure](dev-v1-board-interface.md#dev-v1-bench-power-draft-14).
 2. With the section still isolated, verify its local rails and safe
-   disconnected behavior. Rack-level audio, CV and gate voltages stay on
-   the conditioner side. Only qualified codec-level audio, bounded ADC
-   levels or qualified logic reach the Seed3. Use a reviewed safe reference
-   when a test needs a known disconnected ADC level. A disconnected section
+   disconnected behavior. Rack-level audio crosses J2 to the processor stages.
+   The Seed3 receives codec-level audio, bounded ADC levels and qualified logic.
+   Use a reviewed safe reference when a test needs a known disconnected ADC level. A disconnected section
    must not report a preset source, gate edge or supported profile.
 3. Measure with both boards off, Seed USB-only, I/O-only and both powered.
    Check rail rise and injected current in the unpowered domain, including
