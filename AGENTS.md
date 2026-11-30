@@ -17,15 +17,15 @@
 
 ## Preserve the agreed UX
 
-- Use **GAIN, THRESH, VOL** and **LOW, MID, HIGH** as the Eurorack panel legends and preserve the
-  pedal's control order. Matching jacks append `.CV`. `THRESH` controls the noise-gate threshold. `LOW` and
+- Use **GAIN, THRSH, VOL** and **LOW, MID, HIGH** as the Eurorack panel legends and preserve the
+  pedal's control order. Matching jacks append `.CV`. `THRSH` controls the noise-gate threshold. `LOW` and
   `HIGH` are UI aliases of BASS and TREBLE. Preserve the inherited ADC order, GPIO allocation,
   firmware mappings, and gain laws.
 - Label the vertical USB-C port `PROG` and place it beside the PRESET display above the six
   primary pots on both variants.
   Center the SEL encoder alone on Mono and the SEL.CV jack/SEL encoder pair on Stereo
   in the row below the display. Mono keeps SEL.CV between IN and OUT in the bottom row.
-  Mono aligns GAIN/THRESH/VOL down the left and LOW/MID/HIGH down the right. Stereo puts GAIN/THRESH/VOL
+  Mono aligns GAIN/THRSH/VOL down the left and LOW/MID/HIGH down the right. Stereo puts GAIN/THRSH/VOL
   above LOW/MID/HIGH. SEL and SEL.CV are panel labels for the preset controls.
 - Below the pots, place the bypass and FX area above the parameter CV jacks, EQ CV jacks, and audio
   jacks, in that order. Octagons identify bypass gate jacks. Place Mono FX to the right of its
@@ -105,6 +105,8 @@
   PRESET encoder push under ADR 0008 is not assigned a REC function. Prefer the existing T3K/Daisy software-triggered DFU workflow;
   brainstorming physical conveniences does not adopt a custom bootloader or update protocol.
   Follow [ADR 0003](docs/eurorack/decisions/0003-front-usb-updates-and-service-recovery.md).
+  Use a factory-terminated, direct faceplate-mounted PROG extender with stock hardware from a
+  small-quantity supplier. Validate the selected assembly in #20/#21.
 - Follow [ADR 0004](docs/eurorack/decisions/0004-midi-expansion-reservation.md) for the future MIDI
   provision: v1 retains an RX-only internal connector/conditioning/routing/keepout reservation on
   USART1 RX / PB7 / logical D14 / physical Seed header 15, with digital 3.3 V/10 mA allocation.
@@ -124,9 +126,19 @@
   peripheral/device or power is selected. Local test pads or a 4-signal/2-ground DNP header are
   optional if they fit. The four-pad SPI preference/exposure from ADR 0007 remains unchanged.
 - Follow UX-27/UX-28 in [requirements](docs/eurorack/requirements.md) for hobbyist hardware.
-  Verify exact parts can be purchased in small quantities before BOM selection. Favor directly
-  board-mounted connections and hand-solderable through-hole front-panel controls. For final
-  assembly, minimize hand-soldered flying wires and use preterminated plug-in cables where needed.
+  Verify exact parts can be purchased in small quantities before BOM selection. Prefer through-hole
+  components, including passives, on Dev v1, Mono v1, Stereo v1 and the shared processing board.
+  On Dev v1, provide large hand-solder SMT pads alongside through-hole pads at passive tuning sites
+  where there is room to swap parts with soldering tweezers. Fit one package per site. For other
+  hand-soldered SMT on Dev v1, record why through-hole or preassembled parts cannot practically
+  exercise the feature and favor the largest practical package. Review any
+  product exceptions before PCB freeze. Favor board-mounted connections and preterminated plug-in
+  cables to minimize flying wires.
+- Check with the project owner before adopting or budgeting any extra custom-fabricated part,
+  tooling, or paid fabrication step beyond the planned PCBs and faceplates, including for prototypes.
+  Show the stock-hardware option, one-off setup and tooling costs, minimum order and actual cash
+  outlay for one and five builds, and the equipment and work the builder would need. Keep the
+  proposal and its costs outside the baseline BOM until approved.
 - Add each Eurorack component considered for the design to the [component datasheet index](docs/eurorack/component-datasheets.md)
   with its exact part number when known, datasheet or drawing link, and intended use. Move the
   entry to Finalized parts at the top when the part is selected and link the recorded decision.
@@ -203,6 +215,24 @@
 
 ## Hardware and firmware contracts
 
+- Open each main Eurorack KiCad schematic on a **Board overview** with working links to its
+  circuit sheets. Keep circuit details on named child sheets. Use a consistent order for equivalent
+  I/O sections, with bench-specific names on Dev v1 where appropriate. Keep standalone bench
+  prototypes and optional adapters in their own projects.
+- Use landscape US Letter (8.5 × 11 in) for Eurorack schematics so they print at actual size
+  on a home printer. Use one paper size for the full hierarchy, including the overview and all
+  child sheets. If a layout requires more space to stay legible, use a larger standard US size
+  throughout the project and record the choice in the hardware project index.
+- Draw local circuit networks with explicit wires and junctions so a reader can follow the signal
+  path, feedback, biasing and protection on the sheet. Group related parts and use visible branches
+  for their shared nodes. Use hierarchical ports and net labels primarily for sheet boundaries,
+  common supply rails, and the occasional long connection that would otherwise obscure the circuit.
+  Keep useful test-point and interface net names on the drawn network. For redraws, compare the
+  project netlist and run ERC to verify the pin connections and named interfaces.
+- Use the same [through-hole direct J1/J2 mating interface](docs/eurorack/dev-v1-board-interface.md)
+  on Dev v1, Mono v1 and Stereo v1 with the shared processor. Carry the selected connector pair,
+  orientation, placement datums, spacing and logical pin mapping across all three layouts.
+  A bench extension may plug into that interface for probing or isolation.
 - Use the frozen v1 [resource map](docs/eurorack/interfaces.md#seed3-resource-allocation) and
   [ADR 0005](docs/eurorack/decisions/0005-seed3-resource-allocation.md) for schematic and firmware
   design. Track received-module checks in #80 before fabrication-package approval in #37 and

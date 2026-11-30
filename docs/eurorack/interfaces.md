@@ -10,14 +10,14 @@ candidates and trial connector spacing for the shared processor and three I/O bo
 
 ## Panel names and parameter order
 
-The Eurorack panel labels are **GAIN, THRESH, VOL** and **LOW, MID, HIGH**, in the pedal's order.
-Matching CV legends append `.CV`. `THRESH` controls the noise-gate threshold. The following panel
+The Eurorack panel labels are **GAIN, THRSH, VOL** and **LOW, MID, HIGH**, in the pedal's order.
+Matching CV legends append `.CV`. `THRSH` controls the noise-gate threshold. The following panel
 labels preserve the inherited firmware names, net names, and ADC scan order:
 
 | UI order | Panel label | Existing firmware / ADC net alias                 | ADC index | Daisy GPIO / ADC alias |
 | ---      | ---         | ---                                               | ---       | ---                    |
 | 1        | GAIN        | `INPUT_GAIN` / `CONTROL_INPUT_GAIN_ADC`           | 0         | D15 / A0               |
-| 2        | THRESH      | `NOISE_GATE_THRESHOLD` / `CONTROL_NOISE_GATE_ADC` | 5         | D20 / A5               |
+| 2        | THRSH       | `NOISE_GATE_THRESHOLD` / `CONTROL_NOISE_GATE_ADC` | 5         | D20 / A5               |
 | 3        | VOL         | `OUTPUT_VOLUME` / `CONTROL_OUTPUT_ADC`            | 1         | D16 / A1               |
 | 4        | LOW         | `BASS` / `CONTROL_BASS_ADC`                       | 2         | D17 / A2               |
 | 5        | MID         | `MID` / `CONTROL_MID_ADC`                         | 3         | D18 / A3               |
@@ -26,8 +26,8 @@ labels preserve the inherited firmware names, net names, and ADC scan order:
 On both active variants, the `PRESET` display and the USB-C port marked `PROG` sit side by side
 above a centered selector row. Mono has SEL alone in that row and SEL.CV in the bottom jack bank. Stereo centers
 SEL.CV and SEL as a pair. The panel legends refer to the preset encoder and CV interface
-documented below. Mono uses three pot rows with GAIN/THRESH/VOL down the left and LOW/MID/HIGH down
-the right. Stereo puts GAIN/THRESH/VOL above LOW/MID/HIGH.
+documented below. Mono uses three pot rows with GAIN/THRSH/VOL down the left and LOW/MID/HIGH down
+the right. Stereo puts GAIN/THRSH/VOL above LOW/MID/HIGH.
 
 The shared lower rows place bypass and FX nearest the knobs, with switch/gate centers at
 `y = 82.85`. Mono labels the pair `BYP` and puts FX to its right at `(24.68, 82.85)`.
@@ -447,9 +447,9 @@ and explicit invalid-ID behavior, and samples/latches a stable supported identit
 The [permanent 16-code map](frontend-identification.md) assigns `0x0` to Dev v1 for the initial
 development board, `0x1` to mono v1 and `0x2` to stereo v1; `0x3`–`0xF` stay unassigned. Dev v1's channel
 count and capabilities remain unspecified; both module profiles require PRESET-only detection,
-without claiming it has been qualified or enabling the other eight future flags. The initial
-assignments were shifted at the user's direction before ID firmware implementation, preserving all
-voltage windows. Resistor values and tolerance qualification remain design work. A profile must
+without claiming it has been qualified or enabling the other eight future flags. The reserved
+windows follow the nominal outputs of single E24 resistors. The three assigned windows and both
+invalid rail zones retain their original thresholds. Hardware qualification remains open. A profile must
 explicitly state qualified presence support before #56 uses it.
 Front-board exchange is power-off only. One image selects the mono left-channel or independent stereo
 left/right profile, with six shared parameter pot/CV mappings and one PRESET encoder/CV mapping. Identity does not establish

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="530" viewBox="0 0 1080 530">
+<rect width="1080" height="530" fill="#fff"/>
+<g font-family="Arial,sans-serif" fill="#1b2833">
+<text x="28" y="38" font-size="25" font-weight="bold">UF006446 Seed-side withdrawal</text>
+<text x="28" y="65" font-size="16" font-weight="normal">Shared longitudinal section · T3K Mono and ST3K Stereo · millimetres from the faceplate</text>
+<text x="40" y="104" font-size="17" font-weight="bold">8.50 mm seat · present position</text>
+<path d="M 40.00 137.16 H 500.20" stroke="#9a3232" stroke-dasharray="5 4"/>
+<text x="422.2" y="131.16000000000003" font-size="12" font-weight="normal">39.8 limit</text>
+<rect x="40.00" y="254.16" width="121.68" height="12.48" fill="#506b79" opacity="1"/>
+<rect x="259.18" y="254.16" width="241.02" height="12.48" fill="#506b79" opacity="1"/>
+<rect x="64.18" y="266.64" width="39.62" height="78.00" fill="#c48843" opacity="1"/>
+<rect x="157.00" y="134.97" width="140.40" height="144.30" fill="#0b8a83" opacity="0.27"/>
+<rect x="79.00" y="134.97" width="140.40" height="144.30" fill="#7452a1" opacity="0.28"/>
+<rect x="297.40" y="223.89" width="54.60" height="34.32" fill="#0b8a83" opacity="0.65"/>
+<path d="M 75.10 274.44 H 350.14" stroke="#158477" stroke-dasharray="5 4"/>
+<text x="75.1" y="291.44" font-size="12" font-weight="normal">Screened relief Y 16.5–51.8</text>
+<text x="40" y="374" font-size="15" font-weight="normal">Rear clearance at largest heel estimate   -0.28 mm</text>
+<text x="40" y="397" font-size="15" font-weight="normal">J1 axial gap at 10 mm withdrawal   -3.18 mm</text>
+<text x="560" y="104" font-size="17" font-weight="bold">7.11 mm seat · Seed 4.5 mm down-panel</text>
+<path d="M 560.00 137.16 H 1020.20" stroke="#9a3232" stroke-dasharray="5 4"/>
+<text x="942.2" y="131.16000000000003" font-size="12" font-weight="normal">39.8 limit</text>
+<rect x="560.00" y="254.16" width="121.68" height="12.48" fill="#506b79" opacity="1"/>
+<rect x="779.18" y="254.16" width="241.02" height="12.48" fill="#506b79" opacity="1"/>
+<rect x="584.18" y="266.64" width="39.62" height="78.00" fill="#c48843" opacity="1"/>
+<rect x="712.10" y="145.81" width="140.40" height="144.30" fill="#0b8a83" opacity="0.27"/>
+<rect x="634.10" y="145.81" width="140.40" height="144.30" fill="#7452a1" opacity="0.28"/>
+<rect x="852.50" y="234.73" width="54.60" height="34.32" fill="#0b8a83" opacity="0.65"/>
+<path d="M 630.20 274.44 H 920.12" stroke="#158477" stroke-dasharray="5 4"/>
+<text x="630.2" y="291.44" font-size="12" font-weight="normal">Screened relief Y 21.0–58.2</text>
+<text x="560" y="374" font-size="15" font-weight="normal">Rear clearance at largest heel estimate   +1.11 mm</text>
+<text x="560" y="397" font-size="15" font-weight="normal">J1 axial gap at 10 mm withdrawal   +1.32 mm</text>
+<text x="40" y="447" font-size="15" font-weight="normal">Gray: processor PCB with existing ADT ribbon relief    Amber: J1    Teal: seated envelope and cable tail</text>
+<text x="40" y="470" font-size="15" font-weight="normal">Purple: rigid envelope at 10 mm withdrawal    Dashed green: proposed processor relief span</text>
+<text x="40" y="503" font-size="14" font-weight="normal">The shaded envelopes bound the plug. The front receptacle, slack and grip are separate fit checks.</text>
+</g></svg>

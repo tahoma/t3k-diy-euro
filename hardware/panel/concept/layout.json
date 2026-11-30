@@ -823,7 +823,7 @@
           "y_mm": 43.0,
           "label_y_mm": 51.40,
           "label_size_mm": 1.45,
-          "label": "THRESH"
+          "label": "THRSH"
         },
         {
           "id": "pot_bass",
@@ -906,7 +906,7 @@
           "label_y_mm": 100.35,
           "label_size_mm": 1.2,
           "label_x_mm": 20.17,
-          "label": "THRESH.CV",
+          "label": "THRSH.CV",
           "label_condensed": true
         },
         {

@@ -43,9 +43,9 @@ and omit the processor board, production connectors, and other front-panel compo
 Inspect the plated slots in the fabricator's preview. Both I/O coupons have seven
 plated slots and eight plated round holes. The centered Ø3.6 mm nonplated opening
 under the jack provides plug-tip relief for the trial. The PRESET faceplate cutout is
-round. The separate spacer template shows a trial key relief derived from the legacy
-drawing. Confirm the delivered encoder's locating tab and the Alpha pot's bracket and
-any locating feature before cutting the spacer or adding locating holes to the faceplate.
+round. The rev-A drill sheet preserves the earlier custom spacer template for reference.
+Use the stock-spacer trial below. Inspect the delivered encoder for a locating tab
+and the Alpha pot for a locating feature before deciding on any faceplate relief.
 [ACZ11 family drawing](https://www.sameskydevices.com/product/resource/acz11.pdf#page=4)
 · [Legacy ACZ11 key drawing](https://static.chipdip.ru/lib/500/DOC011500070.pdf#page=3)
 · [Alpha family drawing](https://www.taydaelectronics.com/datasheets/files/A-4728-1.pdf#page=5)
@@ -54,20 +54,29 @@ any locating feature before cutting the spacer or adding locating holes to the f
 ## Parts per coupon
 
 |          Quantity | Part                                                                                                                                                                                                                                                                                                                                                       |
-|              ---: | ---                                                                                                                                                                                                                                                                                                                                                        |
+| ----------------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 |                 1 | Same Sky `ACZ11BR2E-20FD1-20CZ-0546`, M7 nut and washer, and a 6 mm D-shaft knob. The Same Sky `SPK-023A` is the PRESET sample. [Encoder](https://www.digikey.com/en/products/detail/same-sky-formerly-cui-devices/ACZ11BR2E-20FD1-20CZ-0546/2158491) · [Knob](https://www.digikey.com/en/products/detail/same-sky-formerly-cui-devices/SPK-023A/26004449) |
 |                 1 | Alpha `RD901F-40-15F-B10K`, its nut and washer, and a representative 6 mm D-shaft knob. [Pot](https://www.taydaelectronics.com/10k-ohm-linear-taper-potentiometer-d-shaft-pcb-9mm.html)                                                                                                                                                                    |
 |                 1 | Qingpu `WQP-WQP518MA` switched TS jack and separate `W-QP-NUT-H` hex nut. [Jack](https://www.taydaelectronics.com/wqp-wqp518ma-3-5mm-mono-phone-jack-without-nut.html) · [Nut](https://www.taydaelectronics.com/hex-nut-for-3-5mm-phone-jack.html)                                                                                                         |
-|                 1 | Flat 2.5 mm PRESET spacer. The drill sheet shows a 12 × 14 mm starting blank, Ø7.5 mm bushing hole and optional tab relief. Register and secure the spacer against the back of the faceplate for repeated torque tests. Account for any added fixing thickness.                                                                                            |
+|                 1 | Rear SEL spacer candidate for the coupon, stock `AS50-16-6` plain aluminum ring, 8.1 mm ID × 12.7 mm OD × 2.38 mm thick. Trial only. [Manufacturer dimensions and price](https://www.aluminumspacers.com/as50-16-6)                                                                                                                                        |
 | 4 Stereo / 5 Mono | M3 female–female standoffs, nominal 10 mm face-to-face, and two M3 screws per standoff. The coupon's Ø3.2 mm holes suit short M3 screws. Verify head diameter and usable thread depth with the hardware.                                                                                                                                                   |
 
-The encoder and jack bodies have 1.0 mm nominal clearance to the I/O PCB on this
-stack. The encoder's signal pins should reach 1.4 mm and the jack leads 0.9 mm past
-the rear I/O surface. The Alpha pot seats close to the board at nominal dimensions.
-For the encoder, the calculated 0.4 mm bushing margin assumes a 0.5 mm washer and a
-2.0 mm nut. Measure the actual hardware and lead lengths before soldering. The
-1.5 mm black anodized faceplate target would leave 0.5 mm at the same spacer and
-nut dimensions. These Gerber files describe the 1.6 mm FR-4 trial.
+With the 2.38 mm stock spacer, the encoder has a nominal 1.12 mm body gap and
+1.28 mm signal-lead projection past the rear of the I/O PCB. The jack's corresponding
+dimensions are 1.0 mm and 0.9 mm. The Alpha pot seats close to the board at nominal
+dimensions. The encoder has 0.52 mm nominal bushing beyond an assumed 0.5 mm front
+washer and 2.0 mm nut with the 1.6 mm FR-4 faceplate, or 0.62 mm with the 1.5 mm
+anodized target. Before soldering, measure the actual threads and lead length.
+Verify the spacer seats flat, clears any locating tab and nearby hardware, and
+handles normal knob turns and pushes without rotation. The rev-A coupon leaves
+0.65 mm nominal to the side edge with the ring centered. Center the ring for the
+test and check actual clearance. Stop the fit trial if the spacer binds against
+a tab or shifts under hand load.
+
+A second M7 × 0.75 panel nut behind the faceplate is a narrower stock option.
+The 10 mm-across-flats, 2 mm-thick `670-0010` would give 0.90 mm nominal lead
+projection and 0.90 mm nominal bushing margin. Verify usable rear thread and
+locating-tab clearance on the sample. [Listed nut dimensions](https://www.litepanels-parts.com/products/2072-nut-hex-m7-x-075-x-10-mm-w-x-2-mm-h-steel-zinc-plated-comes-with-potentiometer/)
 
 ## Bench fit check
 

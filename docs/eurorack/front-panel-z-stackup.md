@@ -53,7 +53,7 @@ candidates.
 | Component group                                  | Mono / Stereo | Depth evidence or part state                                                                                                                                                                                                                                                                                                                  | What to verify in the stack                                                                                                                                                                                                                                                                 |
 | ---                                              |          ---: | ---                                                                                                                                                                                                                                                                                                                                           | ---                                                                                                                                                                                                                                                                                         |
 | `SEL` push encoder and knob                      |         1 / 1 | Provisional Same Sky ACZ11BR1E-15FD1-20C. 6.5 mm shoulder to PCB, 5.0 mm threaded bushing, 15 mm shaft and 0.5 mm nominal push stroke. The [Stereo check](stereo-preset-stackup.md) gives the J1 pad, knob insertion and stroke arithmetic.                                                                                                   | Reset knob insertion if the faceplate or mounting plane changes. Confirm full push and return with clearance above the nut, the grip on the D-flat, and strain at the board when pressing.                                                                                                  |
-| GAIN, THRESH, VOL, LOW, MID, HIGH pots and knobs |         6 / 6 | [Alpha RD901F-40-15K-B50K-0057 drawing, p. 2](https://www.thonk.co.uk/wp-content/uploads/2017/12/Alpha-9mm-Vertical-T18-RD901F-40-15K-B50K-0057.pdf#page=2). Shoulder to PCB 10.0 ±0.5 mm, M7 × 0.75 bushing 5.0 mm, 2.0 mm nut and 12 mm washer OD.                                                                                          | Confirm selected electrical value has the same mechanical drawing. Measure washer thickness, terminal reach, shoulder/tab clearance, full knob rotation, skirt-to-nut clearance and shaft grip.                                                                                             |
+| GAIN, THRSH, VOL, LOW, MID, HIGH pots and knobs  |         6 / 6 | [Alpha RD901F-40-15K-B50K-0057 drawing, p. 2](https://www.thonk.co.uk/wp-content/uploads/2017/12/Alpha-9mm-Vertical-T18-RD901F-40-15K-B50K-0057.pdf#page=2). Shoulder to PCB 10.0 ±0.5 mm, M7 × 0.75 bushing 5.0 mm, 2.0 mm nut and 12 mm washer OD.                                                                                          | Confirm selected electrical value has the same mechanical drawing. Measure washer thickness, terminal reach, shoulder/tab clearance, full knob rotation, skirt-to-nut clearance and shaft grip.                                                                                             |
 | CV, audio and bypass-gate jacks                  |       10 / 13 | [PJ398SM reference drawing](https://www.thonk.co.uk/wp-content/uploads/2018/07/Thonkiconn_Jack_Datasheet-new.jpg) shows a 9.0 mm molded housing in the axial view, 5.5 mm bushing projection with 4.5 mm threaded, and ~3.5 mm tails. [Current Thonkiconn variants](https://www.thonk.co.uk/shop/thonkiconn/) use different shoulder details. | Measure the exact mounting shoulder and relaxed PCB seat, plus nut, washer and effective thread. Check full-depth plug seating/switch actuation, boot access, and insertion loads. Reserve the drawing's under-barrel keepout or relief for the relevant jack. Check trimmed tails near J2. |
 | Maintained bypass toggles                        |         1 / 2 | Exact switch, bushing and PCB orientation open in #18/#20.                                                                                                                                                                                                                                                                                    | Use a supported PCB-mount part, record bushing-to-board height and anti-rotation/washer stack. Check thread grip, travel and lever height in both states, and the fully patched clearance around the switch.                                                                                |
 | FX LEDs, aperture or light pipe                  |         1 / 2 | Exact LED package and aperture mounting open in #18/#20.                                                                                                                                                                                                                                                                                      | Record PCB-to-emitter height, stop or retention, lens recess/protrusion and light isolation. Set a repeatable assembly depth for through-hole leads or a mechanical seat for a light pipe.                                                                                                  |
@@ -100,6 +100,129 @@ on both panels and overlaps the Mono display rear body by 3.16 × 10.00 mm. Chec
 compact or asymmetric right-angle receptacle, actual display housing, inward cable exit
 and bend alongside the standoffs and mated J1/J2 in #20/#21.
 
+## Preset display on the I/O PCB
+
+Trial the two-digit display on the existing I/O PCB for both variants and
+keep the 16 × 8.50 mm window and display center at (10.50, 12.15) mm. Put the
+driver on the I/O PCB under #19, using the existing `DISPLAY_SCL` and
+`DISPLAY_SDA` allocation. The carrier models below are earlier fit studies.
+Any proposal to add a separate display PCB needs an explicit cost and assembly
+review with the project owner.
+
+| Houkem 2521 mounting trial     | Face setback | Free lead needed                           | Nominal vertical view |
+| ------------------------------ | -----------: | ------------------------------------------ | --------------------: |
+| Body seated on the I/O PCB     |      5.10 mm | 2.10 mm through board and past rear face   |                ±13.8° |
+| Raised 3.35 mm, soldered leads |      1.75 mm | 5.45 mm through board and past rear face   |                ±35.5° |
+| Raised 3.35 mm, stock sockets  |      1.75 mm | 2.03–2.67 mm seated in the socket contacts |                ±35.5° |
+
+The bare display is 6.50 mm deep. At the 10 mm faceplate-to-I/O spacing, seating
+it flat puts the emitting face too far back for the ±25° illustrative view.
+Start at 1.75 mm setback, which retains ±26.6° with the earlier tolerance
+allowance. Measure the exact display before assigning a footprint. Its drawing
+gives Ø0.45 mm pins but leaves usable lead length unspecified. Use two stock
+Samtec `SL-105-TT-11` strips on the I/O PCB for the first fit check. They give
+the nominal 3.35 mm lift. Check seated lead depth, extraction/retention, face
+setback, actual pin pattern and supply in hobbyist quantities. Direct solder
+remains possible if enough lead reaches the PCB and the display can be seated
+repeatedly at the same height. [Display family](https://www.dghongke.com/product/red-green-yellow-white-025-inch-mini-7-segment-led-display-2-digits) ·
+[Socket drawing](https://suddendocs.samtec.com/catalog_english/sl.pdf) ·
+[Socket price and availability](https://www.samtec.com/jp/products/sl-105-tt-11)
+
+The earlier compact SMT J1 reservation hits nine display tail sites on Mono
+and seven on Stereo. A shared through-hole placement trial moves J1 from
+y = 13.0 to **y = 17.2 mm**, keeping processor-local x = 10.5 mm and
+keeping the display and SEL shaft centers. Rotate the SEL footprint 90° in the
+I/O plane as part of the clearance trial. A 19.28 × 5.08 mm body budget leaves
+about 0.59 mm in the y direction to a modeled display solder fillet and 1.01 mm
+to the nearest rotated encoder tab pad. The nominal Mono lateral gap to the
+proposed PROG flange is only 0.32 mm. Check actual J1 body, tails and working
+clearance, the rotated encoder pads, screw length and the whole selected PROG
+route before locking connector placement. Carry the same mating datums and
+pin map across Dev, Mono and Stereo. [SLM drawing](https://suddendocs.samtec.com/prints/slm-1xx-01-x-x-mkt.pdf) ·
+[DWM drawing](https://suddendocs.samtec.com/catalog_english/hdwm.pdf) ·
+[PROG trial](usb-c-adapter.md#direct-faceplate-fit-study)
+
+Use #19 for the display sample and PCB-side driver and #20 for a powered
+viewing test and physical clearances on both variants. The combined check
+below supersedes y = 17.2 mm as the leading placement trial.
+
+### Combined J1, display and PROG fit
+
+![Socketed display, through-hole J1 and screw-mounted PROG trial on both panels](figures/upper-stack-fit.png)
+
+[Editable drawing](figures/upper-stack-fit.svg)
+
+The solid model keeps each 16 × 8.50 mm window and the 1.75 mm display recess.
+It uses the 10 mm faceplate-to-I/O spacing, socket bodies and ten modeled
+solder tails, and the 19.28 × 5.08 mm through-hole J1 envelope at the 10 mm
+board-to-board spacing. The SparkFun `CAB-15455` screen uses its two-screw
+flange and plug drawing, an 8 × 14 mm bounding section for the undimensioned
+deep socket mold, and a 0.25 mm PCB margin beyond the mold. The flange ends
+at 7.6 mm depth. The deeper mold passes through the board outlines.
+[SparkFun drawing](https://cdn.sparkfun.com/assets/8/0/8/7/4/ACCA-2517_Model.pdf)
+
+The y = 17.2 mm trial leaves 0.14 mm between the display solder and J1 after
+the screening allowance. The rotated SEL's D/E pad also overlaps the assumed
+deep PROG body on both panels. The revised trial keeps PROG at y = 20.25 mm
+and moves J1 to processor-local x = 9.80 mm and panel y = 17.64 mm. Keep the
++90° SEL footprint rotation and try shaft centers (12.55, 27.40) on Mono and
+(22.50, 27.40) on Stereo. On Stereo, try SEL.CV at (9.70, 26.90) to clear the
+rotated encoder. These control shifts are proposed for the fit study.
+
+| Clearance, mm                  | Initial Mono | Initial Stereo | Revised Mono | Revised Stereo | Screening allowance |
+| ------------------------------ | -----------: | -------------: | -----------: | -------------: | ------------------: |
+| Socket solder to J1            |         0.59 |           0.59 |         1.03 |           1.03 |                0.45 |
+| Rotated SEL pads to J1         |         1.01 |           1.01 |         1.07 |           1.07 |                0.50 |
+| Deep PROG mold to J1           |         0.32 |           5.19 |         1.02 |           5.89 |                0.55 |
+| Deep PROG mold to SEL pads     |        −0.70 |          −0.70 |         1.05 |           1.05 |                0.55 |
+| J1 body to processor left edge |         0.86 |           0.86 |         0.16 |           0.16 |                0.48 |
+
+Negative gaps indicate overlap. The allowance adds fabrication, solder or
+body spread and assembly registration in the worst direction. These are
+trial budgets to replace with actual drawings and measurements. The revised
+trial leaves about 0.58 mm at the display and 0.47 mm at the Mono PROG mold.
+The J1 body may project 0.32 mm past the processor edge under the same screen.
+Its end hole center is 0.91 mm from the edge nominally. Check annular ring,
+housing overhang, assembly access and case clearance. If the housing must
+stay over the PCB, a deep PROG section at most 7.1 mm wide would let J1 shift
+right to processor-local x = 10.2 mm with about 0.5 mm screened clearance on Mono.
+
+SparkFun fails the 39.8 mm depth on both panels. The front cable exits at
+33.6 mm. With a Ø4.4 mm jacket and an 8.6 mm bend it reaches **44.4 mm**.
+The 7.4 mm-thick centered Seed plug alone reaches **40.28 mm** through the
+modeled 5 mm axial withdrawal. These independent failures rule out routing
+this extender. A stock replacement with the same cable diameter and bend
+radius needs first flex at or before 28.5 mm from the panel front to leave a
+0.5 mm depth reserve. The Seed plug may project at most 2.72 mm to the rear of
+its centerline for that reserve. A side exit changes the front bend requirement.
+The actual cable and withdrawal access remain open in [#21](https://github.com/tahoma/t3k-diy-euro/issues/21).
+
+### Moving the preset display upward
+
+Raising the display alone behind the current window gains clearance under
+the solder tails but clips the upper view. At a 0.70 mm offset, the full-digit
+vertical half-angle on the tighter side falls from 26.6° to 8.5° under the
+same edge and setback allowance. Moving it left by a small amount leaves its
+lower solder row overlapping J1 in plan on both variants, so the y clearance
+is unchanged. It does create more space toward PROG, where the display body
+already clears.
+
+Trial moving the **window and display up together by 0.70 mm** and keep the
+16 × 8.50 mm dimensions and x = 10.50 mm. The window starts at y = 7.20 mm,
+leaving 1.20 mm to the modeled upper rail. The display keeps its centered
+view and 1.75 mm recess. Moving J1 up by 0.35 mm in the revised stack, to
+y = 17.29 mm, gives 1.38 mm nominal from the display solder to J1 and 1.42 mm
+from J1 to the SEL pads on both panels. The screening remainders are 0.93 and
+0.92 mm respectively. The PROG depth and Mono-side connector edge checks
+still apply. Check the upper rail and panel art before adopting the move.
+
+The script writes measured solid and signed-axis clearances to
+`measurements.json` and exports the three configurations of both panels as STEP.
+
+```sh
+.venv/bin/python hardware/eurorack/upper_stack_study.py /tmp/t3k-upper-stack --step
+```
+
 ## Preset display package fit screen
 
 ![Rail, aperture and display package comparison](figures/preset-display-fit-screen.svg)
@@ -108,7 +231,7 @@ and bend alongside the standoffs and mated J1/J2 in #20/#21.
 [Kingbright mechanical drawing](https://www.kingbrightusa.com/images/catalog/spec/acdc02-41surkwa-f01.pdf) ·
 [Houkem 2521 family drawing](https://img.waimaoniu.net/538/538-202108192048050973.jpg)
 
-The earlier USB and J1 models used a 20 × 10 mm display envelope.
+This earlier carrier comparison used the USB and J1 models with a 20 × 10 mm display envelope.
 This baseline screen replaces it with two dimensioned assemblies behind
 the original 16 × 6.50 mm aperture centered at (10.50, 12.15) mm on both
 panels. It checks the package, terminal and PCB geometry against the
@@ -232,6 +355,9 @@ and a JSON report covering all cuts and direct-mount conflicts.
 
 ## Compact USB-C extender trial
 
+This earlier study evaluated the UT2H-UT4F. See the [current PROG mounting
+requirements and catalog screen](usb-c-adapter.md#direct-faceplate-fit-study).
+
 Use the existing vertical jack centers at (25.34, 12.25) mm on Mono and (35.50, 12.25) mm
 on Stereo. The Mono display carrier ends at x=20.50 mm and the panel ends at x=30.18 mm.
 This leaves 4.84 mm on each side of the jack center. Allowing 0.25 mm per side gives a
@@ -239,7 +365,7 @@ This leaves 4.84 mm on each side of the jack center. Allowing 0.25 mm per side g
 plane. A centered 12.00 mm-high package also leaves 0.25 mm to the illustrative upper rail
 band at y=6.00 mm.
 
-The first sample candidate is the [ADT-Link UT2H-UT4F](https://www.adtlink.cn/en/product/UTT2-MF-12P.html),
+The earlier study used the [ADT-Link UT2H-UT4F](https://www.adtlink.cn/en/product/UTT2-MF-12P.html),
 a USB 2.0 flat extender with a right-angle male end for the Seed3. The supplier lists short
 lengths and [offers samples](https://www.adt.link/product/UTT2-MF-12P-Shop.html). Confirm the
 required lead length along the actual route before ordering. Measured in CadQuery from
@@ -301,7 +427,109 @@ solder projections, the J1/J2 mated bodies and pin mapping, the board-edge coppe
 standoff clearances, and the Seed3 and rail envelopes. Keep these as explicit #20/#21/#35
 fit checks before freezing the layout.
 
+## UT2D-UT4D clip and cable route
+
+The printed retention in this historical study is retired from the kit. The
+cable route remains a fit reference for the [direct faceplate fit study](usb-c-adapter.md#direct-faceplate-fit-study).
+
+The [ADT-Link UT2D-UT4D](https://www.adtlink.cn/en/product/UTT2-MF-13P.html)
+is a preterminated assembly with a low-profile right-angle Seed3 plug. The
+clip attaches directly to the front I/O PCB in both panels. The fixed 4.00 ×
+9.55 mm PROG openings remain at (25.34, 12.25) mm on 6 HP Mono and (35.50,
+12.25) mm on 8 HP Stereo, measured from the upper left of the panel. Use the
+broader I/O edge relief. The Seed3 plug must exit forward to stay within the
+39.8 mm depth target. [PROG wiring and sample checks](usb-c-adapter.md#kit-assembly)
+
+The model uses the May 7, 2026 vendor STEP for the connectors and transition
+positions. The assembly contains a separate open surface for the Seed-end
+heat-shrink. The gap between the modeled sleeves is about 24.91 mm in that
+drawing. Use the supplier's definition of ordered length as the
+exposed ribbon span for the stock lengths under comparison. Model 1.40 mm
+ribbon thickness from the product description and 8.62 mm width from the
+STEP. Use a 6 mm centerline radius as a comparison target. Verify actual free
+length, rigid transitions and permitted bending
+and twist on a sample. [Model archive and wire-length definition](https://www.adtlink.cn/en/product/UTT2-MF-13P.html)
+
+The removable clip base and keeper capture the front sleeve around its two
+axial stops. Use two 2.20 mm mechanical holes in the I/O board, at X = PROG +
+1.67 mm and Y = PROG + 8.80 mm and +12.90 mm. The keeper shares the upper M2
+screw with the base. The rear throat lets the ribbon leave the clip without
+pinching it. The I/O-board standoffs carry plug forces to the panel. The cable
+arrives terminated and passes USB signals without a carrier PCB or any
+connections on J1/J2. [Editable clip study](../../hardware/eurorack/usb_adt_13p_clip_study.py)
+
+![Direct-to-I/O clip with its keeper and mounting screws](figures/usb-adt-13p-clip.svg)
+
+The clip geometry stops the supplier sleeve in both insertion and extraction
+directions. Nominal clearance between the seated sleeve and clip is 0.064 mm
+on both variants. Before fixing the clip dimensions, use a coupon to verify
+that the sleeve fits and bears those loads without moving or loading the
+ribbon joints. Measure actual stock length and bend, check the grip on the
+Seed plug with the boards assembled, then exercise both front plug
+orientations under [#21](https://github.com/tahoma/t3k-diy-euro/issues/21).
+
+The full sleeves put the seated exit-to-exit distances at 29.46 mm on Mono
+and 32.02 mm on Stereo. A path that ignores all obstructions and twist still
+needs at least 38.04 mm on Mono and 40.45 mm on Stereo at R6 to match both exit
+directions. Even at the much tighter R2.4 used in the modeled 50 mm return,
+the necessary length on Mono is at least 32.89 mm. The 30 mm length falls
+short. The lower bound comes from the loss of forward progress while the
+cable turns away from its entry and exit tangents.
+
+The straight Seed-end heat-shrink runs forward from Z 34.35 mm to 19.35 mm.
+It crosses the existing processor PCB at Z 23.20–24.80 mm on both panels,
+regardless of cable length. The trial adds one **10.40 × 12.50 mm** slot with
+0.80 mm corner radii between the Seed socket rows. It spans X = Seed USB center
+±5.20 mm and Y = 27.60–40.10 mm on the panel. The slot carries the sleeve and
+the ribbon's return. The exact sleeve surface clears the processor at 0, 2.5
+and 5 mm of Seed plug withdrawal. Include routing, socket, and structural
+checks before adding this cutout to the processor design.
+
+The 100 mm trial used a rear loop to take up the extra ribbon. It stayed
+within 39.8 mm when seated, but touched the clip in the Mono trial and crossed
+itself on Stereo. The longer cable needs a different slack path and its own
+service check.
+
+![50 mm route on both panels showing Seed plug withdrawal](figures/usb-adt-13p-route.png)
+
+**The 50 mm route is the shortest stock length that clears in this CAD study.**
+The combined model passes the seated, 2.5 mm and 5 mm withdrawal checks on
+both panels. Across the sampled motion, the cable and clip stay within
+**38.49 mm** of the faceplate, leaving **1.31 mm** to the depth limit. The
+nearest modeled clearance to a provisional solder-side terminal envelope is
+0.15 mm on both panels. The board placement and PCB routing still need review.
+
+The ribbon passes through the clip axially, turns in behind the
+processor, and passes forward through the shared slot. A 2.40 mm centerline
+return bend brings the ribbon back to the sleeve below the board. This is the
+tightest bend in either variant. The routed span's sampled twist rate peaks at
+about 22 degrees per mm. The 5 mm withdrawal trial leaves 0.45 mm
+axial disengagement beyond the assumed 4.55 mm mating depth. The sample must
+show that the bend and twist are repeatable and that the plug can be gripped
+without loading the sleeve or the ribbon. The manufacturer provides no numeric
+bend or twist limit. [ADT-Link product notes](https://www.adtlink.cn/en/product/UTT2-MF-13P.html)
+
+[Route model](../../hardware/eurorack/usb_adt_13p_route_study.py) ·
+[50 mm cable path data](../../hardware/eurorack/usb_adt_13p_route_study.json) ·
+[100 mm trial data](../../hardware/eurorack/usb_adt_13p_100mm_trial.json) ·
+[Vector route drawing](figures/usb-adt-13p-route.svg)
+
+Run the two studies from the repository root using CadQuery, NumPy and SciPy.
+Both import the May 7, 2026 ADT STEP from the manufacturer's archive. The
+clip study exports the individual clip parts and the route study can export
+the two assemblies in the seated and withdrawn positions.
+
+```sh
+adt_step='/path/to/UT2D-UT4D 20260507.step'
+python3 hardware/eurorack/usb_adt_13p_clip_study.py /tmp/t3k-adt-clip \
+  --cable-step "$adt_step" --seed-step hardware/pcb/3d-models/ES_Daisy_Seed3_Rev5.step --assembly
+python3 hardware/eurorack/usb_adt_13p_route_study.py /tmp/t3k-adt-route \
+  --adt-step "$adt_step" --step
+```
+
 ## Full USB-C route and retainer
+
+This comparison predates the [archived I/O clip and 50 mm extender](#ut2d-ut4d-clip-and-cable-route).
 
 ![USB-C route and service on both panels, with the inlet retainer load path](figures/usb-seed-route.svg)
 
@@ -312,8 +540,8 @@ The USB-C openings remain at their established centers. The model uses the
 fixed ends and the right-angle male projecting toward the back of the module. Its cable
 center is offset 1.10 mm inboard at the vertical inlet. The supplier STEP shows a
 7.83 × 1.44 mm free ribbon cross-section. The checked model rounds it to 8.00 × 1.50 mm.
-Specify **88 mm of bendable span between rigid sleeves** to the supplier for both
-variants. The archived 50 mm drawing only has about 29.43 mm between sleeves, and the
+The earlier route assumed **88 mm of bendable span between rigid sleeves** for both
+variants. The model's 50 mm drawing only has about 29.43 mm between sleeves, and the
 supplier's catalog cable length does not establish the usable length of a different sample.
 
 Place the [official Seed3 Rev5 model](https://docs.daisy.audio/hardware/Seed3/#cad-files)
@@ -373,6 +601,9 @@ Use the fit and electrical checks in #20, #21 and #35 before releasing the board
 
 ## PCB-mounted USB-C inlet option
 
+This is a historical comparison. The [product PROG mounting](usb-c-adapter.md#kit-assembly)
+uses a factory-terminated connection and catalog retention.
+
 The fixed inlet centers allow a centered body up to 9.18 × 12.00 mm, with 0.25 mm
 nominal clearance to the panel edge, Mono display carrier and illustrative upper rail.
 The smallest threaded barrel found in this search was the
@@ -384,7 +615,7 @@ places its screw holes 18 mm apart. Rotating it for our opening puts its upper f
 at panel y=3.25 mm, in the rail band. No catalog threaded extender was verified for both
 panels at the current openings.
 
-The lead PCB-mounted candidate is the **Amphenol 12401951E412A**. The
+This comparison modeled the **Amphenol 12401951E412A**. The
 [manufacturer drawing](https://cdn.amphenol-cs.com/media/wysiwyg/files/drawing/12401951.pdf)
 gives 12.00 ±0.15 mm from PCB seating plane to mouth. At the trial I/O front plane,
 11.60 mm behind the finished 1.6 mm FR-4 face, the mouth sits 0.40 mm proud nominally.
@@ -430,8 +661,6 @@ needs a connection to the Seed3 plug. The onboard USB data pair does not appear 
 the Seed3's 40-pin headers. Using D29/D30 instead would change the reserved pin plan
 and the application and DFU path. See the
 [Seed3 interface map](interfaces.md) and [Daisy's bootloader builds](https://daisy.audio/blogs/blog/daisy-bootloader-now-open-source).
-Keep direct harness routing as the first #20/#21 prototype to compare with the
-existing ADT-Link route.
 
 ### Fixed-opening Amphenol harness trial
 
@@ -440,8 +669,8 @@ existing ADT-Link route.
 [CadQuery trial source](../../hardware/eurorack/usb_amphenol_harness_study.py) ·
 [Official Seed3 Rev5 CAD](https://docs.daisy.audio/hardware/Seed3/#cad-files)
 
-Use the Amphenol 12401951E412A at the existing center for the PCB-mounted
-prototype. The STEP trial uses a provisional **4.00 × 9.55 mm** opening at
+The Amphenol 12401951E412A model kept the existing inlet centers. The STEP
+trial uses a provisional **4.00 × 9.55 mm** opening at
 (25.34, 12.25) mm on Mono and (35.50, 12.25) mm on Stereo, 90° rotated.
 The visible face remains the depth datum. Restore the I/O PCB at the connector.
 Keep the shared processor's upper-right relief. Check the actual shell, panel
@@ -607,12 +836,11 @@ from the repository root and point the last flag at the installed KiCad model.
 [Hirose DF13 header](https://www.hirose.com/en/product/p/CL0536-0156-0-25) ·
 [Matching cable housing](https://www.hirose.com/product/p/CL0536-0006-8-00)
 
-Build the next GCT fit prototype with the dedicated harness plugged directly
-into the shared 0.80 mm carrier. Fit the 7-position side-entry through-hole
-DF13-7P-1.25DS(25) on the carrier's inboard face. Rotate its pin row along
-module depth and point the keyed DF13-7S-1.25C cable housing toward the
-module top. Extend the same carrier through the I/O plane on both variants.
-The front GCT pose and the 4.00 × 9.55 mm trial slot keep their locations.
+This earlier GCT model plugged a dedicated harness directly into a 0.80 mm
+carrier. Its inboard face held the 7-position DF13-7P-1.25DS(25), with the
+pin row along module depth and the matching keyed housing toward the module
+top. The modeled carrier extended through the I/O plane on both variants
+while keeping the 4.00 × 9.55 mm front opening fixed.
 
 The I/O PCB captures the carrier at its two locating tabs. Use isolated
 mechanical retention and an I/O-to-panel standoff load path. Remove the seven
@@ -706,8 +934,9 @@ for each variant, with the tool approach, released plug and side-travel volumes.
 
 #### Mechanical-only support and a rear USB-C receptacle
 
-The direct-harness trial above makes the I/O attachment mechanical only.
-The two-receptacle package below was screened separately as an alternative.
+This earlier two-receptacle package was screened with a straight rear plug.
+The [factory extender reference](usb-c-adapter.md#kit-assembly) carries the two
+CC contacts independently through the cable assembly.
 
 For a second inline GCT receptacle, the compact arrangement at a rear mouth
 depth of 18.84 mm puts the rear housing through the I/O PCB and the plug boot
@@ -725,8 +954,8 @@ wire. Simple CC1-to-CC1 and CC2-to-CC2 wiring works only when the two carrier
 plugs select the same path. With the internal plug fixed, one external
 orientation can lose host attach and VBUS. Shorting the CC pins can interfere
 with VCONN. A powered USB 2.0 hub with independent upstream and downstream
-Type-C attach and VBUS control can support a standard rear cable. For a
-passive prototype, carry both CC paths in the dedicated Seed harness.
+Type-C attach and VBUS control can support a standard rear cable. A dedicated
+Seed harness can present both CC paths without an intervening C-to-C cable.
 See [USB Type-C Release 2.5, §§2.2–2.3.1](https://usb.org/document-library/usb-type-cr-cable-and-connector-specification-release-25)
 and the [USB-IF keyed desktop front-panel cable, §3.2.1](https://www.usb.org/sites/default/files/USB3p1_Front_Panel_CabCon_Implment_Doc_Rev1p1.pdf#page=20).
 
@@ -786,7 +1015,16 @@ These trials use a 1.6 mm faceplate and 1.6 mm I/O PCB. Encoder calculations inc
 | **10 mm I/O plane** | A 2.5 mm rear spacer leaves a 1.0 mm body gap, 1.4 mm of nominal signal lead beyond the PCB and 0.4 mm of bushing beyond the assumed nut. The 1.5 mm anodized target leaves 0.5 mm. A 2.0 mm faceplate would leave zero nominal bushing beyond the nut. Compare thinner rear spacers if the lead tolerances permit. | Standard Alpha pots sit at roughly their nominal plane. Seat the Qingpu jack shoulder against the faceplate so its body floats 1.0 mm. This leaves 0.9 mm nominal lead past the I/O PCB. Raising the PCB plane to 10.5 mm to accommodate tall pots reduces jack projection to 0.4 mm. |
 | **9 mm I/O plane**  | A 2.0 mm rear spacer leaves a 0.5 mm body gap, 1.9 mm of nominal signal lead beyond the PCB and 0.9 mm of bushing beyond the assumed nut.                                                                                                                                                                           | Qingpu jacks seat at their nominal height. The shorter CTS pot can float 0.5 mm with 1.0 mm nominal tail beyond the PCB. Check the M9 cutout, nut and washer and decide where a center detent is desirable.                                                                           |
 
-Start with the 10 mm trial and the standard Alpha/Qingpu parts. Compare the 9 mm trial
+Start with the 10 mm trial and the standard Alpha/Qingpu parts. The table above
+uses the original 2.5 mm spacer estimate. For the coupon, try the stock aluminum
+`AS50-16-6` ring, 8.1 mm ID × 12.7 mm OD × 2.38 ± 0.125 mm thick. It gives
+1.28 mm nominal lead projection and 0.52 mm nominal bushing margin with
+1.6 mm FR-4. The exact encoder's locating feature, clearance to nearby parts,
+and anti-rotation under normal knob use are #20 bench checks. The custom spacer
+template on the rev-A drill sheet is historical. [Coupon procedure](../../hardware/eurorack/fit-coupon/README.md) ·
+[Stock spacer dimensions](https://www.aluminumspacers.com/as50-16-6)
+
+Compare the 9 mm trial
 if the tolerance margins or the remaining controls favor a shallower PCB plane. The
 original 5 mm-bushing ACZ11 cannot reach through a 1.6 mm board with its shoulder against
 the faceplate at either trial height. At 10 mm, its pins enter the PCB by only 0.5 mm.
@@ -806,8 +1044,8 @@ On a coupon, fasten the controls to the faceplate, locate the I/O PCB on its own
 then solder with the leads relaxed. Use undistorted through-hole joints with enough lead
 engagement for soldering and inspection, with the nuts and spacers taking push and plug
 loads. Check the minimum protrusion of each signal lead and where the retention tabs end.
-Register the spacer to resist rotation and verify bushing engagement with the actual
-hardware. For a first knob check, a nominal 9.9 mm insertion on the long D-shaft and
+Check rotation of the encoder and spacer and verify bushing engagement with the
+actual hardware. For a first knob check, a nominal 9.9 mm insertion on the long D-shaft and
 0.8 mm push with the [SPK-023A knob](stereo-preset-stackup.md#front-side-knob-travel) leave
 2.3 mm over the bushing in the 10 mm trial. Confirm depth, grip and travel on the sample.
 Check rear solder projection, the display and the vertical USB-C inlet against the mated
