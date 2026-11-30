@@ -223,6 +223,10 @@
   on Dev v1, Mono v1 and Stereo v1 with the shared processor. Carry the selected connector pair,
   orientation, placement datums, spacing and logical pin mapping across all three layouts.
   A bench extension may plug into that interface for probing or isolation.
+- Keep common rack power, codec audio stages and Seed-side bypass receivers on the processor.
+  Keep jack normaling, gate qualification, physical controls and the ID coding resistor on the
+  I/O boards. Mate only boards with the same interface revision. In Rev B J1 supplies panel power
+  from the processor and J2 carries rack-level audio; follow the current interface pinout.
 - Use the frozen v1 [resource map](docs/eurorack/interfaces.md#seed3-resource-allocation) and
   [ADR 0005](docs/eurorack/decisions/0005-seed3-resource-allocation.md) for schematic and firmware
   design. Track received-module checks in #80 before fabrication-package approval in #37 and

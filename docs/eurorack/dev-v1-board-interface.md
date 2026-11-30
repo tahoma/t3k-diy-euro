@@ -11,23 +11,26 @@ Start design work from the [four KiCad projects](../../hardware/eurorack/README.
 apply across all four projects. Work through [#3](https://github.com/tahoma/t3k-diy-euro/issues/3)
 for the bench fixture, [#20](https://github.com/tahoma/t3k-diy-euro/issues/20) for the stack and
 [#34](https://github.com/tahoma/t3k-diy-euro/issues/34) for the circuit/interface review.
+The Rev B KiCad drafts move common circuitry to the processor. **Mate Rev B boards only.**
+Earlier drafts carried processor VIN into J1.2/J1.4 and grounded J1.5. Mixing revisions
+can connect the new negative supply to an old positive VIN path or short the new +5 V
+supply to ground. Mark the revision at both ends and verify continuity unpowered.
 The current KiCad symbols capture the logical contacts. Exact connectors, physical pad
 mapping, board envelopes and stack height remain to be selected and verified in #20/#34/#35.
 
 ## Board ownership
 
-| PCB                    | Owns                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| ---                    | ---                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| Shared processing      | Seed3 socketing, core decoupling and VIN service access, codec and ADC connections, the reference-side ID pull-up, and Seed-side receiver bias or protection. Hosts the DNP MIDI RX logic header and BOOT/RESET service access. The Seed3 onboard USB-C remains the USB device port.                                                                                                                                                                        |
-| All three I/O boards   | Own external-facing circuits. Put audio jack normaling, attenuation/protection and output gain/drivers here, along with parameter pot/CV selection and conditioning, PRESET CV conditioning and insertion sensing, bypass gate conditioning/normaling, encoder, display, FX LED drivers, and the ID coding resistor. Put rail entry, protection and local I/O rail generation here. Export conditioned audio/control and regulated core power across J1/J2. |
-| Dev v1 I/O (ID 0x0)    | Use the Stereo control inventory as the bench superset. Provide accessible current-limited power, probes and default-open group links for stereo audio, six parameter pot/CV pairs, SEL encoder, SEL.CV and presence, both BYP and FX paths, and the display. Direct-mate to the shared processor and place bench access outside its keepout. Profile support remains unqualified.                                                                          |
-| Mono v1 I/O (ID 0x1)   | Fit the 6 HP mono controls and one set of audio, bypass and FX circuits. Give the unused right codec input a quiet, codec-compatible state. Leave its output unloaded and right FX output open, and keep unused right bypass/sense inputs at reviewed defaults. Keep the right contacts assigned to the right path for interchangeability.                                                                                                                  |
-| Stereo v1 I/O (ID 0x2) | Fit the 8 HP stereo controls with two audio paths, bypass gate/toggle pairs and FX indicators. Implement LEFT/MONO normaling when RIGHT is unpatched. The six parameter settings and PRESET selection are shared.                                                                                                                                                                                                                                           |
+| PCB                | Owns                                                                                                                                                                                                                                                    |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Shared processor   | Polarized rack inlet and protected bipolar rails, +5 V regulator, isolated Seed3 VIN and bench service input, left/right rack-to-codec and codec-to-rack stages, Seed3 bypass receivers, ID reference pull-up, local MIDI RX expansion and USB service. |
+| All I/O boards     | Audio jacks and physical normaling, six pot/CV controls and their protection/selection, protected SEL.CV and insertion sense, bypass jack/toggle conditioning, encoder, local display and FX circuits, and the ID coding resistor.                      |
+| Dev v1 (ID 0x0)    | Stereo jack/control inventory, rack-level audio isolation jumpers and probe posts, both bypass qualifiers and source shunts, and all 16 ID positions. The optional analog dry experiment needs access to the processor-side analog nodes.               |
+| Mono v1 (ID 0x1)   | One set of panel audio, bypass and FX hardware. Grounds the unused right rack-level input at J2.3 and leaves the right output, command and FX contact open. Both analog stages are fitted on the common processor.                                      |
+| Stereo v1 (ID 0x2) | Two panel audio and bypass paths with shared parameter controls and selector. LEFT/MONO normaling stays at the panel and needs qualification in #17.                                                                                                    |
 
 The [Dev v1 control-section plan](dev-v1-control-sections.md) lists the full bench inventory,
 current draft coverage, inter-board signals and isolated test sequence.
-The [fixed product schematics](product-io-draft.md) carry over the captured
-audio, bypass and ID stages. The [bench serial receiver](dev-v1-midi-select-bus.md)
+The [product schematics](product-io-draft.md) show how the fixed jack, bypass and ID circuits mate to the common stages. The [bench serial receiver](dev-v1-midi-select-bus.md)
 uses the processor-local expansion header.
 Use the [16-position Dev selector](dev-v1-audio-and-id.md#panel-id-shunt)
 to exercise the three assigned identities and all reserved bands.
@@ -42,13 +45,14 @@ insertion and push loads. Where a cable is needed, prefer a preterminated plug-i
 See the [front-panel assembly preference](requirements.md#accepted-requirements) and the
 [fixed-position encoder study](front-panel-sketch.md#fixed-position-encoder-study).
 
-The I/O board owns the entire raw-to-conditioned transfer. Rack-level CV, gate and audio never
-reach the Seed3 contacts. Preserve the signed EQ mapping across both the pot and jack source, and
-the six ADC scan indices independently of physical order. The effective bypass pins carry the
-post-normaling command. Apply toggle debounce upstream so it cannot swallow short external gates.
-PRESET jack presence is a separate digital signal that must detect a patched 0 V. The other eight
-presence contacts are routed reserves, with no v1 sensing dependency. A low from an unequipped
-front end conveys no patch-state information.
+Rack-level audio crosses J2 from the panel jacks into the processor attenuators and leaves
+the processor after the rack output drivers. Codec levels stay on the processor. Verify
+±15 V sustained audio faults, crosstalk, ringing, ground drops and partial-power behavior on
+the mated assembly. The I/O boards retain pot/CV and gate conditioning. Only the protected
+0–5 V PROCESS commands cross J1.14/.15. Their processor receivers produce the existing
+3.3 V Seed bypass inputs. Debounce the toggle before selecting the external gate.
+Keep the six ADC indices and required PRESET presence routing. The eight remaining presence routes
+stay reserved.
 
 The [Daisy Pod push-encoder circuit](hardware-compatibility.md#daisy-pod-push-encoder-reference)
 is a candidate for the PRESET A/B/push inputs on J1. Dev v1 can test the contacts and debounce
@@ -56,23 +60,24 @@ before selecting the product parts and pull-ups.
 
 ### Power, service and reference
 
-- Generate the proposed nominal +5 V **CORE_VIN** on the I/O PCB and qualify the full voltage window
-  at Seed3 VIN (H39), including current, contact drop, USB and partial-power cases in
-  [#14](https://github.com/tahoma/t3k-diy-euro/issues/14).
-  In the product, the I/O board accepts rack ±12 V. Each I/O PCB supplies its own local analog
-  and digital loads, including display, LEDs and logic. Rack rails and 3.3 V supply rails do not
-  cross J1/J2. Seed3 H21/H38 are analog/digital **outputs**, with no external regulator driving them.
-  Any independent bench VIN source requires a reviewed disconnect or isolation from I/O-sourced VIN.
-- The 3.3 V logic interface uses DGND. Qualify reset defaults, inactive drive, and injection with
-  either board unpowered. Allocate one set of I²C pull-ups after choosing the display and its
-  power sequencing in [#19](https://github.com/tahoma/t3k-diy-euro/issues/19). Check bus loading,
-  timing and display-related audio noise over the actual interconnect.
-- Codec audio and ADC signals use AGND. The core biases FRONTEND_ID_ADC from its qualified ADC
-  reference. Each I/O board returns its coding resistor via J2.20, a quiet AGND contact alongside
-  the sense contact. An open connection must continue to resolve to the guarded invalid-high region.
-  Verify return drop, ADC loading and settling against [the permanent ID bands](frontend-identification.md).
-  Repeated return contacts are the respective AGND/DGND nets. Their connection, current paths and
-  any shielding are layout/power decisions, including when both boards and USB are attached.
+- The processor takes rack ±12 V at J5, protects both rails, and generates +5 V locally
+  without rack +5 V. J1.2 and J1.4 export the protected bipolar rails. J1.5 exports
+  `CTRL_5V` for the I/O circuits. J1.1/3/8/13/26 return to the processor's DGND domain.
+  In the current I/O drafts the bipolar rails reach TP1/TP2. The planned pot/CV
+  circuits can use these rails after their integration review.
+  Qualify contact and ground drops, rail noise, inrush and partial-power behavior in
+  [#14](https://github.com/tahoma/t3k-diy-euro/issues/14). Seed H21/H38 are 3.3 V outputs
+  used locally.
+- J1 logic uses DGND and 3.3 V levels except the two bounded 0–5 V PROCESS commands.
+  Check startup defaults, rail ramps and input injection before connecting the Seed.
+  Allocate one set of I²C pull-ups once the display is selected in
+  [#19](https://github.com/tahoma/t3k-diy-euro/issues/19).
+- Rack audio, conditioned ADC and panel ID use AGND on J2. The core biases
+  `FRONTEND_ID_ADC`; the coding resistor and quiet return stay together at J2.19/.20.
+  Verify off-state behavior and settled voltage against the [permanent ID bands](frontend-identification.md).
+  Keep the processor's AGND/DGND bond. Review return currents with USB, rack power and
+  a loaded panel before accepting the layout.
+
 - Route PROG independently of J1/J2 to the Seed3 USB-C port with the
   [factory-terminated extender](usb-c-adapter.md#kit-assembly). Use catalog
   mounting hardware to carry insertion and withdrawal loads.
@@ -90,192 +95,115 @@ before selecting the product parts and pull-ups.
 
 ### Dev v1 bench power draft (#14)
 
-From **Board overview**, open **Bench power** in the
-[Dev v1 project](../../hardware/eurorack/dev-v1-io/t3k-euro-dev-v1-io.kicad_pro)
-and **Seed3 carrier and power** in the
+Open **Rack power and service** and **Seed3 carrier and power** in the
 [shared processing project](../../hardware/eurorack/processor/t3k-euro-processor.kicad_pro).
 [Bench power preview](figures/dev-v1-bench-power-draft.png) ·
-[Shared processing power draft preview](figures/processor-bench-power-draft.png)
+[Seed3 VIN isolation preview](figures/processor-bench-power-draft.png)
 
-Dev v1 J3 takes **+12 V DC** from a regulated, current-limited bench supply.
-J3.1 is `BENCH_12V_IN` and J3.2 is the return. D1 protects the converter
-from reversed bench polarity. The provisional through-hole RECOM
-R-78E5.0-0.5 converts 12 V to a nominal 5 V at `CORE_5V_REG`. C1 is
-10 µF at the protected input and C2 is 100 nF at the output. J4 is a keyed,
-**+5 V-only** service input with pin 1 positive and pin 2 return. It bypasses
-the converter for independent processor testing. D2 and D3 limit reverse
-current into the respective sources. Their forward drop and reverse leakage
-need measurement. The bench supply provides overcurrent protection during
-these checks. The rack connector, −12 V analog feed and assembled rail
-budget remain downstream power work.
-[RECOM converter datasheet](https://recom-power.com/pdf/Innoline/R-78E-0.5.pdf)
-· [1N5817 datasheet](https://www.vishay.com/docs/88525/1n5817.pdf)
+Use processor J5 for rack service or current-limited bipolar bench power through a verified
+rack-style fixture. J6 permits isolated +5 V Seed-only bring-up. Processor JP80 selects the
+regulated supply (1–2) or service input (2–3). Open leaves the Seed supply feed disconnected.
+JP1 separately disconnects Seed VIN at H39. Set shunts with USB and external power removed.
+The separate service input does not generate bipolar rails or energize the panel.
+With rack power present, JP80 and JP1 isolate Seed VIN only. The panel supply rails remain live.
+The Schottky drops, converter headroom and USB backfeed limits need bench measurement.
+[RECOM converter](https://recom-power.com/pdf/Innoline/R-78E-0.5.pdf) ·
+[Seed3 power, datasheet pp. 10–12](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Daisy_Seed3_datasheet.pdf#page=10)
 
-| Dev v1 JP2 | Source routed to CORE_VIN |
-| ---------- | ------------------------- |
-| Open       | Neither source            |
-| Pins 1–2   | +12 V through U1 and D2   |
-| Pins 2–3   | +5 V service through D3   |
-
-Fit only one shunt on JP2 and move it with both supplies and USB off.
-J1.2 and J1.4 feed `CORE_VIN` across the board-to-board connection. J1.1/3/5/8/13/26
-return to DGND on both boards. On the processor, JP1 defaults open for
-USB-only operation and isolation. Fit JP1 with all power removed to route
-`CORE_VIN` to `SEED_VIN` at Seed3 H39. C1 provides 100 nF at H39.
-NT1 ties H20 AGND and H40 DGND outside the Seed. Keep that tie near the
-socket and review return routing during PCB layout. H21 and H38 are Seed
-regulator outputs. The Seed3 datasheet gives a 4–17 V VIN operating range
-and permits onboard USB alongside VIN. VBUS stays on the USB path and can
-be measured through a test breakout. It has no J1 contact.
-[Seed3 power and grounding, datasheet pp. 10–12](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Daisy_Seed3_datasheet.pdf#page=10)
-
-| Probe | Dev v1                   | Shared processing |
-| ----- | ------------------------ | ----------------- |
-| TP1   | BENCH_12V_IN             | CORE_VIN          |
-| TP2   | CORE_VIN after JP2       | SEED_VIN / H39    |
-| TP3   | DGND at converter        | DGND              |
-| TP4   | CORE_5V_REG before D2    |                   |
-| TP5   | CORE_5V_12V before JP2   |                   |
-| TP6   | DGND at service selector |                   |
-| TP7   | DGND at +12 V input      |                   |
-
-Use 2.54 mm male Berg posts on Dev v1 for grabber and hook clips. Keep the
-ground posts near their respective measurements and label the supply voltage
-or signal level on the PCB. Fit the shared processor's optional posts on
-bench units. Leave those posts unpopulated in the panel stack until their
-clearance is verified. As Dev v1 logic circuits are captured, group their
-probe posts with a nearby ground for the logic analyzer. Use the power posts
-with the DVM or scope.
-
-#### Bench and USB backfeed checks
-
-1. With both DC inputs and USB off and the Seed removed, verify J1
-   straight-through continuity, ground (including NT1), D1/D2/D3 polarity,
-   both JP2 selections and JP1 isolation. Open the Dev signal-group shunts
-   and verify isolation before attaching the processor for power-only checks.
-   If a test needs J2 physically disconnected with J1 attached, use a verified breakout fixture.
-2. With JP2 and JP1 open, apply nominal +12 V to J3 at a low diagnostic
-   current limit. Check U1 output at TP4 independently. Step a dummy load
-   at TP5 through 100 and 250 mA after checking the parts and fixture
-   ratings and setting the supply limit for each step. Record converter
-   startup, ripple, load-step response, input current limit and D2 drop.
-3. With power off, select JP2 pins 1–2 and fit processor JP1. Repeat the
-   load steps at processor TP2 to include the mated contacts and shunts. Then
-   disconnect J3, move JP2 to pins 2–3 and repeat using nominal +5 V at
-   J4. Use **4.25–5.25 V steady at H39** as the provisional bench window
-   and verify that it stays above **4.0 V** during load steps after
-   startup. Actual Seed3 current and inrush remain to be measured.
-4. To check the carrier in reverse, keep the Seed out and both bench
-   supplies disconnected, open JP1 and apply current-limited 5 V to
-   Dev v1 TP2. For each JP2 selection, monitor the corresponding inactive
-   source. Check TP4 and J3.1 in 12 V mode and J4.1 in 5 V mode. Use a
-   1 kΩ load to ground at each measurement point. The provisional pass
-   limit is **100 mV across 1 kΩ after 5 seconds** (100 µA into the load).
-   Record transient peaks and stop if an inactive branch stays powered.
-5. Repeat with the received Seed3. For **USB-only**, start with both
-   jumpers open and both external supplies disconnected. Confirm USB
-   enumeration and probe H39 and the isolated `CORE_VIN`. Repeat with
-   JP1 fitted and each JP2 selection, changing shunts with power off.
-   Apply the inactive-branch load and limit to `CORE_VIN` with JP1 open
-   and to the source-side points from step 4 with both shunts fitted.
-   For **bench-only**, test both JP2 selections with JP1 fitted and the
-   USB host disconnected. Apply the same 1 kΩ load and limit to
-   device-side VBUS using a USB-C breakout.
-6. After each single-source check passes, test **both powered** for each
-   JP2 selection, then remove each supply in turn. Monitor H39 and the
-   Seed3 3.3 V rails, verify USB enumeration with the data cable, and
-   measure voltage on the disabled branch. Use a current measurement with
-   known direction if an attached source can sink current. Measure the
-   all-off discharge. Repeat on the populated carrier with its intended
-   connections to check for injection through signal paths.
-
-KiCad 10.0.8 ERC passes on both sheets. The exported power netlists confirm
-the J1 mapping, source and isolation jumper pins, diode directions, and
-the Berg probe nets. Physical backfeed and load tests are pending under #14.
-The remaining unassigned J1/J2 and Seed socket connections use explicit
-placeholders. Replace those markers as the remaining circuits are captured.
-
-Dev v1 has a [left-audio bench selector](left-audio-path.md#optional-dev-v1-analog-bypass)
-for comparing the Seed3 path with buffered analog dry. The shared J1/J2
-interface and production bypass command remain as specified below.
+1. With USB and supplies disconnected and Seed removed, verify J1/J2 mate orientation,
+   J5/negative stripe, the protected rails and AGND/DGND bond. Verify that no borrowed
+   I/O board uses the earlier mating pinout. Start with the signal links and both VIN
+   jumpers open.
+2. Current-limit rack-style bipolar power and prove the protected analog rails plus CTRL_5V
+   with the processor alone, then with a mated I/O board. Measure DC, drop/ripple, startup
+   and load steps on the processor and at J1. Confirm rail margin for 20 Vpp into 10 kΩ.
+3. With all power off, select normal VIN at JP80 and close JP1. Repeat the VIN load steps
+   up to the qualified budget. Disconnect rack power and check the +5 V service selection
+   separately. Use **4.25–5.25 V steady at H39** and above **4.0 V** during load steps as
+   provisional bench targets. Record dropout and Schottky drop.
+4. Exercise USB-only, rack-only, +5 V-only, dual-source and all-off cases with the received
+   Seed. Check startup and disconnection in both orders, VBUS and disabled-input backfeed,
+   panel rail injection, and the DNP expansion allowance. For an inactive protected source,
+   test the provisional 100 mV across 1 kΩ limit after five seconds. Repeat with the panel
+   attached and during USB enumeration. Final limits and evidence belong to #14/#21/#39.
 
 ## Draft numbered pinout
 
-34 signals cross the interface. J1 adds two VIN and six DGND contacts. J2 adds eight AGND contacts.
+34 signals cross the interface. J1 uses three supply and five DGND contacts. J2 adds eight AGND contacts.
 `Hn` is a physical Seed3 header contact. `I/O → core` means the fitted I/O board drives the signal.
 The three front ends reuse each contact number. Reserved and right-channel contacts retain their
 roles on boards where the hardware is unpopulated.
 
 ### J1, upper connector, 30 logical contacts
 
-Logic signals are in the 3.3 V domain and reference DGND. Pair the two VIN contacts with the nearby
-power returns. The selected connector pair must be rated with margin for startup and
-continuous current. Parallel contact count alone does not establish that rating.
+J1 supplies the panel and carries its logic. Verify rating and transient drop on the exact
+connector. The two PROCESS commands are bounded 0–5 V signals to the processor receivers.
+SEED-side `BYPASS_EFFECTIVE_L/R` remain 3.3 V nets downstream of those receivers.
 
-|   J1 | Net                   | Direction / use                   | Seed3     |
-| ---: | ---                   | ---                               | ---       |
-|    1 | DGND                  | Power return                      | H40       |
-|    2 | CORE_VIN              | I/O → core                        | H39 VIN   |
-|    3 | DGND                  | Power return                      | H40       |
-|    4 | CORE_VIN              | I/O → core                        | H39 VIN   |
-|    5 | DGND                  | Logic return                      | H40       |
-|    6 | DISPLAY_SCL           | Bidirectional, open-drain         | H12 / D11 |
-|    7 | DISPLAY_SDA           | Bidirectional, open-drain         | H13 / D12 |
-|    8 | DGND                  | Logic return                      | H40       |
-|    9 | PRESET_ENCODER_A      | I/O → core                        | H4 / D3   |
-|   10 | PRESET_ENCODER_B      | I/O → core                        | H5 / D4   |
-|   11 | PRESET_ENCODER_PUSH   | I/O → core                        | H6 / D5   |
-|   12 | CV_PRESET_PRESENT     | I/O → core, required              | H33 / D26 |
-|   13 | DGND                  | Logic return                      | H40       |
-|   14 | BYPASS_EFFECTIVE_L    | I/O → core                        | H30 / D23 |
-|   15 | BYPASS_EFFECTIVE_R    | I/O → core                        | H31 / D24 |
-|   16 | PROCESS_LED_L         | Core → I/O                        | H35 / D28 |
-|   17 | PROCESS_LED_R         | Core → I/O                        | H34 / D27 |
-|   18 | CV_INPUT_GAIN_PRESENT | I/O → core, reserved              | H1 / D0   |
-|   19 | CV_OUTPUT_PRESENT     | I/O → core, reserved              | H8 / D7   |
-|   20 | CV_BASS_PRESENT       | I/O → core, reserved              | H9 / D8   |
-|   21 | CV_MID_PRESENT        | I/O → core, reserved              | H10 / D9  |
-|   22 | CV_TREBLE_PRESENT     | I/O → core, reserved              | H11 / D10 |
-|   23 | CV_NOISE_GATE_PRESENT | I/O → core, reserved              | H14 / D13 |
-|   24 | BYPASS_GATE_PRESENT_L | I/O → core, reserved              | H36 / D29 |
-|   25 | BYPASS_GATE_PRESENT_R | I/O → core, reserved              | H37 / D30 |
-|   26 | DGND                  | Expansion return                  | H40       |
-|   27 | EXP_GPIO_D1           | Spare, preferred SPI3 MISO        | H2 / D1   |
-|   28 | EXP_GPIO_D2           | Spare, preferred SPI3 SCLK        | H3 / D2   |
-|   29 | EXP_GPIO_D6           | Spare, preferred SPI3 MOSI        | H7 / D6   |
-|   30 | EXP_GPIO_D25          | Spare, preferred SPI3 software CS | H32 / D25 |
+|  J1 | Net                   | Direction / use                          | Seed3                |
+| --: | --------------------- | ---------------------------------------- | -------------------- |
+|   1 | DGND                  | Power return                             | H40                  |
+|   2 | AUDIO_+12V            | Core → I/O, protected positive rack rail | —                    |
+|   3 | DGND                  | Power return                             | H40                  |
+|   4 | AUDIO_-12V            | Core → I/O, protected negative rack rail | —                    |
+|   5 | CTRL_5V               | Core → I/O, regulated panel supply       | —                    |
+|   6 | DISPLAY_SCL           | Bidirectional, open-drain                | H12 / D11            |
+|   7 | DISPLAY_SDA           | Bidirectional, open-drain                | H13 / D12            |
+|   8 | DGND                  | Logic return                             | H40                  |
+|   9 | PRESET_ENCODER_A      | I/O → core                               | H4 / D3              |
+|  10 | PRESET_ENCODER_B      | I/O → core                               | H5 / D4              |
+|  11 | PRESET_ENCODER_PUSH   | I/O → core                               | H6 / D5              |
+|  12 | CV_PRESET_PRESENT     | I/O → core, required                     | H33 / D26            |
+|  13 | DGND                  | Logic return                             | H40                  |
+|  14 | PROCESS_CMD_L         | I/O → core, bounded 0–5 V                | Receiver → H30 / D23 |
+|  15 | PROCESS_CMD_R         | I/O → core, bounded 0–5 V                | Receiver → H31 / D24 |
+|  16 | PROCESS_LED_L         | Core → I/O                               | H35 / D28            |
+|  17 | PROCESS_LED_R         | Core → I/O                               | H34 / D27            |
+|  18 | CV_INPUT_GAIN_PRESENT | I/O → core, reserved                     | H1 / D0              |
+|  19 | CV_OUTPUT_PRESENT     | I/O → core, reserved                     | H8 / D7              |
+|  20 | CV_BASS_PRESENT       | I/O → core, reserved                     | H9 / D8              |
+|  21 | CV_MID_PRESENT        | I/O → core, reserved                     | H10 / D9             |
+|  22 | CV_TREBLE_PRESENT     | I/O → core, reserved                     | H11 / D10            |
+|  23 | CV_NOISE_GATE_PRESENT | I/O → core, reserved                     | H14 / D13            |
+|  24 | BYPASS_GATE_PRESENT_L | I/O → core, reserved                     | H36 / D29            |
+|  25 | BYPASS_GATE_PRESENT_R | I/O → core, reserved                     | H37 / D30            |
+|  26 | DGND                  | Expansion return                         | H40                  |
+|  27 | EXP_GPIO_D1           | Spare, preferred SPI3 MISO               | H2 / D1              |
+|  28 | EXP_GPIO_D2           | Spare, preferred SPI3 SCLK               | H3 / D2              |
+|  29 | EXP_GPIO_D6           | Spare, preferred SPI3 MOSI               | H7 / D6              |
+|  30 | EXP_GPIO_D25          | Spare, preferred SPI3 software CS        | H32 / D25            |
 
 ### J2, lower connector, 20 logical contacts
 
-Audio contacts use the codec-domain swing and bias. ADC contacts use the qualified unipolar Seed3
+Audio contacts use rack-domain levels. ADC contacts use the qualified unipolar Seed3
 ADC range, bounded by its local reference. [#15](https://github.com/tahoma/t3k-diy-euro/issues/15),
 [#17](https://github.com/tahoma/t3k-diy-euro/issues/17) and
 [#24](https://github.com/tahoma/t3k-diy-euro/issues/24) establish actual voltage limits, bias, source
-and load impedances, and powered/unpowered tolerance. Retain adjacent AGND paths. Verify clean audio,
-channel isolation, preset CV acquisition and ID margins with the actual cable or mating connector.
+and load impedances, and powered/unpowered tolerance. Retain the adjacent AGND paths. Verify clean audio,
+channel isolation, connector faults, preset CV acquisition and ID margins with the actual cable or mating connector.
 
-|   J2 | Net                    | Direction / use                    | Seed3                    |
-| ---: | ---                    | ---                                | ---                      |
-|    1 | AGND                   | Audio input L return               | H20                      |
-|    2 | SEED_AUDIO_IN_L        | I/O → core                         | H16                      |
-|    3 | SEED_AUDIO_IN_R        | I/O → core                         | H17                      |
-|    4 | AGND                   | Audio input R return               | H20                      |
-|    5 | AGND                   | Audio output L return              | H20                      |
-|    6 | SEED_AUDIO_OUT_L       | Core → I/O                         | H18                      |
-|    7 | SEED_AUDIO_OUT_R       | Core → I/O                         | H19                      |
-|    8 | AGND                   | Audio output R return              | H20                      |
-|    9 | CONTROL_INPUT_GAIN_ADC | I/O → core                         | H22 / D15 / A0 / index 0 |
-|   10 | CONTROL_OUTPUT_ADC     | I/O → core                         | H23 / D16 / A1 / index 1 |
-|   11 | AGND                   | ADC return                         | H20                      |
-|   12 | CONTROL_BASS_ADC       | I/O → core                         | H24 / D17 / A2 / index 2 |
-|   13 | CONTROL_MID_ADC        | I/O → core                         | H25 / D18 / A3 / index 3 |
-|   14 | CONTROL_TREBLE_ADC     | I/O → core                         | H26 / D19 / A4 / index 4 |
-|   15 | AGND                   | ADC return                         | H20                      |
-|   16 | CONTROL_NOISE_GATE_ADC | I/O → core                         | H27 / D20 / A5 / index 5 |
-|   17 | CONTROL_PRESET_ADC     | I/O → core                         | H28 / D21 / A6 / index 6 |
-|   18 | AGND                   | PRESET ADC return                  | H20                      |
-|   19 | FRONTEND_ID_ADC        | Core-biased sense, resistor on I/O | H29 / D22 / A7 / index 7 |
-|   20 | AGND                   | ID coding resistor return          | H20                      |
+|  J2 | Net                    | Direction / use                    | Seed3                        |
+| --: | ---------------------- | ---------------------------------- | ---------------------------- |
+|   1 | AGND                   | Audio input L return               | H20                          |
+|   2 | RACK_AUDIO_IN_L        | I/O → core, rack-level audio       | Processor input stage → H16  |
+|   3 | RACK_AUDIO_IN_R        | I/O → core, rack-level audio       | Processor input stage → H17  |
+|   4 | AGND                   | Audio input R return               | H20                          |
+|   5 | AGND                   | Audio output L return              | H20                          |
+|   6 | RACK_AUDIO_OUT_L       | Core → I/O, rack-level audio       | H18 → processor output stage |
+|   7 | RACK_AUDIO_OUT_R       | Core → I/O, rack-level audio       | H19 → processor output stage |
+|   8 | AGND                   | Audio output R return              | H20                          |
+|   9 | CONTROL_INPUT_GAIN_ADC | I/O → core                         | H22 / D15 / A0 / index 0     |
+|  10 | CONTROL_OUTPUT_ADC     | I/O → core                         | H23 / D16 / A1 / index 1     |
+|  11 | AGND                   | ADC return                         | H20                          |
+|  12 | CONTROL_BASS_ADC       | I/O → core                         | H24 / D17 / A2 / index 2     |
+|  13 | CONTROL_MID_ADC        | I/O → core                         | H25 / D18 / A3 / index 3     |
+|  14 | CONTROL_TREBLE_ADC     | I/O → core                         | H26 / D19 / A4 / index 4     |
+|  15 | AGND                   | ADC return                         | H20                          |
+|  16 | CONTROL_NOISE_GATE_ADC | I/O → core                         | H27 / D20 / A5 / index 5     |
+|  17 | CONTROL_PRESET_ADC     | I/O → core                         | H28 / D21 / A6 / index 6     |
+|  18 | AGND                   | PRESET ADC return                  | H20                          |
+|  19 | FRONTEND_ID_ADC        | Core-biased sense, resistor on I/O | H29 / D22 / A7 / index 7     |
+|  20 | AGND                   | ID coding resistor return          | H20                          |
 
 ### Numbering and mating
 
@@ -294,7 +222,7 @@ J2 odd    19  17  …   3   1
             BOTTOM EDGE
 ~~~
 
-Map `J1.n → J1.n` and `J2.n → J2.n`. Mirror the opposite face as required by the exact
+Match Rev B assemblies and map `J1.n → J1.n` and `J2.n → J2.n`. Mirror the opposite face as required by the exact
 mating drawings. Mark pin 1 and verify continuity and resistance to reversed, offset and
 wrong-header mating before applying power. Use common standoff datums to support the stack
 and verify insertion access independently of connector contacts. Connector selection is open.

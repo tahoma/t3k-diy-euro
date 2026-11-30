@@ -1,52 +1,45 @@
 # Dev v1 audio and panel ID
 
-Dev v1 provides separate left and right analog input and output stages for
+Dev v1 brings out separate left and right rack jacks and isolation shunts for
 [#17](https://github.com/tahoma/t3k-diy-euro/issues/17). Leave sections open
 for bench injection, configure a single codec channel to emulate T3K Mono,
-or connect both for ST3K Stereo. The [Dev v1 control-section plan](dev-v1-control-sections.md)
+or connect both for ST3K Stereo. The common processor supplies the active audio stages.
+The [Dev v1 control-section plan](dev-v1-control-sections.md)
 covers the rest of the Mono/Stereo front-panel inventory and isolation
 points.
 
 Open the [Dev v1 project](../../hardware/eurorack/dev-v1-io/t3k-euro-dev-v1-io.kicad_pro).
-From **Board overview**, open **Left audio bench** for the left circuit and J2,
-**Right audio bench** for the right circuit, or **Panel ID selector** to review
+From **Board overview**, open **Left audio bench** or **Right audio bench** for jacks
+and isolation, **Processing board interface** for J2, or **Panel ID selector** for
 the 16 settings. The bypass circuits have separate left and right sheets.
 
 - [Dev v1 board overview preview](figures/dev-v1-io-overview-draft.png)
 - [Left audio and test points](left-audio-path.md)
 - [Right audio schematic](../../hardware/eurorack/dev-v1-io/t3k-euro-dev-v1-audio-right.kicad_sch) · [Preview](figures/dev-v1-right-audio-draft.png)
 - [ID selector schematic](../../hardware/eurorack/dev-v1-io/t3k-euro-dev-v1-panel-id.kicad_sch) · [Preview](figures/dev-v1-panel-id-draft.png)
-- [Shared processor project](../../hardware/eurorack/processor/t3k-euro-processor.kicad_pro), **Seed3 carrier and power** · [Audio and ID draft preview](figures/processor-stereo-id-draft.png)
+- [Shared processor project](../../hardware/eurorack/processor/t3k-euro-processor.kicad_pro) · [Audio stages and codec pins](left-audio-path.md#input-and-output)
 
 ## Audio links
 
-The right stage duplicates the left OPA1652 Audio circuit, including
-proposed BAT46 input clamps, the divider before the codec, a separate
-output amplifier and an 82 Ω output resistor. Both channels use the same
-bench ±12 V analog supply at J5. They have independent input/output links
-and probes. The optional gate-controlled analog bypass remains a left
-channel experiment. [Bypass fixture](dev-v1-bypass-controls.md)
+The common processor carries both through-hole AD823 stages and their supply.
+Dev JP3/JP4 isolate the left rack jacks and JP8/JP9 isolate the right. TP108
+and TP118 probe the jack-side rack inputs. TP106 and TP116 probe the rack
+outputs with their respective links closed. TP107 and TP117 provide AGND.
+Use the processor's TP201/TP211 to probe the codec inputs and TP202/TP212 to
+inject at the output drivers with the Seed removed or its output isolated.
+[Shared stage and test points](left-audio-path.md)
 
-JP8 links the conditioned right input or an AGND termination to J2.3
-and Seed3 H17. The termination is for Mono emulation and must be checked
-with the actual codec. JP9 isolates J2.7 / Seed3 H19 from the right output
-amplifier. With both links open, use TP114 to probe the right input stage and
-TP115 to inject a codec-level test signal into the right output driver.
-Use TP116 for rack OUT.R, TP117 for AGND, and TP118 for rack IN.R.
+| Bench setup                  | JP10 ID   | JP8 right input               | JP9 right output |
+| ---------------------------- | --------- | ----------------------------- | ---------------- |
+| Dev v1, isolated first power | 1–2 · 0x0 | Open                          | Open             |
+| Emulate Mono v1              | 3–4 · 0x1 | 2–3 · RACK_AUDIO_IN_R to AGND | Open             |
+| Emulate Stereo v1            | 5–6 · 0x2 | 1–2 · route IN.R              | Closed           |
+| Invalid-ID startup check     | Open      | Open                          | Open             |
 
-| Bench setup                  | JP10 ID   | JP8 right input              | JP9 right output |
-| ---------------------------- | --------- | ---------------------------- | ---------------- |
-| Dev v1, isolated first power | 1–2 · 0x0 | Open                         | Open             |
-| Emulate Mono v1              | 3–4 · 0x1 | 2–3 · terminate H17 at AGND  | Open             |
-| Emulate Stereo v1            | 5–6 · 0x2 | 1–2 · route conditioned IN.R | Closed           |
-| Invalid-ID startup check     | Open      | Open                         | Open             |
-
-Keep JP3 and JP4 open for the first isolated left-stage tests. Fit them
-with JP5 at 1–2 when the left stages are qualified and the codec path is
-wanted. Change shunts with the audio, USB and bench sources off. The
-Stereo fixture provides independent inputs for calibration and crosstalk
-measurements. The automatic LEFT-to-RIGHT normalization of the ST3K
-front panel remains a #17 circuit and acceptance task.
+Fit the left shunts when the processor stages are qualified and the jack
+path is needed. Change shunts with audio, USB and bench sources disconnected.
+The standalone analog experiment still uses the separately powered #18 adapter.
+[Bypass fixture](dev-v1-bypass-controls.md)
 
 ## Panel ID shunt
 

@@ -20,22 +20,23 @@ The [10 mm fit coupon](fit-coupon/README.md) has small unpowered Mono and Stereo
 
 Each project opens on **Board overview** (page 1). Open a child by double-clicking
 its sheet box or selecting it in the schematic hierarchy. The shared processor
-has **Front-end connectors** for J1/J2 and **Seed3 carrier and power** for the
-module and its support circuits.
+has **Rack power and service**, **Front-end connectors**, **Seed3 carrier and power**,
+two **Audio stage** sheets, and **Bypass receivers**. The I/O projects use the same
+Rev B mating assignments. The [interface draft](../../docs/eurorack/dev-v1-board-interface.md)
+records the change from the earlier power and signal directions.
 
 Overview previews for [Dev v1](../../docs/eurorack/figures/dev-v1-io-overview-draft.png),
 [Mono v1](../../docs/eurorack/figures/mono-v1-io-overview.png),
 [Stereo v1](../../docs/eurorack/figures/stereo-v1-io-overview.png) and
 [the shared processor](../../docs/eurorack/figures/processor-overview.png).
 
-Dev v1 provides **Bench power**, **Processing board interface**, left and right
-audio and bypass sheets, and **Panel ID selector**. The Dev v1 bench shunts are
+Dev v1 provides **Processing board interface**, left and right audio jack and bypass sheets, and **Panel ID selector**. The Dev v1 bench shunts are
 documented in the [#14 power draft](../../docs/eurorack/dev-v1-board-interface.md#dev-v1-bench-power-draft-14),
 [audio and ID guide](../../docs/eurorack/dev-v1-audio-and-id.md) and
 [#18 bypass guide](../../docs/eurorack/dev-v1-bypass-controls.md). The [control-section plan](../../docs/eurorack/dev-v1-control-sections.md)
 tracks stage isolation for the full Mono/Stereo input inventory. The
-[product I/O drafts](../../docs/eurorack/product-io-draft.md) use **Rack power**,
-**Processing board interface**, matched fixed circuit sections and exposed probe pads.
+[product I/O drafts](../../docs/eurorack/product-io-draft.md) use **Processing board interface**,
+fixed jack and gate circuits, and exposed probe pads.
 
 The [#15 parameter and SEL.CV prototypes](../../docs/eurorack/protected-cv-prototypes.md),
 [#18 plug-in analog bypass adapter](../../docs/eurorack/dev-v1-bypass-controls.md), and

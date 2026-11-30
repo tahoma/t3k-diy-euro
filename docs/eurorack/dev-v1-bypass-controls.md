@@ -1,20 +1,18 @@
 # Dev v1 optional gate-controlled bypass
 
-The production path continues to send the left bypass command over J1.14 to
-Seed3 physical H30 / D23. This #18 draft adds a shared gate/toggle conditioner
-and two independent command links on Dev v1. The optional JP5 adapter lets
-the same command switch audio around the codec while using the existing input
-conditioner and output driver. See the [#17 left-audio draft](left-audio-path.md)
+Dev resolves the gate or toggle and uses two independent command links.
+JP6 controls the Seed path over J1.14 through the processor receiver and
+JP7 controls the separate analog switch adapter. The shared processor
+carries the rack audio stages. See the [audio checkout](left-audio-path.md)
 and [issue #18](https://github.com/tahoma/t3k-diy-euro/issues/18).
 
-Open the [Dev v1 project](../../hardware/eurorack/dev-v1-io/t3k-euro-dev-v1-io.kicad_pro).
-From **Board overview**, open **Left bypass controls** or **Right bypass controls**.
-The JP5 audio connection for the plug-in adapter is on **Left audio bench**.
+Open **Left bypass controls** or **Right bypass controls** in the
+[Dev v1 project](../../hardware/eurorack/dev-v1-io/t3k-euro-dev-v1-io.kicad_pro).
 
 - [Dev v1 bypass controls](../../hardware/eurorack/dev-v1-io/t3k-euro-dev-v1-bypass-controls.kicad_sch) · [Schematic preview](figures/dev-v1-bypass-controls-draft.png)
 - [Plug-in adapter project](../../hardware/eurorack/dev-v1-io/optional-bypass-adapter/t3k-euro-dev-v1-bypass-adapter.kicad_pro) · [Schematic preview](figures/dev-v1-bypass-adapter-draft.png)
 - [Plug-in adapter schematic](../../hardware/eurorack/dev-v1-io/optional-bypass-adapter/t3k-euro-dev-v1-bypass-adapter.kicad_sch)
-- [Shared processor project](../../hardware/eurorack/processor/t3k-euro-processor.kicad_pro), **Seed3 carrier and power** · [D23 draft preview](figures/processor-left-bypass-draft.png)
+- [Shared processor project](../../hardware/eurorack/processor/t3k-euro-processor.kicad_pro), **Bypass receivers** · [Receiver preview](figures/processor-left-bypass-draft.png)
 
 ## One command, two links
 
@@ -22,12 +20,11 @@ The normally closed jack contact selects the debounced maintained toggle
 with no plug. Inserting a plug gives the gate tip priority, even when the
 gate is low. The gate has its own divider, negative clamp and hysteresis.
 The toggle-only RC leaves short external gate pulses on the fast path.
-The LM393B comparator uses a dedicated current-limited 5 V bench supply.
+JP202 selects core CTRL_5V on 1–2 or current-limited +5 V at J22 on 2–3. Leave it open for off and fit only one shunt.
 Use TP201 to probe BYPASS_H and TP202 to probe PROCESS_H.
 
 The shared command is high for PROCESS inside Dev v1 after inversion.
-JP6 feeds the Seed3 gate transistor, which sinks D23 when PROCESS is
-requested. The processor's 10 kΩ pull-up comes from Seed3 H38, its own
+JP6 sends the bounded 0–5 V PROCESS command through J1.14. The processor-local transistor sinks D23 when PROCESS is requested. The processor's 10 kΩ pull-up comes from Seed3 H38, its own
 digital 3.3 V output. Physical D23 remains HIGH for BYPASS and LOW for
 PROCESS. A weak gate pulldown leaves the transistor off when JP6 is open,
 giving powered Seed3 HIGH/dry. The bench 5 V rail drives the transistor gate and stays separate from
@@ -43,24 +40,20 @@ analog supplies. Leave JP7 open until both analog rails are stable and
 the codec is ready for any wet comparison. See the
 [DG419L datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/DG417L-DG419L.pdf).
 
-| Comparison                                  | JP6 Seed3 command  | JP7 adapter command | JP5 audio routing  |
-| ------------------------------------------- | ------------------ | ------------------- | ------------------ |
-| Seed3 only                                  | 1–2, follow        | Open                | 1–2, codec direct  |
-| Analog switch only, with Seed3 FX available | 2–3, force PROCESS | Closed              | Adapter fitted     |
-| Both commands from toggle or gate           | 1–2, follow        | Closed              | Adapter fitted     |
-| Standalone buffered analog dry              | Open               | Open                | 2–3, analog direct |
+| Comparison                                  | JP6 Seed3 command  | JP7 adapter command | Analog audio path             |
+| ------------------------------------------- | ------------------ | ------------------- | ----------------------------- |
+| Seed3 only                                  | 1–2, follow        | Open                | Direct codec on processor     |
+| Analog switch only, with Seed3 FX available | 2–3, force PROCESS | Closed              | JP201 open, adapter connected |
+| Both commands from toggle or gate           | 1–2, follow        | Closed              | JP201 open, adapter connected |
+| Standalone buffered analog dry              | Open               | Open                | Isolated processor driver     |
 
-In the first three rows, close JP3 and JP4 once both audio stages are
-qualified. Leave both open for standalone analog dry. With JP5 open,
-TP105 remains available to inject a signal into the output stage. Fit
-JP6 and JP7 shunts and swap JP5 wiring with all sources off. Use a
-maintained-level bench build for tests at D23. Stock pedal firmware
-interprets D23 with momentary footswitch semantics.
+The two command paths are separate. Open processor JP201 before inserting
+the adapter so its output cannot drive H18. The stock pedal firmware treats
+D23 as a momentary footswitch.
 
 ## Right Seed3 command
 
-The right conditioner drives J1.15 / H31 / D24. Use J26.1 for a separate
-current-limited +5 V supply and J26.2 as DGND. JP11 pins 1–2 follow the
+The right conditioner drives J1.15 and the processor receiver at H31/D24. JP252 selects core CTRL_5V on 1–2 or separate current-limited +5 V at J26 on 2–3. J26.2 is DGND. JP11 pins 1–2 follow the
 conditioned right command. Pins 2–3 force PROCESS. With JP11 open, the
 processor pull-up requests dry when firmware uses the right input. Keep
 JP11 open with the stock pedal firmware, which uses D24 for an LED.
@@ -71,31 +64,29 @@ TP251/252 expose PROCESS_H and BYPASS_H, TP253 GATE_REF, TP254 local
 
 ## Adapter connections
 
-The adapter occupies all three JP5 contacts. JP5.1 supplies isolated
-codec audio, JP5.2 returns the selected signal to the driver, and JP5.3
-supplies the conditioned dry signal. Mark pin 1 on the harness. Remove
-the manual JP5 shunt before plugging in the adapter. Use the separate
-J20 connector for supplies and control.
+The normally closed copper link JP201 connects H18 to the left output driver
+in ordinary builds. Open it on a powered-off bench processor, verify separation
+and attach the DG419 adapter using stock bench leads. Restore the bridge after
+testing. With the Seed removed, the driver can also be exercised directly on
+TP202. Check both rails and both source levels before fitting the adapter.
+[Shared audio stages](left-audio-path.md#optional-dev-v1-analog-bypass)
 
-| Adapter J20 | Connect to   | Function              |
-| ----------- | ------------ | --------------------- |
-| 1           | Dev v1 J5.1  | Analog +12 V          |
-| 2           | Dev v1 J5.2  | Analog ground         |
-| 3           | Dev v1 J5.3  | Analog −12 V          |
-| 4           | Dev v1 J23.1 | PROCESS_H through JP7 |
+| Adapter P1 | Processor tap | Signal              |
+| ---------- | ------------- | ------------------- |
+| 1          | TP203         | Seed3 H18 / wet     |
+| 2          | TP202         | Left driver input   |
+| 3          | TP201         | Conditioned dry     |
 
-J23.2 is the Dev control reference for probing. With the processor
-attached, AGND and DGND meet at its existing NT1. In a standalone fixture,
-reference the analog and control bench supplies to a single common point.
-Verify ground continuity before fitting command or audio links. Use
-a separate harness for the adapter so its bipolar supply pins cannot
-reach the 3.3 V Seed3 pins.
+| Adapter J20 | Connect to                      | Function          |
+| ----------- | ------------------------------- | ----------------- |
+| 1           | Current-limited analog + supply | Analog +12 V      |
+| 2           | Fixture analog return           | AGND              |
+| 3           | Current-limited analog − supply | Analog −12 V      |
+| 4           | Dev v1 J23.1 through JP7        | PROCESS_H command |
 
-The switch needs both analog rails while signals are attached. For
-USB-only operation with the adapter unpowered, remove the adapter or
-isolate the DAC with JP4 open and keep the other audio ports unpowered.
-Opening JP7 controls route selection. It provides control isolation
-while the analog connections still depend on JP5 and the power setup.
+J23.2 is the control reference. Verify the fixture return before attaching
+control or signal links. Disconnect the adapter for USB-only tests until
+its analog rails and partial-power behavior are qualified.
 
 ## Calculated thresholds
 
@@ -116,8 +107,7 @@ pairs and complete high/low pulse timing on the actual fixture.
    Exercise slow edges, 1 ms highs and lows, insertion and removal,
    the floating patched tip, and toggle bounce. Measure the gate input
    node, comparator output and the supply during the ±15 V tests.
-2. With the Seed3 link fitted and the adapter absent, confirm J1.14
-   HIGH=dry, LOW=PROCESS and dry with JP6 open. Check Seed3-only and
+2. With the Seed3 link fitted and the adapter absent, confirm J1.14 HIGH=PROCESS and LOW/open=dry. Verify the inverse 3.3 V behavior at D23. Check Seed3-only and
    control-only power states for rail rise and unexpected current, including
    a powered Seed3 while the control board loses power.
 3. Test the adapter with a dummy load at codec level first. Verify pin
@@ -131,10 +121,5 @@ pairs and complete high/low pulse timing on the actual fixture.
    handoff to an available FX route and keep LED indication tied to
    the route actually heard under #18/#29.
 
-KiCad 10.0.8 ERC reported zero violations on Dev v1, the processor and
-the plug-in adapter. The exported netlists verify the command fanout,
-J1.14 / D23, and the three JP5 audio contacts. Thresholds, 1 ms pulse
-preservation, 2 ms available-route response, partial-power behavior
-and the final FX indicator need bench evidence.
-The KiCad draft captures the left-channel fixture. Stereo duplication
-and product bypass acceptance remain in #18 and #29.
+Thresholds, 1 ms pulse preservation, 2 ms available-route response,
+partial-power behavior and the final FX indicator still need bench evidence.
