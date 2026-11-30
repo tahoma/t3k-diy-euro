@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1590" height="780" viewBox="0 0 1590 780">
+<rect width="1590" height="780" fill="#172630"/>
+<text x="30.00" y="44.00" fill="#e8f4f9" font-size="29" font-family="Arial, sans-serif" font-weight="700" text-anchor="start">Dev v1 through-hole control fit trial</text>
+<text x="30.00" y="75.00" fill="#aec4d2" font-size="19" font-family="Arial, sans-serif" font-weight="400" text-anchor="start">CAD courtyard and hole checks on the current partial-routing draft. Green outlines mark the trial parts.</text>
+<rect x="30" y="101" width="750" height="280" rx="7" fill="#253943" stroke="#4c6370"/>
+<text x="50.00" y="133.00" fill="#e8f4f9" font-size="23" font-family="Arial, sans-serif" font-weight="700" text-anchor="start">Left bypass</text>
+<clipPath id="v0"><rect x="62" y="153" width="317.75" height="205.00"/></clipPath>
+<g clip-path="url(#v0)">
+<rect x="163.94" y="270.01" width="36.80" height="36.80" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+<rect x="158.81" y="143.12" width="56.89" height="58.94" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+<rect x="265.82" y="318.74" width="100.14" height="33.72" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+<rect x="43.81" y="173.50" width="108.14" height="143.50" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+<text x="97.88" y="249.25" fill="#e8f4f9" font-size="13" font-family="Arial, sans-serif" font-weight="400" text-anchor="middle">J21</text>
+<rect x="158.81" y="318.74" width="100.14" height="33.72" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+<rect x="222.57" y="140.53" width="100.14" height="31.26" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+<rect x="262.13" y="176.83" width="77.39" height="136.84" rx="4" fill="#50969e" stroke="#8cf0c5" stroke-width="2"/>
+<rect x="265.15" y="179.65" width="71.34" height="131.20" fill="none" stroke="#b2f8d8" stroke-dasharray="4 3"/>
+<ellipse cx="300.82" cy="293.43" rx="9.48" ry="9.48" fill="#17373b" stroke="#ecfff6"/>
+<ellipse cx="300.82" cy="245.25" rx="9.48" ry="9.48" fill="#17373b" stroke="#ecfff6"/>
+<ellipse cx="300.82" cy="197.07" rx="9.48" ry="9.48" fill="#17373b" stroke="#ecfff6"/>
+<text x="300.82" y="189.83" fill="#e8f4f9" font-size="14" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle">SW1</text>
+<rect x="-26.15" y="323.87" width="100.14" height="31.26" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+<rect x="158.81" y="208.92" width="56.48" height="49.10" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+<rect x="379.44" y="210.97" width="36.80" height="88.87" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+</g>
+<text x="461.00" y="198.00" fill="#d1e6ef" font-size="18" font-family="Arial, sans-serif" font-weight="400" text-anchor="start">Gold SPDT toggle</text>
+<text x="461.00" y="232.00" fill="#d1e6ef" font-size="18" font-family="Arial, sans-serif" font-weight="400" text-anchor="start">Ø1.85 mm plated drills</text>
+<text x="461.00" y="266.00" fill="#d1e6ef" font-size="18" font-family="Arial, sans-serif" font-weight="400" text-anchor="start">4.70 mm terminal spacing</text>
+<text x="461.00" y="338.00" fill="#96ebd0" font-size="15" font-family="Arial, sans-serif" font-weight="400" text-anchor="start">0.49 mm nearest courtyard</text>
+<rect x="810" y="101" width="750" height="280" rx="7" fill="#253943" stroke="#4c6370"/>
+<text x="830.00" y="133.00" fill="#e8f4f9" font-size="23" font-family="Arial, sans-serif" font-weight="700" text-anchor="start">Right bypass</text>
+<clipPath id="v1"><rect x="842" y="153" width="311.96" height="205.00"/></clipPath>
+<g clip-path="url(#v1)">
+<rect x="1093.21" y="330.23" width="32.00" height="77.28" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+<rect x="848.60" y="334.69" width="32.00" height="77.28" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+<rect x="831.57" y="-200.32" width="54.73" height="371.76" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+<rect x="1016.38" y="332.46" width="66.40" height="48.58" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+<rect x="1096.24" y="138.52" width="79.77" height="49.47" rx="4" fill="#496276" stroke="#648691" stroke-width="2"/>
+<rect x="1143.26" y="252.00" width="87.08" height="27.18" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+<rect x="821.72" y="199.48" width="94.03" height="124.78" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+<text x="868.74" y="265.87" fill="#e8f4f9" font-size="13" font-family="Arial, sans-serif" font-weight="400" text-anchor="middle">J27</text>
+<rect x="985.32" y="155.16" width="87.08" height="27.18" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+<rect x="886.57" y="330.23" width="27.18" height="41.45" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+<rect x="1137.87" y="325.00" width="48.58" height="66.40" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+<rect x="1109.12" y="202.66" width="27.18" height="49.47" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+<rect x="1049.72" y="259.73" width="87.08" height="27.18" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+<text x="1093.26" y="277.33" fill="#e8f4f9" font-size="13" font-family="Arial, sans-serif" font-weight="400" text-anchor="middle">R1755</text>
+<rect x="928.41" y="332.46" width="75.32" height="60.61" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+<rect x="977.70" y="196.01" width="67.29" height="118.99" rx="4" fill="#50969e" stroke="#8cf0c5" stroke-width="2"/>
+<rect x="980.33" y="198.46" width="62.03" height="114.09" fill="none" stroke="#b2f8d8" stroke-dasharray="4 3"/>
+<ellipse cx="1011.35" cy="297.39" rx="8.24" ry="8.24" fill="#17373b" stroke="#ecfff6"/>
+<ellipse cx="1011.35" cy="255.50" rx="8.24" ry="8.24" fill="#17373b" stroke="#ecfff6"/>
+<ellipse cx="1011.35" cy="213.61" rx="8.24" ry="8.24" fill="#17373b" stroke="#ecfff6"/>
+<text x="1011.35" y="209.01" fill="#e8f4f9" font-size="14" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle">SW2</text>
+<rect x="892.27" y="143.06" width="87.08" height="27.18" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+<rect x="1143.26" y="285.15" width="87.08" height="27.18" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+<rect x="1142.28" y="216.91" width="87.08" height="27.18" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+<rect x="1050.79" y="293.16" width="87.08" height="27.18" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+<text x="1094.33" y="310.75" fill="#e8f4f9" font-size="13" font-family="Arial, sans-serif" font-weight="400" text-anchor="middle">R1754</text>
+<rect x="921.73" y="259.88" width="49.11" height="42.69" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+<rect x="921.73" y="202.66" width="49.47" height="51.25" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+</g>
+<text x="1241.00" y="198.00" fill="#d1e6ef" font-size="18" font-family="Arial, sans-serif" font-weight="400" text-anchor="start">3.8 mm leftward shift</text>
+<text x="1241.00" y="232.00" fill="#d1e6ef" font-size="18" font-family="Arial, sans-serif" font-weight="400" text-anchor="start">Clears R1754 and R1755</text>
+<text x="1241.00" y="266.00" fill="#d1e6ef" font-size="18" font-family="Arial, sans-serif" font-weight="400" text-anchor="start">Original gate stays fixed</text>
+<text x="1241.00" y="338.00" fill="#96ebd0" font-size="15" font-family="Arial, sans-serif" font-weight="400" text-anchor="start">0.53 mm nearest courtyard</text>
+<rect x="30" y="417" width="750" height="280" rx="7" fill="#253943" stroke="#4c6370"/>
+<text x="50.00" y="449.00" fill="#e8f4f9" font-size="23" font-family="Arial, sans-serif" font-weight="700" text-anchor="start">Optional MIDI IN</text>
+<clipPath id="v2"><rect x="62" y="469" width="214.32" height="205.00"/></clipPath>
+<g clip-path="url(#v2)">
+<rect x="77.84" y="624.00" width="91.04" height="30.66" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+<rect x="241.65" y="458.28" width="91.04" height="28.42" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+<rect x="47.09" y="460.71" width="91.04" height="28.42" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+<rect x="144.37" y="458.28" width="91.04" height="28.42" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+<rect x="106.03" y="515.03" width="67.09" height="84.33" rx="4" fill="#50969e" stroke="#8cf0c5" stroke-width="2"/>
+<rect x="110.92" y="519.45" width="56.84" height="75.48" fill="none" stroke="#b2f8d8" stroke-dasharray="4 3"/>
+<ellipse cx="116.98" cy="557.19" rx="5.59" ry="5.59" fill="#17373b" stroke="#ecfff6"/>
+<ellipse cx="147.73" cy="578.16" rx="6.99" ry="3.73" fill="#17373b" stroke="#ecfff6"/>
+<ellipse cx="147.73" cy="536.22" rx="6.99" ry="3.73" fill="#17373b" stroke="#ecfff6"/>
+<ellipse cx="160.77" cy="557.19" rx="3.73" ry="6.99" fill="#17373b" stroke="#ecfff6"/>
+<text x="139.57" y="593.35" fill="#e8f4f9" font-size="14" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle">J1701</text>
+<rect x="213.14" y="571.59" width="91.04" height="23.76" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+<rect x="213.14" y="608.77" width="69.42" height="50.78" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+<rect x="206.15" y="492.95" width="91.04" height="28.42" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+<rect x="213.14" y="534.60" width="91.04" height="23.76" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+</g>
+<text x="461.00" y="514.00" fill="#d1e6ef" font-size="18" font-family="Arial, sans-serif" font-weight="400" text-anchor="start">Vertical TRS, default DNP</text>
+<text x="461.00" y="548.00" fill="#d1e6ef" font-size="18" font-family="Arial, sans-serif" font-weight="400" text-anchor="start">S isolated • R = DIN 4</text>
+<text x="461.00" y="582.00" fill="#d1e6ef" font-size="18" font-family="Arial, sans-serif" font-weight="400" text-anchor="start">T = DIN 5</text>
+<text x="461.00" y="654.00" fill="#96ebd0" font-size="15" font-family="Arial, sans-serif" font-weight="400" text-anchor="start">2.64 mm nearest courtyard</text>
+<rect x="810" y="417" width="750" height="280" rx="7" fill="#253943" stroke="#4c6370"/>
+<text x="830.00" y="449.00" fill="#e8f4f9" font-size="23" font-family="Arial, sans-serif" font-weight="700" text-anchor="start">Optional conditioned RX</text>
+<clipPath id="v3"><rect x="842" y="469" width="244.05" height="205.00"/></clipPath>
+<g clip-path="url(#v3)">
+<rect x="905.70" y="521.47" width="87.37" height="54.18" rx="4" fill="#50969e" stroke="#8cf0c5" stroke-width="2"/>
+<rect x="910.33" y="526.11" width="78.10" height="44.90" fill="none" stroke="#b2f8d8" stroke-dasharray="4 3"/>
+<ellipse cx="929.86" cy="543.19" rx="3.66" ry="3.66" fill="#17373b" stroke="#ecfff6"/>
+<ellipse cx="949.38" cy="543.19" rx="3.66" ry="3.66" fill="#17373b" stroke="#ecfff6"/>
+<ellipse cx="968.90" cy="543.19" rx="3.66" ry="3.66" fill="#17373b" stroke="#ecfff6"/>
+<text x="949.38" y="569.65" fill="#e8f4f9" font-size="14" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle">J4</text>
+<rect x="957.19" y="645.76" width="95.37" height="29.77" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+<rect x="784.21" y="539.70" width="95.37" height="29.77" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+<rect x="784.21" y="467.07" width="95.37" height="29.77" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+<rect x="1059.10" y="645.76" width="95.37" height="29.77" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+<rect x="886.12" y="467.85" width="95.37" height="29.77" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+<rect x="919.80" y="591.72" width="29.77" height="54.18" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+<rect x="854.74" y="654.23" width="95.37" height="29.77" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+<rect x="775.86" y="584.43" width="73.70" height="130.32" rx="4" fill="#496276" stroke="#648691" stroke-width="2"/>
+<rect x="956.12" y="607.33" width="95.37" height="29.77" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+<rect x="784.21" y="503.38" width="95.37" height="29.77" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+<rect x="1058.03" y="607.33" width="95.37" height="29.77" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+<rect x="1018.06" y="67.05" width="178.94" height="501.27" rx="4" fill="#496276" stroke="#648691" stroke-width="1"/>
+</g>
+<text x="1241.00" y="514.00" fill="#d1e6ef" font-size="18" font-family="Arial, sans-serif" font-weight="400" text-anchor="start">Keyed JST PH, default DNP</text>
+<text x="1241.00" y="548.00" fill="#d1e6ef" font-size="18" font-family="Arial, sans-serif" font-weight="400" text-anchor="start">1 DGND • 2 RX • 3 3.3 V</text>
+<text x="1241.00" y="582.00" fill="#d1e6ef" font-size="18" font-family="Arial, sans-serif" font-weight="400" text-anchor="start">Keep it open with onboard RX</text>
+<text x="1241.00" y="654.00" fill="#96ebd0" font-size="15" font-family="Arial, sans-serif" font-weight="400" text-anchor="start">1.64 mm nearest courtyard</text>
+<text x="30.00" y="747.00" fill="#aec4d2" font-size="17" font-family="Arial, sans-serif" font-weight="400" text-anchor="start">Dimensional footprint study. Confirm toggle retention, cable access, and MIDI isolation on the assembled board.</text>
+</svg>

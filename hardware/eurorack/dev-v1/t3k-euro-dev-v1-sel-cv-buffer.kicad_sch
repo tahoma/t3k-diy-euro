@@ -1860,7 +1860,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_SO:VSSOP-8_3x3mm_P0.65mm"
+		(property "Footprint" "Package_SO:Texas_S-PDSO-G8_3x3mm_P0.65mm"
 			(at 219.71 64.77 0)
 			(hide yes)
 			(show_name no)
