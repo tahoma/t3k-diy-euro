@@ -3,7 +3,7 @@
 	(generator "eeschema")
 	(generator_version "10.0")
 	(uuid "317adbe0-777f-4710-bd3f-2755fe3d2380")
-	(paper "A4")
+	(paper "USLetter")
 	(title_block (title "T3K Eurorack - Dev v1 DG419L selector") (rev "BENCH-A") (comment 1 "Stand-alone audio selector adapter draft"))
 	(lib_symbols
 	(symbol "T3K_Dev_Bypass:DG419LDJ+"

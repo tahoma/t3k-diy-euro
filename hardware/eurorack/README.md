@@ -1,7 +1,8 @@
 # T3K Eurorack PCB projects
 
 Open the projects in KiCad 10. The four main board projects have PCB sources
-alongside the schematics.
+alongside the schematics. Each main project uses landscape US Letter
+(8.5 × 11 in) throughout its schematic. Select **Actual size** when printing.
 
 | Project                                                           | Role                                                                                     |
 | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |

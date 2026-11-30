@@ -3,7 +3,7 @@
 	(generator "eeschema")
 	(generator_version "10.0")
 	(uuid "60e630a8-d655-5b67-8cd8-7f4a3fdecc14")
-	(paper "A3")
+	(paper "USLetter")
 	(title_block (title "Dev v1 I/O - Bench power") (rev "PWR-B") (comment 1 "Draft circuits - qualification pending"))
 	(lib_symbols
 	(symbol "Connector_Generic:Conn_01x02"
