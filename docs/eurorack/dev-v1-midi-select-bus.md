@@ -13,6 +13,12 @@ front panels, and J1/J2 interface follow the existing contract.
 - [Raw Select Bus conditioner KiCad project](../../hardware/eurorack/dev-v1-io/optional-midi-receiver/t3k-euro-dev-v1-select-bus-conditioner.kicad_pro) · [Preview](figures/dev-v1-select-bus-conditioner-draft.png)
 - [Shared processor schematic](../../hardware/eurorack/processor/t3k-euro-processor.kicad_sch) · [Preview](figures/processor-stereo-id-draft.png)
 
+Both bench fixtures use leaded 100 nF supply bypass capacitors. Before building, check
+through-hole or preassembled options for the active stages. Qualify MIDI input current
+and timing, Select Bus leakage, and powered-off isolation before substituting parts.
+Review J3 and processor J4 as a mating pair if changing connector families.
+[Dev v1 assembly requirements](requirements.md)
+
 | Receiver JP1 | Selected input         | What reaches Seed3                                                               |
 | ------------ | ---------------------- | -------------------------------------------------------------------------------- |
 | Open         | No receiver selected   | Processor R5 biases H15 / D14 high                                               |

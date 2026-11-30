@@ -51,62 +51,87 @@ front panel remains a #17 circuit and acceptance task.
 ## Panel ID shunt
 
 JP10 is a through-hole **2 × 16** header with one removable 2.54 mm shunt.
-Each numbered row connects J2.19 to a separate coding resistor to J2.20 AGND.
+Each numbered row connects J2.19 through its own coding leg to J2.20 AGND.
 Place the shunt **across one row** labeled `0`–`F`. Seed3 reads the divider
 at H29 (A7 / D22 / PA5, ADC index 7). The 10 kΩ upper resistor on the
 shared processor uses H21 / 3V3A as its provisional reference. The Dev v1
-fixture supplies only the lower resistor.
+fixture supplies the lower leg.
 
-| Code  | JP10 pins | Resistor | Value        | Nominal raw     | ±0.1% corners   |
-| ----- | --------- | -------- | ------------ | --------------- | --------------- |
-| `0x0` | 1–2       | R40      | 324 Ω        | 2057            | 2052–2061       |
-| `0x1` | 3–4       | R41      | 1.02 kΩ      | 6066            | 6054–6077       |
-| `0x2` | 5–6       | R42      | 1.87 kΩ      | 10325           | 10307–10342     |
-| `0x3` | 7–8       | R303     | 2.8 kΩ       | 14336           | 14313–14359     |
-| `0x4` | 9–10      | R304     | 3.92 kΩ      | 18456           | 18429–18483     |
-| `0x5` | 11–12     | R305     | 5.23 kΩ      | 22505           | 22475–22535     |
-| `0x6` | 13–14     | R306     | 6.81 kΩ      | 26550           | 26518–26582     |
-| `0x7` | 15–16     | R307     | 8.87 kΩ      | 30806           | 30773–30839     |
-| `0x8` | 17–18     | R308     | 11.3 kΩ      | 34768           | 34735–34801     |
-| `0x9` | 19–20     | R309     | 14.7 kΩ      | 39003           | 38971–39035     |
-| `0xA` | 21–22     | R310     | 19.1 kΩ      | 43015           | 42985–43045     |
-| `0xB` | 23–24     | R311     | 25.5 kΩ      | 47075           | 47048–47102     |
-| `0xC` | 25–26     | R312     | 35.7 kΩ      | 51196           | 51173–51218     |
-| `0xD` | 27–28     | R313     | 53.6 kΩ      | 55232           | 55214–55249     |
-| `0xE` | 29–30     | R314     | 97.6 kΩ      | 59445           | 59434–59457     |
-| `0xF` | 31–32     | R315     | 309 kΩ       | 63482           | 63477–63486     |
-| Open  | No shunt  | —        | Open circuit | Near full scale | High fault band |
+| Code  | JP10 pins | Refdes | Coding resistor | Nominal % FS | Initial tolerance % FS |
+| ---   | ---       | ---    | ---             | ---          | ---                    |
+| `0x0` | 1–2       | R40    | 330 Ω           | 3.195        | 3.160–3.229            |
+| `0x1` | 3–4       | R41    | 1 kΩ            | 9.091        | 9.000–9.182            |
+| `0x2` | 5–6       | R42    | 1.8 kΩ          | 15.254       | 15.111–15.397          |
+| `0x3` | 7–8       | R303   | 2.7 kΩ          | 21.260       | 21.075–21.444          |
+| `0x4` | 9–10      | R304   | 3.9 kΩ          | 28.058       | 27.835–28.280          |
+| `0x5` | 11–12     | R305   | 5.1 kΩ          | 33.775       | 33.528–34.021          |
+| `0x6` | 13–14     | R306   | 6.8 kΩ          | 40.476       | 40.210–40.741          |
+| `0x7` | 15–16     | R307   | 9.1 kΩ          | 47.644       | 47.368–47.918          |
+| `0x8` | 17–18     | R308   | 12 kΩ           | 54.545       | 54.271–54.817          |
+| `0x9` | 19–20     | R309   | 15 kΩ           | 60.000       | 59.734–60.263          |
+| `0xA` | 21–22     | R310   | 20 kΩ           | 66.667       | 66.420–66.910          |
+| `0xB` | 23–24     | R311   | 27 kΩ           | 72.973       | 72.754–73.189          |
+| `0xC` | 25–26     | R312   | 36 kΩ           | 78.261       | 78.072–78.447          |
+| `0xD` | 27–28     | R313   | 56 kΩ           | 84.848       | 84.705–84.989          |
+| `0xE` | 29–30     | R314   | 100 kΩ          | 90.909       | 90.817–91.000          |
+| `0xF` | 31–32     | R315   | 300 kΩ          | 96.774       | 96.739–96.809          |
+| Open  | No shunt  | —      | Open circuit    | Near 100     | High fault band        |
 
-The existing three axial parts and pin pairs carry forward. The additional
-13 resistors use hand-solderable 0805 footprints. All coding resistors
-are specified at ±0.1%. The intervals above round the independent resistor
-corners outward for both legs of the divider. Across all 16 positions,
-the closest corner is about **901 raw counts** from a window edge (code
-`0x9`). The 16 [permanent guarded windows](frontend-identification.md)
-and profile assignments still apply. Codes `0x3`–`0xF` exercise
-valid-but-unsupported readings in firmware.
+Each JP10 position uses one standard E24 1% axial resistor on 7.62 mm lead pitch.
+The fixed product boards use 1 kΩ for Mono and 1.8 kΩ for Stereo. The shared 10 kΩ
+pull-up is an axial ±0.1% part with a ±15 ppm/°C TCR.
+[TE YR1B10KCC specifications](https://www.te.com/en/product-1622796-6.html) ·
+[DigiKey pull-up listing](https://www.digikey.com/en/products/detail/te-connectivity-passive-product/YR1B10KCC/2389737)
+
+The complete Dev coding set uses one of each listed value. The links are quantity-one
+listings. Check stock when ordering. [Yageo MFR body and lead dimensions](https://yageogroup.com/content/datasheet/asset/file/YAGEO-MFR_DATASHEET)
+
+| Value  | 1% axial source                                                                               | Value  | 1% axial source                                                                               |
+| ---    | ---                                                                                           | ---    | ---                                                                                           |
+| 330 Ω  | [MFR-25FBF52-330R](https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-330R/9138136) | 12 kΩ  | [MFR-25FRF52-12K](https://www.digikey.com/en/products/detail/yageo/MFR-25FRF52-12K/9138865)   |
+| 1 kΩ   | [MFR-25FBF52-1K](https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-1K/13011)       | 15 kΩ  | [MFR-25FBF52-15K](https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-15K/13252)     |
+| 1.8 kΩ | [MFR-25FBF52-1K8](https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-1K8/9138063)   | 20 kΩ  | [MFR-25FBF52-20K](https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-20K/13276)     |
+| 2.7 kΩ | [MFR-25FBF52-2K7](https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-2K7/9138110)   | 27 kΩ  | [MFR-25FBF52-27K](https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-27K/9138106)   |
+| 3.9 kΩ | [MFR-25FBF52-3K9](https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-3K9/9138150)   | 36 kΩ  | [MFR-25FBF52-36K](https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-36K/9138141)   |
+| 5.1 kΩ | [MFR-25FBF52-5K1](https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-5K1/9138194)   | 56 kΩ  | [MFR-25FBF52-56K](https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-56K/9138192)   |
+| 6.8 kΩ | [MFR-25FRF52-6K8](https://www.digikey.com/en/products/detail/yageo/MFR-25FRF52-6K8/9139107)   | 100 kΩ | [MFR-25FBF52-100K](https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-100K/13473)   |
+| 9.1 kΩ | [MFR-25FBF52-9K1](https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-9K1/9138215)   | 300 kΩ | [MFR-25FBF52-300K](https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-300K/9138131) |
+
+The initial tolerance ranges use ±0.1% for the pull-up and ±1% for the coding resistor.
+The broader design check uses ±0.25% and ±1.5% respectively for initial tolerance,
+temperature and aging. It also allows eight counts on a 10-bit scale for combined
+reference, return, leakage, converter and acquisition error, plus one count for
+quantization. All 16 ratios fit the [guarded windows](frontend-identification.md)
+under these assumptions. The smallest full-budget margin is about 2.9 mV at a 3.3 V
+reference, at the existing Stereo `0x2` acceptance edge. The tightest reserved-code
+margin is about 6.7 mV, at `0x8`. Bench verification remains open.
 
 Fit exactly one shunt with all power and USB disconnected. Do not bridge
 adjacent rows along either column. Parallel selections can alias valid
 codes. Leave the header empty to test open/invalid-high. TP301 measures
 the ID and TP302 is AGND. Mark each row with its hex code and mark pin 1
 on the PCB. The candidate header is about 41 × 5 mm before silkscreen
-and shunt access. [Samtec header](https://www.samtec.com/products/tsw-116-07-g-d) ·
+and shunt access. Reserve room for the axial bodies and clipped leads during placement.
+[Samtec header](https://www.samtec.com/products/tsw-116-07-g-d) ·
 [Handled shunt](https://www.samtec.com/products/snt-100-bk-g-h)
 
-Treat the calculated margin as resistor-only. Code `0xF` has a source
-impedance near 9.7 kΩ and a nominal raw reading near 63,482. A 10 MΩ meter
-to AGND lowers it by about 61 raw counts at the ideal divider ratio.
-Verify with the probe removed. At an illustrative exact 3.3 V, about
-5 µA of leakage to ground can push the unshunted node out of the
-invalid-high zone. Measure the H21/ADC reference ratio, leakage,
-temperature drift, and settling during the actual ADC scan on the
-received Seed3. [Seed3 datasheet, ADC example p. 29](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Daisy_Seed3_datasheet.pdf#page=29)
+Code `0xF` has a source impedance near 9.7 kΩ. A 10 MΩ probe to AGND shifts
+it down by about 3.1 mV at 3.3 V. Verify with the probe removed. In the open
+state the source is 10 kΩ. About 5.2 µA of leakage to ground can push that
+state out of the invalid-high zone at a 3.3 V reference. Measure H21/ADC
+reference tracking, leakage, temperature drift and settling in the actual
+eight-channel scan. Sweep A6 immediately before A7. Start with C2 DNP and
+compare a longer per-channel A7 sample time if the default 8.5-cycle
+acquisition does not meet the error budget. [Seed3 ADC example, p. 29](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Daisy_Seed3_datasheet.pdf#page=29)
 
-The DNP 100 nF filter has a worst-case ideal step time constant of
-about 1 ms open. The open fault and `0xF` each take roughly 4 ms to
-enter their final band from zero in that model. Test startup with the
-actual power ramp, ADC sample time and scan order. Keep the startup latch.
+With C2 fitted, the 100 nF filter would give an ideal 1 ms time constant at
+open. The open state and `0xF` would take roughly 4 ms to enter their final
+windows after an ideal rail step from zero. Keep C2 DNP until the real startup
+and shutdown ramps are measured and PA5 stays within its input limits through
+USB and VIN power changes. ST specifies zero injected current for PA5. Latch
+only after the rail has settled and the ADC has returned fresh, stable samples.
+[STM32H750 current limits, Table 108](https://www.st.com/resource/en/datasheet/stm32h750ib.pdf#page=198)
+
 A resistor can emulate an identity for bench work. Qualified routing and
 PRESET presence still determine which functions the fixture can exercise.
 
@@ -119,11 +144,11 @@ PRESET presence still determine which functions the fixture can exercise.
    Check ±15 V fault behavior, 20 Vpp headroom, output load and offsets.
    With both channels connected, exercise L-only, R-only and both
    inputs and measure noise, mismatch and crosstalk.
-3. Measure the settled ID in all sixteen positions. Under #24, log
-   raw samples at boot and during scans with the previous ADC input
-   swinging across range. Confirm that `0x3`–`0xF` report unsupported
-   codes. Test open/high, a deliberate short/low and power/USB sequencing.
-   Use #81 to repeat the checks with the assembled hardware.
+3. Measure the settled ID in all sixteen positions. Under [#24](https://github.com/tahoma/t3k-diy-euro/issues/24),
+   log raw samples, normalized ratios and distance to the window edge at boot
+   and during scans with A6 swinging across its range. Confirm that `0x3`–`0xF`
+   report unsupported codes. Test open/high, a deliberate short/low and power/USB
+   sequencing. Repeat on the assembled carrier under [#81](https://github.com/tahoma/t3k-diy-euro/issues/81).
 
 The KiCad draft covers both analog channels and all sixteen ID settings. Component fit, assembly, firmware and bench evidence remain
 open under #17, #24, #34 and #39.

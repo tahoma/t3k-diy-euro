@@ -124,9 +124,13 @@
   peripheral/device or power is selected. Local test pads or a 4-signal/2-ground DNP header are
   optional if they fit. The four-pad SPI preference/exposure from ADR 0007 remains unchanged.
 - Follow UX-27/UX-28 in [requirements](docs/eurorack/requirements.md) for hobbyist hardware.
-  Verify exact parts can be purchased in small quantities before BOM selection. Favor directly
-  board-mounted connections and hand-solderable through-hole front-panel controls. For final
-  assembly, minimize hand-soldered flying wires and use preterminated plug-in cables where needed.
+  Verify exact parts can be purchased in small quantities before BOM selection. Prefer through-hole
+  components, including passives, on Dev v1, Mono v1, Stereo v1 and the shared processing board.
+  For Dev v1, consider hand-soldered surface-mount only when through-hole parts or a preassembled
+  option cannot practically exercise the feature. Record the specific circuit need before choosing
+  an exception. If hand soldering is necessary, favor the largest practical package. Review any
+  product exceptions before PCB freeze. Favor board-mounted connections and preterminated plug-in
+  cables to minimize flying wires.
 - Add each Eurorack component considered for the design to the [component datasheet index](docs/eurorack/component-datasheets.md)
   with its exact part number when known, datasheet or drawing link, and intended use. Move the
   entry to Finalized parts at the top when the part is selected and link the recorded decision.

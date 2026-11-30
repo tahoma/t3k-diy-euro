@@ -14,19 +14,28 @@ uses the accepted push encoder on D3/D4/D5, with required `CV_PRESET_PRESENT` on
 **D26 / PD11 / physical header 33**. Retaining PRESET CV does not release an ADC input. No extra
 connector contact is needed for each additional identity code.
 
-A core/reference-side resistor and a front-end coding resistor to analog return form a divider.
-Design it ratiometrically: `x = V_ID / V_REF`, represented by a 16-bit ADC sample as `raw / 65536`.
-The reference is the qualified ADC reference domain, not an assumed exact 3.300 V rail. Preserve
-these fractions if the acquisition representation changes. Do not compare a raw ADC reading with
-nominal millivolt thresholds while ignoring reference or converter errors.
+A core-side pull-up and a front-end coding leg to analog return form a divider.
+Decode the ratio `x = V_ID / V_REF`. The reference is the ADC reference domain. The processor
+pull-up uses Seed3 H21/3V3A, whose tracking of the actual ADC reference is a bench check.
 
-For code `n` from 0 to 15:
+Each code uses one standard E24 coding resistor against the 10 kΩ pull-up. The ratio in
+the table is the nominal divider output. For assigned codes `0x0`–`0x2`, keep the original
+acceptance windows. For reserved codes `0x3`–`0xF`, round the nominal divider output to
+the nearest 10-bit count and place the window 16 counts either side. Each window includes
+its lower bound and excludes its upper bound. Windows span 32 counts (3.125% of full
+scale). The closest neighboring windows have 22 invalid counts (2.15% of full scale)
+between them. The [Dev v1 divider table](dev-v1-audio-and-id.md#panel-id-shunt) lists the
+fitted parts, tolerance corners and sourcing.
 
-- Nominal center: `(2n + 1) / 32` of full scale; 16-bit center `2048 + 4096n`.
-- Accepted window: `[(4n + 1) / 64, (4n + 3) / 64)`; 16-bit interval
-  `[1024 + 4096n, 3072 + 4096n)`.
-- The lower bound is included; the upper bound is excluded. Each window is 3.125% of full scale,
-  with a 3.125% guard gap to the next window. Half-width is 1.5625% of full scale.
+The pinned libDaisy `AdcHandle` configures ADC1 for 16-bit conversion. Its default 32×
+oversampling right-shifts the sum by five bits. `Get()` returns a `uint16_t` and `GetFloat()`
+divides by 65,536. The 16-bit column below describes that API scale. The table also shows the
+equivalent 10-bit thresholds. Each threshold is a multiple of one 10-bit count.
+ST reports about 12 effective bits under its single-ended characterization conditions.
+Board-level error, noise and settling still require
+measurement. The current pedal firmware only scans A0–A5.
+[Pinned libDaisy ADC driver](https://github.com/electro-smith/libDaisy/blob/08087203debc646d3710ec8caa35bac6cf20ab5e/src/per/adc.cpp#L228) ·
+[STM32H750 datasheet, Table 174](https://www.st.com/resource/en/datasheet/stm32h750ib.pdf#page=268)
 
 ## Permanent code map
 
@@ -48,37 +57,36 @@ required PRESET flag or claim that it is already usable. #24/#28 must qualify pa
 detection before an operational module profile can claim that capability. #56 owns qualification of
 the additional future MIDI sensing and arbitration.
 
-On 2026-11-28, the user revised the initial planning map to insert Dev v1 at `0x0`, shifting mono v1
-from `0x0` to `0x1` and stereo v1 from `0x1` to `0x2`. All sixteen voltage windows remain unchanged.
-This correction precedes the front-end ID firmware implementation. Issue #7 subsequently completed
-the same initial module profiles with the push-encoder and required PRESET-detection contract, while
-the hardware/firmware remain unimplemented. It does not allocate a new identity or change a voltage
-window. Future assignments retain the stable-code policy below.
+On 2026-11-28, the initial plan inserted Dev v1 at `0x0`, shifting Mono v1 from `0x0` to
+`0x1` and Stereo v1 from `0x1` to `0x2` while retaining the original windows. The 2026-11-29
+one-resistor revision moved the unassigned windows around the actual E24 ratios before
+board fabrication or ID firmware implementation. It preserves all three assigned
+windows and both invalid rails. Issue #7's push-encoder and required PRESET-detection
+contract applies to the same module profiles.
 
 <!-- FRONTEND_ID_BANDS_START -->
-| Code  | Nominal (% Vref) | 16-bit raw accepted [min, max) | Assignment                                                                                      |
-| ---   | ---              | ---                            | ---                                                                                             |
-| `0x0` | 3.125%           | `[1024, 3072)`                 | `dev_v1`; capabilities TBD; no automatic profile enablement                                     |
-| `0x1` | 9.375%           | `[5120, 7168)`                 | `mono_v1`; 1 channel; PRESET presence required, unqualified; future MIDI sensing unqualified    |
-| `0x2` | 15.625%          | `[9216, 11264)`                | `stereo_v1`; 2 channels; PRESET presence required, unqualified; future MIDI sensing unqualified |
-| `0x3` | 21.875%          | `[13312, 15360)`               | Reserved; unassigned                                                                            |
-| `0x4` | 28.125%          | `[17408, 19456)`               | Reserved; unassigned                                                                            |
-| `0x5` | 34.375%          | `[21504, 23552)`               | Reserved; unassigned                                                                            |
-| `0x6` | 40.625%          | `[25600, 27648)`               | Reserved; unassigned                                                                            |
-| `0x7` | 46.875%          | `[29696, 31744)`               | Reserved; unassigned                                                                            |
-| `0x8` | 53.125%          | `[33792, 35840)`               | Reserved; unassigned                                                                            |
-| `0x9` | 59.375%          | `[37888, 39936)`               | Reserved; unassigned                                                                            |
-| `0xA` | 65.625%          | `[41984, 44032)`               | Reserved; unassigned                                                                            |
-| `0xB` | 71.875%          | `[46080, 48128)`               | Reserved; unassigned                                                                            |
-| `0xC` | 78.125%          | `[50176, 52224)`               | Reserved; unassigned                                                                            |
-| `0xD` | 84.375%          | `[54272, 56320)`               | Reserved; unassigned                                                                            |
-| `0xE` | 90.625%          | `[58368, 60416)`               | Reserved; unassigned                                                                            |
-| `0xF` | 96.875%          | `[62464, 64512)`               | Reserved; unassigned                                                                            |
+| Code  | Coding resistor | Nominal (% Vref) | Accepted V_ID / V_REF   | libDaisy sample (16-bit) | 10-bit example | Assignment                                                                                      |
+| ---   | ---             | ---              | ---                     | ---                      | ---            | ---                                                                                             |
+| `0x0` | 330 Ω           | 3.1946%          | `[1/64, 3/64)`          | `[1024, 3072)`           | `[16, 48)`     | `dev_v1`; capabilities TBD; no automatic profile enablement                                     |
+| `0x1` | 1 kΩ            | 9.0909%          | `[5/64, 7/64)`          | `[5120, 7168)`           | `[80, 112)`    | `mono_v1`; 1 channel; PRESET presence required, unqualified; future MIDI sensing unqualified    |
+| `0x2` | 1.8 kΩ          | 15.2542%         | `[9/64, 11/64)`         | `[9216, 11264)`          | `[144, 176)`   | `stereo_v1`; 2 channels; PRESET presence required, unqualified; future MIDI sensing unqualified |
+| `0x3` | 2.7 kΩ          | 21.2598%         | `[101/512, 117/512)`    | `[12928, 14976)`         | `[202, 234)`   | Reserved; unassigned                                                                            |
+| `0x4` | 3.9 kΩ          | 28.0576%         | `[271/1024, 303/1024)`  | `[17344, 19392)`         | `[271, 303)`   | Reserved; unassigned                                                                            |
+| `0x5` | 5.1 kΩ          | 33.7748%         | `[165/512, 181/512)`    | `[21120, 23168)`         | `[330, 362)`   | Reserved; unassigned                                                                            |
+| `0x6` | 6.8 kΩ          | 40.4762%         | `[199/512, 215/512)`    | `[25472, 27520)`         | `[398, 430)`   | Reserved; unassigned                                                                            |
+| `0x7` | 9.1 kΩ          | 47.644%          | `[59/128, 63/128)`      | `[30208, 32256)`         | `[472, 504)`   | Reserved; unassigned                                                                            |
+| `0x8` | 12 kΩ           | 54.5455%         | `[543/1024, 575/1024)`  | `[34752, 36800)`         | `[543, 575)`   | Reserved; unassigned                                                                            |
+| `0x9` | 15 kΩ           | 60%              | `[299/512, 315/512)`    | `[38272, 40320)`         | `[598, 630)`   | Reserved; unassigned                                                                            |
+| `0xA` | 20 kΩ           | 66.6667%         | `[667/1024, 699/1024)`  | `[42688, 44736)`         | `[667, 699)`   | Reserved; unassigned                                                                            |
+| `0xB` | 27 kΩ           | 72.973%          | `[731/1024, 763/1024)`  | `[46784, 48832)`         | `[731, 763)`   | Reserved; unassigned                                                                            |
+| `0xC` | 36 kΩ           | 78.2609%         | `[785/1024, 817/1024)`  | `[50240, 52288)`         | `[785, 817)`   | Reserved; unassigned                                                                            |
+| `0xD` | 56 kΩ           | 84.8485%         | `[853/1024, 885/1024)`  | `[54592, 56640)`         | `[853, 885)`   | Reserved; unassigned                                                                            |
+| `0xE` | 100 kΩ          | 90.9091%         | `[915/1024, 947/1024)`  | `[58560, 60608)`         | `[915, 947)`   | Reserved; unassigned                                                                            |
+| `0xF` | 300 kΩ          | 96.7742%         | `[975/1024, 1007/1024)` | `[62400, 64448)`         | `[975, 1007)`  | Reserved; unassigned                                                                            |
 <!-- FRONTEND_ID_BANDS_END -->
 
-At a hypothetical exact 3.3 V reference, adjacent nominal centers are 206.25 mV apart and each
-accepted window extends 51.5625 mV either side of its center. These are illustrations of the ratios,
-not independent millivolt specifications or measured error margins.
+At a 3.3 V reference the acceptance windows are about 103.1 mV wide and adjacent
+windows are separated by at least 70.9 mV. Verify the ratios against the actual reference.
 
 The [Dev v1 panel ID selector](dev-v1-audio-and-id.md#panel-id-shunt) provides
 one shunt position for each of the 16 voltage bands. Positions `0x0`–`0x2`
@@ -88,8 +96,9 @@ selector exercises invalid-high.
 
 ## Invalid and unsupported readings
 
-`raw < 1024` and `raw >= 64512` are invalid rail zones. Open/short divider connections are intended
-to land near those rails, but a rail reading alone does not diagnose its physical cause. Every gap
+Ratios below `1/64` or at or above `63/64` are invalid rail zones. In the libDaisy scale those are
+`raw < 1024` and `raw >= 64512`. Open and short divider connections are intended to land near those
+rails. A rail reading alone does not diagnose its physical cause. Every gap
 between accepted windows is also invalid. An unstable reading must not choose a profile. Distinguish
 an invalid level from a valid but unassigned/unsupported code in diagnostics.
 
@@ -100,8 +109,8 @@ the closest code or fall back silently to another channel count or capability se
 
 ## Assignment and qualification rules
 
-- Keep the 16 code windows and adopted identities stable. Never reuse an assigned code for a
-  different front-end revision or capability set. Leave unused codes unassigned until needed.
+- Keep assigned codes and windows stable. Never reuse an assigned code for a different front-end
+  revision or capability set. Leave unused codes unassigned until needed.
 - Assign a future code through a reviewed update to this map, the machine-readable profile table
   and firmware support. Record channel count and explicit capabilities; a number alone does not
   enable source-aware MIDI behavior.
@@ -115,9 +124,9 @@ the closest code or fall back silently to another channel count or capability se
   Do not infer additional sensing support from the required PRESET capability.
 - #14/#20/#34 choose the reference/return, divider parts, inter-board contact and safe powered/unpowered
   implementation. #24 qualifies acquisition impedance, sample time, startup stability and decoding.
-- Budget resistor/reference/converter error, leakage, loading, noise, temperature and tolerance
-  corners against the fixed windows and guard bands. Pick resistor values after that analysis;
-  nominal center placement alone does not establish reliable decoding.
+- Check resistor, reference and converter error, leakage, loading, noise and temperature corners
+  against the windows and guard bands. For a new assignment, use a stocked single coding resistor
+  and qualify the full error range.
 
 Run `python3 tools/check_eurorack_resources.py --self-test --check` after changes. Regenerate this
 marked table with `--frontend-id-table` and the interface pin table with `--table`. The checker

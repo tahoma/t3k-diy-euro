@@ -129,11 +129,12 @@ processor Berg posts are DNP in the product baseline.
 | Keyed rack power inlet and ribbon              | / allowance per module                      |       — |        1 |          1 |  $3.25 |  $2.85 |  $2.20 |  $1.75 | $1.50 |
 | Panel and board-stack hardware                 | / allowance per module                      |       — |        1 |          1 |  $3.75 |  $3.20 |  $2.50 |  $1.90 | $1.55 |
 
-The passive sets include the original 0.1% ID resistors and power capacitors.
-The Dev JP10 expansion adds thirteen 0.1% resistors and upgrades the header
-to 2 × 16. Its line is the incremental budget above the original three rows.
+The passive sets include the axial 1% E24 code resistors, the axial 0.1% ID
+pull-up and power capacitors. The Dev JP10 expansion adds thirteen axial resistors,
+one per additional position, and upgrades the header to 2 × 16.
+Its line is an incremental allowance above the initial three rows.
 [Header price](https://www.digikey.com/en/products/detail/samtec-inc/TSW-116-07-G-D/1101261) ·
-[Example precision resistor price](https://www.digikey.com/en/products/detail/panasonic-electronic-components/ERA-6AEB3093V/2025886)
+[Quantity-one resistor sources](dev-v1-audio-and-id.md#panel-id-shunt)
 
 Board-mounted potentiometers, jack normaling, the bypass toggle package, the compact display and
 the stack connector dimensions remain subject to fit and electrical validation.

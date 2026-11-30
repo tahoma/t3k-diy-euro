@@ -346,6 +346,9 @@ def validate_frontend_bands(bands):
         'boundaries': 'inclusive_min_exclusive_max', 'band_map_policy': 'permanent',
         'assigned_code_reuse': 'forbidden', 'reserved_codes': 'reject_no_default_no_auto_enable',
         'initial_assignment_revision': 'dev_v1_inserted_before_hardware_and_firmware_2026_11_28',
+        'divider': {'pull_up_ohms': 10000, 'pull_up_tolerance_ppm': 2500,
+                    'coding_resistor_tolerance_ppm': 15000, 'comparison_bits': 10,
+                    'non_resistor_error_counts': 8},
         'future_assignment_requires': ['explicit_qualified_profile_and_capability_entry', 'firmware_support'],
         'gaps': 'invalid', 'low_rail_invalid': {'min_inclusive': 0, 'max_exclusive': 1024},
         'high_rail_invalid': {'min_inclusive': 64512, 'max_exclusive': 65536}},
@@ -354,21 +357,50 @@ def validate_frontend_bands(bands):
     need(len(codes) == 16, 'Define every frontend ID code 0x0-0xF, including unassigned codes')
     profiles = {0: ('dev_v1', None, None), 1: ('mono_v1', 1, False),
                 2: ('stereo_v1', 2, False)}
+    assigned_resistors = (330, 1000, 1800)
+    e24 = (10, 11, 12, 13, 15, 16, 18, 20, 22, 24, 27, 30, 33, 36, 39, 43, 47, 51, 56, 62, 68, 75, 82, 91)
+    e24_ohms = {value * 10**decade for value in e24 for decade in range(5)}
+    divider = bands['divider']
+    pull_up = divider['pull_up_ohms']
+    pull_up_tol = Fraction(divider['pull_up_tolerance_ppm'], 1_000_000)
+    coding_tol = Fraction(divider['coding_resistor_tolerance_ppm'], 1_000_000)
+    comparison_scale = 1 << divider['comparison_bits']
+    raw_scale = bands['normalization_denominator']
+    raw_step = raw_scale // comparison_scale
+    sample_error = Fraction(divider['non_resistor_error_counts'] + 1, comparison_scale)
     for n, code in enumerate(codes):
         assignment, channels, sensing = profiles.get(n, (None, None, None))
+        resistance = code['coding_resistor_ohms']
+        need(type(resistance) is int and resistance in e24_ohms,
+             f'Frontend code 0x{n:X}: use a single E24 coding resistor')
+        nominal = Fraction(resistance, resistance + pull_up)
+        if n in profiles:
+            need(resistance == assigned_resistors[n], f'Frontend code 0x{n:X}: assigned resistor changed')
+            center = 2048 + 4096 * n
+        else:
+            center = round(nominal * comparison_scale) * raw_step
+        lower, upper = center - 16 * raw_step, center + 16 * raw_step
+        lower_ratio, upper_ratio = Fraction(lower, raw_scale), Fraction(upper, raw_scale)
         need(code == {
-            'code': f'0x{n:X}', 'center_raw': 2048 + 4096 * n,
-            'min_inclusive': 1024 + 4096 * n, 'max_exclusive': 3072 + 4096 * n,
-            'center_fraction': f'{2 * n + 1}/32',
-            'min_fraction': f'{4 * n + 1}/64', 'max_fraction': f'{4 * n + 3}/64',
+            'code': f'0x{n:X}', 'coding_resistor_ohms': resistance, 'center_raw': center,
+            'min_inclusive': lower, 'max_exclusive': upper,
+            'center_fraction': str(Fraction(center, raw_scale)),
+            'min_fraction': str(lower_ratio), 'max_fraction': str(upper_ratio),
             'status': 'assigned' if n in profiles else 'reserved',
             'assignment': assignment, 'channels': channels, 'presence_sensing': sensing,
             'preset_cv_presence_required': True if n in {1, 2} else None,
             'preset_cv_presence_qualified': False if n in {1, 2} else None},
             f'Frontend code 0x{n:X}: permanent window or explicit profile/capabilities changed')
+        need(bands['low_rail_invalid']['max_exclusive'] <= lower < upper <= bands['high_rail_invalid']['min_inclusive'],
+             f'Frontend code 0x{n:X}: acceptance window intrudes into an invalid rail band')
         if n:
             need(codes[n - 1]['max_exclusive'] < code['min_inclusive'],
                  'Frontend bands must not overlap or eliminate their invalid guard gaps')
+        coding_min, coding_max = resistance * (1 - coding_tol), resistance * (1 + coding_tol)
+        corner_min = coding_min / (coding_min + pull_up * (1 + pull_up_tol))
+        corner_max = coding_max / (coding_max + pull_up * (1 - pull_up_tol))
+        need(lower_ratio < corner_min - sample_error < corner_max + sample_error < upper_ratio,
+             f'Frontend code 0x{n:X}: resistor and measurement error exceed the acceptance window')
 
 
 def markdown_table(headers, rows):
@@ -382,9 +414,14 @@ def markdown_table(headers, rows):
 
 def frontend_id_table(data):
     bands = data['architecture']['frontend_variant']['code_bands']
+    raw_scale = bands['normalization_denominator']
+    divider = bands['divider']
+    example_scale = 1 << divider['comparison_bits']
     rows = []
     for code in bands['codes']:
-        center = f"{100 * code['center_raw'] / bands['normalization_denominator']:.4f}".rstrip('0').rstrip('.')
+        resistance = code['coding_resistor_ohms']
+        nominal = f"{100 * resistance / (resistance + divider['pull_up_ohms']):.4f}".rstrip('0').rstrip('.')
+        part = f'{resistance} Ω' if resistance < 1000 else f'{resistance / 1000:g} kΩ'
         if code['status'] != 'assigned':
             assignment = 'Reserved; unassigned'
         elif code['channels'] is None or code['presence_sensing'] is None:
@@ -393,9 +430,13 @@ def frontend_id_table(data):
             channel_label = 'channel' if code['channels'] == 1 else 'channels'
             assignment = (f"`{code['assignment']}`; {code['channels']} {channel_label}; PRESET presence required, unqualified; "
                           'future MIDI sensing unqualified')
-        accepted = f"`[{code['min_inclusive']}, {code['max_exclusive']})`"
-        rows.append((f"`{code['code']}`", f'{center}%', accepted, assignment))
-    return markdown_table(('Code', 'Nominal (% Vref)', '16-bit raw accepted [min, max)', 'Assignment'), rows)
+        lower, upper = code['min_inclusive'], code['max_exclusive']
+        accepted = f"`[{code['min_fraction']}, {code['max_fraction']})`"
+        libdaisy = f'`[{lower}, {upper})`'
+        example = f'`[{lower * example_scale // raw_scale}, {upper * example_scale // raw_scale})`'
+        rows.append((f"`{code['code']}`", part, f'{nominal}%', accepted, libdaisy, example, assignment))
+    return markdown_table(('Code', 'Coding resistor', 'Nominal (% Vref)', 'Accepted V_ID / V_REF',
+                           'libDaisy sample (16-bit)', '10-bit example', 'Assignment'), rows)
 
 
 def table(data):
@@ -544,6 +585,15 @@ def self_test(data, source):
     case('variant ID enables unqualified sensing')['architecture']['presence_interface']['capability_source'] = 'any_detected_frontend'
     bad = case('frontend ID accepted edges overlap')
     bad['architecture']['frontend_variant']['code_bands']['codes'][0]['max_exclusive'] = 5121
+    bad = case('frontend ID uses a series sum instead of an E24 resistor')
+    bad['architecture']['frontend_variant']['code_bands']['codes'][3]['coding_resistor_ohms'] = 2800
+    bad = case('reserved frontend band reverts to an evenly spaced window')
+    bad['architecture']['frontend_variant']['code_bands']['codes'][3].update(
+        center_raw=14336, min_inclusive=13312, max_exclusive=15360,
+        center_fraction='7/32', min_fraction='13/64', max_fraction='15/64')
+    bad = case('reserved frontend bands share a voltage')
+    bad_bands = bad['architecture']['frontend_variant']['code_bands']['codes']
+    bad_bands[8].update(bad_bands[7], code='0x8')
     case('frontend ID changes code identity')['architecture']['frontend_variant']['code_bands']['codes'][0]['code'] = '0x2'
     case('known frontend wrongly enables sensing')['architecture']['frontend_variant']['code_bands']['codes'][1]['presence_sensing'] = True
     case('reserved frontend acquires a default')['architecture']['frontend_variant']['code_bands']['codes'][3]['assignment'] = 'mono_v1'
