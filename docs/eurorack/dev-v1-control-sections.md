@@ -43,9 +43,11 @@ contact overlap. Use AGND for the references, pots and jack sleeves.
 [Parameter bank overview](figures/dev-v1-parameter-controls-draft.png) ·
 [Unipolar and bipolar pair](figures/dev-v1-parameter-pair-draft.png)
 
-J950 accepts the provisional ±5.11 V pot references and AGND. The three unipolar
-pots use AGND at their low end. The EQ pots use the negative reference at their
-low end. The buffer stages run from the protected analog rails.
+JP2600 and JP2601 select the two pot references together. Use 1–2 for the
+onboard ±5.11 V reference trial or 2–3 for an isolated J950 bench supply.
+The three unipolar pots use AGND at their low end. The EQ pots use the
+negative reference at their low end. The buffers run from protected analog rails.
+[Pot references](figures/dev-v1-pot-references-draft.png)
 
 Each channel exposes a raw send and a separate bounded return through keyed
 headers. Start with each ADC link open. A 47 kΩ pull-down on the
@@ -65,15 +67,43 @@ test limits](protected-cv-prototypes.md#bench-verification) for those checks.
 
 Pin 1 carries the signal and pin 2 is AGND at both headers. Pin 3 is
 unconnected on the return. The four-pin J950 uses pin 1 for +5.11 V, pin 2 for
-AGND and pin 3 for −5.11 V. Pin 4 is unconnected. The temporary bench hookup
-provides the references and protection for testing individual channels before
-that circuitry is integrated.
+AGND and pin 3 for −5.11 V. Pin 4 is unconnected.
 
-The next design step adds onboard references, attenuation and fault isolation,
-then verifies both range options before qualifying all six channels. SEL.CV and
-its independent insertion signal are separate work. For stock firmware, arrange
-defined, usable levels for all six ADCs during the [first audio bench
-pass](dev-v1-board-interface.md#first-mono-audio-with-the-pedal-firmware).
+## Onboard conditioning trial
+
+Use both route selectors at 1–2 for the local conditioner or both at 2–3 for
+the bench send/return. Move them only with all sources off and start with the
+final ADC link open. The local conditioner retains the #15 attenuation, offset,
+and clipping topology with a shared rail-valid circuit. Each pair uses a
+Seed-powered isolation switch. One unipolar and one bipolar channel can be
+fitted and qualified first.
+
+| Parameter | Raw route | Bounded route | Final ADC link |
+| --------- | --------- | ------------- | -------------- |
+| GAIN      | JP2700    | JP2701        | JP900          |
+| THRSH     | JP2730    | JP2731        | JP930          |
+| VOL       | JP2760    | JP2761        | JP960          |
+| LOW       | JP2702    | JP2703        | JP972          |
+| MID       | JP2732    | JP2733        | JP1002         |
+| HIGH      | JP2762    | JP2763        | JP1032         |
+
+The #15 nominal model gives about 0.192–2.563 V for a unipolar input
+from a 1 kΩ source, and 0.217/1.416/2.616 V at −5/0/+5 V for a bipolar one.
+Use #109 to measure those transfer points, loading and settling, along with
+±15 V faults, rail loss, selector overlap and the ADC clamp margin. The model
+does not exercise actual power-off or partial-power behavior. The separate
+SEL.CV circuit keeps its own high-impedance buffer and D26 detector.
+[Unipolar conditioning](figures/dev-v1-cv-unipolar-draft.png) ·
+[Bipolar conditioning](figures/dev-v1-cv-bipolar-draft.png) ·
+[Routing and Seed isolation](figures/dev-v1-cv-routing-draft.png) ·
+[Rail-valid circuit](figures/dev-v1-cv-rails-draft.png)
+
+For stock firmware, arrange defined, usable levels for all six ADCs during
+the [first audio bench pass](dev-v1-board-interface.md#first-mono-audio-with-the-pedal-firmware).
+The fine-pitch fault switches and the six dedicated protection packages are a
+provisional bench implementation. Check the through-hole alternatives, package
+sharing and cost before layout freeze. No product part selection follows from
+this draft.
 
 ## Passive tuning on the bench
 
