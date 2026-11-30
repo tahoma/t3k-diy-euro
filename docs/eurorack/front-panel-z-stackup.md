@@ -225,6 +225,27 @@ The script writes measured solid and signed-axis clearances to
 .venv/bin/python hardware/eurorack/upper_stack_study.py /tmp/t3k-upper-stack --step
 ```
 
+To screen the current Processor outline and populated footprints, export KiCad
+STEP with the origin at the top-left corner of the board outline. Run the same
+model with the native Processor and its current J1 x coordinate.
+
+```sh
+kicad-cli pcb export step --user-origin 100x30mm --subst-models --no-dnp \
+  --output /tmp/t3k-processor.step hardware/eurorack/processor/t3k-euro-processor.kicad_pcb
+.venv/bin/python hardware/eurorack/upper_stack_study.py /tmp/t3k-upper-stack-native \
+  --processor-step /tmp/t3k-processor.step --processor-j1-x 10.15
+```
+
+The native Processor trial, with no PROG relief cut, intersects the screened
+SparkFun receptacle boot by 159.40 mm³ on Mono and 56.44 mm³ on Stereo.
+The sampled Seed plug envelope clears the native Processor solid at the tested
+positions. The model includes nominal Seed and socket contact, so its
+zero-distance result gives no free-Z tolerance. The native Processor STEP
+alone reaches 35.39 mm from the face. The complete SparkFun route still
+exceeds 39.8 mm on both panels. The [shorter Seed socket
+study](usb-c-adapter.md#moving-the-seed3-toward-the-face) concerns a separate
+stock extender candidate whose full route still awaits a sample.
+
 ## Preset display package fit screen
 
 ![Rail, aperture and display package comparison](figures/preset-display-fit-screen.svg)

@@ -43,11 +43,13 @@ faces of the I/O board. Check their solder tails in Z. An 8 × 14 mm PROG
 body proxy intersects the uncut Processor projection by about 7.75 × 11.25 mm.
 Compare the exact extender with the board relief and insertion path.
 
-KiCad ERC and schematic parity report zero findings. The first fit
-has 252 physical findings and 69 open pairs. The physical findings
-include 10 copper-clearance and 10 solder-mask-bridge reports. Keep the
+KiCad ERC and schematic parity report zero findings. KiCad DRC reports 142 physical errors, 110 warnings and 69 open pairs. The
+errors include 10 copper-clearance and 10 solder-mask-bridge reports. Keep the
 findings visible while testing another jack or revising the spacing.
-The 50 projected J1/J2 pad centers match the Processor mating trial.
+The 50 projected J1/J2 pad centers match the Processor mating trial. The
+23 shared wired nets match and 24 contacts are open on both boards. The Mono
+I/O schematic grounds the unused right codec input at J2.3 and leaves J1.15
+and J2.7 open.
 [Both genders and pad counts](../../hardware/eurorack/3d-models/README.md)
 
 ## Processor v1 fit
