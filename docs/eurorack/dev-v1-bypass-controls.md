@@ -47,9 +47,9 @@ and checked. J23 provides PROCESS and DGND probe access.
 | Comparison                 | JP6 Seed command  | JP7 switch command | JP610 codec input | JP611 dry input | JP201 left driver     |
 | -------------------------- | ----------------- | ------------------ | ----------------- | --------------- | --------------------- |
 | Seed3 only                 | 1–2, follow       | Open               | Open              | Open            | 1–2, codec            |
-| Analog only                | 2–3, force FX     | Closed             | Closed            | Closed          | 2–3, selector output |
-| Both commands              | 1–2, follow       | Closed             | Closed            | Closed          | 2–3, selector output |
-| Standalone analog dry      | Open              | Open               | Open              | Closed          | 2–3, selector output |
+| Analog only                | 2–3, force FX     | Closed             | Closed            | Closed          | 2–3, selector output  |
+| Both commands              | 1–2, follow       | Closed             | Closed            | Closed          | 2–3, selector output  |
+| Standalone analog dry      | Open              | Open               | Open              | Closed          | 2–3, selector output  |
 | Output driver isolation    | As needed         | Open               | Open              | Open            | Open                  |
 
 Use one shunt on JP201 and change configuration with all sources removed.
