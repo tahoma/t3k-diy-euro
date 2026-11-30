@@ -1,0 +1,4 @@
+(sym_lib_table
+    (version 7)
+    (lib (name "T3K_Dev_Bypass")(type "KiCad")(uri "${KIPRJMOD}/../dev-v1-io/optional-bypass-adapter/T3K_Dev_Bypass.kicad_sym")(options "")(descr "Optional Dev analog switch"))
+)
