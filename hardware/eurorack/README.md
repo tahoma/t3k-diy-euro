@@ -22,8 +22,8 @@ Each project opens on **Board overview** (page 1). Open a child by double-clicki
 its sheet box or selecting it in the schematic hierarchy. The shared processor
 has **Rack power and service**, **Front-end connectors**, **Seed3 carrier and power**,
 two **Audio stage** sheets, and **Bypass receivers**. The I/O projects use the same
-Rev B mating assignments. The [interface draft](../../docs/eurorack/dev-v1-board-interface.md)
-records the change from the earlier power and signal directions.
+J1/J2 pinout and mating arrangement. See the
+[interface draft](../../docs/eurorack/dev-v1-board-interface.md).
 
 Overview previews for [Dev v1](../../docs/eurorack/figures/dev-v1-io-overview-draft.png),
 [Mono v1](../../docs/eurorack/figures/mono-v1-io-overview.png),

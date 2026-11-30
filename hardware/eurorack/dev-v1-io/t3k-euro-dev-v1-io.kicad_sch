@@ -4,7 +4,7 @@
 	(generator_version "10.0")
 	(uuid "7eec7f36-aa7c-4956-9a77-f76044291138")
 	(paper "USLetter")
-	(title_block (title "Dev v1 I/O - Board overview") (rev "Rev B draft") (comment 1 "Rev B board interface"))
+	(title_block (title "Dev v1 I/O - Board overview"))
 	(lib_symbols)
 	(text "Dev v1 I/O  /  Board overview" (at 20.32 18 0) (effects (font (size 2.54 2.54) (bold yes)) (justify left top)) (uuid "0e1fa68f-44ef-543b-9f7f-0b0c3a616ff3"))
 	(text "The shared processor takes rack power and drives the audio circuits." (at 20.32 25.4 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "022464ba-8b46-5097-a05d-ffd3f3e4a50e"))

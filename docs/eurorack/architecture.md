@@ -60,8 +60,8 @@ panel control with its existing signal identity. See [requirements](requirements
 ## Shared processing and I/O boards
 
 The shared Seed3 processor mates directly to Dev v1, Mono v1 and Stereo v1 I/O boards.
-Rev B puts rack power and local regulation, both audio gain/protection/driver stages,
-and both GPIO bypass receivers on the processor. The I/O boards retain the jacks,
+It carries rack power and local regulation, both audio gain/protection/driver stages,
+and both GPIO bypass receivers. The I/O boards carry the jacks,
 normaling, gate qualification, controls and their variant ID. J1 carries panel power
 from the processor and receives the bounded PROCESS commands. J2 carries rack audio
 between jack and processor. Existing Seed3 pin assignments stay downstream of those stages.

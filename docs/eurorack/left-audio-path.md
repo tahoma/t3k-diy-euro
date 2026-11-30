@@ -1,6 +1,6 @@
 # Shared rack audio path
 
-Rev B puts both AD823ANZ audio stages on the [shared processor](../../hardware/eurorack/processor/t3k-euro-processor.kicad_pro).
+Both AD823ANZ audio stages are on the [shared processor](../../hardware/eurorack/processor/t3k-euro-processor.kicad_pro).
 Each I/O board carries the jacks and any physical normaling. J2 carries rack-level
 audio. The Seed3 codec signals stay on the processor. The previous Dev-only OPA1652
 prototype is available in the [earlier review snapshot](https://github.com/tahoma/t3k-diy-euro/blob/562c9de/docs/eurorack/left-audio-path.md).
@@ -42,7 +42,7 @@ the fixture leads. For standalone dry tests, remove the Seed or open JP201.
 
 ## First bench pass
 
-1. With the Seed removed, verify the Rev B connector pinout, probe the two
+1. With the Seed removed, verify the connector pinout, probe the two
    bipolar rails, and check input and output at the processor test pads.
 2. Open the Dev shunts for jack continuity and isolated stage checks. Close
    them for assembled measurements with the [Dev audio and ID fixture](dev-v1-audio-and-id.md#audio-links).

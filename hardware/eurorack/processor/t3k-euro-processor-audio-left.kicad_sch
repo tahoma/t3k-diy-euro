@@ -4,7 +4,7 @@
 	(generator_version "10.0")
 	(uuid "9401ac45-2a5d-5c69-8642-26e4fd8e82f7")
 	(paper "USLetter")
-	(title_block (title "T3K Eurorack - Shared processor left audio") (rev "AUDIO-B") (comment 1 "#17 shared rack-to-codec audio draft"))
+	(title_block (title "T3K Eurorack - Shared processor left audio") (comment 1 "#17 shared rack-to-codec audio draft"))
 	(lib_symbols
 		(symbol "Jumper:SolderJumper_2_Bridged"
 		(pin_numbers

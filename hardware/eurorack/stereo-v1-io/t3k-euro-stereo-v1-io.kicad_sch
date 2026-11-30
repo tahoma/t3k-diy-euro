@@ -4,7 +4,7 @@
 	(generator_version "10.0")
 	(uuid "7216be87-4c7e-4f09-b7c2-2ad3c0e1da91")
 	(paper "USLetter")
-	(title_block (title "ST3K Stereo v1 I/O - Board overview") (rev "Rev B draft") (comment 1 "Rev B board interface"))
+	(title_block (title "ST3K Stereo v1 I/O - Board overview"))
 	(lib_symbols)
 	(text "ST3K Stereo v1 I/O  /  Board overview" (at 20.32 18 0) (effects (font (size 2.54 2.54) (bold yes)) (justify left top)) (uuid "5da2821e-df4b-5691-9e8e-17e888d9559d"))
 	(text "The shared processor takes rack power and drives the audio circuits." (at 20.32 25.4 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "56a7282f-2a0c-5f2f-ad4c-fc9a40347fa5"))

@@ -4,7 +4,7 @@
 	(generator_version "10.0")
 	(uuid "63ebadd7-d169-41b8-bfc5-65c296eb725c")
 	(paper "USLetter")
-	(title_block (title "Shared processor - Board overview") (rev "Rev B draft") (comment 1 "Rev B board interface"))
+	(title_block (title "Shared processor - Board overview"))
 	(lib_symbols)
 	(text "Shared processor  /  Board overview" (at 20.32 18 0) (effects (font (size 2.54 2.54) (bold yes)) (justify left top)) (uuid "c78b4bca-6e67-5a32-8b17-e0de2e4aa6d0"))
 	(text "Common rack power, codec audio stages, and Seed3 support" (at 20.32 25.4 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "a351757d-e462-52ce-827a-5ee6259ad867"))

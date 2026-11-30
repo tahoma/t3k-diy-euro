@@ -22,12 +22,11 @@ Report any proposed extra fabrication, tooling or setup separately from the
 baseline. Show the cash outlay at one and five builds, including order minimums
 and special tools, and get owner approval before budgeting it.
 
-The figures below are the **pre-Rev B** budget. The current schematic set
-pools two AD823ANZ stages, rack power and both bypass receivers on every
-processor. Remove the old repeated active audio and power rows from the I/O
-assemblies before using the figures for procurement. Reconcile references,
-fitted counts, board routing and placement with the
-[Rev B interface](dev-v1-board-interface.md) in the next costing pass.
+The figures below reflect the earlier circuit arrangement, with active audio
+and rack power on the I/O boards. The current schematics place both AD823ANZ
+audio stages, rack power and both bypass receivers on the shared processor.
+Reconcile part counts, board routing and placement with the
+[current interface](dev-v1-board-interface.md) before using these figures for procurement.
 
 ## Hardware budget per build before PROG
 

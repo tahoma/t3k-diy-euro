@@ -9,15 +9,15 @@ a child sheet from **Board overview** or the schematic hierarchy. See the
 | Sheet                      | 6 HP T3K Mono                         | 8 HP ST3K Stereo                |
 | -------------------------- | ------------------------------------- | ------------------------------- |
 | Board overview             | Project entry and sheet links         | Project entry and sheet links   |
-| Processing board interface | Rev B power, J2.3 grounded, J2.7 open | Rev B power and both rack paths |
+| Processing board interface | Panel power, J2.3 grounded, J2.7 open | Panel power and both rack paths |
 | Left audio jacks           | IN and OUT                            | IN.L and OUT.L                  |
 | Left bypass controls       | One maintained toggle and gate input  | BYP.L toggle and gate           |
 | Right audio jacks          | —                                     | IN.R and OUT.R                  |
 | Right bypass controls      | —                                     | BYP.R toggle and gate           |
 | Panel ID                   | J2.19 to AGND through 1 kΩ, code 0x1  | 1.8 kΩ, code 0x2                |
 
-- **Mono** [KiCad project](../../hardware/eurorack/mono-v1-io/t3k-euro-mono-v1-io.kicad_pro) · [Rev B connector preview](figures/mono-v1-io-draft.png) · [Left audio preview](figures/product-mono-left-audio-draft.png) · [Bypass preview](figures/product-mono-bypass-draft.png)
-- **Stereo** [KiCad project](../../hardware/eurorack/stereo-v1-io/t3k-euro-stereo-v1-io.kicad_pro) · [Rev B connector preview](figures/stereo-v1-io-draft.png) · [Left audio preview](figures/product-stereo-left-audio-draft.png) · [Right audio preview](figures/product-stereo-right-audio-draft.png)
+- **Mono** [KiCad project](../../hardware/eurorack/mono-v1-io/t3k-euro-mono-v1-io.kicad_pro) · [Connector preview](figures/mono-v1-io-draft.png) · [Left audio preview](figures/product-mono-left-audio-draft.png) · [Bypass preview](figures/product-mono-bypass-draft.png)
+- **Stereo** [KiCad project](../../hardware/eurorack/stereo-v1-io/t3k-euro-stereo-v1-io.kicad_pro) · [Connector preview](figures/stereo-v1-io-draft.png) · [Left audio preview](figures/product-stereo-left-audio-draft.png) · [Right audio preview](figures/product-stereo-right-audio-draft.png)
 
 The audio jacks connect to the two AD823 stages on the common processor. The
 product boards keep their own gate/toggle qualifiers and drive the processor's

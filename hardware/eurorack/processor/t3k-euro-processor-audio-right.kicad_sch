@@ -4,7 +4,7 @@
 	(generator_version "10.0")
 	(uuid "fa3149e1-1a51-5fa4-93d2-8464158ba80e")
 	(paper "USLetter")
-	(title_block (title "T3K Eurorack - Shared processor right audio") (rev "AUDIO-B") (comment 1 "#17 shared rack-to-codec audio draft"))
+	(title_block (title "T3K Eurorack - Shared processor right audio") (comment 1 "#17 shared rack-to-codec audio draft"))
 	(lib_symbols
 		(symbol "Amplifier_Operational:LM2904"
 		(pin_names

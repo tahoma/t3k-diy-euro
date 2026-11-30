@@ -11,10 +11,6 @@ Start design work from the [four KiCad projects](../../hardware/eurorack/README.
 apply across all four projects. Work through [#3](https://github.com/tahoma/t3k-diy-euro/issues/3)
 for the bench fixture, [#20](https://github.com/tahoma/t3k-diy-euro/issues/20) for the stack and
 [#34](https://github.com/tahoma/t3k-diy-euro/issues/34) for the circuit/interface review.
-The Rev B KiCad drafts move common circuitry to the processor. **Mate Rev B boards only.**
-Earlier drafts carried processor VIN into J1.2/J1.4 and grounded J1.5. Mixing revisions
-can connect the new negative supply to an old positive VIN path or short the new +5 V
-supply to ground. Mark the revision at both ends and verify continuity unpowered.
 The current KiCad symbols capture the logical contacts. Exact connectors, physical pad
 mapping, board envelopes and stack height remain to be selected and verified in #20/#34/#35.
 
@@ -110,10 +106,9 @@ The Schottky drops, converter headroom and USB backfeed limits need bench measur
 [RECOM converter](https://recom-power.com/pdf/Innoline/R-78E-0.5.pdf) ·
 [Seed3 power, datasheet pp. 10–12](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Daisy_Seed3_datasheet.pdf#page=10)
 
-1. With USB and supplies disconnected and Seed removed, verify J1/J2 mate orientation,
-   J5/negative stripe, the protected rails and AGND/DGND bond. Verify that no borrowed
-   I/O board uses the earlier mating pinout. Start with the signal links and both VIN
-   jumpers open.
+1. With USB and supplies disconnected and Seed removed, verify J1/J2 mate orientation
+   and continuity, J5/negative stripe, the protected rails and the AGND/DGND bond.
+   Start with the signal links and both VIN jumpers open.
 2. Current-limit rack-style bipolar power and prove the protected analog rails plus CTRL_5V
    with the processor alone, then with a mated I/O board. Measure DC, drop/ripple, startup
    and load steps on the processor and at J1. Confirm rail margin for 20 Vpp into 10 kΩ.
@@ -222,7 +217,7 @@ J2 odd    19  17  …   3   1
             BOTTOM EDGE
 ~~~
 
-Match Rev B assemblies and map `J1.n → J1.n` and `J2.n → J2.n`. Mirror the opposite face as required by the exact
+Map `J1.n → J1.n` and `J2.n → J2.n`. Mirror the opposite face as required by the exact
 mating drawings. Mark pin 1 and verify continuity and resistance to reversed, offset and
 wrong-header mating before applying power. Use common standoff datums to support the stack
 and verify insertion access independently of connector contacts. Connector selection is open.

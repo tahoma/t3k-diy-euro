@@ -4,7 +4,7 @@
 	(generator_version "10.0")
 	(uuid "413e6be7-e700-5ae4-b2a2-623fa83d66b0")
 	(paper "USLetter")
-	(title_block (title "T3K Eurorack - Dev v1 right audio jacks") (rev "AUDIO-B") (comment 1 "#17 rack jack connections"))
+	(title_block (title "T3K Eurorack - Dev v1 right audio jacks") (comment 1 "#17 rack jack connections"))
 	(lib_symbols
 		(symbol "Connector_Audio:AudioJack2"
 		(exclude_from_sim no)

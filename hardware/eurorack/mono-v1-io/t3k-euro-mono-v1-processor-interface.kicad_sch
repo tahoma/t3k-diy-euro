@@ -4,7 +4,7 @@
 	(generator_version "10.0")
 	(uuid "ff14872c-9def-5e0e-9026-f51e2f8ffd6d")
 	(paper "USLetter")
-	(title_block (title "Processing board interface") (rev "Rev B draft") (comment 1 "Rev B mate. Pair only with boards using the same pinout."))
+	(title_block (title "Processing board interface"))
 	(lib_symbols
 	(symbol "Connector_Generic:Conn_02x15_Odd_Even"
 		(pin_names
@@ -1895,7 +1895,7 @@
 		(embedded_fonts no)
 	)
 )
-	(text "J1/J2  /  Rev B board interface" (at 20.32 24.13 0) (effects (font (size 2.54 2.54) (bold yes)) (justify left top)) (uuid "fd0c9ed2-c2e3-54c1-9d3e-980ee5bf69e8"))
+	(text "J1/J2  /  Board interface" (at 20.32 24.13 0) (effects (font (size 2.54 2.54) (bold yes)) (justify left top)) (uuid "fd0c9ed2-c2e3-54c1-9d3e-980ee5bf69e8"))
 	(text "J1  /  panel rails and controls" (at 24.13 42 0) (effects (font (size 1.65 1.65) (bold yes)) (justify left top)) (uuid "a4a0191f-8940-5c7b-9e89-458cadbea80d"))
 	(text "J2  /  rack audio and analog controls" (at 140.97 42 0) (effects (font (size 1.65 1.65) (bold yes)) (justify left top)) (uuid "3d2a6682-a06e-5fdd-a1f3-fdb46c6af3e7"))
 	(symbol (lib_id "Connector_Generic:Conn_02x15_Odd_Even") (at 71.12 76.2 0) (unit 1)

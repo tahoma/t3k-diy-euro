@@ -4,7 +4,7 @@
 	(generator_version "10.0")
 	(uuid "0ec62006-6ea7-422e-a961-b54f741078bd")
 	(paper "USLetter")
-	(title_block (title "T3K Mono v1 I/O - Board overview") (rev "Rev B draft") (comment 1 "Rev B board interface"))
+	(title_block (title "T3K Mono v1 I/O - Board overview"))
 	(lib_symbols)
 	(text "T3K Mono v1 I/O  /  Board overview" (at 20.32 18 0) (effects (font (size 2.54 2.54) (bold yes)) (justify left top)) (uuid "d13f2477-174a-5156-9b40-38a2b26cff64"))
 	(text "The shared processor takes rack power and drives the audio circuits." (at 20.32 25.4 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "7c697533-cbfb-5d55-a9f1-fdff1921f948"))
