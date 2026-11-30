@@ -40,7 +40,11 @@ tracks stage isolation for the full Mono/Stereo input inventory. The
 The [#15 parameter and SEL.CV prototypes](../../docs/eurorack/protected-cv-prototypes.md),
 [#18 plug-in analog bypass adapter](../../docs/eurorack/dev-v1-bypass-controls.md), and
 optional [MIDI and Select Bus receivers](../../docs/eurorack/dev-v1-midi-select-bus.md)
-open as separate KiCad projects. The [PROG assembly](../../docs/eurorack/usb-c-adapter.md) uses a
+open as separate KiCad projects. The parameter and SEL.CV prototypes use landscape
+US Tabloid (11 × 17 in) to keep their circuits and annotations legible. The bypass,
+MIDI and Select Bus prototypes use landscape US Letter.
+
+The [PROG assembly](../../docs/eurorack/usb-c-adapter.md) uses a
 factory-terminated extender with a direct faceplate mount. Selection and
 physical fit remain open. The [V1 design BOM](../../docs/eurorack/v1-design-bom.md)
 budgets the circuit boards and front art. The PROG extender and screws are
