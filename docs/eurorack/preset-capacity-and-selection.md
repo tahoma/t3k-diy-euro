@@ -298,7 +298,7 @@ Direct `.namb` inputs may have larger padding than the browser emits. The
 | Scenario with full 4,096-tap IR          | Total bank bytes | Bytes remaining in 1.75 MiB |
 | ---                                      |             ---: |                        ---: |
 | 61 × example 7,980-byte NAM              |        1,490,172 |                     344,836 |
-| 61 × 8,192-byte candidate canonical NAM  |        1,503,104 |                     331,904 |
+| 61 × 8,192-byte canonical NAM (v1 cap)   |        1,503,104 |                     331,904 |
 | 61 × 73,104-byte browser-envelope NAM    |        5,462,736 |                  -3,627,728 |
 | 75 × example 7,980-byte NAM (historical) |        1,832,164 |                       2,844 |
 | 75 × 8,016-byte NAM                      |        1,834,864 |                         144 |
@@ -307,12 +307,13 @@ Direct `.namb` inputs may have larger padding than the browser emits. The
 | 64 × 8,192-byte NAM                      |        1,577,024 |                     257,984 |
 
 8,016 bytes is the largest four-byte-aligned per-model cap that would guarantee 75 full-IR examples
-in the inherited bank. A hypothetical 8 KiB canonical container cap would support 74, while a
-64-slot target leaves about 252 KiB. The existing 61-position design leaves 331,904 bytes
+in the inherited bank. At the accepted 8 KiB packed NAM cap, the arithmetic would allow 74
+full-IR slots, while 64 would leave about 252 KiB. The 61-position design leaves 331,904 bytes
 with 8 KiB models and full IRs, before any additional partition or staging requirements.
-The 8 KiB cap remains a candidate for evaluation.
-#7/#25/#26/#32 must agree explicit model/IR/bank byte limits and canonicalization/rejection behavior
-before promising a fixed fully populated count. Validate total bank bytes as well as individual blobs.
+The [catalog contract](preset-catalog-contract.md#admit-payloads-against-a-bounded-profile)
+records the accepted storage limits and when to revisit the NAM cap. #7/#25/#26/#32
+must enforce those limits and finish defining canonicalization behavior. The ST3K
+Stereo runtime limits still depend on #4.
 The accepted product count is 61 logical positions. The historical 64/75 comparisons do not change
 that count, and 61 itself does not guarantee that every combination of full payloads fits. The example
 browser-envelope row demonstrates why an explicit payload/total-bank admission policy is still needed.
@@ -325,9 +326,14 @@ review, rather than counting the same bytes as both preset and firmware headroom
 
 For two-block chains with a model cap `M` and IR cap `I`, the largest payload is
 `M + max(M, I)` before directory/alignment overhead. NAM+IR is the storage worst case only when
-`M <= I`; two large NAM containers can otherwise be larger. Under a hypothetical 8 KiB model cap
+`M <= I`; two large NAM containers can otherwise be larger. Under the accepted 8 KiB NAM cap
 and the current 16 KiB IR cap, NAM+IR is the larger supported chain. DSP cost remains a separate
 question; two NAMs are computationally heavier in the inherited mono measurements.
+
+The [catalog contract](preset-catalog-contract.md) records the accepted NAM, mono IR and V2
+bank limits, host-side legacy migration with slot preservation, and preflight that blocks
+flashing unsupported presets before erase. It includes cross-writer evidence for banks larger
+than the inherited app and serial-directory limits.
 
 ## Expanding the browser and firmware beyond four
 
