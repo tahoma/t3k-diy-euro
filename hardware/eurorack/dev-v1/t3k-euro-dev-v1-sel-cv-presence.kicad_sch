@@ -1233,7 +1233,7 @@
 		(pin "1"
 			(uuid "1c9ee758-6ad5-540a-a183-075556eb115b")
 		)
-		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/4648746d-3058-5e1a-a7e6-cee3061e815f/176f064e-0662-588b-8fbe-305bf0b831f2" (reference "TP1104") (unit 1))))
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/176f064e-0662-588b-8fbe-305bf0b831f2" (reference "TP1104") (unit 1))))
 )
 	(symbol
 		(lib_id "Device:R")
@@ -1304,7 +1304,7 @@
 		(pin "2"
 			(uuid "83f696ef-dedd-5ec5-b24e-739bb4962439")
 		)
-		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/4648746d-3058-5e1a-a7e6-cee3061e815f/176f064e-0662-588b-8fbe-305bf0b831f2" (reference "R1113") (unit 1))))
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/176f064e-0662-588b-8fbe-305bf0b831f2" (reference "R1113") (unit 1))))
 )
 	(symbol
 		(lib_id "Device:C")
@@ -1375,7 +1375,7 @@
 		(pin "2"
 			(uuid "1409adf0-2f28-5173-9afb-c34d5a5a3001")
 		)
-		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/4648746d-3058-5e1a-a7e6-cee3061e815f/176f064e-0662-588b-8fbe-305bf0b831f2" (reference "C1112") (unit 1))))
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/176f064e-0662-588b-8fbe-305bf0b831f2" (reference "C1112") (unit 1))))
 )
 	(symbol
 		(lib_id "Device:R")
@@ -1446,7 +1446,7 @@
 		(pin "2"
 			(uuid "cda8865c-20c4-5d41-a18a-4199030adc0f")
 		)
-		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/4648746d-3058-5e1a-a7e6-cee3061e815f/176f064e-0662-588b-8fbe-305bf0b831f2" (reference "R1114") (unit 1))))
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/176f064e-0662-588b-8fbe-305bf0b831f2" (reference "R1114") (unit 1))))
 )
 	(symbol
 		(lib_id "Device:R")
@@ -1517,7 +1517,7 @@
 		(pin "2"
 			(uuid "212fab8b-55d3-5116-992c-927844979da8")
 		)
-		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/4648746d-3058-5e1a-a7e6-cee3061e815f/176f064e-0662-588b-8fbe-305bf0b831f2" (reference "R1112") (unit 1))))
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/176f064e-0662-588b-8fbe-305bf0b831f2" (reference "R1112") (unit 1))))
 )
 	(symbol
 		(lib_id "Device:R")
@@ -1588,7 +1588,7 @@
 		(pin "2"
 			(uuid "4d200dfe-9a21-53ce-adcf-135c483bde59")
 		)
-		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/4648746d-3058-5e1a-a7e6-cee3061e815f/176f064e-0662-588b-8fbe-305bf0b831f2" (reference "R1115") (unit 1))))
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/176f064e-0662-588b-8fbe-305bf0b831f2" (reference "R1115") (unit 1))))
 )
 	(symbol
 		(lib_id "Device:C")
@@ -1659,7 +1659,7 @@
 		(pin "2"
 			(uuid "8d1b8929-9182-59e7-8175-f96b81641f5f")
 		)
-		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/4648746d-3058-5e1a-a7e6-cee3061e815f/176f064e-0662-588b-8fbe-305bf0b831f2" (reference "C1108") (unit 1))))
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/176f064e-0662-588b-8fbe-305bf0b831f2" (reference "C1108") (unit 1))))
 )
 	(symbol
 		(lib_id "Connector:TestPoint")
@@ -1727,7 +1727,7 @@
 		(pin "1"
 			(uuid "87fb8f94-4a3e-5584-87ed-61cee72e9e62")
 		)
-		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/4648746d-3058-5e1a-a7e6-cee3061e815f/176f064e-0662-588b-8fbe-305bf0b831f2" (reference "TP1103") (unit 1))))
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/176f064e-0662-588b-8fbe-305bf0b831f2" (reference "TP1103") (unit 1))))
 )
 	(symbol
 		(lib_id "T3K_Selector_CV:BAV199_pair")
@@ -1801,7 +1801,7 @@
 		(pin "3"
 			(uuid "1ec67e1c-8cc0-5c50-9395-2d0343988ce4")
 		)
-		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/4648746d-3058-5e1a-a7e6-cee3061e815f/176f064e-0662-588b-8fbe-305bf0b831f2" (reference "D1103") (unit 1))))
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/176f064e-0662-588b-8fbe-305bf0b831f2" (reference "D1103") (unit 1))))
 )
 	(symbol
 		(lib_id "T3K_Selector_CV:TLV7011")
@@ -1881,7 +1881,7 @@
 		(pin "5"
 			(uuid "8f650e2f-32a2-5556-b6e9-e5595202b4ff")
 		)
-		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/4648746d-3058-5e1a-a7e6-cee3061e815f/176f064e-0662-588b-8fbe-305bf0b831f2" (reference "U1104") (unit 1))))
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/176f064e-0662-588b-8fbe-305bf0b831f2" (reference "U1104") (unit 1))))
 )
 	(text "Dev v1 / SEL.CV / Jack insertion detector" (at 19.05 16.51 0) (effects (font (size 2.1 2.1) (bold yes)) (justify left top)) (uuid "30a0f2e4-d23b-5135-b0b7-b86f556d535d"))
 	(hierarchical_label "AGND" (shape passive) (at 55.88 25.4 180) (effects (font (size 1.05 1.05)) (justify right)) (uuid "482f15c0-5906-54a1-9f55-cc92db810c45"))
