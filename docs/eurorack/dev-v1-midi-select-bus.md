@@ -1,7 +1,8 @@
 # Dev v1 MIDI and Select Bus receiver
 
 The bench receiver tests how TRS MIDI Type A or Eurorack Select Bus reaches
-Seed3 USART1 RX. Standalone Dev v1 has the optional circuits onboard. The
+Seed3 USART1 RX. Standalone Dev v1 has the optional isolated TRS MIDI
+receiver and a conditioned Select Bus input onboard. The
 earlier plug-in fixtures remain available for the mated Dev reference.
 The shared processor uses its #55 DNP JST SH J4. Fit it on a bench unit
 when needed, with power off. The production pin allocation, Mono/Stereo
@@ -12,26 +13,28 @@ front panels, and J1/J2 interface follow the existing contract.
 
 ## Standalone Dev v1
 
-Leave the receiver parts and J4 unpopulated for the baseline build. JP1701
-and JP1710 start open. Fit JP1701 at 1–2 for isolated TRS MIDI Type A or 2–3
-for the local Select Bus conditioner. JP1710 enables the receiver's digital
-3.3 V feed from R6. D14/H15 sees the selected conditioned input through R4.
-Keep J4 unpopulated when using the onboard option so only one source drives RX.
-Standalone J4 uses a through-hole JST PH `B3B-PH-K-S` with a `PHR-3` mate.
-Its pin order is DGND, conditioned 3.3 V RX, then expansion 3.3 V.
-The earlier mated fixture uses the processor's JST SH.
+The receiver is an optional fit on Dev v1. JP1701 and JP1710 start open.
+Fit JP1701 at 1–2 for isolated TRS MIDI Type A or 2–3 for the conditioned
+Select Bus stimulus. JP1710 enables local 3.3 V for the MIDI receiver.
+D14/H15 sees the selected signal through R4.
 
-J1751 is the receive-only raw Select Bus breakout input with DGND on pin 1
-and INT.CV on pin 2. J1752 takes a separate current-limited 5 V at pin 2 and
-DGND at pin 1. Pin 3 is unconnected. Use TP1751 to check the raw conditioner
-output and TP1701 to check RX. The normal Dev v1 rack power connector carries
-no Select Bus signal.
+Use TP1701 with DGND at TP3 to apply a qualified open-drain stimulus. Check
+the idle HIGH and asserted LOW at H15. Raw INT.CV needs its own protected
+conditioning before it can drive this test node. The rack power inlet
+carries the power rails only.
+
+The optional H11L1M DIP-6 MIDI optocoupler has a local 4.7 kΩ receiver pull-up.
+Check turn-on and release timing at the actual 3.3 V supply and pull-up,
+and exercise both 3.3 V and 5 V MIDI transmitters. Qualify a through-hole
+raw Select Bus conditioner separately under #56.
+[H11L1M datasheet](https://www.onsemi.com/pdf/datasheet/h11l3m-d.pdf)
 
 Confirm the TRS jack mapping, isolation, 31,250 bit/s timing and the
 10 mA supply allowance in #109. For Select Bus, measure loading, leakage,
 thresholds and both power orders before a rack connection.
-[Onboard receiver](figures/dev-v1-onboard-midi-draft.png) ·
-[Onboard raw conditioner](figures/dev-v1-onboard-select-bus-draft.png)
+[MIDI sheet](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-midi.kicad_sch) ·
+[Current optional receiver drawing](figures/dev-v1-midi-select-bus-post-only.png) ·
+[Earlier raw conditioner drawing](figures/dev-v1-onboard-select-bus-draft.png)
 
 ## Earlier mated fixture
 

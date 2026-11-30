@@ -17,4 +17,9 @@
 	(pad "1" thru_hole rect (at -4.7 0) (size 2.7 2.7) (drill 1.85) (layers "*.Cu" "*.Mask"))
 	(pad "2" thru_hole circle (at 0 0) (size 2.7 2.7) (drill 1.85) (layers "*.Cu" "*.Mask"))
 	(pad "3" thru_hole circle (at 4.7 0) (size 2.7 2.7) (drill 1.85) (layers "*.Cu" "*.Mask"))
+  (model "${KIPRJMOD}/../3d-models/E-Switch_100SP1T1B1M2REH.step"
+    (offset (xyz 0 0 0))
+    (scale (xyz 1 1 1))
+    (rotate (xyz 0 0 0))
+  )
 )

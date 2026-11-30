@@ -128,10 +128,11 @@
 - Follow UX-27/UX-28 in [requirements](docs/eurorack/requirements.md) for hobbyist hardware.
   Verify exact parts can be purchased in small quantities before BOM selection. Prefer through-hole
   components, including passives, on Dev v1, Mono v1, Stereo v1 and the shared processing board.
-  On Dev v1, provide large hand-solder SMT pads alongside through-hole pads at passive tuning sites
-  where there is room to swap parts with soldering tweezers. Fit one package per site. For other
-  hand-soldered SMT on Dev v1, record why through-hole or preassembled parts cannot practically
-  exercise the feature and favor the largest practical package. For a product circuit with a
+  On Dev v1, use through-hole parts for all board assembly, including optional and DNP circuitry.
+  The only SMT lands for fitted parts are large alternate pads alongside through-hole pads at
+  passive tuning sites where both packages can be accessed. Fit one package per site. Run
+  `tools/check_dev_v1_packages.py` with KiCad's Python alongside schematic parity before publishing
+  a Dev v1 layout. For a product circuit with a
   demonstrated placement or routing constraint, evaluate targeted large or medium hand-solderable
   SMT passives alongside the through-hole alternative. Compare fit, routing, parts cost and DIY
   assembly effort. Get project-owner approval before selecting an SMT alternative for the product
@@ -236,8 +237,10 @@
   common supply rails, and the occasional long connection that would otherwise obscure the circuit.
   Keep useful test-point and interface net names on the drawn network. For redraws, compare the
   project netlist and run ERC to verify the pin connections and named interfaces.
-- Build Dev v1 as one bench PCB with the Seed3 and the Mono/Stereo I/O superset. Use the
-  [dedicated KiCad project](hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_pro), retain the
+- Build Dev v1 as one bench PCB with the Seed3, two-digit display and the Mono/Stereo I/O
+  superset. Use onboard circuits, jumper disconnects and probe posts for section tests.
+  Keep keyed connectors for external power or the optional 3.3 V I²C accessory bus.
+  Use the [dedicated KiCad project](hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_pro), retain the
   Seed-side signal names and domains, and provide all 16 panel-ID settings, default-open section
   shunts and accessible male-header probes. Start with isolated bench power and stock left
   audio plus USB via the Seed3 port. Add four-slot encoder testing in #95 and stage right audio,
@@ -248,6 +251,10 @@
   through Dev v2 + Processor v1, T3K Mono and ST3K Stereo. Apply earlier build findings
   before releasing the next package. Keep physical milestones and purchase authorization
   separate from design acceptance.
+- Use the same active devices, values and electrical topology in each bench circuit intended
+  to validate a product circuit. Keep bench shunts, probes and alternate sources outside the
+  matching block. Record the exact shared candidate and any unresolved product placement.
+  Report results by tested circuit and part revision.
 - Use the same [through-hole direct J1/J2 mating interface](docs/eurorack/dev-v1-board-interface.md)
   for Mono v1, Stereo v1 and processor-mated Dev v2. Carry the selected connector pair,
   orientation, placement datums, spacing and logical pin mapping across those layouts.

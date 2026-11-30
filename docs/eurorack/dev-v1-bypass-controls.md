@@ -23,7 +23,8 @@ The normally closed jack contact selects the debounced maintained toggle
 with no plug. Inserting a plug gives the gate tip priority, even when the
 gate is low. The gate has its own divider, negative clamp and hysteresis.
 The toggle-only RC leaves short external gate pulses on the fast path.
-JP202 selects core CTRL_5V on 1–2 or current-limited +5 V at J22 on 2–3. Leave it open for off and fit only one shunt.
+On standalone Dev v1, JP202 connects the onboard CTRL_5V supply to the
+left bypass conditioner. Start with it open. Use the local supply and ground posts for checking the rail.
 On standalone Dev v1, use TP401 to probe BYPASS_H and TP402 to probe PROCESS_H.
 
 The shared command is high for PROCESS after inversion. JP6 sends the
@@ -60,8 +61,9 @@ dry signal. The stock pedal firmware treats D23 as a momentary footswitch.
 
 The right conditioner drives the open-drain Q702 receiver. Its drain circuit
 connects to H31/D24 locally on Dev v1, or through J1.15 in the mated design, with
-the 10 kΩ pull-up at the Seed. JP252 selects core CTRL_5V on 1–2 or separate current-limited +5 V at
-J26 on 2–3. J26.2 is DGND. JP11 pins 1–2 follow the
+the 10 kΩ pull-up at the Seed. On standalone Dev v1, JP252 enables the
+right bypass conditioner from the onboard CTRL_5V supply. Start with it open.
+JP11 pins 1–2 follow the
 conditioned right command. Pins 2–3 force PROCESS. With JP11 open, the
 processor pull-up requests dry when firmware uses the right input. Keep
 JP11 open with the stock pedal firmware, which uses D24 for an LED.
@@ -82,15 +84,17 @@ JP201 on 2–3. Restore JP201 to 1–2 for regular codec tests.
 
 ## Calculated thresholds
 
-The 100 kΩ + 100 kΩ series path and 22 kΩ leg scale the gate. A 2.2 MΩ
-feedback resistor sets hysteresis around the 100 kΩ / 4.7 kΩ reference.
-With 5.00 V power and the nominal comparator-output levels, calculated
-trip points are 2.28 V rising and 1.85 V falling. A corner calculation
-with 1% resistors, 4.75–5.25 V and ±5 mV offset gives 2.01–2.54 V
-rising and 1.63–2.09 V falling. The model omits diode leakage, jack
-contact overlap and parasitics. The 1 nF gate-sense capacitor gives
-about 20 µs with its nominal source resistance. Confirm the trip
-pairs and complete high/low pulse timing on the actual fixture.
+Both standalone Dev v1 channels and the Dev v2 fixture use the same
+LM2903P PDIP-8 gate circuit as Mono and Stereo. R26/R56 are 4.02 kΩ ±1%.
+The unused comparator half has 4.7 kΩ in series with its grounded input,
+at R33/R69 on standalone Dev v1 or R33/R63 on Dev v2. The bench links select
+the source of the same circuit's power and expose its signals for probing.
+
+The common corner check predicts 1.43–2.94 V rising, 1.09–2.48 V falling,
+and at least 0.33 V hysteresis. Check actual 5 V rail limits, jack overlap,
+and high/low pulse timing on the assembled fixture.
+[Product circuit and timing](product-io-draft.md#bypass-thresholds-and-timing) ·
+[TI comparator datasheet](https://www.ti.com/lit/ds/symlink/lm2903.pdf)
 
 ## Bench verification
 

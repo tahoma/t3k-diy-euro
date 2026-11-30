@@ -28,4 +28,9 @@
 	(pad "S2" thru_hole circle (at 2.5 -7) (size 1.8 1.8) (drill 1.2) (layers "*.Cu" "*.Mask"))
 	(pad "" thru_hole oval (at -4.7 0) (size 2.8 3.7) (drill oval 2.2 3.1) (layers "*.Cu" "*.Mask"))
 	(pad "" thru_hole oval (at 4.7 0) (size 2.8 3.7) (drill oval 2.2 3.1) (layers "*.Cu" "*.Mask"))
+  (model "${KIPRJMOD}/../3d-models/Same-Sky_ACZ11BR2E-20FD1-20CZ-0546.step"
+    (offset (xyz 0 0 0))
+    (scale (xyz 1 1 1))
+    (rotate (xyz 0 0 0))
+  )
 )

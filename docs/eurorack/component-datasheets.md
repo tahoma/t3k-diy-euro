@@ -47,6 +47,17 @@
 | TI `LM393BIDR`    | [LM393B datasheet](https://www.ti.com/lit/ds/symlink/lm393b.pdf)                    | SOIC-8 comparator for the protected Dev v1 gate and toggle conditioner in #18. |
 | onsemi `2N7000TA` | [2N7000TA datasheet](https://www.onsemi.com/download/data-sheet/pdf/2n7000ta-d.pdf) | TO-92 candidates for command inversion and the Seed3 open-drain branch.        |
 
+### Dev v1 through-hole package correction
+
+| Part                                 | Primary document                                                                                                                                      | Use                                                                                                      |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| TI `P82B96P`                         | [P82B96 datasheet](https://www.ti.com/lit/ds/symlink/p82b96.pdf)                                                                                      | DIP-8 display bus buffer. Verify low-level offset and rail sequencing with the actual parts.             |
+| Microchip `MCP23017-E/SP`            | [MCP23017 data sheet](https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MCP23017-Data-Sheet-DS20001952.pdf) | 28-pin SPDIP display expander; I²C address 0x20.                                                         |
+| onsemi `2N3906BU`                    | [2N3906 data sheet](https://www.onsemi.com/pdf/datasheet/2n3906-d.pdf)                                                                                | Through-hole digit anode switches.                                                                       |
+| JST `B4B-PH-K-S` and Adafruit `4424` | [JST PH series](https://www.jst-mfg.com/product/pdf/eng/ePH.pdf) · [PH-to-SH cable](https://www.adafruit.com/product/4424)                            | J1220 and keyed cable for optional 3.3 V I²C accessory testing.                                          |
+| JST `B04B-SZ` / `S04B-SZ`            | [JST SR/SZ drawing](https://www.jst.com/wp-content/uploads/2025/06/eSR_SZ.pdf)                                                                        | Screened direct 1 mm-pitch through-hole candidates for Qwiic. Small-lot availability remains unverified. |
+| onsemi `H11L1M`                      | [H11L1M datasheet](https://www.onsemi.com/pdf/datasheet/h11l3m-d.pdf)                                                                                 | Optional DIP-6 Type A TRS MIDI optocoupler. Verify 3.3 V switching and the input-loop budget.            |
+
 ### Dev v1 panel ID selector
 
 | Part                                | Datasheet or drawing                                                                                   | Candidate use                                                                                                                                           |
@@ -153,8 +164,8 @@ for [#20](https://github.com/tahoma/t3k-diy-euro/issues/20).
 | Microchip `MCP1700-3302E/TO` | [Datasheet](https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MCP1700-Data-Sheet-20001826F.pdf) | Display-only 3.3 V TO-92 regulator.                              |
 | TI `TCA9800DGKR`             | [Datasheet](https://www.ti.com/lit/ds/symlink/tca9800.pdf)                                                                                | Provisional Dev-only, 0.65 mm pitch, partial-power I²C isolator. |
 | KEMET `C322C225K5R5TA`       | [Datasheet](https://search.kemet.com/component-documentation/download/specsheet/C322C225K5R5TA)                                           | Leaded LDO output capacitor candidate.                           |
-| JST PH `B4B-PH-K-S`          | [Series drawing](https://www.jst-mfg.com/product/pdf/eng/ePH.pdf)                                                                         | Through-hole bench display port.                                 |
-| Adafruit `4440` and `4424`   | [OLED module](https://www.adafruit.com/product/4440) · [Cable](https://www.adafruit.com/product/4424)                                     | Stock display and cable for bench transport tests.               |
+| JST PH `B4B-PH-K-S`          | [Series drawing](https://www.jst-mfg.com/product/pdf/eng/ePH.pdf)                                                                         | Through-hole bench I²C accessory port.                                 |
+| Adafruit `4440` and `4424`   | [OLED module](https://www.adafruit.com/product/4440) · [Cable](https://www.adafruit.com/product/4424)                                     | Earlier OLED trial and stock cable for Qwiic accessories.               |
 
 ## Dev v1 bypass and serial control fit trial
 

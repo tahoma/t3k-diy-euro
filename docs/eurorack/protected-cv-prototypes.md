@@ -10,7 +10,7 @@ encoder integration after the prototype is reviewed and characterized.
 Use the [control placement screen](dev-v1-board-interface.md#common-control-circuitry-on-the-processor)
 to compare processor-side conditioning with the standalone fixture's split.
 
-- [Parameter cell KiCad project](../../hardware/eurorack/dev-v1-io/cv-input-prototype/parameter/parameter.kicad_pro)
+- [Initial parameter cell KiCad project](../../hardware/eurorack/dev-v1-io/cv-input-prototype/parameter/parameter.kicad_pro)
 - [Buffered SEL.CV and insertion detection KiCad project](../../hardware/eurorack/dev-v1-io/cv-input-prototype/selector/t3k-euro-dev-v1-selector-cv.kicad_pro)
 
 | Bench signal      | Existing assignment            | First test                                                     |
@@ -22,18 +22,12 @@ to compare processor-side conditioning with the standalone fixture's split.
 
 ## Circuit drafts
 
-For the Dev v1 bench builds, first evaluate through-hole parts and preassembled adapters
-against the electrical tests below. Ordinary passives should use leaded parts where layout
-and electrical performance allow. Review the active packages separately. The parameter
-cell needs powered-off fault isolation. SEL.CV needs a low-leakage signal path and a
-separate powered-off-safe insertion output. These needs may justify surface-mount devices
-if the through-hole options cannot meet them. Record the specific limitation and proposed
-assembly method before building either fixture.
-
-The captured bench footprints include 0.65 mm TSSOP for the ADG5412F and
-TMUX1574, 0.65 mm VSSOP for the OPA2391, and 0805 passives in the SEL.CV fixture.
-These are draft fixture assignments. Under #16, qualify the product through-hole
-implementation against the same fault, leakage and settling tests before reusing a cell.
+The historical coupons below use fine-pitch parts for protection,
+isolation and low-leakage signal conditioning. The standalone Dev v1
+PCB requires through-hole parts, with 1206 alternate pads for
+passive tuning only. Qualify matching leaded designs against the
+same fault, leakage and settling tests before reintegrating the
+conditioners under #15/#16.
 
 The [parameter fixture](../../hardware/eurorack/dev-v1-io/cv-input-prototype/parameter/README.md)
 uses a switched TS jack with a buffered 10 kΩ pot on
@@ -42,6 +36,13 @@ fault-protected switch. The child sheet shows the unipolar baseline and the
 bipolar stuffing and supply differences. A rail-bounded driver feeds a
 processor-side analog switch, so the fixture can exercise independent I/O
 and Seed supply states.
+
+The [standalone Dev v1 board](dev-v1-control-sections.md#protected-conditioning-at-the-bench)
+retains raw and return probe posts with one default-open Seed ADC shunt
+per channel. The earlier onboard trial evaluated MCP6022-I/P output stages
+and the original fine-pitch protection parts. Preserve its electrical evidence
+while developing a through-hole protection implementation in #15/#16.
+The standalone board retains the through-hole pot references and wiper buffers.
 
 The [SEL.CV fixture](../../hardware/eurorack/dev-v1-io/cv-input-prototype/selector/README.md)
 uses a 2.2 MΩ resistor into the summing node of a low-input-bias dual
@@ -54,22 +55,20 @@ digital links provide independent power-off protection candidates.
 
 ## Bench verification
 
-Standalone Dev v1 now includes the SEL.CV trial circuit on the main PCB.
-It keeps the 2.2 MΩ buffer and separate insertion detector from the #15
-prototype. JP1101 isolates A6/H28 and JP1102 isolates D26/H33. Both links start
-open. Keep JP1102 open with stock pedal firmware, which drives D26 as a preset
-LED. Probe the tip with an instrument of at least 100 MΩ. At the jack-normal
-sense node, use at least 1 GΩ where practical and record probe leakage.
+Standalone Dev v1 separates the raw SEL.CV jack from the conditioned Seed
+test nodes. JP1101 isolates A6/H28 and JP1102 isolates D26/H33. Both start open.
+Keep JP1102 open with stock pedal firmware, which drives D26. The retained
+probe posts expose the tip, jack normal, and each side of the isolation shunts.
+Power-state references are at TP4 (H21), H38 and TP80.
+[Raw probe drawing](figures/dev-v1-sel-cv-raw-probes.png) ·
+[Seed and stimulus probes](figures/dev-v1-sel-cv-seed-probes.png)
 
-The jack footprint is a trial mapping. Verify the exact Qingpu body,
-contact operation and pad assignment. Carry the 4.0 µA total current ceiling,
-all 61 positions from a 1 kΩ source, patched 0 V, and differential power-state
-checks into the assembled Dev v1 qualification in #109.
-On Dev v1, sheet 1 links directly to all four SEL.CV circuit sheets.
-[Dev v1 board overview](figures/dev-v1-standalone-overview.png) ·
-[High-impedance section](figures/dev-v1-sel-cv-buffer.png) ·
-[Seed isolation links](figures/dev-v1-sel-cv-isolation.png) ·
-[Earlier grouped overview](figures/dev-v1-sel-cv-overview.png)
+The jack footprint is a trial mapping. Verify the exact Qingpu body, contacts
+and pad assignment. Before either link is closed, qualify the 2.2 MΩ buffer,
+the 4.0 µA total current ceiling, all 61 positions from a 1 kΩ source including
+patched 0 V, and the mixed-power cases. Probe the tip with at least 100 MΩ
+and the normal contact with at least 1 GΩ where practical. Record probe leakage.
+[Earlier buffer and detector study](figures/dev-v1-sel-cv-buffer.png)
 
 Keep the Seed-facing SEL.CV and D26 links open for initial tests with stock
 pedal firmware. Verify the positive-slope conditioned response, both powered and with
