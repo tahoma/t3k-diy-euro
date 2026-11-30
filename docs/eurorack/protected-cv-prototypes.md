@@ -65,9 +65,11 @@ The jack footprint is a trial mapping. Verify the exact Qingpu body,
 contact operation and pad assignment. Carry the 4.0 µA total current ceiling,
 all 61 positions from a 1 kΩ source, patched 0 V, and differential power-state
 checks into the assembled Dev v1 qualification in #109.
-[Standalone SEL.CV overview](figures/dev-v1-sel-cv-overview.png) ·
+On Dev v1, sheet 1 links directly to all four SEL.CV circuit sheets.
+[Dev v1 board overview](figures/dev-v1-standalone-overview.png) ·
 [High-impedance section](figures/dev-v1-sel-cv-buffer.png) ·
-[Seed isolation links](figures/dev-v1-sel-cv-isolation.png)
+[Seed isolation links](figures/dev-v1-sel-cv-isolation.png) ·
+[Earlier grouped overview](figures/dev-v1-sel-cv-overview.png)
 
 Keep the Seed-facing SEL.CV and D26 links open for initial tests with stock
 pedal firmware. Verify the positive-slope conditioned response, both powered and with
