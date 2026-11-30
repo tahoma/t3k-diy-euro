@@ -23,10 +23,18 @@ proxies, and the exploded gaps are exaggerated.
 
 ## Shared Processor v1
 
-![Shared Processor PCB placement in the 28 × 113 mm trial outline](figures/processor-v1-placement-isometric.png)
+![Processor I/O-facing side with J1 and J2 trial stackers and rack-facing side with Seed3 sockets](figures/processor-with-trial-mates.png)
 
 [KiCad board](../../hardware/eurorack/processor/t3k-euro-processor.kicad_pcb) ·
-[Stack placement study](dev-v1-board-interface.md#placement-and-spacing-study)
+[Stack placement study](dev-v1-board-interface.md#placement-and-spacing-study) ·
+[Current courtyard screen](mono-processor-placement-trial.md#processor-v1-fit) ·
+[Earlier render](figures/processor-v1-placement-isometric.png)
+
+## Native T3K Mono placement
+
+![Native KiCad Mono I/O trial with Alpha pots, jacks and J1/J2 sockets](figures/mono-v1-native-placement.png)
+
+[Fit findings and editable drawing](mono-processor-placement-trial.md#mono-io-fit)
 
 ## T3K Mono and ST3K Stereo
 

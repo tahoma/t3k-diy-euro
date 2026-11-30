@@ -1,6 +1,8 @@
 # Front faceplate to I/O PCB stack-up
 
-This is the working depth check for [#20](https://github.com/tahoma/t3k-diy-euro/issues/20).
+This is the working design depth check for [#20](https://github.com/tahoma/t3k-diy-euro/issues/20).
+Measure the fabricated stack and mounted PROG route in
+[#107](https://github.com/tahoma/t3k-diy-euro/issues/107).
 It covers the T3K (6 HP Mono) and ST3K (8 HP Stereo) front assemblies, with controls in the current
 [panel positions](front-panel-sketch.md). The faceplate carries the artwork and supports
 panel hardware. Controls solder directly to the I/O PCB where practical. The product review
@@ -142,8 +144,8 @@ pin map across Dev, Mono and Stereo. [SLM drawing](https://suddendocs.samtec.com
 [DWM drawing](https://suddendocs.samtec.com/catalog_english/hdwm.pdf) ·
 [PROG trial](usb-c-adapter.md#direct-faceplate-fit-study)
 
-Use #19 for the display sample and PCB-side driver and #20 for a powered
-viewing test and physical clearances on both variants. The combined check
+Use #19 for the selected display and PCB-side driver. Review sightlines and
+clearance in #20 and check powered viewing and physical fit in #107. The combined check
 below supersedes y = 17.2 mm as the leading placement trial.
 
 ### Combined J1, display and PROG fit
@@ -270,8 +272,8 @@ a nominal ±25° unobstructed vertical view of the 6.0 mm digits at that
 setback would take about 7.63 mm aperture height. #8 owns the readable
 viewing requirement and status presentation. #19 selects the exact display,
 housing, driver and mounting, including any lens and area for the cable.
-#20 validates the populated stack and real rail/light conditions on a fit
-coupon. Switch selection and travel checks remain under #18/#20.
+#20 reviews the nominal stack and tolerance envelopes. #107 checks the populated
+stack and real rail/light conditions. Switch selection remains under #18/#20.
 
 ```sh
 .venv/bin/python hardware/eurorack/display_stack_study.py /tmp/t3k-display-fit \
@@ -386,7 +388,7 @@ aperture from a sample and the fabricator's cutout tolerance. The 25.41 mm sleev
 the centered J1 reservation and the PCB slabs. The [3D stack trial](#usb-c-and-j1-3d-stack-trial)
 checks a compact, offset J1 and a relief through both boards.
 
-For #21, bench-check CC, D+/D−, VBUS and shield continuity, C-to-C with both external plug
+For #107, use the #21 procedure to bench-check CC, D+/D−, VBUS and shield continuity, C-to-C with both external plug
 flips and both orientations of the internal plug, plus an A-to-C host lead. Exercise serial
 enumeration, software-triggered DFU and a preset-bank upload. Check the USB/rack power
 combinations and backfeed from the [inter-board contract](dev-v1-board-interface.md).
@@ -816,8 +818,9 @@ The cable and boot clear at five poses over 10 mm Seed withdrawal. Minimum
 cable/boot clearance to J1 is 2.05 / 7.13 mm and to the processor is
 0.30 / 1.00 mm (Mono / Stereo). The I/O plug withdrawal sweep also clears.
 Check the narrow Mono processor relief, the solder envelope at the right
-edge and USB seating with the coupon. Use #20/#35 for mechanical checks
-and #21 for enumeration, both cable orientations, preset upload and DFU.
+edge and USB seating with the coupon when available. Use #20/#35 for mechanical
+design review and #107 for assembled fit, enumeration, both cable orientations,
+preset upload and DFU.
 
 To export both assembled variants, the carrier details and service envelopes, run
 from the repository root and point the last flag at the installed KiCad model.
@@ -1020,7 +1023,7 @@ uses the original 2.5 mm spacer estimate. For the coupon, try the stock aluminum
 `AS50-16-6` ring, 8.1 mm ID × 12.7 mm OD × 2.38 ± 0.125 mm thick. It gives
 1.28 mm nominal lead projection and 0.52 mm nominal bushing margin with
 1.6 mm FR-4. The exact encoder's locating feature, clearance to nearby parts,
-and anti-rotation under normal knob use are #20 bench checks. The custom spacer
+and anti-rotation under normal knob use are #107 bench checks. The custom spacer
 template on the rev-A drill sheet is historical. [Coupon procedure](../../hardware/eurorack/fit-coupon/README.md) ·
 [Stock spacer dimensions](https://www.aluminumspacers.com/as50-16-6)
 
@@ -1070,11 +1073,11 @@ plug insertion and switch movement, including any plug-tip relief through the PC
 
 ## Evidence for the mechanical review
 
-In #20, record each actual assembly's measured standoff, materials and thicknesses, exact
+In #20 and #35, record the chosen dimensions and reviewed tolerances. In #107,
+record each actual assembly's measured standoff, materials and thicknesses, exact
 hardware and manufacturer drawing revision. For each row, log the assembled thread
 engagement or other retention, front-side clearance through its full travel, and rear-side
 clearance to the PCB, connectors and rail. Review a populated, torqued mock-up in the rack
 with knobs, lens, USB and representative patch cables. Verify that the panel and its
-supports take the forces from operating controls and removing plugs. Carry the measurements
-and any remaining overlap to
-[#35](https://github.com/tahoma/t3k-diy-euro/issues/35) when checking footprints and placement.
+supports take the forces from operating controls and removing plugs. Carry relevant
+measurements and remaining overlaps into any follow-up footprint or placement changes.

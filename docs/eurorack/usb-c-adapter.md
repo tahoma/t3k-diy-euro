@@ -167,5 +167,8 @@ cable and service path still require a sample.
    DFU results through mounted PROG. Confirm forced recovery by accessing
    Seed3 BOOT/RESET with the module removed.
 
-Mechanical qualification belongs to [#20](https://github.com/tahoma/t3k-diy-euro/issues/20).
-Cable, power coexistence and update qualification belong to [#21](https://github.com/tahoma/t3k-diy-euro/issues/21).
+[#20](https://github.com/tahoma/t3k-diy-euro/issues/20) and
+[#21](https://github.com/tahoma/t3k-diy-euro/issues/21) own pre-fabrication fit,
+hardware selection and the test procedure. Measure the mounted fit and upload/DFU
+workflow in [#107](https://github.com/tahoma/t3k-diy-euro/issues/107). Measure power
+coexistence in [#105](https://github.com/tahoma/t3k-diy-euro/issues/105).

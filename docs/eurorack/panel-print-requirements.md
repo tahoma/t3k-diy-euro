@@ -28,8 +28,9 @@ wide and keeps a connected ink path through the S/T join under a 0.25 mm diamete
 The three enclosed cutouts in each mark pass a 0.30 mm clearance check. The narrowest
 ink web around these cutouts is 0.342 mm, the 3/K gap is 0.329 mm at its flat tip,
 and the K tip flats measure 0.249 and 0.264 mm. Both marks sit 1.10 mm from the top
-and 1.50 mm from the right. Check the artwork at 1:1 and inspect the sharp S/T corner
-on the printed proof under #20.
+and 1.50 mm from the right. Check the artwork at 1:1 in #20. Inspect the sharp S/T
+corner on the production-intent printed proof in
+[#107](https://github.com/tahoma/t3k-diy-euro/issues/107).
 [Original, outlined study, and solid wordmarks](../../hardware/panel/concept/artwork/t3k-wordmark-comparison.png)
 
 ## Current artwork check
