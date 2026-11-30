@@ -1,23 +1,19 @@
 # Dev v1 optional gate-controlled bypass
 
-Use two independent command links after resolving the gate or toggle. The
-optional analog adapter uses the local test nodes and isolation bridge on
+Use two independent command links after resolving the gate or toggle. JP6
+drives the Seed3 bypass receiver. JP7 drives the optional analog selector on
 [single-board Dev v1](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_pro).
-Keep the adapter independently powered for testing. The mated Dev design
-below documents the origin of the two command circuits.
-
-In the mated design,
-JP6 controls the Seed path over J1.14 through the processor receiver and
-JP7 controls the separate analog switch adapter. The shared processor carries the
-left rack audio stage and the I/O board carries the right. See the [audio checkout](left-audio-path.md)
-and [issue #18](https://github.com/tahoma/t3k-diy-euro/issues/18).
+The analog experiment uses the left audio path and is unpopulated by default.
+The earlier [mated Dev schematic](../../hardware/eurorack/dev-v1-io/t3k-euro-dev-v1-io.kicad_pro)
+retains its original plug-in fixture as a design reference.
 
 Open **Left bypass command** or **Right bypass command** in the standalone
 Dev v1 project. The [mated Dev reference](../../hardware/eurorack/dev-v1-io/t3k-euro-dev-v1-io.kicad_pro)
 retains the corresponding earlier bench sheets.
 
 - [Dev v1 left bypass command](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-bypass-left.kicad_sch) · [Earlier mated preview](figures/dev-v1-bypass-controls-draft.png)
-- [Plug-in adapter project](../../hardware/eurorack/dev-v1-io/optional-bypass-adapter/t3k-euro-dev-v1-bypass-adapter.kicad_pro) · [Schematic preview](figures/dev-v1-bypass-adapter-draft.png)
+- [Onboard analog switch](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-analog-bypass.kicad_sch) · [Schematic preview](figures/dev-v1-analog-bypass-draft.png)
+- [Earlier plug-in adapter project](../../hardware/eurorack/dev-v1-io/optional-bypass-adapter/t3k-euro-dev-v1-bypass-adapter.kicad_pro) · [Schematic preview](figures/dev-v1-bypass-adapter-draft.png)
 - [Plug-in adapter schematic](../../hardware/eurorack/dev-v1-io/optional-bypass-adapter/t3k-euro-dev-v1-bypass-adapter.kicad_sch)
 - [Shared processor project](../../hardware/eurorack/processor/t3k-euro-processor.kicad_pro), **Bypass receivers** · [Receiver preview](figures/processor-left-bypass-draft.png)
 
@@ -41,24 +37,24 @@ H30 and H38. The 2.2 kΩ drain resistor limits contention current and
 predicts about 0.60 V at D23 when sinking against the 10 kΩ pull-up.
 Check that low level with the selected GPIO configuration.
 
-JP7 independently sends the PROCESS command to the analog adapter.
-The adapter's DG419LDJ+ connects COM to the normally closed dry input
-for LOW and the normally open codec input for HIGH. Its control
-pulldown selects analog dry with JP7 open while the adapter has valid
-analog supplies. Leave JP7 open until both analog rails are stable and
-the codec is ready for any wet comparison. See the
-[DG419L datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/DG417L-DG419L.pdf).
+JP7 independently sends the PROCESS command to the onboard DG419LDJ+
+(U610). With valid analog supplies, LOW or an open JP7 selects the conditioned
+dry input and HIGH selects the codec output. JP610 and JP611 isolate the codec
+and dry inputs. Leave them open until the optional circuit has been populated
+and checked. J23 provides PROCESS and DGND probe access.
+[DG419L datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/DG417L-DG419L.pdf)
 
-| Comparison                                  | JP6 Seed3 command  | JP7 adapter command | Analog audio path             |
-| ------------------------------------------- | ------------------ | ------------------- | ----------------------------- |
-| Seed3 only                                  | 1–2, follow        | Open                | JP201 closed                  |
-| Analog switch only, with Seed3 FX available | 2–3, force PROCESS | Closed              | JP201 open, adapter connected |
-| Both commands from toggle or gate           | 1–2, follow        | Closed              | JP201 open, adapter connected |
-| Standalone buffered analog dry              | Open               | Open                | Isolated Dev v1 driver        |
+| Comparison                 | JP6 Seed command  | JP7 switch command | JP610 codec input | JP611 dry input | JP201 left driver     |
+| -------------------------- | ----------------- | ------------------ | ----------------- | --------------- | --------------------- |
+| Seed3 only                 | 1–2, follow       | Open               | Open              | Open            | 1–2, codec            |
+| Analog only                | 2–3, force FX     | Closed             | Closed            | Closed          | 2–3, selector output |
+| Both commands              | 1–2, follow       | Closed             | Closed            | Closed          | 2–3, selector output |
+| Standalone analog dry      | Open              | Open               | Open              | Closed          | 2–3, selector output |
+| Output driver isolation    | As needed         | Open               | Open              | Open            | Open                  |
 
-The two command paths are separate. Open Dev v1 JP201 before inserting
-the adapter so its output cannot drive H18. The stock pedal firmware treats
-D23 as a momentary footswitch.
+Use one shunt on JP201 and change configuration with all sources removed.
+TP203 probes the codec output, TP202 the driver input and TP201 the conditioned
+dry signal. The stock pedal firmware treats D23 as a momentary footswitch.
 
 ## Right Seed3 command
 
@@ -70,37 +66,19 @@ conditioned right command. Pins 2–3 force PROCESS. With JP11 open, the
 processor pull-up requests dry when firmware uses the right input. Keep
 JP11 open with the stock pedal firmware, which uses D24 for an LED.
 TP251/252 expose PROCESS_H and BYPASS_H, TP253 GATE_REF, TP254 local
-+5 V and TP255 DGND. Fit the analog adapter to the left path only.
++5 V and TP255 DGND. The analog experiment uses the left path.
 [Dev v1 right bypass schematic](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-bypass-right.kicad_sch) ·
 [Earlier gate and toggle preview](figures/dev-v1-right-bypass-draft.png) ·
 [Earlier right open-drain output preview](figures/dev-v1-right-bypass-output-draft.png)
 
-## Adapter connections
+## Optional selector checkout
 
-The normally closed Dev v1 copper link JP201 connects H18 to the left output driver.
-Open it on powered-off Dev v1, verify separation and attach the DG419 adapter
-using stock bench leads. Restore the bridge after testing. With the Seed removed,
-the driver can also be exercised directly on TP202. Check both rails and both
-source levels before fitting the adapter. The product processor has a fixed
-left codec path.
-[Shared audio stages](left-audio-path.md#optional-dev-v1-analog-bypass)
-
-| Adapter P1 | Dev v1 tap | Signal            |
-| ---------- | ---------- | ----------------- |
-| 1          | TP203      | Seed3 H18 / wet   |
-| 2          | TP202      | Left driver input |
-| 3          | TP201      | Conditioned dry   |
-
-| Adapter J20 | Connect to                      | Function          |
-| ----------- | ------------------------------- | ----------------- |
-| 1           | Current-limited analog + supply | Analog +12 V      |
-| 2           | Fixture analog return           | AGND              |
-| 3           | Current-limited analog − supply | Analog −12 V      |
-| 4           | Dev v1 J23.1 through JP7        | PROCESS_H command |
-
-J23.2 is the control reference. Verify the fixture return before attaching
-control or signal links. Disconnect the adapter for USB-only tests until
-its analog rails and partial-power behavior are qualified.
+Populate U610, C610/C611 and R610/R611 only for the experiment. With JP201,
+JP610 and JP611 open, verify both protected analog rails and the U610 command.
+Then compare TP201 and TP203 levels before connecting the switch inputs. With
+JP201 open, TP202 can exercise the isolated output driver. Qualify the switch
+output, source loading, click and break-before-make timing in #109 before using
+JP201 on 2–3. Restore JP201 to 1–2 for regular codec tests.
 
 ## Calculated thresholds
 
@@ -116,12 +94,12 @@ pairs and complete high/low pulse timing on the actual fixture.
 
 ## Bench verification
 
-1. With JP6 and JP7 open and the adapter unplugged, check the conditioned
+1. With JP6, JP7, JP610 and JP611 open, check the conditioned
    waveform for rising and falling thresholds between 1 V and 3 V.
    Exercise slow edges, 1 ms highs and lows, insertion and removal,
    the floating patched tip, and toggle bounce. Measure the gate input
    node, comparator output and the supply during the ±15 V tests.
-2. With the Seed3 link fitted and the adapter absent, confirm `PROCESS_CMD_L`
+2. With JP6 fitted and the analog links open, confirm `PROCESS_CMD_L`
    HIGH=PROCESS and LOW/open=dry. Verify the inverse 3.3 V behavior at D23. Check Seed3-only and
    control-only power states for rail rise and unexpected current, including
    a powered Seed3 while the control board loses power.

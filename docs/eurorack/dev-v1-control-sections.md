@@ -154,8 +154,8 @@ Condition the BYP gate before delivering its effective command. An unpatched
 jack follows the maintained toggle. A patched HIGH requests dry and a
 patched LOW, including a floating patched cable, requests processing. Apply
 toggle debounce before source selection to preserve short external gates.
-Qualify each channel independently. The optional Dev v1 analog adapter
-remains a separate fixture and the Seed3 path supplies product acceptance
+Qualify each channel independently. The optional Dev v1 analog selector
+has its own command and source links and the Seed3 path supplies product acceptance
 evidence.
 
 Use AGND for rack audio, conditioned ADC signals and the ID divider return.

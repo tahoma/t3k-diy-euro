@@ -38,13 +38,12 @@ right normalled: directly paralleling the two 100 kΩ stages would give only
 ## Optional Dev v1 analog bypass
 
 Standalone Dev v1 uses JP6 for the Seed command and JP7 for the independent analog
-switch command. The optional DG419 fixture connects its wet, selected and dry signals
-to TP203, TP202 and TP201. Open the normally closed Dev v1 copper link JP201
-to isolate H18 from the driver during the comparison. Restore it after testing.
-Disconnect all power before altering the bridge or fixture leads. For standalone
-Dev v1 dry tests, remove the Seed or open JP201. The product processor connects
-H18 directly to the left output stage.
-[Analog fixture](dev-v1-bypass-controls.md#adapter-connections)
+switch command. The optional selector masks the unchosen audio source. TP203,
+TP202 and TP201 expose codec output, driver input and conditioned dry audio.
+With all supplies off, set JP201 to 1–2 for the direct codec path or 2–3 for
+the optional selector. Leave it open for isolated driver checkout. The product
+processor connects H18 directly to its output stage.
+[Analog selector](dev-v1-bypass-controls.md#optional-selector-checkout)
 
 ## First bench pass
 
