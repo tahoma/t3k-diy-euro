@@ -80,6 +80,15 @@ C82 and 10.08 mm for C83. Physical DRC still reports zero findings. The
 board connectivity API counts 1,122 open pairs.
 [Regulator copper](figures/dev-v1-converter-routing.png)
 
-Complete the J5 and regulator returns, ground reference, protected ±12 V
-distribution and VIN links before first-power review. Confirm copper
-thickness, thermal margin and switching behavior in that review.
+## First-power branches
+
+The local power pass connects the converter and optional J6 feeds to their
+JP80 throws, TP1 and TP2 to their respective sides of JP1, and the first
+positive protection probe to D80/C80. J5 return pins 3–8 are tied together
+at the header. This adds 34 front- and back-copper segments with no new
+vias and reduces the board connectivity count to 1,110 open pairs.
+
+Complete the J5, U80 and J6 system returns, the AGND bond, negative
+protection and remaining rail probes, JP80 common to JP1, and JP1 to the
+Seed. Confirm copper thickness, thermal margin and switching behavior
+before first power.
