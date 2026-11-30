@@ -1,30 +1,31 @@
 # Fixed Mono and Stereo I/O drafts
 
-T3K Mono is the first hardware build. ST3K Stereo shares the processor and
-adds a second audio and bypass path. The KiCad hierarchy follows the Dev v1
-sheet order for equivalent circuits. Open either product project and select
+T3K Mono is the first product build. ST3K Stereo shares the processor and adds a second audio
+and bypass path. Advance all three product PCB designs alongside single-board Dev v1.
+The KiCad hierarchy follows the mated Dev sheet order for equivalent circuits. Open either product project and select
 a child sheet from **Board overview** or the schematic hierarchy. See the
 [inter-board interface](dev-v1-board-interface.md).
 
-| Sheet                      | 6 HP T3K Mono                         | 8 HP ST3K Stereo                |
-| -------------------------- | ------------------------------------- | ------------------------------- |
-| Board overview             | Project entry and sheet links         | Project entry and sheet links   |
-| Processing board interface | Panel power, J2.3 grounded, J2.7 open | Panel power and both rack paths |
-| Left audio jacks           | IN and OUT                            | IN.L and OUT.L                  |
-| Left bypass controls       | One maintained toggle and gate input  | BYP.L toggle and gate           |
-| Right audio jacks          | —                                     | IN.R and OUT.R                  |
-| Right bypass controls      | —                                     | BYP.R toggle and gate           |
-| Panel ID                   | J2.19 to AGND through 1 kΩ, code 0x1  | 1.8 kΩ, code 0x2                |
+| Sheet                      | 6 HP T3K Mono                         | 8 HP ST3K Stereo                  |
+| -------------------------- | ------------------------------------- | --------------------------------- |
+| Board overview             | Project entry and sheet links         | Project entry and sheet links     |
+| Processing board interface | Panel power, J2.3 grounded, J2.7 open | Panel power and both rack paths   |
+| Left audio jacks           | IN and OUT                            | IN.L and OUT.L                    |
+| Left bypass controls       | One maintained toggle and gate input  | BYP.L toggle and gate             |
+| Right audio jacks          | —                                     | IN.R and OUT.R                    |
+| Right bypass controls      | —                                     | BYP.R toggle and gate             |
+| Panel ID                   | J2.19 to AGND through 1 kΩ, code 0x1  | 1.8 kΩ, code 0x2                  |
+| SEL encoder                | A, B and push contacts to J1.9–11     | A, B and push contacts to J1.9–11 |
 
 - **Mono** [KiCad project](../../hardware/eurorack/mono-v1-io/t3k-euro-mono-v1-io.kicad_pro) · [Connector preview](figures/mono-v1-io-draft.png) · [Left audio preview](figures/product-mono-left-audio-draft.png) · [Bypass preview](figures/product-mono-bypass-draft.png)
 - **Stereo** [KiCad project](../../hardware/eurorack/stereo-v1-io/t3k-euro-stereo-v1-io.kicad_pro) · [Connector preview](figures/stereo-v1-io-draft.png) · [Left audio preview](figures/product-stereo-left-audio-draft.png) · [Right audio preview](figures/product-stereo-right-audio-draft.png)
 
-The audio jacks connect to the two AD823 stages on the common processor. The
-product boards keep their own gate/toggle qualifiers and drive the processor's
-bypass receivers. The processor supplies the bipolar rails and regulated +5 V.
-The Dev v1 fixture adds raw audio shunts, Berg posts and independent bypass
-command links.
-[Audio layout](left-audio-path.md) · [Dev v1 bypass](dev-v1-bypass-controls.md)
+The left audio jacks connect to the AD823 stage on the common processor. Stereo
+uses a separate AD823 on its I/O board for the right jacks. Gate/toggle qualifiers
+stay on the I/O boards. Stereo adds the right bypass receiver and sends its
+open-drain signal back to the processor through J1.15. The processor supplies the bipolar rails and regulated +5 V.
+The bench designs add raw audio shunts, Berg posts and independent bypass command links.
+[Audio layout](left-audio-path.md) · [Stereo active stage preview](figures/product-stereo-right-audio-stage-draft.png) · [Dev v1 bypass](dev-v1-bypass-controls.md)
 
 ## Through-hole package review
 
@@ -33,12 +34,16 @@ passives. The captured ID, power and logic passives use axial or radial footprin
 Check component bodies, clipped leads and solder joints against both boards in the stack.
 Place the leaded VIN bypass close to the Seed3 supply and return, and qualify its rail
 response under #14. The capacitor for optional Panel ID filtering remains DNP.
+If placement shows a constraint, compare targeted large or medium hand-solderable SMT passives
+for routing and kit assembly. Owner selection is required before changing the product BOM.
 [Assembly requirements](requirements.md) · [Component drawings](component-datasheets.md)
 
-All three panel variants use the shared processor's two **AD823ANZ** DIP
-audio stages. Mono and Stereo fit one or two **LM2903P** DIP gate qualifiers
-on their I/O boards. The Dev v1 bench qualifier still uses the LM393B.
-Each common 2N7000 receiver is through-hole on the processor. Review the CV
+Each audio channel uses one **AD823ANZ** DIP for its input/output pair.
+Mono builds use one amplifier on the processor. The mated Dev reference and Stereo add the second
+amplifier on the I/O board. Mono and Stereo fit one or two **LM2903P** DIP gate
+qualifiers on their I/O boards. The mated Dev reference uses the LM393B.
+The left 2N7000 receiver stays on the processor. The mated Dev reference and Stereo populate the
+right receiver on their I/O boards. Review the CV
 package options under #15/#16/#34 before integrating the prototype circuits.
 
 The optional MIDI header is DNP.
@@ -100,14 +105,19 @@ behavior, power ramps and ±15 V fault recovery on the assembled hardware.
 [Reproducible corner check](../../hardware/eurorack/product-io-verification/bypass-corners.py) ·
 [Bypass design and bench evidence, #18](https://github.com/tahoma/t3k-diy-euro/issues/18)
 
-**Rack power and service** on the processor carries the polarized rack inlet,
-Schottky rail protection and RECOM 5 V stage. Measure both rails with the fitted
-panel, analog headroom, dissipation, inrush and USB backfeed. The processor's
+**Rack power** on the processor carries the polarized rack inlet, Schottky rail
+protection and RECOM 5 V stage. Its rack-derived feed reaches Seed3 H39 through
+D83. Seed3 H18 connects directly to the left output stage. Use standalone Dev v1
+for selectable supply and isolated left-driver tests. Measure both rails with the
+fitted panel, analog headroom, dissipation, inrush and USB backfeed. The processor's
 28 mm width, rack ribbon access and through-hole stack need #20/#35 clearance.
-[Power draft and checks](dev-v1-board-interface.md#dev-v1-bench-power-draft-14)
+[Product rack-power checkout](dev-v1-board-interface.md#product-rack-power-checkout)
 
 The drafts still need Stereo LEFT/MONO normaling, the individual CV cells
-and protected SEL.CV/presence, the encoder and the FX/display electronics.
+and protected SEL.CV/presence, the encoder footprint and the FX/display electronics.
+The product boards carry only the encoder contacts. See the
+[Mono](figures/mono-v1-sel-encoder-draft.png) and
+[Stereo](figures/stereo-v1-sel-encoder-draft.png) contact sheets.
 Connector footprints, board placement and routing remain open. ERC and
 netlist checks cover these draft connections. They leave electrical
 qualification and physical DRC to the assembled boards and routed layouts.

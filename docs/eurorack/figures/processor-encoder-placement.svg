@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="631" viewBox="0 0 960 631" role="img" aria-labelledby="title desc">
+<title id="title">SEL support on the common processing board, placement trial</title>
+<desc id="desc">Scaled plan of the upper portion of the 28 mm processor PCB for both module widths, with nine provisional through-hole encoder support placements, adjacent connector and cable keepouts, and a schematic depth section. No traces are shown.</desc>
+<defs>
+  <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4L0 8" fill="#455569"/></marker>
+  <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 0V7" stroke="#8476a1" stroke-width="2" opacity=".35"/></pattern>
+  <style>
+    text{font:15px Arial,sans-serif;fill:#23354b}.headline{font-weight:700;font-size:26px}.subhead{font-weight:700;font-size:18px}
+    .small{font-size:13px}.axis{font-size:13px;fill:#46586d}.item,.keepout-label{font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:middle}
+    .box{fill:#fff;stroke:#c4cfda}.board{fill:#e3eee6;stroke:#638472;stroke-width:1.5}
+    .connector{fill:#f7e4bf;stroke:#946324;stroke-width:1.3}.seed{fill:#dceaf6;stroke:#476e97;stroke-width:1.3}
+    .usb{fill:url(#hatch);stroke:#7a6797;stroke-width:1.5;stroke-dasharray:5 3}.slot{fill:#fbf9fe;stroke:#7a6797;stroke-width:1.5;stroke-dasharray:4 3}
+    .resistor{fill:#b3e6d7;stroke:#186957;stroke-width:1.3}.capacitor{fill:#d7efd4;stroke:#3b744a;stroke-width:1.3;stroke-dasharray:4 2}
+    .line{fill:none;stroke:#54667b;stroke-width:1.2}.measure{stroke:#455569;stroke-width:1.2;marker-start:url(#arrow);marker-end:url(#arrow)}
+    .depth-cut{stroke:#616d7d;stroke-width:1;stroke-dasharray:4 3}.dot{fill:#23354b}
+  </style>
+</defs>
+<rect width="960" height="631" fill="#f8fafc"/>
+<text x="28" y="42" class="headline">SEL support on the shared processor</text>
+<text x="28" y="68">One trial placement for 6 HP T3K and 8 HP ST3K</text>
+<rect x="28" y="85" width="415" height="484" rx="5" class="box"/>
+<rect x="459" y="85" width="473" height="484" rx="5" class="box"/>
+<text x="48" y="114" class="subhead">Upper PCB in front-panel coordinates</text>
+<text x="479" y="114" class="subhead">Depth through the processor PCB</text>
+<rect x="62.00" y="134.00" width="330.40" height="433.06" class="board"/>
+<rect x="300.36" y="193.00" width="92.04" height="171.10" class="usb"/>
+<rect x="318.65" y="134.00" width="73.75" height="118.00" class="usb"/>
+<rect x="124.54" y="365.28" width="122.72" height="147.50" class="slot"/>
+<rect x="63.89" y="217.78" width="227.50" height="59.94" class="connector"/>
+<rect x="79.70" y="550.30" width="212.40" height="16.76" class="seed"/>
+<text x="177.64" y="247.75" class="item">J1 tail reserve</text>
+<text x="346.38" y="271.71" class="keepout-label">PROG</text>
+<text x="346.38" y="290.94" class="keepout-label">trials</text>
+<text x="185.90" y="431.36" class="keepout-label">Cable slot</text>
+<text x="185.90" y="449.06" class="keepout-label">trial</text>
+<text x="185.90" y="559.04" class="keepout-label">Seed3 continues below</text>
+<rect x="80.17" y="175.54" width="54.28" height="35.40" class="capacitor"/>
+<text x="107.31" y="193.24" class="item">C60</text>
+<rect x="138.58" y="175.54" width="54.28" height="35.40" class="capacitor"/>
+<text x="165.72" y="193.24" class="item">C61</text>
+<rect x="208.67" y="175.54" width="54.28" height="35.40" class="capacitor"/>
+<text x="235.81" y="193.24" class="item">C62</text>
+<rect x="123.01" y="284.57" width="114.70" height="35.40" class="resistor"/>
+<text x="180.35" y="302.27" class="item">R60</text>
+<rect x="80.17" y="292.36" width="35.40" height="114.70" class="resistor"/>
+<text x="97.87" y="349.70" class="item" transform="rotate(-90 97.87 349.70)">R61</text>
+<rect x="255.40" y="288.46" width="35.40" height="114.70" class="resistor"/>
+<text x="273.10" y="345.81" class="item" transform="rotate(-90 273.10 345.81)">R62</text>
+<rect x="302.13" y="370.24" width="35.40" height="114.70" class="resistor"/>
+<text x="319.83" y="427.58" class="item" transform="rotate(-90 319.83 427.58)">R63</text>
+<rect x="255.40" y="413.07" width="35.40" height="114.70" class="resistor"/>
+<text x="273.10" y="470.42" class="item" transform="rotate(-90 273.10 470.42)">R64</text>
+<rect x="80.17" y="416.96" width="35.40" height="114.70" class="resistor"/>
+<text x="97.87" y="474.31" class="item" transform="rotate(-90 97.87 474.31)">R65</text>
+<path d="M62 123V133 M392.4 123V133" class="line"/>
+<path d="M64 128H390.4" class="measure"/>
+<rect x="196" y="120" width="64" height="14" fill="#fff"/>
+<text x="228" y="131" text-anchor="middle" class="axis">28 mm</text>
+
+<!-- Depth section uses linear Z scale (9 px/mm) from the faceplate. -->
+<text x="479" y="145" class="small">Front</text>
+<text x="886" y="145" class="small">Rear</text>
+<line x1="505" y1="179" x2="863.2" y2="179" class="line"/>
+<rect x="505" y="192" width="14.4" height="86" fill="#8995a4"/>
+<rect x="609.4" y="192" width="14.4" height="86" class="board"/>
+<rect x="713.8" y="192" width="14.4" height="86" class="board"/>
+<rect x="623.8" y="248" width="90" height="18" class="connector"/>
+<rect x="728.2" y="200" width="27" height="19" class="resistor"/>
+<rect x="728.2" y="225" width="49.5" height="19" class="capacitor"/>
+<path d="M863.2 168V294" class="depth-cut"/>
+<path d="M505 174V184 M623.8 174V184 M713.8 174V184 M777.7 174V184" class="line"/>
+<text x="505" y="168" text-anchor="middle" class="axis">0</text>
+<text x="623.8" y="168" text-anchor="middle" class="axis">13.2</text>
+<text x="713.8" y="168" text-anchor="middle" class="axis">23.2</text>
+<text x="777.7" y="168" text-anchor="middle" class="axis">30.3</text>
+<text x="865" y="160" text-anchor="middle" class="axis">39.8 mm</text>
+<path d="M626 285H711.6" class="measure"/>
+<text x="668" y="307" text-anchor="middle" class="axis">10 mm inter-board gap</text>
+<text x="479" y="335" class="small">Outward component allowances from the processor face at 24.8 mm</text>
+<rect x="480" y="357" width="22" height="12" class="resistor"/>
+<text x="513" y="368">Horizontal axial resistors · 3.0 mm</text>
+<rect x="480" y="386" width="22" height="12" class="capacitor"/>
+<text x="513" y="397">Optional radial capacitors · 5.5 mm</text>
+<rect x="480" y="415" width="22" height="12" class="connector"/>
+<text x="513" y="426">Through-hole J1 envelope and tail reserve</text>
+<rect x="480" y="444" width="22" height="12" class="usb"/>
+<text x="513" y="455">PROG relief trials and Seed USB cable slot</text>
+<rect x="480" y="473" width="22" height="12" class="seed"/>
+<text x="513" y="484">Projected start of the socketed Seed3</text>
+<text x="479" y="519" class="small">The 50 mm ADT cable passes at varying depths.</text>
+<text x="479" y="541" class="small">Verify the final PROG assembly and rear service path.</text>
+<text x="28" y="599" class="small">Nominal enclosure study. Routing, pad/lead clearances, standoff datums, and remaining processor components are still open.</text>
+</svg>

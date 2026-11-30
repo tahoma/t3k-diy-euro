@@ -1,0 +1,448 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "9738e145-413e-53ac-981e-0ba283fb2bfe")
+	(paper "USLetter")
+	(title_block (title "ST3K Stereo v1 I/O - SEL encoder"))
+	(lib_symbols
+		(symbol "Device:RotaryEncoder_Switch"
+			(pin_names
+				(offset 0.254)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "SW"
+				(at 0 6.604 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "RotaryEncoder_Switch"
+				(at 0 -6.604 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at -3.81 4.064 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 6.604 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Rotary encoder, dual channel, incremental quadrate outputs, with switch"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "rotary switch encoder switch push button"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "RotaryEncoder*Switch*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "RotaryEncoder_Switch_0_1"
+				(rectangle
+					(start -5.08 5.08)
+					(end 5.08 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy -5.08 2.54) (xy -3.81 2.54) (xy -3.81 2.032)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -5.08 0) (xy -3.81 0) (xy -3.81 -1.016) (xy -3.302 -2.032)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -5.08 -2.54) (xy -3.81 -2.54) (xy -3.81 -2.032)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -4.318 0) (xy -3.81 0) (xy -3.81 1.016) (xy -3.302 2.032)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center -3.81 0)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.635 -1.778) (xy -0.635 1.778)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center -0.381 0)
+					(radius 1.905)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.381 -1.778) (xy -0.381 1.778)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -0.381 -2.794)
+					(mid -3.0988 -0.0635)
+					(end -0.381 2.667)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.127 1.778) (xy -0.127 -1.778)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.254 2.921) (xy -0.508 2.667) (xy 0.127 2.286)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.254 -3.048) (xy -0.508 -2.794) (xy 0.127 -2.413)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.81 1.016) (xy 3.81 -1.016)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.81 0) (xy 3.429 0)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 4.318 1.016)
+					(radius 0.127)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 4.318 -1.016)
+					(radius 0.127)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 5.08 2.54) (xy 4.318 2.54) (xy 4.318 1.016)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 5.08 -2.54) (xy 4.318 -2.54) (xy 4.318 -1.016)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "RotaryEncoder_Switch_1_1"
+				(pin passive line
+					(at -7.62 2.54 0)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -7.62 -2.54 0)
+					(length 2.54)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -7.62 0 0)
+					(length 2.54)
+					(name "C"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "C"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 2.54 180)
+					(length 2.54)
+					(name "S1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "S1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 -2.54 180)
+					(length 2.54)
+					(name "S2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "S2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(text "SEL  /  Preset encoder" (at 20.32 22.86 0) (effects (font (size 2.54 2.54) (bold yes)) (justify left top)) (uuid "30f3a989-8dac-5375-90a6-f765f291d97e"))
+	(text "Passive contacts. Bias and signal conditioning are on the processor." (at 20.32 30.48 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "91412531-3ac5-516a-b577-ef45ced1eb48"))
+	(symbol (lib_id "Device:RotaryEncoder_Switch") (at 139.7 87.63 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "25a2af84-87d9-5538-ae74-2a01573ba09d")
+		(property "Reference" "SW31" (at 139.7 74.93 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "SEL" (at 139.7 77.47 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 139.7 87.63 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 139.7 87.63 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "The provisional ACZ11 must be verified on the fit coupon before footprint assignment." (at 139.7 87.63 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "A" (uuid "fffafc9c-feea-5ac9-8bfb-1755ba6a8dc5"))
+		(pin "B" (uuid "4eaaff40-f0b9-59c1-99a6-db707fe9de49"))
+		(pin "C" (uuid "bf435119-730c-53ca-834e-456a05edd24e"))
+		(pin "S1" (uuid "852cf3f4-45bf-5374-8749-d7cc2cbdf4ae"))
+		(pin "S2" (uuid "fd3e8f79-6a85-50d2-9fde-a5d8ebc57a83"))
+		(instances (project "t3k-euro-stereo-v1-io" (path "/7216be87-4c7e-4f09-b7c2-2ad3c0e1da91/9738e145-413e-53ac-981e-0ba283fb2bfe" (reference "SW31") (unit 1))))
+	)
+	(wire (pts (xy 116.84 87.63) (xy 132.08 87.63)) (stroke (width 0) (type default)) (uuid "5851058c-1958-51b8-9db0-145f024321f6"))
+	(label "DGND" (at 116.84 87.63 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "864c7b8d-18aa-5fc8-bd4e-fa0cf522395d"))
+	(wire (pts (xy 147.32 90.17) (xy 165.1 90.17)) (stroke (width 0) (type default)) (uuid "380b986b-f84c-515a-9195-6cc393037562"))
+	(wire (pts (xy 165.1 90.17) (xy 165.1 111.76)) (stroke (width 0) (type default)) (uuid "689b563f-b851-58de-b60f-84bccccd95f2"))
+	(wire (pts (xy 165.1 111.76) (xy 182.88 111.76)) (stroke (width 0) (type default)) (uuid "db1a88a0-3612-5294-bb84-8c0952acc939"))
+	(hierarchical_label "DGND" (shape passive) (at 182.88 111.76 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "e4169647-7c56-5e7e-a995-d01a4ad58ae6"))
+	(wire (pts (xy 132.08 85.09) (xy 109.22 85.09)) (stroke (width 0) (type default)) (uuid "6ee91c04-3114-5916-bc58-14f98005f5d6"))
+	(wire (pts (xy 109.22 85.09) (xy 109.22 63.5)) (stroke (width 0) (type default)) (uuid "386daee2-77c7-5d61-a5d6-d9e9137b627c"))
+	(wire (pts (xy 109.22 63.5) (xy 33.02 63.5)) (stroke (width 0) (type default)) (uuid "0d93ba76-3d81-5d59-ae6a-37bf224ae93a"))
+	(hierarchical_label "SEL_CONTACT_A" (shape passive) (at 33.02 63.5 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "b78b8c33-deaa-5284-b597-54d9c2461c6f"))
+	(wire (pts (xy 132.08 90.17) (xy 109.22 90.17)) (stroke (width 0) (type default)) (uuid "38a3fa70-f8d0-5d02-b759-d7d61595da04"))
+	(wire (pts (xy 109.22 90.17) (xy 109.22 111.76)) (stroke (width 0) (type default)) (uuid "a8005163-cc39-536d-9b95-8f2a8ae819d4"))
+	(wire (pts (xy 109.22 111.76) (xy 33.02 111.76)) (stroke (width 0) (type default)) (uuid "d30c8e81-3d32-5398-9059-ec36fb74a823"))
+	(hierarchical_label "SEL_CONTACT_B" (shape passive) (at 33.02 111.76 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "0e10688c-6675-5fa6-9f37-88e60c62f050"))
+	(wire (pts (xy 147.32 85.09) (xy 241.3 85.09)) (stroke (width 0) (type default)) (uuid "6eb8b7df-bb15-5aa5-8b7a-12c24e4de975"))
+	(hierarchical_label "SEL_CONTACT_PUSH" (shape passive) (at 241.3 85.09 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "b339183e-fc56-5923-94e6-056443a78af8"))
+	(text "Confirm the chosen ACZ11 contact order and footprint on the fit coupon before assigning land patterns." (at 20.32 140.97 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "d5255ae5-879d-5906-9ba4-053b343e025c"))
+	(embedded_fonts no)
+)

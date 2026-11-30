@@ -6,195 +6,6 @@
 	(paper "USLetter")
 	(title_block (title "T3K Eurorack - Shared processor left audio") (comment 1 "#17 shared rack-to-codec audio draft"))
 	(lib_symbols
-		(symbol "Jumper:SolderJumper_2_Bridged"
-		(pin_numbers
-			(hide yes)
-		)
-		(pin_names
-			(offset 0)
-			(hide yes)
-		)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(duplicate_pin_numbers_are_jumpers no)
-		(property "Reference" "JP"
-			(at 0 2.032 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "SolderJumper_2_Bridged"
-			(at 0 -2.54 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 -6.35 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Solder Jumper, 2-pole, closed/bridged"
-			(at 0 -5.08 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_keywords" "solder jumper SPST"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_fp_filters" "SolderJumper*Bridged*"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(symbol "SolderJumper_2_Bridged_0_1"
-			(rectangle
-				(start -0.508 0.508)
-				(end 0.508 -0.508)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type outline)
-				)
-			)
-			(polyline
-				(pts
-					(xy -0.254 1.016) (xy -0.254 -1.016)
-				)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(arc
-				(start -0.254 -1.016)
-				(mid -1.2656 0)
-				(end -0.254 1.016)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type outline)
-				)
-			)
-			(arc
-				(start 0.254 1.016)
-				(mid 1.2656 0)
-				(end 0.254 -1.016)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type outline)
-				)
-			)
-			(polyline
-				(pts
-					(xy 0.254 1.016) (xy 0.254 -1.016)
-				)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-		)
-		(symbol "SolderJumper_2_Bridged_1_1"
-			(pin passive line
-				(at -5.08 0 0)
-				(length 3.81)
-				(name "A"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 5.08 0 180)
-				(length 3.81)
-				(name "B"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-		)
-		(embedded_fonts no)
-	)
 		(symbol "Amplifier_Operational:LM2904"
 		(pin_names
 			(offset 0.127)
@@ -1331,7 +1142,7 @@
 	(text "Draft #17  •  Rack protection, codec attenuation and fixed output gain." (at 20.32 26.67 0) (effects (font (size 1.27 1.27) ) (justify left top)) (uuid "c39c27dd-4353-5023-afcf-edbd5549623a"))
 	(hierarchical_label "RACK_AUDIO_IN_L" (shape input) (at 52.07 93.98 180) (effects (font (size 1.13 1.13)) (justify right)) (uuid "6eb26bcc-f097-5a49-9cac-854b30fb2302"))
 	(hierarchical_label "RACK_AUDIO_OUT_L" (shape output) (at 195.58 144.78 0) (effects (font (size 1.13 1.13)) (justify left)) (uuid "7bb167d8-ff73-50bf-97cc-15b076a3d773"))
-	(text "JP201 is copper-closed. Open it only with all power off for bench routing.\nDry TP201  •  Wet TP203  •  Driver input TP202. Restore the bridge before normal use." (at 20.32 179.07 0) (effects (font (size 1.13 1.13) ) (justify left top)) (uuid "92a6bb6a-6658-521e-bf6d-cc8eedaef14c"))
+	(text "Seed3 H18 feeds R205 directly. Probe the codec input at TP201\nand the codec output at TP203." (at 20.32 179.07 0) (effects (font (size 1.13 1.13) ) (justify left top)) (uuid "92a6bb6a-6658-521e-bf6d-cc8eedaef14c"))
 	(wire (pts (xy 193.04 91.44) (xy 228.6 91.44)) (stroke (width 0) (type default)) (uuid "71df47fc-e81a-591f-93ce-5e7d22c949c6"))
 	(wire (pts (xy 228.6 91.44) (xy 241.3 91.44)) (stroke (width 0) (type default)) (uuid "f20143ca-e4ad-5434-89ad-a478fb7f6de2"))
 	(wire (pts (xy 228.6 91.44) (xy 228.6 81.28)) (stroke (width 0) (type default)) (uuid "3a042c58-039c-56d3-8a61-ab7411f5f593"))
@@ -1346,19 +1157,8 @@
 		(pin "1" (uuid "41be3e18-aa4b-56e7-a08f-41a0d00a2dc0"))
 		(instances (project "t3k-euro-processor" (path "/63ebadd7-d169-41b8-bfc5-65c296eb725c/f7397286-5322-4cfa-ba45-4c2256bca85c" (reference "TP201") (unit 1))))
 	)
-	(symbol (lib_id "Jumper:SolderJumper_2_Bridged") (at 66.04 147.32 0) (unit 1)
-		(in_bom no) (on_board yes) (dnp no) (uuid "596d1462-44a9-4aed-bc12-88006303ed60")
-		(property "Reference" "JP201" (at 66.04 144.78 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "CODEC OUT LINK" (at 66.04 147.32 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Bridged_Pad1.0x1.5mm" (at 66.04 147.32 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Datasheet" "" (at 66.04 147.32 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Description" "Normally closed copper bridge. Open for the optional bench routing fixture and restore with solder for normal use." (at 66.04 147.32 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(pin "1" (uuid "3eadb50a-1f08-4d10-a2be-79a805165fd8"))
-		(pin "2" (uuid "d9eba3c8-cc63-4058-b5a2-9299f9bfb884"))
-		(instances (project "t3k-euro-processor" (path "/63ebadd7-d169-41b8-bfc5-65c296eb725c/f7397286-5322-4cfa-ba45-4c2256bca85c" (reference "JP201") (unit 1))))
-	)
 	(wire (pts (xy 48.26 147.32) (xy 53.34 147.32)) (stroke (width 0) (type default)) (uuid "fee54eb1-fbb2-4f9e-83ac-d80492d5d35b"))
-	(wire (pts (xy 53.34 147.32) (xy 60.96 147.32)) (stroke (width 0) (type default)) (uuid "0dc52462-4e68-4499-9a1b-fff0f8842952"))
+	(wire (pts (xy 53.34 147.32) (xy 90.17 147.32)) (stroke (width 0) (type default)) (uuid "0dc52462-4e68-4499-9a1b-fff0f8842952"))
 	(wire (pts (xy 53.34 147.32) (xy 53.34 139.7)) (stroke (width 0) (type default)) (uuid "af04a8cb-8b18-40a7-94dc-8ff50dfbcb62"))
 	(junction (at 53.34 147.32) (diameter 0) (color 0 0 0 0) (uuid "5d0bf3ce-439b-443e-bf88-0973b76fbfd9"))
 	(symbol (lib_id "Connector:TestPoint") (at 53.34 139.70 0) (unit 1)
@@ -1371,20 +1171,5 @@
 		(pin "1" (uuid "fd09a1fb-16b7-47b9-a03e-d09b21ef51dc"))
 		(instances (project "t3k-euro-processor" (path "/63ebadd7-d169-41b8-bfc5-65c296eb725c/f7397286-5322-4cfa-ba45-4c2256bca85c" (reference "TP203") (unit 1))))
 	)
-	(wire (pts (xy 71.12 147.32) (xy 80.01 147.32)) (stroke (width 0) (type default)) (uuid "4d6ec90a-149d-4adb-a67f-54e0247051e7"))
-	(wire (pts (xy 80.01 147.32) (xy 90.17 147.32)) (stroke (width 0) (type default)) (uuid "38044280-7d9f-43c2-9123-85e91c9fd966"))
-	(wire (pts (xy 80.01 147.32) (xy 80.01 139.7)) (stroke (width 0) (type default)) (uuid "6a3cb307-d573-479e-a473-89ee0435dc6c"))
-	(junction (at 80.01 147.32) (diameter 0) (color 0 0 0 0) (uuid "78c55541-551b-430e-a956-191131aa3f16"))
-	(symbol (lib_id "Connector:TestPoint") (at 80.01 139.70 0) (unit 1)
-		(in_bom no) (on_board yes) (dnp no) (uuid "d32a174b-0074-58f5-a4cc-0afa16400eac")
-		(property "Reference" "TP202" (at 80.01 134.62 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "AUDIO_DRIVER_IN_L" (at 80.01 139.70 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 80.01 139.70 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Datasheet" "" (at 80.01 139.70 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Description" "Exposed output driver input for isolated bench injection." (at 80.01 139.70 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(pin "1" (uuid "87779660-a920-5228-b84e-d41e6e308bbf"))
-		(instances (project "t3k-euro-processor" (path "/63ebadd7-d169-41b8-bfc5-65c296eb725c/f7397286-5322-4cfa-ba45-4c2256bca85c" (reference "TP202") (unit 1))))
-	)
-	(label "AUDIO_DRIVER_IN_L" (at 71.12 147.32 0) (effects (font (size 1.02 1.02)) (justify left bottom)) (uuid "f943ba2d-28aa-4b25-8649-96acc39af561"))
 	(embedded_fonts no)
 )
