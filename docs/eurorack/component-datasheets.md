@@ -15,6 +15,15 @@
 | RECOM `R-78E5.0-0.5` | [R-78E-0.5 datasheet](https://recom-power.com/pdf/Innoline/R-78E-0.5.pdf) | Through-hole 12 V-to-5 V converter for Dev v1 in #14.        |
 | Vishay `1N5817`      | [1N5817 datasheet](https://www.vishay.com/docs/88525/1n5817.pdf)          | Series bench polarity and reverse-current protection in #14. |
 
+### Dev v1 panel ID selector
+
+| Part                                | Datasheet or drawing                                                                                   | Candidate use                                                                                                                                           |
+| ---                                 | ---                                                                                                    | ---                                                                                                                                                     |
+| Samtec `TSW-116-07-G-D`             | [TSW header drawing](https://www.samtec.com/products/tsw-116-07-g-d)                                   | Through-hole 2 × 16 JP10.                                                                                                                               |
+| Samtec `SNT-100-BK-G-H`             | [SNT handled shunt drawing](https://www.samtec.com/products/snt-100-bk-g-h)                            | One handled removable shunt for JP10.                                                                                                                   |
+| TE Connectivity `YR1B10KCC`         | [Neohm YR1 specifications and drawing](https://www.te.com/en/product-1622796-6.html)                   | 10 kΩ ±0.1% axial ID pull-up on the processor. [DigiKey](https://www.digikey.com/en/products/detail/te-connectivity-passive-product/YR1B10KCC/2389737). |
+| Yageo `MFR-25FBF52` / `MFR-25FRF52` | [MFR axial metal-film family](https://yageogroup.com/content/datasheet/asset/file/YAGEO-MFR_DATASHEET) | 1% E24 axial coding resistors for all 16 Dev v1 codes and both fixed product IDs. [Exact parts and sources](dev-v1-audio-and-id.md#panel-id-shunt).     |
+
 ### Front-panel controls and jacks
 
 The [front-panel study](front-panel-sketch.md) records fixed control positions. The

@@ -447,9 +447,9 @@ and explicit invalid-ID behavior, and samples/latches a stable supported identit
 The [permanent 16-code map](frontend-identification.md) assigns `0x0` to Dev v1 for the initial
 development board, `0x1` to mono v1 and `0x2` to stereo v1; `0x3`–`0xF` stay unassigned. Dev v1's channel
 count and capabilities remain unspecified; both module profiles require PRESET-only detection,
-without claiming it has been qualified or enabling the other eight future flags. The initial
-assignments were shifted at the user's direction before ID firmware implementation, preserving all
-voltage windows. Resistor values and tolerance qualification remain design work. A profile must
+without claiming it has been qualified or enabling the other eight future flags. The reserved
+windows follow the nominal outputs of single E24 resistors. The three assigned windows and both
+invalid rail zones retain their original thresholds. Hardware qualification remains open. A profile must
 explicitly state qualified presence support before #56 uses it.
 Front-board exchange is power-off only. One image selects the mono left-channel or independent stereo
 left/right profile, with six shared parameter pot/CV mappings and one PRESET encoder/CV mapping. Identity does not establish
