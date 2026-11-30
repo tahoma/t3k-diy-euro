@@ -23,7 +23,9 @@ The Dev v1 schematic opens on bench power. Double-click the sheet boxes at upper
 for **Left audio bench**, **Right audio bench**, **Panel ID selector**, or either **bypass controls** sheet.
 The [audio and ID guide](../../docs/eurorack/dev-v1-audio-and-id.md) maps the jumpers.
 The [control-section plan](../../docs/eurorack/dev-v1-control-sections.md) tracks stage isolation
-for the full Mono/Stereo input inventory. See also the
+for the full Mono/Stereo input inventory. The
+[#15 CV prototype guide](../../docs/eurorack/protected-cv-prototypes.md) links the
+parameter cell and the separate buffered SEL.CV and insertion-sense project. See also the
 [#18 control and adapter draft](../../docs/eurorack/dev-v1-bypass-controls.md).
 Each [product I/O draft](../../docs/eurorack/product-io-draft.md) uses the matching fixed circuits
 and exposed probe pads. The optional [MIDI and Select Bus bench receiver](../../docs/eurorack/dev-v1-midi-select-bus.md)

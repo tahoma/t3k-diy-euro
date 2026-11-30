@@ -1,0 +1,66 @@
+* #15 normalled CV cell, nominal resistor and switching model.
+* The amplifiers, rail checks, and switches are ideal behavioral models.
+* This deck does not predict leakage, rack disturbances, real timing, or ADC acquisition.
+Vpatch_src source 0 PWL(0 0 2m 0 2.00001m 5 3m 5 3.00001m -5
++ 4m -5 4.00001m 15 5m 15 5.00001m -15 6m -15 6.00001m 5)
+Vpatched patch 0 PWL(0 0 1m 0 1.00001m 1)
+Bnormal norm 0 v=1-v(patch)
+Vpot pot 0 5.1105
+Vreference ref 0 2.5
+Vfront front 0 PWL(0 1 8m 1 8.00001m 0)
+Bfront_bad front_bad 0 v=1-v(front)
+Vcore core 0 PWL(0 3.3 6.75m 3.3 6.75001m 0 7.5m 0 7.50001m 3.3)
+Bcore_good core_good 0 v=(v(core)>3.07)
+Bcore_bad core_bad 0 v=1-v(core_good)
+Rsource_u source patch_u 1k
+Rsource_b source patch_b 1k
+Xunipolar patch_u pot patch norm ref front front_bad core_good core_bad adc_uni CELL
++ rf=66.5k rt=10.5k rb=16.9k
+Xbipolar patch_b pot patch norm ref front front_bad core_good core_bad adc_bip CELL
++ rf=28.7k rt=11.8k rb=13.7k
+
+.subckt CELL PATCH POT INSERT NORMAL REF EN RAILFAULT COREGOOD COREBAD ADC
++ params: rf=66.5k rt=10.5k rb=16.9k
+.model CONTACT SW(Ron=20m Roff=1T Vt=0.5 Vh=0.05)
+.model INPUT_SWITCH SW(Ron=11 Roff=1T Vt=0.5 Vh=0.05)
+.model OUTPUT_SWITCH SW(Ron=4.5 Roff=1T Vt=0.5 Vh=0.05)
+.model SHUNT SW(Ron=48m Roff=1T Vt=0.5 Vh=0.05)
+Spot POT POT_CONTACT NORMAL 0 CONTACT
+Rpot POT_CONTACT TIP 2.2k
+Spatch PATCH TIP INSERT 0 CONTACT
+Rtop TIP ATT 86.6k
+Rbot ATT 0 20k
+Sinput ATT MUXED EN 0 INPUT_SWITCH
+Rdrain MUXED 0 47k
+Rmix MUXED VP 100k
+Rshift REF VP 93.1k
+Rset_top REF DIV {rt}
+Rset_bot DIV 0 {rb}
+Eset VSET 0 DIV 0 1
+Rgain VSET VM 10k
+Rfb OUT VM {rf}
+Bamp OUT 0 v=max(0.02,min(2.78,1Meg*(v(VP)-v(VM))))
+Rout OUT FILTERED 470
+Cfilter FILTERED 0 100n
+Sfront_shunt FILTERED 0 RAILFAULT 0 SHUNT
+Score_signal FILTERED ADC COREGOOD 0 OUTPUT_SWITCH
+Score_default ADC 0 COREBAD 0 OUTPUT_SWITCH
+Rbleed ADC 0 47k
+.ends CELL
+
+.control
+tran 0.2u 9m
+meas tran uni_knob_max FIND v(adc_uni) AT=0.9m
+meas tran uni_patched_zero FIND v(adc_uni) AT=1.9m
+meas tran uni_patched_five FIND v(adc_uni) AT=2.9m
+meas tran uni_patch_pos_fault FIND v(adc_uni) AT=4.9m
+meas tran uni_patch_neg_fault FIND v(adc_uni) AT=5.9m
+meas tran eq_patched_neg_five FIND v(adc_bip) AT=3.9m
+meas tran eq_patched_zero FIND v(adc_bip) AT=1.9m
+meas tran eq_patched_five FIND v(adc_bip) AT=2.9m
+meas tran uni_core_off FIND v(adc_uni) AT=7.25m
+meas tran uni_front_bad FIND v(adc_uni) AT=8.5m
+meas tran uni_step_delay TRIG v(source) VAL=2.5 RISE=1 TARG v(adc_uni) VAL=2.464 RISE=1
+quit
+.endc
+.end

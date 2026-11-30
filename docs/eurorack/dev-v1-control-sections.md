@@ -12,7 +12,7 @@ I/O circuitry or establish support for a product profile. See the
 | Section           | Bench superset                                                                  | Current scope and owner                                                         |
 | ----------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | Audio             | IN.L, IN.R, OUT.L and OUT.R. Mono uses IN and OUT on the left path.             | Left/right drafts and shunts in #17. Product jack normaling remains open.       |
-| Parameters        | GAIN, THRESH, VOL, LOW, MID and HIGH pots and their six matching CV jacks.      | #15 defines the protected cell. #16 replicates it. #24 qualifies acquisition.   |
+| Parameters        | GAIN, THRSH, VOL, LOW, MID and HIGH pots and their six matching CV jacks.       | #15 defines the protected cell. #16 replicates it. #24 qualifies acquisition.   |
 | Manual preset     | One preset encoder with phase A, phase B and a push, labeled SEL.               | Group and access planned. #95 owns the four-slot test. #28 owns final behavior. |
 | Preset CV         | One SEL.CV jack and separate insertion detection.                               | #15/#16 own its conditioner and sensing. #24/#28 qualify patched 0 V.           |
 | Bypass and FX     | BYP.L and BYP.R maintained toggles and held-gate jacks, plus two FX indicators. | #18 left/right command drafts. FX drivers remain follow-on.                     |
@@ -23,8 +23,8 @@ These sections account for six parameter pots, one push encoder, thirteen signal
 jacks, two bypass toggles, two FX LEDs, one display and one USB-C access point.
 Keep the bench service headers and posts separate from panel controls. The
 [left audio draft](left-audio-path.md) and [left bypass draft](dev-v1-bypass-controls.md)
-describe captured circuits and their bench jumpers. The full inventory is a
-capture and validation plan.
+describe captured circuits and their bench jumpers. The [#15 CV prototypes](protected-cv-prototypes.md)
+provide separate parameter and SEL.CV circuit drafts for characterization.
 
 ## Signal groups and isolation
 
@@ -39,7 +39,7 @@ contract.
 | Panel control | Conditioned ADC net and group contact | Seed3 / scan index | Reserved presence route |
 | ------------- | ------------------------------------- | ------------------ | ----------------------- |
 | GAIN / CV     | CONTROL_INPUT_GAIN_ADC, J2.9          | H22 / D15 / A0 / 0 | J1.18, D0 / H1          |
-| THRESH / CV   | CONTROL_NOISE_GATE_ADC, J2.16         | H27 / D20 / A5 / 5 | J1.23, D13 / H14        |
+| THRSH / CV    | CONTROL_NOISE_GATE_ADC, J2.16         | H27 / D20 / A5 / 5 | J1.23, D13 / H14        |
 | VOL / CV      | CONTROL_OUTPUT_ADC, J2.10             | H23 / D16 / A1 / 1 | J1.19, D7 / H8          |
 | LOW / CV      | CONTROL_BASS_ADC, J2.12               | H24 / D17 / A2 / 2 | J1.20, D8 / H9          |
 | MID / CV      | CONTROL_MID_ADC, J2.13                | H25 / D18 / A3 / 3 | J1.21, D9 / H10         |

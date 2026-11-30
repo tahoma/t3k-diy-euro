@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "T3K_Selector_CV") (type "KiCad") (uri "${KIPRJMOD}/T3K_Selector_CV.kicad_sym") (options "") (descr "Selector CV prototype package pin maps"))
+)
