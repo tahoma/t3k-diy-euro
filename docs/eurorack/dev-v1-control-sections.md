@@ -98,12 +98,16 @@ SEL.CV circuit keeps its own high-impedance buffer and D26 detector.
 [Routing and Seed isolation](figures/dev-v1-cv-routing-draft.png) ·
 [Rail-valid circuit](figures/dev-v1-cv-rails-draft.png)
 
+Each unipolar/bipolar pair shares one ADG5412F package, with independent
+signal pins and common supplies and rail qualification. The two spare
+channels are disabled. A package fault flag can report either fitted
+channel. Qualification should fault each input in turn and verify that the
+other channel retains a valid output and recovers within its timing budget.
+The three packages are a provisional fine-pitch bench implementation.
+Check solderable alternatives and cost before layout freeze.
+
 For stock firmware, arrange defined, usable levels for all six ADCs during
 the [first audio bench pass](dev-v1-board-interface.md#first-mono-audio-with-the-pedal-firmware).
-The fine-pitch fault switches and the six dedicated protection packages are a
-provisional bench implementation. Check the through-hole alternatives, package
-sharing and cost before layout freeze. No product part selection follows from
-this draft.
 
 ## Passive tuning on the bench
 
