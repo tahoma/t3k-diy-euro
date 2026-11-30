@@ -24,7 +24,7 @@ The [requirements](docs/eurorack/requirements.md) and
 The main interface goals are:
 
 - Six shared parameter pot/CV pairs in the pedal's order. The Eurorack labels are
-  **GAIN, THRESH, VOL** and **LOW, MID, HIGH**. THRESH controls the noise-gate threshold.
+  **GAIN, THRSH, VOL** and **LOW, MID, HIGH**. THRSH controls the noise-gate threshold.
   Patched parameter CV replaces the pot and unplugging returns to its current position with smoothing.
 - One shared `SEL` push encoder and overriding `SEL.CV` input, with **61 supported positions**.
   Logical indices 0–60 display as 1–61; CV centers are `i / 12 V`, from 0 V = preset 1 to
@@ -53,8 +53,8 @@ connector clearances and ergonomics still need physical validation. [Working fro
 Both active sketches place the vertical `PROG` USB-C port near the right edge, beside the
 `PRESET` display.
 The Mono `SEL` encoder is centered below them. Stereo centers the `SEL.CV` jack and `SEL` encoder
-as a pair. The Mono pots form three rows with GAIN/THRESH/VOL down the left and LOW/MID/HIGH
-down the right. Stereo puts GAIN/THRESH/VOL above LOW/MID/HIGH.
+as a pair. The Mono pots form three rows with GAIN/THRSH/VOL down the left and LOW/MID/HIGH
+down the right. Stereo puts GAIN/THRSH/VOL above LOW/MID/HIGH.
 
 Below the pots, both variants place bypass and FX first, then the parameter CV and EQ CV rows,
 and finally audio. `BYP` labels the Mono switch-and-gate pair. `BYP.L` and `BYP.R` label the
@@ -123,7 +123,7 @@ See the [MIDI evaluation](docs/eurorack/midi-evaluation.md) and
 | [Interfaces](docs/eurorack/interfaces.md)                                 | Electrical/control contracts and frozen v1 resource allocation.                                                        |
 | [Inter-board interface draft](docs/eurorack/dev-v1-board-interface.md)    | Shared processor, I/O board responsibilities, pinout and trial connector spacing.                                      |
 | [KiCad projects](hardware/eurorack/README.md)                             | Processing, Dev v1, Mono v1 and Stereo v1 PCB sources.                                                                 |
-| [V1 design BOM and cost model](docs/eurorack/v1-design-bom.md)            | Component allowances and PCB fabrication budgets from one to 300 units.                                                |
+| [V1 design BOM and cost model](docs/eurorack/v1-design-bom.md)            | Component allowances and PCB fabrication budgets from one to 1,000 units.                                              |
 | [Decisions](docs/eurorack/decisions/README.md)                            | Accepted choices, proposals, evidence and consequences.                                                                |
 | [Roadmap](docs/eurorack/roadmap.md)                                       | Issue scopes, status snapshots and dependencies; coordinated in [#1](https://github.com/tahoma/t3k-diy-euro/issues/1). |
 | [Front-panel studies](docs/eurorack/front-panel-sketch.md)                | Editable concepts, assumed envelopes and unresolved fit/access questions.                                              |
