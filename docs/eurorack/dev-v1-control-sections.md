@@ -12,7 +12,7 @@ I/O circuitry or establish support for a product profile. See the
 | Section           | Bench superset                                                                  | Current scope and owner                                                         |
 | ----------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | Audio             | IN.L, IN.R, OUT.L and OUT.R. Mono uses IN and OUT on the left path.             | Left/right drafts and shunts in #17. Product jack normaling remains open.       |
-| Parameters        | GAIN, THRESH, VOL, LOW, MID and HIGH pots and their six matching CV jacks.      | #15 defines the protected cell. #16 replicates it. #24 qualifies acquisition.   |
+| Parameters        | GAIN, THRSH, VOL, LOW, MID and HIGH pots and their six matching CV jacks.       | #15 defines the protected cell. #16 replicates it. #24 qualifies acquisition.   |
 | Manual preset     | One preset encoder with phase A, phase B and a push, labeled SEL.               | Group and access planned. #95 owns the four-slot test. #28 owns final behavior. |
 | Preset CV         | One SEL.CV jack and separate insertion detection.                               | #15/#16 own its conditioner and sensing. #24/#28 qualify patched 0 V.           |
 | Bypass and FX     | BYP.L and BYP.R maintained toggles and held-gate jacks, plus two FX indicators. | #18 left/right command drafts. FX drivers remain follow-on.                     |
@@ -23,8 +23,44 @@ These sections account for six parameter pots, one push encoder, thirteen signal
 jacks, two bypass toggles, two FX LEDs, one display and one USB-C access point.
 Keep the bench service headers and posts separate from panel controls. The
 [left audio draft](left-audio-path.md) and [left bypass draft](dev-v1-bypass-controls.md)
-describe captured circuits and their bench jumpers. The full inventory is a
-capture and validation plan.
+describe captured circuits and their bench jumpers. The [#15 CV prototypes](protected-cv-prototypes.md)
+provide separate parameter and SEL.CV circuit drafts for characterization.
+
+## Passive tuning on the bench
+
+Dev v1 uses dual through-hole and 1206 hand-solder footprints where the bench
+tests may call for repeated value swaps. Use the through-hole part for the first
+build or fit the 1206 part for easier swaps with soldering tweezers. Fit just one
+part per reference designator. The nominal values in the schematic apply to either
+package. The [Dev v1 footprint library](../../hardware/eurorack/dev-v1-io/T3K_Dev_Tuning.pretty)
+uses top-side SMT lands with no stencil openings.
+[Axial resistor footprint preview](figures/dev-v1-axial-or-1206.png) ·
+[Radial capacitor footprint preview](figures/dev-v1-radial-or-1206.png)
+
+| Tuning function                  | Left       | Right      |
+| -------------------------------- | ---------- | ---------- |
+| Audio input stage gain           | R2         | R9         |
+| Codec input divider              | R3, R4     | R10, R11   |
+| Audio output stage gain          | R6         | R13        |
+| Output cable isolation           | R7         | R14        |
+| Input and output compensation    | C5, C6     | C12, C13   |
+| Bypass comparator reference      | R26        | R56        |
+| Bypass comparator hysteresis     | R27        | R57        |
+| Bypass toggle and gate filtering | C7, C8     | C50, C51   |
+
+When #16 brings the CV conditioners onto Dev v1, select tuning positions for
+gain, offset or filtering as needed. Keep fault-limiting parts fixed and review
+stray capacitance and leakage on the high-impedance SEL.CV node before adding lands.
+
+At layout, route both lands for each pad number with continuous copper. The pad
+numbers identify the shared net. Leave KiCad's duplicate-pad jumper setting off
+so DRC checks those connections. Leave room for both tweezer tips and keep the
+feedback branches short. Use C0G for the pF compensation capacitors in either
+package and recheck audio stability after swapping them. Check the output
+isolation resistor's pulse and dissipation ratings before substituting 1206, then
+repeat the cable-load and short checks. Recheck codec headroom after divider
+changes and capture 1 ms high and low intervals again after bypass tuning.
+[KiCad pad connectivity](https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html#jumper-pads)
 
 ## Signal groups and isolation
 
@@ -39,7 +75,7 @@ contract.
 | Panel control | Conditioned ADC net and group contact | Seed3 / scan index | Reserved presence route |
 | ------------- | ------------------------------------- | ------------------ | ----------------------- |
 | GAIN / CV     | CONTROL_INPUT_GAIN_ADC, J2.9          | H22 / D15 / A0 / 0 | J1.18, D0 / H1          |
-| THRESH / CV   | CONTROL_NOISE_GATE_ADC, J2.16         | H27 / D20 / A5 / 5 | J1.23, D13 / H14        |
+| THRSH / CV    | CONTROL_NOISE_GATE_ADC, J2.16         | H27 / D20 / A5 / 5 | J1.23, D13 / H14        |
 | VOL / CV      | CONTROL_OUTPUT_ADC, J2.10             | H23 / D16 / A1 / 1 | J1.19, D7 / H8          |
 | LOW / CV      | CONTROL_BASS_ADC, J2.12               | H24 / D17 / A2 / 2 | J1.20, D8 / H9          |
 | MID / CV      | CONTROL_MID_ADC, J2.13                | H25 / D18 / A3 / 3 | J1.21, D9 / H10         |
