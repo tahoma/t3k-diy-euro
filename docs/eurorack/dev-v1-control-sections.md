@@ -89,15 +89,16 @@ pot/CV transfer and settling before closing the electrical design in #15/#16.
 For stock firmware, arrange defined, usable levels for all six ADCs during
 the [first audio bench pass](dev-v1-board-interface.md#first-mono-audio-with-the-pedal-firmware).
 
-## Passive tuning on the bench
+## Passive assembly choices on the bench
 
-Use dual through-hole and 1206 hand-solder footprints on Dev v1 where the bench
-tests may call for repeated value swaps. Use the through-hole part for the first
-build or fit the 1206 part for easier swaps with soldering tweezers. Fit just one
-part per reference designator. The nominal values in the schematic apply to either
-package. The reusable [bench tuning footprint library](../../hardware/eurorack/dev-v1-io/T3K_Dev_Tuning.pretty)
-uses top-side SMT lands with no stencil openings. Reference designators below are from the mated
-draft.
+Use dual through-hole and 1206 hand-solder footprints extensively on Dev v1
+and Dev v2, including fixed-value sites where either package fits and is
+electrically suitable. The assembler chooses one package per reference.
+Confirm that both options can be soldered and reworked. The reusable
+[bench alternate footprint library](../../hardware/eurorack/dev-v1-io/T3K_Dev_Tuning.pretty)
+uses top-side SMT lands with no stencil openings. Reference designators
+below document the tuning subset in the earlier mated draft.
+[Assembly policy](decisions/0010-dual-land-passives-and-four-layer-routing.md)
 [Axial resistor footprint preview](figures/dev-v1-axial-or-1206.png) ·
 [Radial capacitor footprint preview](figures/dev-v1-radial-or-1206.png)
 

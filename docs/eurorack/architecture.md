@@ -95,9 +95,14 @@ inventory on one PCB. Use default-open jumper disconnects and probe posts
 for each stage of bring-up. The optional 3.3 V I²C accessory port can connect
 to Qwiic through a stock PH-to-SH cable.
 
-Use through-hole parts for the Dev v1 assembly, including optional circuitry.
-Large SMT alternate lands at passive tuning sites support rework. Fit one
-package per site. Preserve the product circuit functions, voltage domains and
+Keep a through-hole stuffing option for all Dev v1 circuitry, including
+optional sections. Its ICs use through-hole packages.
+On both Dev v1 and Dev v2, give the assembler a choice of through-hole
+or hand-solderable SMT at accessible resistor and capacitor sites,
+including fixed values. On Processor, Mono and Stereo v1, default to
+the same choice for resistors and give each capacitor a single footprint.
+Prefer same-face SMT alternates and fit one package per reference.
+Preserve the product circuit functions, voltage domains and
 Seed3 pin map with local nets between sheets. A passive, selectable divider
 provides all 16 ID codes.
 The staged bench plan starts with isolated power, stock left-channel audio and the Seed3 USB port,
@@ -194,6 +199,13 @@ connector/routing fit. These are internal 3.3 V logic connections; no external p
 peripheral/driver/device or add-on power is selected. Local test pads or a small DNP header with four
 signals/two grounds/no power are optional if they fit; later signal integrity and unpowered behavior
 still need review. Extra CS, IRQ, reset or power-enable needs may consume additional resources.
+
+[ADR 0009](decisions/0009-processor-id-on-spi-select.md) provides a
+Processor-local bias and coding resistor on D25/A10 from the first
+layout. The baseline is Processor ID `0x0` with the coding resistor
+unstuffed and the bias fitted. A later boot-only ADC acquisition can
+latch Processor identity before the pin takes its runtime CS role.
+Keep the A0–A7 continuous scan and separate A7 front-end identity.
 
 Six parameter pot/CV pairs remain; PRESET uses the encoder plus A6/D21/index6 CV and required D26
 presence. Patched CV, including 0 V, owns preset selection. A real detector and measured qualification

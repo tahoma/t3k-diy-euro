@@ -479,12 +479,14 @@ The aliases below name the physical exposure nets without assigning a firmware/p
 | `EXP_GPIO_D1`  | D1 / PC11 / 2                        | SPI3 MISO                                                                   |
 | `EXP_GPIO_D2`  | D2 / PC10 / 3                        | SPI3 SCLK                                                                   |
 | `EXP_GPIO_D6`  | D6 / PC12 / 7                        | SPI3 MOSI                                                                   |
-| `EXP_GPIO_D25` | D25 / PA0 / 32                       | Software-controlled CS; alternatively spare A10 after explicit reallocation |
+| `EXP_GPIO_D25` | D25 / PA0 / 32                       | Startup Processor ID provision and runtime software-controlled CS           |
 
-These pads remain functionally spare, rather than reserved to a SPI peripheral/device. Use software
-NSS if SPI3 is adopted: hardware NSS PA4/D23 is already the left bypass input. A preferred SPI role
-cannot simultaneously be an ADC or another GPIO function. Native SDMMC DAT0/CMD use D4/D5 and are
-not retained alongside this required encoder; SD-over-SPI needs a later storage backend and qualification.
+These pads remain functionally spare at runtime. Use software NSS if SPI3 is adopted because
+PA4/D23 is already the left bypass input. [ADR 0009](decisions/0009-processor-id-on-spi-select.md)
+keeps D25 on J1.30 and adds local footprints for future startup-only Processor ID on A10.
+The default coding site is unstuffed with a fitted pull-up for Processor ID `0x0`. Complete
+startup sampling before enabling CS output. Native SDMMC DAT0/CMD use the encoder's D4/D5
+pins. SD-over-SPI needs a later storage backend and qualification.
 
 This is internal 3.3 V logic access, with no external user port, raw rack/5 V tolerance, hot-plug or
 power contact/allowance promised. Mate boards with power off and review unpowered pin injection.

@@ -233,6 +233,13 @@ def validate(data, source):
             'power_contacts': 0, 'power_budget_ma': 0, 'footprint_selected': False,
             'part_selected': False, 'pin_numbers_selected': False}},
         'Expose four spare internal GPIOs with DGND; do not reserve SPI/SD function, power or a required local header')
+    need(arch['processor_boot_identity'] == {
+        'status': 'first_board_provision', 'logical': spi['signal_pins']['software_cs'],
+        'analog': 'A10', 'expansion_net': 'EXP_GPIO_D25', 'interboard_contact': 'J1.30',
+        'baseline_code': 0, 'baseline_stuffing': 'bias_fitted_code_resistor_unstuffed',
+        'runtime_role': 'preferred_software_cs', 'sampling': 'startup_only_when_enabled',
+        'firmware_enabled': False},
+        'Provision Processor ID at boot on D25/A10 while retaining runtime software CS')
     need(arch['source_presence'] == 'required_preset_and_future_midi' and arch['presence_interface'] == {
         'required_interboard_contacts': 1, 'required_interboard_routes': 1,
         'reserved_interboard_contacts': 8, 'reserved_interboard_routes': 8,
@@ -576,6 +583,8 @@ def self_test(data, source):
     bad['gpio'][11].update(role='cv_presence', net='CV_NOISE_GATE_PRESENT', direction='digital_in', status='reserved')
     bad['gpio'][13].update(role='display_i2c', net='DISPLAY_SCL', direction='bidirectional', status='required')
     case('frontend ID claims wrong ADC alias')['gpio'][22]['analog'] = 'A8'
+    case('processor ID steals runtime software CS')['architecture']['processor_boot_identity']['logical'] = 'D6'
+    case('processor ID uses a continuous scan')['architecture']['processor_boot_identity']['sampling'] = 'continuous'
     case('frontend ID steals preset ADC slot')['gpio'][22]['adc_index'] = 6
     case('frontend ID switches profiles during live audio')['architecture']['frontend_variant']['adc_scan_after_latch'] = 'reselect_profile'
     case('frontend ID lacks guard bands')['architecture']['frontend_variant']['guard_bands_required'] = False

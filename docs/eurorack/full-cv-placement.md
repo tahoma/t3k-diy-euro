@@ -112,6 +112,36 @@ cases preserve the quiet SEL.CV input guard and startup ID thresholds.
 Run the existing board-mating check and review the pin domains before
 changing the schematic interface.
 
+## Dual-land passive placement
+
+![Dev v1 full-CV placement bare, with through-hole passives, and with SMT passives](figures/dev-v1-dual-land-assembly.png)
+
+The standalone Dev v1 mockup uses the full 542-footprint CV overlay and
+shows both package choices at **260 resistor and 71 capacitor sites** on
+the same 220 × 155 mm outline. Both assemblies include the Seed3. The
+two leaded and SMT options share one copper and drill design. Five
+unnetted CV trial sites move slightly, and the two power-capacitor
+alternates are offset to clear the existing rail trace and nearby lands.
+The four SMT bulk-capacitor bodies illustrate package envelopes.
+
+The four-layer copy had **zero DRC errors**. The 499 open connections
+from the original overlay remain and 213 added CV parts still have no
+pad nets. KiCad reports 257 library and 203 silkscreen warnings. The
+render demonstrates provisional fit. Package equivalence, guarded-node
+leakage, solder access, silkscreen and routing still need design review.
+[Dev v1 renderer and review-board generator](../../hardware/eurorack/cv-placement/dev-v1-dual-land-study.mjs)
+
+The product trial added 92 local ties across 46 placed axial resistor
+sites. Processor had 21 sites, Mono had 13, and the provisional Stereo
+base had 12 of 34 inside the outline. KiCad reported no added physical
+findings after offsetting Mono R22's SMT lands by 0.19 mm and 0.65 mm
+and adjusting that courtyard and silkscreen. The through-hole location
+stayed fixed. The 22 parked Stereo resistor sites still need placement.
+The complete through-hole CV screens above still leave 239 sites out
+on Mono and 238 on Stereo. Product capacitor footprints stay single-package.
+[Product resistor trial](../../hardware/eurorack/cv-placement/product-v1-dual-land-study.mjs) ·
+[Mono R22 adjustment](../../hardware/eurorack/cv-placement/mono-r22-dual-land-offset.json)
+
 ## Processor-heavy two-board views
 
 This comparison keeps direct J1/J2 mating on both products. The I/O

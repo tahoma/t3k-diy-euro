@@ -26,10 +26,11 @@ to compare processor-side conditioning with the standalone fixture's split.
 
 The historical coupons below use fine-pitch parts for protection,
 isolation and low-leakage signal conditioning. The standalone Dev v1
-PCB requires through-hole parts, with 1206 alternate pads for
-passive tuning only. Qualify matching leaded designs against the
-same fault, leakage and settling tests before reintegrating the
-conditioners under #15/#16.
+PCB retains through-hole component options, with accessible 1206
+alternates for ordinary passives. In the guarded SEL.CV network, use a
+single footprint unless the dual lands also meet the leakage allocation.
+Qualify matching leaded designs against the same fault, leakage and
+settling tests before reintegrating the conditioners under #15/#16.
 
 The [parameter fixture](../../hardware/eurorack/dev-v1-io/cv-input-prototype/parameter/README.md)
 uses a switched TS jack with a buffered 10 kΩ pot on

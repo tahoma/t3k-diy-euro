@@ -370,6 +370,12 @@ the production files.
 | 8 HP Stereo I/O circuit board | 40 × 113 mm, 2-layer allowance      | $10.00 | $10.00 | $23.00 |  $55.00 | $130.00 | $205.00 | $392.50 |
 | 8 HP Stereo front art         | 40.34 × 128.5 mm, 1.6 mm black FR-4 | $12.00 | $12.00 | $25.00 |  $50.00 | $115.00 | $180.00 | $342.50 |
 
+The two-layer circuit-board rows above preserve the earlier price
+comparison. The current circuit-board plan uses four copper layers.
+Refresh those allowances and the affected kit totals from fabrication
+quotes before release. The front art blanks have a separate construction.
+[Four-layer routing decision](decisions/0010-dual-land-passives-and-four-layer-routing.md)
+
 The product boards exceed the 100 mm dimension of some prototype promotions.
 The modeled lot prices carry an allowance for this and for separate artwork.
 Treat them as planning estimates until the design files

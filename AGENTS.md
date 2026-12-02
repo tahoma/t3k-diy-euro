@@ -125,12 +125,26 @@
   and nearby DGND. Their preferred SPI3 roles are MISO/SCLK/MOSI/software-CS respectively; no SPI
   peripheral/device or power is selected. Local test pads or a 4-signal/2-ground DNP header are
   optional if they fit. The four-pad SPI preference/exposure from ADR 0007 remains unchanged.
+- Follow [ADR 0009](docs/eurorack/decisions/0009-processor-id-on-spi-select.md) for Processor ID.
+  Provide local D25/A10 bias and coding-resistor footprints in the first Processor layout and
+  carry `EXP_GPIO_D25` to J1.30 for runtime SPI CS. A fitted bias with the coding resistor DNP
+  defines Processor ID `0x0`. Future decoding is startup-only and leaves the A0–A7 scan and
+  front-end code table intact. Qualify the actual CS inactive level and partial-power loading
+  before enabling SPI with a populated Processor ID circuit.
 - Follow UX-27/UX-28 in [requirements](docs/eurorack/requirements.md) for hobbyist hardware.
   Verify exact parts can be purchased in small quantities before BOM selection. Prefer through-hole
   components, including passives, on Dev v1, Mono v1, Stereo v1 and the shared processing board.
-  On Dev v1, use through-hole parts for all board assembly, including optional and DNP circuitry.
-  The only SMT lands for fitted parts are large alternate pads alongside through-hole pads at
-  passive tuning sites where both packages can be accessed. Fit one package per site. Run
+  On Dev v1, retain a through-hole stuffing option for all circuitry, including optional and DNP
+  sections. Keep its ICs through-hole.
+  Default to same-face through-hole and hand-solderable SMT resistor lands on Dev v1,
+  Processor v1, Mono v1 and Stereo v1, including fixed-value sites. Keep broad resistor
+  package choice on Dev v2. Prefer to fit the SMT lands between the lead holes. Limit
+  dual-land capacitors to Dev v1 and Dev v2 and use a single package footprint for each
+  product capacitor. Fit one part per reference. Document resistor exceptions for part
+  equivalence, leakage, placement, iron/tweezer access or routing.
+  Follow [ADR 0010](docs/eurorack/decisions/0010-dual-land-passives-and-four-layer-routing.md)
+  for four copper layers on the circuit boards. Keep ICs and mechanical parts under their
+  separate package rules. Run
   `tools/check_dev_v1_packages.py` with KiCad's Python alongside schematic parity before publishing
   a Dev v1 layout. For a product circuit with a
   demonstrated placement or routing constraint, evaluate targeted large or medium hand-solderable

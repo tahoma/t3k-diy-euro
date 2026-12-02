@@ -4,6 +4,7 @@
 - Owning issue: [#5](https://github.com/tahoma/t3k-diy-euro/issues/5)
 - Date: 2026-11-28
 - Prepared for: Tahoma
+- Processor identity provision: [ADR 0009](0009-processor-id-on-spi-select.md) uses A10 at startup and preserves the eight continuous ADC channels and runtime D25 expansion.
 - Preserves: [ADR 0001](0001-stereo-ux-contract.md), [0002](0002-electrical-interface-contract.md), [0003](0003-front-usb-updates-and-service-recovery.md), [0004](0004-midi-expansion-reservation.md), [0006](0006-defer-sd-expansion.md), [0007](0007-encoder-option-and-spi-pin-preference.md), [0008](0008-61-preset-push-encoder.md)
 
 ## Goals and pedal overlap
