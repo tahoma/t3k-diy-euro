@@ -5,15 +5,24 @@
     "PROG_aperture_mm": [4.00, 9.55],
     "PROG_screw_pitch_mm": 17,
     "PROG_head_diameter_mm": 5.6,
-    "PRESET_window_mm": [16, 8.5]
+    "PRESET_window_mm": [16, 8.5],
+    "rack_mount": {
+      "slot_height_mm": 3.2,
+      "row_y_mm": [3.0, 125.5],
+      "washer_diameter_mm": 6.3
+    }
   },
   "mono": {
     "hp": 8,
     "width_mm": 40.34,
+    "rack_slot_x_mm": [7.47, 32.87],
+    "rack_slot_width_mm": [4.4, 5.4],
     "panel_mark": {
       "name": "euT3K",
       "wordmark_svg": "eut3k-panel-wordmark.svg",
-      "wordmark_width_mm": 20.65
+      "align": "center",
+      "wordmark_width_mm": 17.60,
+      "name_y_mm": 5.18449
     },
     "centers": {
       "display": [13.70, 12.15], "usb": [35.50, 20.25], "pot_preset": [20.17, 27.40],
@@ -29,9 +38,12 @@
   "stereo": {
     "hp": 10,
     "width_mm": 50.50,
+    "rack_slot_x_mm": [7.47, 43.03],
+    "rack_slot_width_mm": [5.4, 5.4],
     "panel_mark": {
       "name": "euST3K",
       "wordmark_svg": "eust3k-panel-wordmark.svg",
+      "align": "center",
       "wordmark_width_mm": 25.69975
     },
     "centers": {

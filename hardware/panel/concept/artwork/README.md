@@ -8,7 +8,7 @@ artwork, with no external font, font binary, image or browser-font dependency at
 | [arial-narrow-labels.json](arial-narrow-labels.json)         | Complete-label outlines for the two active panel studies. Each label has its source outline plus a tracked print path and width in font units. |
 | [label-texts.json](label-texts.json)                         | Readable list of the active component/placement labels, annotations, variant labels and display dashes represented in the outline asset.       |
 | [t3k-pedal-wordmark.svg](t3k-pedal-wordmark.svg)             | Exact original face wordmark, normalized to a horizontal viewBox, with white faces and transparent cutouts.                                    |
-| [eut3k-panel-wordmark.svg](eut3k-panel-wordmark.svg)         | 20.65 mm Mono product mark with a custom joined cursive prefix entering the T stem.                                                            |
+| [eut3k-panel-wordmark.svg](eut3k-panel-wordmark.svg)         | 17.60 mm Mono product mark with the cursive u tucked under the crossbar and joined to the T stem.                                              |
 | [eust3k-panel-wordmark.svg](eust3k-panel-wordmark.svg)       | 25.70 mm Stereo product mark with the same prefix entering the lower S curve.                                                                  |
 | [t3k-panel-wordmark.svg](t3k-panel-wordmark.svg)             | Solid T3K donor at 16.5 mm, with printable K tips and a compact 3/K gap.                                                                       |
 | [st3k-panel-wordmark.svg](st3k-panel-wordmark.svg)           | Solid ST3K donor at 20.45 mm, with the S joined to the T at its upper terminal.                                                                |
@@ -71,10 +71,12 @@ The original app SVG, Illustrator master, PDF and raster print output are preser
 ## Solid panel wordmarks
 
 The wide euT3K and euST3K wordmarks add a hand-drawn, lowercase cursive
-`eu` to the solid capitals. The e leads directly into the u. The u's exit stroke
-rises into the T stem on Mono and ends just inside the lower S curve on Stereo.
-Each mark is a single filled compound path. Use the
-[wide layout source](../wide-placement/layout-centers.json) for the physical widths.
+`eu` to the solid capitals. Mono keeps the original e contour and tucks
+the u under the T crossbar. Its exit stroke rises into the stem. On Stereo
+the exit stroke ends inside the lower S curve. Each mark is a single filled
+compound path centered between the two upper rack slots. The Mono source
+measures 17.60 × 3.98 mm. The Stereo source measures 25.70 × 3.98 mm.
+[Wide layout source](../wide-placement/layout-centers.json)
 [Panel print checks](../../../../docs/eurorack/panel-print-requirements.md)
 
 The T3K donor uses the pedal's solid letter faces at 16.5 × 3.984 mm. ST3K adds a

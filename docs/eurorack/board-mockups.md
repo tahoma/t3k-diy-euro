@@ -4,8 +4,8 @@
 
 ![8 HP euT3K and 10 HP euST3K front panel mockups](../../hardware/panel/concept/wide-placement/wider-fronts.png)
 
-Both panels use the right-edge screw-mounted PROG position and the
-centered selector layout. [Panel drawing and control centers](front-panel-sketch.md#single-sided-assembly-study)
+Both panels use centered wordmarks, four rack slots, the right-edge
+screw-mounted PROG position and the centered selector layout. [Panel drawing and control centers](front-panel-sketch.md#single-sided-assembly-study)
 
 ![Both PCB faces for Mono I/O, shared Processing, and Stereo I/O](figures/wide-product-pcb-faces.png)
 

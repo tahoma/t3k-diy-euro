@@ -39,7 +39,10 @@
   access. See [requirements](docs/eurorack/requirements.md).
 - Name the 8 HP Mono panel **euT3K** and the 10 HP Stereo panel **euST3K**. Use a
   lowercase cursive `eu` prefix with small terminal overlaps between its letters and into the
-  first capital. Keep the solid pedal letter faces, the small S/T join on euST3K, light lettering
+  first capital. Tuck the Mono `u` beneath the T crossbar. Center both wordmarks and give each
+  panel four rack slots on the fixed threaded-strip grid. Use the slot sizes and centers in
+  the [wide panel layout](hardware/panel/concept/wide-placement/layout-centers.json).
+  Keep the solid pedal letter faces, the small S/T join on euST3K, light lettering
   on a black field, and regular Arial Narrow labels. Follow the [artwork source guide](hardware/panel/concept/artwork/README.md).
   Preserve upstream originals and avoid font substitution. Physical part colors illustrate the layout.
 - The six parameter pot/CV controls and PRESET selector are shared across the stereo pair. A patched

@@ -30,6 +30,14 @@ for variant, filename in (('mono', 'mono-layout.json'), ('stereo', 'layout.json'
     layout['id'] = variant
     layout['hp'] = shape['hp']
     layout['panel_mark'].update(shape['panel_mark'])
+    mount = geometry['common']['rack_mount']
+    assert len(mount['row_y_mm']) == len(shape['rack_slot_width_mm']), variant
+    layout['rack_mount'] = {
+        **mount,
+        'slots': [(x, y, slot_w)
+                  for y, slot_w in zip(mount['row_y_mm'], shape['rack_slot_width_mm'])
+                  for x in shape['rack_slot_x_mm']],
+    }
     placements = layout['placements']
     assert set(shape['centers']) == {item['id'] for item in placements}, variant
     for item in placements:
@@ -55,16 +63,22 @@ def overview(front):
     for (model, layout, diagnostic), x in zip(models, (7, 55)):
         w = diagnostic['panel_width_mm']
         y = 13
-        svg.append(panel.text(x + w / 2, 7, f'{layout["panel_mark"]["name"]} · {layout["hp"]} HP {layout["id"].title()}', 2.5, extra='font-weight="700"'))
+        svg.append(panel.text(x + w / 2, 6, f'{layout["panel_mark"]["name"]} · {layout["hp"]} HP {layout["id"].title()}', 2.5, extra='font-weight="700"'))
+        svg.append(panel.text(x + w / 2, 9.8, f'{w:.2f} × {geometry["height_mm"]:.2f} mm', 1.55))
         if front:
             svg.append(panel.panel_svg(model, layout, diagnostic, x=x, y=y))
             continue
         inventory = {item['id']: item for item in model['inventory']}
+        height = geometry['height_mm']
+        mask_id = f'rack-rear-{layout["id"]}'
         svg.extend([
             f'<g transform="translate({x},{y})">',
-            f'<rect width="{w}" height="128.5" rx="0.65" fill="#ebf1f3" stroke="#47626d" stroke-width="0.25"/>',
+            panel.rack_mount_mask(mask_id, w, height, layout['rack_mount']),
+            f'<g mask="url(#{mask_id})">',
+            f'<rect width="{w}" height="{height}" rx="0.65" fill="#ebf1f3" stroke="#47626d" stroke-width="0.25"/>',
             f'<rect width="{w}" height="6" fill="#dce5e9"/>',
-            f'<rect y="122.5" width="{w}" height="6" fill="#dce5e9"/>',
+            f'<rect y="{height-6}" width="{w}" height="6" fill="#dce5e9"/>',
+            '</g>',
         ])
         for p in layout['placements']:
             item = {**inventory[p['id']], **p}

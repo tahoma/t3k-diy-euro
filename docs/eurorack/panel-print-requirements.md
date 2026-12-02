@@ -24,13 +24,26 @@ feature, get the chosen printer's limit and inspect a printed sample of that fea
 
 The wide [euT3K](../../hardware/panel/concept/artwork/eut3k-panel-wordmark.svg)
 and [euST3K](../../hardware/panel/concept/artwork/eust3k-panel-wordmark.svg)
-marks measure 20.65 mm and 25.70 mm wide. They sit 1.10 mm from the top
-and 1.50 mm from the right. Each mark retains a connected ink path under
-a 0.25 mm round probe. All four enclosed cutouts admit a 0.30 mm probe,
-including the new cursive e counter. The 0.52 mm script stroke clears the
-adjacent capital outside the intended join by 0.44 mm on Mono and 0.37 mm on Stereo.
-The edited marks clear the display window by at least 2.86 mm and the
-upper PROG screw head by 4.00 mm in the current geometry.
+marks are horizontally centered. Mono measures 17.60 × 3.98 mm with its
+top 1.20 mm below the panel edge. The `e` retains its contour and the
+two upper strokes of the `u` tuck under the T crossbar. Its exit stroke
+joins the T stem. The Stereo mark measures 25.70 × 3.98 mm with its top
+1.10 mm below the panel edge. Each mark retains a connected ink path
+under a 0.25 mm round probe, and all four enclosed cutouts admit a 0.30 mm
+probe. The script stroke is at least 0.45 mm on Mono and 0.52 mm on Stereo.
+The script body clears the adjacent capital before the intended join
+by at least 0.35 mm on Mono and 0.37 mm on Stereo. The marks clear the
+display window by at least 2.71 mm and the upper PROG screw head by
+at least 6.50 mm.
+
+The wordmarks clear the swept Ø6.3 mm rack washers by 0.36 mm on Mono
+and 0.82 mm on Stereo. The closest bottom audio legend clears the
+washer sweep by 0.17 mm and the actual slot edge by 1.82 mm. Inspect
+the wordmarks and lower legends on an actual-size proof with the rack
+hardware used for the fit check. A 7.0 mm head reaches 0.35 mm farther
+than the modeled washers and leaves negligible ink clearance at the
+extreme end of an upper Mono slot.
+[EIS screw-head envelope](https://lzxindustries.net/eis/spec/part-core.html#mounting-screws)
 
 The solid donor's 3/K gap is 0.329 mm at the flat tip. Its K tip flats
 measure 0.249 and 0.264 mm. Check the artwork at 1:1 in #20. Inspect the

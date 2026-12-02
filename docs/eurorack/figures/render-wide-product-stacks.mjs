@@ -29,7 +29,10 @@ const variants = [{ id: 'mono', label: 'Mono' }, { id: 'stereo', label: 'Stereo'
         const layout = centers[variant.id];
         const controls = Object.entries(layout.centers).map(([id, [x_mm, y_mm]]) => ({ id, x_mm, y_mm,
             kind: kindFor(id), front_width_mm: centers.common.PROG_aperture_mm[1] }));
-        return { ...variant, name: layout.panel_mark.name, controls, width: layout.width_mm, hp: layout.hp, progMount: {
+        const rack = centers.common.rack_mount;
+        const rackSlots = rack.row_y_mm.flatMap((y, row) => layout.rack_slot_x_mm.map(x =>
+            rackSlot(x - layout.width_mm / 2, y, layout.rack_slot_width_mm[row], rack.slot_height_mm)));
+        return { ...variant, name: layout.panel_mark.name, controls, width: layout.width_mm, hp: layout.hp, rackSlots, progMount: {
             screw_pitch_mm: centers.common.PROG_screw_pitch_mm,
             illustrative_head_diameter_mm: centers.common.PROG_head_diameter_mm,
         }, board: data.boards[variant.id] };
@@ -70,7 +73,7 @@ function findGroups(source, attribute, value) {
 function faceInk(id) {
     const [group] = findGroups(artwork, 'id', id);
     assert(group, 'Missing artwork group ' + id);
-    return ['mounting-reference', 'panel-mark', 'audio-jack-art', 'gate-jack-art', 'encoder-upper-outline', 'panel-label']
+    return ['panel-mark', 'audio-jack-art', 'gate-jack-art', 'encoder-upper-outline', 'panel-label']
         .flatMap((type) => findGroups(group, 'class', type)).join('');
 }
 
@@ -89,6 +92,16 @@ function circle(x, y, diameter, segments = 24) {
         const angle = 2 * Math.PI * i / segments;
         return [x + diameter / 2 * Math.cos(angle), y + diameter / 2 * Math.sin(angle)];
     });
+}
+
+function rackSlot(x, y, width, height) {
+    const radius = height / 2;
+    const halfTravel = width / 2 - radius;
+    return [1, -1].flatMap(side => Array.from({ length: 13 }, (_, i) => {
+        const angle = -Math.PI / 2 + Math.PI * i / 12;
+        return [x + side * (halfTravel + radius * Math.cos(angle)),
+            y + side * radius * Math.sin(angle)];
+    }));
 }
 
 function camera(origin, yaw, scale) {
@@ -136,7 +149,14 @@ function scene(view) {
             }
         }
         const vertices = view.front ? front : rear;
-        facets.push(render(vertices, color));
+        if (options.holes?.length) {
+            const depth = view.front ? z0 : z1;
+            const holes = options.holes.map(hole => hole.map(([x, y]) => [x, y, depth]));
+            const path = [vertices, ...holes].map(ring => `M${points(ring)}Z`).join('');
+            facets.push(`<path d="${path}" fill="${color}" fill-rule="evenodd" stroke="${boundary}" stroke-width="${thickness}"/>`);
+        } else {
+            facets.push(render(vertices, color));
+        }
         if (options.ink && view.front) facets.push(artworkAt(options.ink, z0 - .001, options.inkLeft));
         layers.push({ facets, order: options.order ?? 0,
             depth: vertices.reduce((sum, point) => sum + view.distance(point), 0) / vertices.length });
@@ -353,7 +373,7 @@ function stack(variant, origin, exploded) {
     const ioDepth = [z.ioFront + offset[1], z.ioRear + offset[1]];
 
     draw.box(0, 64.25, variant.width, 128.5, 0, z.panelRear, colors.panel,
-        { order: order(0), ink: faceInk(variant.id), inkLeft: -variant.width / 2 });
+        { order: order(0), ink: faceInk(variant.id), inkLeft: -variant.width / 2, holes: variant.rackSlots });
     draw.solid(perimeter(variant.board), ...ioDepth, colors.io, { order: order(1), ...boardSide });
     frontControls(draw, variant, offset, order);
     platedTails(draw, [...variant.board.fixed, ...variant.board.packed], ioDepth, (value) => order(1, value));
@@ -457,7 +477,7 @@ ${variants.map((variant, index) => {
     const description = leaded ? `${rear} rear sites · ${leaded} through-hole capacitors on front` : `${rear} movable I/O sites · rear face`;
     return `<rect x="${x}" y="97" width="755" height="590" rx="9" fill="#f9fbfb" stroke="#d5dfe0"/>
 ${label(x + 22, 130, variant.name, 'variant')}
-${label(x + 110, 130, `${variant.hp} HP · ${variant.label} · ${variant.width.toFixed(2)} mm faceplate`, 'caption')}
+${label(x + 125, 130, `${variant.hp} HP · ${variant.label} · ${variant.width.toFixed(2)} mm faceplate`, 'caption')}
 <path d="M${x + 23},146H${x + 732}" stroke="#d9e2e3"/>
 ${label(x + 111, 171, 'Assembled · front', 'view', 'text-anchor="middle"')}
 ${label(x + 508, 171, 'Exploded · rack', 'view', 'text-anchor="middle"')}

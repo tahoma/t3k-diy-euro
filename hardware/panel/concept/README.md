@@ -81,8 +81,12 @@ define the common target for cap height, ink width and spacing.
 
 Active layouts set `artwork_style: "pedal"`: black panel, light regular Arial Narrow label outlines
 and solid wordmarks derived from the original pedal artwork. The wide layouts
-apply joined cursive `eu` prefixes to make the 20.65 mm euT3K and 25.70 mm
-euST3K wordmarks. Their physical sizes are set in the wide layout source.
+apply joined cursive `eu` prefixes and center the 17.60 mm euT3K and
+25.70 mm euST3K wordmarks between the upper rack slots. Both faces use
+four centered slots on the fixed threaded-strip grid. The two upper
+Mono slots are 4.4 × 3.2 mm. The lower Mono slots and the four Stereo
+slots are 5.4 × 3.2 mm. The wide layout source sets their positions
+and the wordmarks' physical sizes.
 [Artwork sources and regeneration](artwork/README.md) record
 the upstream PDF/AI and font evidence. Generated SVGs embed paths, with literal labels retained in
 `aria-label`/`title`, avoiding runtime font substitution. Normal panel regeneration still uses only
