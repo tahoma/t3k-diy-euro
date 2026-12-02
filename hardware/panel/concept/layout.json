@@ -27,7 +27,7 @@
   ],
   "assumptions": [
     "All component envelopes are provisional candidates or explicit illustrations, not selected parts.",
-    "Actual study widths use HP * 5.08 - 0.30 mm: 4 HP = 20.02 mm, 6 HP = 30.18 mm, 8 HP = 40.34 mm. These are not manufacturing dimensions.",
+    "Actual study widths use HP * 5.08 - 0.30 mm: 6 HP = 30.18 mm, 8 HP = 40.34 mm. These are not manufacturing dimensions.",
     "Mount slots and 6 mm rail bands are illustrative reservations; validate exact rail, screw and washer geometry.",
     "Rear shapes are conservative 2D projections. Same-plane overlap is a warning, not a proven 3D clash or permission to ignore it.",
     "Access assumptions are a 16 mm knob/finger envelope and 12 mm patch-plug envelope. These are not ergonomic validation.",
@@ -36,8 +36,8 @@
     "Panel labels are provisional small type. Print at 1:1 and review readability and access with patch cables in #20.",
     "Green LED lens glyphs identify processing indications; their color is not a simulated runtime state.",
     "No pin allocation, control-count reduction, final display digit count or manufactured panel size is adopted here.",
-    "Current 8 HP stereo uses six parameter pots plus one PRESET encoder; 4/6 HP stereo pressure studies retain the earlier PRESET pot. Encoder rear projection 13 x 14 mm is an explicit illustration, not a selected or datasheet-qualified part.",
-    "Active Eurorack labels use IN, GATE, OUT and LOW, MID, HIGH. Stable legacy component IDs and control pair keys are retained; labels do not reassign ADC or nets.",
+    "Current 8 HP stereo uses six parameter pots plus one SEL encoder. Encoder rear projection is an illustrative 13 x 14 mm.",
+    "Active parameter labels are GAIN, THRSH, VOL and LOW, MID, HIGH. Stable component IDs and control pair keys preserve ADC and net assignments.",
     "The obsolete REC placeholder is omitted from all current source studies. ADR 0003 permits forced recovery using the Seed buttons after module removal."
   ],
   "envelopes": {
@@ -286,8 +286,8 @@
     },
     {
       "id": "pot_preset",
-      "kind": "pot",
-      "label": "PRESET",
+      "kind": "encoder",
+      "label": "SEL",
       "pair": "preset"
     },
     {
@@ -369,437 +369,13 @@
   ],
   "layouts": [
     {
-      "id": "4hp-overflow",
-      "hp": 4,
-      "title": "4 HP / overflow assessment",
-      "placements": [
-        {
-          "id": "pot_drive",
-          "x_mm": 4.6435,
-          "y_mm": 25,
-          "label_y_mm": 18.1,
-          "label_size_mm": 1.45
-        },
-        {
-          "id": "pot_level",
-          "x_mm": 4.6435,
-          "y_mm": 38,
-          "label_y_mm": 31.1,
-          "label_size_mm": 1.45
-        },
-        {
-          "id": "pot_bass",
-          "x_mm": 15.3765,
-          "y_mm": 38,
-          "label_y_mm": 31.1,
-          "label_size_mm": 1.45
-        },
-        {
-          "id": "pot_mid",
-          "x_mm": 4.6435,
-          "y_mm": 51,
-          "label_y_mm": 44.1,
-          "label_size_mm": 1.45
-        },
-        {
-          "id": "pot_treble",
-          "x_mm": 15.3765,
-          "y_mm": 51,
-          "label_y_mm": 44.1,
-          "label_size_mm": 1.45
-        },
-        {
-          "id": "pot_noise_gate",
-          "x_mm": 4.6435,
-          "y_mm": 64,
-          "label_y_mm": 57.1,
-          "label_size_mm": 1.45
-        },
-        {
-          "id": "pot_preset",
-          "x_mm": 15.3765,
-          "y_mm": 64,
-          "label_y_mm": 57.1,
-          "label_size_mm": 1.45
-        },
-        {
-          "id": "display",
-          "x_mm": 10.01,
-          "y_mm": 12,
-          "label_y_mm": 17.1
-        },
-        {
-          "id": "usb",
-          "x_mm": 14.7132,
-          "y_mm": 25,
-          "rotation_deg": 90,
-          "label_y_mm": 25,
-          "label_x_mm": 18.0,
-          "label_size_mm": 1.05,
-          "label_rotation_deg": 90
-        },
-        {
-          "id": "cv_drive",
-          "x_mm": 3.6484,
-          "y_mm": 75.75,
-          "label_y_mm": 70.75,
-          "label_size_mm": 1.05
-        },
-        {
-          "id": "cv_level",
-          "x_mm": 10.01,
-          "y_mm": 75.75,
-          "label_y_mm": 70.75,
-          "label_size_mm": 1.05
-        },
-        {
-          "id": "cv_noise_gate",
-          "x_mm": 16.3716,
-          "y_mm": 75.75,
-          "label_y_mm": 70.75,
-          "label_size_mm": 1.05
-        },
-        {
-          "id": "cv_bass",
-          "x_mm": 3.6484,
-          "y_mm": 86.25,
-          "label_y_mm": 81.25,
-          "label_size_mm": 1.05
-        },
-        {
-          "id": "cv_mid",
-          "x_mm": 10.01,
-          "y_mm": 86.25,
-          "label_y_mm": 81.25,
-          "label_size_mm": 1.05
-        },
-        {
-          "id": "cv_treble",
-          "x_mm": 16.3716,
-          "y_mm": 86.25,
-          "label_y_mm": 81.25,
-          "label_size_mm": 1.05
-        },
-        {
-          "id": "cv_preset",
-          "x_mm": 3.6484,
-          "y_mm": 96.75,
-          "label_y_mm": 91.75,
-          "label_size_mm": 1.05
-        },
-        {
-          "id": "audio_in_l",
-          "x_mm": 10.01,
-          "y_mm": 96.75,
-          "label_y_mm": 91.75,
-          "label_size_mm": 1.05
-        },
-        {
-          "id": "audio_in_r",
-          "x_mm": 16.3716,
-          "y_mm": 96.75,
-          "label_y_mm": 91.75,
-          "label_size_mm": 1.05
-        },
-        {
-          "id": "audio_out_l",
-          "x_mm": 3.6484,
-          "y_mm": 107.25,
-          "label_y_mm": 102.25,
-          "label_size_mm": 1.05
-        },
-        {
-          "id": "gate_l",
-          "x_mm": 10.01,
-          "y_mm": 107.25,
-          "label_y_mm": 102.25,
-          "label_size_mm": 1.05
-        },
-        {
-          "id": "toggle_l",
-          "x_mm": 16.3716,
-          "y_mm": 107.25,
-          "label_y_mm": 102.25,
-          "label_size_mm": 1.05
-        },
-        {
-          "id": "audio_out_r",
-          "x_mm": 3.6484,
-          "y_mm": 117.75,
-          "label_y_mm": 112.75,
-          "label_size_mm": 1.05
-        },
-        {
-          "id": "gate_r",
-          "x_mm": 10.01,
-          "y_mm": 117.75,
-          "label_y_mm": 112.75,
-          "label_size_mm": 1.05
-        },
-        {
-          "id": "toggle_r",
-          "x_mm": 16.3716,
-          "y_mm": 117.75,
-          "label_y_mm": 112.75,
-          "label_size_mm": 1.05
-        },
-        {
-          "id": "led_l",
-          "x_mm": 13.13,
-          "y_mm": 101.9,
-          "label_y_mm": 102.24,
-          "label_x_mm": 13.13,
-          "label_size_mm": 1.1,
-          "label": "L",
-          "label_inside_lens": true
-        },
-        {
-          "id": "led_r",
-          "x_mm": 13.13,
-          "y_mm": 112.5,
-          "label_y_mm": 112.84,
-          "label_x_mm": 13.13,
-          "label_size_mm": 1.1,
-          "label": "R",
-          "label_inside_lens": true
-        }
-      ],
-      "jack_row_pitch_mm": 10.5,
-      "notes": [
-        "FAIL: same inventory and part sizes as 6 HP.",
-        "Only X centers are compressed; parts are not.",
-        "Mounting hardware and rear bodies overlap.",
-        "Useful lower-bound study, not a fit proposal."
-      ],
-      "annotations": [
-        {
-          "x_mm": 13.67,
-          "y_mm": 107.25,
-          "text": "FX",
-          "size_mm": 1.0,
-          "rotation_deg": -90
-        }
-      ]
-    },
-    {
-      "id": "6hp-packing",
-      "hp": 6,
-      "title": "6 HP / dense packing study",
-      "placements": [
-        {
-          "id": "pot_drive",
-          "x_mm": 7,
-          "y_mm": 25,
-          "label_y_mm": 18.1,
-          "label_size_mm": 1.45
-        },
-        {
-          "id": "pot_level",
-          "x_mm": 7,
-          "y_mm": 38,
-          "label_y_mm": 31.1,
-          "label_size_mm": 1.45
-        },
-        {
-          "id": "pot_bass",
-          "x_mm": 23.18,
-          "y_mm": 38,
-          "label_y_mm": 31.1,
-          "label_size_mm": 1.45
-        },
-        {
-          "id": "pot_mid",
-          "x_mm": 7,
-          "y_mm": 51,
-          "label_y_mm": 44.1,
-          "label_size_mm": 1.45
-        },
-        {
-          "id": "pot_treble",
-          "x_mm": 23.18,
-          "y_mm": 51,
-          "label_y_mm": 44.1,
-          "label_size_mm": 1.45
-        },
-        {
-          "id": "pot_noise_gate",
-          "x_mm": 7,
-          "y_mm": 64,
-          "label_y_mm": 57.1,
-          "label_size_mm": 1.45
-        },
-        {
-          "id": "pot_preset",
-          "x_mm": 23.18,
-          "y_mm": 64,
-          "label_y_mm": 57.1,
-          "label_size_mm": 1.45
-        },
-        {
-          "id": "display",
-          "x_mm": 15.09,
-          "y_mm": 12,
-          "label_y_mm": 17.1
-        },
-        {
-          "id": "usb",
-          "x_mm": 22.18,
-          "y_mm": 25,
-          "rotation_deg": 90,
-          "label_y_mm": 25,
-          "label_x_mm": 27.2,
-          "label_size_mm": 1.05,
-          "label_rotation_deg": 90
-        },
-        {
-          "id": "cv_drive",
-          "x_mm": 5.5,
-          "y_mm": 75.75,
-          "label_y_mm": 70.75,
-          "label_size_mm": 1.05
-        },
-        {
-          "id": "cv_level",
-          "x_mm": 15.09,
-          "y_mm": 75.75,
-          "label_y_mm": 70.75,
-          "label_size_mm": 1.05
-        },
-        {
-          "id": "cv_noise_gate",
-          "x_mm": 24.68,
-          "y_mm": 75.75,
-          "label_y_mm": 70.75,
-          "label_size_mm": 1.05
-        },
-        {
-          "id": "cv_bass",
-          "x_mm": 5.5,
-          "y_mm": 86.25,
-          "label_y_mm": 81.25,
-          "label_size_mm": 1.05
-        },
-        {
-          "id": "cv_mid",
-          "x_mm": 15.09,
-          "y_mm": 86.25,
-          "label_y_mm": 81.25,
-          "label_size_mm": 1.05
-        },
-        {
-          "id": "cv_treble",
-          "x_mm": 24.68,
-          "y_mm": 86.25,
-          "label_y_mm": 81.25,
-          "label_size_mm": 1.05
-        },
-        {
-          "id": "cv_preset",
-          "x_mm": 5.5,
-          "y_mm": 96.75,
-          "label_y_mm": 91.75,
-          "label_size_mm": 1.05
-        },
-        {
-          "id": "audio_in_l",
-          "x_mm": 15.09,
-          "y_mm": 96.75,
-          "label_y_mm": 91.75,
-          "label_size_mm": 1.05
-        },
-        {
-          "id": "audio_in_r",
-          "x_mm": 24.68,
-          "y_mm": 96.75,
-          "label_y_mm": 91.75,
-          "label_size_mm": 1.05
-        },
-        {
-          "id": "audio_out_l",
-          "x_mm": 5.5,
-          "y_mm": 107.25,
-          "label_y_mm": 102.25,
-          "label_size_mm": 1.05
-        },
-        {
-          "id": "gate_l",
-          "x_mm": 15.09,
-          "y_mm": 107.25,
-          "label_y_mm": 102.25,
-          "label_size_mm": 1.05
-        },
-        {
-          "id": "toggle_l",
-          "x_mm": 24.68,
-          "y_mm": 107.25,
-          "label_y_mm": 102.25,
-          "label_size_mm": 1.05
-        },
-        {
-          "id": "audio_out_r",
-          "x_mm": 5.5,
-          "y_mm": 117.75,
-          "label_y_mm": 112.75,
-          "label_size_mm": 1.05
-        },
-        {
-          "id": "gate_r",
-          "x_mm": 15.09,
-          "y_mm": 117.75,
-          "label_y_mm": 112.75,
-          "label_size_mm": 1.05
-        },
-        {
-          "id": "toggle_r",
-          "x_mm": 24.68,
-          "y_mm": 117.75,
-          "label_y_mm": 112.75,
-          "label_size_mm": 1.05
-        },
-        {
-          "id": "led_l",
-          "x_mm": 19.8,
-          "y_mm": 101.9,
-          "label_y_mm": 102.24,
-          "label_x_mm": 19.8,
-          "label_size_mm": 1.1,
-          "label": "L",
-          "label_inside_lens": true
-        },
-        {
-          "id": "led_r",
-          "x_mm": 19.8,
-          "y_mm": 112.5,
-          "label_y_mm": 112.84,
-          "label_x_mm": 19.8,
-          "label_size_mm": 1.1,
-          "label": "R",
-          "label_inside_lens": true
-        }
-      ],
-      "jack_row_pitch_mm": 10.5,
-      "notes": [
-        "Two-column pot grid + 3 x 5 jack/switch matrix.",
-        "Vertical USB-C uses spare upper-grid cell.",
-        "Jack rear rows touch: zero clearance at 10.5 mm.",
-        "LED rear projections need redesign.",
-        "SD omitted from v1 under ADR 0006.",
-        "L/R green LEDs are processing indications."
-      ],
-      "annotations": [
-        {
-          "x_mm": 20.6,
-          "y_mm": 107.25,
-          "text": "FX",
-          "size_mm": 1.0,
-          "rotation_deg": -90
-        }
-      ]
-    },
-    {
       "id": "8hp-compact",
       "hp": 8,
       "title": "ST3K · 8 HP Stereo control-layout concept",
+      "prog_mount": {
+        "screw_pitch_mm": 17,
+        "illustrative_head_diameter_mm": 5.6
+      },
       "placements": [
         {
           "id": "pot_drive",
@@ -848,17 +424,16 @@
         },
         {
           "id": "pot_preset",
-          "x_mm": 26.89,
-          "y_mm": 26.90,
-          "label_y_mm": 35.32,
-          "kind": "encoder",
-          "label_x_mm": 26.89,
+          "x_mm": 22.50,
+          "y_mm": 27.40,
+          "label_y_mm": 35.82,
+          "label_x_mm": 22.50,
           "label": "SEL" },
         {
           "id": "cv_preset",
-          "x_mm": 12.90,
+          "x_mm": 9.70,
           "y_mm": 26.90,
-          "label_y_mm": 35.32,
+          "label_y_mm": 35.82,
           "label_size_mm": 1.15,
           "label": "SEL.CV" },
         {
@@ -873,8 +448,9 @@
         {
           "id": "usb",
           "x_mm": 35.50,
-          "y_mm": 12.25,
-          "label_y_mm": 19.15,
+          "y_mm": 20.25,
+          "front_width_mm": 9.55,
+          "label_y_mm": 34.20,
           "rotation_deg": 90,
           "label_x_mm": 35.50,
           "label_size_mm": 1.2,
@@ -1036,7 +612,7 @@
       "jack_row_pitch_mm": 10.75,
       "notes": [
         "Original T3K / Arial Narrow on black.",
-        "Display and vertical USB above centered selection.",
+        "Two-digit display and screw-mounted vertical PROG.",
         "Jack rows: BYP / CV / EQ CV / audio.",
         "FX lamps centered over the bypass pairs at y=73.75 mm.",
         "Bottom: IN.L / IN.R / OUT.L / OUT.R.",

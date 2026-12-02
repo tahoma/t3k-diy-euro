@@ -4,7 +4,7 @@
 	(generator_version "10.0")
 	(uuid "9738e145-413e-53ac-981e-0ba283fb2bfe")
 	(paper "USLetter")
-	(title_block (title "ST3K Stereo v1 I/O - SEL encoder"))
+	(title_block (title "euT3Ks Stereo v1 I/O - SEL encoder"))
 	(lib_symbols
 		(symbol "Device:RotaryEncoder_Switch"
 			(pin_names

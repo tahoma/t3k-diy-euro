@@ -28,41 +28,14 @@ through-hole J1/J2 stack. Verify bend, twist, tool grip and cable wiring on a sa
 
 ## Direct faceplate fit study
 
-The current 4.00 × 9.55 mm vertical openings are 4.84 mm from the right
-edges of both panels. The nominal centered body allowance is 9.18 × 12.00 mm
-behind the face. The 39.8 mm depth check includes the Seed plug and its
-withdrawal path. These dimensions screen mount candidates before any change
-to the artwork.
-
-The existing centers put the upper screw of a narrow two-screw flange in the
-rack rail band. Turning the flange horizontally puts the outer screw off the
-panel. A trial at **y = 20.25 mm** on both panels fits an **8.0 × 26.4 mm**
-flange envelope with 0.75 mm to either encoder, 1.05 mm to the rail and Mono
-display carrier, and 0.63 mm or more to the panel edge. These are nominal plan
-gaps. The diagram shows an illustrative 19.9 mm screw pitch and Ø3.3 mm holes.
-Use the selected cable's actual drawing for the aperture, fasteners, engagement
-and seating, including thicker external plug bodies beside an adjacent module.
-
-| Trial center in mm from top left | T3K Mono        | ST3K Stereo    |
-| -------------------------------- | --------------- | -------------- |
-| Vertical PROG                    | (25.55, 20.25)  | (35.50, 20.25) |
-| SEL encoder                      | (14.30, 26.90)  | (24.25, 26.90) |
-| SEL.CV                           | (15.09, 115.60) | (10.26, 26.90) |
-
-![Direct faceplate mount trial on the top 48 mm of both panels](figures/prog-face-mount-screen.png)
-
-[Editable drawing](figures/prog-face-mount-screen.svg)
-
-The current artwork still records the original holes. The trial moves the
-Mono encoder 0.79 mm left and the Stereo encoder/CV pair 2.64 mm left. The
-display and six parameter pots stay at their current centers. The [combined
-fit study](front-panel-z-stackup.md#combined-j1-display-and-prog-fit) checks the
-socketed display and relocated through-hole J1 together with the PROG board
-passage, screws and both ends of the extender.
-
-The [full-height panel trial](front-panel-sketch.md#lower-prog-fit-trial) shows
-the same lower PROG centers with the 17 mm screw pitch of the stock cable
-candidate and the revised SEL positions from the combined fit study.
+The [current front panels](front-panel-sketch.md) show **4.00 × 9.55 mm**
+vertical openings centered at **y = 20.25 mm** with **17 mm** vertical screw
+pitch. The upper screw sits below the rail band. Use the selected cable's
+drawing to set the cutout, fasteners and thread engagement. Check external
+plug bodies beside an adjacent module. The [combined fit study](front-panel-z-stackup.md#combined-j1-display-and-prog-fit)
+checks the socketed display, relocated through-hole J1, PROG board passage
+and the two ends of the extender. The 39.8 mm depth target includes the Seed
+plug through withdrawal.
 
 | Stock part                        | Catalog fit evidence                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -95,9 +68,7 @@ unlisted shipping.
 | win-hezhu `176000574956`, 0.3 m Left Right | 25.3 × 8.0 mm flange, 17 mm M3 pitch and 17 mm female body before the boot. Listed at $8.29 plus $6.99 shipping. [Listing](https://www.ebay.com/itm/176000574956) · [Seller drawing](https://i.ebayimg.com/images/g/DAoAAOSwzgJiCax0/s-l1600.jpg) | First-flex estimate of 21–23 mm from the female face gives an estimated front turn of roughly 34 mm from the panel face. Male rear rise, boot width at Mono J1 and slack for the 300 mm cable remain unmeasured.                                                                                                                              |
 | JSADZKJ `QNPK1SQ` / `B0FQNPK1SQ`           | 25.2 × 8.2 mm flange, 17 mm screw pitch and 1.5 mm ribbon. [Drawing](https://images.ibspot.com/90w3xfi40j2m5j71y1fbf4dvnx0b?format=webp&height=800&width=800)                                                                                     | About 31 mm to first flex behind the flange, based on the product image. The male outlet turns sideways in the Seed board plane. Its housing depth and a viable tight ribbon bend remain unverified.                                                                                                                                          |
 
-The 17 mm screw pattern can be screened at the y = 20.25 mm trial. At the
-original y = 12.25 mm both variants put the upper screw at y = 3.75 mm, in the
-rack rail band. A sample must clear the actual display and J1, route its full
+At the current y = 20.25 mm center, a sample must clear the display and J1, route its full
 length, and stay below the rear plane both plugged in and during withdrawal.
 Measure the Seed plug rise against 3.22 mm maximum or 2.72 mm with a 0.50 mm
 clearance allowance. Check front-plug seating through the 1.6 mm plate, then

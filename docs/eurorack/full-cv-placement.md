@@ -14,7 +14,7 @@ The [two-board feasibility study](two-board-cv-feasibility.md) advances
 the fixed-control screen with a shared two-face Processor layout for
 both products and a separate PROG service-clearance comparison.
 [ADR 0011](decisions/0011-single-product-v1-layouts.md) adopts 8 HP T3K Mono
-and 10 HP ST3K Stereo with one SMT assembly face per PCB. The
+and 10 HP euT3Ks Stereo with one SMT assembly face per PCB. The
 6 HP and 8 HP dimensions below are inputs to the compact placement run.
 
 ## Compact placement inputs
@@ -24,8 +24,8 @@ and 10 HP ST3K Stereo with one SMT assembly face per PCB. The
 | Dev v1       | Standalone through-hole bench for all circuitry and local stimulus and probe access. |
 | Dev v2       | Mated bench I/O. Processor v2 supplies common circuitry in the SMT trial.            |
 | Processor v1 | Shared through-hole core for Mono v1 and Stereo v1.                                  |
-| Mono v1      | Through-hole 6 HP T3K I/O with panel ID 0x1.                                         |
-| Stereo v1    | Through-hole 8 HP ST3K I/O with panel ID 0x2.                                        |
+| Mono v1      | Through-hole 6 HP Mono I/O with panel ID 0x1.                                        |
+| Stereo v1    | Through-hole 8 HP Stereo I/O with panel ID 0x2.                                      |
 | Processor v2 | SMT core overlay for the same mechanical datums.                                     |
 | Mono v2      | SMT overlay for the 6 HP Mono fit screen.                                            |
 | Stereo v2    | SMT overlay for the 8 HP Stereo fit screen.                                          |
@@ -199,7 +199,7 @@ projection on both faces to align coordinates across the stack.
 [Annotated face maps](figures/processor-cv-face-map.png) ·
 [Editable face-map fragment](figures/processor-cv-face-map.html)
 
-![Assembled and exploded two-board mockups for T3K Mono and ST3K Stereo](figures/processor-cv-stack-mockup.png)
+![Assembled and exploded two-board compact mockups for Mono and Stereo](figures/processor-cv-stack-mockup.png)
 
 The stack mockups use two carrier PCBs and the removable Seed3 module.
 The assembled depth uses the FR-4 faceplate trial, 10 mm between the

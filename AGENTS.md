@@ -24,22 +24,28 @@
   pedal's control order. Matching jacks append `.CV`. `THRSH` controls the noise-gate threshold. `LOW` and
   `HIGH` are UI aliases of BASS and TREBLE. Preserve the inherited ADC order, GPIO allocation,
   firmware mappings, and gain laws.
-- Label the vertical USB-C port `PROG` and place it beside the PRESET display above the six
-  primary pots on both variants.
-  Center the SEL encoder alone on Mono and the SEL.CV jack/SEL encoder pair on Stereo
-  in the row below the display. Mono keeps SEL.CV between IN and OUT in the bottom row.
+- Label the USB-C port `PROG` and mount it vertically below the upper rail near the right edge.
+  Put the SEL encoder alone on Mono and the SEL.CV jack/SEL encoder pair on Stereo in the row
+  below the display. Use the current sketch for their exact centers. Mono keeps SEL.CV between
+  IN and OUT in the bottom row.
   Mono aligns GAIN/THRSH/VOL down the left and LOW/MID/HIGH down the right. Stereo puts GAIN/THRSH/VOL
   above LOW/MID/HIGH. SEL and SEL.CV are panel labels for the preset controls.
 - Below the pots, place the bypass and FX area above the parameter CV jacks, EQ CV jacks, and audio
   jacks, in that order. Octagons identify bypass gate jacks. Place Mono FX to the right of its
-  bypass pair. Center each Stereo FX indicator over its pair. Square outlines identify audio
-  jacks. Place legends below their hardware and draw a white, upright 180° arc with
-  flat ends on the faceplate outside the SEL washer. Follow the [working sketch](docs/eurorack/front-panel-sketch.md) for the
+  bypass pair. Center each Stereo FX indicator over its pair. Use outlined squares for audio
+  inputs and filled squares for audio outputs. Keep the lower audio positions and accept partial
+  coverage of the outer audio legends by some rack hardware. Place legends below their hardware
+  and draw a white, upright 180° arc with flat ends on the faceplate outside the SEL washer. Follow the [working sketch](docs/eurorack/front-panel-sketch.md) for the
   current bypass pair and audio legends. #20 verifies front USB fit, packaging, and patched
   access. See [requirements](docs/eurorack/requirements.md).
-- Name the 6 HP Mono panel **T3K** and the 8 HP Stereo panel **ST3K**. Use the solid
-  wordmarks with the small S/T join on ST3K, light lettering on a black field, and regular
-  Arial Narrow labels. Follow the [artwork source guide](hardware/panel/concept/artwork/README.md).
+- Name the 8 HP Mono panel **euT3K** and the 10 HP Stereo panel **euT3Ks**. Use a
+  [shared lowercase cursive `eu` outline](hardware/panel/concept/artwork/eu-prefix.svg) at its
+  native size on both faces. Join it to the solid T3K letters. Join a cursive `s` to the lower
+  K arm on Stereo. Center both wordmarks and give each panel four rack slots on the fixed
+  threaded-strip grid. Use the slot sizes and centers in
+  the [wide panel layout](hardware/panel/concept/wide-placement/layout-centers.json).
+  Keep the solid pedal letter faces, light lettering on a black field, and regular Arial
+  Narrow labels. Follow the [artwork source guide](hardware/panel/concept/artwork/README.md).
   Preserve upstream originals and avoid font substitution. Physical part colors illustrate the layout.
 - The six parameter pot/CV controls and PRESET selector are shared across the stereo pair. A patched
   parameter CV replaces its pot; unplugging returns to the current pot with smoothing and no pickup.
@@ -141,8 +147,8 @@
   through-hole. Offer through-hole and hand-solderable SMT resistor and capacitor lands broadly
   on both Dev boards. Fit one part per reference.
   For the product candidate in [ADR 0011](docs/eurorack/decisions/0011-single-product-v1-layouts.md),
-  use hand-solderable SMT on both Processing faces and one SMT face on each I/O PCB. Use 0603 or larger
-  passives. Evaluate IC packages individually for hand soldering and rework. Keep dual-land product
+  use one hand-solderable SMT assembly face per PCB. Verify the placement and routing in native CAD.
+  Use 0603 or larger passives. Evaluate IC packages individually for hand soldering and rework. Keep dual-land product
   resistors where verified to fit and use single-land SMT at constrained sites. Give each product
   capacitor one footprint. Record the actual assembly and rework trade-offs before BOM selection.
   Follow [ADR 0010](docs/eurorack/decisions/0010-dual-land-passives-and-four-layer-routing.md)
@@ -166,14 +172,13 @@
   actual vector ink geometry. Verify the exported art and an actual-size print with the
   candidate hardware before panel release.
 - Power must follow the agreed Eurorack electrical interface and measured power budget.
-- Build **6 HP T3K Mono** as the initial MVP using the pedal's single-channel DSP
-  architecture. Qualify the **8 HP ST3K Stereo** processing profiles separately in
-  [#4](https://github.com/tahoma/t3k-diy-euro/issues/4). The 4 HP studies and the
-  6 HP stereo study are historical. Use the evolving
+- Build **8 HP euT3K Mono** as the initial MVP using the pedal's single-channel DSP
+  architecture. Qualify the **10 HP euT3Ks Stereo** processing profiles separately in
+  [#4](https://github.com/tahoma/t3k-diy-euro/issues/4). Use the evolving
   [front-panel sketch](docs/eurorack/front-panel-sketch.md) to discuss layout early and update it as
   component/display/SD decisions develop. Keep assumed envelopes and packing conflicts visible;
   #20 owns final component, cable/hand clearance, board-stack and manufactured-width validation.
-- Start hardware bring-up for 6 HP T3K Mono with the unchanged pedal firmware,
+- Start hardware bring-up for 8 HP euT3K Mono with the unchanged pedal firmware,
   companion app, and four-slot bank on a verified, pedal-compatible bench fixture.
   Then verify the push encoder on the same four slots with the existing app in
   [#95](https://github.com/tahoma/t3k-diy-euro/issues/95). Keep expanded presets,
@@ -261,7 +266,7 @@
   assembly and powered bench qualification in #109.
 - Keep Dev v1, Dev v2, Processor v1, Mono v1 and Stereo v1 design work moving in parallel.
   The [fabrication waves](docs/eurorack/fabrication-waves.md) start with Dev v1 and continue
-  through Dev v2 + Processor v1, T3K Mono and ST3K Stereo. Apply earlier build findings
+  through Dev v2 + Processor v1, euT3K Mono and euT3Ks Stereo. Apply earlier build findings
   before releasing the next package. Keep physical milestones and purchase authorization
   separate from design acceptance.
 - Develop one v1 product layout in each existing Processing, Mono and Stereo project.

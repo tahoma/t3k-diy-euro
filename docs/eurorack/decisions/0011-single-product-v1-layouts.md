@@ -8,7 +8,7 @@
 ## Decision
 
 Develop one shared **Processing v1** PCB, one **8 HP T3K Mono v1** I/O
-PCB and one **10 HP ST3K Stereo v1** I/O PCB in the existing KiCad
+PCB and one **10 HP euT3Ks Stereo v1** I/O PCB in the existing KiCad
 projects. Mono remains the first product build. Target one SMT assembly
 face per PCB. The wider panel pair makes room for the shared
 39 × 113 mm Processing placement with SMT on its I/O-facing side and
