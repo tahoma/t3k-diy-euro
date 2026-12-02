@@ -164,8 +164,10 @@ SEL area. Four unrouted encoder resistors moved by 7–12 mm to make room
 for the DIP expander. The 73 existing routed segments and 220 × 155 mm
 outline were preserved.
 
-The package check allows only 1206 alternates on the 33 through-hole
-tuning footprints. The board-level ground tie is copper. The ordinary CV
+The current package check covers the 33 dual-land through-hole tuning
+sites. [ADR 0010](decisions/0010-dual-land-passives-and-four-layer-routing.md)
+extends the footprint choice to eligible fixed-value passives and moves
+routing to four copper layers. The board-level ground tie is copper. The ordinary CV
 and SEL.CV conditioners need a through-hole design that meets the existing
 transfer, fault and mixed-power specifications. Their existing probe
 posts and default-open Seed links stay accessible. The earlier circuits

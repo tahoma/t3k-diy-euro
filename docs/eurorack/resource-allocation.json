@@ -60,6 +60,18 @@
     "spare_adc_aliases": [
       "A10"
     ],
+    "processor_boot_identity": {
+      "status": "first_board_provision",
+      "logical": "D25",
+      "analog": "A10",
+      "expansion_net": "EXP_GPIO_D25",
+      "interboard_contact": "J1.30",
+      "baseline_code": 0,
+      "baseline_stuffing": "bias_fitted_code_resistor_unstuffed",
+      "runtime_role": "preferred_software_cs",
+      "sampling": "startup_only_when_enabled",
+      "firmware_enabled": false
+    },
     "frontend_variant": {
       "net": "FRONTEND_ID_ADC",
       "method": "resistor_divider",

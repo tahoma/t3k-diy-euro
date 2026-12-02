@@ -109,22 +109,18 @@ for the boot and defines explicit invalid-ID startup behavior. Continued ADC sca
 the selected profile during use. Front ends are exchanged only with power off. Never round a gap to
 the closest code or fall back silently to another channel count or capability set.
 
-## Processor identity option
+## Processor identity provision
 
-The eight allocated scan channels use A0–A7. Seed3 A10 is ADC-capable
-on D25/PA0, physical header 32. In the current pin plan that pad has
-the internal `EXP_GPIO_D25` route and the preferred SPI software
-chip-select role. A local Processor divider on A10 would use a ninth
-scan index and require a deliberate decision about that expansion
-contact and SPI chip-select. The stock pedal also drives D25 as an LED
-output. Review its boot behavior before attaching an ID circuit.
-
-Keep Processor and panel identity independent if Processor variants
-eventually need different firmware behavior. Compare an A10 divider
-with a board identity read on the existing I²C bus if preserving the
-full SPI option matters. The current allocation leaves D25 available
-for expansion. The two new panel profiles use the existing A7 divider.
-[Internal expansion and ADC alternatives](interfaces.md#required-encoder-and-internal-spare-gpio-connector)
+[ADR 0009](decisions/0009-processor-id-on-spi-select.md) adopts a local
+pull-up and coding-resistor footprint on the Processor from the first
+layout. A fitted pull-up and unstuffed coding resistor define
+**Processor ID `0x0`**. Later fitted values may define other windows.
+Read and latch A10/D25/PA0/Seed header 32 only at startup when decoding
+is enabled, then release it for its preferred runtime software CS role
+on `EXP_GPIO_D25` at J1.30. Keep the continuous A0–A7 scan and the
+independent front-end ID table above. The exact bias, coding windows,
+boot implementation and future SPI peripheral remain open.
+[Internal expansion](interfaces.md#required-encoder-and-internal-spare-gpio-connector)
 
 ## Assignment and qualification rules
 

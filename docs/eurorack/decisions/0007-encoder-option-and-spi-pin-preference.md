@@ -2,6 +2,7 @@
 
 - Status: Accepted SPI preference/internal exposure; conditional selector reservation superseded by [ADR 0008](0008-61-preset-push-encoder.md)
 - Current selector: ADR 0008 requires D3/D4/D5 and D26, selects 61 slots and a push encoder. The original conditional selector discussion below is historical; SPI exposure remains in force.
+- Processor identity: [ADR 0009](0009-processor-id-on-spi-select.md) adds a startup-only A10 provision on the runtime D25 CS path.
 - Owning issue: [#5](https://github.com/tahoma/t3k-diy-euro/issues/5)
 - Date: 2026-11-28
 - Decision owner: Tahoma
