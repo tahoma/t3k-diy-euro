@@ -22,6 +22,8 @@ to compare processor-side conditioning with the standalone fixture's split.
 
 ## Circuit drafts
 
+[Through-hole replacement trials and models](through-hole-cv-study.md)
+
 The historical coupons below use fine-pitch parts for protection,
 isolation and low-leakage signal conditioning. The standalone Dev v1
 PCB requires through-hole parts, with 1206 alternate pads for
