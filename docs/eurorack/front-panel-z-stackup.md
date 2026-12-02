@@ -3,8 +3,8 @@
 This is the working design depth check for [#20](https://github.com/tahoma/t3k-diy-euro/issues/20).
 Measure the fabricated stack and mounted PROG route in
 [#107](https://github.com/tahoma/t3k-diy-euro/issues/107).
-The compact T3K (6 HP Mono) and ST3K (8 HP Stereo) CAD models below
-provide the prior fit dimensions for the [current 8 HP and 10 HP layouts](front-panel-sketch.md).
+The compact 6 HP Mono and 8 HP Stereo CAD models below
+provide the prior fit dimensions for the [current 8 HP euT3K and 10 HP euT3Ks layouts](front-panel-sketch.md).
 Repeat the fit checks with the widened native placements. The faceplate carries the artwork and supports
 panel hardware. Controls solder directly to the I/O PCB where practical. The product review
 needs the faceplate, fasteners, actual parts and PCB modeled together, including what the
@@ -722,7 +722,7 @@ electronically marked Type-C host cables, preset upload and DFU with USB-only
 and rack-powered combinations in #21. Qualify joint strain relief, signal
 continuity and VBUS drop on the finished assembly.
 
-| Nominal CAD result                                             | 6 HP T3K Mono | 8 HP ST3K Stereo |
+| Nominal CAD result                                             | 6 HP Mono     | 8 HP Stereo      |
 | ---                                                            |          ---: |             ---: |
 | Free flexible cable between rigid housings                     |      43.50 mm |         48.58 mm |
 | ADT-Link route depth, seated                                   |      71.30 mm |         68.76 mm |
@@ -824,7 +824,7 @@ retention envelopes. Test the actual joints and tolerance stack before layout
 freeze. Reuse the rear I/O cable header and short Seed harness, including
 the separate CC paths and shield. This bypasses J1 electrically.
 
-| Nominal CAD measurement                                      | 6 HP T3K Mono | 8 HP ST3K Stereo |
+| Nominal CAD measurement                                      | 6 HP Mono     | 8 HP Stereo      |
 | ---                                                          |          ---: |             ---: |
 | GCT inlet assembly to display carrier                        |       3.26 mm |         13.42 mm |
 | GCT inlet assembly to compact J1                             |       4.86 mm |          8.75 mm |
@@ -884,7 +884,7 @@ between the housing and the 3.2 mm cable jacket. Keep the pair symmetric and
 retain the shield up to the practical breakout. The inherited three R6
 bends still use the existing processor relief.
 
-| Nominal CAD quantity                                           | 6 HP T3K Mono | 8 HP ST3K Stereo |
+| Nominal CAD quantity                                           | 6 HP Mono     | 8 HP Stereo      |
 | ---                                                            |          ---: |             ---: |
 | Maximum USB depth, seated and throughout 10 mm Seed withdrawal |      39.78 mm |         39.78 mm |
 | Free flexible span between connector transitions               |      42.59 mm |         47.67 mm |
@@ -947,7 +947,7 @@ breakout. Handle the freed cable by hand during sideways removal.
 The DF13 envelope and tool fit are modeled. The final saddle details,
 operating force and ability to grip during release/reseat need a bench check.
 
-| Minimum nominal service clearance                                   | 6 HP T3K Mono | 8 HP ST3K Stereo |
+| Minimum nominal service clearance                                   | 6 HP Mono     | 8 HP Stereo      |
 | ---                                                                 |          ---: |             ---: |
 | Tool during the axial stroke to carrier                             |       0.44 mm |          0.44 mm |
 | Released plug during lateral travel to I/O PCB                      |       0.24 mm |          0.24 mm |

@@ -1,19 +1,19 @@
 # Two-board CV placement feasibility
 
-Use this two-board layout as the placement candidate for the single product
-v1 set in [ADR 0011](decisions/0011-single-product-v1-layouts.md). Both compact
-products pass the component-envelope screen with SMT on both Processor faces.
-The current Mono PROG clearance consumes enough of that space to reopen
-placement. Keep the Params daughterboard as a contingency while the
-two-board design resolves that specific interference.
+The product targets in [ADR 0011](decisions/0011-single-product-v1-layouts.md)
+are 8 HP T3K Mono and 10 HP euT3Ks Stereo with one SMT assembly face per PCB.
+The wider screen supplies placement geometry for the native KiCad pass.
+Verify routing, tolerances, the assembled 39.8 mm PROG clearance, and the
+product BOM. The compact screens below record the two-face Processor
+comparison and the sites displaced by the PROG service reserve.
 [#35 placement](https://github.com/tahoma/t3k-diy-euro/issues/35) ·
 [#20 packaging](https://github.com/tahoma/t3k-diy-euro/issues/20) ·
 [#21 PROG](https://github.com/tahoma/t3k-diy-euro/issues/21)
 
 ## What fits
 
-The study keeps the existing panel controls, J1/J2 datums, 28 × 113 mm
-Processor, closed under-Seed reserve and existing v2 placement keepouts.
+The compact screen keeps the earlier panel controls, J1/J2 datums,
+28 × 113 mm Processor, closed under-Seed reserve and v2 placement keepouts.
 It counts the full 247-site protected CV candidate inventory, including
 the 58 shared rail, reference and supervision slots. It also represents
 each board's movable baseline electronics and the fixed footprints.
@@ -55,6 +55,109 @@ require review.
 
 [Editable Stereo diagram](figures/stereo-cv-two-board-fit.svg) ·
 [Stereo machine-readable placement](../../hardware/eurorack/cv-placement/two-board/stereo-frontier-placement.json)
+
+## 8 HP Mono and 10 HP Stereo, one SMT face per PCB
+
+The wider panel pair gives each PCB one SMT assembly face in the placement screen. A
+**39.00 × 113 mm** common Processing PCB places **208/208** movable
+footprint envelopes on its I/O-facing side. The count includes 34 existing sites
+and the provisional local reference, D26 receiver and moved SEL.CV
+guard parts scoped in [#16](https://github.com/tahoma/t3k-diy-euro/issues/16).
+Through-hole parts still enter from whichever face their mechanical
+function requires. The 40.34 mm Mono faceplate allows **0.67 mm per
+side** between the nominal Processing outline and faceplate edges.
+
+| PCB                      | SMT face        | Movable sites placed | Included in the count                         |
+| ------------------------ | --------------- | -------------------: | --------------------------------------------- |
+| Shared Processing        | I/O-facing      |              208/208 | Existing circuits and revised CV receivers.   |
+| 8 HP euT3K Mono I/O      | Processing side |              100/100 | 79 CV/support sites and 21 baseline sites.    |
+| 10 HP euT3Ks Stereo I/O  | Processing side |              151/151 | 86 CV/support sites and 65 baseline sites.    |
+
+The I/O placement includes the centered SEL controls and rotated jack
+land envelopes. The euT3Ks through-hole capacitors C212 (right audio
+rail bypass) and C50 (right bypass filter) now mount on the
+Processing-facing side, with their plated tails on the panel face.
+The closest new body has 0.15 mm to an already padded encoder tail
+in the nominal screen. The 27 mm trial span from C212 to U21 still
+needs tighter placement for the native audio layout. The eight
+sensitive SEL.CV sites stay within 9.37 mm of the Mono jack and 9.01 mm
+of the Stereo jack in XY.
+
+Both I/O boards use the same **8.59 × 14.50 mm right-edge PROG notch**,
+from 13.00 to 27.50 mm below the panel top. It covers the trial deep
+8 × 14 mm socket body with 0.25 mm allowance and opens to the board
+edge. The shallow mounting flange sits in front of the I/O PCB.
+Processing has a separate, larger cable and withdrawal cut. Check the
+actual cable mold, corner radius and copper setback in #20 and #21.
+
+The trial moves the connector pair left and the Seed3 socket 12.00 mm
+right and 4.50 mm down. The Processing screen reserves the shifted
+11.18 × 37.2 mm PROG withdrawal envelope, another 0.50 mm around the
+cutout and 1 mm routing strips at both mates. It uses a 0.5 mm component
+edge setback and 0.20 mm allowance per footprint dimension. Power parts,
+test points and the reserved MIDI space move to free the edges of the
+cable and Seed envelopes. Roughly 11% of usable planar area remains
+after packing, in small pockets.
+
+Connector centers use the same panel centerline on both I/O boards and
+the shared Processing PCB. X increases rightward and Y is measured down
+from the top of the faceplate.
+
+| Connector | X from centerline | Y from panel top | KiCad study X, Y     |
+| --------- | ----------------: | ---------------: | -------------------- |
+| J1        |          −8.00 mm |         17.65 mm | (106.00, 39.65) mm   |
+| J2        |          −7.75 mm |         99.50 mm | (106.25, 121.50) mm  |
+
+The projected J1 body has about 1.04 mm or more to the display solder
+tails before stack allowances. J2 clears the lower I/O solder-tail
+envelopes by about 1.01 mm with the selected jack rotations. The flow
+into native KiCad placement starts with these datums, then the Seed3
+socket, rotated jack land patterns, power and audio blocks, and finally
+the protected CV groups. Verify connector guidance and solder-tool
+access together with that pass. [Current panel sketches](front-panel-sketch.md#single-sided-assembly-study)
+
+Routing, fabrication tolerances, the narrow Processing shoulder beside
+the PROG cutout, the bend at the extender and the full **39.8 mm**
+assembled depth remain open. Plated tails cross the Mono fan-out
+reserves at each mate. Split the copper escape around those tails and
+verify the guide holes and standoff bodies across all boards. Quote the
+larger boards and single-sided assembly together to estimate the net
+manufactured cost change.
+The protected CV receivers and shared rails retain their electrical review
+gates. [PROG and Seed3 motion](usb-c-adapter.md#moving-the-seed3-toward-the-face)
+
+### Processing circuit locality
+
+A second placement pass used the native Processing schematic netlist
+and trial footprint pad centers to bring the left-audio feedback,
+clamps and bypass capacitors closer to U20. It also moved the Seed VIN
+bypass capacitor toward the VIN and ground pins. The six provisional
+CV cells use the input isolation, amplifier, filter and ADC-shunt
+relationships from the parameter circuit model as placement guides.
+The same 208 courtyard envelopes fit on one face within the existing
+board outline, connector datums and PROG reserves.
+[Parameter circuit model](../../hardware/eurorack/dev-v1-io/cv-input-prototype/parameter/parameter-cell-through-hole.cir)
+
+| Left-audio pad pair                   | Packed trial | Circuit-local trial |
+| ------------------------------------- | -----------: | ------------------: |
+| U20.1 to R202.2, input feedback       |      26.5 mm |              4.1 mm |
+| U20.1 to C203.2, input feedback       |      62.9 mm |             12.7 mm |
+| U20.7 to R206.2, output feedback      |      51.1 mm |              6.7 mm |
+| U20.7 to C204.2, output feedback      |      54.1 mm |             12.5 mm |
+| U20.8 to C201.1, positive rail bypass |      15.1 mm |             13.3 mm |
+| U20.4 to C202.1, negative rail bypass |      55.9 mm |              8.8 mm |
+
+These are straight-line spans between estimated pad centers. For the
+native placement, place feedback and bypass parts against their IC
+pins, then route those loops and the converter supply/return loops
+before packing the remaining passives. Check the J2 pad escape, the
+route to each Seed ADC and a continuous analog return. Inspect the
+critical routes individually and use schematic parity and DRC to
+review the completed placement. The 174 provisional sites still need
+their complete native pad assignments before this can qualify the
+single-sided assembly.
+[#34 schematic integration](https://github.com/tahoma/t3k-diy-euro/issues/34) ·
+[#35 placement review](https://github.com/tahoma/t3k-diy-euro/issues/35)
 
 ## Electrical cut and routing gates
 

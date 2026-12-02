@@ -216,14 +216,25 @@ def wordmark_artwork(artwork_file):
     return viewbox, width, height, inner
 
 
-def panel_wordmark(right_x, mark):
+def rack_mount_mask(mask_id, width, height, rack):
+    slot_h = rack['slot_height_mm']
+    slots = (f'<rect data-rack-slot="{index}" x="{x-slot_w/2:.3f}" y="{y-slot_h/2:.3f}" '
+             f'width="{slot_w}" height="{slot_h}" rx="{slot_h/2}" fill="black"/>'
+             for index, (x, y, slot_w) in enumerate(rack['slots'], 1))
+    region = f'x="-0.25" y="-0.25" width="{width+0.5}" height="{height+0.5}"'
+    return (f'<mask id="{mask_id}" maskUnits="userSpaceOnUse" {region}>'
+            f'<rect {region} fill="white"/>{"".join(slots)}</mask>')
+
+
+def panel_wordmark(anchor_x, mark):
     artwork_file = mark.get('wordmark_svg', 't3k-panel-wordmark.svg')
     viewbox, source_width, source_height, inner = wordmark_artwork(artwork_file)
     name = html.escape(mark['name'], quote=True)
     width = mark['wordmark_width_mm']
     height = width * source_height / source_width
+    left_x = anchor_x - (width / 2 if mark.get('align') == 'center' else width)
     top_y = mark['name_y_mm'] - height
-    return (f'<svg class="pedal-wordmark" aria-label="{name}" x="{right_x-width:.3f}" '
+    return (f'<svg class="pedal-wordmark" aria-label="{name}" x="{left_x:.3f}" '
             f'y="{top_y:.3f}" width="{width:.3f}" height="{height:.3f}" '
             f'viewBox="{viewbox}"><title>{name}</title>{inner}</svg>')
 
@@ -236,12 +247,20 @@ def panel_svg(model, layout, diag, x=0, y=0):
     panel_class = "panel-study pedal-art" if pedal else "panel-study"
     inv = {i["id"]: i for i in model["inventory"]}
     ps = [{**inv[p["id"]], **p} for p in layout["placements"]]
-    out = [f'<g id="{layout["id"]}" transform="translate({x},{y})" class="{panel_class}">',
-           f'<rect width="{width}" height="{height}" rx="0.65" fill="{panel_fill}" stroke="#82919c" stroke-width="0.25"/>',
-           '<g class="mounting-reference" fill="#d3dbe1" stroke="#7d8b96" stroke-width="0.18">']
-    for my in (3, height - 3):
-        out.append(f'<rect x="4.8" y="{my-1.5}" width="5.4" height="3" rx="1.5"/>')
-    out.append('</g>')
+    out = [f'<g id="{layout["id"]}" transform="translate({x},{y})" class="{panel_class}">']
+    rack_mount = layout.get('rack_mount')
+    mask = ''
+    if rack_mount:
+        mask_id = f'rack-front-{layout["id"]}'
+        out.append(rack_mount_mask(mask_id, width, height, rack_mount))
+        mask = f' mask="url(#{mask_id})"'
+    out.append(f'<rect width="{width}" height="{height}" rx="0.65" fill="{panel_fill}" '
+               f'stroke="#82919c" stroke-width="0.25"{mask}/>')
+    if not rack_mount:
+        out.append('<g class="mounting-reference" fill="#d3dbe1" stroke="#7d8b96" stroke-width="0.18">')
+        for my in (3, height - 3):
+            out.append(f'<rect x="4.8" y="{my-1.5}" width="5.4" height="3" rx="1.5"/>')
+        out.append('</g>')
     if mount := layout.get('prog_mount'):
         port = next(p for p in ps if p['id'] == 'usb')
         px, py = port['x_mm'], port['y_mm']
@@ -255,16 +274,18 @@ def panel_svg(model, layout, diag, x=0, y=0):
         out.append('</g>')
     mark = layout.get('panel_mark')
     if mark:
-        mx = width - mark['right_inset_mm']
+        centered = mark.get('align') == 'center'
+        mx = width / 2 if centered else width - mark['right_inset_mm']
+        anchor = 'middle' if centered else 'end'
         out.append('<g class="panel-mark">')
         if pedal:
             out.append(panel_wordmark(mx, mark))
         else:
             out.append(text(mx, mark['name_y_mm'], mark['name'], mark['name_size_mm'],
-                            'end', 'font-weight="700" letter-spacing="0.2"'))
+                            anchor, 'font-weight="700" letter-spacing="0.2"'))
         if 'variant' in mark:
             out.append(panel_text(layout, mx, mark['variant_y_mm'], mark['variant'], mark['variant_size_mm'],
-                                  'end', 'font-weight="650" letter-spacing="0.2"'))
+                                  anchor, 'font-weight="650" letter-spacing="0.2"'))
         out.append('</g>')
     else:
         out.append(text(width / 2, 7.7, model.get('panel_legend', 'T3K  /  STEREO'), 1.65,
@@ -283,9 +304,22 @@ def panel_svg(model, layout, diag, x=0, y=0):
             for p in ps:
                 if p['kind'] != kind or p.get('optional', False):
                     continue
-                points = ' '.join(f'{p["x_mm"] + dx:.4f},{p["y_mm"] + dy:.4f}'
-                                  for dx, dy in vertices)
-                out.append(f'<polygon data-component="{p["id"]}" points="{points}"/>')
+                x, y = p['x_mm'], p['y_mm']
+                jack_id = p['id']
+                if jack_id.startswith('audio_out_'):
+                    # Keep the outlined square's outer footprint and leave the nut area unprinted.
+                    edge = inradius + JACK_OUTLINE_WIDTH_MM / 2
+                    nut_radius = TRIAL_JACK_NUT_DIAMETER_MM / 2
+                    square = (f'M {x-edge:.4f} {y-edge:.4f} h {2*edge:.4f} '
+                              f'v {2*edge:.4f} h {-2*edge:.4f} Z')
+                    relief_arc = f'a {nut_radius:.4f} {nut_radius:.4f} 0 1 0'
+                    relief = (f'M {x-nut_radius:.4f} {y:.4f} {relief_arc} {2*nut_radius:.4f} 0 '
+                              f'{relief_arc} {-2*nut_radius:.4f} 0 Z')
+                    out.append(f'<path data-component="{jack_id}" d="{square} {relief}" '
+                               f'fill="{PANEL_INK}" fill-rule="evenodd" stroke="none"/>')
+                else:
+                    points = ' '.join(f'{x+dx:.4f},{y+dy:.4f}' for dx, dy in vertices)
+                    out.append(f'<polygon data-component="{jack_id}" points="{points}"/>')
             out.append('</g>')
         for p in ps:
             if p['kind'] != 'encoder' or p.get('optional', False):
@@ -427,31 +461,22 @@ def document(model, layout, diag):
     return '\n'.join(out)+'\n'
 
 
-def current_layouts_overview(stereo_model, mono_model, prog_fit=None):
+def current_layouts_overview(stereo_model, mono_model):
     """Use the canonical panel geometry at the same physical scale, without diagnostic columns."""
     pairs = [(mono_model, '6hp-mono', 7, '6 HP Mono'),
              (stereo_model, '8hp-compact', 46, '8 HP Stereo')]
-    title = ('Screw-in PROG fit trial on T3K and ST3K' if prog_fit else
-             'Current T3K and ST3K front-panel studies')
-    description = ('Lower vertical PROG, mounting screws and revised selector centers from the stack trial. '
-                   'Cable fit and production cutouts are open.' if prog_fit else
-                   'Same-scale current layouts with a provisional PRESET encoder; not fabrication artwork or verified fit.')
     out = ['<svg xmlns="http://www.w3.org/2000/svg" width="95mm" height="148mm" viewBox="0 0 95 148">',
-           f'<title>{title}</title>', f'<desc>{description}</desc>',
+           '<title>Current T3K and ST3K front-panel studies</title>',
+           '<desc>Same-scale current layouts with screw-mounted vertical PROG and two-digit PRESET displays. '
+           'Cable fit and production cutouts are open.</desc>',
            SVG_DEFS, SVG_STYLE, '<rect width="95" height="148" fill="#f6f8fa"/>']
     for model, layout_id, x, variant in pairs:
         layout = next(item for item in model['layouts'] if item['id'] == layout_id)
-        if prog_fit:
-            offsets = prog_fit['placements'][layout_id]
-            placements = [{**part, **offsets.get(part['id'], {})} for part in layout['placements']]
-            layout = {**layout, 'placements': placements, 'prog_mount': prog_fit['mount']}
         diag = diagnostic(model, layout)
         name = layout['panel_mark']['name']
         out.append(text(x + diag['panel_width_mm'] / 2, 7, f'{name} · {variant}', 2.5, extra='font-weight="700"'))
         out.append(panel_svg(model, layout, diag, x=x, y=13))
-    note = ('Screw-in PROG fit trial · Cable depth and unplugging pending.' if prog_fit else
-            'Encoder rear 13 x 14 mm assumed; parts, depth and fit unverified.')
-    out.append(text(47.5, 146, note, 1.6))
+    out.append(text(47.5, 146, 'Screw-mounted PROG · Cable depth and unplugging pending.', 1.6))
     out.append('</svg>')
     return '\n'.join(out) + '\n'
 
@@ -478,8 +503,6 @@ def main():
     if args.model.resolve() == (HERE/'layout.json').resolve():
         mono_model = load_model(HERE/'mono-layout.json')
         (args.output_dir/'current-layouts.svg').write_text(current_layouts_overview(model, mono_model))
-        prog_fit = json.loads((HERE/'prog-fit.json').read_text())
-        (args.output_dir/'prog-fit-layouts.svg').write_text(current_layouts_overview(model, mono_model, prog_fit))
     for d in output['layouts']:
         print(f'{d["id"]}: {d["panel_width_mm"]:.2f} mm, {d["required_signal_jacks"]} jacks; front+hardware overlaps={d["layers"]["mounting"]["required_overlap_count"]}, rear overlaps={d["layers"]["rear"]["required_overlap_count"]}')
 

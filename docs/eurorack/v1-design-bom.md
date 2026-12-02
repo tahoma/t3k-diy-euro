@@ -144,8 +144,8 @@ quote before budgeting a complete standalone fixture.
 | Configuration                    |       1 |       5 |      25 |     100 |     300 |     500 |  1,000 |
 | -------------------------------- | ------: | ------: | ------: | ------: | ------: | ------: | -----: |
 | Mated Dev fixture + processor    | $188.41 | $144.66 | $126.00 | $113.79 | $104.95 | $101.86 | $98.88 |
-| T3K Mono hardware set            | $155.16 | $121.73 | $105.14 |  $93.48 |  $86.36 |  $84.27 | $81.23 |
-| ST3K Stereo hardware set         | $185.23 | $139.88 | $121.88 | $109.97 | $101.26 |  $98.38 | $95.44 |
+| euT3K Mono hardware set          | $155.16 | $121.73 | $105.14 |  $93.48 |  $86.36 |  $84.27 | $81.23 |
+| euT3Ks Stereo hardware set       | $185.23 | $139.88 | $121.88 | $109.97 | $101.26 |  $98.38 | $95.44 |
 
 The mated reference uses the Seed3 onboard USB-C and off-board current-limited supplies already
 available at the bench. Its budget includes stereo control inventory, bench
@@ -170,9 +170,9 @@ its own processor order.
 | -------------------------------- | ------: | ------: | --------: | ---------: | ---------: | ---------: | ---------: |
 | Mated Dev fixture + processor    | $188.41 | $723.28 | $3,149.99 | $11,378.56 | $31,484.19 | $50,930.20 | $98,880.26 |
 | ↳ Bare PCB orders included       |  $32.00 |  $32.00 |    $75.00 |    $175.00 |    $415.00 |    $655.00 |  $1,255.00 |
-| T3K Mono hardware set            | $155.16 | $608.65 | $2,628.40 |  $9,348.28 | $25,908.41 | $42,136.50 | $81,231.03 |
+| euT3K Mono hardware set          | $155.16 | $608.65 | $2,628.40 |  $9,348.28 | $25,908.41 | $42,136.50 | $81,231.03 |
 | ↳ Bare PCB orders included       |  $30.00 |  $30.00 |    $70.00 |    $150.00 |    $340.00 |    $530.00 |  $1,005.00 |
-| ST3K Stereo hardware set         | $185.23 | $699.38 | $3,046.99 | $10,996.56 | $30,378.19 | $49,190.20 | $95,437.76 |
+| euT3Ks Stereo hardware set       | $185.23 | $699.38 | $3,046.99 | $10,996.56 | $30,378.19 | $49,190.20 | $95,437.76 |
 | ↳ Bare PCB orders included       |  $34.00 |  $34.00 |    $78.00 |    $170.00 |    $395.00 |    $620.00 |  $1,182.50 |
 
 ## Assembly subtotals including PCB fabrication
@@ -190,10 +190,10 @@ independently for display. Complete hardware totals use the unrounded subtotals.
 | **Mated Dev I/O, full bench inventory** | $132.82 | $99.77 | $83.86 | $74.40 | $67.56 | $65.50 | $64.54 |
 | ↳ Parts                                 | $112.82 | $95.77 | $82.06 | $73.30 | $66.67 | $64.66 | $63.74 |
 | ↳ Bare PCB share                        |  $20.00 |  $4.00 |  $1.80 |  $1.10 |  $0.88 |  $0.84 |  $0.81 |
-| **T3K Mono I/O and art**                |  $99.57 | $76.84 | $63.00 | $54.09 | $48.97 | $47.91 | $46.89 |
+| **euT3K Mono I/O and art**              |  $99.57 | $76.84 | $63.00 | $54.09 | $48.97 | $47.91 | $46.89 |
 | ↳ Parts                                 |  $81.57 | $73.24 | $61.40 | $53.24 | $48.34 | $47.32 | $46.34 |
 | ↳ Bare PCB share                        |  $18.00 |  $3.60 |  $1.60 |  $0.85 |  $0.63 |  $0.59 |  $0.56 |
-| **ST3K Stereo I/O and art**             | $129.64 | $94.99 | $79.74 | $70.58 | $63.87 | $62.02 | $61.10 |
+| **euT3Ks Stereo I/O and art**           | $129.64 | $94.99 | $79.74 | $70.58 | $63.87 | $62.02 | $61.10 |
 | ↳ Parts                                 | $107.64 | $90.59 | $77.82 | $69.53 | $63.05 | $61.25 | $60.37 |
 | ↳ Bare PCB share                        |  $22.00 |  $4.40 |  $1.92 |  $1.05 |  $0.82 |  $0.77 |  $0.74 |
 

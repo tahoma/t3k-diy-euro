@@ -22,16 +22,74 @@ manual does not give numeric line/gap limits. If the compact design needs a smal
 feature, get the chosen printer's limit and inspect a printed sample of that feature.
 [Front Panel Express manual](https://www.frontpanelexpress.com/downloads/manuals/FPE/Print-Files.pdf)
 
-The Mono [T3K](../../hardware/panel/concept/artwork/t3k-panel-wordmark.svg) mark is 16.5 mm wide.
-The Stereo [ST3K](../../hardware/panel/concept/artwork/st3k-panel-wordmark.svg) mark is 20.45 mm
-wide and keeps a connected ink path through the S/T join under a 0.25 mm diameter probe.
-The three enclosed cutouts in each mark pass a 0.30 mm clearance check. The narrowest
-ink web around these cutouts is 0.342 mm, the 3/K gap is 0.329 mm at its flat tip,
-and the K tip flats measure 0.249 and 0.264 mm. Both marks sit 1.10 mm from the top
-and 1.50 mm from the right. Check the artwork at 1:1 in #20. Inspect the sharp S/T
-corner on the production-intent printed proof in
+The wide [euT3K](../../hardware/panel/concept/artwork/eut3k-panel-wordmark.svg)
+and [euT3Ks](../../hardware/panel/concept/artwork/eut3ks-panel-wordmark.svg)
+marks sit 1.20 mm below the panel edge and are centered horizontally.
+Stereo adds a cursive `s` at the lower K arm of the same 15.00 × 3.98 mm
+Mono mark, bringing its overall width to 17.01 mm.
+Both use the [same cursive outline](../../hardware/panel/concept/artwork/eu-prefix.svg)
+at the same size.
+
+Both paths stay connected under a 0.25 mm ink probe and all four enclosed
+cutouts admit a 0.30 mm gap probe. The opening above the u/T join is at
+least 0.375 mm. The tapered `s` tip clears its two neighboring strokes by
+at least 0.320 mm. The marks clear the display window by at least 2.71 mm.
+
+### Rack screw head clearance
+
+Keep the 5.4 × 3.2 mm rack slots centered on the fixed-strip grid. The
+worst nominal top wordmark clearance over the full travel of a Ø7.0 mm
+head on a Ø3.0 mm shank is 0.755 mm on Mono and about 4.67 mm on
+Stereo. Use a 0.65 mm allowance toward the ink for this prototype fit
+check. The following figures add in the least favorable direction.
+
+| Source of extra reach         | Allowance | Basis                                                                                                                                                                                                                                                                                           |
+| ----------------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Slot machining and position   | 0.21 mm   | 0.10 mm per end for ±0.20 mm total slot size, plus 0.11 mm radial registration from ±0.075 mm per axis. Confirm that the slot size and position figures apply together with the chosen fabricator. [JLCPCB capabilities](https://jlcpcb.com/capabilities/pcb-capabilities#holes)                |
+| Print registration and spread | 0.15 mm   | Prototype allocation for the combined ink-edge deviation. Confirm on the chosen FR-4 or aluminum print process.                                                                                                                                                                                 |
+| M3 shank undersize            | 0.063 mm  | Radius difference from Ø3.0 mm to a Ø2.874 mm minimum 6g major diameter. Check the shank where it passes through the panel. [Bossard M3 thread limits](https://www.bossard.com/-/media/bossard-group/website/documents/technical-resources/en/f-079-en.pdf#page=2)                              |
+| Head eccentricity             | 0.22 mm   | Allow radial offset up to 0.22 mm, using the product grade A head-position tolerance for a 7 mm head as a design bound. Check the actual screw. [REYHER tolerance tables](https://www.reyher.cn/fileadmin/user_upload/Downloadbereich/Unternehmen/REYHER_EN_Technical_Information.pdf#page=216) |
+| Total, rounded up             | 0.65 mm   | About 0.10 mm remains at the tightest upper slot in the model.                                                                                                                                                                                                                                  |
+
+Check the printed prototype and chosen screws in #20. Confirm the fit
+at both ends of the top slots and rotate the largest head through a full
+turn at the inward limit. Check the installed screw head, washer or other
+hardware by its largest actual envelope.
+[EIS screw-head envelope](https://lzxindustries.net/eis/spec/part-core.html#mounting-screws)
+
+Use the current lower jack and slot centers. Partial coverage of the
+outer audio legends by some heads or washers is an accepted artwork
+trade-off. At full travel a nominal Ø7.0 mm head covers up to 0.18 mm of
+`IN`/`OUT` on Mono and `IN.L`/`OUT.R` on Stereo.
+The output squares are filled inside their existing 8.24 mm outside
+edges, with a circular relief at the modeled Ø7.8 mm nut. The narrowest
+bridge of ink is 0.22 mm. The filled squares clear the nominal lower
+head envelope by at least 2.18 mm and the envelope with the 0.65 mm
+allowance by at least 1.53 mm. The input outlines and output fills
+distinguish the jacks even if a screw covers part of a label. In the
+[#107](https://github.com/tahoma/t3k-diy-euro/issues/107) fit check, seat
+the installed rack hardware, including the intended thumbscrews, and
+record any legend coverage and whether the jack markings remain visible.
+
+### Vertical placement screen
+
+The outer bottom audio legends need about 0.83 mm of rise to clear a
+Ø7 mm head under the prototype allowance, or 0.93 mm to leave another
+0.10 mm of clearance. A uniform upward shift hits two constraints.
+The PRESET opening starts at (y=7.90) mm on both panels, with 1.30 mm
+to the nominal head sweep and only 0.65 mm after the allowance. The
+modeled PROG mold can move up only 0.25 mm before it reaches the current
+PCB notch. [Current panel and notch placement](front-panel-sketch.md#single-sided-assembly-study)
+
+A stepped lower-row move would buy about 0.07 mm of legend clearance
+after the allowance and reduce the modeled J2-to-EQ through-hole gap to
+0.25 mm. Keep the current positions to preserve that connector margin
+and avoid moving the PCB footprints to recapture the label clearance.
+
+The solid donor's 3/K gap is 0.329 mm at the flat tip. Its K tip flats
+measure 0.249 and 0.264 mm. Check the artwork at 1:1 in #20 and inspect
+the cursive joins and K tip flats on the production-intent printed proof in
 [#107](https://github.com/tahoma/t3k-diy-euro/issues/107).
-[Original, outlined study, and solid wordmarks](../../hardware/panel/concept/artwork/t3k-wordmark-comparison.png)
 
 ## Current artwork check
 

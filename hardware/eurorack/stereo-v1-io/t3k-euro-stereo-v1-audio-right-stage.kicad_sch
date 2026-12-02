@@ -4,7 +4,7 @@
 	(generator_version "10.0")
 	(uuid "e149f1e9-48f5-5308-acd1-20a57a93bee8")
 	(paper "USLetter")
-	(title_block (title "ST3K Stereo v1 I/O - Right audio stage") (comment 1 "#17 shared rack-to-codec audio draft"))
+	(title_block (title "euT3Ks Stereo v1 I/O - Right audio stage") (comment 1 "#17 shared rack-to-codec audio draft"))
 	(lib_symbols
 		(symbol "Amplifier_Operational:LM2904"
 		(pin_names
@@ -1139,7 +1139,7 @@
 	(wire (pts (xy 215.90 158.75) (xy 264.16 158.75)) (stroke (width 0) (type default)) (uuid "c3402cbb-4937-56bf-af8b-c756f3123289"))
 	(wire (pts (xy 264.16 158.75) (xy 264.16 121.92)) (stroke (width 0) (type default)) (uuid "406e885c-7550-5ff9-9de0-3f6fb250810d"))
 	(text "Draft uses an independent right input. The switched LEFT/MONO-to-right path remains #17 design work." (at 20.32 174.00 0) (effects (font (size 1.13 1.13)) (justify left top)) (uuid "671a494e-220a-54c4-b9f9-4431f45e1504"))
-	(text "ST3K Stereo v1 I/O  /  right audio stage" (at 20.32 20.32 0) (effects (font (size 2.29 2.29) (bold yes)) (justify left top)) (uuid "15d2947a-e2bb-5e5f-8f5d-319492f85eb5"))
+	(text "euT3Ks Stereo v1 I/O  /  right audio stage" (at 20.32 20.32 0) (effects (font (size 2.29 2.29) (bold yes)) (justify left top)) (uuid "15d2947a-e2bb-5e5f-8f5d-319492f85eb5"))
 	(text "Draft #17  •  Rack protection, codec attenuation and fixed output gain." (at 20.32 26.67 0) (effects (font (size 1.27 1.27) ) (justify left top)) (uuid "52699078-daff-5f38-a94c-be8359243b82"))
 	(hierarchical_label "RACK_AUDIO_IN_R" (shape input) (at 52.07 93.98 180) (effects (font (size 1.13 1.13)) (justify right)) (uuid "21df8b6a-acee-5c53-a2b0-9306c434e550"))
 	(hierarchical_label "RACK_AUDIO_OUT_R" (shape output) (at 195.58 144.78 0) (effects (font (size 1.13 1.13)) (justify left)) (uuid "589d1373-761b-5cb6-a1d0-3a21d4edfc0e"))

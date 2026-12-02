@@ -1694,7 +1694,7 @@
 	(hierarchical_label "AGND" (shape passive) (at 149.86 151.13 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "06872947-1c17-42f2-9c29-1ffb66c912da"))
 	(wire (pts (xy 149.86 151.13) (xy 182.88 151.13)) (stroke (width 0) (type default)) (uuid "feb99ab1-1f5e-4451-bef0-ed5d5825afd2"))
 	(label "AGND" (at 182.88 151.13 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "2c68d3ce-aaaf-499b-8348-8acaf7109ff9"))
-	(text "0x0 Dev v1  •  0x1 T3K Mono  •  0x2 ST3K Stereo  •  0x3–0xF reserved tests" (at 20.32 164.47 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "852aa9c8-ae9f-4821-bf66-65b4331c99cc"))
+	(text "0x0 Dev v1  •  0x1 euT3K Mono  •  0x2 euT3Ks Stereo  •  0x3–0xF reserved tests" (at 20.32 164.47 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "852aa9c8-ae9f-4821-bf66-65b4331c99cc"))
 	(text "With no shunt, the Seed3 carrier pull-up yields invalid-high after settling." (at 20.32 168.28 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "2ab36c9a-e50c-4cec-839b-88b21689fd96"))
 	(text "Only the Seed3 carrier supplies the reference pull-up. Power cycle after changing codes." (at 20.32 172.09 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "5af454b6-4a15-452d-8607-800efa89ec6f"))
 	(embedded_fonts no)

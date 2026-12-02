@@ -1,32 +1,57 @@
-# Compact panel concepts
+# Eurorack front-panel concepts
 
 Editable millimetre-scale studies for [#20](https://github.com/tahoma/t3k-diy-euro/issues/20),
-following the initial [#44](https://github.com/tahoma/t3k-diy-euro/issues/44) sketch. Current variants
-are **T3K (6 HP Mono)** and **ST3K (8 HP Stereo)**, each with six parameter pots and one SEL encoder.
-These are packing illustrations, not drill templates, selected parts or a manufactured fit claim.
+following the initial [#44](https://github.com/tahoma/t3k-diy-euro/issues/44) sketch. The current
+wide designs are **euT3K (8 HP Mono)** and **euT3Ks (10 HP Stereo)**, each with six parameter
+pots and one SEL encoder. The sketches illustrate provisional fit.
 
-## Current layouts
+The [single-sided assembly study](../../../docs/eurorack/front-panel-sketch.md#single-sided-assembly-study)
+shows the centered control positions in the 8 HP Mono and 10 HP Stereo
+placement trial. Use its [center coordinates](wide-placement/layout-centers.json)
+and [rear projections](wide-placement/wider-rear-projections.svg) for the
+wider inter-board placement work.
 
-![Current mono and stereo layouts at the same physical scale](current-layouts.png)
+![euT3K and euT3Ks front panels](wide-placement/wider-fronts.png)
 
-[Same-scale overview SVG](current-layouts.svg) uses the same `panel_svg()` geometry as the individual
-studies; it does not maintain another set of component coordinates. Its front artwork omits the
-long diagnostic columns, while the full [mono](mono/6hp-mono.svg) and [stereo](8hp-compact.svg)
-files retain the assumptions and calculated warnings.
+To regenerate the wider views from the source coordinates and mating projections:
 
-| Variant     | Parameter controls                                                    | Preset section                                                               | Panel envelope                  |
-| ---         | ---                                                                   | ---                                                                          | ---                             |
-| 6 HP mono   | Contiguous three-row block: GAIN/THRSH/VOL left, LOW/MID/HIGH right.  | PRESET and PROG above centered SEL. SEL.CV stays centered in the bottom row. | 30.18 x 128.5 mm, illustrative. |
-| 8 HP stereo | GAIN/THRSH/VOL row, then LOW/MID/HIGH.                                | PRESET and PROG above the centered SEL.CV / SEL pair.                        | 40.34 x 128.5 mm, illustrative. |
+```sh
+wide=hardware/panel/concept/wide-placement
+python3 "$wide/generate.py"
+for drawing in wider-fronts wider-rear-projections; do
+  rsvg-convert --zoom 2.5 "$wide/$drawing.svg" -o "$wide/$drawing.png"
+done
+```
 
-On both panels, PROG labels the vertical USB-C port beside the two-digit PRESET display.
-The 16 × 8.5 mm display window is centered at (10.5, 12.15) mm.
-The vertical USB-C openings sit at (25.34, 12.25) mm on Mono and (35.50, 12.25) mm on Stereo,
-4.84 mm from the right edge on each panel. Mono SEL is centered at (15.09, 26.90) mm, and
-SEL.CV stays in the bottom row at (15.09, 115.60) mm. Stereo centers the SEL.CV / SEL
-pair at y=26.90 mm, with shafts at x=12.90 and 26.89 mm respectively. Coordinates refer to the
-panel's top-left corner. The [working sketch](../../../docs/eurorack/front-panel-sketch.md)
-records the fit work for the processing-board stack.
+## Compact fit references
+
+![Current mono and stereo sketches with screw-mounted PROG](current-layouts.png)
+
+The [editable overview](current-layouts.svg) and the individual
+[Mono](mono/6hp-mono.svg) and [Stereo](8hp-compact.svg) drawings use the same
+geometry. The individual drawings include the assumptions and calculated warnings.
+
+| Variant     | Parameter controls                                          | Preset section                                          | Panel envelope                  |
+| ----------- | ----------------------------------------------------------- | ------------------------------------------------------- | ------------------------------- |
+| 6 HP Mono   | Three rows with GAIN/THRSH/VOL left and LOW/MID/HIGH right. | Upper display, PROG and SEL. SEL.CV in the bottom row.  | 30.18 × 128.5 mm, illustrative. |
+| 8 HP Stereo | GAIN/THRSH/VOL row followed by a LOW/MID/HIGH row.          | Upper display and PROG beside the SEL.CV / SEL pair.    | 40.34 × 128.5 mm, illustrative. |
+
+Coordinates are in millimetres from the panel's top-left corner.
+
+| Element          | 6 HP Mono       | 8 HP Stereo    |
+| ---------------- | --------------- | -------------- |
+| Vertical PROG    | (25.55, 20.25)  | (35.50, 20.25) |
+| PRESET display   | (10.50, 12.15)  | (10.50, 12.15) |
+| SEL encoder      | (12.55, 27.40)  | (22.50, 27.40) |
+| SEL.CV jack      | (15.09, 115.60) | (9.70, 26.90)  |
+
+The two-digit PRESET window is 16 × 8.5 mm. The vertical PROG opening is
+4.00 × 9.55 mm. The two screw heads have 17 mm center pitch and an
+illustrative diameter of 5.6 mm. The PROG label sits below the lower head
+at y=34.20 mm. Measure the selected cable before establishing the
+production cutout and fastener dimensions. The assembled 39.8 mm depth
+and unplugging clearance remain open. [PROG fit and withdrawal](../../../docs/eurorack/usb-c-adapter.md) ·
+[Front-panel guide](../../../docs/eurorack/front-panel-sketch.md)
 
 Mono parameter rows are y=40.76 / 55.58 / 70.40 mm (14.82 mm pitch). Stereo rows are
 y=43.0 / 62.6 mm (19.6 mm pitch). The lower rows carry bypass, GAIN.CV / THRSH.CV / VOL.CV,
@@ -40,7 +65,7 @@ and FX under the lens at (24.68, 82.85) mm. Stereo places BYP.L and BYP.R under 
 Its FX lenses are centered over the pairs at y=73.75 mm, with labels below each lens. Check
 access with patch cables under #20.
 
-The solid T3K and ST3K marks sit at the upper right of their panels. PRESET labels the display.
+The wordmarks sit at the upper right of the panels. PRESET labels the display.
 The display's rear envelope clears the illustrative upper rail band by 1.15 mm.
 Verify the mounting tolerance in #20. Legacy component IDs
 such as `pot_drive` preserve the inherited ADC and net names.
@@ -49,39 +74,24 @@ Mono has **21 required assemblies**: six pots, one encoder, ten signal jacks, on
 one FX LED, one display and front USB. Stereo has **26**: six pots, one encoder, thirteen signal
 jacks, two bypass toggles, two FX LEDs, one display and front USB.
 
-## Lower PROG fit trial
-
-![Full-height Mono and Stereo panels with the lower screw-mounted PROG trial](prog-fit-layouts.png)
-
-[Editable trial SVG](prog-fit-layouts.svg) · [Trial geometry](prog-fit.json)
-
-The trial overlays the baseline panel JSON. PROG moves from y=12.25 mm to
-y=20.25 mm, at x=25.55 mm on Mono and x=35.50 mm on Stereo. The SEL shafts
-move to (12.55, 27.40) mm and (22.50, 27.40) mm respectively. Stereo SEL.CV
-moves to (9.70, 26.90) mm. Mono SEL.CV stays in the bottom row. Both
-16 × 8.5 mm display windows stay at (10.50, 12.15) mm.
-
-The candidate mount uses a 17 mm vertical screw pitch and shows illustrative
-5.6 mm-diameter screw heads. The PROG label moves below the lower head to a
-y=34.20 mm baseline. The trial opening is 4.00 × 9.55 mm and the baseline
-artwork shows 4.00 × 9.00 mm. Sample measurements will establish production
-cutout and fastener dimensions. The rear fit and 39.8 mm depth remain open. The
-[working sketch](../../../docs/eurorack/front-panel-sketch.md#lower-prog-fit-trial)
-gives the baseline comparison and links the rear fit and withdrawal sections.
-
 ## Pedal artwork
 
 [FR-4 and aluminum printing requirements](../../../docs/eurorack/panel-print-requirements.md)
 define the common target for cap height, ink width and spacing.
 
 Active layouts set `artwork_style: "pedal"`: black panel, light regular Arial Narrow label outlines
-and solid wordmarks derived from the original pedal artwork. The model sets
-`wordmark_width_mm` to 16.5 mm for T3K and 20.45 mm for ST3K.
+and solid wordmarks derived from the original pedal artwork. The wide layouts
+use the same joined cursive `eu` outline and center the 15.00 mm euT3K and
+17.01 mm euT3Ks wordmarks between the upper rack slots. Both faces use
+four 5.4 × 3.2 mm slots centered on the fixed threaded-strip grid. The wide layout source sets their positions
+and the wordmarks' physical sizes.
+Outlined squares mark audio inputs. Filled squares mark audio outputs and
+leave the modeled jack nut area unprinted.
 [Artwork sources and regeneration](artwork/README.md) record
 the upstream PDF/AI and font evidence. Generated SVGs embed paths, with literal labels retained in
 `aria-label`/`title`, avoiding runtime font substitution. Normal panel regeneration still uses only
 the Python standard library; changing the outlined legend assets uses the separate artwork helper.
-Historical layouts retain their earlier metal/text style. Physical hardware colors remain illustrations.
+Physical hardware colors remain illustrations.
 
 Stereo parameter pots use a 19.6 mm row pitch. The current FX LED row has at least
 3.975 mm of rear clearance to the EQ pots and 1.60 mm to the bypass gate jack bodies.
@@ -101,17 +111,18 @@ Other controls keep their inherited envelopes: 8.5 mm pot knobs, 12 mm washers a
 6 mm above / 4.5 mm below the axis. Nothing is shrunk to manufacture a passing result.
 
 | Current study                  | Front overlaps / outside | Mounting overlaps / outside | Rear overlaps / outside | Hand/plug overlaps / outside | USB cable-to-body conflicts / outside |
-| ---                            | ---                      | ---                         | ---                     | ---                          | ---                                   |
-| [6 HP mono](mono/6hp-mono.png) | 0 / 0                    | 0 / 0                       | 1 / 1                   | 20 / 13                      | 2 / 0                                 |
-| [8 HP stereo](8hp-compact.png) | 0 / 0                    | 0 / 0                       | 0 / 1                   | 19 / 8                       | 2 / 0                                 |
+| ------------------------------ | ------------------------ | --------------------------- | ----------------------- | ---------------------------- | ------------------------------------- |
+| [6 HP Mono](mono/6hp-mono.png) | 0 / 0                    | 0 / 0                       | 2 / 1                   | 20 / 13                      | 2 / 0                                 |
+| [8 HP Stereo](8hp-compact.png) | 0 / 0                    | 0 / 0                       | 1 / 1                   | 20 / 8                       | 3 / 0                                 |
 
-These results concern conservative **2D projected envelopes**. They do not establish pad routing,
-assembly tolerance, engraving clearance, actual cable bends, finger access, push support or Z-stack.
-The baseline diagnostics use the older 16 mm USB body and display carrier
-projections. The rotated USB proxy extends 3.16 mm beyond each right edge
-and overlaps the Mono display proxy by 3.16 × 10.00 mm. The cable projection
-crosses the display and encoder on both variants. Check the stock extender
-and I/O-mounted display in the assembled lower PROG trial under #20 and #21.
+These conservative **2D projected envelopes** flag possible fit conflicts. The
+16 mm-wide rear USB proxy spills past the right edge and intersects the
+encoder projection on both panels. On Mono it also intersects the
+display projection. The separate cable proxy crosses the display and
+encoder on both panels and reaches SEL.CV on Stereo. Verify the selected
+extender, tool access and cable withdrawal against the 3D board stack
+in [#20](https://github.com/tahoma/t3k-diy-euro/issues/20) and
+[#21](https://github.com/tahoma/t3k-diy-euro/issues/21).
 
 The Mono parameter rows use 14.82 mm pitch, with each horizontal legend centered below
 its shaft. The GAIN.CV / THRSH.CV / VOL.CV row uses narrower glyphs and small centering offsets
@@ -143,18 +154,6 @@ The accepted future internal MIDI connection adds no panel jack. No SD or MIDI p
 the current inventory. FX is lit while processing and off for dry/bypass; the green lens artwork
 does not simulate runtime state. VOL adjusts the processed output level. Dry routing uses its own fixed gain.
 
-## Historical pressure studies
-
-The older 4 HP and 6 HP stereo, and 4 HP mono studies retain the earlier PRESET pot and old packing
-positions. They show their earlier labels and omit REC and SD controls.
-Git history preserves the former optional-control overlays and earlier counts.
-
-| Pressure study                  | Front faces | Faces + mounting | Rear bodies | Interpretation                                                             |
-| ---                             |        ---: |             ---: |        ---: | ---                                                                        |
-| [4 HP stereo](4hp-overflow.svg) | 10 overlaps |      13 overlaps | 23 overlaps | Deliberate overflow; hardware also crosses panel boundaries.               |
-| [6 HP stereo](6hp-packing.svg)  |           0 |                0 |  8 overlaps | Dense attempt with LED and jack conflicts, not an accepted stereo width.   |
-| [4 HP mono](mono/4hp-mono.svg)  |           0 |       6 overlaps | 21 overlaps | Rear control/jack and rail conflicts; USB body crosses the panel boundary. |
-
 ## Edit and regenerate
 
 Edit [layout.json](layout.json) and [mono-layout.json](mono-layout.json), then regenerate both models:
@@ -167,32 +166,28 @@ python3 hardware/panel/concept/generate.py \
 sh hardware/panel/concept/render.sh
 ```
 
-The default generator writes `current-layouts.svg` and `prog-fit-layouts.svg`
-from both panel JSON files. Edit `prog-fit.json` for changes to the lower PROG
-trial alone. Run both generator commands after either baseline model changes.
-`render.sh` uses `rsvg-convert` at zoom 3 for all five full previews, the
-current overview and the separate `prog-fit-layouts.png` trial.
+The default generator writes `current-layouts.svg` from both panel JSON files.
+Run both generator commands after either model changes. `render.sh` uses
+`rsvg-convert` at zoom 3 for both individual layouts and the overview.
 
 SVG coordinates and widths are actual millimetres within the annotated sheets. Print at 100%
 without page fitting for a scale review. The study convention is `HP * 5.08 - 0.30 mm`, giving
-20.02 / 30.18 / 40.34 mm at 128.5 mm high. The 0.30 mm deduction, mounting slots and 6 mm rail bands
+30.18 / 40.34 mm at 128.5 mm high. The 0.30 mm deduction, mounting slots and 6 mm rail bands
 remain illustrative; manufactured dimensions and tolerances are not selected.
 
 ## Source and diagnostic format
 
 `schema_version: 1` uses `units: "mm"`. `panel` owns sheet dimensions, `envelopes` owns per-kind
 front/mounting/rear/access/cable projections, `inventory` owns stable IDs and aliases, and `layouts`
-owns positions, text and notes. Placement coordinates are centers. `rotation_deg` rotates the
-footprint and its offsets by quarter turns; label coordinates affect artwork only.
+owns positions, text, notes and the `prog_mount` screw geometry. Placement coordinates are centers.
+`rotation_deg` rotates the footprint and its offsets by quarter turns. Label coordinates affect artwork only.
 
 The active layouts use a `panel_mark` with the product name, wordmark SVG filename, width,
-right inset and bottom position in millimetres. Historical layouts use a centered
-`panel_legend`. Review the artwork at 1:1 to check label and fastener clearance separately
+right inset and bottom position in millimetres. Review the artwork at 1:1 to check label and fastener clearance separately
 from the body-overlap diagnostics.
 
-Per-placement fields override inventory fields. The current `pot_preset` placements override its
-historical `kind: "pot"` with `kind: "encoder"`; the pressure studies retain their historical pot.
-Layout-specific `document_notes` describe the current variants' different inventory and assumptions.
+Per-placement fields override inventory fields. The stable `pot_preset` ID refers to the SEL encoder.
+Layout-specific `document_notes` describe each variant's inventory and assumptions.
 
 The mono model inherits shared envelopes with `base_model`, `inventory_exclude`, `inventory_overrides`
 and `additional_assumptions`; its own layouts supply mono placements. The generator records source

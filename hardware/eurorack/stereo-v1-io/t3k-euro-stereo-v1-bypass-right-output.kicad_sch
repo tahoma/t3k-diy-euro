@@ -4,7 +4,7 @@
 	(generator_version "10.0")
 	(uuid "274964c8-9f92-5db9-95b3-97c651af469e")
 	(paper "USLetter")
-	(title_block (title "ST3K Stereo v1 I/O - Right bypass output"))
+	(title_block (title "euT3Ks Stereo v1 I/O - Right bypass output"))
 	(lib_symbols
 		(symbol "Device:R"
 			(pin_numbers
