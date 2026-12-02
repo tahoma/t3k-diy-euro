@@ -1,0 +1,188 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "746d862c-b428-51c8-af55-471f9eccd901")
+	(paper "USLetter")
+	(title_block (title "Dev v1 - Conditioned Select Bus input") (rev "Draft"))
+	(lib_symbols
+		(symbol "Connector_Generic:Conn_01x02"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x02"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_01x02_1_1"
+				(rectangle
+					(start -1.27 1.27)
+					(end 1.27 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(text "Dev v1 • Conditioned Select Bus input" (at 22.86 22.86 0) (effects (font (size 2.29 2.29) (bold yes)) (justify left top)) (uuid "5d2f4484-cf05-5e54-a214-bca087c9a6da"))
+	(text "J1751 accepts a qualified, ground-referenced, open-drain receiver." (at 22.86 36.83 0) (effects (font (size 1.2 1.2)) (justify left top)) (uuid "44f99d2c-436b-584c-ac87-4325e746a00e"))
+	(text "Use DGND and the conditioned sink. External INT.CV stays on the test fixture." (at 22.86 41.91 0) (effects (font (size 1.2 1.2)) (justify left top)) (uuid "63d9417a-94e8-55f5-a5ba-bed187621699"))
+	(symbol (lib_id "Connector_Generic:Conn_01x02") (at 102.87 68.58 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp yes) (uuid "4132eac1-4c07-53f1-b71d-0e9fa7aaee95")
+		(property "Reference" "J1751" (at 102.87 61 0) (effects (font (size 1.12 1.12))))
+		(property "Value" "Conditioned Select Bus OD" (at 102.87 63.5 0) (effects (font (size 1.12 1.12))))
+		(property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical" (at 102.87 68.58 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Datasheet" "" (at 102.87 68.58 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Description" "Pin 1 DGND. Pin 2 externally conditioned open-drain sink only. No raw Volt/Oct or driven logic." (at 102.87 68.58 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(pin "1" (uuid "617765c3-374c-591c-93a1-3281da7fd8a6"))
+		(pin "2" (uuid "56df8a92-f0f6-5434-9143-b4b23c2159eb"))
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/06399d30-3d9c-5031-b739-1eaa121776d2/746d862c-b428-51c8-af55-471f9eccd901" (reference "J1751") (unit 1))))
+	)
+	(wire (pts (xy 68.58 68.58) (xy 97.79 68.58)) (stroke (width 0) (type default)) (uuid "6c8a0c14-beff-566d-9683-d0310d329297"))
+	(hierarchical_label "DGND" (shape passive) (at 68.58 68.58 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "02745f9b-80ae-5c87-8cda-1d9d28c39f97"))
+	(wire (pts (xy 68.58 71.12) (xy 97.79 71.12)) (stroke (width 0) (type default)) (uuid "5db4ccda-4a15-5874-9973-43a591d6bdc0"))
+	(hierarchical_label "SELECT_BUS_OD" (shape output) (at 68.58 71.12 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "4750b88e-1313-51b5-a19f-27d18c79be09"))
+	(text "Use JP1701 and JP1710 on the parent sheet to select and enable this path.\nThis keyed port supplies no power. Connect and remove the fixture with all power off." (at 22.86 88.9 0) (effects (font (size 1.2 1.2)) (justify left top)) (uuid "97c362d3-6dcc-5160-ac07-de4ad24e7727"))
+	(embedded_fonts no)
+)

@@ -1,0 +1,311 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "5beff10a-4a9a-523a-bfc3-38ad628f6e51")
+	(paper "USLetter")
+	(title_block (title "Dev v1 — SEL.CV jack and raw probe posts") (rev "Draft") (comment 1 "#108 hand-solderable standalone fixture. #109 qualifies the return before connection."))
+	(lib_symbols
+		(symbol "T3K_Selector_CV:Qingpu_TS_normalled"
+			(pin_names
+				(offset 0.62)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.08 1.08)
+					)
+				)
+			)
+			(property "Value" "Qingpu_TS_normalled"
+				(at 0 7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.08 1.08)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Qingpu_TS_normalled_0_1"
+				(rectangle
+					(start -8.89 5.08)
+					(end 8.89 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "Qingpu_TS_normalled_1_1"
+				(pin passive line
+					(at 11.43 -2.54 180)
+					(length 2.54)
+					(name "Sleeve"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "S"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 11.43 2.54 180)
+					(length 2.54)
+					(name "Tip"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "T"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 11.43 0 180)
+					(length 2.54)
+					(name "Normal"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "TN"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Connector:TestPoint"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.762)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "TP"
+				(at 0 6.858 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TestPoint"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "test point"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "test point tp"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Pin* Test*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TestPoint_0_1"
+				(circle
+					(center 0 3.302)
+					(radius 0.762)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TestPoint_1_1"
+				(pin passive line
+					(at 0 0 90)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(text "SEL.CV / jack and raw probe posts" (at 19.05 16.51 0) (effects (font (size 1.2 1.2)) (justify left top)) (uuid "1e0fde0b-5c03-5b78-97a5-a5163bc57791"))
+	(text "Tip and normal are separate below. The jack joins them only with no plug installed." (at 19.05 23.81 0) (effects (font (size 1.2 1.2)) (justify left top)) (uuid "2fa15f66-c8dd-5214-b7f8-8446a0610e06"))
+	(text "TP1101 and TP1103 can carry rack voltage. Probe these separately from the Seed-side posts." (at 19.05 99.06 0) (effects (font (size 1.2 1.2)) (justify left top)) (uuid "ffa76517-8549-5770-ac08-9580bca9e25b"))
+	(text "There is no signal connection from the jack to A6 or D26." (at 19.05 106.68 0) (effects (font (size 1.2 1.2)) (justify left top)) (uuid "e0a03684-d055-5a7d-b0f7-728a32b96cb2"))
+	(symbol (lib_id "T3K_Selector_CV:Qingpu_TS_normalled") (at 53.34 58.42 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "5ad2179a-cc8a-577d-9e6d-9e3eaa838936")
+		(property "Reference" "J1101" (at 53.34 48.26 0) (effects (font (size 1.1 1.1))))
+		(property "Value" "WQP-WQP518MA" (at 53.34 50.8 0) (effects (font (size 1.1 1.1))))
+		(property "Footprint" "T3K_Dev_Controls:Jack_Qingpu_WQP518MA_Normalled" (at 53.34 58.42 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(property "Datasheet" "https://www.taydaelectronics.com/datasheets/files/w-qp-518ma_drawings.pdf" (at 53.34 58.42 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(property "Description" "" (at 53.34 58.42 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(pin "T" (uuid "ed4893df-7cb5-5579-8eca-6bb24f7f8125"))
+		(pin "TN" (uuid "c167893b-2aac-550f-815f-c871aca7c8b2"))
+		(pin "S" (uuid "cd5944a8-2fcd-58a5-82b9-c1e2961e16b2"))
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/01d502e3-0d32-5afa-9cbc-62d6f797087f" (reference "J1101") (unit 1))))
+	)
+	(symbol (lib_id "Connector:TestPoint") (at 91.44 55.88 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "0bb86e07-ae0f-552b-af99-bd5775089172")
+		(property "Reference" "TP1101" (at 97.79 49.53 0) (effects (font (size 1.1 1.1))))
+		(property "Value" "TIP RAW" (at 97.79 52.07 0) (effects (font (size 1.1 1.1))))
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical" (at 91.44 55.88 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(property "Datasheet" "" (at 91.44 55.88 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(property "Description" "" (at 91.44 55.88 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(pin "1" (uuid "db26a2f4-d41a-52e3-8c77-76a8d89830fe"))
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/01d502e3-0d32-5afa-9cbc-62d6f797087f" (reference "TP1101") (unit 1))))
+	)
+	(symbol (lib_id "Connector:TestPoint") (at 111.76 50.8 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "60d996c4-6dbc-5ea6-97c3-4e189934c8a6")
+		(property "Reference" "TP1103" (at 119.38 48.26 0) (effects (font (size 1.1 1.1))))
+		(property "Value" "NORMAL RAW" (at 119.38 50.8 0) (effects (font (size 1.1 1.1))))
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical" (at 111.76 58.42 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(property "Datasheet" "" (at 111.76 58.42 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(property "Description" "" (at 111.76 58.42 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(pin "1" (uuid "87fb8f94-4a3e-5584-87ed-61cee72e9e62"))
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/01d502e3-0d32-5afa-9cbc-62d6f797087f" (reference "TP1103") (unit 1))))
+	)
+	(wire (pts (xy 64.77 55.88) (xy 91.44 55.88)) (stroke (width 0) (type default)) (uuid "960de6f5-0dc7-5c4d-8a2b-b6a3ee0ddd93"))
+	(label "SEL_TIP_RAW" (at 71.12 55.88 0) (effects (font (size 1.05 1.05)) (justify left bottom)) (uuid "2618b7a8-1663-5d60-bdb6-70dca783efad"))
+	(wire (pts (xy 64.77 58.42) (xy 111.76 58.42)) (stroke (width 0) (type default)) (uuid "14b1768a-34a2-5e09-85c6-da9e5e83fa3e"))
+	(wire (pts (xy 111.76 58.42) (xy 111.76 50.8)) (stroke (width 0) (type default)) (uuid "39697a72-7a01-5ed9-82ea-dd3ba96cd814"))
+	(label "SEL_NORMAL_RAW" (at 71.12 58.42 0) (effects (font (size 1.05 1.05)) (justify left bottom)) (uuid "4ae77981-a3a6-5564-818d-174f00bedc0a"))
+	(wire (pts (xy 64.77 60.96) (xy 78.74 60.96)) (stroke (width 0) (type default)) (uuid "d25d7520-5bd5-5d80-9990-865c8b3220e5"))
+	(wire (pts (xy 78.74 60.96) (xy 78.74 73.66)) (stroke (width 0) (type default)) (uuid "f6266812-1191-5b1b-ac3b-6b82f1969a29"))
+	(hierarchical_label "AGND" (shape passive) (at 78.74 73.66 180) (effects (font (size 1.05 1.05)) (justify right)) (uuid "48a21c86-a6c1-519b-8432-3b970c267c93"))
+	(embedded_fonts no)
+)
