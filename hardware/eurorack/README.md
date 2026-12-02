@@ -7,9 +7,9 @@ Open the projects in KiCad 10. Each main project uses landscape US Letter
 | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | [Single-board Dev v1](dev-v1/t3k-euro-dev-v1.kicad_pro)                | Bench Seed3, power and Mono/Stereo I/O in one schematic draft. Selectable front-end ID.  |
 | [Shared processing board](processor/t3k-euro-processor.kicad_pro)      | Seed3 and the common processing circuitry. Includes the provisional 28 × 113 mm outline. |
-| [Mono v1 I/O](mono-v1-io/t3k-euro-mono-v1-io.kicad_pro)                | 6 HP product front end. Front-end ID 0x1.                                                |
-| [Stereo v1 I/O](stereo-v1-io/t3k-euro-stereo-v1-io.kicad_pro)          | 8 HP product front end. Front-end ID 0x2.                                                |
-| [Processor-mated Dev v2](dev-v2/t3k-euro-dev-v2.kicad_pro)             | Bench I/O, section isolation, fixed ID 0x5 and the common Processor mating pattern.                    |
+| [Mono v1 I/O](mono-v1-io/t3k-euro-mono-v1-io.kicad_pro)                | 8 HP product front end target. Front-end ID 0x1.                                         |
+| [Stereo v1 I/O](stereo-v1-io/t3k-euro-stereo-v1-io.kicad_pro)          | 10 HP product front end target. Front-end ID 0x2.                                        |
+| [Processor-mated Dev v2](dev-v2/t3k-euro-dev-v2.kicad_pro)             | Bench I/O, section isolation, fixed ID 0x3 and the common Processor mating pattern.      |
 | [Mated Dev reference](dev-v1-io/t3k-euro-dev-v1-io.kicad_pro)          | Earlier direct-mate bench draft, retained as the starting point for Dev v2.              |
 
 Use the [inter-board draft](../../docs/eurorack/dev-v1-board-interface.md) for board ownership,
@@ -23,7 +23,7 @@ for control positions and provisional envelopes.
 ## Placement alongside schematic capture
 
 Open the [processor placement draft](processor/t3k-euro-processor.kicad_pcb) in KiCad.
-The 28 × 113 mm outline now has a rough-in of the Seed3 sockets, J1/J2,
+The compact 28 × 113 mm native outline has a rough-in of the Seed3 sockets, J1/J2,
 power, left audio and the encoder support. The board has no routing. Reconcile edits with the schematic
 using **Update PCB from Schematic**. Review additions and removals before applying
 them so existing footprints keep their placement and schematic identity.
@@ -32,10 +32,10 @@ Use schematic-linked footprints when the package is known. Keep unselected
 connector bodies, cable paths and other mechanical reservations on drawing or
 mechanical layers. Fit the fixed hardware and access volumes first, then place
 enough audio, power and CV components to see whether the return paths and routing
-channels are credible. Use the 6 HP stack to size the shared processor.
+channels are credible. Use the 8 HP Mono stack to size the shared processor.
 Continue the existing Processing v1, Mono v1 and Stereo v1 projects as the
-three product layouts. Develop both Processing SMT faces and one SMT face on
-each I/O board using the [two-board study](../../docs/eurorack/two-board-cv-feasibility.md).
+three product layouts. Apply the widened placement, targeting one SMT assembly
+face per PCB. [Two-board study](../../docs/eurorack/two-board-cv-feasibility.md)
 Keep fitted connectors and panel mechanics through-hole. Review routing, rework
 access and assembly cost before selecting the exact parts and freezing the layout.
 Use the [earlier full CV study](../../docs/eurorack/full-cv-placement.md) to compare
