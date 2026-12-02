@@ -185,7 +185,7 @@ open under [#108](https://github.com/tahoma/t3k-diy-euro/issues/108).
 Use [#109](https://github.com/tahoma/t3k-diy-euro/issues/109) for the
 assembled board checks.
 
-### Power, audio and panel ID routing
+### Power, audio and control routing
 
 The four-layer Dev v1 draft now routes the rack and service power return,
 JP80 through the open-by-default JP1 link to Seed VIN, the two rail probes,
@@ -204,14 +204,27 @@ the filter, the ID probe and their analog return. The two inner layers
 carry the core power and much of the ID breakout. No schematic pin, option
 or footprint package changed.
 
+Complete the encoder contact, isolation and filter routes to Seed3.
+Route the SEL.CV tip and normal to their own raw probes, and the stimulus
+probes to the disconnected sides of their jumpers. Keep the raw jack
+separate from both ADC and D26. Connect the two gate/toggle bypass
+receivers, their isolated supply branches and the two FX indicator
+circuits. Short same-net traces connect the axial or radial leads with
+the matching SMT lands at all 33 previously captured alternate sites.
+
+![Dev v1 routing checkpoint with all four copper layers](figures/dev-v1-routing-checkpoint.png)
+
 KiCad 10.0.8 reports zero configured ERC, physical DRC and schematic parity
 findings. The draft keeps all 329 footprints and the original 73 tracks,
-and now has 1,000 track segments and two vias. The board ratsnest fell
-from 620 to 458 connections. The Dev v1 package checker passed with 33 native
-passive alternate sites. The broader dual-land and CV overlays remain
-placement evidence. Capture the unresolved protected CV blocks with
-independent disconnects, then finish the remaining signal and distribution
-routing, alternate lands, BOM and fabrication checks before release.
+and now has 2,282 track segments and 19 vias. The board ratsnest fell
+from 620 to 227 connections. The Dev v1 package checker passed with
+33 native passive alternate sites. The broader dual-land and CV overlays
+remain placement evidence. Trial ADC escapes reached five Seed pins only
+with 162–208 mm traces. The next placement pass should bring the ADC
+shunts and pulldowns closer to Seed3 for short local escapes. Finish the
+return geometry, pot/CV and display routing, and native capture of the
+isolated protection blocks before BOM and fabrication review. Check the
+long gate probe branches and codec return paths during #109.
 [Dev v1 design #108](https://github.com/tahoma/t3k-diy-euro/issues/108)
 
 ### Seed3 seating and probe access
