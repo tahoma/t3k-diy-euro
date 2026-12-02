@@ -22,18 +22,26 @@ Report any proposed extra fabrication, tooling or setup separately from the
 baseline. Show the cash outlay at one and five builds, including order minimums
 and special tools, and get owner approval before budgeting it.
 
-The figures below reflect the earlier circuit arrangement, with active audio
-and rack power on the I/O boards. The current schematics place rack power and the left AD823ANZ stage on the
-shared processor. The mated Dev reference and Stereo fit the right AD823ANZ and right bypass receiver
-on their I/O PCB. Mono skips those parts. Account for the common encoder bias and
-optional filter passives in the next estimate.
-Reconcile part counts, board routing and placement with the
-[current interface](dev-v1-board-interface.md) before using these figures for procurement.
+The cost tables retain their original grouping of active audio and rack power
+with the I/O subtotal. In the current design, rack power and the left AD823ANZ
+stage sit on the shared Processor. Dev v2 and Stereo carry the right AD823ANZ
+and right bypass receiver on their I/O board. Mono omits those right-channel
+parts. Reallocate the costs by physical PCB and account for the common encoder
+bias and optional filter passives when the complete BOM is available.
+[Current interface](dev-v1-board-interface.md)
 
-The mated Dev figures remain estimates for the Dev v2 starting point. The
-[current Dev v2 draft](dev-v2-mated-fixture.md) places two LM2903P PDIP-8
-comparators. The cost tables retain the earlier LM393B baseline pending a
-complete fixture BOM.
+The Dev v2 rows update the earlier mated fixture estimate to match the
+captured audio and bypass parts across its I/O board and the shared Processor.
+Per set, the update replaces two OPA1652 and two LM393B with two AD823ANZ and
+two LM2903P, and adds two 4.02 kΩ reference resistors. With the dated price
+breaks and other allowances held constant, one modeled set rises from
+**$163.83 to $188.41**. The five-build order rises from **$628.25 to $723.28**.
+These estimates still budget the planned full fixture inventory. The KiCad
+draft has open circuit, routing and procurement items, including ordinary
+CV conditioning, SEL.CV, FX indicators and the display.
+[Dev v2 draft scope](dev-v2-mated-fixture.md#staged-scope) ·
+[Earlier estimate](https://github.com/tahoma/t3k-diy-euro/blob/96eaa65b183b3c80ce7d92f8ea94eb988c61e49d/docs/eurorack/v1-design-bom.md#hardware-budget-per-build-before-prog)
+
 The standalone Dev v1 draft uses one PCB, direct Seed3 USB-C and no J1/J2
 mating hardware.
 
@@ -56,37 +64,49 @@ power, left audio and the stock bench controls first. Price optional
 experiments from their recorded fitting plan, including any remaining
 precision parts and connector choices.
 
-### Ordinary CV fault-switch cost
+### Historical ordinary CV fault-switch cost
 
-The first protection capture uses six ADG5412F packages. At the listed cut-tape
-price it adds $90.12 in these ICs for one fully populated board. The current
-draft shares one package per unipolar/bipolar pair and brings that to $45.06. Starting with one
-pair costs $30.04 with separate packages or $15.02 with a shared package.
-These figures cover the protection switches, with other components and
-fabrication priced separately. Compare package sharing for cost and hand
-assembly against common-package fault behavior in #109.
-[ADG5412FBRUZ-RL7 cut-tape listing](https://www.digikey.com/en/products/detail/analog-devices-inc/ADG5412FBRUZ-RL7/14562103)
+The first fine-pitch protection study used six ADG5412F packages for $90.12
+in switch ICs. A later study shared one device per unipolar/bipolar pair for
+$45.06. A single pair cost $30.04 with separate packages or $15.02 with a
+shared package. The standalone Dev v1 inventory excludes those switches.
+The leaded candidates have their own qualification and costing.
+[Through-hole CV study](through-hole-cv-study.md) ·
+[Historical ADG5412FBRUZ-RL7 listing](https://www.digikey.com/en/products/detail/analog-devices-inc/ADG5412FBRUZ-RL7/14562103)
 
-## Standalone Dev v1 package update
+## Standalone Dev v1 partial fitted inventory
 
-The standalone Dev v1 draft uses two LM2903P bypass comparators, an onboard
-Houkem 2521 display with an MCP23017-E/SP and P82B96P, and one optional
-B4B-PH-K-S I²C accessory port. Its controls and test points are on the same
-board. The previous section breakout harnesses and external display are
-absent from this build. Price the actual standalone board, including the
-new CV protection stages, after #15/#16 select those parts. The mated
-reference and product tables below are separate cost studies.
+These counts come from the current standalone KiCad PCB. They cover the
+through-hole devices affected by the package, display and control changes.
+The mated fixture totals below use a separate design.
 
-[Dev v1 display and accessory parts](dev-v1-indicators.md) ·
+| Device                        | Package    | Qty | PCB references                    | Purpose                                                      |
+| ----------------------------- | ---------- | --: | --------------------------------- | ------------------------------------------------------------ |
+| AD823ANZ                      | DIP-8      |   6 | U20, U21, U2601, U900, U930, U960 | Audio, shared pot references and six pot-wiper buffers.      |
+| LM2903P                       | DIP-8      |   2 | U3, U5                            | Left and right bypass gate and toggle processing.            |
+| LM4040BIZ-5.0/NOPB            | TO-92      |   1 | U2600                             | Shared nominal 5 V shunt reference for the pot supply.       |
+| P82B96P                       | DIP-8      |   1 | U1221                             | Display I²C buffer.                                          |
+| MCP23017-E/SP                 | SPDIP-28   |   1 | U1230                             | Onboard display I²C expander.                                |
+| Houkem 2521, red common anode | 9-lead THT |   1 | DS1230                            | Two-digit display. Confirm exact order suffix and lead fit.  |
+| 2N3906BU                      | TO-92      |   2 | Q1230, Q1231                      | Multiplexed display digit switches.                          |
+
+The left analog bypass switch (U610, DG419LDJ+), TRS MIDI optocoupler
+(U1701, H11L1M) and I²C accessory header (J1220, B4B-PH-K-S) are DNP in
+the baseline. Raw Select Bus and both kinds of CV conditioning still need
+qualified circuits. Finish the fitted parts list and obtain a bare-board
+quote before budgeting a complete standalone fixture.
+[Dev v1 board](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_pcb) ·
+[Display and accessory parts](dev-v1-indicators.md) ·
+[Ordinary CV bench interface](dev-v1-control-sections.md#protected-conditioning-at-the-bench) ·
 [Component datasheets](component-datasheets.md#dev-v1-through-hole-package-correction)
 
 ## Hardware budget per build before PROG
 
-| Configuration                    |       1 |       5 |      25 |     100 |     300 |    500 |  1,000 |
-| -------------------------------- | ------: | ------: | ------: | ------: | ------: | -----: | -----: |
-| Mated Dev fixture + processor    | $163.83 | $125.65 | $108.71 |  $96.72 |  $88.84 | $86.06 | $83.08 |
-| T3K Mono hardware set            | $155.16 | $121.73 | $105.14 |  $93.48 |  $86.36 | $84.27 | $81.23 |
-| ST3K Stereo hardware set         | $185.23 | $139.88 | $121.88 | $109.97 | $101.26 | $98.38 | $95.44 |
+| Configuration                    |       1 |       5 |      25 |     100 |     300 |     500 |  1,000 |
+| -------------------------------- | ------: | ------: | ------: | ------: | ------: | ------: | -----: |
+| Mated Dev fixture + processor    | $188.41 | $144.66 | $126.00 | $113.79 | $104.95 | $101.86 | $98.88 |
+| T3K Mono hardware set            | $155.16 | $121.73 | $105.14 |  $93.48 |  $86.36 |  $84.27 | $81.23 |
+| ST3K Stereo hardware set         | $185.23 | $139.88 | $121.88 | $109.97 | $101.26 |  $98.38 | $95.44 |
 
 The mated reference uses the Seed3 onboard USB-C and off-board current-limited supplies already
 available at the bench. Its budget includes stereo control inventory, bench
@@ -109,7 +129,7 @@ its own processor order.
 
 | Configuration                    |       1 |       5 |        25 |        100 |        300 |        500 |      1,000 |
 | -------------------------------- | ------: | ------: | --------: | ---------: | ---------: | ---------: | ---------: |
-| Mated Dev fixture + processor    | $163.83 | $628.25 | $2,717.75 |  $9,672.00 | $26,653.00 | $43,029.64 | $83,079.14 |
+| Mated Dev fixture + processor    | $188.41 | $723.28 | $3,149.99 | $11,378.56 | $31,484.19 | $50,930.20 | $98,880.26 |
 | ↳ Bare PCB orders included       |  $32.00 |  $32.00 |    $75.00 |    $175.00 |    $415.00 |    $655.00 |  $1,255.00 |
 | T3K Mono hardware set            | $155.16 | $608.65 | $2,628.40 |  $9,348.28 | $25,908.41 | $42,136.50 | $81,231.03 |
 | ↳ Bare PCB orders included       |  $30.00 |  $30.00 |    $70.00 |    $150.00 |    $340.00 |    $530.00 |  $1,005.00 |
@@ -128,8 +148,8 @@ independently for display. Complete hardware totals use the unrounded subtotals.
 | **Shared processor with Seed3 65 MB**   |  $55.59 | $44.89 | $42.14 | $39.39 | $37.39 | $36.36 | $34.34 |
 | ↳ Parts                                 |  $43.59 | $42.49 | $40.94 | $38.74 | $36.89 | $35.89 | $33.89 |
 | ↳ Bare PCB share                        |  $12.00 |  $2.40 |  $1.20 |  $0.65 |  $0.50 |  $0.47 |  $0.45 |
-| **Mated Dev I/O, full bench inventory** | $108.24 | $80.76 | $66.57 | $57.33 | $51.45 | $49.70 | $48.74 |
-| ↳ Parts                                 |  $88.24 | $76.76 | $64.77 | $56.23 | $50.57 | $48.86 | $47.93 |
+| **Mated Dev I/O, full bench inventory** | $132.82 | $99.77 | $83.86 | $74.40 | $67.56 | $65.50 | $64.54 |
+| ↳ Parts                                 | $112.82 | $95.77 | $82.06 | $73.30 | $66.67 | $64.66 | $63.74 |
 | ↳ Bare PCB share                        |  $20.00 |  $4.00 |  $1.80 |  $1.10 |  $0.88 |  $0.84 |  $0.81 |
 | **T3K Mono I/O and art**                |  $99.57 | $76.84 | $63.00 | $54.09 | $48.97 | $47.91 | $46.89 |
 | ↳ Parts                                 |  $81.57 | $73.24 | $61.40 | $53.24 | $48.34 | $47.32 | $46.34 |
@@ -150,9 +170,10 @@ and TS jacks carry published retail prices at all tiers. The jack total includes
 the separately priced nut. Confirm supply for 3,000–6,000 pots and 5,000–13,000
 jacks before relying on those retail prices.
 
-The prior mated Dev configuration budgets the OPA1652 and LM393B SOIC parts. The Mono and Stereo budgets
-carry the Analog Devices AD823ANZ audio amplifier and TI LM2903P bypass
-comparator in PDIP-8. Bench qualification of the product circuits remains open.
+The Dev v2, Mono and Stereo estimates use the AD823ANZ audio amplifier
+and LM2903P bypass comparator in PDIP-8. The Dev Qty column counts
+Processor and I/O devices once per mated set. Bench qualification of
+the product circuits remains open.
 [Product package review](product-io-draft.md#through-hole-package-review)
 
 ### Shared processor
@@ -178,15 +199,13 @@ when the design is ready to source.
 | Part or group                                | Basis                                       | Dev qty | Mono qty | Stereo qty |        1 |         5 |        25 |      100 |      300 |                            500 |                          1,000 |
 | -------------------------------------------- | ------------------------------------------- | ------: | -------: | ---------: | -------: | --------: | --------: | -------: | -------: | -----------------------------: | -----------------------------: |
 | RECOM R-78E5.0-0.5                           | / captured                                  |       1 |        1 |          1 |    $3.76 |     $3.62 |     $3.49 |    $3.38 |    $3.30 |                          $2.95 |                          $2.95 |
-| OPA1652AIDR dual audio op-amp                | / Mated Dev SOIC                            |       2 |        — |          — |    $2.64 |     $2.20 |     $1.80 |    $1.53 |    $1.35 |                          $1.31 |                          $1.31 |
 | AD823ANZ dual audio op-amp                   | / Mono PDIP                                 |       — |        1 |          — |   $14.67 |    $14.67 | $11.58300 | $9.96220 | $9.55752 |                       $9.31366 |                       $9.11296 |
-| AD823ANZ dual audio op-amp                   | / Stereo PDIP                               |       — |        — |          2 |   $14.67 | $11.58300 | $10.34540 | $9.96220 | $9.31366 |                       $9.11296 |                       $9.11296 |
+| AD823ANZ dual audio op-amp                   | / Dev v2 and Stereo PDIP                    |       2 |        — |          2 |   $14.67 | $11.58300 | $10.34540 | $9.96220 | $9.31366 |                       $9.11296 |                       $9.11296 |
 | BAT46-TAP small-signal clamps                | / captured                                  |      10 |        5 |         10 |    $0.57 |     $0.35 |     $0.29 |    $0.22 |    $0.18 |       $0.111 / $0.126 / $0.111 |       $0.088 / $0.111 / $0.088 |
-| LM393BIDR comparator                         | / Mated Dev SOIC                            |       2 |        — |          — |    $0.24 |     $0.20 |     $0.16 |    $0.14 |    $0.12 |                       $0.10059 |                       $0.10059 |
 | LM2903P comparator                           | / Mono PDIP                                 |       — |        1 |          — |    $0.40 |     $0.40 |  $0.27800 | $0.21380 | $0.19780 |                       $0.18816 |                       $0.18020 |
-| LM2903P comparator                           | / Stereo PDIP                               |       — |        — |          2 |    $0.40 |  $0.27800 |  $0.22900 | $0.21380 | $0.18816 |                       $0.18020 |                       $0.18020 |
+| LM2903P comparator                           | / Dev v2 and Stereo PDIP                    |       2 |        — |          2 |    $0.40 |  $0.27800 |  $0.22900 | $0.21380 | $0.18816 |                       $0.18020 |                       $0.18020 |
 | Yageo MFR-25FBF52-4K02 reference resistor    | / Mono 4.02 kΩ 1% axial                     |       — |        1 |          — | $0.10000 |  $0.10000 |  $0.03480 | $0.02680 | $0.02272 |                       $0.02016 |                       $0.01799 |
-| Yageo MFR-25FBF52-4K02 reference resistor    | / Stereo 4.02 kΩ 1% axial                   |       — |        — |          2 | $0.10000 |  $0.04200 |  $0.03040 | $0.02680 | $0.02016 |                       $0.01799 |                       $0.01799 |
+| Yageo MFR-25FBF52-4K02 reference resistor    | / Dev v2 and Stereo 4.02 kΩ 1% axial        |       2 |        — |          2 | $0.10000 |  $0.04200 |  $0.03040 | $0.02680 | $0.02016 |                       $0.01799 |                       $0.01799 |
 | 2N7000TA gate transistor                     | / captured                                  |       4 |        2 |          4 |    $0.58 |     $0.36 |     $0.26 |    $0.23 |    $0.18 | $0.12494 / $0.17134 / $0.12494 | $0.11324 / $0.12494 / $0.11324 |
 | 1N5817 / 1N5819 power protection             | / captured                                  |       3 |        4 |          4 |    $0.72 |     $0.47 |     $0.36 |    $0.28 |    $0.23 |          $0.22 / $0.20 / $0.20 |          $0.22 / $0.18 / $0.18 |
 | Audio, bypass, ID and power passives         | / grouped set, Dev                          |       1 |        — |          — |    $6.00 |     $4.90 |     $3.60 |    $2.65 |    $2.25 |                          $2.25 |                          $2.25 |
@@ -206,7 +225,7 @@ when the design is ready to source.
 | Keyed rack power inlet and ribbon            | / allowance per module                      |       — |        1 |          1 |    $3.25 |     $2.85 |     $2.20 |    $1.75 |    $1.50 |                          $1.50 |                          $1.50 |
 | Panel and board-stack hardware               | / allowance per module                      |       — |        1 |          1 |    $3.75 |     $3.20 |     $2.50 |    $1.90 |    $1.55 |                          $1.55 |                          $1.55 |
 
-The product bypass reference adds one 4.02 kΩ ±1% axial resistor per channel.
+The Dev v2 and product bypass reference adds one 4.02 kΩ ±1% axial resistor per channel.
 The existing 4.7 kΩ resistor stays in the passive allowance after reassignment.
 [4.02 kΩ volume listing](https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-4K02/13143)
 
@@ -252,14 +271,12 @@ Active parts and clamps have quantity-one distributor listings.
 [AD823ANZ (product audio)](https://www.digikey.com/en/products/detail/analog-devices-inc/AD823ANZ/751153) ·
 [LM2903P (product bypass)](https://www.digikey.com/en/products/detail/texas-instruments/LM2903P/372786) ·
 [Converter](https://www.digikey.com/en/products/detail/recom-power/R-78E5-0-0-5/2834904) ·
-[OPA1652](https://www.digikey.com/en/products/detail/texas-instruments/OPA1652AIDR/2833365) ·
 [BAT46](https://www.digikey.com/en/products/detail/vishay-general-semiconductor-diodes-division/BAT46-TAP/4825752) ·
-[LM393B](https://www.digikey.com/en/products/detail/texas-instruments/LM393BIDR/11502345) ·
 [2N7000](https://www.digikey.com/en/products/detail/onsemi/2N7000TA/976605) ·
 [1N5817](https://www.digikey.com/en/products/detail/vishay-general-semiconductor-diodes-division/1N5817-E3-54/1023529) ·
 [1N5819](https://www.digikey.com/en/products/detail/vishay-general-semiconductor-diodes-division/1N5819-E3-54/1023527)
 
-Mono and Stereo use DigiKey USD tube prices for the AD823ANZ and LM2903P,
+Dev v2, Mono and Stereo use DigiKey USD tube prices for the AD823ANZ and LM2903P,
 with quantity-one ordering for both. The price uses the last published
 break at or below the fitted order count for each variant. For example,
 1,000 Stereo builds require 2,000 of each IC and use the 1,000-piece
@@ -272,10 +289,6 @@ At 500 and 1,000 builds, these are the other component pricing assumptions.
 - The RECOM converter uses Future Electronics' $2.95 break at 200 pieces.
   Confirm stock and factory-order minimums for the selected lot.
   [RECOM volume listing](https://www.futureelectronics.com/p/electromechanical--power-supplies--dc-dc/r-78e5-0-0-5-recom-7202057)
-- The mated Dev OPA1652 and LM393B use cut tape at the fitted count's applicable break.
-  A full 2,500-piece reel costs more per batch at these fitted counts.
-  [OPA1652 volume listing](https://www.mouser.com/en/ProductDetail/Texas-Instruments/OPA1652AIDR?qs=3jfYfyvUSwCn1BQIxNPzZA%3D%3D) ·
-  [LM393B volume listing](https://www.digikey.com/en/products/detail/texas-instruments/LM393BIDR/11502345?s=N4Ig7CBcoIYE5QIwA5EGYA0IYBcmZAAcBLKATgBYA2AJirGQF9Gg)
 - BAT46 uses 1,000- or 5,000-piece cut-tape breaks up to 5,000 fitted pieces.
   A 1,000-build Dev or Stereo batch uses one full 10,000-piece ammo pack.
   Confirm availability and lead time. [BAT46 volume listing](https://www.mouser.com/en/ProductDetail/Vishay-Semiconductors/BAT46-TAP?qs=yIvl1B2wDi4iwWjpuELNvA%3D%3D)
@@ -349,7 +362,8 @@ need owner review of the full cost and assembly steps before it is budgeted.
 ## Earlier mated fixture experiments
 
 The rows below are historical accessory options for the mated reference.
-Standalone Dev v1 integrates the optional circuits and uses its one bench PCB.
+Standalone Dev v1 places the optional left analog bypass and TRS MIDI on
+its bench PCB. TP1701 accepts a conditioned Select Bus stimulus.
 
 Each row includes one small PCB allocated from its own minimum order, the
 named electronics and typical cable or bench lead materials. Testing raw Select
@@ -364,7 +378,7 @@ the budget retains the 1- and 5-build scenarios.
 | TRS MIDI/Select Bus receiver   | Selector PCB, TRS jack, optocoupler, buffer and keyed cables |  $15–25 |         $8–15 |
 | Raw Select Bus bench interface | Protected conditioner PCB and dedicated backplane breakout   |  $12–24 |         $6–13 |
 
-Fit the corresponding JST SH header and Dev v1 probe posts for bench use as needed.
+The earlier mated experiments use their own receiver and connector hardware.
 [Analog bypass](dev-v1-bypass-controls.md) · [MIDI and Select Bus](dev-v1-midi-select-bus.md)
 
 ### Optional engineering flat-test accessory
@@ -391,9 +405,10 @@ when designing the fixture.
 - Reconcile captured quantities against the KiCad BOM export at each schematic
   milestone. Break the power, passive and conditioning sets into actual part
   numbers once their values, footprints and sources are stable.
-- Keep turn-to-browse four-slot Mono bring-up as the first build. Track purchased
-  boards and reuse the same Seed3/shared processor between Dev and Mono during
-  R&D. The complete hardware set costs above include one Seed3 each.
+- Price the [standalone first-power build](dev-v1-bringup.md) for stock four-slot
+  firmware. Track purchased boards and reuse the same Seed3 and, in the later
+  mated builds, the same shared Processor where practical. The hardware set
+  budgets above include one Seed3 each.
 - Quote the exact zipped Gerbers at the seven quantities. Verify prices at 1 and
   5 first, then record breakpoints, artwork, lot minimum, extras, freight and
   lead time beside the dated quote. Revisit the display, final toggle, connector
