@@ -52,9 +52,11 @@ for (const reference of proxyRefs) {
     if (!nativeFootprints.has(reference)) proxies.push(savedMechanics.get(reference));
 }
 const fixedId = nativeFootprints.get('R305');
-if (!fixedId?.includes('(net "/FRONTEND_ID_ADC")') || !fixedId.includes('(net "/AGND")') ||
+const fixedIdValue = '2.7 kΩ / 1%';
+if (!fixedId || val(fixedId) !== fixedIdValue ||
+    !fixedId.includes('(net "/FRONTEND_ID_ADC")') || !fixedId.includes('(net "/AGND")') ||
     nativeFootprints.has('JP10') || /\(net "\/Panel ID selector\/ID_/.test(ioBoard)) {
-    throw Error('Dev v2 native source must carry the fixed 0x5 Panel ID');
+    throw Error(`Dev v2 native source must carry the fixed 0x3 Panel ID with R305 at ${fixedIdValue}`);
 }
 const mechanicalBase = insertBoard(ioBoard, proxies.join('\n'));
 const readSegments = board => [...board.matchAll(/^\t\(segment [^\n]*\)$/gm)].map(([segment])=>segment);

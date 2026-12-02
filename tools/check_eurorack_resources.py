@@ -363,8 +363,8 @@ def validate_frontend_bands(bands):
     codes = bands['codes']
     need(len(codes) == 16, 'Define every frontend ID code 0x0-0xF, including unassigned codes')
     profiles = {0: ('dev_v1', None, None), 1: ('mono_v1', 1, False),
-                2: ('stereo_v1', 2, False), 5: ('dev_v2', None, None)}
-    assigned_resistors = {0: 330, 1: 1000, 2: 1800, 5: 5100}
+                2: ('stereo_v1', 2, False), 3: ('dev_v2', None, None)}
+    assigned_resistors = {0: 330, 1: 1000, 2: 1800, 3: 2700}
     e24 = (10, 11, 12, 13, 15, 16, 18, 20, 22, 24, 27, 30, 33, 36, 39, 43, 47, 51, 56, 62, 68, 75, 82, 91)
     e24_ohms = {value * 10**decade for value in e24 for decade in range(5)}
     divider = bands['divider']
@@ -609,11 +609,15 @@ def self_test(data, source):
     case('known frontend wrongly enables sensing')['architecture']['frontend_variant']['code_bands']['codes'][1]['presence_sensing'] = True
     case('reserved frontend acquires a default')['architecture']['frontend_variant']['code_bands']['codes'][6]['assignment'] = 'mono_v1'
     case('unassigned band gains a profile status')['architecture']['frontend_variant']['code_bands']['codes'][4]['status'] = 'assigned'
-    case('unassigned band claims qualified PRESET sensing')['architecture']['frontend_variant']['code_bands']['codes'][3]['preset_cv_presence_qualified'] = True
+    case('unassigned band claims qualified PRESET sensing')['architecture']['frontend_variant']['code_bands']['codes'][4]['preset_cv_presence_qualified'] = True
     case('dev frontend invents channel count')['architecture']['frontend_variant']['code_bands']['codes'][0]['channels'] = 2
     case('dev frontend invents sensing capability')['architecture']['frontend_variant']['code_bands']['codes'][0]['presence_sensing'] = True
-    case('Dev v2 reuses the Dev v1 identity')['architecture']['frontend_variant']['code_bands']['codes'][5]['assignment'] = 'dev_v1'
-    case('Dev v2 claims qualified PRESET sensing')['architecture']['frontend_variant']['code_bands']['codes'][5]['preset_cv_presence_qualified'] = True
+    case('Dev v2 reuses the Dev v1 identity')['architecture']['frontend_variant']['code_bands']['codes'][3]['assignment'] = 'dev_v1'
+    bad = case('Dev v2 retains its superseded ID 0x5')
+    bad_bands = bad['architecture']['frontend_variant']['code_bands']['codes']
+    bad_bands[3].update(status='reserved', assignment=None)
+    bad_bands[5].update(status='assigned', assignment='dev_v2')
+    case('Dev v2 claims qualified PRESET sensing')['architecture']['frontend_variant']['code_bands']['codes'][3]['preset_cv_presence_qualified'] = True
     bad = case('mono and stereo IDs retain superseded assignments')
     for n, (assignment, channels) in enumerate([('mono_v1', 1), ('stereo_v1', 2)]):
         bad['architecture']['frontend_variant']['code_bands']['codes'][n].update(assignment=assignment, channels=channels, presence_sensing=False)

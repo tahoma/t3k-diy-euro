@@ -192,8 +192,8 @@
             "center_fraction": "109/512",
             "min_fraction": "101/512",
             "max_fraction": "117/512",
-            "status": "reserved",
-            "assignment": null,
+            "status": "assigned",
+            "assignment": "dev_v2",
             "channels": null,
             "presence_sensing": null,
             "preset_cv_presence_required": null,
@@ -224,8 +224,8 @@
             "center_fraction": "173/512",
             "min_fraction": "165/512",
             "max_fraction": "181/512",
-            "status": "assigned",
-            "assignment": "dev_v2",
+            "status": "reserved",
+            "assignment": null,
             "channels": null,
             "presence_sensing": null,
             "preset_cv_presence_required": null,
@@ -1007,7 +1007,7 @@
       "exti": null,
       "pedal_function": null,
       "pedal_net": null,
-      "notes": "Ratiometric resistor-divider ID on A7, ADC scan index 7 after the six parameter controls and retained PRESET CV input. Stabilize and latch a qualified profile before audio startup. Permanent bands are in frontend_variant.code_bands. 0x0 dev_v1, 0x1 mono_v1, 0x2 stereo_v1 and 0x5 dev_v2 (fixed 5.1 kΩ) are assigned. Reject all unassigned bands (0x3, 0x4 and 0x6-0xF). Dev identities require explicitly qualified profiles. Guard and rail bands are invalid without identifying a physical fault cause. Resistor implementation remains #20/#34/#24, and source impedance/loading remain #24/#14. Power off before exchanging front ends. Mono and Stereo require PRESET insertion sensing under #7. PRESET and future MIDI presence sensing remain unqualified."
+      "notes": "Ratiometric resistor-divider ID on A7, ADC scan index 7 after the six parameter controls and retained PRESET CV input. Stabilize and latch a qualified profile before audio startup. Permanent bands are in frontend_variant.code_bands. 0x0 dev_v1, 0x1 mono_v1, 0x2 stereo_v1 and 0x3 dev_v2 (fixed 2.7 kΩ) are assigned. Reject all unassigned bands (0x4-0xF). Dev identities require explicitly qualified profiles. Guard and rail bands are invalid without identifying a physical fault cause. Resistor implementation remains #20/#34/#24, and source impedance/loading remain #24/#14. Power off before exchanging front ends. Mono and Stereo require PRESET insertion sensing under #7. PRESET and future MIDI presence sensing remain unqualified."
     },
     {
       "logical": "D23",

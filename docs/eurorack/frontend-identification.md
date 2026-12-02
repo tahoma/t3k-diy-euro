@@ -46,13 +46,13 @@ profile or enable MIDI. Codes `0x1` and `0x2` identify **Mono v1 (T3K)** and **S
 Mono v1 and Stereo v1 require PRESET CV insertion detection for the push-encoder selector.
 The eight other parameter and bypass presence flags require separate qualification before use.
 [Product layout consolidation](decisions/0011-single-product-v1-layouts.md)
-Code `0x5` identifies the Processor-mated **Dev v2** fixture. Populate one 5.1 kΩ E24 coding
-resistor to AGND using the existing `0x5` window. Keep the selectable divider on Dev v1 for
+Code `0x3` identifies the Processor-mated **Dev v2** fixture. Populate one 2.7 kΩ E24 coding
+resistor to AGND using the existing `0x3` window. Keep the selectable divider on Dev v1 for
 experiments. Use resistor rework on Dev v2 if an experiment requires a different identity on a
 mated stack. [Fixture design #112](https://github.com/tahoma/t3k-diy-euro/issues/112)
 
-Codes `0x3`, `0x4` and `0x6`–`0xF` remain unassigned. Firmware must reject a recognized band as unsupported unless
-it has an explicitly supported profile for that identity.
+Codes `0x4`–`0xF` remain unassigned. Firmware must reject a recognized band as unsupported
+unless it has an explicitly supported profile for that identity.
 
 The machine map separates `preset_cv_presence_required` from `preset_cv_presence_qualified`.
 For Mono v1 and Stereo v1 these are `true` and `false`, respectively.
@@ -72,9 +72,9 @@ invalid rail bands for Dev v1's selectable test network.
 | `0x0` | 330 Ω           | 3.1946%          | `[1/64, 3/64)`          | `[1024, 3072)`           | `[16, 48)`     | `dev_v1`; capabilities TBD; no automatic profile enablement                                     |
 | `0x1` | 1 kΩ            | 9.0909%          | `[5/64, 7/64)`          | `[5120, 7168)`           | `[80, 112)`    | `mono_v1`; 1 channel; PRESET presence required, unqualified; future MIDI sensing unqualified    |
 | `0x2` | 1.8 kΩ          | 15.2542%         | `[9/64, 11/64)`         | `[9216, 11264)`          | `[144, 176)`   | `stereo_v1`; 2 channels; PRESET presence required, unqualified; future MIDI sensing unqualified |
-| `0x3` | 2.7 kΩ          | 21.2598%         | `[101/512, 117/512)`    | `[12928, 14976)`         | `[202, 234)`   | Reserved; unassigned                                                                            |
+| `0x3` | 2.7 kΩ          | 21.2598%         | `[101/512, 117/512)`    | `[12928, 14976)`         | `[202, 234)`   | `dev_v2`; capabilities TBD; no automatic profile enablement                                     |
 | `0x4` | 3.9 kΩ          | 28.0576%         | `[271/1024, 303/1024)`  | `[17344, 19392)`         | `[271, 303)`   | Reserved; unassigned                                                                            |
-| `0x5` | 5.1 kΩ          | 33.7748%         | `[165/512, 181/512)`    | `[21120, 23168)`         | `[330, 362)`   | `dev_v2`; capabilities TBD; no automatic profile enablement                                     |
+| `0x5` | 5.1 kΩ          | 33.7748%         | `[165/512, 181/512)`    | `[21120, 23168)`         | `[330, 362)`   | Reserved; unassigned                                                                            |
 | `0x6` | 6.8 kΩ          | 40.4762%         | `[199/512, 215/512)`    | `[25472, 27520)`         | `[398, 430)`   | Reserved; unassigned                                                                            |
 | `0x7` | 9.1 kΩ          | 47.644%          | `[59/128, 63/128)`      | `[30208, 32256)`         | `[472, 504)`   | Reserved; unassigned                                                                            |
 | `0x8` | 12 kΩ           | 54.5455%         | `[543/1024, 575/1024)`  | `[34752, 36800)`         | `[543, 575)`   | Reserved; unassigned                                                                            |
@@ -91,8 +91,8 @@ At a 3.3 V reference the acceptance windows are about 103.1 mV wide and adjacent
 windows are separated by at least 70.9 mV. Verify the ratios against the actual reference.
 
 The [Dev v1 panel ID selector](dev-v1-audio-and-id.md#panel-id-shunt) provides
-one shunt position for each of the 16 voltage bands. Positions `0x0`–`0x2` and `0x5`
-emulate the four assigned identities. Positions `0x3`, `0x4` and `0x6`–`0xF`
+one shunt position for each of the 16 voltage bands. Positions `0x0`–`0x3`
+emulate the four assigned identities. Positions `0x4`–`0xF`
 exercise the unsupported-code handling. An empty
 selector exercises invalid-high.
 

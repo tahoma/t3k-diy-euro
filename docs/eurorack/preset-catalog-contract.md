@@ -148,7 +148,7 @@ the original slot identity. [Browser writer](../../app/src/lib/flash.ts) ·
 
 ### Mono design scope
 
-First bring up 6 HP T3K Mono audio and USB loading with the unchanged
+First bring up 8 HP T3K Mono audio and USB loading with the unchanged
 pedal firmware and companion app, using a four-slot pedal V2 bank on a
 [verified bench fixture](dev-v1-board-interface.md#first-mono-audio-with-the-pedal-firmware).
 Start with a known working preset in slot 1. If the fixture cannot exercise

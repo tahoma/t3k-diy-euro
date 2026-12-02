@@ -445,9 +445,8 @@ from an unsupported or unstable reading.
 #24 checks ADC source impedance/acquisition settling, implements the fixed supported-code windows
 and explicit invalid-ID behavior, and samples/latches a stable supported identity before audio startup.
 The [permanent 16-code map](frontend-identification.md) assigns `0x0` to Dev v1 for the initial
-development board, `0x1` to Mono v1, `0x2` to Stereo v1 and `0x5` to Dev v2.
-Dev v2 fits 5.1 kΩ between J2.19 (ID) and J2.20 (AGND). Reject unassigned bands
-`0x3`, `0x4` and `0x6`–`0xF`.
+development board, `0x1` to Mono v1, `0x2` to Stereo v1 and `0x3` to Dev v2.
+Dev v2 fits 2.7 kΩ between J2.19 (ID) and J2.20 (AGND). Reject unassigned bands `0x4`–`0xF`.
 Both Dev identities have unspecified capabilities. Mono and Stereo require PRESET
 insertion detection. Use the existing E24 resistors, voltage windows and invalid rail
 thresholds. A profile must explicitly state qualified presence support before #56 uses it.

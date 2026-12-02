@@ -17,11 +17,13 @@ height still need the fit and mating review.
 | Audio                 | Left rack-level paths, local right codec stage and four jack links.               |
 | Right codec isolation | JP12 connects the local input stage to J2.3. JP13 connects J2.7 to the driver.    |
 | Bypass                | Both gate/toggle circuits, independent bench supply shunts and test posts.        |
-| SEL and panel ID      | Three encoder links and fixed ID `0x5` using R305 (5.1 kΩ) from J2.19 to J2.20.   |
+| SEL and panel ID      | Three encoder links and fixed ID `0x3` using R305 (2.7 kΩ) from J2.19 to J2.20.   |
 
 Fit one 1% resistor at R305, using either the axial or 1206 lands.
-Measure the divider at TP301 (ID) and TP302 (AGND) against the Processor
-reference. Use the Dev v1 selector or replace R305 for alternate-ID experiments.
+Probe TP301 (ID) relative to TP302 (AGND). With the Processor’s 10 kΩ pull-up,
+the nominal ratio is 21.26% of the ADC reference, or 0.702 V at 3.3 V. The
+accepted code window is `[101/512, 117/512)` of the ADC reference. Use the Dev v1
+selector or replace R305 for alternate-ID experiments.
 [Fixed ID schematic preview](figures/dev-v2-fixed-frontend-id.png) ·
 [Front-end ID map](frontend-identification.md) ·
 [Bench qualification #128](https://github.com/tahoma/t3k-diy-euro/issues/128)

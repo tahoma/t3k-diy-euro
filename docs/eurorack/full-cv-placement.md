@@ -1,6 +1,6 @@
 # Full CV placement study
 
-This historical study compared the through-hole product draft with separate
+This placement run compared the compact through-hole drafts with separate
 SMT overlays. The assemblies share circuit values, control
 behavior, the Seed pin map and the mechanical J1/J2 datums. Fixed panel
 parts and the rack and board-to-board connectors keep their through-hole
@@ -13,10 +13,11 @@ copied board files.
 The [two-board feasibility study](two-board-cv-feasibility.md) advances
 the fixed-control screen with a shared two-face Processor layout for
 both products and a separate PROG service-clearance comparison.
-[ADR 0011](decisions/0011-single-product-v1-layouts.md) adopts one product v1
-path per PCB. The original layout nicknames below identify recorded trials.
+[ADR 0011](decisions/0011-single-product-v1-layouts.md) adopts 8 HP T3K Mono
+and 10 HP ST3K Stereo with one SMT assembly face per PCB. The
+6 HP and 8 HP dimensions below are inputs to the compact placement run.
 
-## Historical trial configurations
+## Compact placement inputs
 
 | Board        | Assembly role                                                                        |
 | ------------ | ------------------------------------------------------------------------------------ |
@@ -26,8 +27,8 @@ path per PCB. The original layout nicknames below identify recorded trials.
 | Mono v1      | Through-hole 6 HP T3K I/O with panel ID 0x1.                                         |
 | Stereo v1    | Through-hole 8 HP ST3K I/O with panel ID 0x2.                                        |
 | Processor v2 | SMT core overlay for the same mechanical datums.                                     |
-| Mono v2      | SMT overlay for the 6 HP Mono fit screen. Code `0x3` is unassigned.                  |
-| Stereo v2    | SMT overlay for the 8 HP Stereo fit screen. Code `0x4` is unassigned.                |
+| Mono v2      | SMT overlay for the 6 HP Mono fit screen.                                            |
+| Stereo v2    | SMT overlay for the 8 HP Stereo fit screen.                                          |
 
 Dev v1 includes rack power conversion, Seed3 and both audio stages. In every
 mated case, rack power, Seed3, left audio, encoder filtering and the core
@@ -156,7 +157,7 @@ Dev v2 puts the Seed3 and shared core on the separate Processor PCB.
 The bare and two populated Dev v2 views use the same captured bench
 I/O placement with its control-body proxies and dual lands at **34
 resistor and 10 capacitor sites**. Nine sites already have alternate
-lands, including the fixed 5.1 kΩ front-end ID resistor. The trial adds
+lands, including the fixed front-end ID resistor footprint. The trial adds
 35 alternate sites and 86 temporary same-net ties alongside R305's two
 native ties. All three assembly views have identical copper and drills.
 KiCad reported zero physical errors in the baseline and trial, with
