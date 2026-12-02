@@ -29,7 +29,7 @@
 //                       kInputLevelDbu, so NAM 2's calibration lands on the
 //                       true level of plugging device A into device B.
 //   loudness normalize  the last NAM block always: capture loudness ->
-//                       -18 dB target, clamped to ±12 dB (unity without data).
+//                       -18 dB target (unity without data).
 //
 // T3K Pedal controls:
 //   INPUT_GAIN, OUTPUT_VOLUME, BASS, MID, TREBLE, NOISE_GATE_THRESHOLD knobs
@@ -374,7 +374,6 @@ static CaptureMeta ReadCaptureMeta(const uint8_t* data, uint32_t size)
 }
 
 static constexpr float kTargetLoudnessDb = -18.0f;
-static constexpr float kMaxNormalizeDb   = 12.0f;
 
 static inline float DbToGain(float db)
 {
@@ -387,13 +386,12 @@ static float InputCalibrationDb(const CaptureMeta& m)
     return m.has_input ? (kInputLevelDbu - m.input_dbu) : 0.0f;
 }
 
-// Loudness normalization: capture loudness -> target, clamped to ±12 dB.
+// Loudness normalization: capture loudness -> target. No clamp on the gain:
+// the only limit is the sanity range ReadCaptureMeta applies to the loudness
+// itself (-100..0 dB), which bounds it to -18..+82 dB.
 static float NormalizeDb(const CaptureMeta& m)
 {
-    if(!m.has_loudness)
-        return 0.0f;
-    float db = kTargetLoudnessDb - m.loudness;
-    return fmaxf(-kMaxNormalizeDb, fminf(kMaxNormalizeDb, db));
+    return m.has_loudness ? (kTargetLoudnessDb - m.loudness) : 0.0f;
 }
 
 // Compute every NAM block's pre/post gain for the loaded preset. Called from

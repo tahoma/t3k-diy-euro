@@ -100,8 +100,8 @@ the true level of plugging device A into device B (a pedal capture pushes an amp
 did). Without the data, block 1 is loudness-normalized like a last block.
 
 **Loudness normalize.** The last NAM block is always normalized: the capture's `loudness` metadata is brought to
-−18 dB, clamped to ±12 dB (unity without data). Calibration governs drive and feel; normalization governs the
-listening level, so overall volume doesn't swing with each capture.
+−18 dB (unity without data, or when the value is outside −100 to 0 dB). Calibration governs drive and feel;
+normalization governs the listening level, so overall volume doesn't swing with each capture.
 
 **Cab IR.** The IR is scaled to unity in-band gain: its mean power response over 100 Hz–5 kHz (log-spaced) is
 brought to 0 dB, so a cab leaves the loudness of the normalized NAM block essentially unchanged and NAM-only and
