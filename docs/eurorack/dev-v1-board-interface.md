@@ -41,7 +41,7 @@ current draft coverage, inter-board signals and isolated test sequence.
 The [product schematics](product-io-draft.md) show how the fixed jack, bypass and ID circuits mate to the common stages. The [bench serial receiver](dev-v1-midi-select-bus.md)
 uses the processor-local expansion header.
 Use the [16-position Dev selector](dev-v1-audio-and-id.md#panel-id-shunt)
-to exercise the three assigned identities and all reserved bands.
+to exercise all five assigned identities and the remaining reserved bands.
 Use the onboard Seed3 USB-C port for the first Dev v1 tests. Then qualify the
 [factory-terminated PROG connection and mount](usb-c-adapter.md#kit-assembly) on a fixture
 that reproduces the product I/O mounting and processor clearance. Test both
