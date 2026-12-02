@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "T3K_Processor")(type "KiCad")(uri "${KIPRJMOD}/T3K_Processor.pretty")(options "")(descr "Trial processor connector footprints"))
+)

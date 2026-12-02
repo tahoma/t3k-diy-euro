@@ -1,0 +1,246 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "39b61868-5b32-5251-95b4-f8db73738de2")
+	(paper "USLetter")
+	(title_block (title "T3K Eurorack - Stereo v1 right audio jacks") (comment 1 "#17 rack jack connections"))
+	(lib_symbols
+		(symbol "Connector_Audio:AudioJack2"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "J"
+			(at 0 8.89 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "AudioJack2"
+			(at 0 6.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Audio Jack, 2 Poles (Mono / TS)"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "audio jack receptacle mono phone headphone TS connector"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Jack*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "AudioJack2_0_1"
+			(rectangle
+				(start -3.81 0)
+				(end -2.54 -2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(rectangle
+				(start -2.54 3.81)
+				(end 2.54 -2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 0) (xy 0.635 -0.635) (xy 1.27 0) (xy 2.54 0)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 2.54) (xy -0.635 2.54) (xy -0.635 0) (xy -1.27 -0.635) (xy -1.905 0)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "AudioJack2_1_1"
+			(pin passive line
+				(at 5.08 2.54 180)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "S"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 0 180)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "T"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	)
+	(text "Stereo v1 I/O  /  right audio jacks" (at 20.32 20.32 0) (effects (font (size 2.29 2.29) (bold yes)) (justify left top)) (uuid "092b4778-5ad1-563c-bca3-3551be59c06d"))
+	(text "Draft #17  •  The right audio uses the local analog stage." (at 20.32 26.67 0) (effects (font (size 1.27 1.27) ) (justify left top)) (uuid "20c2f0b0-f470-5e5d-91e3-23f1c5c098de"))
+	(text "Rack input to the local stage" (at 20.32 46.99 0) (effects (font (size 1.65 1.65) (bold yes)) (justify left top)) (uuid "697c7c2d-35f5-506e-9f34-acde398ec1da"))
+	(text "Local output driver to rack jack" (at 20.32 97.79 0) (effects (font (size 1.65 1.65) (bold yes)) (justify left top)) (uuid "0c87263b-421e-5ec4-882e-aeaf9d7b8a18"))
+	(symbol (lib_id "Connector_Audio:AudioJack2") (at 45.72 66.04 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "96375069-03ad-5712-a9d2-def82a36525f")
+		(property "Reference" "J211" (at 45.72 58.42 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "IN.R" (at 45.72 60.96 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 45.72 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 45.72 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "Unbalanced TS audio input. Exact connector and mounting are pending physical review." (at 45.72 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "S" (uuid "914a239b-bd8e-5d80-a428-b3690040926b"))
+		(pin "T" (uuid "5efde862-105a-5999-9159-0d723ffba873"))
+		(instances (project "t3k-euro-stereo-v1-io" (path "/7216be87-4c7e-4f09-b7c2-2ad3c0e1da91/1dedad00-2474-4d13-a8b3-c3c42d9c2602" (reference "J211") (unit 1))))
+	)
+	(symbol (lib_id "Connector_Audio:AudioJack2") (at 198.12 115.57 180) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "86283ad8-74ee-55e6-b69a-6402f4403e19")
+		(property "Reference" "J212" (at 198.12 105.41 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "OUT.R" (at 198.12 107.95 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 198.12 115.57 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 198.12 115.57 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "Unbalanced TS audio output. Exact connector and mounting are pending physical review." (at 198.12 115.57 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "S" (uuid "825f8ab2-e6a4-5181-8811-f0d853f29d5c"))
+		(pin "T" (uuid "1a7f3b64-dc1c-50c6-bd47-5508759de803"))
+		(instances (project "t3k-euro-stereo-v1-io" (path "/7216be87-4c7e-4f09-b7c2-2ad3c0e1da91/1dedad00-2474-4d13-a8b3-c3c42d9c2602" (reference "J212") (unit 1))))
+	)
+	(wire (pts (xy 50.8 63.5) (xy 73.66 63.5)) (stroke (width 0) (type default)) (uuid "be4531db-e02d-52c3-bc30-a0ea1564c597"))
+	(hierarchical_label "AGND" (shape passive) (at 73.66 63.5 0) (effects (font (size 1.13 1.13)) (justify left)) (uuid "4be3998e-e785-5d7b-9f03-2b1a6f84f5f3"))
+	(wire (pts (xy 193.04 118.11) (xy 181.61 118.11)) (stroke (width 0) (type default)) (uuid "97036a14-9820-569e-b36e-08480a63b9bd"))
+	(wire (pts (xy 181.61 118.11) (xy 181.61 128.27)) (stroke (width 0) (type default)) (uuid "d6797f4e-61fe-5282-8b5b-633d5ab659bc"))
+	(wire (pts (xy 181.61 128.27) (xy 163.83 128.27)) (stroke (width 0) (type default)) (uuid "52d77286-1ea8-5f2a-b184-1579a94ce3d7"))
+	(label "AGND" (at 163.83 128.27 0) (effects (font (size 1.02 1.02)) (justify left bottom)) (uuid "3c81646d-f70e-5a07-ba29-f1c192af36eb"))
+	(label "RACK_AUDIO_OUT_R" (at 58.42 115.57 0) (effects (font (size 1.13 1.13)) (justify left bottom)) (uuid "e876c410-1091-57c1-8f88-d68d7cfc8c33"))
+	(wire (pts (xy 50.8 66.04) (xy 118.11 66.04)) (stroke (width 0) (type default)) (uuid "00861ff7-8283-5f18-abd2-b68255fccce3"))
+	(wire (pts (xy 58.42 115.57) (xy 193.04 115.57)) (stroke (width 0) (type default)) (uuid "074899c6-ad61-57d0-b1a7-c370d1b2770b"))
+	(label "RACK_AUDIO_IN_R" (at 118.11 66.04 0) (effects (font (size 1.13 1.13)) (justify left bottom)) (uuid "d9198531-f65e-585b-b93e-55d0723bde10"))
+	(text "IN.L to IN.R normaling is a #17 design item. The jacks are independent in this draft." (at 20.32 148.59 0) (effects (font (size 1.27 1.27) ) (justify left top)) (uuid "0dca319b-0eb4-5b27-9ab7-3a25a1a5a0b9"))
+	(sheet (at 200.66 46.99) (size 60.96 38.1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(stroke (width 0) (type solid)) (fill (color 0 0 0 0))
+		(uuid "e149f1e9-48f5-5308-acd1-20a57a93bee8")
+		(property "Sheetname" "Right audio stage" (at 200.66 45.72 0) (effects (font (size 1.52 1.52)) (justify left bottom)))
+		(property "Sheetfile" "t3k-euro-stereo-v1-audio-right-stage.kicad_sch" (at 200.66 86.36 0) (effects (font (size 0.9 0.9)) (justify left top)))
+		(pin "AUDIO_+12V" passive (at 200.66 50.8 180) (effects (font (size 1.27 1.27)) (justify left)) (uuid "39c28aea-a474-5eae-bc30-215d913fcd8c"))
+		(pin "AUDIO_-12V" passive (at 200.66 55.88 180) (effects (font (size 1.27 1.27)) (justify left)) (uuid "1cdff590-dd6d-5761-8a8d-271d33d24c19"))
+		(pin "AGND" passive (at 200.66 60.96 180) (effects (font (size 1.27 1.27)) (justify left)) (uuid "28e4c77b-96f3-5d56-9fb8-06a51ae0a8d6"))
+		(pin "RACK_AUDIO_IN_R" passive (at 200.66 66.04 180) (effects (font (size 1.27 1.27)) (justify left)) (uuid "dfbc26b6-985a-5823-a7c1-a8fa50c6f904"))
+		(pin "RACK_AUDIO_OUT_R" passive (at 200.66 71.12 180) (effects (font (size 1.27 1.27)) (justify left)) (uuid "06411432-014c-51f9-8382-6319219d8320"))
+		(pin "SEED_AUDIO_IN_R" passive (at 200.66 76.2 180) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8d087e60-c248-5e7b-88a8-a03e18734a94"))
+		(pin "SEED_AUDIO_OUT_R" passive (at 200.66 81.28 180) (effects (font (size 1.27 1.27)) (justify left)) (uuid "05aab7fc-8d80-50ec-b8c1-7be9198f795a"))
+		(instances (project "t3k-euro-stereo-v1-io" (path "/7216be87-4c7e-4f09-b7c2-2ad3c0e1da91/39b61868-5b32-5251-95b4-f8db73738de2" (page "9"))))
+	)
+	(wire (pts (xy 172.72 50.8) (xy 200.66 50.8)) (stroke (width 0) (type default)) (uuid "6215f32d-2c82-5e5a-80e5-2af23b84fa02"))
+	(hierarchical_label "AUDIO_+12V" (shape passive) (at 172.72 50.8 180) (effects (font (size 1.13 1.13)) (justify right)) (uuid "9bd98d5e-7206-5783-9229-96d360e973ff"))
+	(wire (pts (xy 172.72 55.88) (xy 200.66 55.88)) (stroke (width 0) (type default)) (uuid "2f3b345a-d28f-551e-902d-078d8452f0fd"))
+	(hierarchical_label "AUDIO_-12V" (shape passive) (at 172.72 55.88 180) (effects (font (size 1.13 1.13)) (justify right)) (uuid "bf6ee96c-5374-5103-bed9-05baaea1fba2"))
+	(wire (pts (xy 172.72 60.96) (xy 200.66 60.96)) (stroke (width 0) (type default)) (uuid "5597f401-ae47-532b-a804-16949642adf1"))
+	(label "AGND" (at 172.72 60.96 0) (effects (font (size 1.13 1.13)) (justify left bottom)) (uuid "5ba78ad3-41c4-507a-aaa3-958d26029766"))
+	(wire (pts (xy 172.72 66.04) (xy 200.66 66.04)) (stroke (width 0) (type default)) (uuid "51257704-b366-599a-8f02-2aeb9d8bc17f"))
+	(label "RACK_AUDIO_IN_R" (at 172.72 66.04 0) (effects (font (size 1.13 1.13)) (justify left bottom)) (uuid "7f549214-09f9-5460-a592-02eb09ce4fe0"))
+	(wire (pts (xy 172.72 71.12) (xy 200.66 71.12)) (stroke (width 0) (type default)) (uuid "2c7339e2-50ba-52dd-b73b-b2b7179b9b1f"))
+	(label "RACK_AUDIO_OUT_R" (at 172.72 71.12 0) (effects (font (size 1.13 1.13)) (justify left bottom)) (uuid "8fe9384a-6eb8-5675-9685-f5226cff510f"))
+	(wire (pts (xy 172.72 76.2) (xy 200.66 76.2)) (stroke (width 0) (type default)) (uuid "3e6896a2-d6bd-5087-89d5-4312edf90c99"))
+	(hierarchical_label "SEED_AUDIO_IN_R" (shape passive) (at 172.72 76.2 180) (effects (font (size 1.13 1.13)) (justify right)) (uuid "7565c316-62a1-5f27-b3ba-42dd3bac1f38"))
+	(wire (pts (xy 172.72 81.28) (xy 200.66 81.28)) (stroke (width 0) (type default)) (uuid "290f5cd9-02f8-56f5-9cbc-379c78437cca"))
+	(hierarchical_label "SEED_AUDIO_OUT_R" (shape passive) (at 172.72 81.28 180) (effects (font (size 1.13 1.13)) (justify right)) (uuid "7b91d51c-3bf5-5ccf-97a3-077e59f54569"))
+	(embedded_fonts no)
+)

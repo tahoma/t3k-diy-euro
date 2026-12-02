@@ -1,0 +1,318 @@
+(kicad_sch
+  (version 20260306)
+  (generator "eeschema")
+  (generator_version "10.0")
+  (uuid "26eefd85-8a14-5613-bffb-8c83a29d2b91")
+  (paper "USLetter")
+  (title_block (title "T3K Eurorack - Dev v2 fixed front-end ID") (comment 1 "Bench draft - qualification pending"))
+	(lib_symbols
+	(symbol "Device:R"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "R"
+			(at 2.032 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R"
+			(at 0 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.778 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "R_0_1"
+			(rectangle
+				(start -1.016 -2.54)
+				(end 1.016 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "Connector:TestPoint"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.762)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "TP"
+			(at 0 6.858 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TestPoint"
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 5.08 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 5.08 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "test point tp"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Pin* Test*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "TestPoint_0_1"
+			(circle
+				(center 0 3.302)
+				(radius 0.762)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "TestPoint_1_1"
+			(pin passive line
+				(at 0 0 90)
+				(length 2.54)
+				(name "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	)
+	(text "Dev v2 fixed front-end ID • 0x5" (at 25.4 24.13 0) (effects (font (size 2.29 2.29) (bold yes)) (justify left top)) (uuid "5f51d3cf-6d6e-e81b-c48e-2d5f3ff9149a"))
+	(text "J2.19 sense to Seed A7 / D22 / H29, J2.20 analog return" (at 25.4 31.75 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "ac81fc1d-72cb-dc44-509a-711301ed0d61"))
+	(hierarchical_label "FRONTEND_ID_ADC" (shape passive) (at 83.82 73.66 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "e8250e50-4548-0c37-0e05-6b8c6ca58713"))
+	(wire (pts (xy 83.82 73.66) (xy 129.54 73.66)) (stroke (width 0) (type default)) (uuid "f4f5bdb1-128a-c6c9-21d5-f1fcfe665201"))
+	(junction (at 129.54 73.66) (diameter 0) (color 0 0 0 0) (uuid "c0d2e5e4-4d88-88a8-4830-36e7b2daf7af"))
+	(wire (pts (xy 129.54 73.66) (xy 129.54 80.01)) (stroke (width 0) (type default)) (uuid "4fefb2a9-7568-33a3-b4bf-31145e98fcf2"))
+	(wire (pts (xy 129.54 73.66) (xy 161.29 73.66)) (stroke (width 0) (type default)) (uuid "986fdefd-1c63-4985-81aa-8b881e52afb5"))
+	(symbol (lib_id "Connector:TestPoint") (at 161.29 73.66 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "1dba29f8-9f89-5c43-a208-0463bff324c5")
+		(property "Reference" "TP301" (at 161.29 66.04 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "FRONTEND_ID_ADC" (at 161.29 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical" (at 161.29 73.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 161.29 73.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 161.29 73.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "e1900404-cd60-5123-8ada-1ff26fb52e8e"))
+		(instances (project "t3k-euro-dev-v2" (path "/13042eb3-eb45-587c-b320-c80b4bfafb77/c943089c-e507-5ec8-a096-6b5a801fdbc0" (reference "TP301") (unit 1))))
+	)
+	(symbol (lib_id "Device:R") (at 129.54 83.82 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "841d233d-0cfd-5599-8160-1a06063bdcc7")
+		(property "Reference" "R305" (at 140.97 82.55 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "5.1 kΩ / 1%" (at 140.97 85.09 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "T3K_Dev_Tuning:R_Axial_P7.62mm_or_1206" (at 129.54 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 129.54 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "Fixed coding resistor for Dev v2 (0x5). Fit one axial or 1206 package." (at 129.54 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "e58e8737-9d20-5ee1-85f5-798c0b976e37"))
+		(pin "2" (uuid "437d214d-50a2-5beb-b494-79e0cc952c2e"))
+		(instances (project "t3k-euro-dev-v2" (path "/13042eb3-eb45-587c-b320-c80b4bfafb77/c943089c-e507-5ec8-a096-6b5a801fdbc0" (reference "R305") (unit 1))))
+	)
+	(wire (pts (xy 129.54 87.63) (xy 129.54 100.33)) (stroke (width 0) (type default)) (uuid "d80c651f-1cea-68ad-03a7-148043503ba5"))
+	(wire (pts (xy 83.82 100.33) (xy 129.54 100.33)) (stroke (width 0) (type default)) (uuid "0cd40003-1b90-677b-08f2-4776a8569950"))
+	(junction (at 129.54 100.33) (diameter 0) (color 0 0 0 0) (uuid "078195ba-5901-cbae-cc22-b033212ead01"))
+	(wire (pts (xy 129.54 100.33) (xy 161.29 100.33)) (stroke (width 0) (type default)) (uuid "8f47ee68-ad23-bf0e-a049-63297e300d53"))
+	(hierarchical_label "AGND" (shape passive) (at 83.82 100.33 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "9b11456a-02a3-cd35-38bf-f2c8dc9e4a90"))
+	(symbol (lib_id "Connector:TestPoint") (at 161.29 100.33 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "fef875ef-59d3-5a33-a9a1-df4e7c27b774")
+		(property "Reference" "TP302" (at 161.29 92.71 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "AGND" (at 161.29 95.25 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical" (at 161.29 100.33 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 161.29 100.33 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 161.29 100.33 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "1f44a15b-bb84-5580-b466-b7a26bace9f8"))
+		(instances (project "t3k-euro-dev-v2" (path "/13042eb3-eb45-587c-b320-c80b4bfafb77/c943089c-e507-5ec8-a096-6b5a801fdbc0" (reference "TP302") (unit 1))))
+	)
+	(text "The Processor supplies the 10 kΩ pull-up. Probe TP301 relative to TP302.\nFit one R305 package and qualify the settled 0x5 ADC reading on the mated pair." (at 25.4 116.84 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "9b9c14c1-9272-b292-97dc-a808de976471"))
+	(embedded_fonts no)
+)

@@ -1,0 +1,1176 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "e149f1e9-48f5-5308-acd1-20a57a93bee8")
+	(paper "USLetter")
+	(title_block (title "ST3K Stereo v1 I/O - Right audio stage") (comment 1 "#17 shared rack-to-codec audio draft"))
+	(lib_symbols
+		(symbol "Amplifier_Operational:LM2904"
+		(pin_names
+			(offset 0.127)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "U"
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "LM2904"
+			(at 0 -5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/lm358.pdf"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Dual Operational Amplifiers, DIP-8/SOIC-8/TSSOP-8/VSSOP-8"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_locked" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "dual opamp"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "SOIC*3.9x4.9mm*P1.27mm* DIP*W7.62mm* TO*99* OnSemi*Micro8* TSSOP*3x3mm*P0.65mm* TSSOP*4.4x3mm*P0.65mm* MSOP*3x3mm*P0.65mm* SSOP*3.9x4.9mm*P0.635mm* LFCSP*2x2mm*P0.5mm* *SIP* SOIC*5.3x6.2mm*P1.27mm*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "LM2904_1_1"
+			(polyline
+				(pts
+					(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(pin output line
+				(at 7.62 0 180)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -7.62 -2.54 0)
+				(length 2.54)
+				(name "-"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -7.62 2.54 0)
+				(length 2.54)
+				(name "+"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "LM2904_2_1"
+			(polyline
+				(pts
+					(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(pin input line
+				(at -7.62 2.54 0)
+				(length 2.54)
+				(name "+"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -7.62 -2.54 0)
+				(length 2.54)
+				(name "-"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 7.62 0 180)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "LM2904_3_1"
+			(pin power_in line
+				(at -2.54 -7.62 90)
+				(length 3.81)
+				(name "V-"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at -2.54 7.62 270)
+				(length 3.81)
+				(name "V+"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "Device:C"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C"
+			(at 0.635 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0.9652 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "C_0_1"
+			(polyline
+				(pts
+					(xy -2.032 0.762) (xy 2.032 0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 -0.762) (xy 2.032 -0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "C_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "Device:R"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "R"
+			(at 2.032 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R"
+			(at 0 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.778 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "R_0_1"
+			(rectangle
+				(start -1.016 -2.54)
+				(end 1.016 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "Device:D_Schottky"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "D"
+			(at 0 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "D_Schottky"
+			(at 0 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Schottky diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "diode Schottky"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "D_Schottky_0_1"
+			(polyline
+				(pts
+					(xy -1.905 0.635) (xy -1.905 1.27) (xy -1.27 1.27) (xy -1.27 -1.27) (xy -0.635 -1.27) (xy -0.635 -0.635)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 0) (xy -1.27 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "D_Schottky_1_1"
+			(pin passive line
+				(at -3.81 0 0)
+				(length 2.54)
+				(name "K"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 3.81 0 180)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "Connector:TestPoint"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.762)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "TP"
+			(at 0 6.858 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TestPoint"
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 5.08 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 5.08 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "test point tp"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Pin* Test*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "TestPoint_0_1"
+			(circle
+				(center 0 3.302)
+				(radius 0.762)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "TestPoint_1_1"
+			(pin passive line
+				(at 0 0 90)
+				(length 2.54)
+				(name "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	)
+	(text "Analog rails from shared processor power" (at 20.32 34.29 0) (effects (font (size 1.65 1.65) (bold yes)) (justify left top)) (uuid "6870ca8a-1852-5932-89ce-12e7664d4e66"))
+	(hierarchical_label "AUDIO_+12V" (shape passive) (at 25.40 40.64 180) (effects (font (size 1.13 1.13)) (justify right)) (uuid "0a892912-b158-5f86-bebb-9c43294ce189"))
+	(hierarchical_label "AUDIO_-12V" (shape passive) (at 25.40 68.58 180) (effects (font (size 1.13 1.13)) (justify right)) (uuid "7b040055-667f-59bf-80a8-76e7df338c15"))
+	(hierarchical_label "AGND" (shape passive) (at 25.40 73.66 180) (effects (font (size 1.13 1.13)) (justify right)) (uuid "e6adcddb-10a7-5832-8166-df32a24308f6"))
+	(symbol (lib_id "Amplifier_Operational:LM2904") (at 147.32 50.80 0) (unit 3)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "9e5b1b26-505f-5592-b865-28ce3388f2e6")
+		(property "Reference" "U21" (at 157.48 48.26 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "AD823ARZ-R7" (at 157.48 50.80 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm" (at 147.32 50.80 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/ad823.pdf" (at 147.32 50.80 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "AD823ARZ-R7 dual JFET-input amplifier, narrow SOIC-8. LM2904 symbol uses the matching pin map." (at 147.32 50.80 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "4" (uuid "f670928a-aa6c-52ea-8130-30ba82ebe147"))
+		(pin "8" (uuid "2eb32f39-f548-5b06-8a5f-7dbcfaed550b"))
+		(instances (project "t3k-euro-stereo-v1-io" (path "/7216be87-4c7e-4f09-b7c2-2ad3c0e1da91/39b61868-5b32-5251-95b4-f8db73738de2/e149f1e9-48f5-5308-acd1-20a57a93bee8" (reference "U21") (unit 3))))
+	)
+	(symbol (lib_id "Device:C") (at 180.34 48.26 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "b740d3e0-d79c-5ce2-9ef6-efb113884110")
+		(property "Reference" "C211" (at 187.96 45.72 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "100 nF" (at 187.96 48.26 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm" (at 180.34 48.26 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 180.34 48.26 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "Place near the op-amp supply pins." (at 180.34 48.26 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "b3ce347f-bbfa-5a90-b42d-7d0760224c40"))
+		(pin "2" (uuid "e517037a-4c8c-568c-bfc8-9b01280430a0"))
+		(instances (project "t3k-euro-stereo-v1-io" (path "/7216be87-4c7e-4f09-b7c2-2ad3c0e1da91/39b61868-5b32-5251-95b4-f8db73738de2/e149f1e9-48f5-5308-acd1-20a57a93bee8" (reference "C211") (unit 1))))
+	)
+	(symbol (lib_id "Device:C") (at 180.34 62.23 180) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "4f3f2644-20f1-5fef-8c93-c7112b8881f8")
+		(property "Reference" "C212" (at 187.96 59.69 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "100 nF" (at 187.96 62.23 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm" (at 180.34 62.23 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 180.34 62.23 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "Place near the op-amp supply pins." (at 180.34 62.23 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "4d89bc4c-c166-516a-9d4f-0a76b082b207"))
+		(pin "2" (uuid "de5935c5-21a9-5c57-867e-e1888f459f4a"))
+		(instances (project "t3k-euro-stereo-v1-io" (path "/7216be87-4c7e-4f09-b7c2-2ad3c0e1da91/39b61868-5b32-5251-95b4-f8db73738de2/e149f1e9-48f5-5308-acd1-20a57a93bee8" (reference "C212") (unit 1))))
+	)
+	(wire (pts (xy 25.40 40.64) (xy 144.78 40.64)) (stroke (width 0) (type default)) (uuid "ef3f9e19-5b60-5588-9c55-39f80c285b37"))
+	(wire (pts (xy 144.78 40.64) (xy 180.34 40.64)) (stroke (width 0) (type default)) (uuid "11cdd679-435c-5a1f-b88d-e2840394f43c"))
+	(wire (pts (xy 180.34 40.64) (xy 180.34 44.45)) (stroke (width 0) (type default)) (uuid "103c8a64-ddf4-5cd0-896b-2f1e6190fc52"))
+	(wire (pts (xy 144.78 40.64) (xy 144.78 43.18)) (stroke (width 0) (type default)) (uuid "22e70596-a3a9-5c8a-b587-6faa2c334bcc"))
+	(junction (at 144.78 40.64) (diameter 0) (color 0 0 0 0) (uuid "751771ae-a491-5f82-afae-897ccad07662"))
+	(wire (pts (xy 25.40 68.58) (xy 144.78 68.58)) (stroke (width 0) (type default)) (uuid "5c849e47-72dd-5478-8bd7-a5032f14391c"))
+	(wire (pts (xy 144.78 68.58) (xy 180.34 68.58)) (stroke (width 0) (type default)) (uuid "28f1fca1-1e3b-5201-90f5-30017d64bc08"))
+	(wire (pts (xy 180.34 68.58) (xy 180.34 66.04)) (stroke (width 0) (type default)) (uuid "34a9dc87-b255-5270-9b01-c6fba0ab87f6"))
+	(wire (pts (xy 144.78 68.58) (xy 144.78 58.42)) (stroke (width 0) (type default)) (uuid "b9505855-1eae-5a05-8a6c-d9a7114fbf4a"))
+	(junction (at 144.78 68.58) (diameter 0) (color 0 0 0 0) (uuid "dc4dd5fa-51e9-50ec-80d4-30331d9f4b3f"))
+	(wire (pts (xy 180.34 52.07) (xy 180.34 55.88)) (stroke (width 0) (type default)) (uuid "08dcdf83-2617-5b3e-b16a-c4e8df7819ec"))
+	(wire (pts (xy 180.34 55.88) (xy 180.34 58.42)) (stroke (width 0) (type default)) (uuid "29478857-de96-593b-90c4-c8b95a8cf91b"))
+	(wire (pts (xy 180.34 55.88) (xy 215.90 55.88)) (stroke (width 0) (type default)) (uuid "7dd2e917-e4b2-5daf-89f9-48e75dd3cacc"))
+	(wire (pts (xy 215.90 55.88) (xy 215.90 73.66)) (stroke (width 0) (type default)) (uuid "211531af-0d3d-54db-8baa-832f137f631d"))
+	(junction (at 180.34 55.88) (diameter 0) (color 0 0 0 0) (uuid "99e8da68-e233-5acc-918d-ce90574f3797"))
+	(wire (pts (xy 25.40 73.66) (xy 215.90 73.66)) (stroke (width 0) (type default)) (uuid "e097b7f0-826b-50ba-8399-63b912b0beba"))
+	(wire (pts (xy 215.90 73.66) (xy 264.16 73.66)) (stroke (width 0) (type default)) (uuid "a000569b-d56e-599c-af8b-4da89e1dd310"))
+	(wire (pts (xy 264.16 73.66) (xy 264.16 121.92)) (stroke (width 0) (type default)) (uuid "ff076e27-d40e-5014-a505-8d16062793a9"))
+	(junction (at 215.90 73.66) (diameter 0) (color 0 0 0 0) (uuid "83640511-1276-553c-b306-d4cc2a519bd9"))
+	(text "Right input  /  100 kΩ and nominal −0.10 gain to Seed3" (at 20.32 79.00 0) (effects (font (size 1.65 1.65) (bold yes)) (justify left top)) (uuid "bfbb4bce-9dcc-5e9d-81c7-68e6c7f8e02e"))
+	(symbol (lib_id "Device:R") (at 72.39 93.98 90) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "9ef14b25-7519-5e31-bb9f-f4f15240dda8")
+		(property "Reference" "R211" (at 72.39 88.90 90) (effects (font (size 1.27 1.27))))
+		(property "Value" "100 kΩ 1%" (at 72.39 91.44 90) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal" (at 72.39 93.98 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 72.39 93.98 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "First series resistor. Nominal jack input impedance and fault-current limit." (at 72.39 93.98 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "43de2f79-4fec-5289-bb46-19402bc60125"))
+		(pin "2" (uuid "c7a50ca2-e8e0-5a37-8be9-3c89d443b58f"))
+		(instances (project "t3k-euro-stereo-v1-io" (path "/7216be87-4c7e-4f09-b7c2-2ad3c0e1da91/39b61868-5b32-5251-95b4-f8db73738de2/e149f1e9-48f5-5308-acd1-20a57a93bee8" (reference "R211") (unit 1))))
+	)
+	(wire (pts (xy 52.07 93.98) (xy 68.58 93.98)) (stroke (width 0) (type default)) (uuid "448efeaa-c786-5dfc-b88a-36bb4f6d28b3"))
+	(wire (pts (xy 76.20 93.98) (xy 88.90 93.98)) (stroke (width 0) (type default)) (uuid "62e1bc9c-b8ab-5ab5-bcef-b9d34a44a82c"))
+	(wire (pts (xy 88.90 93.98) (xy 106.68 93.98)) (stroke (width 0) (type default)) (uuid "7a37fd0b-de00-5949-800a-52e26161ee66"))
+	(wire (pts (xy 106.68 93.98) (xy 123.19 93.98)) (stroke (width 0) (type default)) (uuid "8bf00f86-aa66-5b4f-8b11-38e8979bfdc2"))
+	(label "AUDIO_IN_SUM_R" (at 106.68 93.98 0) (effects (font (size 1.02 1.02)) (justify left bottom)) (uuid "b52b892a-bc70-5c75-9699-a08c48d43eb9"))
+	(junction (at 88.90 93.98) (diameter 0) (color 0 0 0 0) (uuid "c37be447-c55f-56ed-9216-9230b658ea54"))
+	(junction (at 106.68 93.98) (diameter 0) (color 0 0 0 0) (uuid "e728fed9-4156-569d-af3f-0bf7b4b808b8"))
+	(symbol (lib_id "Device:D_Schottky") (at 76.20 104.14 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "80347237-e128-564b-9bcc-5a159396dc41")
+		(property "Reference" "D211" (at 76.20 99.06 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "BAT46" (at 76.20 101.60 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal" (at 76.20 104.14 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/bat46rl.pdf" (at 76.20 104.14 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "Schottky signal clamp to AGND. Anti-parallel pair." (at 76.20 104.14 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "3c637b79-5cd1-596f-91f0-ae36b7132e5f"))
+		(pin "2" (uuid "5b02c9de-a33f-5719-aa22-357b08b43bbd"))
+		(instances (project "t3k-euro-stereo-v1-io" (path "/7216be87-4c7e-4f09-b7c2-2ad3c0e1da91/39b61868-5b32-5251-95b4-f8db73738de2/e149f1e9-48f5-5308-acd1-20a57a93bee8" (reference "D211") (unit 1))))
+	)
+	(symbol (lib_id "Device:D_Schottky") (at 76.20 114.30 180) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "0aef506d-fc8e-5828-bd09-2a98ea2551af")
+		(property "Reference" "D212" (at 76.20 109.22 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "BAT46" (at 76.20 111.76 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal" (at 76.20 114.30 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/bat46rl.pdf" (at 76.20 114.30 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "Schottky signal clamp to AGND. Anti-parallel pair." (at 76.20 114.30 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "241cf406-2bae-5fb0-b5ed-53f6a78cbfc7"))
+		(pin "2" (uuid "ac090b2a-079e-57f4-a8d1-762f57b733c7"))
+		(instances (project "t3k-euro-stereo-v1-io" (path "/7216be87-4c7e-4f09-b7c2-2ad3c0e1da91/39b61868-5b32-5251-95b4-f8db73738de2/e149f1e9-48f5-5308-acd1-20a57a93bee8" (reference "D212") (unit 1))))
+	)
+	(wire (pts (xy 88.90 93.98) (xy 88.90 104.14)) (stroke (width 0) (type default)) (uuid "a3a8adb2-968a-59a0-9366-7922f7ee91f4"))
+	(wire (pts (xy 88.90 104.14) (xy 88.90 114.30)) (stroke (width 0) (type default)) (uuid "1f184d8a-87f9-50f9-b1ff-66cab2ed3a50"))
+	(wire (pts (xy 80.01 104.14) (xy 88.90 104.14)) (stroke (width 0) (type default)) (uuid "47486421-9b46-5baf-b782-77a5aa80876c"))
+	(junction (at 88.90 104.14) (diameter 0) (color 0 0 0 0) (uuid "c36ff3a5-1463-54d4-8ad8-ee48a36450fe"))
+	(wire (pts (xy 80.01 114.30) (xy 88.90 114.30)) (stroke (width 0) (type default)) (uuid "01b4515a-fdcc-567c-af3f-76ea0d791b70"))
+	(wire (pts (xy 72.39 104.14) (xy 63.50 104.14)) (stroke (width 0) (type default)) (uuid "ba28aff5-e23f-51a5-9e7f-78811893f4a7"))
+	(wire (pts (xy 63.50 104.14) (xy 63.50 114.30)) (stroke (width 0) (type default)) (uuid "ffad340e-371b-5f63-9a92-a2e1303beb13"))
+	(wire (pts (xy 63.50 114.30) (xy 72.39 114.30)) (stroke (width 0) (type default)) (uuid "936c5f67-b523-5e93-83cc-bac0122bfd98"))
+	(symbol (lib_id "Amplifier_Operational:LM2904") (at 130.81 91.44 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "324520f0-be84-596c-88f4-40d62567258f")
+		(property "Reference" "U21" (at 133.35 82.55 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "AD823ARZ-R7" (at 133.35 85.09 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm" (at 130.81 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/ad823.pdf" (at 130.81 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "AD823ARZ-R7 dual JFET-input amplifier, narrow SOIC-8. LM2904 symbol uses the matching pin map." (at 130.81 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "12d2f9e8-b9da-5e1b-8044-335f75a2407f"))
+		(pin "2" (uuid "16232474-076d-504a-85f9-622d3ef98dce"))
+		(pin "3" (uuid "3f8837f9-6cc3-5216-a976-6449cf35304d"))
+		(instances (project "t3k-euro-stereo-v1-io" (path "/7216be87-4c7e-4f09-b7c2-2ad3c0e1da91/39b61868-5b32-5251-95b4-f8db73738de2/e149f1e9-48f5-5308-acd1-20a57a93bee8" (reference "U21") (unit 1))))
+	)
+	(wire (pts (xy 123.19 88.90) (xy 114.30 88.90)) (stroke (width 0) (type default)) (uuid "62e3d377-0f50-5aa6-93d6-d6fe1f8c0bf5"))
+	(symbol (lib_id "Device:R") (at 128.27 104.14 90) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "9e2ebf67-ae9f-56d8-851e-226b8078f85e")
+		(property "Reference" "R212" (at 128.27 99.06 90) (effects (font (size 1.27 1.27))))
+		(property "Value" "75.0 kΩ" (at 128.27 101.60 90) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal" (at 128.27 104.14 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 128.27 104.14 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 128.27 104.14 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "3af52a15-87be-5ec1-a4ae-1b4453bc4e7d"))
+		(pin "2" (uuid "f3f0ebce-7119-5790-a83a-5b89574a92d4"))
+		(instances (project "t3k-euro-stereo-v1-io" (path "/7216be87-4c7e-4f09-b7c2-2ad3c0e1da91/39b61868-5b32-5251-95b4-f8db73738de2/e149f1e9-48f5-5308-acd1-20a57a93bee8" (reference "R212") (unit 1))))
+	)
+	(symbol (lib_id "Device:C") (at 128.27 114.30 90) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "0af14f51-0d07-5a07-abcd-33b1a0992daa")
+		(property "Reference" "C213" (at 128.27 109.22 90) (effects (font (size 1.27 1.27))))
+		(property "Value" "20 pF C0G" (at 128.27 111.76 90) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm" (at 128.27 114.30 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 128.27 114.30 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 128.27 114.30 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "f79660b2-63e9-57df-8f97-d8d6e8f6a3b6"))
+		(pin "2" (uuid "334e28c1-8b24-5058-81f0-6b111cfb858e"))
+		(instances (project "t3k-euro-stereo-v1-io" (path "/7216be87-4c7e-4f09-b7c2-2ad3c0e1da91/39b61868-5b32-5251-95b4-f8db73738de2/e149f1e9-48f5-5308-acd1-20a57a93bee8" (reference "C213") (unit 1))))
+	)
+	(wire (pts (xy 106.68 93.98) (xy 106.68 104.14)) (stroke (width 0) (type default)) (uuid "addeb29b-1385-5360-b1fa-4fcf1bfa661f"))
+	(wire (pts (xy 106.68 104.14) (xy 106.68 114.30)) (stroke (width 0) (type default)) (uuid "10ba5929-6af8-5e36-ac71-65bb717469d8"))
+	(wire (pts (xy 106.68 104.14) (xy 124.46 104.14)) (stroke (width 0) (type default)) (uuid "01e2f2ba-2c46-5c07-8ab5-1338eeff2e28"))
+	(junction (at 106.68 104.14) (diameter 0) (color 0 0 0 0) (uuid "cecba521-5d33-5b29-8a74-52224a39bd7f"))
+	(wire (pts (xy 106.68 114.30) (xy 124.46 114.30)) (stroke (width 0) (type default)) (uuid "24154395-1dba-5d72-888f-ae4a60646209"))
+	(wire (pts (xy 132.08 104.14) (xy 149.86 104.14)) (stroke (width 0) (type default)) (uuid "012d250b-8302-5355-b9ff-675637dbcc96"))
+	(junction (at 149.86 104.14) (diameter 0) (color 0 0 0 0) (uuid "97104c20-25aa-50d6-8bbf-40fe15ec9b91"))
+	(wire (pts (xy 132.08 114.30) (xy 149.86 114.30)) (stroke (width 0) (type default)) (uuid "922187f0-bc12-5bb6-bbb5-03b61a7c76f9"))
+	(wire (pts (xy 149.86 114.30) (xy 149.86 104.14)) (stroke (width 0) (type default)) (uuid "3d2671ad-866f-57b9-94f5-7217a5a67d55"))
+	(wire (pts (xy 149.86 104.14) (xy 149.86 91.44)) (stroke (width 0) (type default)) (uuid "e4c1458e-ecc3-5acc-b1ff-6cfc137c6496"))
+	(junction (at 149.86 91.44) (diameter 0) (color 0 0 0 0) (uuid "4249cf42-a09c-5d84-bd99-a112ec21d25d"))
+	(symbol (lib_id "Device:R") (at 165.10 91.44 90) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "aa5d9c2d-3fd6-5c32-8729-3143bbf279ed")
+		(property "Reference" "R213" (at 165.10 86.36 90) (effects (font (size 1.27 1.27))))
+		(property "Value" "1.30 kΩ" (at 165.10 88.90 90) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal" (at 165.10 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 165.10 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 165.10 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "7b2a0576-6f5c-5881-89ee-706716dddff9"))
+		(pin "2" (uuid "04cfd472-0d24-5555-b3e9-febe7c2ff059"))
+		(instances (project "t3k-euro-stereo-v1-io" (path "/7216be87-4c7e-4f09-b7c2-2ad3c0e1da91/39b61868-5b32-5251-95b4-f8db73738de2/e149f1e9-48f5-5308-acd1-20a57a93bee8" (reference "R213") (unit 1))))
+	)
+	(symbol (lib_id "Device:R") (at 193.04 104.14 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "7ac20afc-7afc-587b-88df-8ee4570438d2")
+		(property "Reference" "R214" (at 200.66 101.60 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "200 Ω" (at 200.66 104.14 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal" (at 193.04 104.14 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 193.04 104.14 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 193.04 104.14 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "38cc6619-ee0c-527a-a939-22a3c3c8130a"))
+		(pin "2" (uuid "b99d0a7e-c0e3-55c0-a061-e9ac6d130d55"))
+		(instances (project "t3k-euro-stereo-v1-io" (path "/7216be87-4c7e-4f09-b7c2-2ad3c0e1da91/39b61868-5b32-5251-95b4-f8db73738de2/e149f1e9-48f5-5308-acd1-20a57a93bee8" (reference "R214") (unit 1))))
+	)
+	(wire (pts (xy 138.43 91.44) (xy 149.86 91.44)) (stroke (width 0) (type default)) (uuid "61e6147e-e8b8-58dc-b85c-ac8dfe6a41f3"))
+	(wire (pts (xy 149.86 91.44) (xy 161.29 91.44)) (stroke (width 0) (type default)) (uuid "49977dff-024a-56a8-9b91-6f89f358223b"))
+	(wire (pts (xy 168.91 91.44) (xy 193.04 91.44)) (stroke (width 0) (type default)) (uuid "6fa6782a-fd70-56c7-930c-4e9e6d8679a5"))
+	(junction (at 193.04 91.44) (diameter 0) (color 0 0 0 0) (uuid "e3fcd8f9-de73-5bd2-b1c2-89e5bc977a27"))
+	(wire (pts (xy 193.04 91.44) (xy 193.04 100.33)) (stroke (width 0) (type default)) (uuid "2b476835-b619-578f-ab6f-be5d8bad02b7"))
+	(wire (pts (xy 193.04 107.95) (xy 193.04 114.30)) (stroke (width 0) (type default)) (uuid "0d87b4a1-392d-52c6-9e1b-e803e52da953"))
+	(hierarchical_label "SEED_AUDIO_IN_R" (shape output) (at 241.3 91.44 0) (effects (font (size 1.13 1.13)) (justify left)) (uuid "113f489d-ca4b-5530-a31b-3593ef88891d"))
+	(text "About 2 Vpp unloaded at the codec input for a 20 Vpp jack signal.\nConfirm actual codec loading and calibration on the assembly." (at 203.2 107.95 0) (effects (font (size 1.13 1.13)) (justify left top)) (uuid "1764dc39-39ae-5fa1-adb3-07ec0a251701"))
+	(wire (pts (xy 46.99 83.82) (xy 114.30 83.82)) (stroke (width 0) (type default)) (uuid "dcf9850f-b402-5879-a067-91f73bfe8886"))
+	(wire (pts (xy 114.30 83.82) (xy 114.30 88.90)) (stroke (width 0) (type default)) (uuid "31813412-74dc-5264-92f8-a67b43889f10"))
+	(wire (pts (xy 46.99 83.82) (xy 17.78 83.82)) (stroke (width 0) (type default)) (uuid "9610ded0-7593-567e-a332-acd28ba74686"))
+	(wire (pts (xy 17.78 83.82) (xy 17.78 121.92)) (stroke (width 0) (type default)) (uuid "8efa0234-d247-58fd-9462-2810fd2e2d67"))
+	(wire (pts (xy 17.78 121.92) (xy 63.50 121.92)) (stroke (width 0) (type default)) (uuid "6d530e2a-3ddf-5cf3-9c89-34faf0c91513"))
+	(wire (pts (xy 63.50 121.92) (xy 193.04 121.92)) (stroke (width 0) (type default)) (uuid "da1feff8-dc40-58a1-9d3b-bcc089429b24"))
+	(wire (pts (xy 193.04 121.92) (xy 264.16 121.92)) (stroke (width 0) (type default)) (uuid "c6330f25-49a1-578b-b206-bb9881242ff9"))
+	(wire (pts (xy 63.50 114.30) (xy 63.50 121.92)) (stroke (width 0) (type default)) (uuid "773fd63f-31b4-5445-8d65-64785224248e"))
+	(wire (pts (xy 193.04 114.30) (xy 193.04 121.92)) (stroke (width 0) (type default)) (uuid "753c89c3-0aea-54a7-91c8-7a4c459ec66c"))
+	(junction (at 63.50 121.92) (diameter 0) (color 0 0 0 0) (uuid "3ebeec10-51e2-5fd8-8ba7-0fb1cf99be4e"))
+	(junction (at 193.04 121.92) (diameter 0) (color 0 0 0 0) (uuid "91aecaf2-0ffd-5c89-992e-289b4434bcb5"))
+	(junction (at 264.16 121.92) (diameter 0) (color 0 0 0 0) (uuid "c3420515-0ea3-5759-ab22-5b7f7269d03a"))
+	(text "Right output  /  nominal −10 gain into 82 Ω series" (at 20.32 129.54 0) (effects (font (size 1.65 1.65) (bold yes)) (justify left top)) (uuid "9031ca60-b391-549a-9d66-f8a8e5305406"))
+	(symbol (lib_id "Device:R") (at 81.28 147.32 90) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "d6d82e1a-cea1-5ba7-81d8-4c044fc631bd")
+		(property "Reference" "R215" (at 81.28 142.24 90) (effects (font (size 1.27 1.27))))
+		(property "Value" "10.0 kΩ" (at 81.28 144.78 90) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal" (at 81.28 147.32 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 81.28 147.32 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 81.28 147.32 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "4d403928-39ab-5880-b308-6f478656c959"))
+		(pin "2" (uuid "c9a21124-edf5-5b1e-b553-6139b8c49639"))
+		(instances (project "t3k-euro-stereo-v1-io" (path "/7216be87-4c7e-4f09-b7c2-2ad3c0e1da91/39b61868-5b32-5251-95b4-f8db73738de2/e149f1e9-48f5-5308-acd1-20a57a93bee8" (reference "R215") (unit 1))))
+	)
+	(hierarchical_label "SEED_AUDIO_OUT_R" (shape input) (at 48.26 147.32 180) (effects (font (size 1.13 1.13)) (justify right)) (uuid "66ca6a0c-3ae5-5a16-b2dd-277910a02e1c"))
+	(wire (pts (xy 85.09 147.32) (xy 106.68 147.32)) (stroke (width 0) (type default)) (uuid "bc9826cc-13ea-5fb7-b14d-13e17eb09a20"))
+	(wire (pts (xy 106.68 147.32) (xy 123.19 147.32)) (stroke (width 0) (type default)) (uuid "b0ce4b17-0efb-52ae-b635-1e8966f44ccd"))
+	(label "AUDIO_OUT_SUM_R" (at 106.68 147.32 0) (effects (font (size 1.02 1.02)) (justify left bottom)) (uuid "793d07e3-d52f-5e91-af09-aa5a217e361f"))
+	(junction (at 106.68 147.32) (diameter 0) (color 0 0 0 0) (uuid "c69c2ebf-f468-57bd-905f-905be030b9e7"))
+	(symbol (lib_id "Amplifier_Operational:LM2904") (at 130.81 144.78 0) (unit 2)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "b868c5f9-0689-5385-84a7-c138feac4e00")
+		(property "Reference" "U21" (at 133.35 135.89 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "AD823ARZ-R7" (at 133.35 138.43 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm" (at 130.81 144.78 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/ad823.pdf" (at 130.81 144.78 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "AD823ARZ-R7 dual JFET-input amplifier, narrow SOIC-8. LM2904 symbol uses the matching pin map." (at 130.81 144.78 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "5" (uuid "322e91bc-b808-5cf2-b967-e74a638de2f0"))
+		(pin "6" (uuid "6c1b2875-f073-5735-a409-2ea6377f177c"))
+		(pin "7" (uuid "d4965eb1-323e-529d-9ecc-3e81c1727513"))
+		(instances (project "t3k-euro-stereo-v1-io" (path "/7216be87-4c7e-4f09-b7c2-2ad3c0e1da91/39b61868-5b32-5251-95b4-f8db73738de2/e149f1e9-48f5-5308-acd1-20a57a93bee8" (reference "U21") (unit 2))))
+	)
+	(wire (pts (xy 123.19 142.24) (xy 114.30 142.24)) (stroke (width 0) (type default)) (uuid "60b3751d-406a-58c0-aa4c-12ccacf714ae"))
+	(symbol (lib_id "Device:R") (at 128.27 157.48 90) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "13b601d9-530d-59d5-bbd1-1d94168c5708")
+		(property "Reference" "R216" (at 128.27 152.40 90) (effects (font (size 1.27 1.27))))
+		(property "Value" "100 kΩ" (at 128.27 154.94 90) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal" (at 128.27 157.48 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 128.27 157.48 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 128.27 157.48 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "6be4ccef-33fd-5b2e-b5e8-9430403016a4"))
+		(pin "2" (uuid "cda27938-91c6-5ceb-8fb2-0d6e7e69d1d7"))
+		(instances (project "t3k-euro-stereo-v1-io" (path "/7216be87-4c7e-4f09-b7c2-2ad3c0e1da91/39b61868-5b32-5251-95b4-f8db73738de2/e149f1e9-48f5-5308-acd1-20a57a93bee8" (reference "R216") (unit 1))))
+	)
+	(symbol (lib_id "Device:C") (at 128.27 167.64 90) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "a01db86f-7704-5bc3-b10f-cc3aaf8c1bcd")
+		(property "Reference" "C214" (at 128.27 162.56 90) (effects (font (size 1.27 1.27))))
+		(property "Value" "15 pF C0G" (at 128.27 165.10 90) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm" (at 128.27 167.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 128.27 167.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 128.27 167.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "5706bda6-b426-5083-81cc-e84e585a1ce8"))
+		(pin "2" (uuid "aeced71c-8481-51ce-b23b-f91096b4e06e"))
+		(instances (project "t3k-euro-stereo-v1-io" (path "/7216be87-4c7e-4f09-b7c2-2ad3c0e1da91/39b61868-5b32-5251-95b4-f8db73738de2/e149f1e9-48f5-5308-acd1-20a57a93bee8" (reference "C214") (unit 1))))
+	)
+	(wire (pts (xy 106.68 147.32) (xy 106.68 157.48)) (stroke (width 0) (type default)) (uuid "97533684-14ff-53b4-ac71-cfbd8d24737c"))
+	(wire (pts (xy 106.68 157.48) (xy 106.68 167.64)) (stroke (width 0) (type default)) (uuid "531165e9-0d4f-5e2b-9442-6d287f218701"))
+	(wire (pts (xy 106.68 157.48) (xy 124.46 157.48)) (stroke (width 0) (type default)) (uuid "2ad628be-9a72-537f-b3fa-478f3ca88266"))
+	(junction (at 106.68 157.48) (diameter 0) (color 0 0 0 0) (uuid "dd7ad581-2de5-5ec9-ba03-1b9b77f2084d"))
+	(wire (pts (xy 106.68 167.64) (xy 124.46 167.64)) (stroke (width 0) (type default)) (uuid "5bf1b20f-e500-5d83-8620-ff40165824fd"))
+	(wire (pts (xy 132.08 157.48) (xy 149.86 157.48)) (stroke (width 0) (type default)) (uuid "1af24e17-261f-5083-9781-412073ab66ba"))
+	(junction (at 149.86 157.48) (diameter 0) (color 0 0 0 0) (uuid "fd1aebb5-86f1-5a70-a0c1-e4c2986e1a2b"))
+	(wire (pts (xy 132.08 167.64) (xy 149.86 167.64)) (stroke (width 0) (type default)) (uuid "4e248f4c-476c-574e-8d1a-8afdddf6899f"))
+	(wire (pts (xy 149.86 167.64) (xy 149.86 157.48)) (stroke (width 0) (type default)) (uuid "f7137e43-0eb6-5a63-bdd1-b0cef633a574"))
+	(wire (pts (xy 149.86 157.48) (xy 149.86 144.78)) (stroke (width 0) (type default)) (uuid "2a594983-5992-51f7-88f6-bdcf42d2ac15"))
+	(junction (at 149.86 144.78) (diameter 0) (color 0 0 0 0) (uuid "5512143d-7fd5-5d7d-a0c2-54abcb00bb69"))
+	(symbol (lib_id "Device:R") (at 165.10 144.78 90) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "9d1912b3-985c-598d-b5b7-324c9c1031d5")
+		(property "Reference" "R217" (at 165.10 139.70 90) (effects (font (size 1.27 1.27))))
+		(property "Value" "82 Ω 1%" (at 165.10 142.24 90) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal" (at 165.10 144.78 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 165.10 144.78 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "Series output isolation. Qualify impedance, cable stability and short behavior." (at 165.10 144.78 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "551cc12c-5be9-550c-bbdd-6a2c9479c7b9"))
+		(pin "2" (uuid "e7d6b098-a72e-5098-93ac-2cd8e218a10a"))
+		(instances (project "t3k-euro-stereo-v1-io" (path "/7216be87-4c7e-4f09-b7c2-2ad3c0e1da91/39b61868-5b32-5251-95b4-f8db73738de2/e149f1e9-48f5-5308-acd1-20a57a93bee8" (reference "R217") (unit 1))))
+	)
+	(wire (pts (xy 138.43 144.78) (xy 149.86 144.78)) (stroke (width 0) (type default)) (uuid "a3b8941a-c946-54a4-b961-d11177271c02"))
+	(wire (pts (xy 149.86 144.78) (xy 161.29 144.78)) (stroke (width 0) (type default)) (uuid "e0f9d624-84bc-5c72-862b-b239b291e71f"))
+	(wire (pts (xy 168.91 144.78) (xy 195.58 144.78)) (stroke (width 0) (type default)) (uuid "53f79c61-5a40-50e6-b524-a679e49b0e25"))
+	(wire (pts (xy 114.30 142.24) (xy 114.30 132.08)) (stroke (width 0) (type default)) (uuid "f62c2146-069e-5511-aafd-5e36fa6f2537"))
+	(wire (pts (xy 114.30 132.08) (xy 215.90 132.08)) (stroke (width 0) (type default)) (uuid "ae347b83-f1aa-5520-a9d5-6b521bc9b1a5"))
+	(wire (pts (xy 215.90 132.08) (xy 215.90 158.75)) (stroke (width 0) (type default)) (uuid "86ee7332-f808-5880-8d8d-489cf55d1755"))
+	(wire (pts (xy 215.90 158.75) (xy 264.16 158.75)) (stroke (width 0) (type default)) (uuid "c3402cbb-4937-56bf-af8b-c756f3123289"))
+	(wire (pts (xy 264.16 158.75) (xy 264.16 121.92)) (stroke (width 0) (type default)) (uuid "406e885c-7550-5ff9-9de0-3f6fb250810d"))
+	(text "Draft uses an independent right input. The switched LEFT/MONO-to-right path remains #17 design work." (at 20.32 174.00 0) (effects (font (size 1.13 1.13)) (justify left top)) (uuid "671a494e-220a-54c4-b9f9-4431f45e1504"))
+	(text "ST3K Stereo v1 I/O  /  right audio stage" (at 20.32 20.32 0) (effects (font (size 2.29 2.29) (bold yes)) (justify left top)) (uuid "15d2947a-e2bb-5e5f-8f5d-319492f85eb5"))
+	(text "Draft #17  •  Rack protection, codec attenuation and fixed output gain." (at 20.32 26.67 0) (effects (font (size 1.27 1.27) ) (justify left top)) (uuid "52699078-daff-5f38-a94c-be8359243b82"))
+	(hierarchical_label "RACK_AUDIO_IN_R" (shape input) (at 52.07 93.98 180) (effects (font (size 1.13 1.13)) (justify right)) (uuid "21df8b6a-acee-5c53-a2b0-9306c434e550"))
+	(hierarchical_label "RACK_AUDIO_OUT_R" (shape output) (at 195.58 144.78 0) (effects (font (size 1.13 1.13)) (justify left)) (uuid "589d1373-761b-5cb6-a1d0-3a21d4edfc0e"))
+	(text "The exposed test pads provide codec scope and fixture access.\nRemove the Seed3 before injecting a test signal at the driver input." (at 20.32 179.07 0) (effects (font (size 1.13 1.13) ) (justify left top)) (uuid "6826c07d-4dca-5ffd-9a9a-19952775d989"))
+	(wire (pts (xy 193.04 91.44) (xy 228.6 91.44)) (stroke (width 0) (type default)) (uuid "e320a8b3-e2cb-5f48-9821-04f974a07bcf"))
+	(wire (pts (xy 228.6 91.44) (xy 241.3 91.44)) (stroke (width 0) (type default)) (uuid "7c30f6c1-a2ad-5aaa-95b5-906e42f13b4e"))
+	(wire (pts (xy 228.6 91.44) (xy 228.6 81.28)) (stroke (width 0) (type default)) (uuid "7f5cf063-2514-5107-b0a1-b31df6be9da9"))
+	(junction (at 228.6 91.44) (diameter 0) (color 0 0 0 0) (uuid "10b55ff9-60d1-5959-b37f-bce47b2340ac"))
+	(symbol (lib_id "Connector:TestPoint") (at 228.60 81.28 0) (unit 1)
+		(in_bom no) (on_board yes) (dnp no) (uuid "05e8019c-f3d3-5a58-91f8-e5ce9869c25d")
+		(property "Reference" "TP211" (at 228.60 76.20 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "SEED_AUDIO_IN_R" (at 228.60 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 228.60 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 228.60 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "Exposed codec ADC bench test pad. No component fitted." (at 228.60 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "fae204dc-08e6-5049-b081-a609d0feb8fb"))
+		(instances (project "t3k-euro-stereo-v1-io" (path "/7216be87-4c7e-4f09-b7c2-2ad3c0e1da91/39b61868-5b32-5251-95b4-f8db73738de2/e149f1e9-48f5-5308-acd1-20a57a93bee8" (reference "TP211") (unit 1))))
+	)
+	(wire (pts (xy 48.26 147.32) (xy 66.04 147.32)) (stroke (width 0) (type default)) (uuid "849b5ed9-cff5-56f0-ab54-81d9b5b83e80"))
+	(wire (pts (xy 66.04 147.32) (xy 77.47 147.32)) (stroke (width 0) (type default)) (uuid "e39aa485-2985-5e86-9656-c7c758b4e076"))
+	(wire (pts (xy 66.04 147.32) (xy 66.04 139.7)) (stroke (width 0) (type default)) (uuid "6488e02f-4544-5904-a94f-2b2c79b54b59"))
+	(junction (at 66.04 147.32) (diameter 0) (color 0 0 0 0) (uuid "9911524f-7565-5849-8a62-9b18d94d115b"))
+	(symbol (lib_id "Connector:TestPoint") (at 66.04 139.70 0) (unit 1)
+		(in_bom no) (on_board yes) (dnp no) (uuid "9a171a87-c080-5a12-aedf-2a39543d47ad")
+		(property "Reference" "TP212" (at 66.04 134.62 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "SEED_AUDIO_OUT_R" (at 66.04 139.70 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 66.04 139.70 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 66.04 139.70 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "Exposed codec DAC bench test pad. No component fitted." (at 66.04 139.70 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "9dc13326-2f96-5f7b-8ccc-57b1f3051740"))
+		(instances (project "t3k-euro-stereo-v1-io" (path "/7216be87-4c7e-4f09-b7c2-2ad3c0e1da91/39b61868-5b32-5251-95b4-f8db73738de2/e149f1e9-48f5-5308-acd1-20a57a93bee8" (reference "TP212") (unit 1))))
+	)
+	(embedded_fonts no)
+)

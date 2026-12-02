@@ -1,0 +1,308 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "e400e56a-7a4f-563d-8246-a6df56b04048")
+	(paper "USLetter")
+	(title_block (title "T3K Eurorack - Stereo v1 panel ID") (rev "ID-A") (comment 1 "Draft - qualify the divider with the processor"))
+	(lib_symbols
+		(symbol "Device:R"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "R"
+				(at 0 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at -1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "R res resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_0_1"
+				(rectangle
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Connector:TestPoint"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.762)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "TP"
+				(at 0 6.858 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TestPoint"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "test point"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "test point tp"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Pin* Test*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TestPoint_0_1"
+				(circle
+					(center 0 3.302)
+					(radius 0.762)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TestPoint_1_1"
+				(pin passive line
+					(at 0 0 90)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(text "Stereo v1 fixed front-end ID • 0x2" (at 25.4 24.13 0) (effects (font (size 2.29 2.29) (bold yes)) (justify left top)) (uuid "100e2f8b-ef74-5dc2-a3d7-c3a123425e8d"))
+	(text "J2.19 sense to Seed A7 / D22 / H29, J2.20 analog return" (at 25.4 31.75 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "b163b648-80ac-58fe-8a2e-72299796c004"))
+	(hierarchical_label "FRONTEND_ID_ADC" (shape passive) (at 83.82 73.66 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "a55e1d97-3c70-5c7e-9b3f-0a1299228592"))
+	(wire (pts (xy 83.82 73.66) (xy 129.54 73.66)) (stroke (width 0) (type default)) (uuid "21b0fc33-2e58-504a-b44e-ddd4d46c8fe9"))
+	(junction (at 129.54 73.66) (diameter 0) (color 0 0 0 0) (uuid "9971166e-7dc3-5512-adfd-f2ad7053d4e1"))
+	(wire (pts (xy 129.54 73.66) (xy 129.54 80.01)) (stroke (width 0) (type default)) (uuid "81bfa8eb-9814-5188-8a56-2c851ac09146"))
+	(wire (pts (xy 129.54 73.66) (xy 151.13 73.66)) (stroke (width 0) (type default)) (uuid "870dfd7f-774b-5fe7-a890-32db1b7730f8"))
+	(symbol (lib_id "Connector:TestPoint") (at 151.13 73.66 0) (unit 1)
+		(in_bom no) (on_board yes) (dnp no)
+		(uuid "e5dd287a-c94b-5540-9bc1-6d83083453e5")
+		(property "Reference" "TP402" (at 151.13 66.04 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "ID SENSE" (at 151.13 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 151.13 73.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 151.13 73.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "One exposed sense pad for bench or production test." (at 151.13 73.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "b75411f9-ec5e-5836-86dd-c08f31026165"))
+		(instances (project "t3k-euro-stereo-v1-io" (path "/7216be87-4c7e-4f09-b7c2-2ad3c0e1da91/1dedad00-2474-4d13-a8b3-c3c42d9c2605" (reference "TP402") (unit 1))))
+	)
+	(symbol (lib_id "Device:R") (at 129.54 83.82 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no)
+		(uuid "e7745009-6fa7-59ff-a8f6-a54e2043b1b9")
+		(property "Reference" "R42" (at 140.97 82.55 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "1.8 kΩ / 1%" (at 140.97 85.09 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal" (at 129.54 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 129.54 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "Fixed 0x2 Panel ID lower resistor." (at 129.54 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "aaf5eb5e-3e34-575d-a64e-4859caba1fde"))
+		(pin "2" (uuid "6bcf3388-6af6-563f-b0c7-a4ba48d10d35"))
+		(instances (project "t3k-euro-stereo-v1-io" (path "/7216be87-4c7e-4f09-b7c2-2ad3c0e1da91/1dedad00-2474-4d13-a8b3-c3c42d9c2605" (reference "R42") (unit 1))))
+	)
+	(wire (pts (xy 129.54 87.63) (xy 129.54 104.14)) (stroke (width 0) (type default)) (uuid "af186514-7f7c-53e7-ab70-9c27310a7a7e"))
+	(wire (pts (xy 129.54 104.14) (xy 83.82 104.14)) (stroke (width 0) (type default)) (uuid "f00cd8fe-0698-5a43-a636-6b5fd4f6e0ff"))
+	(hierarchical_label "AGND" (shape passive) (at 83.82 104.14 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "cbd78d96-ee3f-5a2c-9df0-884704918f51"))
+	(text "The processor supplies the reference-side pull-up.\nThe fixed ID resistor returns the sense node to AGND.\nQualify the assembled divider and settled ADC code on actual hardware." (at 25.4 116.84 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "558e06c5-eb50-5b0b-b6c4-23dd1ac30c7c"))
+	(embedded_fonts no)
+)
