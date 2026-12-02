@@ -45,6 +45,18 @@ const vias = [...board.matchAll(/^\t\(via\b[^\n]*\)\)\s*$|^\t\(via\n[\s\S]+?^\t\
     .map(([form]) => circle(coords(form, 'at'), coords(form, 'size')[0] / 2));
 if (traces.length < 100) throw Error('Missing Dev v1 routes.');
 
+const copperFills = new Map([...layers.keys()].map(layer => [layer, []]));
+for (const [, layer, points] of board.matchAll(
+    /^\t\t\(filled_polygon\s+\(layer "([^"]+)"\)\s+\(pts\s+(.*?)\s+\)\s+\)/gms,
+)) {
+    const vertices = [...points.matchAll(/\(xy (\S+) ([^\s)]+)\)/g)];
+    if (!copperFills.has(layer) || vertices.length < 3) {
+        throw Error(`Unexpected filled polygon on ${layer}.`);
+    }
+    const outline = vertices.map(([, x, y]) => `${x},${y}`).join(' ');
+    copperFills.get(layer).push(`<path d="M${outline}Z" fill-rule="evenodd"/>`);
+}
+
 const holes = [];
 const centers = [];
 for (const [footprint] of board.matchAll(/^\t\(footprint .*?[\s\S]*?^\t\)/gm)) {
@@ -68,6 +80,11 @@ const unrouted = report.unconnected_items.flatMap(({ items }) => {
 });
 
 function panel(x, y, width, selected, open = false) {
+    const fills = selected.map(layer => (
+        `<g fill="${layers.get(layer)}" opacity="${open ? '0.12' : '0.30'}">`
+        + copperFills.get(layer).join('')
+        + '</g>'
+    )).join('');
     const layerGroups = selected.map(layer => (
         `<g stroke="${layers.get(layer)}" fill="none" stroke-linecap="round" opacity="${open ? '0.18' : '0.94'}">`
         + traces.filter(([name]) => name === layer).map(([, geometry]) => geometry).join('')
@@ -76,6 +93,7 @@ function panel(x, y, width, selected, open = false) {
     return `<svg x="${x}" y="${y}" width="${width}" height="${width * (bottom - top) / (right - left)}"
 viewBox="${left} ${top} ${right - left} ${bottom - top}">
 <rect x="${left}" y="${top}" width="${right - left}" height="${bottom - top}" fill="#1b2a37"/>
+${fills}
 <g fill="#68798a" opacity="${open ? '0.54' : '0.32'}">${centers.join('')}</g>
 ${layerGroups}
 <g fill="#90a7bc" opacity="${open ? '0.22' : '0.50'}">${vias.join('')}</g>
@@ -84,30 +102,34 @@ ${open ? `<g stroke="${airwire}" fill="${airwire}" stroke-width="0">${unrouted.j
 </svg>`;
 }
 const allLayers = [...layers.keys()];
+const aspect = (bottom - top) / (right - left);
+const mainViewTop = 124;
+const legendY = Math.ceil(mainViewTop + 942 * aspect + 35);
+const layerTitleY = legendY + 42;
+const layerViewTop = layerTitleY + 16;
+const height = Math.ceil(layerViewTop + 458 * aspect + 28);
 const layerViews = allLayers.map((layer, index) => {
     const x = 34 + index * 486;
-    return `<text x="${x}" y="837" fill="${layers.get(layer)}" font-size="25">${layer}</text>`
-        + panel(x, 852, 458, [layer]);
+    return `<text x="${x}" y="${layerTitleY}" fill="${layers.get(layer)}" font-size="25">${layer}</text>`
+        + panel(x, layerViewTop, 458, [layer]);
 }).join('\n');
 const layerKey = allLayers.map((layer, index) => (
-    `<text x="${34 + 109 * index}" y="765" fill="${layers.get(layer)}">${layer}</text>`
+    `<text x="${34 + 109 * index}" y="${legendY}" fill="${layers.get(layer)}">${layer}</text>`
 )).join('');
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1984" height="1202" viewBox="0 0 1984 1202">
-<rect width="1984" height="1202" fill="#101a22"/>
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1984" height="${height}" viewBox="0 0 1984 ${height}">
+<rect width="1984" height="${height}" fill="#101a22"/>
 <g fill="#edf4fa" font-family="Arial, sans-serif">
 <text x="34" y="57" font-size="42" font-weight="bold">Dev v1 routing</text>
 <text x="1950" y="55" text-anchor="end" font-size="23" fill="#b0c5d6">${right - left} × ${bottom - top} mm · four copper layers</text>
 <text x="34" y="107" font-size="28">Routed copper</text>
 <text x="1008" y="107" font-size="28" fill="${airwire}">${report.unconnected_items.length} unrouted connections</text>
-${panel(34, 124, 942, allLayers)}
-${panel(1008, 124, 942, allLayers, true)}
-<g transform="translate(0 52)" font-size="22">
+${panel(34, mainViewTop, 942, allLayers)}
+${panel(1008, mainViewTop, 942, allLayers, true)}
+<g font-size="22">
 ${layerKey}
-<text x="1008" y="765" fill="#b0c5d6">Amber lines show the remaining KiCad airwires.</text>
+<text x="1008" y="${legendY}" fill="#b0c5d6">Amber lines show the remaining KiCad airwires.</text>
 </g>
-<g transform="translate(0 15)">
 ${layerViews}
-</g>
 </g>
 </svg>
 `;
