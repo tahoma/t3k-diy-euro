@@ -1,0 +1,112 @@
+{
+  "method": "left",
+  "margin": 0.2,
+  "grid": 0.25,
+  "placed": 247,
+  "missingNative": 0,
+  "partCounts": {
+    "mono:B": {
+      "candidate": 81,
+      "existingMoved": 21,
+      "candidateByGroup": {
+        "sel": 42,
+        "pot_refs": 12,
+        "wiper_vol_high": 3,
+        "wiper_gain_low": 3,
+        "wiper_thrsh_mid": 3,
+        "gain": 3,
+        "thrsh": 3,
+        "low": 3,
+        "high": 3,
+        "mid": 3,
+        "vol": 3
+      },
+      "existingRepacked": [
+        "mono:U3",
+        "mono:Q1",
+        "mono:C21",
+        "mono:D21",
+        "mono:C22",
+        "mono:C20",
+        "mono:D20",
+        "mono:D22",
+        "mono:R22",
+        "mono:R41",
+        "mono:R29",
+        "mono:R27",
+        "mono:R28",
+        "mono:R21",
+        "mono:R30",
+        "mono:R20",
+        "mono:R23",
+        "mono:R26",
+        "mono:R33",
+        "mono:R24",
+        "mono:R25"
+      ]
+    },
+    "processor:F": {
+      "candidate": 73,
+      "existingMoved": 34,
+      "candidateByGroup": {
+        "vol": 7,
+        "mid": 9,
+        "thrsh": 8,
+        "high": 7,
+        "low": 9,
+        "gain": 7,
+        "shared": 26
+      },
+      "existingRepacked": [
+        "processor:U20",
+        "processor:Q701",
+        "processor:C204",
+        "processor:C202",
+        "processor:D201",
+        "processor:C62",
+        "processor:C203",
+        "processor:C60",
+        "processor:C2",
+        "processor:C1",
+        "processor:C201",
+        "processor:C61",
+        "processor:D202",
+        "processor:R206",
+        "processor:R60",
+        "processor:R4",
+        "processor:R204",
+        "processor:R202",
+        "processor:R5",
+        "processor:R64",
+        "processor:R65",
+        "processor:R61",
+        "processor:R63",
+        "processor:R203",
+        "processor:R702",
+        "processor:R3",
+        "processor:R6",
+        "processor:R205",
+        "processor:R1",
+        "processor:R207",
+        "processor:R201",
+        "processor:R701",
+        "processor:R2",
+        "processor:R62"
+      ]
+    },
+    "processor:B": {
+      "candidate": 93,
+      "existingMoved": 0,
+      "candidateByGroup": {
+        "high": 11,
+        "shared": 32,
+        "gain": 11,
+        "vol": 11,
+        "mid": 9,
+        "low": 9,
+        "thrsh": 10
+      },
+      "existingRepacked": []
+    }
+  }
+}

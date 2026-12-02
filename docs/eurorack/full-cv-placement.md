@@ -10,6 +10,10 @@ copied board files.
 [#16 control integration](https://github.com/tahoma/t3k-diy-euro/issues/16) ·
 [#35 placement](https://github.com/tahoma/t3k-diy-euro/issues/35)
 
+The [two-board feasibility study](two-board-cv-feasibility.md) advances
+the fixed-control screen with a shared two-face Processor layout for
+both products and a separate PROG service-clearance comparison.
+
 ## Eight board designs
 
 | Board        | Assembly role                                                                        |
