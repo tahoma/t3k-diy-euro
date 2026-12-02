@@ -1,7 +1,7 @@
 # Two-board CV placement feasibility
 
 The product targets in [ADR 0011](decisions/0011-single-product-v1-layouts.md)
-are 8 HP T3K Mono and 10 HP ST3K Stereo with one SMT assembly face per PCB.
+are 8 HP T3K Mono and 10 HP euT3Ks Stereo with one SMT assembly face per PCB.
 The wider screen supplies placement geometry for the native KiCad pass.
 Verify routing, tolerances, the assembled 39.8 mm PROG clearance, and the
 product BOM. The compact screens below record the two-face Processor
@@ -71,10 +71,10 @@ side** between the nominal Processing outline and faceplate edges.
 | ------------------------ | --------------- | -------------------: | --------------------------------------------- |
 | Shared Processing        | I/O-facing      |              208/208 | Existing circuits and revised CV receivers.   |
 | 8 HP euT3K Mono I/O      | Processing side |              100/100 | 79 CV/support sites and 21 baseline sites.    |
-| 10 HP euST3K Stereo I/O  | Processing side |              151/151 | 86 CV/support sites and 65 baseline sites.    |
+| 10 HP euT3Ks Stereo I/O  | Processing side |              151/151 | 86 CV/support sites and 65 baseline sites.    |
 
 The I/O placement includes the centered SEL controls and rotated jack
-land envelopes. The euST3K through-hole capacitors C212 (right audio
+land envelopes. The euT3Ks through-hole capacitors C212 (right audio
 rail bypass) and C50 (right bypass filter) now mount on the
 Processing-facing side, with their plated tails on the panel face.
 The closest new body has 0.15 mm to an already padded encoder tail

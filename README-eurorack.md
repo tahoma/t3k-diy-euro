@@ -1,4 +1,4 @@
-# euT3K and euST3K Eurorack
+# euT3K and euT3Ks Eurorack
 
 A Seed3-based Eurorack adaptation of the TONE3000 IR/NAM pedal, developed in
 [tahoma/t3k-diy-euro](https://github.com/tahoma/t3k-diy-euro).
@@ -63,7 +63,7 @@ architecture. First bring up Mono audio and USB preset loading with the existing
 [pedal firmware and four-slot companion app](docs/eurorack/dev-v1-board-interface.md#first-mono-audio-with-the-pedal-firmware).
 Then test the push encoder with the same four presets in
 [#95](https://github.com/tahoma/t3k-diy-euro/issues/95).
-**euST3K (10 HP Stereo target)** follows after
+**euT3Ks (10 HP Stereo target)** follows after
 [#4](https://github.com/tahoma/t3k-diy-euro/issues/4) qualifies its processing
 profiles and any required DSP changes are complete.
 Panel widths, parts, board stack, connector clearances and ergonomics still need

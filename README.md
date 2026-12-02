@@ -11,7 +11,7 @@ while developing a Eurorack variant.
 | Variant                                   | Start here                            | Current status                                                                                                                                        |
 | ----------------------------------------- | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TONE3000 × Daisy DIY Pedal                | [Pedal README](README-pedal.md)       | Existing firmware, companion app and pedal hardware, with build, flashing, controls and preset instructions.                                          |
-| euT3K (Mono) and euST3K (Stereo) Eurorack | [Eurorack README](README-eurorack.md) | Design and R&D planning for mono/stereo front ends, CV control and rack power. The Eurorack carrier and firmware adaptations are not implemented yet. |
+| euT3K (Mono) and euT3Ks (Stereo) Eurorack | [Eurorack README](README-eurorack.md) | Design and R&D planning for mono/stereo front ends, CV control and rack power. The Eurorack carrier and firmware adaptations are not implemented yet. |
 
 The pedal README is the previous root README, moved unchanged within the repository root so its
 relative links keep working. Pedal-specific instructions and upstream README updates belong there;

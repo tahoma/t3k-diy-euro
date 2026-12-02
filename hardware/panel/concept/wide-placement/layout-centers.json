@@ -16,12 +16,12 @@
     "hp": 8,
     "width_mm": 40.34,
     "rack_slot_x_mm": [7.47, 32.87],
-    "rack_slot_width_mm": [4.4, 5.4],
+    "rack_slot_width_mm": [5.4, 5.4],
     "panel_mark": {
       "name": "euT3K",
       "wordmark_svg": "eut3k-panel-wordmark.svg",
       "align": "center",
-      "wordmark_width_mm": 17.55,
+      "wordmark_width_mm": 16.60,
       "name_y_mm": 5.18449
     },
     "centers": {
@@ -41,10 +41,10 @@
     "rack_slot_x_mm": [7.47, 43.03],
     "rack_slot_width_mm": [5.4, 5.4],
     "panel_mark": {
-      "name": "euST3K",
-      "wordmark_svg": "eust3k-panel-wordmark.svg",
+      "name": "euT3Ks",
+      "wordmark_svg": "eut3ks-panel-wordmark.svg",
       "align": "center",
-      "wordmark_width_mm": 24.65,
+      "wordmark_width_mm": 18.82350,
       "name_y_mm": 5.18449
     },
     "centers": {

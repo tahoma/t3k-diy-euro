@@ -37,14 +37,14 @@
   flat ends on the faceplate outside the SEL washer. Follow the [working sketch](docs/eurorack/front-panel-sketch.md) for the
   current bypass pair and audio legends. #20 verifies front USB fit, packaging, and patched
   access. See [requirements](docs/eurorack/requirements.md).
-- Name the 8 HP Mono panel **euT3K** and the 10 HP Stereo panel **euST3K**. Use a
+- Name the 8 HP Mono panel **euT3K** and the 10 HP Stereo panel **euT3Ks**. Use a
   [shared lowercase cursive `eu` outline](hardware/panel/concept/artwork/eu-prefix.svg) at its
-  native size on both faces. Join the terminal to the first capital. Tuck the Mono `u` beneath
-  the T crossbar. Center both wordmarks and give each
-  panel four rack slots on the fixed threaded-strip grid. Use the slot sizes and centers in
+  native size on both faces. Join it to the solid T3K letters. Join a cursive `s` to the lower
+  K arm on Stereo. Center both wordmarks and give each panel four rack slots on the fixed
+  threaded-strip grid. Use the slot sizes and centers in
   the [wide panel layout](hardware/panel/concept/wide-placement/layout-centers.json).
-  Keep the solid pedal letter faces, the small S/T join on euST3K, light lettering
-  on a black field, and regular Arial Narrow labels. Follow the [artwork source guide](hardware/panel/concept/artwork/README.md).
+  Keep the solid pedal letter faces, light lettering on a black field, and regular Arial
+  Narrow labels. Follow the [artwork source guide](hardware/panel/concept/artwork/README.md).
   Preserve upstream originals and avoid font substitution. Physical part colors illustrate the layout.
 - The six parameter pot/CV controls and PRESET selector are shared across the stereo pair. A patched
   parameter CV replaces its pot; unplugging returns to the current pot with smoothing and no pickup.
@@ -172,7 +172,7 @@
   candidate hardware before panel release.
 - Power must follow the agreed Eurorack electrical interface and measured power budget.
 - Build **8 HP euT3K Mono** as the initial MVP using the pedal's single-channel DSP
-  architecture. Qualify the **10 HP euST3K Stereo** processing profiles separately in
+  architecture. Qualify the **10 HP euT3Ks Stereo** processing profiles separately in
   [#4](https://github.com/tahoma/t3k-diy-euro/issues/4). Use the evolving
   [front-panel sketch](docs/eurorack/front-panel-sketch.md) to discuss layout early and update it as
   component/display/SD decisions develop. Keep assumed envelopes and packing conflicts visible;
@@ -265,7 +265,7 @@
   assembly and powered bench qualification in #109.
 - Keep Dev v1, Dev v2, Processor v1, Mono v1 and Stereo v1 design work moving in parallel.
   The [fabrication waves](docs/eurorack/fabrication-waves.md) start with Dev v1 and continue
-  through Dev v2 + Processor v1, euT3K Mono and euST3K Stereo. Apply earlier build findings
+  through Dev v2 + Processor v1, euT3K Mono and euT3Ks Stereo. Apply earlier build findings
   before releasing the next package. Keep physical milestones and purchase authorization
   separate from design acceptance.
 - Develop one v1 product layout in each existing Processing, Mono and Stereo project.

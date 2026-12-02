@@ -741,7 +741,7 @@
     {
       "key": "stereo-v1-fabrication",
       "number": 130,
-      "title": "Fabricate and assemble the first ST3K Stereo v1 stack",
+      "title": "Fabricate and assemble the first euT3Ks Stereo v1 stack",
       "url": "https://github.com/tahoma/t3k-diy-euro/issues/130",
       "area": "hardware",
       "optional": false,

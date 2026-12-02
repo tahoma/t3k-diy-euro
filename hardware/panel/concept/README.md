@@ -2,7 +2,7 @@
 
 Editable millimetre-scale studies for [#20](https://github.com/tahoma/t3k-diy-euro/issues/20),
 following the initial [#44](https://github.com/tahoma/t3k-diy-euro/issues/44) sketch. The current
-wide designs are **euT3K (8 HP Mono)** and **euST3K (10 HP Stereo)**, each with six parameter
+wide designs are **euT3K (8 HP Mono)** and **euT3Ks (10 HP Stereo)**, each with six parameter
 pots and one SEL encoder. The sketches illustrate provisional fit.
 
 The [single-sided assembly study](../../../docs/eurorack/front-panel-sketch.md#single-sided-assembly-study)
@@ -11,7 +11,7 @@ placement trial. Use its [center coordinates](wide-placement/layout-centers.json
 and [rear projections](wide-placement/wider-rear-projections.svg) for the
 wider inter-board placement work.
 
-![euT3K and euST3K front panels](wide-placement/wider-fronts.png)
+![euT3K and euT3Ks front panels](wide-placement/wider-fronts.png)
 
 To regenerate the wider views from the source coordinates and mating projections:
 
@@ -81,11 +81,9 @@ define the common target for cap height, ink width and spacing.
 
 Active layouts set `artwork_style: "pedal"`: black panel, light regular Arial Narrow label outlines
 and solid wordmarks derived from the original pedal artwork. The wide layouts
-use the same joined cursive `eu` outline and center the 17.55 mm euT3K and
-24.65 mm euST3K wordmarks between the upper rack slots. Both faces use
-four centered slots on the fixed threaded-strip grid. The two upper
-Mono slots are 4.4 × 3.2 mm. The lower Mono slots and the four Stereo
-slots are 5.4 × 3.2 mm. The wide layout source sets their positions
+use the same joined cursive `eu` outline and center the 16.60 mm euT3K and
+18.82 mm euT3Ks wordmarks between the upper rack slots. Both faces use
+four 5.4 × 3.2 mm slots centered on the fixed threaded-strip grid. The wide layout source sets their positions
 and the wordmarks' physical sizes.
 [Artwork sources and regeneration](artwork/README.md) record
 the upstream PDF/AI and font evidence. Generated SVGs embed paths, with literal labels retained in

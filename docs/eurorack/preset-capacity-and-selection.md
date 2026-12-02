@@ -312,7 +312,7 @@ full-IR slots, while 64 would leave about 252 KiB. The 61-position design leaves
 with 8 KiB models and full IRs, before any additional partition or staging requirements.
 The [catalog contract](preset-catalog-contract.md#admit-payloads-against-a-bounded-profile)
 records the accepted storage limits and when to revisit the NAM cap. #7/#25/#26/#32
-must enforce those limits and finish defining canonicalization behavior. The euST3K
+must enforce those limits and finish defining canonicalization behavior. The euT3Ks
 Stereo runtime limits still depend on #4.
 The accepted product count is 61 logical positions. The historical 64/75 comparisons do not change
 that count, and 61 itself does not guarantee that every combination of full payloads fits. The example

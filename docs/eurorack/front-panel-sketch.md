@@ -5,28 +5,28 @@ Current layout and mechanical integration: [#20](https://github.com/tahoma/t3k-d
 
 ## Single-sided assembly study
 
-The 8 HP euT3K Mono and 10 HP euST3K Stereo draft gives each circuit PCB one
+The 8 HP euT3K Mono and 10 HP euT3Ks Stereo draft gives each circuit PCB one
 SMT assembly face in the placement screen. Mono `SEL` is centered in
 its row. Stereo `SEL.CV` and `SEL` straddle the centerline by 7.00 mm
 each. Mono `SEL.CV` stays in the bottom row between IN and OUT. PROG
 stays at the right edge with the screw-mounted opening.
 The centered wordmarks join the same lowercase cursive `eu` outline to
-the solid capitals at matching print height. On Mono, the `u` tucks beneath the T crossbar. Each panel has
+the solid capitals at matching print height. The `u` tucks beneath the
+T crossbar. Stereo joins a cursive `s` to the lower K arm. Each panel has
 four rack slots centered on the fixed threaded-strip grid. The rows
 are 3.00 and 125.50 mm below the top edge. The columns are 7.47 and 32.87 mm
-from the finished left edge on euT3K, and 7.47 and 43.03 mm on euST3K.
+from the finished left edge on euT3K, and 7.47 and 43.03 mm on euT3Ks.
 The horizontal spans are five and seven 5.08 mm rack pitches.
-The two upper Mono slots are 4.4 × 3.2 mm, allowing ±0.70 mm nominal
-horizontal travel for an M3 shank. The lower Mono slots and all four
-Stereo slots are 5.4 × 3.2 mm, allowing ±1.20 mm. In #20, check that all four
+All slots are 5.4 × 3.2 mm, allowing ±1.20 mm nominal horizontal travel
+for an M3 shank. In #20, check that all four
 screws start freely on a fixed-strip rack before releasing the panel.
 [Wordmark dimensions and print checks](panel-print-requirements.md) ·
 [Doepfer A-100 rack geometry](https://doepfer.de/a100_man/a100m_e.htm) ·
 [EIS mounting-hole and rail tolerances](https://lzxindustries.net/eis/spec/part-core.html#mounting-holes)
 
-![Centered 8 HP euT3K Mono and 10 HP euST3K Stereo sketches](../../hardware/panel/concept/wide-placement/wider-fronts.png)
+![Centered 8 HP euT3K Mono and 10 HP euT3Ks Stereo sketches](../../hardware/panel/concept/wide-placement/wider-fronts.png)
 
-| Center from top-left | 8 HP euT3K Mono    | 10 HP euST3K Stereo |
+| Center from top-left | 8 HP euT3K Mono    | 10 HP euT3Ks Stereo |
 | -------------------- | ------------------ | ------------------- |
 | SEL                  | (20.17, 27.40) mm  | (32.25, 27.40) mm   |
 | SEL.CV               | (20.17, 115.60) mm | (18.25, 26.90) mm   |

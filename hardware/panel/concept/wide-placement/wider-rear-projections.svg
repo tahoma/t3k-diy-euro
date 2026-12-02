@@ -6,7 +6,7 @@
 <text x="27.170" y="6.000" font-size="2.5" text-anchor="middle" font-weight="700">euT3K · 8 HP Mono</text>
 <text x="27.170" y="9.800" font-size="1.55" text-anchor="middle" >40.34 × 128.50 mm</text>
 <g transform="translate(7,13)">
-<mask id="rack-rear-mono" maskUnits="userSpaceOnUse" x="-0.25" y="-0.25" width="40.84" height="129.0"><rect x="-0.25" y="-0.25" width="40.84" height="129.0" fill="white"/><rect data-rack-slot="1" x="5.270" y="1.400" width="4.4" height="3.2" rx="1.6" fill="black"/><rect data-rack-slot="2" x="30.670" y="1.400" width="4.4" height="3.2" rx="1.6" fill="black"/><rect data-rack-slot="3" x="4.770" y="123.900" width="5.4" height="3.2" rx="1.6" fill="black"/><rect data-rack-slot="4" x="30.170" y="123.900" width="5.4" height="3.2" rx="1.6" fill="black"/></mask>
+<mask id="rack-rear-mono" maskUnits="userSpaceOnUse" x="-0.25" y="-0.25" width="40.84" height="129.0"><rect x="-0.25" y="-0.25" width="40.84" height="129.0" fill="white"/><rect data-rack-slot="1" x="4.770" y="1.400" width="5.4" height="3.2" rx="1.6" fill="black"/><rect data-rack-slot="2" x="30.170" y="1.400" width="5.4" height="3.2" rx="1.6" fill="black"/><rect data-rack-slot="3" x="4.770" y="123.900" width="5.4" height="3.2" rx="1.6" fill="black"/><rect data-rack-slot="4" x="30.170" y="123.900" width="5.4" height="3.2" rx="1.6" fill="black"/></mask>
 <g mask="url(#rack-rear-mono)">
 <rect width="40.34" height="128.5" rx="0.65" fill="#ebf1f3" stroke="#47626d" stroke-width="0.25"/>
 <rect width="40.34" height="6" fill="#dce5e9"/>
@@ -173,7 +173,7 @@
 <circle cx="35.5" cy="28.75" r="2.8" fill="none" stroke="#8f4a31" stroke-width="0.24"/>
 <text x="35.500" y="21.250" font-size="1.35" text-anchor="middle" font-weight="700">PROG</text>
 </g>
-<text x="80.250" y="6.000" font-size="2.5" text-anchor="middle" font-weight="700">euST3K · 10 HP Stereo</text>
+<text x="80.250" y="6.000" font-size="2.5" text-anchor="middle" font-weight="700">euT3Ks · 10 HP Stereo</text>
 <text x="80.250" y="9.800" font-size="1.55" text-anchor="middle" >50.50 × 128.50 mm</text>
 <g transform="translate(55,13)">
 <mask id="rack-rear-stereo" maskUnits="userSpaceOnUse" x="-0.25" y="-0.25" width="51.0" height="129.0"><rect x="-0.25" y="-0.25" width="51.0" height="129.0" fill="white"/><rect data-rack-slot="1" x="4.770" y="1.400" width="5.4" height="3.2" rx="1.6" fill="black"/><rect data-rack-slot="2" x="40.330" y="1.400" width="5.4" height="3.2" rx="1.6" fill="black"/><rect data-rack-slot="3" x="4.770" y="123.900" width="5.4" height="3.2" rx="1.6" fill="black"/><rect data-rack-slot="4" x="40.330" y="123.900" width="5.4" height="3.2" rx="1.6" fill="black"/></mask>

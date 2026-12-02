@@ -8,7 +8,7 @@ Open the projects in KiCad 10. Each main project uses landscape US Letter
 | [Single-board Dev v1](dev-v1/t3k-euro-dev-v1.kicad_pro)                | Bench Seed3, power and Mono/Stereo I/O in one schematic draft. Selectable front-end ID.  |
 | [Shared processing board](processor/t3k-euro-processor.kicad_pro)      | Seed3 and the common processing circuitry. Includes the provisional 28 × 113 mm outline. |
 | [Mono v1 I/O](mono-v1-io/t3k-euro-mono-v1-io.kicad_pro)                | 8 HP product front end target. Front-end ID 0x1.                                         |
-| [Stereo v1 I/O](stereo-v1-io/t3k-euro-stereo-v1-io.kicad_pro)          | 10 HP product front end target. Front-end ID 0x2.                                        |
+| [Stereo v1 I/O](stereo-v1-io/t3k-euro-stereo-v1-io.kicad_pro)          | 10 HP euT3Ks front end target. Front-end ID 0x2.                                          |
 | [Processor-mated Dev v2](dev-v2/t3k-euro-dev-v2.kicad_pro)             | Bench I/O, section isolation, fixed ID 0x3 and the common Processor mating pattern.      |
 | [Mated Dev reference](dev-v1-io/t3k-euro-dev-v1-io.kicad_pro)          | Earlier direct-mate bench draft, retained as the starting point for Dev v2.              |
 

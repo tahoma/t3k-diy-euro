@@ -14,7 +14,7 @@ The [two-board feasibility study](two-board-cv-feasibility.md) advances
 the fixed-control screen with a shared two-face Processor layout for
 both products and a separate PROG service-clearance comparison.
 [ADR 0011](decisions/0011-single-product-v1-layouts.md) adopts 8 HP T3K Mono
-and 10 HP ST3K Stereo with one SMT assembly face per PCB. The
+and 10 HP euT3Ks Stereo with one SMT assembly face per PCB. The
 6 HP and 8 HP dimensions below are inputs to the compact placement run.
 
 ## Compact placement inputs

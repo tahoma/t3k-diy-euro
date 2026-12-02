@@ -7,7 +7,7 @@ the 4,096-tap mono IR cap at 48 kHz, the 1.75 MiB V2 bank limit and
 single-bank recovery by re-uploading over front USB. Legacy V2 migration
 repackages banks on the host, preserving slot numbers and holes. Target
 preflight blocks a flash before erase if any populated preset is unsupported.
-Other format and admission rules remain under review. euST3K Stereo runtime limits are pending
+Other format and admission rules remain under review. euT3Ks Stereo runtime limits are pending
 [#4](https://github.com/tahoma/t3k-diy-euro/issues/4).
 
 ## Keep V2 and fixed directory rows
@@ -74,7 +74,7 @@ erase.
   preparing DSP state. Verify that the finite-value test stays active
   in the firmware build, which uses fast-math.
 - **Stereo.** Share immutable coefficient bytes and keep independent
-  L/R convolution and DSP histories. The supported euST3K chains, usable
+  L/R convolution and DSP histories. The supported euT3Ks chains, usable
   runtime tap ceilings and switching performance are pending
   [#4](https://github.com/tahoma/t3k-diy-euro/issues/4). If a chain can run only a shorter IR, advertise
   that runtime limit and report an incompatible request instead of
@@ -231,7 +231,7 @@ An expanded reply can report the active profile's enabled chains. The
 per-chain IR limit controls playback admission, while the packed IR cap
 controls storage. A chain missing from the allowlist is unavailable.
 An unqualified profile can answer for diagnostics with writes disabled.
-The final euST3K allowlist and tap limits come from #4.
+The final euT3Ks allowlist and tap limits come from #4.
 
 The protocol version governs the reply schema. A newer major fails
 closed. Within a recognized major, minor revisions may add optional

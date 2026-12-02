@@ -3,7 +3,7 @@
 Single-board Dev v1 brings out separate left and right rack jacks and isolation shunts for
 [#17](https://github.com/tahoma/t3k-diy-euro/issues/17). Leave sections open
 for bench injection, configure a single codec channel to emulate T3K Mono,
-or connect both for ST3K Stereo. Dev v1 houses both stages on its own PCB. Reuse the
+or connect both for euT3Ks Stereo. Dev v1 houses both stages on its own PCB. Reuse the
 audio cells and all 16 ID coding resistor values below when capturing local links and
 returns in #108. Measure the assembled board under #109.
 The [Dev v1 control-section plan](dev-v1-control-sections.md)

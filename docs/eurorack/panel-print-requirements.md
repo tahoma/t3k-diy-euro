@@ -23,28 +23,29 @@ feature, get the chosen printer's limit and inspect a printed sample of that fea
 [Front Panel Express manual](https://www.frontpanelexpress.com/downloads/manuals/FPE/Print-Files.pdf)
 
 The wide [euT3K](../../hardware/panel/concept/artwork/eut3k-panel-wordmark.svg)
-and [euST3K](../../hardware/panel/concept/artwork/eust3k-panel-wordmark.svg)
-marks are horizontally centered, with their tops 1.20 mm below the panel edge.
+and [euT3Ks](../../hardware/panel/concept/artwork/eut3ks-panel-wordmark.svg)
+marks sit 1.20 mm below the panel edge and are centered horizontally.
+Stereo adds a cursive `s` at the lower K arm of the same 16.60 × 3.98 mm
+Mono mark, bringing its overall width to 18.82 mm.
 Both use the [same cursive outline](../../hardware/panel/concept/artwork/eu-prefix.svg)
-at the same size. Mono measures 17.55 × 3.98 mm and Stereo measures 24.65 × 3.98 mm. Each mark retains a connected ink path
-under a 0.25 mm round probe, and all four enclosed cutouts admit a 0.30 mm
-probe. The script body clears the adjacent capital before the intended
-join by at least 0.35 mm on both variants. The marks clear the
-display window by at least 2.71 mm and the upper PROG screw head by
-at least 6.51 mm.
+at the same size.
 
-The wordmarks clear the swept Ø6.3 mm rack washers by 0.38 mm on Mono
-and 1.34 mm on Stereo. The closest bottom audio legend clears the
-washer sweep by 0.17 mm and the actual slot edge by 1.82 mm. Inspect
-the wordmarks and lower legends on an actual-size proof with the rack
-hardware used for the fit check. A 7.0 mm head reaches 0.35 mm farther
-than the modeled washers and leaves negligible ink clearance at the
-extreme end of an upper Mono slot.
+Both paths stay connected under a 0.25 mm ink probe and all four enclosed
+cutouts admit a 0.30 mm gap probe. The opening above the u/T join is
+0.377 mm. The tapered `s` tip clears its two neighboring strokes by at
+least 0.317 mm. The marks clear the display window by at least 2.71 mm.
+
+The wordmarks clear the swept Ø6.3 mm rack washers by at least 0.36 mm
+on Mono and 4.12 mm on Stereo with 5.4 × 3.2 mm slots. The closest
+bottom audio legend clears the washer sweep by 0.17 mm and the actual
+slot edge by 1.82 mm. Inspect the wordmarks and lower legends on an
+actual-size proof with the selected rack hardware. A 7.0 mm head leaves only 0.01 mm nominal
+clearance at the innermost end of a Mono upper slot.
 [EIS screw-head envelope](https://lzxindustries.net/eis/spec/part-core.html#mounting-screws)
 
 The solid donor's 3/K gap is 0.329 mm at the flat tip. Its K tip flats
-measure 0.249 and 0.264 mm. Check the artwork at 1:1 in #20. Inspect the
-cursive joins and sharp S/T corner on the production-intent printed proof in
+measure 0.249 and 0.264 mm. Check the artwork at 1:1 in #20 and inspect
+the cursive joins and K tip flats on the production-intent printed proof in
 [#107](https://github.com/tahoma/t3k-diy-euro/issues/107).
 
 ## Current artwork check

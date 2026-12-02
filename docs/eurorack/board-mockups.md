@@ -2,7 +2,7 @@
 
 ## 8 HP Mono and 10 HP Stereo
 
-![8 HP euT3K and 10 HP euST3K front panel mockups](../../hardware/panel/concept/wide-placement/wider-fronts.png)
+![8 HP euT3K and 10 HP euT3Ks front panel mockups](../../hardware/panel/concept/wide-placement/wider-fronts.png)
 
 Both panels use centered wordmarks, four rack slots, the right-edge
 screw-mounted PROG position and the centered selector layout. [Panel drawing and control centers](front-panel-sketch.md#single-sided-assembly-study)
@@ -18,7 +18,7 @@ The board images illustrate provisional placement.
 [Circuit-local placement measurements](two-board-cv-feasibility.md#processing-circuit-locality) ·
 [Editable PCB face drawing](figures/wide-product-pcb-faces.svg)
 
-![Assembled and exploded 3D views of euT3K and euST3K](figures/wide-product-stacks.png)
+![Assembled and exploded 3D views of euT3K and euT3Ks](figures/wide-product-stacks.png)
 
 The assembled views use the nominal 10 mm faceplate-to-I/O gap, 10 mm
 I/O-to-Processing gap and 7.11 mm Seed3 seating height. The exploded
@@ -26,7 +26,7 @@ views add space between layers for inspection. Both stacks use the
 same shifted J1/J2 datums and Seed3 position. Both I/O boards have
 the same right-edge PROG socket notch. The shared Processing PCB has
 a separate cable withdrawal cutout. The board faces and stacks use
-the same cutout outlines. On euST3K, C50 and C212 mount on the
+the same cutout outlines. On euT3Ks, C50 and C212 mount on the
 Processing-facing side and their plated tails are visible on the
 panel side. Component bodies illustrate the placement footprints. Routing, hardware
 tolerances and the installed PROG bend and withdrawal at 39.8 mm remain
