@@ -49,6 +49,26 @@ Mono has **21 required assemblies**: six pots, one encoder, ten signal jacks, on
 one FX LED, one display and front USB. Stereo has **26**: six pots, one encoder, thirteen signal
 jacks, two bypass toggles, two FX LEDs, one display and front USB.
 
+## Lower PROG fit trial
+
+![Full-height Mono and Stereo panels with the lower screw-mounted PROG trial](prog-fit-layouts.png)
+
+[Editable trial SVG](prog-fit-layouts.svg) · [Trial geometry](prog-fit.json)
+
+The trial overlays the baseline panel JSON. PROG moves from y=12.25 mm to
+y=20.25 mm, at x=25.55 mm on Mono and x=35.50 mm on Stereo. The SEL shafts
+move to (12.55, 27.40) mm and (22.50, 27.40) mm respectively. Stereo SEL.CV
+moves to (9.70, 26.90) mm. Mono SEL.CV stays in the bottom row. Both
+16 × 8.5 mm display windows stay at (10.50, 12.15) mm.
+
+The candidate mount uses a 17 mm vertical screw pitch and shows illustrative
+5.6 mm-diameter screw heads. The PROG label moves below the lower head to a
+y=34.20 mm baseline. The trial opening is 4.00 × 9.55 mm and the baseline
+artwork shows 4.00 × 9.00 mm. Sample measurements will establish production
+cutout and fastener dimensions. The rear fit and 39.8 mm depth remain open. The
+[working sketch](../../../docs/eurorack/front-panel-sketch.md#lower-prog-fit-trial)
+gives the baseline comparison and links the rear fit and withdrawal sections.
+
 ## Pedal artwork
 
 [FR-4 and aluminum printing requirements](../../../docs/eurorack/panel-print-requirements.md)
@@ -69,10 +89,12 @@ Selected-part and patched-hand access remain #20 work.
 
 ## Component assumptions and fit limits
 
-SEL uses an explicit **13 x 14 mm centered rear encoder projection**, with an **8.5 mm face**,
-**12 mm mounting circle** and **16 mm hand-access circle**. This is a provisional packaging allowance,
-not a selected encoder or a datasheet-qualified footprint. Actual tabs, pads, shaft, bushing, nut,
-knob attachment, required push travel/force and board support remain #20 work.
+SEL uses a **13 × 14 mm centered rear projection**, **8.5 mm face**,
+**12 mm mounting circle** and **16 mm hand-access circle**. The current physical
+fit candidate is the longer-bushing Same Sky `ACZ11BR2E-20FD1-20CZ-0546`.
+The [10 mm fit coupon](../../eurorack/fit-coupon/README.md) tests seating,
+thread and lead reach at earlier control centers. Use the actual encoder
+tabs, pads, shaft and fasteners to check push travel and board support in #20.
 
 Other controls keep their inherited envelopes: 8.5 mm pot knobs, 12 mm washers and conservative
 12.5 x 11.35 mm rear tab-span boxes; for packing, jack nuts are an assumed 8.7 mm and rear bodies 9 x 10.5 mm,
@@ -85,17 +107,19 @@ Other controls keep their inherited envelopes: 8.5 mm pot knobs, 12 mm washers a
 
 These results concern conservative **2D projected envelopes**. They do not establish pad routing,
 assembly tolerance, engraving clearance, actual cable bends, finger access, push support or Z-stack.
-The rotated 16 mm USB rear proxy extends 3.16 mm beyond the right edge of both panels.
-It also overlaps the Mono display carrier by 3.16 × 10.00 mm in projection. The inward cable
-projection stays within the panel width and crosses the display and encoder on both variants.
-Use the actual extender body and bend radius to check the rail, J1, display carrier and encoder
-at their assembled depths in #20 and #21.
+The baseline diagnostics use the older 16 mm USB body and display carrier
+projections. The rotated USB proxy extends 3.16 mm beyond each right edge
+and overlaps the Mono display proxy by 3.16 × 10.00 mm. The cable projection
+crosses the display and encoder on both variants. Check the stock extender
+and I/O-mounted display in the assembled lower PROG trial under #20 and #21.
 
 The Mono parameter rows use 14.82 mm pitch, with each horizontal legend centered below
 its shaft. The GAIN.CV / THRSH.CV / VOL.CV row uses narrower glyphs and small centering offsets
-for at least 0.63 mm between the legends. The bypass and Mono FX legends share the y=89.45 mm
-baseline. The smallest lower-row
-rear gap is 0.25 mm. Bottom audio rear bodies clear the illustrative lower rail band by 2.40 mm.
+for a 1.26 mm minimum ink gap. The bypass and Mono FX legends share the
+y=89.45 mm baseline. The smallest illustrative lower-row rear gap is 0.25 mm.
+The [native Mono trial](../../../docs/eurorack/mono-processor-placement-trial.md#mono-io-fit)
+finds a 0.25 mm slot overlap with equal jack orientations at the current pitch.
+Bottom audio rear bodies clear the illustrative lower rail band by 2.40 mm.
 Print at 1:1 and check actual parts, lettering and patched access before accepting the assembly.
 
 The display illustrates preset 42. The SEL knob illustration uses a curved arrow. The faceplate carries a white, upright 180° band outside the washer, with
@@ -143,9 +167,11 @@ python3 hardware/panel/concept/generate.py \
 sh hardware/panel/concept/render.sh
 ```
 
-The default base-model command also writes `current-layouts.svg`, loading the current mono JSON
-source directly. Run both generator commands after either model changes. `render.sh` uses installed
-`rsvg-convert` at zoom 3 for all five full previews and `current-layouts.png`.
+The default generator writes `current-layouts.svg` and `prog-fit-layouts.svg`
+from both panel JSON files. Edit `prog-fit.json` for changes to the lower PROG
+trial alone. Run both generator commands after either baseline model changes.
+`render.sh` uses `rsvg-convert` at zoom 3 for all five full previews, the
+current overview and the separate `prog-fit-layouts.png` trial.
 
 SVG coordinates and widths are actual millimetres within the annotated sheets. Print at 100%
 without page fitting for a scale review. The study convention is `HP * 5.08 - 0.30 mm`, giving

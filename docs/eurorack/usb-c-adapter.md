@@ -60,6 +60,10 @@ fit study](front-panel-z-stackup.md#combined-j1-display-and-prog-fit) checks the
 socketed display and relocated through-hole J1 together with the PROG board
 passage, screws and both ends of the extender.
 
+The [full-height panel trial](front-panel-sketch.md#lower-prog-fit-trial) shows
+the same lower PROG centers with the 17 mm screw pitch of the stock cable
+candidate and the revised SEL positions from the combined fit study.
+
 | Stock part                        | Catalog fit evidence                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | SparkFun `CAB-15455`              | The drawing gives an 8.0 × 26.4 mm flange and 18 mm M3 pitch. The socket and boot reach 32 mm behind the flange. With 1.6 mm FR-4, Ø4.4 mm cable and an 8.6 mm screening bend radius, even an immediate turn takes 44.4 mm from the face. [Drawing](https://cdn.sparkfun.com/assets/8/0/8/7/4/ACCA-2517_Model.pdf)                                                                                                                                                                               |

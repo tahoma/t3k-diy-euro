@@ -1,0 +1,43 @@
+{
+  "mount": {
+    "screw_pitch_mm": 17,
+    "illustrative_head_diameter_mm": 5.6
+  },
+  "placements": {
+    "6hp-mono": {
+      "usb": {
+        "x_mm": 25.55,
+        "y_mm": 20.25,
+        "front_width_mm": 9.55,
+        "label_x_mm": 25.55,
+        "label_y_mm": 34.2
+      },
+      "pot_preset": {
+        "x_mm": 12.55,
+        "y_mm": 27.4,
+        "label_x_mm": 12.55,
+        "label_y_mm": 35.82
+      }
+    },
+    "8hp-compact": {
+      "usb": {
+        "x_mm": 35.50,
+        "y_mm": 20.25,
+        "front_width_mm": 9.55,
+        "label_x_mm": 35.50,
+        "label_y_mm": 34.2
+      },
+      "pot_preset": {
+        "x_mm": 22.50,
+        "y_mm": 27.4,
+        "label_x_mm": 22.50,
+        "label_y_mm": 35.82
+      },
+      "cv_preset": {
+        "x_mm": 9.70,
+        "y_mm": 26.90,
+        "label_y_mm": 35.82
+      }
+    }
+  }
+}

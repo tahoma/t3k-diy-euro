@@ -2,7 +2,7 @@
 set -eu
 
 concept_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-for panel_variant in 4hp-overflow 6hp-packing 8hp-compact current-layouts; do
+for panel_variant in 4hp-overflow 6hp-packing 8hp-compact current-layouts prog-fit-layouts; do
   rsvg-convert --zoom 3 "$concept_dir/$panel_variant.svg" \
     -o "$concept_dir/$panel_variant.png"
 done
