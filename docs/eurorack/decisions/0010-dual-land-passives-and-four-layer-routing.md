@@ -72,6 +72,14 @@ wick away molten solder. Soldering, rework and exact part suitability
 still require a Dev test.
 [Open-hole solder wicking](https://jlcpcb.com/help/article/via-in-pad-pofv-guide)
 
+![Radial-only, offset 1206, and centered 0603 capacitor footprints at the same scale](../figures/compact-capacitor-plan.png)
+
+![The centered 0603 footprint unpopulated, with a radial capacitor, and with a 0603 capacitor](../figures/compact-capacitor-assembly.png)
+
+[Editable plan](../figures/compact-capacitor-plan.svg) ·
+[KiCad study board](../../../hardware/eurorack/cv-placement/dual-land-capacitor-study.kicad_pcb) ·
+[Assembly renderer](../../../hardware/eurorack/cv-placement/render-dual-land-capacitor.mjs)
+
 ![Same dual-land board shown bare, with through-hole parts, and with SMT parts](../figures/dual-land-surface.png)
 
 This routed demonstration uses the actual Dev 7.62 mm axial and 2.50 mm

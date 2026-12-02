@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="486" viewBox="0 0 1000 486" role="img" aria-labelledby="title desc">
+  <title id="title">Three radial capacitor footprints at equal scale</title>
+  <desc id="desc">The original 2.50 millimeter radial pattern, the existing offset 1206 alternative and a compact 90 degree 0603 alternative. In the revised design the 0603 solder-mask openings are separate from the 0.80 millimeter through-holes and connected only by two mask-covered copper traces.</desc>
+  <defs>
+    <style>
+      svg {font-family:system-ui,-apple-system,sans-serif;color:#21343a}
+      text {fill:#21343a}
+      .heading {font-size:26px;font-weight:600}
+      .title {font-size:18px;font-weight:600;text-anchor:middle}
+      .caption {font-size:15px;fill:#445c62}
+      .center {text-anchor:middle}
+      .small {font-size:14px;fill:#445c62}
+      .quiet {font-size:13px;fill:#445c62}
+      .pad {fill:#dbb772;stroke:#926c2e;stroke-width:.8;vector-effect:non-scaling-stroke}
+      .hole {fill:#263a3b;stroke:#263a3b;stroke-width:.8;vector-effect:non-scaling-stroke}
+      .outline {fill:#e7eeea;stroke:#688780;stroke-width:1.35;vector-effect:non-scaling-stroke}
+      .new {fill:#e4f1ec;stroke:#306d62;stroke-width:1.65;vector-effect:non-scaling-stroke}
+      .baseline {fill:none;stroke:#63817c;stroke-width:1;stroke-dasharray:4 4;vector-effect:non-scaling-stroke}
+      .masked {fill:none;stroke:#729e8c;stroke-linecap:round}
+      .guide {fill:none;stroke:#66817c;stroke-width:1;stroke-linecap:round}
+      .hairline {fill:none;stroke:#b6c6c1;stroke-width:1}
+      .net {font-size:14px;font-weight:600;text-anchor:middle;fill:#4d3513;dominant-baseline:central}
+    </style>
+    <g id="hole08"><circle class="hole" r=".4"/></g>
+    <g id="pad16"><circle class="pad" r=".8"/><use href="#hole08"/></g>
+    <g id="pad14"><circle class="pad" r=".7"/><use href="#hole08"/></g>
+    <g id="pad1206"><rect class="pad" x="-.6625" y="-.9" width="1.325" height="1.8" rx=".25"/></g>
+    <g id="pad0603"><rect class="pad" x="-.475" y="-.5375" width=".95" height="1.075" rx=".2375"/></g>
+  </defs>
+
+  <rect width="1000" height="486" fill="#fafcfb"/>
+  <text class="heading" x="28" y="39">Compact radial capacitor alternate</text>
+  <text class="caption" x="28" y="66">Bare footprints at the same scale</text>
+  <path class="hairline" d="M28 82H972"/>
+
+  <g aria-label="Radial-only baseline, 5.50 by 3.00 millimeters">
+    <text class="title" x="152.5" y="108">Radial only</text>
+    <text class="caption center" x="152.5" y="130">5.50 × 3.00 mm courtyard</text>
+    <g transform="translate(95 227) scale(46)">
+      <rect class="outline" x="-1.5" y="-1.5" width="5.5" height="3"/>
+      <use href="#pad16"/>
+      <use href="#pad16" x="2.5"/>
+    </g>
+    <text class="small center" x="152.5" y="320">Ø1.60 mm plated pads</text>
+  </g>
+
+  <g aria-label="Existing offset 1206 dual-land footprint, 5.50 by 5.70 millimeters">
+    <text class="title" x="480.5" y="108">Offset 1206</text>
+    <text class="caption center" x="480.5" y="130">5.50 × 5.70 mm courtyard</text>
+    <g transform="translate(423 227) scale(46)">
+      <rect class="outline" x="-1.5" y="-1.5" width="5.5" height="5.7"/>
+      <path class="baseline" d="M-1.5 1.5H4"/>
+      <use href="#pad16"/>
+      <use href="#pad16" x="2.5"/>
+      <use href="#pad1206" x="-.3125" y="3"/>
+      <use href="#pad1206" x="2.8125" y="3"/>
+    </g>
+    <text class="small center" x="480.5" y="442">Existing alternate land pattern</text>
+  </g>
+
+  <g aria-label="Revised rotated 0603 layout, 5.50 by 3.30 millimeters, with 0.22 millimeter gap from the chip lands to the plated pads">
+    <text class="title" x="807.5" y="108">Rotated 0603</text>
+    <text class="caption center" x="807.5" y="130">5.50 × 3.30 mm courtyard</text>
+    <g transform="translate(750 227) scale(46)">
+      <rect class="new" x="-1.5" y="-1.65" width="5.5" height="3.3"/>
+      <path class="baseline" d="M-1.5-1.5H4M-1.5 1.5H4"/>
+      <path class="masked" stroke-width=".20" d="M0 0L1.25-.8625M2.5 0L1.25.8625"/>
+      <use href="#pad14"/>
+      <use href="#pad14" x="2.5"/>
+      <use href="#pad0603" x="1.25" y="-.8625"/>
+      <use href="#pad0603" x="1.25" y=".8625"/>
+    </g>
+    <text class="net" x="807.5" y="187.325">1</text>
+    <text class="net" x="807.5" y="266.675">2</text>
+    <path class="guide" d="M750 312V327M865 312V327M750 321H865M750 321L757 318M750 321L757 324M865 321L858 318M865 321L858 324"/>
+    <text class="small center" x="807.5" y="349">2.50 mm lead pitch</text>
+    <text class="small center" x="807.5" y="372">Ø1.40 mm pads · Ø0.80 mm drills</text>
+    <text class="small center" x="807.5" y="396">0.22 mm nominal copper gap</text>
+    <text class="quiet center" x="807.5" y="418">Chip land to plated pad</text>
+  </g>
+
+  <g class="small" aria-label="Drawing legend">
+    <rect x="30" y="457" width="17" height="11" rx="2" fill="#dbb772" stroke="#926c2e"/>
+    <text x="55" y="468">Mask opening</text>
+    <circle cx="180" cy="463" r="5" fill="#263a3b"/>
+    <text x="194" y="468">Drill</text>
+    <path d="M263 463H280" fill="none" stroke="#729e8c" stroke-width="5" stroke-linecap="round"/>
+    <text x="291" y="468">Trace under mask</text>
+    <path class="guide" stroke-dasharray="4 4" d="M454 463H473"/>
+    <text x="484" y="468">Radial-only depth</text>
+    <text class="quiet" x="750" y="468">Plan view · dimensions in mm</text>
+  </g>
+</svg>
