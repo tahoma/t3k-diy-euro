@@ -27,24 +27,23 @@ open-drain signal back to the processor through J1.15. The processor supplies th
 The bench designs add raw audio shunts, Berg posts and independent bypass command links.
 [Audio layout](left-audio-path.md) · [Stereo active stage preview](figures/product-stereo-right-audio-stage-draft.png) · [Dev v1 bypass](dev-v1-bypass-controls.md)
 
-## Through-hole package review
+## Package review
 
-Mono v1, Stereo v1 and the shared processing board favor through-hole assembly, including
-passives. The captured ID, power and logic passives use axial or radial footprints.
-Check component bodies, clipped leads and solder joints against both boards in the stack.
-Place the leaded VIN bypass close to the Seed3 supply and return, and qualify its rail
-response under #14. The capacitor for optional Panel ID filtering remains DNP.
-If placement shows a constraint, compare targeted large or medium hand-solderable SMT passives
-for routing and kit assembly. Owner selection is required before changing the product BOM.
+Dev v2, Mono v1 and Stereo v1 use the same mated IC package choices. Each audio
+channel uses one **AD823ARZ-R7** SOIC-8 for its input/output pair. The left
+amplifier sits on the Processor. Dev v2 and Stereo add the right amplifier on
+their I/O board. Each gate channel uses one **LM2903DR** SOIC-8 on the I/O board.
+These share the schematic pin mappings and device grades of Dev v1's AD823ANZ
+and LM2903P DIP-8 parts. The left 2N7000 receiver stays on the Processor. Dev v2
+and Stereo carry the right receiver on their I/O boards.
+
+Keep the rack converter, fitted connectors, controls and jacks through-hole.
+The captured ID, power and logic passives still use axial or radial footprints.
+Place the VIN bypass close to the Seed3 supply and return and qualify its rail
+response under #14. The optional Panel ID capacitor is DNP. Compare compact
+passives and check routing and hand-solder access under #35. Review the CV
+circuits and packages under #15/#16/#34 before integrating them.
 [Assembly requirements](requirements.md) · [Component drawings](component-datasheets.md)
-
-Each audio channel uses one **AD823ANZ** DIP for its input/output pair.
-Mono builds use one amplifier on the processor. The mated Dev reference and Stereo add the second
-amplifier on the I/O board. Mono and Stereo fit one or two **LM2903P** DIP gate
-qualifiers on their I/O boards. The mated Dev reference uses the LM393B.
-The left 2N7000 receiver stays on the processor. The mated Dev reference and Stereo populate the
-right receiver on their I/O boards. Review the CV
-package options under #15/#16/#34 before integrating the prototype circuits.
 
 The optional MIDI header is DNP.
 J1/J2 use the [common through-hole mating plan](dev-v1-board-interface.md#numbering-and-mating).
@@ -77,18 +76,19 @@ Check ±15 V input faults, startup and partial-power injection before attaching
 Seed3. The AD823's typical 80/60 mA source/sink short currents at ±15 V
 would dissipate about 0.52/0.30 W in 82 Ω. Qualify the resistor and amplifier
 with current-limited, timed tests before accepting output short behavior.
-Review DIP body, solder tails and insertion height during placement.
+On the mated prototype, check SOIC solder access and repeat the noise, headroom
+and load-stability measurements with the final decoupling and return placement.
 [Audio design and bench evidence, #17](https://github.com/tahoma/t3k-diy-euro/issues/17)
 
 ### Bypass thresholds and timing
 
-The LM2903P senses the divided and clamped panel gate. The panel inverter
+The LM2903 senses the divided and clamped panel gate. The panel inverter
 sends a bounded 0–5 V PROCESS command over J1. The common processor receiver
 sinks the Seed3 bypass pin locally. Use 4.02 kΩ ±1% at R26/R56 for the gate reference.
 Moving the 4.7 kΩ to R33/R63 limits current into the grounded input of the
 unused half. The second input retains the reference and the output is open.
 This follows TI's comparator input guidance.
-[LM2903P](https://www.ti.com/product/LM2903/part-details/LM2903P) ·
+[LM2903DR](https://www.ti.com/product/LM2903/part-details/LM2903DR) ·
 [TI application guidance, §9.1](https://www.ti.com/lit/an/snoaa35f/snoaa35f.pdf)
 
 An independent corner calculation covers 4.70–5.30 V control power,

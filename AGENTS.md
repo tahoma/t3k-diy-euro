@@ -126,18 +126,18 @@
   peripheral/device or power is selected. Local test pads or a 4-signal/2-ground DNP header are
   optional if they fit. The four-pad SPI preference/exposure from ADR 0007 remains unchanged.
 - Follow UX-27/UX-28 in [requirements](docs/eurorack/requirements.md) for hobbyist hardware.
-  Verify exact parts can be purchased in small quantities before BOM selection. Prefer through-hole
-  components, including passives, on Dev v1, Mono v1, Stereo v1 and the shared processing board.
+  Verify exact parts can be purchased in small quantities before BOM selection.
   On Dev v1, use through-hole parts for all board assembly, including optional and DNP circuitry.
   The only SMT lands for fitted parts are large alternate pads alongside through-hole pads at
   passive tuning sites where both packages can be accessed. Fit one package per site. Run
   `tools/check_dev_v1_packages.py` with KiCad's Python alongside schematic parity before publishing
-  a Dev v1 layout. For a product circuit with a
-  demonstrated placement or routing constraint, evaluate targeted large or medium hand-solderable
-  SMT passives alongside the through-hole alternative. Compare fit, routing, parts cost and DIY
-  assembly effort. Get project-owner approval before selecting an SMT alternative for the product
-  BOM or committing it at PCB freeze. Favor board-mounted connections and preterminated plug-in
-  cables to minimize flying wires.
+  a Dev v1 layout. In Dev v2, Processor v1, Mono v1 and Stereo v1, keep fitted connectors,
+  knobs, switches and jacks through-hole. Use the approved AD823ARZ-R7 and LM2903DR SOIC-8
+  placement trial for the captured audio and gate circuits. Compare 0603-or-larger SMT passives
+  where placement or routing is constrained. Review additional SMT ICs individually for
+  exposed-lead hand soldering, availability, fit, routing, cost and rework before BOM selection
+  and PCB freeze. Qualify the actual package and PCB in the mated Dev v2/Processor build
+  before product release. Favor board-mounted connections and preterminated plug-in cables.
 - Check with the project owner before adopting or budgeting any extra custom-fabricated part,
   tooling, or paid fabrication step beyond the planned PCBs and faceplates, including for prototypes.
   Show the stock-hardware option, one-off setup and tooling costs, minimum order and actual cash
@@ -251,10 +251,11 @@
   through Dev v2 + Processor v1, T3K Mono and ST3K Stereo. Apply earlier build findings
   before releasing the next package. Keep physical milestones and purchase authorization
   separate from design acceptance.
-- Use the same active devices, values and electrical topology in each bench circuit intended
-  to validate a product circuit. Keep bench shunts, probes and alternate sources outside the
-  matching block. Record the exact shared candidate and any unresolved product placement.
-  Report results by tested circuit and part revision.
+- Match active device, electrical grade, values and topology in each bench circuit intended to
+  validate a product circuit. Dev v1 can use the through-hole package of the same device.
+  Use matching packages in Dev v2 and the product drafts. Keep bench shunts, probes and alternate
+  sources outside the matching block. Record the order codes, circuit and PCB revision tested,
+  and recheck package- and layout-dependent behavior on the mated hardware.
 - Use the same [through-hole direct J1/J2 mating interface](docs/eurorack/dev-v1-board-interface.md)
   for Mono v1, Stereo v1 and processor-mated Dev v2. Carry the selected connector pair,
   orientation, placement datums, spacing and logical pin mapping across those layouts.

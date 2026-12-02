@@ -12,6 +12,14 @@ Review the single-board design, BOM, DRC/ERC dispositions, fabrication outputs, 
 
 Before ordering the pair, incorporate Dev v1 findings that affect the build and review the common J1/J2 mapping, orientation, spacing, and assembly plan. Design the fixture in [#112](https://github.com/tahoma/t3k-diy-euro/issues/112). The passive J1/J2 coupon can proceed independently of Dev v1. Bring its continuity, engagement, and clearance evidence into the mated-stack review. On the powered pair, measure connector drop, reference shift, crosstalk, ADC behavior, and power/USB coexistence before committing the relevant product circuits. [Coupon design #110](https://github.com/tahoma/t3k-diy-euro/issues/110) · [Coupon measurements #111](https://github.com/tahoma/t3k-diy-euro/issues/111) · [Physical build #128](https://github.com/tahoma/t3k-diy-euro/issues/128) · [Dev v2 fixture](dev-v2-mated-fixture.md)
 
+Use this pair for the first SMT build. Record the AD823ARZ-R7 and LM2903DR
+order codes, solder access and rework on the assembled pair. Repeat the
+audio headroom, noise and loaded stability checks and the bypass thresholds,
+1 ms gate capture and transition timing. When protected CV is populated,
+repeat ADC acquisition, leakage and power-off checks with the mated PCB and
+rails. These measurements qualify the package and layout used for the
+product. Dev v1's through-hole results establish the circuit baseline.
+
 ## 3. T3K Mono v1
 
 Apply the mated bench findings before ordering the 6 HP stack and faceplate. Build a revised Dev or Processor board with this wave if those findings require it. On the assembled Mono, verify left audio, rack power and USB, front-panel fit and access, and four-slot encoder operation with the existing bank and updater. Mono is the hardware MVP. Use the product workflow to review the exact fabrication package, identify the assembled lot, and record measured bring-up separately. [Package review #37](https://github.com/tahoma/t3k-diy-euro/issues/37) · [Assembly #38](https://github.com/tahoma/t3k-diy-euro/issues/38) · [Powered Mono smoke #129](https://github.com/tahoma/t3k-diy-euro/issues/129)
