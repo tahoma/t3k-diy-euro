@@ -87,10 +87,16 @@ review before selecting a product package.
 
 ## Single-board Dev v1
 
-Dev v1 puts the Seed3, bench power and the full Mono/Stereo I/O inventory on one PCB.
-Size it for through-hole access and bench probes. Preserve the product circuit functions,
-voltage domains and Seed3 pin map with local nets between sheets. Provide separate, default-open
-isolation shunts and header probe points plus a passive, selectable divider for all 16 ID codes.
+Dev v1 puts the Seed3, bench power, two-digit display and full Mono/Stereo I/O
+inventory on one PCB. Use default-open jumper disconnects and probe posts
+for each stage of bring-up. The optional 3.3 V I²C accessory port can connect
+to Qwiic through a stock PH-to-SH cable.
+
+Use through-hole parts for the Dev v1 assembly, including optional circuitry.
+Large SMT alternate lands at passive tuning sites support rework. Fit one
+package per site. Preserve the product circuit functions, voltage domains and
+Seed3 pin map with local nets between sheets. A passive, selectable divider
+provides all 16 ID codes.
 The staged bench plan starts with isolated power, stock left-channel audio and the Seed3 USB port,
 then adds the four-slot encoder test in [#95](https://github.com/tahoma/t3k-diy-euro/issues/95).
 Build right audio and bypass, parameter and preset CV, and the optional serial-input tests as
