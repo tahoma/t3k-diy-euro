@@ -65,17 +65,16 @@ ADC limiter and shunt. The I/O board keeps the six buffered wipers, pot
 references and all 42 SEL.CV/D26 candidate sites. Keep all 58 shared
 support slots on the Processor for the capacity check.
 
-The allocation crosses one selected analog signal per ordinary channel.
-The existing six J2 contacts are allocated to bounded Seed-ready signals.
-The trial attenuator produces bipolar signals. Keep them off that
-interface until the revised domains, local supplies, ground returns and
-power-loss behavior are agreed. Prove both mismatched mating directions
-electrically safe, or prevent mixed mating mechanically. Keep the SEL.CV
-guard and output reference local, budget the supplies and enable signals
-for the I/O circuitry, and preserve D26, the SPI expansion and the other
-reserved presence contacts. The envelopes assign no signal pad nets.
+Each ordinary channel uses one J2 contact for the selected attenuated
+signal. The six contacts feed protected Processing receivers before they
+reach the Seed ADC. Capture the local supplies, quiet returns and
+power-loss behavior on all four mated boards together. Keep the SEL.CV
+summing-node guard and reference on I/O and its ADC-side protection on
+Processing. Preserve D26, SPI expansion and the other reserved presence
+contacts. The envelopes assign no signal pad nets.
 [J1/J2 contract](dev-v1-board-interface.md#j2-lower-connector-20-logical-contacts) ·
-[CV circuit trials](through-hole-cv-study.md)
+[CV circuit trials](through-hole-cv-study.md) ·
+[Inter-board electrical and mating review](interboard-cv-review.md)
 
 On Mono, the first eight SEL.CV summing and guard parts fit together
 within 9 mm of the available rear pocket. The closest projected SOIC-8
