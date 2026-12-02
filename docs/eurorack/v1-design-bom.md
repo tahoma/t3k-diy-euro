@@ -23,15 +23,15 @@ baseline. Show the cash outlay at one and five builds, including order minimums
 and special tools, and get owner approval before budgeting it.
 
 The cost tables retain their original grouping of active audio and rack power
-with the I/O subtotal. In the current design, rack power and the left AD823ANZ
-stage sit on the shared Processor. Dev v2 and Stereo carry the right AD823ANZ
+with the I/O subtotal. In the current design, rack power and the left AD823
+stage sit on the shared Processor. Dev v2 and Stereo carry the right AD823
 and right bypass receiver on their I/O board. Mono omits those right-channel
 parts. Reallocate the costs by physical PCB and account for the common encoder
 bias and optional filter passives when the complete BOM is available.
 [Current interface](dev-v1-board-interface.md)
 
-The Dev v2 rows update the earlier mated fixture estimate to match the
-captured audio and bypass parts across its I/O board and the shared Processor.
+The through-hole Dev v2 rows update the earlier mated fixture estimate for
+audio and bypass across its I/O board and the shared Processor.
 Per set, the update replaces two OPA1652 and two LM393B with two AD823ANZ and
 two LM2903P, and adds two 4.02 kΩ reference resistors. With the dated price
 breaks and other allowances held constant, one modeled set rises from
@@ -44,6 +44,40 @@ CV conditioning, SEL.CV, FX indicators and the display.
 
 The standalone Dev v1 draft uses one PCB, direct Seed3 USB-C and no J1/J2
 mating hardware.
+
+## Mated SOIC package trial
+
+The captured mated drafts trial one AD823ARZ-R7 on the Processor and one
+LM2903DR per I/O bypass channel. Dev v2 and Stereo add a right-channel
+AD823ARZ-R7. These are 1.27 mm-pitch SOIC-8 equivalents of the DIP devices
+in Dev v1. The current schematic package count is one amplifier and one
+comparator per Mono set, or two of each per Dev v2 or Stereo set.
+
+The table isolates those two package changes. Figures are USD per built set
+before freight and tax, using published U.S. DigiKey cut-tape breaks checked
+2026-12-02. The model uses the next lower published break at each order count.
+It carries the AD823ARZ-R7 250-piece and LM2903DR 1,000-piece cut-tape prices
+above those quantities. Full reels may shift these figures. Savings use this
+document's through-hole budget. The larger cost tables retain that baseline
+for comparison and keep their existing bare-PCB and unpublished circuit
+allowances. The Dev v1 count and cost basis remain through-hole.
+[AD823ARZ-R7 cut tape](https://www.digikey.com/en/products/detail/analog-devices-inc/AD823ARZ-R7/620930) ·
+[TI LM2903DR cut tape](https://www.digikey.com/en/products/detail/texas-instruments/LM2903DR/276656) ·
+[Product package review](product-io-draft.md#package-review)
+
+| Package comparison per built set  |      1 |      5 |     25 |    100 |    300 |    500 |  1,000 |
+| --------------------------------- | -----: | -----: | -----: | -----: | -----: | -----: | -----: |
+| Mono SOIC parts                   |  $9.99 |  $9.99 |  $7.20 |  $6.58 |  $6.46 |  $6.46 |  $6.45 |
+| Mono savings over DIP             |  $5.08 |  $5.08 |  $4.66 |  $3.59 |  $3.29 |  $3.04 |  $2.84 |
+| Dev v2 or Stereo SOIC parts       | $19.98 | $15.51 | $14.39 | $13.17 | $12.92 | $12.91 | $12.91 |
+| Dev v2 or Stereo savings over DIP | $10.16 |  $8.21 |  $6.75 |  $7.18 |  $6.09 |  $5.68 |  $5.68 |
+
+At one and five builds, these ICs cost $9.99 and $49.95 for Mono, or $19.98
+and $77.55 for Dev v2 or Stereo. The two exposed-lead footprints use a fine
+iron tip, flux, tweezers and solder wick for removal or bridge cleanup.
+Test hand assembly and individual IC rework on the Dev v2/Processor pair
+before release. Power modules, fitted connectors and panel hardware retain
+their through-hole cost basis.
 
 ### Standalone Dev v1 PCB allowance
 
@@ -170,11 +204,9 @@ and TS jacks carry published retail prices at all tiers. The jack total includes
 the separately priced nut. Confirm supply for 3,000–6,000 pots and 5,000–13,000
 jacks before relying on those retail prices.
 
-The Dev v2, Mono and Stereo estimates use the AD823ANZ audio amplifier
-and LM2903P bypass comparator in PDIP-8. The Dev Qty column counts
-Processor and I/O devices once per mated set. Bench qualification of
-the product circuits remains open.
-[Product package review](product-io-draft.md#through-hole-package-review)
+The through-hole baseline uses the AD823ANZ and LM2903P in DIP-8. The Dev Qty
+column counts Processor and I/O devices once per mated set.
+[Mated SOIC package trial](#mated-soic-package-trial)
 
 ### Shared processor
 
@@ -276,7 +308,7 @@ Active parts and clamps have quantity-one distributor listings.
 [1N5817](https://www.digikey.com/en/products/detail/vishay-general-semiconductor-diodes-division/1N5817-E3-54/1023529) ·
 [1N5819](https://www.digikey.com/en/products/detail/vishay-general-semiconductor-diodes-division/1N5819-E3-54/1023527)
 
-Dev v2, Mono and Stereo use DigiKey USD tube prices for the AD823ANZ and LM2903P,
+The through-hole baseline uses DigiKey USD tube prices for the AD823ANZ and LM2903P,
 with quantity-one ordering for both. The price uses the last published
 break at or below the fitted order count for each variant. For example,
 1,000 Stereo builds require 2,000 of each IC and use the 1,000-piece

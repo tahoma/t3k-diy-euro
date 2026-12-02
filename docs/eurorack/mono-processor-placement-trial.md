@@ -8,6 +8,7 @@ footprints at the current artwork centers. The display and PROG have
 provisional mechanical envelopes. Both boards are unrouted. The missing
 ordinary and SEL.CV circuitry belongs to #16, and the physical fit and
 layout decisions belong to #20 and #35.
+[SOIC and compact-passive fit trial](hand-solderable-smt-placement.md) ·
 [CV designs and test limits](protected-cv-prototypes.md) ·
 [Placement issue #35](https://github.com/tahoma/t3k-diy-euro/issues/35)
 
@@ -63,11 +64,11 @@ before selecting J4 under [#55](https://github.com/tahoma/t3k-diy-euro/issues/55
 28 inherited silkscreen warnings, zero schematic-parity findings and
 123 open connection pairs.
 
-![Processor courtyard screen showing both faces and the proposed DIP-8 amplifiers](figures/processor-courtyard-screen.png)
+![Through-hole baseline showing both Processor faces and proposed DIP-8 amplifiers](figures/processor-courtyard-screen.png)
 
 [Editable courtyard diagram](figures/processor-courtyard-screen.svg)
 
-The screen leaves about 2,265 mm² of combined XY area after the placed
+The through-hole baseline leaves about 2,265 mm² of combined XY area after the placed
 footprints, opposite-side through-hole access, projected Seed, J4 and
 provisional PROG relief. At the current placement, the 0.5 mm search grid
 finds no complete new DIP-8 courtyard. The estimates below sum courtyard
