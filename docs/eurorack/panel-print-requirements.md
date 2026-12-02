@@ -25,23 +25,42 @@ feature, get the chosen printer's limit and inspect a printed sample of that fea
 The wide [euT3K](../../hardware/panel/concept/artwork/eut3k-panel-wordmark.svg)
 and [euT3Ks](../../hardware/panel/concept/artwork/eut3ks-panel-wordmark.svg)
 marks sit 1.20 mm below the panel edge and are centered horizontally.
-Stereo adds a cursive `s` at the lower K arm of the same 16.60 × 3.98 mm
-Mono mark, bringing its overall width to 18.82 mm.
+Stereo adds a cursive `s` at the lower K arm of the same 15.00 × 3.98 mm
+Mono mark, bringing its overall width to 17.01 mm.
 Both use the [same cursive outline](../../hardware/panel/concept/artwork/eu-prefix.svg)
 at the same size.
 
 Both paths stay connected under a 0.25 mm ink probe and all four enclosed
-cutouts admit a 0.30 mm gap probe. The opening above the u/T join is
-0.377 mm. The tapered `s` tip clears its two neighboring strokes by at
-least 0.317 mm. The marks clear the display window by at least 2.71 mm.
+cutouts admit a 0.30 mm gap probe. The opening above the u/T join is at
+least 0.375 mm. The tapered `s` tip clears its two neighboring strokes by
+at least 0.320 mm. The marks clear the display window by at least 2.71 mm.
 
-The wordmarks clear the swept Ø6.3 mm rack washers by at least 0.36 mm
-on Mono and 4.12 mm on Stereo with 5.4 × 3.2 mm slots. The closest
-bottom audio legend clears the washer sweep by 0.17 mm and the actual
-slot edge by 1.82 mm. Inspect the wordmarks and lower legends on an
-actual-size proof with the selected rack hardware. A 7.0 mm head leaves only 0.01 mm nominal
-clearance at the innermost end of a Mono upper slot.
+### Rack screw head clearance
+
+Keep the 5.4 × 3.2 mm rack slots centered on the fixed-strip grid. The
+worst nominal top wordmark clearance over the full travel of a Ø7.0 mm
+head on a Ø3.0 mm shank is 0.755 mm on Mono and about 4.67 mm on
+Stereo. Use a 0.65 mm allowance toward the ink for this prototype fit
+check. The following figures add in the least favorable direction.
+
+| Source of extra reach         | Allowance | Basis                                                                                                                                                                                                                                                                                           |
+| ----------------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Slot machining and position   | 0.21 mm   | 0.10 mm per end for ±0.20 mm total slot size, plus 0.11 mm radial registration from ±0.075 mm per axis. Confirm that the slot size and position figures apply together with the chosen fabricator. [JLCPCB capabilities](https://jlcpcb.com/capabilities/pcb-capabilities#holes)                |
+| Print registration and spread | 0.15 mm   | Prototype allocation for the combined ink-edge deviation. Confirm on the chosen FR-4 or aluminum print process.                                                                                                                                                                                 |
+| M3 shank undersize            | 0.063 mm  | Radius difference from Ø3.0 mm to a Ø2.874 mm minimum 6g major diameter. Check the shank where it passes through the panel. [Bossard M3 thread limits](https://www.bossard.com/-/media/bossard-group/website/documents/technical-resources/en/f-079-en.pdf#page=2)                              |
+| Head eccentricity             | 0.22 mm   | Allow radial offset up to 0.22 mm, using the product grade A head-position tolerance for a 7 mm head as a design bound. Check the actual screw. [REYHER tolerance tables](https://www.reyher.cn/fileadmin/user_upload/Downloadbereich/Unternehmen/REYHER_EN_Technical_Information.pdf#page=216) |
+| Total, rounded up             | 0.65 mm   | About 0.10 mm remains at the tightest upper slot in the model.                                                                                                                                                                                                                                  |
+
+Check the printed prototype and chosen screws in #20. Confirm the fit
+at both ends of the top slots and rotate the largest head through a full
+turn at the inward limit. Check the installed screw head, washer or other
+hardware by its largest actual envelope.
 [EIS screw-head envelope](https://lzxindustries.net/eis/spec/part-core.html#mounting-screws)
+
+The current bottom audio legends are a separate fit item. At full travel
+a nominal Ø7.0 mm head covers up to 0.18 mm of `IN`/`OUT` on Mono and
+`IN.L`/`OUT.R` on Stereo. #20 must resolve and verify the bottom
+legend clearance before claiming full-panel Ø7.0 mm compatibility.
 
 The solid donor's 3/K gap is 0.329 mm at the flat tip. Its K tip flats
 measure 0.249 and 0.264 mm. Check the artwork at 1:1 in #20 and inspect

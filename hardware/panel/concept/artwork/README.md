@@ -9,8 +9,8 @@ artwork, with no external font, font binary, image or browser-font dependency at
 | [label-texts.json](label-texts.json)                         | Readable list of the active component/placement labels, annotations, variant labels and display dashes represented in the outline asset.       |
 | [t3k-pedal-wordmark.svg](t3k-pedal-wordmark.svg)             | Exact original face wordmark, normalized to a horizontal viewBox, with white faces and transparent cutouts.                                    |
 | [eu-prefix.svg](eu-prefix.svg)                               | The shared cursive prefix at its actual printed size.                                                                                          |
-| [eut3k-panel-wordmark.svg](eut3k-panel-wordmark.svg)         | 16.60 mm Mono product mark with the cursive u tucked under the crossbar and joined to the T stem.                                              |
-| [eut3ks-panel-wordmark.svg](eut3ks-panel-wordmark.svg)       | 18.82 mm Stereo product mark with the Mono lettering and a joined cursive s.                                                                   |
+| [eut3k-panel-wordmark.svg](eut3k-panel-wordmark.svg)         | 15.00 mm Mono product mark with the cursive u tucked under the crossbar and joined to the T stem.                                              |
+| [eut3ks-panel-wordmark.svg](eut3ks-panel-wordmark.svg)       | 17.01 mm Stereo product mark with the Mono lettering and a joined cursive s.                                                                   |
 | [t3k-panel-wordmark.svg](t3k-panel-wordmark.svg)             | Solid T3K donor at 16.5 mm, with printable K tips and a compact 3/K gap.                                                                       |
 | [st3k-panel-wordmark.svg](st3k-panel-wordmark.svg)           | Solid ST3K donor at 20.45 mm, with the S joined to the T at its upper terminal.                                                                |
 | [t3k-panel-outlined-study.svg](t3k-panel-outlined-study.svg) | Earlier 16.5 mm outlined study with the restored under-T relief.                                                                               |
@@ -72,11 +72,12 @@ The original app SVG, Illustrator master, PDF and raster print output are preser
 ## Solid panel wordmarks
 
 Both wide wordmarks start with the [same cursive eu outline](eu-prefix.svg)
-at its native size. Union it with the solid T3K donor at 87% × (16.60/17.55)
-of its original width, shifted right by 3.195 × (16.60/17.55) mm. The prefix terminal ends inside the T stem.
-Mono uses that 16.60 × 3.98 mm shape. Stereo uses the same shape and joins a
+at its native size. Union it with the solid T3K donor at 87% × (15.00/17.55)
+of its original width, shifted right by 3.195 × (15.00/17.55) mm. The prefix
+terminal ends inside the T stem.
+Mono uses that 15.00 × 3.98 mm shape. Stereo uses the same shape and joins a
 cursive s to the lower K arm. Both are single filled compound paths. The Stereo
-mark measures 18.82 × 3.98 mm.
+mark measures 17.01 × 3.98 mm.
 [Wide layout source](../wide-placement/layout-centers.json)
 [Panel print checks](../../../../docs/eurorack/panel-print-requirements.md)
 

@@ -81,8 +81,8 @@ define the common target for cap height, ink width and spacing.
 
 Active layouts set `artwork_style: "pedal"`: black panel, light regular Arial Narrow label outlines
 and solid wordmarks derived from the original pedal artwork. The wide layouts
-use the same joined cursive `eu` outline and center the 16.60 mm euT3K and
-18.82 mm euT3Ks wordmarks between the upper rack slots. Both faces use
+use the same joined cursive `eu` outline and center the 15.00 mm euT3K and
+17.01 mm euT3Ks wordmarks between the upper rack slots. Both faces use
 four 5.4 × 3.2 mm slots centered on the fixed threaded-strip grid. The wide layout source sets their positions
 and the wordmarks' physical sizes.
 [Artwork sources and regeneration](artwork/README.md) record

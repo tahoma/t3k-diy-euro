@@ -21,7 +21,7 @@
       "name": "euT3K",
       "wordmark_svg": "eut3k-panel-wordmark.svg",
       "align": "center",
-      "wordmark_width_mm": 16.60,
+      "wordmark_width_mm": 15.00,
       "name_y_mm": 5.18449
     },
     "centers": {
@@ -44,7 +44,7 @@
       "name": "euT3Ks",
       "wordmark_svg": "eut3ks-panel-wordmark.svg",
       "align": "center",
-      "wordmark_width_mm": 18.82350,
+      "wordmark_width_mm": 17.00919,
       "name_y_mm": 5.18449
     },
     "centers": {
