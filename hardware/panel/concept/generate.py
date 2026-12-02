@@ -304,9 +304,22 @@ def panel_svg(model, layout, diag, x=0, y=0):
             for p in ps:
                 if p['kind'] != kind or p.get('optional', False):
                     continue
-                points = ' '.join(f'{p["x_mm"] + dx:.4f},{p["y_mm"] + dy:.4f}'
-                                  for dx, dy in vertices)
-                out.append(f'<polygon data-component="{p["id"]}" points="{points}"/>')
+                x, y = p['x_mm'], p['y_mm']
+                jack_id = p['id']
+                if jack_id.startswith('audio_out_'):
+                    # Keep the outlined square's outer footprint and leave the nut area unprinted.
+                    edge = inradius + JACK_OUTLINE_WIDTH_MM / 2
+                    nut_radius = TRIAL_JACK_NUT_DIAMETER_MM / 2
+                    square = (f'M {x-edge:.4f} {y-edge:.4f} h {2*edge:.4f} '
+                              f'v {2*edge:.4f} h {-2*edge:.4f} Z')
+                    relief_arc = f'a {nut_radius:.4f} {nut_radius:.4f} 0 1 0'
+                    relief = (f'M {x-nut_radius:.4f} {y:.4f} {relief_arc} {2*nut_radius:.4f} 0 '
+                              f'{relief_arc} {-2*nut_radius:.4f} 0 Z')
+                    out.append(f'<path data-component="{jack_id}" d="{square} {relief}" '
+                               f'fill="{PANEL_INK}" fill-rule="evenodd" stroke="none"/>')
+                else:
+                    points = ' '.join(f'{x+dx:.4f},{y+dy:.4f}' for dx, dy in vertices)
+                    out.append(f'<polygon data-component="{jack_id}" points="{points}"/>')
             out.append('</g>')
         for p in ps:
             if p['kind'] != 'encoder' or p.get('optional', False):

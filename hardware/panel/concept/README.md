@@ -85,6 +85,8 @@ use the same joined cursive `eu` outline and center the 15.00 mm euT3K and
 17.01 mm euT3Ks wordmarks between the upper rack slots. Both faces use
 four 5.4 × 3.2 mm slots centered on the fixed threaded-strip grid. The wide layout source sets their positions
 and the wordmarks' physical sizes.
+Outlined squares mark audio inputs. Filled squares mark audio outputs and
+leave the modeled jack nut area unprinted.
 [Artwork sources and regeneration](artwork/README.md) record
 the upstream PDF/AI and font evidence. Generated SVGs embed paths, with literal labels retained in
 `aria-label`/`title`, avoiding runtime font substitution. Normal panel regeneration still uses only

@@ -59,8 +59,13 @@ hardware by its largest actual envelope.
 
 The current bottom audio legends are a separate fit item. At full travel
 a nominal Ø7.0 mm head covers up to 0.18 mm of `IN`/`OUT` on Mono and
-`IN.L`/`OUT.R` on Stereo. #20 must resolve and verify the bottom
-legend clearance before claiming full-panel Ø7.0 mm compatibility.
+`IN.L`/`OUT.R` on Stereo. The lower legend legibility check remains open in #20.
+The output squares are filled inside their existing 8.24 mm outside
+edges, with a circular relief at the modeled Ø7.8 mm nut. The narrowest
+bridge of ink is 0.22 mm. The filled squares clear the nominal lower
+head envelope by at least 2.18 mm and the envelope with the 0.65 mm
+allowance by at least 1.53 mm. The input outlines and output fills
+distinguish the jacks even if a screw covers part of a label.
 
 The solid donor's 3/K gap is 0.329 mm at the flat tip. Its K tip flats
 measure 0.249 and 0.264 mm. Check the artwork at 1:1 in #20 and inspect

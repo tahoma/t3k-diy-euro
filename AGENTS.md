@@ -32,8 +32,8 @@
   above LOW/MID/HIGH. SEL and SEL.CV are panel labels for the preset controls.
 - Below the pots, place the bypass and FX area above the parameter CV jacks, EQ CV jacks, and audio
   jacks, in that order. Octagons identify bypass gate jacks. Place Mono FX to the right of its
-  bypass pair. Center each Stereo FX indicator over its pair. Square outlines identify audio
-  jacks. Place legends below their hardware and draw a white, upright 180° arc with
+  bypass pair. Center each Stereo FX indicator over its pair. Use outlined squares for audio
+  inputs and filled squares for audio outputs. Place legends below their hardware and draw a white, upright 180° arc with
   flat ends on the faceplate outside the SEL washer. Follow the [working sketch](docs/eurorack/front-panel-sketch.md) for the
   current bypass pair and audio legends. #20 verifies front USB fit, packaging, and patched
   access. See [requirements](docs/eurorack/requirements.md).
