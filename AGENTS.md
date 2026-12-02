@@ -209,6 +209,8 @@
   rules in the roadmap's status-maintenance section; verify status writes by reading them back.
 - Work in the personal fork, `tahoma/t3k-diy-euro`; `origin` is the fork and `upstream` preserves
   `tone-3000/t3k-diy-pedal`. Use the repository's `tahoma/` branch prefix for new branches.
+  Base new Eurorack branches and PRs on `tahoma/diy-t3k-euro`. See the
+  [branch handoff](docs/development.md#eurorack-integration-branch) for reviews opened before the move.
 - Keep the shared overview in `README.md`, inherited pedal documentation in `README-pedal.md`,
   and Eurorack entry documentation in `README-eurorack.md`. During upstream syncs, apply upstream
   `README.md` changes to the pedal README while preserving the fork's shared/variant navigation.

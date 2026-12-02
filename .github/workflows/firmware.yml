@@ -6,7 +6,7 @@ name: Firmware
 # is run again so the companion app offers that release for install.
 on:
   push:
-    branches: [main, t3k-pedal]
+    branches: [main, t3k-pedal, "tahoma/diy-t3k-euro"]
     tags: ["v*"]
   pull_request:
   workflow_dispatch:

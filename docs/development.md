@@ -19,6 +19,25 @@ Keep the recorded submodule revisions unless the issue deliberately changes one.
 [firmware prerequisites](../README-pedal.md#building-the-firmware). `dfu-util` and serial/USB access are
 needed for their corresponding flashing workflows, not for compiling a firmware image.
 
+## Eurorack integration branch
+
+Use [`tahoma/diy-t3k-euro`](https://github.com/tahoma/t3k-diy-euro/tree/tahoma/diy-t3k-euro)
+as the base for new Eurorack topics and pull requests. The curated commits start from the
+last integrated upstream intake. The
+[pre-curation archive](https://github.com/tahoma/t3k-diy-euro/tree/archive/eurorack-pre-curation-2026-12-02)
+preserves the original commit history at `f27019206b4a`. The curated snapshot has
+the same tree as that commit. This branch handoff adjusts development guidance and the
+firmware build trigger.
+
+Keep existing reviews on their original branches. When one merges into the original
+line, carry its approved patch onto the integration branch, record the source PR
+and commit, and compare the resulting tree changes. A direct base change across the
+rewritten history can make unrelated commits appear in the review. Keep upstream intake
+separate from the transition.
+
+The firmware workflow builds pushes to the integration branch. App deployment and release
+dispatch retain their existing branch settings during the transition.
+
 ## Upstream baselines and syncs
 
 `origin` is the personal fork, `tahoma/t3k-diy-euro`; `upstream` is
@@ -37,7 +56,7 @@ Keep these tags separate from `v*` release tags and push each explicitly, withou
 The initial tag is
 [`upstream/main/2026-11-28-f11d98a`](https://github.com/tahoma/t3k-diy-euro/tree/upstream%2Fmain%2F2026-11-28-f11d98a),
 pointing to `f11d98a394d652addf27da0475e19d5ae410d32e`.
-The first fork-owned commit, `6aaf48394b77b9a7256f93b7abd2f0f91b2628e2`, has that upstream
+The first fork-owned commit in the original stream, `6aaf48394b77b9a7256f93b7abd2f0f91b2628e2`, has that upstream
 commit as its immediate parent (`6aaf483^ = f11d98a`). The tag annotation's phrase "directly parents"
 reverses that relationship; the recorded source SHA and tag target are correct. Preserve the published
 tag. Its target is also the source revision in the [initial build baseline](eurorack/baseline.md).
