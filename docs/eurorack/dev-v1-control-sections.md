@@ -43,68 +43,48 @@ contact overlap. Use AGND for the references, pots and jack sleeves.
 [Parameter bank overview](figures/dev-v1-parameter-controls-draft.png) ·
 [Unipolar and bipolar pair](figures/dev-v1-parameter-pair-draft.png)
 
-JP2600 and JP2601 select the two pot references together. Use 1–2 for the
-onboard ±5.11 V reference trial or 2–3 for an isolated J950 bench supply.
+JP2600 and JP2601 connect the onboard positive and negative pot references.
+Start with both links open. Measure the isolated sources and then fit both
+shunts, with power removed, to check loaded rails at TP2600 and TP2601.
 The three unipolar pots use AGND at their low end. The EQ pots use the
 negative reference at their low end. The buffers run from protected analog rails.
-[Pot references](figures/dev-v1-pot-references-draft.png)
+[Onboard pot references](figures/dev-v1-pot-references-local.png) ·
+[Earlier pot reference study](figures/dev-v1-pot-references-draft.png)
 
-Each channel exposes a raw send and a separate bounded return through keyed
-headers. Start with each ADC link open. A 47 kΩ pull-down on the
-Seed side defines the disconnected ADC input. The raw send can carry the full
-jack voltage. Close an ADC link only after verifying the protected return in the
-powered, power-off and partial-power cases. Use the [#15 ordinary-cell fixture and
-test limits](protected-cv-prototypes.md#bench-verification) for those checks.
+Each channel has separate probe posts for the raw jack/wiper signal and
+the return side of its ADC shunt. Keep the shunts open for first power.
+A 47 kΩ pull-down defines each disconnected Seed ADC. Raw test nodes can
+carry rack voltage. Use the Seed-side shunt pins for the bounded stock
+smoke stimulus.
 
-| Parameter | Raw send and probe | Conditioned return and probe | ADC link |
-| --------- | ------------------ | ---------------------------- | -------- |
-| GAIN      | J901 / TP900       | J902 / TP901                 | JP900    |
-| THRSH     | J931 / TP930       | J932 / TP931                 | JP930    |
-| VOL       | J961 / TP960       | J962 / TP961                 | JP960    |
-| LOW       | J973 / TP972       | J974 / TP973                 | JP972    |
-| MID       | J1003 / TP1002     | J1004 / TP1003               | JP1002   |
-| HIGH      | J1033 / TP1032     | J1034 / TP1033               | JP1032   |
+| Parameter | Raw signal post | Conditioned return post | ADC shunt |
+| --------- | --------------- | ----------------------- | --------- |
+| GAIN      | TP900           | TP901                   | JP900     |
+| THRSH     | TP930           | TP931                   | JP930     |
+| VOL       | TP960           | TP961                   | JP960     |
+| LOW       | TP972           | TP973                   | JP972     |
+| MID       | TP1002          | TP1003                  | JP1002    |
+| HIGH      | TP1032          | TP1033                  | JP1032    |
 
-Pin 1 carries the signal and pin 2 is AGND at both headers. Pin 3 is
-unconnected on the return. The four-pin J950 uses pin 1 for +5.11 V, pin 2 for
-AGND and pin 3 for −5.11 V. Pin 4 is unconnected.
+## Protected conditioning at the bench
 
-## Onboard conditioning trial
+The board carries the six normalled pot and jack pairs, wiper buffers and pot
+references. The paired JST sends and returns from the earlier draft are removed.
+Use the existing posts for probing and leave every ADC shunt open until its
+onboard through-hole conditioner is qualified. Never jumper the raw post
+to the return post. Use the [stock smoke plan](dev-v1-bringup.md) for a safe
+fixed-level test. A stock smoke pass does not validate a CV cell.
 
-Use both route selectors at 1–2 for the local conditioner or both at 2–3 for
-the bench send/return. Move them only with all sources off and start with the
-final ADC link open. The local conditioner retains the #15 attenuation, offset,
-and clipping topology with a shared rail-valid circuit. Each pair uses a
-Seed-powered isolation switch. One unipolar and one bipolar channel can be
-fitted and qualified first.
-
-| Parameter | Raw route | Bounded route | Final ADC link |
-| --------- | --------- | ------------- | -------------- |
-| GAIN      | JP2700    | JP2701        | JP900          |
-| THRSH     | JP2730    | JP2731        | JP930          |
-| VOL       | JP2760    | JP2761        | JP960          |
-| LOW       | JP2702    | JP2703        | JP972          |
-| MID       | JP2732    | JP2733        | JP1002         |
-| HIGH      | JP2762    | JP2763        | JP1032         |
-
-The #15 nominal model gives about 0.192–2.563 V for a unipolar input
-from a 1 kΩ source, and 0.217/1.416/2.616 V at −5/0/+5 V for a bipolar one.
-Use #109 to measure those transfer points, loading and settling, along with
-±15 V faults, rail loss, selector overlap and the ADC clamp margin. The model
-does not exercise actual power-off or partial-power behavior. The separate
-SEL.CV circuit keeps its own high-impedance buffer and D26 detector.
-[Unipolar conditioning](figures/dev-v1-cv-unipolar-draft.png) ·
-[Bipolar conditioning](figures/dev-v1-cv-bipolar-draft.png) ·
-[Routing and Seed isolation](figures/dev-v1-cv-routing-draft.png) ·
-[Rail-valid circuit](figures/dev-v1-cv-rails-draft.png)
-
-Each unipolar/bipolar pair shares one ADG5412F package, with independent
-signal pins and common supplies and rail qualification. The two spare
-channels are disabled. A package fault flag can report either fitted
-channel. Qualification should fault each input in turn and verify that the
-other channel retains a valid output and recovers within its timing budget.
-The three packages are a provisional fine-pitch bench implementation.
-Check solderable alternatives and cost before layout freeze.
+The through-hole pot-rail buffer uses AD823ANZ with a 5 V LM4040BIZ-5.0/NOPB
+shunt and a 3.30 kΩ ±1% feed from the protected positive rail. Nominal shunt
+current is 2.12 mA at 12 V. The separate #15 ordinary-CV study retains the
+earlier attenuation and offset evidence. Its surface-mount fault switches,
+supervisors and shunts require a through-hole redesign before the cells can
+be fitted onboard. Check the ±15 V faults, rail loss, ADC injection,
+pot/CV transfer and settling before closing the electrical design in #15/#16.
+[Earlier protection and test plan](protected-cv-prototypes.md) ·
+[AD823](https://www.analog.com/media/en/technical-documentation/data-sheets/ad823.pdf) ·
+[LM4040-N](https://www.ti.com/lit/ds/symlink/lm4040-n.pdf)
 
 For stock firmware, arrange defined, usable levels for all six ADCs during
 the [first audio bench pass](dev-v1-board-interface.md#first-mono-audio-with-the-pedal-firmware).

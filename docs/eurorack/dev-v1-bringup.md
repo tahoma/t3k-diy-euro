@@ -23,17 +23,17 @@ Measure rail-to-return resistance, regulator shorts, connector pin continuity,
 and the carrier's intended AGND–DGND bond. Use one controlled scope ground reference
 or isolated probes so instrumentation preserves the measured return path.
 
-| Circuit                   | Initial state and stock compatibility                                                                                                                                                             |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Power                     | Start with JP80 and JP1 open. Disconnect J5 and J6 while changing either shunt.                                                                                                                   |
-| Left audio                | Start with JP3, JP4 and JP201 open. Fit JP3 and JP4 and select JP201 1–2 for the codec path after checking the isolated stages.                                                                   |
-| Right audio               | JP8 and JP9 open at inspection. For the stock Mono run, use JP8 2–3 to terminate the right input stage at AGND once verified. Leave JP9 open.                                                     |
-| Bypass                    | JP6 and JP7 open for the stock run. Keep JP11 open, as stock drives D24/H31 as a preset LED output. JP202 and JP252 open during the stock run to isolate both gate-command supply sections.       |
-| Analog bypass experiment  | Leave the optional parts unpopulated where specified and JP610 and JP611 open. Keep JP201 in the verified codec-direct position for stock audio.                                                  |
-| Encoder and SEL.CV        | JP31–JP33, JP1101 and JP1102 open. Stock uses D3/D4 as rotary inputs and drives D26/H33 as a preset LED output.                                                                                   |
-| FX, display and expansion | JP1200, JP1210 and JP1220–JP1222 open. Leave JP1701 and JP1710 open and SPI circuits disconnected. Check all drivers on stock LED pins D24–D27/H31–H34, including anything on D25/H32 or D27/H34. |
-| Panel ID                  | JP10 open during inspection. The stock application reads six ADCs and ignores this ID. After the section is checked, fit one JP10 shunt at 1–2 for Dev code 0x0 if capturing the ID measurement.  |
-| Parameter ADCs            | Leave all six links in the ADC table below open until the isolated source or stock-compatible harness has been checked. Leave external CV jacks empty for the first smoke.                        |
+| Circuit                   | Initial state and stock compatibility                                                                                                                                                            |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Power                     | Start with JP80 and JP1 open. Disconnect J5 and J6 while changing either shunt.                                                                                                                  |
+| Left audio                | Start with JP3, JP4 and JP201 open. Fit JP3 and JP4 and select JP201 1–2 for the codec path after checking the isolated stages.                                                                  |
+| Right audio               | JP8 and JP9 open at inspection. For the stock Mono run, use JP8 2–3 to terminate the right input stage at AGND once verified. Leave JP9 open.                                                    |
+| Bypass                    | JP6 and JP7 open for the stock run. Keep JP11 open, as stock drives D24/H31 as a preset LED output. JP202 and JP252 open during the stock run to isolate both gate-command supply sections.      |
+| Analog bypass experiment  | Leave the optional parts unpopulated where specified and JP610 and JP611 open. Keep JP201 in the verified codec-direct position for stock audio.                                                 |
+| Encoder and SEL.CV        | JP31–JP33, JP1101 and JP1102 open. Stock uses D3/D4 as rotary inputs and drives D26/H33 as a preset LED output.                                                                                  |
+| FX, display and expansion | Leave JP1200, JP1210, JP1220–JP1223, JP1701 and JP1710 open. Check all drivers on the stock LED pins D24–D27/H31–H34 before installing shunts.                                                   |
+| Panel ID                  | JP10 open during inspection. The stock application reads six ADCs and ignores this ID. After the section is checked, fit one JP10 shunt at 1–2 for Dev code 0x0 if capturing the ID measurement. |
+| Parameter ADCs            | Leave all six links in the ADC table below open until the isolated source or stock-compatible harness has been checked. Leave external CV jacks empty for the first smoke.                       |
 
 Confirm references, pad numbers and shunt orientation against the assembled variant.
 Use DGND for digital switches and AGND for audio and ADC stimulus. Preserve the
@@ -117,17 +117,17 @@ qualified Seed analog rail and referenced to AGND, or an isolated tracking
 test source with equivalent behavior. Verify that every temporary source
 follows the analog rail through startup and shutdown, remains within the ADC
 voltage range, and can settle with the 47 kΩ load and ADC sampling. Budget
-divider and probe loading on H21. With all power off, use continuity to
+divider and probe loading on the Seed analog rail at TP4/H21. With all power off, use continuity to
 identify the Seed-side pin 2 of the corresponding ADC header before
 connecting the harness. Keep its shunt open so only the temporary source
 can drive the ADC. Tie A5 to AGND only at this isolated test node. Leave every
-raw send on the jack side disconnected from the harness and ADC.
+raw jack signal disconnected from the source and ADC.
 
 Close a channel link for a pot sweep only after removing its temporary
 source and checking the actual conditioner in the powered, unpowered and
 partial-power states. Record fixed-input smoke and pot sweeps separately.
 The [section drawing and refs](dev-v1-control-sections.md#standalone-parameter-input-draft)
-identify the raw sends and conditioned returns.
+identify the raw-signal and conditioned-return probe posts.
 
 ## Stock mono audio and four-slot bank
 

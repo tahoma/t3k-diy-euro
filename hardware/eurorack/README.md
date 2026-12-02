@@ -86,14 +86,16 @@ positions before #95. See the [pedal pin definitions](../../t3k_pedal.h) and
 The schematic captures both audio and bypass paths, the SEL encoder and all 16 ID positions.
 Review the [standalone placement draft](../../docs/eurorack/dev-v1-placement.md)
 and [first-power plan](../../docs/eurorack/dev-v1-bringup.md) before layout release.
-The six parameter pots and normalled CV jacks have separate raw sends, conditioned returns
-and default-open ADC links. SEL.CV uses its own high-impedance buffer and jack detector.
-The optional left analog bypass shares the gate or toggle command. The
-[FX and display bench interface](../../docs/eurorack/dev-v1-indicators.md)
-has five independently isolated links. The ordinary control bank includes the provisional
-onboard references and protection alongside the external bench routes. The optional
+The six parameter pots and normalled CV jacks have separate raw and return
+probe posts and default-open ADC shunts. SEL.CV retains independent probe
+posts and shunts for A6 and D26. Use the existing posts for bounded bench
+stimuli while the through-hole conditioner designs are developed.
+The optional left analog bypass shares the gate or toggle command. The [onboard FX and two-digit display](../../docs/eurorack/dev-v1-indicators.md)
+use independent shunts. The optional 3.3 V I²C accessory branch uses a
+stock Qwiic adapter cable. The ordinary control bank retains its onboard pot
+references. The optional
 [serial receiver](../../docs/eurorack/dev-v1-midi-select-bus.md#standalone-dev-v1)
-supports isolated MIDI and raw Select Bus trials. See the
+supports isolated MIDI and a conditioned Select Bus input. See the
 [#14 power draft](../../docs/eurorack/dev-v1-board-interface.md#dev-v1-bench-power-draft-14),
 [audio and ID guide](../../docs/eurorack/dev-v1-audio-and-id.md) and
 [#18 bypass guide](../../docs/eurorack/dev-v1-bypass-controls.md). The [control-section plan](../../docs/eurorack/dev-v1-control-sections.md)

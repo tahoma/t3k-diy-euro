@@ -98,7 +98,7 @@ Group the left input amplifier and its feedback parts and the output driver
 and its feedback parts before routing those nodes. Check guard and reference
 current paths with the return layout.
 
-## Full footprint trial
+## Earlier full footprint trial
 
 The [control fit trial](dev-v1-control-footprints.md#remaining-bench-controls-and-connectors)
 adds the two through-hole toggles, optional TRS MIDI jack and through-hole
@@ -139,3 +139,46 @@ centers. The change preserves all 73 routed segments.
 Bring the input feedback and clamps nearer U20 before routing the
 active stage. Place the R203/R204 codec divider and local decoupling as
 a group and give the low-level signal nodes a quiet analog return.
+
+## Earlier through-hole amplifier trial
+
+This trial changed both bypass comparators to the product LM2903P circuit,
+the six parameter CV amplifiers to MCP6022-I/P DIP, and the shared pot
+reference to a TO-92 LM4040 and DIP AD823ANZ buffer. It placed 511 linked
+electrical footprints and four mounting holes, and kept the 220 × 155 mm
+outline, 73 routed segments and 151 control, connector, probe and fixture
+positions.
+
+The trial moved 19 unrouted passives. The HIGH amplifier moved 116 mm
+from its former location and the pot reference amplifier moved 58 mm.
+The HIGH amplifier, SEL.CV reference and right bypass comparator's
+unused-input resistor needed closer grouping. KiCad reported zero ERC,
+physical DRC or schematic-parity findings and 1,136 open connections.
+
+## Through-hole single-board layout
+
+Dev v1 uses the onboard display, isolated through-hole controls and probe
+posts. All accessory test paths are local except external power and the
+optional 3.3 V I²C port. The display driver and readout are placed in the
+SEL area. Four unrouted encoder resistors moved by 7–12 mm to make room
+for the DIP expander. The 73 existing routed segments and 220 × 155 mm
+outline were preserved.
+
+The package check allows only 1206 alternates on the 33 through-hole
+tuning footprints. The board-level ground tie is copper. The ordinary CV
+and SEL.CV conditioners need a through-hole design that meets the existing
+transfer, fault and mixed-power specifications. Their existing probe
+posts and default-open Seed links stay accessible. The earlier circuits
+remain as separate design studies.
+[Current native render](figures/dev-v1-through-hole-bench.png) ·
+[Display and accessory circuit](dev-v1-indicators.md) ·
+[CV electrical targets](protected-cv-prototypes.md)
+
+This checkpoint has 325 electrical footprints and four mounting holes.
+KiCad 10.0.8 reports zero configured ERC, physical DRC or schematic
+parity findings. The existing project rule settings are unchanged.
+All 73 routed segments are retained, with 499 unrouted entries in the
+CLI report. Routing, the complete BOM, and fabrication outputs remain
+open under [#108](https://github.com/tahoma/t3k-diy-euro/issues/108).
+Use [#109](https://github.com/tahoma/t3k-diy-euro/issues/109) for the
+assembled board checks.

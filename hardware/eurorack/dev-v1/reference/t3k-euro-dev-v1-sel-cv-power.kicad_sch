@@ -1764,7 +1764,7 @@
 		(pin "5"
 			(uuid "ef811bcc-e285-52cd-9329-6fef65a229ac")
 		)
-		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/74e2fa9c-d048-5296-b225-3635da2976c0" (reference "U1102") (unit 1))))
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/4648746d-3058-5e1a-a7e6-cee3061e815f/74e2fa9c-d048-5296-b225-3635da2976c0" (reference "U1102") (unit 1))))
 )
 	(symbol
 		(lib_id "Device:C")
@@ -1835,7 +1835,7 @@
 		(pin "2"
 			(uuid "1e3eea1d-db6d-5347-8d17-b455783833b8")
 		)
-		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/74e2fa9c-d048-5296-b225-3635da2976c0" (reference "C1101") (unit 1))))
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/4648746d-3058-5e1a-a7e6-cee3061e815f/74e2fa9c-d048-5296-b225-3635da2976c0" (reference "C1101") (unit 1))))
 )
 	(symbol
 		(lib_id "Device:C")
@@ -1906,7 +1906,7 @@
 		(pin "2"
 			(uuid "96970180-2c78-5721-9226-24fda2959ad7")
 		)
-		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/74e2fa9c-d048-5296-b225-3635da2976c0" (reference "C1105") (unit 1))))
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/4648746d-3058-5e1a-a7e6-cee3061e815f/74e2fa9c-d048-5296-b225-3635da2976c0" (reference "C1105") (unit 1))))
 )
 	(symbol
 		(lib_id "Device:C")
@@ -1977,7 +1977,7 @@
 		(pin "2"
 			(uuid "66d1a5b5-ca03-5f13-b485-1ebc010654c4")
 		)
-		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/74e2fa9c-d048-5296-b225-3635da2976c0" (reference "C1103") (unit 1))))
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/4648746d-3058-5e1a-a7e6-cee3061e815f/74e2fa9c-d048-5296-b225-3635da2976c0" (reference "C1103") (unit 1))))
 )
 	(symbol
 		(lib_id "Device:D_Schottky")
@@ -2048,7 +2048,7 @@
 		(pin "2"
 			(uuid "080f749b-78af-540b-9062-5aeaa060d763")
 		)
-		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/74e2fa9c-d048-5296-b225-3635da2976c0" (reference "D1101") (unit 1))))
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/4648746d-3058-5e1a-a7e6-cee3061e815f/74e2fa9c-d048-5296-b225-3635da2976c0" (reference "D1101") (unit 1))))
 )
 	(symbol
 		(lib_id "Device:R")
@@ -2119,7 +2119,7 @@
 		(pin "2"
 			(uuid "e0077f41-4506-583f-b8ec-2ffa210305ef")
 		)
-		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/74e2fa9c-d048-5296-b225-3635da2976c0" (reference "R1102") (unit 1))))
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/4648746d-3058-5e1a-a7e6-cee3061e815f/74e2fa9c-d048-5296-b225-3635da2976c0" (reference "R1102") (unit 1))))
 )
 	(symbol
 		(lib_id "Device:R")
@@ -2190,7 +2190,7 @@
 		(pin "2"
 			(uuid "503fcc6d-6585-537f-88ec-fa0e7b3ae1a4")
 		)
-		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/74e2fa9c-d048-5296-b225-3635da2976c0" (reference "R1101") (unit 1))))
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/4648746d-3058-5e1a-a7e6-cee3061e815f/74e2fa9c-d048-5296-b225-3635da2976c0" (reference "R1101") (unit 1))))
 )
 	(symbol
 		(lib_id "T3K_Selector_CV:TPS7A2030P")
@@ -2270,7 +2270,7 @@
 		(pin "4"
 			(uuid "d23ef662-6526-5bce-9a40-57bcab141592")
 		)
-		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/74e2fa9c-d048-5296-b225-3635da2976c0" (reference "U1101") (unit 1))))
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/4648746d-3058-5e1a-a7e6-cee3061e815f/74e2fa9c-d048-5296-b225-3635da2976c0" (reference "U1101") (unit 1))))
 )
 	(symbol
 		(lib_id "Device:R")
@@ -2341,7 +2341,7 @@
 		(pin "2"
 			(uuid "a56ed954-b31f-579c-bf9a-fc007d40ff01")
 		)
-		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/74e2fa9c-d048-5296-b225-3635da2976c0" (reference "R1104") (unit 1))))
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/4648746d-3058-5e1a-a7e6-cee3061e815f/74e2fa9c-d048-5296-b225-3635da2976c0" (reference "R1104") (unit 1))))
 )
 	(symbol
 		(lib_id "Device:C")
@@ -2412,7 +2412,7 @@
 		(pin "2"
 			(uuid "a9427824-c81d-50e4-9d9f-af058b2f4748")
 		)
-		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/74e2fa9c-d048-5296-b225-3635da2976c0" (reference "C1104") (unit 1))))
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/4648746d-3058-5e1a-a7e6-cee3061e815f/74e2fa9c-d048-5296-b225-3635da2976c0" (reference "C1104") (unit 1))))
 )
 	(symbol
 		(lib_id "Device:R")
@@ -2483,7 +2483,7 @@
 		(pin "2"
 			(uuid "70d9f841-9a93-54e6-ac7c-a40227d90111")
 		)
-		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/74e2fa9c-d048-5296-b225-3635da2976c0" (reference "R1106") (unit 1))))
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/4648746d-3058-5e1a-a7e6-cee3061e815f/74e2fa9c-d048-5296-b225-3635da2976c0" (reference "R1106") (unit 1))))
 )
 	(symbol
 		(lib_id "Device:R")
@@ -2554,7 +2554,7 @@
 		(pin "2"
 			(uuid "6e7fc57f-6cde-5843-a8ac-e2bb37c22a07")
 		)
-		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/74e2fa9c-d048-5296-b225-3635da2976c0" (reference "R1103") (unit 1))))
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/4648746d-3058-5e1a-a7e6-cee3061e815f/74e2fa9c-d048-5296-b225-3635da2976c0" (reference "R1103") (unit 1))))
 )
 	(symbol
 		(lib_id "power:PWR_FLAG")
@@ -2623,7 +2623,7 @@
 		(pin "1"
 			(uuid "4ad445b2-f304-54f9-a64b-5fe960f979a2")
 		)
-		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/74e2fa9c-d048-5296-b225-3635da2976c0" (reference "#FLG1102") (unit 1))))
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/4648746d-3058-5e1a-a7e6-cee3061e815f/74e2fa9c-d048-5296-b225-3635da2976c0" (reference "#FLG1102") (unit 1))))
 )
 	(symbol
 		(lib_id "Device:C")
@@ -2694,7 +2694,7 @@
 		(pin "2"
 			(uuid "53868d4d-ce02-5bcb-8e7f-3b842c2a387f")
 		)
-		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/74e2fa9c-d048-5296-b225-3635da2976c0" (reference "C1106") (unit 1))))
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/4648746d-3058-5e1a-a7e6-cee3061e815f/74e2fa9c-d048-5296-b225-3635da2976c0" (reference "C1106") (unit 1))))
 )
 	(symbol
 		(lib_id "Device:C")
@@ -2765,7 +2765,7 @@
 		(pin "2"
 			(uuid "a5ab732e-301a-52d1-8803-aecd5a93c169")
 		)
-		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/74e2fa9c-d048-5296-b225-3635da2976c0" (reference "C1102") (unit 1))))
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/4648746d-3058-5e1a-a7e6-cee3061e815f/74e2fa9c-d048-5296-b225-3635da2976c0" (reference "C1102") (unit 1))))
 )
 	(symbol
 		(lib_id "Device:R")
@@ -2836,7 +2836,7 @@
 		(pin "2"
 			(uuid "b4b7d3df-7664-5b98-bea9-05b42408a6ea")
 		)
-		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/74e2fa9c-d048-5296-b225-3635da2976c0" (reference "R1105") (unit 1))))
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/4648746d-3058-5e1a-a7e6-cee3061e815f/74e2fa9c-d048-5296-b225-3635da2976c0" (reference "R1105") (unit 1))))
 )
 	(text "Dev v1 / SEL.CV / Supply and references" (at 19.05 16.51 0) (effects (font (size 2.1 2.1) (bold yes)) (justify left top)) (uuid "05cb1150-d8d0-52c7-a168-fa75998f202b"))
 	(hierarchical_label "CTRL_5V" (shape input) (at 55.88 25.4 180) (effects (font (size 1.05 1.05)) (justify right)) (uuid "dced6d0d-3dc7-5985-9ff3-1544ad414fac"))

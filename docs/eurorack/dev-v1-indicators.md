@@ -1,40 +1,62 @@
-# Dev v1 FX and display bench interface
+# Dev v1 FX, onboard display and I²C accessory bus
 
-This [Dev v1 sheet](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-indicators.kicad_sch)
-uses separate transistor sinks for the two active-HIGH FX LEDs and a reversible
-3.3 V I²C display connection. The displayed information and product module
-remain with [#8](https://github.com/tahoma/t3k-diy-euro/issues/8) and
-[#19](https://github.com/tahoma/t3k-diy-euro/issues/19).
-[Sheet preview](figures/dev-v1-indicators-draft.png)
+Both FX LEDs and the two-digit preset display are on the standalone Dev v1
+PCB. The display trial uses a red common-anode Houkem 2521 and a
+through-hole MCP23017-E/SP I²C expander. Keep the display and FX links
+open for the stock pedal smoke test. #8 and #19 own the product display
+architecture and #30 owns the firmware behavior.
+[Indicator sheet](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-indicators.kicad_sch) ·
+[Indicator and accessory drawing](figures/dev-v1-indicators-onboard-display.png) ·
+[Display driver drawing](figures/dev-v1-houkem-display-schematic.png) ·
+[Houkem 2521 family](https://www.dghongke.com/product/red-green-yellow-white-025-inch-mini-7-segment-led-display-2-digits) ·
+[MCP23017 family](https://www.microchip.com/en-us/product/mcp23017)
 
-| Link   | Seed3 or supply     | Purpose                                                   |
-| ------ | ------------------- | --------------------------------------------------------- |
-| JP1200 | D28/H35             | Left FX LED command.                                      |
-| JP1210 | D27/H34             | Right FX LED command.                                     |
-| JP1220 | Protected CTRL_5V   | Power for the dedicated MCP1700 display regulator.        |
-| JP1221 | D11/H12             | Seed3 I²C clock through the powered-off-safe buffer.      |
-| JP1222 | D12/H13             | Seed3 I²C data through the powered-off-safe buffer.       |
+| Link   | Seed3 or supply | Purpose                               |
+| ------ | --------------- | ------------------------------------- |
+| JP1200 | D28/H35         | Left FX command.                      |
+| JP1210 | D27/H34         | Right FX command.                     |
+| JP1220 | Onboard CTRL_5V | Local display supply.                 |
+| JP1221 | D11/H12         | Clock to the onboard display circuit. |
+| JP1222 | D12/H13         | Data to the onboard display circuit.  |
 
-Start with all links open. Stock pedal firmware drives D27 and D28 with its
-existing LED semantics, so leave both FX links open during the stock smoke
-test. J1220 pins 1–4 are SCL, SDA, 3.3 V out and DGND. Use a display powered
-by that port and connect with both domains off. The TCA9800 keeps the Seed
-side on its B port with internal bias. Leave MCU and external B-side pull-ups
-off. Use the display's 3.3 V pull-ups on side A or the optional local pair
-after checking the combined resistance and rise times. Use 100 kHz for the
-initial bench exerciser. [TCA9800 data sheet](https://www.ti.com/lit/ds/symlink/tca9800.pdf)
+The local display circuit uses the through-hole P82B96P to keep the 5 V
+display domain and the Seed's 3.3 V I²C domain independently testable.
+The expander has 7-bit address `0x20`. Seven 1 kΩ resistors limit
+segment current, and two 2N3906BU switches control the digit anodes.
+Set the segment latch high before enabling its outputs. Leave both digit
+pins as inputs to blank them, then enable one low output per digit.
+A blank/write/enable sequence at 100 kHz takes about 0.81 ms per digit,
+or 16% bus time at 100 Hz per digit. Provisionally budget 70 mA on
+display CTRL_5V, independent of accessory power. Confirm brightness and
+current before setting the production refresh rate.
 
-A stock Adafruit 4440 OLED on a 4424 PH-to-SH harness can exercise the bus and
-the power boundary. Use the accepted two-digit panel plan for product
-mechanical work. Allow 50 mA for the trial display plus the regulator and
-about 8 mA for both FX LEDs on CTRL_5V. Separately screen a 3 mA total load on
-Seed3 digital 3.3 V for the buffer and GPIO drives. These allowances require
-measurement. [Display module](https://www.adafruit.com/product/4440) ·
-[Stock cable](https://www.adafruit.com/product/4424)
+Verify offset LOW on the Seed side, bus rise times and both power orders.
+Expander power-on defaults leave the display dark. A Seed-only reset can
+leave the display latch active. Blank and initialize on firmware startup.
+[P82B96 data sheet](https://www.ti.com/lit/ds/symlink/p82b96.pdf)
 
-For #109, check both power orders and source removal before use with the
-other bench circuits. Measure backfeed, low and high I²C margins, edges,
-display inrush and steady brightness current. Measure noise at audio and
-control outputs during maximum intended update activity, check both LEDs
-against actual processing, and record the default-open behavior. Review the
-provisional fine-pitch buffer and its assembly before fitting it.
+## Optional I²C accessory port
+
+J1220 is a through-hole 4-pin JST PH with the STEMMA mapping. Pins 1–4
+are SCL, SDA, 3.3 V and DGND. The stock Adafruit 4424 PH-to-SH cable
+connects Qwiic and STEMMA QT accessories without a PCB adapter.
+The port branches from the 3.3 V Seed side of the bus.
+[STEMMA pin mapping](https://learn.adafruit.com/introducing-adafruit-stemma-qt/technical-specs) ·
+[Stock adapter cable](https://www.adafruit.com/product/4424)
+
+Keep JP1223 open for initial tests. Its cross-row pairs 1–2, 3–4 and
+5–6 connect 3.3 V, SDA and SCL respectively. Fit all three shunts
+together with power removed. Start with a single
+bus-powered, 3.3 V device. Qualify total current, bus pull-ups, rise time
+and address conflicts before using the display and an accessory together.
+Test a conflicting I²C device with the display bus links open.
+
+## Bench checks
+
+In #109, verify the separate display, FX and accessory configurations
+before testing them together. Measure peak and average display current,
+digit blanking, isolated power-up and power-down, bus edges and LOW
+margin at the Seed. Check audio and ADC outputs during maximum display
+activity. Verify the actual 2521 polarity, usable lead length and
+small-quantity order code with a sample. The product panel seating and
+viewing angle remain in #20.

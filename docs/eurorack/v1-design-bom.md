@@ -64,6 +64,19 @@ fabrication priced separately. Compare package sharing for cost and hand
 assembly against common-package fault behavior in #109.
 [ADG5412FBRUZ-RL7 cut-tape listing](https://www.digikey.com/en/products/detail/analog-devices-inc/ADG5412FBRUZ-RL7/14562103)
 
+## Standalone Dev v1 package update
+
+The standalone Dev v1 draft uses two LM2903P bypass comparators, an onboard
+Houkem 2521 display with an MCP23017-E/SP and P82B96P, and one optional
+B4B-PH-K-S I²C accessory port. Its controls and test points are on the same
+board. The previous section breakout harnesses and external display are
+absent from this build. Price the actual standalone board, including the
+new CV protection stages, after #15/#16 select those parts. The mated
+reference and product tables below are separate cost studies.
+
+[Dev v1 display and accessory parts](dev-v1-indicators.md) ·
+[Component datasheets](component-datasheets.md#dev-v1-through-hole-package-correction)
+
 ## Hardware budget per build before PROG
 
 | Configuration                    |       1 |       5 |      25 |     100 |     300 |    500 |  1,000 |

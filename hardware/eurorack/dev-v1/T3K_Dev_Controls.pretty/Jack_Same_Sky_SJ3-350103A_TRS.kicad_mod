@@ -21,4 +21,9 @@
 	(pad "R" thru_hole oval (at 0.90 2.25) (size 2.10 1.40) (drill oval 1.50 0.80) (layers "*.Cu" "*.Mask"))
 	(pad "T" thru_hole oval (at 2.3 0) (size 1.40 2.10) (drill oval 0.80 1.50) (layers "*.Cu" "*.Mask"))
 	(pad "" np_thru_hole circle (at -2.4 0) (size 1.2 1.2) (drill 1.2) (layers "*.Cu" "*.Mask"))
+  (model "${KIPRJMOD}/../3d-models/Same-Sky_SJ3-350103A.step"
+    (offset (xyz 0 0 0))
+    (scale (xyz 1 1 1))
+    (rotate (xyz 0 0 0))
+  )
 )
