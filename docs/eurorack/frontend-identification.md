@@ -48,12 +48,17 @@ bands. Distinct identities let firmware select each panel revision's profile exp
 supported. Both revisions require PRESET CV insertion detection for the push-encoder selector.
 Hardware qualification and firmware support for the v2 identities remain open. The eight other
 parameter/bypass presence flags require separate qualification before use.
-Codes `0x5`–`0xF` remain reserved. Firmware must reject a recognized band as unsupported unless it
-has an explicitly supported profile for that identity.
+Code `0x5` identifies the Processor-mated **Dev v2** fixture. Populate one 5.1 kΩ E24 coding
+resistor to AGND using the existing `0x5` window. Keep the selectable divider on Dev v1 for
+experiments. Use resistor rework on Dev v2 if an experiment requires a different identity on a
+mated stack. [Fixture design #112](https://github.com/tahoma/t3k-diy-euro/issues/112)
+
+Codes `0x6`–`0xF` remain reserved. Firmware must reject a recognized band as unsupported unless
+it has an explicitly supported profile for that identity.
 
 The machine map separates `preset_cv_presence_required` from `preset_cv_presence_qualified`.
 For both revisions of the mono and stereo front ends these are `true` and `false`, respectively.
-Dev v1 and unassigned codes keep both unspecified. The older `presence_sensing` field records qualification of future MIDI sensing,
+Dev v1, Dev v2 and unassigned codes keep both unspecified. The older `presence_sensing` field records qualification of future MIDI sensing,
 not whether PRESET detection is required. Its `false` values must not cause firmware to ignore the
 required PRESET flag or claim that it is already usable. #24/#28 must qualify patched-0 V-safe PRESET
 detection before an operational module profile can claim that capability. #56 owns qualification of
@@ -74,7 +79,7 @@ and required PRESET detection remain tied to issue #7.
 | `0x2` | 1.8 kΩ          | 15.2542%         | `[9/64, 11/64)`         | `[9216, 11264)`          | `[144, 176)`   | `stereo_v1`; 2 channels; PRESET presence required, unqualified; future MIDI sensing unqualified |
 | `0x3` | 2.7 kΩ          | 21.2598%         | `[101/512, 117/512)`    | `[12928, 14976)`         | `[202, 234)`   | `mono_v2`; 1 channel; PRESET presence required, unqualified; future MIDI sensing unqualified    |
 | `0x4` | 3.9 kΩ          | 28.0576%         | `[271/1024, 303/1024)`  | `[17344, 19392)`         | `[271, 303)`   | `stereo_v2`; 2 channels; PRESET presence required, unqualified; future MIDI sensing unqualified |
-| `0x5` | 5.1 kΩ          | 33.7748%         | `[165/512, 181/512)`    | `[21120, 23168)`         | `[330, 362)`   | Reserved; unassigned                                                                            |
+| `0x5` | 5.1 kΩ          | 33.7748%         | `[165/512, 181/512)`    | `[21120, 23168)`         | `[330, 362)`   | `dev_v2`; capabilities TBD; no automatic profile enablement                                     |
 | `0x6` | 6.8 kΩ          | 40.4762%         | `[199/512, 215/512)`    | `[25472, 27520)`         | `[398, 430)`   | Reserved; unassigned                                                                            |
 | `0x7` | 9.1 kΩ          | 47.644%          | `[59/128, 63/128)`      | `[30208, 32256)`         | `[472, 504)`   | Reserved; unassigned                                                                            |
 | `0x8` | 12 kΩ           | 54.5455%         | `[543/1024, 575/1024)`  | `[34752, 36800)`         | `[543, 575)`   | Reserved; unassigned                                                                            |
@@ -91,8 +96,8 @@ At a 3.3 V reference the acceptance windows are about 103.1 mV wide and adjacent
 windows are separated by at least 70.9 mV. Verify the ratios against the actual reference.
 
 The [Dev v1 panel ID selector](dev-v1-audio-and-id.md#panel-id-shunt) provides
-one shunt position for each of the 16 voltage bands. Positions `0x0`–`0x4`
-emulate the five assigned identities. Positions `0x5`–`0xF` let the bench
+one shunt position for each of the 16 voltage bands. Positions `0x0`–`0x5`
+emulate the six assigned identities. Positions `0x6`–`0xF` let the bench
 fixture exercise the reserved codes and their rejection path. An empty
 selector exercises invalid-high.
 

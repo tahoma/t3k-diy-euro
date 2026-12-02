@@ -224,8 +224,8 @@
             "center_fraction": "173/512",
             "min_fraction": "165/512",
             "max_fraction": "181/512",
-            "status": "reserved",
-            "assignment": null,
+            "status": "assigned",
+            "assignment": "dev_v2",
             "channels": null,
             "presence_sensing": null,
             "preset_cv_presence_required": null,
@@ -1007,7 +1007,7 @@
       "exti": null,
       "pedal_function": null,
       "pedal_net": null,
-      "notes": "Ratiometric resistor-divider ID on A7, ADC scan index 7 after the six parameter controls and retained PRESET CV input. Stabilize and latch a qualified profile before audio startup; later ADC scans must not reselect it. Permanent 16-code windows are in frontend_variant.code_bands: 0x0 dev_v1 (capabilities TBD), 0x1 mono_v1, 0x2 stereo_v1, 0x3 mono_v2, 0x4 stereo_v2. 0x5-0xF unassigned. Dev identity alone must not enable an undefined audio or sensing profile. Guard/rail/unknown codes are invalid without identifying a physical fault cause. Resistor implementation remains #20/#34/#24; source impedance/loading remain #24/#14. No hot swap. Both revisions of the mono/stereo front ends require PRESET insertion sensing under #7. PRESET and future MIDI presence sensing remain unqualified. A v2 assignment requires explicit firmware support before use."
+      "notes": "Ratiometric resistor-divider ID on A7, ADC scan index 7 after the six parameter controls and retained PRESET CV input. Stabilize and latch a qualified profile before audio startup; later ADC scans must not reselect it. Permanent 16-code windows are in frontend_variant.code_bands: 0x0 dev_v1, 0x1 mono_v1, 0x2 stereo_v1, 0x3 mono_v2, 0x4 stereo_v2, 0x5 dev_v2 (fixed 5.1 kΩ). 0x6-0xF unassigned. Dev identities require explicitly qualified audio and sensing profiles. Guard/rail/unknown codes are invalid without identifying a physical fault cause. Resistor implementation remains #20/#34/#24; source impedance/loading remain #24/#14. No hot swap. Both revisions of the mono/stereo front ends require PRESET insertion sensing under #7. PRESET and future MIDI presence sensing remain unqualified. A v2 assignment requires explicit firmware support before use."
     },
     {
       "logical": "D23",

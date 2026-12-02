@@ -124,8 +124,9 @@ in the ADC scan; the encoder frees no ADC. Profile identity is latched before au
 The core/reference-side resistor and front-end coding resistor produce ratiometric voltage bands.
 The [permanent 16-code map](frontend-identification.md) defines fixed guarded windows: `0x0` is
 Dev v1 for the initial development board, `0x1` is Mono v1, `0x2` is Stereo v1, `0x3` is Mono v2
-and `0x4` is Stereo v2. Codes `0x5`–`0xF` remain unassigned. Dev v1's operational capabilities remain
-unspecified. Both module revisions require qualified PRESET presence sensing. Detector validation
+and `0x4` is Stereo v2. Dev v2 uses a fixed `0x5` identity. Codes `0x6`–`0xF` remain unassigned.
+The two Dev identities have unspecified operational capabilities. Both module revisions require
+qualified PRESET presence sensing. Detector validation
 and firmware support for the v2 profiles remain open. #56 owns future qualification of the other
 eight reserved source-presence inputs.
 Reject rail-zone, ambiguous or unsupported readings. #14/#20/#34 choose rail, parts and connector/return

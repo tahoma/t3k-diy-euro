@@ -142,6 +142,38 @@ on Mono and 238 on Stereo. Product capacitor footprints stay single-package.
 [Product resistor trial](../../hardware/eurorack/cv-placement/product-v1-dual-land-study.mjs) ·
 [Mono R22 adjustment](../../hardware/eurorack/cv-placement/mono-r22-dual-land-offset.json)
 
+### Dev v2
+
+![Dev v2 bench board bare, with through-hole passives, and with SMT passives](figures/dev-v2-dual-land-assembly.png)
+
+Dev v2 puts the Seed3 and shared core on the separate Processor PCB.
+The bare and two populated Dev v2 views use the same captured bench
+I/O placement with its control-body proxies and dual lands at **34
+resistor and 10 capacitor sites**. Nine sites already have alternate
+lands, including the fixed 5.1 kΩ front-end ID resistor. The trial adds
+35 alternate sites and 86 temporary same-net ties alongside R305's two
+native ties. All three assembly views have identical copper and drills.
+KiCad reported zero physical errors in the baseline and trial, with
+81 warnings and 190 unrouted pairs in the trial. The alternate packages
+still need electrical and assembly checks.
+
+![Dev v2 and the Processor with the full CV placement overlay](figures/dev-v2-processor-full-cv-placement.png)
+
+The separate full-CV view shows **189 provisional sites on Dev v2**
+and **58 on Processor v2**. It reuses the earlier SMT candidate XY
+positions with the updated fixed-ID hardware. Its candidate pads
+have no net assignments. Combining that placement with the 44-site
+dual-land trial needs a routing and physical clearance review.
+The Processor v1 rack-face view shows its separate native layout
+with the Daisy Seed3 STEP model installed.
+
+The render generator reads the saved overlays from the replay above.
+It takes the repository root, installed KiCad STEP library and an
+output directory. Run the contact-sheet script with that same output
+directory to compose the previews.
+[Dev v2 review-board generator](../../hardware/eurorack/cv-placement/render-dev-v2-dual-land.mjs) ·
+[Contact-sheet script](../../hardware/eurorack/cv-placement/dev-v2-dual-land-contact-sheets.sh)
+
 ## Processor-heavy two-board views
 
 This comparison keeps direct J1/J2 mating on both products. The I/O

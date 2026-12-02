@@ -14,7 +14,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(stroke (width 0) (type solid)) (fill (color 0 0 0 0))
 		(uuid "c943089c-e507-5ec8-a096-6b5a801fdbc0")
-		(property "Sheetname" "Panel ID selector" (at 45.72 41.91 0) (effects (font (size 1.52 1.52)) (justify left bottom)))
+		(property "Sheetname" "Fixed front-end ID" (at 45.72 41.91 0) (effects (font (size 1.52 1.52)) (justify left bottom)))
 		(property "Sheetfile" "t3k-euro-dev-v2-panel-id.kicad_sch" (at 45.72 59.69 0) (effects (font (size 1 1)) (justify left top)))
 		(pin "FRONTEND_ID_ADC" passive (at 45.72 46.99 180) (effects (font (size 1.27 1.27)) (justify left)) (uuid "5b6a2eba-9592-583a-8751-e247263446cc"))
 		(pin "AGND" passive (at 45.72 50.8 180) (effects (font (size 1.27 1.27)) (justify left)) (uuid "d88a5d70-0d5a-5814-97d2-c33040f3d44a"))
