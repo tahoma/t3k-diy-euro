@@ -185,7 +185,7 @@ open under [#108](https://github.com/tahoma/t3k-diy-euro/issues/108).
 Use [#109](https://github.com/tahoma/t3k-diy-euro/issues/109) for the
 assembled board checks.
 
-### Power, left audio and panel ID routing
+### Power, audio and panel ID routing
 
 The four-layer Dev v1 draft now routes the rack and service power return,
 JP80 through the open-by-default JP1 link to Seed VIN, the two rail probes,
@@ -195,17 +195,19 @@ The AGND and DGND paths meet at NT1 with a via on each side of the copper
 bond. Keep the rack/service isolation and shunt choices from the
 [first-power plan](dev-v1-bringup.md).
 
-Group the left input and output feedback and decoupling around U20. Route
-the left jack, codec, gain and optional dry-switch signal nets on F.Cu and
-B.Cu. Route all sixteen panel ID shunt positions, the pull-up from H21,
+Group the audio feedback and local decoupling around U20 and U21. The
+left jack, codec, gain and optional dry-switch routes use F.Cu and B.Cu.
+The right audio pass connects the corresponding right jack and codec
+paths, both protected analog supplies, and its AGND return. Route all
+sixteen panel ID shunt positions, the pull-up from H21,
 the filter, the ID probe and their analog return. The two inner layers
 carry the core power and much of the ID breakout. No schematic pin, option
 or footprint package changed.
 
 KiCad 10.0.8 reports zero configured ERC, physical DRC and schematic parity
 findings. The draft keeps all 329 footprints and the original 73 tracks,
-and now has 833 track segments and two vias. The board ratsnest fell from
-620 to 498 connections. The Dev v1 package checker passed with 33 native
+and now has 1,000 track segments and two vias. The board ratsnest fell
+from 620 to 458 connections. The Dev v1 package checker passed with 33 native
 passive alternate sites. The broader dual-land and CV overlays remain
 placement evidence. Capture the unresolved protected CV blocks with
 independent disconnects, then finish the remaining signal and distribution
