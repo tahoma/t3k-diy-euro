@@ -37,6 +37,10 @@ Continue processor, Mono and Stereo schematic and placement work alongside Dev v
 If the through-hole trial exposes a routing or fit constraint, capture a targeted large or
 medium hand-solderable SMT passive placement for comparison. Record the routing, cost and
 kit assembly trade-offs before owner selection.
+Keep the through-hole product project files as v1. Use separate v2 layouts
+for the [full CV SMT study](../../docs/eurorack/full-cv-placement.md).
+The study includes the complete candidate inventory and identifies which
+board owns each group in the Dev v2 and product stacks.
 
 Use KiCad's **3D Viewer** for individual boards and STEP exports for the mechanical
 assembly. KiCad's **Physical Stackup** describes the layers within one PCB. The

@@ -1,0 +1,134 @@
+# Full CV placement study
+
+The study keeps the through-hole product drafts as v1 and uses separate
+layouts to test SMT for v2. The assemblies share circuit values, control
+behavior, the Seed pin map and the mechanical J1/J2 datums. Fixed panel
+parts and the rack and board-to-board connectors keep their through-hole
+mounting. The SMT trial uses exact SOIC package geometry from #143 in
+copied board files.
+[#15 circuit design](https://github.com/tahoma/t3k-diy-euro/issues/15) ·
+[#16 control integration](https://github.com/tahoma/t3k-diy-euro/issues/16) ·
+[#35 placement](https://github.com/tahoma/t3k-diy-euro/issues/35)
+
+## Eight board designs
+
+| Board        | Assembly role                                                                        |
+| ------------ | ------------------------------------------------------------------------------------ |
+| Dev v1       | Standalone through-hole bench for all circuitry and local stimulus and probe access. |
+| Dev v2       | Mated bench I/O. Processor v2 supplies common circuitry in the SMT trial.            |
+| Processor v1 | Shared through-hole core for Mono v1 and Stereo v1.                                  |
+| Mono v1      | Through-hole 6 HP T3K I/O with panel ID 0x1.                                         |
+| Stereo v1    | Through-hole 8 HP ST3K I/O with panel ID 0x2.                                        |
+| Processor v2 | Separate SMT core layout with the same mechanical datums.                            |
+| Mono v2      | Separate SMT 6 HP T3K I/O layout with panel ID 0x3.                                  |
+| Stereo v2    | Separate SMT 8 HP ST3K I/O layout with panel ID 0x4.                                 |
+
+Dev v1 includes rack power conversion, Seed3 and both audio stages. In every
+mated case, rack power, Seed3, left audio, encoder filtering and the core
+bypass receiver stay on the Processor. Dev v2 keeps its bench-specific shunts
+and probes, physical controls and local right audio and bypass. Place each
+candidate CV group on one board in each assembly. The shared group appears
+once on its assigned board, including when a candidate is still in the
+unplaced tray.
+[Mated power and signal boundary](dev-v1-board-interface.md#power-service-and-reference) ·
+[Panel identity contract](frontend-identification.md)
+
+## What is physically represented
+
+The candidate inventory has **247 CV sites**. It includes the six
+21-site parameter cells, three dual wiper buffers with decoupling, both
+pot references, the 42-site SEL.CV buffer and D26 detector, and 58 shared
+rail and reference sites including sequencing, holdoff and clamp-drive
+reserves. The shared reserves give unresolved protection circuitry a
+physical cost in each trial. The through-hole and SMT courtyard sums
+are about **6,616 mm²** and **3,148 mm²**, before local spacing and
+routing. Surface-mount PhotoMOS packages retain broad molded bodies.
+[Full candidate inventory](../../hardware/eurorack/cv-placement/candidate-parts.json) ·
+[#15 candidate circuit and qualification](through-hole-cv-study.md)
+
+The bases carry existing audio, power and control components alongside
+the panel pots, CV jacks, encoder, display and FX bodies. Stereo starts
+with all 76 existing schematic sites represented, with any that lack a
+position shown beside the outline. Future display-driver integration is
+separate from this CV inventory. The screen uses the native outline,
+fixed footprints and existing copper, with rectangular keepouts for
+the projected Seed3, USB, and applicable connector access. The results
+are from largest-first placement with circuit-region and part anchors,
+a 0.50 mm grid, a 0.5 mm board-edge setback, and 0.15 mm around
+opposite-face plated pad projections.
+
+![Through-hole Dev v1 full CV placement](figures/dev-v1-full-cv-top.png)
+
+![Dev v2 I/O control and display placement before adding the candidate CV circuitry](figures/dev-v2-cv-overlay.png)
+
+## Compare the placement approaches
+
+The **Processor-only** comparison puts all 247 candidate sites on the
+core and tests the current outline. It is an area screen. The **core
+partition** puts six conditioning cells and shared reference and
+protection on the core, with the wiper references and SEL.CV near
+the panel. The **I/O partition** moves the six conditioning cells
+onto the I/O PCB as well, for 189 panel-side and 58 Processor-side sites.
+The mated Dev v2 run uses the I/O partition with the same 58 Processor
+positions as the product v2 I/O comparison.
+
+<!-- CV_PLACEMENT_RESULTS_START -->
+| Layout trial              | CV on core or Dev v1 | CV on I/O | CV in tray | Other sites in tray |
+| ------------------------- | -------------------- | --------- | ---------- | ------------------- |
+| Standalone Dev v1         | 247                  | —         | 0          | 0                   |
+| All CV on Processor v1    | 4                    | —         | 243        | 0                   |
+| All CV on Processor v2    | 46                   | —         | 201        | 0                   |
+| Mono v1, core partition   | 5                    | 3         | 239        | 0                   |
+| Mono v1, I/O partition    | 5                    | 3         | 239        | 0                   |
+| Mono v2, core partition   | 48                   | 59        | 140        | 0                   |
+| Mono v2, I/O partition    | 58                   | 72        | 117        | 0                   |
+| Stereo v1, core partition | 5                    | 4         | 238        | 32                  |
+| Stereo v1, I/O partition  | 5                    | 4         | 238        | 32                  |
+| Stereo v2, core partition | 48                   | 63        | 136        | 30                  |
+| Stereo v2, I/O partition  | 58                   | 121       | 68         | 30                  |
+| Dev v2 and Processor v2   | 58                   | 189       | 0          | 0                   |
+<!-- CV_PLACEMENT_RESULTS_END -->
+
+Dev v1 reuses 34 existing sites and places 213 new through-hole footprints.
+The best Dev v2 trial places all 247 sites as 58 on Processor v2 and 189 on
+Dev v2. The I/O-oriented v2 trials leave 117 CV sites in the Mono tray and
+68 in the Stereo tray. The Stereo v2 base also has 30 existing schematic
+sites awaiting placement. Fixed jack and display/mating conflicts remain
+visible in the base overlays. The current fixture placement provides a
+starting point for schematic integration and routing; compare parts and
+partitions afresh for the compact products.
+
+Each overlay includes its assigned candidates, with the remainder in
+a labeled tray outside Edge.Cuts. Placement counts measure this
+fixed-control screen. Release requires a routed placement, return and
+reference continuity, inter-board Z clearance, and access to solder,
+rework, plug, and unplug the assembly.
+
+For the core partition, resolve where the selected rack-level CV
+crosses J2. For the I/O partition, resolve how shared references and
+rail-valid signals reach the conditioners and how the final Seed ADC
+and D26 links stay protected whenever one side loses power. In both
+cases preserve the quiet SEL.CV input guard and startup ID thresholds.
+Run the existing board-mating check and review the pin domains before
+changing the schematic interface.
+
+## Regenerate the KiCad overlays
+
+Run with KiCad 10.0.8 Python and the installed footprint directory.
+The replay uses the v1 files in the current checkout and archived SOIC
+geometry from PR #143. It writes each trial PCB and a per-reference
+`placement.json` into the chosen output directory. Open the
+`.kicad_pcb` copies in PCB Editor and enable the Fab and Dwgs.User layers
+to see the candidate references and tray labels. The candidate footprints
+carry no signal nets and are excluded from BOM and position exports.
+
+```sh
+sh hardware/eurorack/cv-placement/replay.sh \
+  /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/3.9/bin/python3.9 \
+  /Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints \
+  build/eurorack-cv-fit
+```
+
+Report the remaining groups and their part references before revising
+either PCB outline or changing circuit ownership. Use #106 and #128
+for assembled measurements.

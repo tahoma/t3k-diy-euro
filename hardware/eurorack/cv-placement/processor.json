@@ -1,0 +1,114 @@
+{
+  "boards": [
+    {
+      "id": "processor",
+      "source": "../processor/t3k-euro-processor.kicad_pcb",
+      "side": "F",
+      "groups": [
+        "*"
+      ],
+      "anchors": {
+        "gain": [
+          108,
+          65
+        ],
+        "thrsh": [
+          115,
+          74
+        ],
+        "vol": [
+          112,
+          81
+        ],
+        "low": [
+          105,
+          92
+        ],
+        "mid": [
+          105,
+          102
+        ],
+        "high": [
+          106,
+          117
+        ],
+        "sel": [
+          117,
+          51
+        ],
+        "shared": [
+          117,
+          100
+        ],
+        "pot_refs": [
+          112,
+          126
+        ],
+        "wiper_gain_low": [
+          104,
+          58
+        ],
+        "wiper_thrsh_mid": [
+          124,
+          78
+        ],
+        "wiper_vol_high": [
+          118,
+          121
+        ]
+      },
+      "reserves": [
+        {
+          "side": "F",
+          "box": [
+            120.1,
+            35,
+            128,
+            49.5
+          ],
+          "name": "Original PROG projection"
+        },
+        {
+          "side": "F",
+          "box": [
+            120.1,
+            45,
+            128,
+            60.0
+          ],
+          "name": "Lower PROG comparison projection"
+        },
+        {
+          "side": "B",
+          "box": [
+            120.1,
+            35,
+            128,
+            60.0
+          ],
+          "name": "PROG projection combined"
+        },
+        {
+          "side": "B",
+          "box": [
+            100.5,
+            62.5,
+            121.5,
+            118.0
+          ],
+          "name": "Seed3 body and socket access"
+        },
+        {
+          "side": "B",
+          "box": [
+            121.5,
+            62.0,
+            127.5,
+            70.0
+          ],
+          "name": "UART reserve"
+        }
+      ]
+    }
+  ]
+}

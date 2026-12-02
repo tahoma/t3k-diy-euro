@@ -251,6 +251,12 @@
   through Dev v2 + Processor v1, T3K Mono and ST3K Stereo. Apply earlier build findings
   before releasing the next package. Keep physical milestones and purchase authorization
   separate from design acceptance.
+- Preserve the through-hole v1 sources for Processor, Mono and Stereo. Compare SMT in separate
+  v2 layout trials using the same circuits, fixed connector datums and per-variant panel IDs.
+  Use the [full CV inventory and placement study](docs/eurorack/full-cv-placement.md).
+  In each mated Dev v2 trial, account for common parts on the Processor and populate only
+  the fixture's own sections on its I/O board. Show unplaced parts and clearance conflicts
+  before making circuit-partition or package decisions.
 - Use the same active devices, values and electrical topology in each bench circuit intended
   to validate a product circuit. Keep bench shunts, probes and alternate sources outside the
   matching block. Record the exact shared candidate and any unresolved product placement.

@@ -1,0 +1,191 @@
+{
+  "boards": [
+    {
+      "id": "processor",
+      "source": "../processor/t3k-euro-processor.kicad_pcb",
+      "side": "F",
+      "groups": [
+        "shared"
+      ],
+      "anchors": {
+        "gain": [
+          108,
+          65
+        ],
+        "thrsh": [
+          115,
+          74
+        ],
+        "vol": [
+          112,
+          81
+        ],
+        "low": [
+          105,
+          92
+        ],
+        "mid": [
+          105,
+          102
+        ],
+        "high": [
+          106,
+          117
+        ],
+        "sel": [
+          117,
+          51
+        ],
+        "shared": [
+          117,
+          100
+        ],
+        "pot_refs": [
+          112,
+          126
+        ],
+        "wiper_gain_low": [
+          104,
+          58
+        ],
+        "wiper_thrsh_mid": [
+          124,
+          78
+        ],
+        "wiper_vol_high": [
+          118,
+          121
+        ]
+      },
+      "reserves": [
+        {
+          "side": "F",
+          "box": [
+            120.1,
+            35,
+            128,
+            49.5
+          ],
+          "name": "Original PROG projection"
+        },
+        {
+          "side": "F",
+          "box": [
+            120.1,
+            45,
+            128,
+            60.0
+          ],
+          "name": "Lower PROG comparison projection"
+        },
+        {
+          "side": "B",
+          "box": [
+            120.1,
+            35,
+            128,
+            60.0
+          ],
+          "name": "PROG projection combined"
+        },
+        {
+          "side": "B",
+          "box": [
+            100.5,
+            62.5,
+            121.5,
+            118.0
+          ],
+          "name": "Seed3 body and socket access"
+        },
+        {
+          "side": "B",
+          "box": [
+            121.5,
+            62.0,
+            127.5,
+            70.0
+          ],
+          "name": "UART reserve"
+        }
+      ],
+      "smt_anchors_file": "processor-shared-smt-anchors.json"
+    },
+    {
+      "id": "mono",
+      "source": "../mono-v1-io/t3k-euro-mono-v1-io.kicad_pcb",
+      "side": "B",
+      "groups": [
+        "gain",
+        "thrsh",
+        "vol",
+        "low",
+        "mid",
+        "high",
+        "wiper_gain_low",
+        "wiper_thrsh_mid",
+        "wiper_vol_high",
+        "pot_refs",
+        "sel"
+      ],
+      "reserves": [
+        {
+          "side": "B",
+          "box": [
+            120.1,
+            35,
+            128.0,
+            60.0
+          ],
+          "name": "Space for original or lower PROG trial"
+        }
+      ],
+      "anchors": {
+        "gain": [
+          107,
+          90
+        ],
+        "thrsh": [
+          107,
+          100
+        ],
+        "vol": [
+          107,
+          109
+        ],
+        "low": [
+          121,
+          90
+        ],
+        "mid": [
+          121,
+          100
+        ],
+        "high": [
+          121,
+          109
+        ],
+        "sel": [
+          114,
+          124
+        ],
+        "pot_refs": [
+          114,
+          72
+        ],
+        "wiper_gain_low": [
+          114,
+          91
+        ],
+        "wiper_thrsh_mid": [
+          114,
+          101
+        ],
+        "wiper_vol_high": [
+          114,
+          111
+        ]
+      }
+    }
+  ]
+}
