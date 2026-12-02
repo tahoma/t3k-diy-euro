@@ -1,17 +1,17 @@
 # Early T3K Eurorack board previews
 
-The first three views come from the native KiCad boards, with the stock
-component models available in KiCad. Some custom controls and trial
-connectors appear as pads. The Mono and Stereo views are exploded
-mechanical studies. Their I/O board and component bodies are placement
-proxies, and the exploded gaps are exaggerated.
+The native KiCad views include datasheet-derived STEP models for the bench
+controls and trial mating connectors. The exploded Mono and Stereo studies
+use provisional I/O envelopes and exaggerated spacing.
+[Mechanical models and sources](../../hardware/eurorack/3d-models/README.md)
 
 ## Standalone Dev v1
 
-![Dev v1 PCB placement viewed from above at an angle](figures/dev-v1-placement-isometric.png)
+![Standalone Dev v1 KiCad PCB with the two-digit display and through-hole controls](figures/dev-v1-through-hole-bench.png)
 
 [KiCad board](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_pcb) ·
-[Placement and routing notes](dev-v1-placement.md)
+[Placement and routing notes](dev-v1-placement.md) ·
+[Earlier circuit and placement studies](../../hardware/eurorack/dev-v1/reference/README.md#earlier-previews)
 
 ## Processor-mated Dev v2
 
