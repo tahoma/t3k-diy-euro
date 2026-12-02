@@ -112,6 +112,37 @@ cases preserve the quiet SEL.CV input guard and startup ID thresholds.
 Run the existing board-mating check and review the pin domains before
 changing the schematic interface.
 
+## Processor-heavy two-board views
+
+This comparison keeps direct J1/J2 mating on both products. The I/O
+boards retain the physical pot and jack selection, jack-side fault
+components, and the guarded SEL.CV buffer. The proposed move puts
+the six ordinary gain and offset stages on the I/O-facing side of the
+shared Processor. Low-profile parts can be tried on its rack face
+beside Seed3 and in the screened pocket between its socket rows.
+
+![KiCad renders of both faces of Mono I/O, Stereo I/O, and the Processor](figures/processor-cv-board-faces.png)
+
+The renders use the saved SMT placement bases, including modeled panel
+controls. They omit the parts still in the Stereo tray and remove Seed3
+to reveal its socket area. The placement maps use the same top-up panel
+projection on both faces to align coordinates across the stack.
+[Annotated face maps](figures/processor-cv-face-map.png) ·
+[Editable face-map fragment](figures/processor-cv-face-map.html)
+
+![Assembled and exploded two-board mockups for T3K Mono and ST3K Stereo](figures/processor-cv-stack-mockup.png)
+
+The stack mockups use two carrier PCBs and the removable Seed3 module.
+The assembled depth uses the FR-4 faceplate trial, 10 mm between the
+inward PCB faces and the 7.11 mm Seed3 seating trial. Proposed CV
+regions represent spaces to investigate. Their outlines do not imply
+placed, routed, or mechanically qualified circuit blocks. Check
+component heights, solder tails, and the actual PROG sweep before using
+the under-Seed pocket.
+[Editable 3D mockup fragment](figures/processor-cv-stack-mockup.html) ·
+[Front-panel Z stack](front-panel-z-stackup.md#usb-c-and-j1-3d-stack-trial) ·
+[PROG and Seed3 motion](usb-c-adapter.md#moving-the-seed3-toward-the-face)
+
 ## Optional Params daughterboard
 
 If the two-board repack still runs short, compare this physical order:
