@@ -18,19 +18,36 @@
 
 ### Left audio prototype
 
-| Part                       | Datasheet                                                                                                 | Candidate use                                                            |
-| ---                        | ---                                                                                                       | ---                                                                      |
-| TI `OPA1652`               | [OPA1652 datasheet](https://www.ti.com/lit/ds/symlink/opa1652.pdf)                                        | SOIC-8 dual op-amp for the first left audio input/output in #17.         |
-| Vishay `BAT46`             | [BAT46 datasheet](https://www.vishay.com/docs/85662/bat46.pdf)                                            | Through-hole summing-node clamp candidate for #17.                       |
-| Samtec `TSW-103-07-G-S`    | [TSW header drawing and model](https://www.samtec.com/products/tsw-103-07-g-s)                            | Candidate 2.54 mm male JP5 header for Dev v1.                            |
-| Analog Devices `DG419LDJ+` | [DG419L datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/DG417L-DG419L.pdf) | PDIP SPDT candidate for the optional #18 logic-controlled bench adapter. |
+| Part                       | Datasheet                                                                                                 | Candidate use                                                                         |
+| -------------------------- | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| TI `OPA1652`               | [OPA1652 datasheet](https://www.ti.com/lit/ds/symlink/opa1652.pdf)                                        | Historical SOIC-8 audio trial. The current Dev and product audio drafts use AD823ANZ. |
+| Vishay `BAT46`             | [BAT46 datasheet](https://www.vishay.com/docs/85662/bat46.pdf)                                            | Through-hole summing-node clamp candidate for #17.                                    |
+| Samtec `TSW-103-07-G-S`    | [TSW header drawing and model](https://www.samtec.com/products/tsw-103-07-g-s)                            | Candidate 2.54 mm male JP5 header for Dev v1.                                         |
+| Analog Devices `DG419LDJ+` | [DG419L datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/DG417L-DG419L.pdf) | PDIP SPDT candidate for the optional #18 logic-controlled bench adapter.              |
+
+### Hand-solderable SMT study
+
+Price and placement candidates for [#35](https://github.com/tahoma/t3k-diy-euro/issues/35).
+Screen passives in 0603 or larger and review exact IC packages individually.
+Preserve through-hole connectors, pots, encoder, switches and jacks.
+
+| Part                         | Primary data                                                                                                                                                | Candidate use                                                                           |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Analog Devices `AD823ARZ-R7` | [AD823 package table](https://www.analog.com/media/en/technical-documentation/data-sheets/ad823.pdf#page=19)                                                | SOIC-8 package of the AD823 for the existing audio and Dev v1 wiper stages.             |
+| TI `LM2903DR`                | [LM2903 data sheet](https://www.ti.com/lit/ds/symlink/lm393.pdf)                                                                                            | SOIC-8 package of the LM2903 for bypass threshold stages.                               |
+| TI `P82B96DR`                | [P82B96DR product and data sheet](https://www.ti.com/product/P82B96/part-details/P82B96DR)                                                                  | SOIC-8 display I²C interface corresponding to the Dev v1 DIP trial.                     |
+| Microchip `MCP23017-E/SO`    | [MCP23017 package drawings](https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MCP23017-Data-Sheet-DS20001952.pdf) | Wide SOIC-28 display GPIO expander. Check both axes for placement.                      |
+| Analog Devices `MAX4512ESE+` | [MAX4512 data sheet and order codes](https://www.analog.com/en/products/max4512.html)                                                                       | SOIC-16 rack-side fault switch candidate for #15. Check fault-state output and loading. |
+| Analog Devices `MAX4712ESE+` | [MAX4712 data sheet](https://www.analog.com/media/en/technical-documentation/data-sheets/max4711-max4713.pdf)                                               | SOIC-16 candidate for the bounded ADC path. Check powered-off behavior and acquisition. |
+| Yageo `RC0805FR-0710KL`      | [0805 resistor data](https://www.yageogroup.com/component-documentation/download/specsheet/RC0805FR-0710KL)                                                 | Representative 10 kΩ, 1% low-power SMT pricing and placement sample.                    |
+| KEMET `C0805C104K5RACTU`     | [0805 capacitor data](https://search.kemet.com/component-documentation/download/specsheet/C0805C104K5RACTU)                                                 | Representative 100 nF, 50 V X7R decoupler. Verify effective capacitance for each site.  |
 
 ### Protected CV prototypes
 
 | Part                                                 | Datasheet or drawing                                                                                                                                                    | Candidate use                                                                                                              |
 | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | Analog Devices `ADG5412FBRUZ-RL7`                    | [ADG5412F and ADG5413F](https://www.analog.com/media/en/technical-documentation/data-sheets/ADG5412F_5413F.pdf)                                                         | Fault-protected input disconnect on the parameter prototype. Check both rails and switch control during power transitions. |
-| TI `OPA2197IDR` and `OPA2320AIDR`                    | [OPA2197](https://www.ti.com/product/OPA2197), [OPA2320](https://www.ti.com/product/OPA2320)                                                                            | Parameter pot buffer, stuffing-dependent gain, and rail-bounded output.                                                    |
+| TI `OPA2197IDR` and `OPA2320AIDR`                    | [OPA2197](https://www.ti.com/product/OPA2197), [OPA2320](https://www.ti.com/product/OPA2320)                                                                            | Original #15 SOIC pot buffer, stuffing-dependent gain, and rail-bounded output.                                            |
 | TI `REF3125AIDBZR`, `REF3425IDBVR` and `REF5050AIDR` | [REF3125](https://www.ti.com/product/REF3125), [REF3425](https://www.ti.com/product/REF3425), [REF5050](https://www.ti.com/lit/ds/symlink/ref50.pdf)                    | Candidate references for the conditioned ADC offsets and the buffered parameter pot supply.                                |
 | TI `TPS7A2028PDBVR` and `TPS7A2030PDBVR`             | [TPS7A20](https://www.ti.com/lit/ds/symlink/tps7a20.pdf)                                                                                                                | Candidate regulated 2.8 V parameter and 3.0 V selector analog rails.                                                       |
 | TI `TPS3700DDCR` and `TPS3808G33DBVR`                | [TPS3700](https://www.ti.com/lit/ds/symlink/tps3700.pdf), [TPS3808](https://www.ti.com/lit/ds/symlink/tps3808.pdf)                                                      | Bench rail qualification and ADC isolation enable.                                                                         |
@@ -48,10 +65,10 @@
 
 ### Dev v1 bypass controls
 
-| Part              | Datasheet                                                                           | Candidate use                                                                  |
-| ----------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| TI `LM393BIDR`    | [LM393B datasheet](https://www.ti.com/lit/ds/symlink/lm393b.pdf)                    | SOIC-8 comparator for the protected Dev v1 gate and toggle conditioner in #18. |
-| onsemi `2N7000TA` | [2N7000TA datasheet](https://www.onsemi.com/download/data-sheet/pdf/2n7000ta-d.pdf) | TO-92 candidates for command inversion and the Seed3 open-drain branch.        |
+| Part              | Datasheet                                                                           | Candidate use                                                                           |
+| ----------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| TI `LM393BIDR`    | [LM393B datasheet](https://www.ti.com/lit/ds/symlink/lm393b.pdf)                    | Earlier SOIC-8 gate and toggle trial. The current bypass drafts use the leaded LM2903P. |
+| onsemi `2N7000TA` | [2N7000TA datasheet](https://www.onsemi.com/download/data-sheet/pdf/2n7000ta-d.pdf) | TO-92 candidates for command inversion and the Seed3 open-drain branch.                 |
 
 ### Dev v1 through-hole package correction
 
@@ -63,6 +80,7 @@
 | JST `B4B-PH-K-S` and Adafruit `4424` | [JST PH series](https://www.jst-mfg.com/product/pdf/eng/ePH.pdf) · [PH-to-SH cable](https://www.adafruit.com/product/4424)                            | J1220 and keyed cable for optional 3.3 V I²C accessory testing.                                          |
 | JST `B04B-SZ` / `S04B-SZ`            | [JST SR/SZ drawing](https://www.jst.com/wp-content/uploads/2025/06/eSR_SZ.pdf)                                                                        | Screened direct 1 mm-pitch through-hole candidates for Qwiic. Small-lot availability remains unverified. |
 | onsemi `H11L1M`                      | [H11L1M datasheet](https://www.onsemi.com/pdf/datasheet/h11l3m-d.pdf)                                                                                 | Optional DIP-6 Type A TRS MIDI optocoupler. Verify 3.3 V switching and the input-loop budget.            |
+| TI `LM4040BIZ-5.0/NOPB`              | [LM4040-N datasheet](https://www.ti.com/lit/ds/symlink/lm4040-n.pdf)                                                                                  | TO-92 shunt reference fitted on the Dev v1 pot-reference trial.                                          |
 
 ### Dev v1 panel ID selector
 
@@ -75,14 +93,14 @@
 
 ### Through-hole product package candidates
 
-| Part                      | Manufacturer reference                                                                                                                                                                                   | Candidate use                                                                                                           |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Vishay `K104K15X7RF5TL2`  | [Radial MLCC family](https://www.vishay.com/docs/45163/geninfmlleadedgenpurp.pdf) · [DigiKey](https://www.digikey.com/en/products/detail/vishay-beyschlag-draloric-bc-components/K104K15X7RF5TL2/286538) | 2.50 mm lead pitch, 100 nF, 50 V X7R. Candidate C1/C2 on the processor and C83 on both product I/O boards.              |
-| TI `OPA2134PA`            | [OPA2134PA package and datasheet](https://www.ti.com/product/OPA2134/part-details/OPA2134PA)                                                                                                             | Evaluated under #17. Positive output swing is marginal at the proposed minimum rails.                                   |
-| TI `LM393P`               | [LM393P package and datasheet](https://www.ti.com/product/LM393/part-details/LM393P)                                                                                                                     | Evaluated under #18. LM2903P was captured for the wider operating temperature range.                                    |
-| Analog Devices `AD823ANZ` | [AD823 datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/ad823.pdf)                                                                                                         | Captured in both product audio paths. [Circuit and headroom review](product-io-draft.md#audio-headroom-and-loading).    |
-| TI `LM2903P`              | [LM2903P package and datasheet](https://www.ti.com/product/LM2903/part-details/LM2903P)                                                                                                                  | Captured in both product bypass paths. [Threshold and timing review](product-io-draft.md#bypass-thresholds-and-timing). |
-| Yageo `MFR-25FBF52-4K02`  | [MFR axial metal-film family](https://yageogroup.com/content/datasheet/asset/file/YAGEO-MFR_DATASHEET) · [DigiKey](https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-4K02/13143)              | 4.02 kΩ ±1% reference resistor in each product bypass channel.                                                          |
+| Part                      | Manufacturer reference                                                                                                                                                                                   | Candidate use                                                                                                                                        |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Vishay `K104K15X7RF5TL2`  | [Radial MLCC family](https://www.vishay.com/docs/45163/geninfmlleadedgenpurp.pdf) · [DigiKey](https://www.digikey.com/en/products/detail/vishay-beyschlag-draloric-bc-components/K104K15X7RF5TL2/286538) | 2.50 mm lead pitch, 100 nF, 50 V X7R. Candidate C1/C2 on the processor and C83 on both product I/O boards.                                           |
+| TI `OPA2134PA`            | [OPA2134PA package and datasheet](https://www.ti.com/product/OPA2134/part-details/OPA2134PA)                                                                                                             | Evaluated under #17. Positive output swing is marginal at the proposed minimum rails.                                                                |
+| TI `LM393P`               | [LM393P package and datasheet](https://www.ti.com/product/LM393/part-details/LM393P)                                                                                                                     | Evaluated under #18. LM2903P was captured for the wider operating temperature range.                                                                 |
+| Analog Devices `AD823ANZ` | [AD823 datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/ad823.pdf)                                                                                                         | Captured in both product audio paths. [Circuit and headroom review](product-io-draft.md#audio-headroom-and-loading).                                 |
+| TI `LM2903P`              | [LM2903P package and datasheet](https://www.ti.com/product/LM2903/part-details/LM2903P)                                                                                                                  | Captured in the product, standalone Dev v1 and Dev v2 bypass paths. [Threshold and timing review](product-io-draft.md#bypass-thresholds-and-timing). |
+| Yageo `MFR-25FBF52-4K02`  | [MFR axial metal-film family](https://yageogroup.com/content/datasheet/asset/file/YAGEO-MFR_DATASHEET) · [DigiKey](https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-4K02/13143)              | 4.02 kΩ ±1% reference resistor in each product bypass channel.                                                                                       |
 
 ### Dev v1 serial receiver
 
@@ -186,6 +204,6 @@ for [#20](https://github.com/tahoma/t3k-diy-euro/issues/20).
 | Part                           | Primary document                                                            | Dev v1 alternative                                                                                     |
 | ------------------------------ | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | TI `OPA2392DGKR` / `OPA2392DR` | [Datasheet](https://www.ti.com/lit/ds/symlink/opa2392.pdf)                  | Pin-compatible SEL.CV fallback in DGK or wider SOIC. Requalify supply current, settling and stability. |
-| Microchip `MCP6022-I/P`        | [Datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/20001685E.pdf) | Through-hole SEL.CV amplifier alternative. Requalify leakage, settling, noise and backfeed.            |
+| Microchip `MCP6022-I/P`        | [Datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/20001685E.pdf) | DIP-8 candidate for the ordinary and SEL.CV stages. Verify leakage, settling, noise and backfeed.      |
 | TI `TCA9517DR`                 | [Datasheet](https://www.ti.com/lit/ds/symlink/tca9517.pdf)                  | Larger-pitch I²C alternative requires pull-up and rail-order changes. Keep TCA9800 in the trial.       |
 | TI `ISO1640BDR`                | [Datasheet](https://www.ti.com/lit/ds/symlink/iso1640.pdf)                  | Larger-pitch I²C alternative requires a different pinout, pull-ups and bus loading review.             |
