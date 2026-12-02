@@ -182,3 +182,30 @@ CLI report. Routing, the complete BOM, and fabrication outputs remain
 open under [#108](https://github.com/tahoma/t3k-diy-euro/issues/108).
 Use [#109](https://github.com/tahoma/t3k-diy-euro/issues/109) for the
 assembled board checks.
+
+### Seed3 seating and probe access
+
+![Dev v1 with the Seed3 installed](figures/dev-v1-seed3-installed.png)
+
+![Annotated top view of the Seed3 and nearby probe posts](figures/dev-v1-seed3-probe-access.png)
+
+The mockup uses the Dev v1 PCB from [PR #134](https://github.com/tahoma/t3k-diy-euro/pull/134)
+and Electrosmith's Seed3 STEP. Its 2.0 mm nominal male-header shoulder
+rests on the generic 8.5 mm sockets, putting the Seed3 PCB underside
+about 10.5 mm above the carrier. The render shows the optional TP1–TP4
+power posts fitted. JP201 is shown without its removable shunt.
+[Electrosmith CAD files](https://docs.daisy.audio/hardware/Seed3/#cad-files)
+
+All probe posts lie outside the Seed3 outline. TP201, the left codec input,
+is the closest, at 6.1 mm from the module outline to the post center and
+about 4.8 mm to the edge of its plastic base. There is only about 1.1 mm
+between the bare TP201 and JP201 header bases. Approach TP201 from the
+open side, away from JP201. The panel-ID and analog-ground posts are
+over 9 mm from the left edge of the Seed3. The USB-C receptacle sits
+about 2.6 mm inside the carrier edge. The centered 12 mm-wide straight
+plug approach clears the nearby footprint projections.
+
+Confirm probe-body and lead clearance using the selected sockets, actual
+hooks, an installed JP201 shunt, and a USB plug during #109. The pictured
+gaps are nominal CAD measurements. Use KiCad CLI and Pillow to reproduce
+the figures with the [render source](figures/render-dev-v1-seed3.py).
