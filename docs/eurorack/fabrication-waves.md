@@ -12,15 +12,16 @@ Review the single-board design, BOM, DRC/ERC dispositions, fabrication outputs, 
 
 Before ordering the pair, incorporate Dev v1 findings that affect the build and review the common J1/J2 mapping, orientation, spacing, and assembly plan. Design the fixture in [#112](https://github.com/tahoma/t3k-diy-euro/issues/112). The passive J1/J2 coupon can proceed independently of Dev v1. Bring its continuity, engagement, and clearance evidence into the mated-stack review. On the powered pair, measure connector drop, reference shift, crosstalk, ADC behavior, and power/USB coexistence before committing the relevant product circuits. [Coupon design #110](https://github.com/tahoma/t3k-diy-euro/issues/110) · [Coupon measurements #111](https://github.com/tahoma/t3k-diy-euro/issues/111) · [Physical build #128](https://github.com/tahoma/t3k-diy-euro/issues/128) · [Dev v2 fixture](dev-v2-mated-fixture.md)
 
-The SMT placement study mates Dev v2 with the separate Processor v2 trial.
-Processor v1 remains the through-hole core. Record the actual audio and bypass
-order codes, solder access and rework on each assembled pair. Repeat the
+Mate Dev v2 to the shared Processing v1 design under
+[ADR 0011](decisions/0011-single-product-v1-layouts.md). Its product layout trial
+uses SMT on both faces with through-hole mating hardware. Record the actual audio
+and bypass order codes, solder access and rework on each assembled pair. Repeat the
 audio headroom, noise and loaded stability checks and the bypass thresholds,
 1 ms gate capture and transition timing. When protected CV is populated,
 repeat ADC acquisition, leakage and power-off checks with the mated PCB and
 rails. These measurements qualify the package and layout used for the
 product. Dev v1's through-hole results establish the circuit baseline.
-[Separate v1 and v2 layout trials](full-cv-placement.md)
+[Two-board placement and service clearances](two-board-cv-feasibility.md)
 
 ## 3. T3K Mono v1
 

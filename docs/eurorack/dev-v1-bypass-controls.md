@@ -84,8 +84,8 @@ JP201 on 2–3. Restore JP201 to 1–2 for regular codec tests.
 
 ## Calculated thresholds
 
-Both standalone Dev v1 channels and the Dev v2 fixture use the same
-LM2903P PDIP-8 gate circuit as Mono and Stereo. R26/R56 are 4.02 kΩ ±1%.
+Both standalone Dev v1 channels use LM2903P PDIP-8. Dev v2, Mono and
+Stereo carry the matching LM2903DR SOIC-8 circuit. R26/R56 are 4.02 kΩ ±1%.
 The unused comparator half has 4.7 kΩ in series with its grounded input,
 at R33/R69 on standalone Dev v1 or R33/R63 on Dev v2. The bench links select
 the source of the same circuit's power and expose its signals for probing.

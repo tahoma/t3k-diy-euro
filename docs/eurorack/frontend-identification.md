@@ -43,11 +43,11 @@ The following table is generated from [resource-allocation.json](resource-alloca
 Code `0x0` is **Dev v1**, the initial development-board identity for the modules. Its channel count
 and sensing capabilities remain to be defined; assigning its identity does not qualify an operational
 profile or enable MIDI. Codes `0x1` and `0x2` identify **Mono v1 (T3K)** and **Stereo v1 (ST3K)**.
-Codes `0x3` and `0x4` identify **Mono v2** and **Stereo v2** using the existing 2.7 kΩ and 3.9 kΩ
-bands. Distinct identities let firmware select each panel revision's profile explicitly once it is
-supported. Both revisions require PRESET CV insertion detection for the push-encoder selector.
-Hardware qualification and firmware support for the v2 identities remain open. The eight other
-parameter/bypass presence flags require separate qualification before use.
+Codes `0x3` and `0x4` retain the voltage bands and names of the retired Mono v2 and Stereo v2
+studies. Treat both as unsupported and reserve their allocations against reuse.
+Mono v1 and Stereo v1 require PRESET CV insertion detection for the push-encoder selector.
+The eight other parameter and bypass presence flags require separate qualification before use.
+[Product layout consolidation](decisions/0011-single-product-v1-layouts.md)
 Code `0x5` identifies the Processor-mated **Dev v2** fixture. Populate one 5.1 kΩ E24 coding
 resistor to AGND using the existing `0x5` window. Keep the selectable divider on Dev v1 for
 experiments. Use resistor rework on Dev v2 if an experiment requires a different identity on a
@@ -57,8 +57,9 @@ Codes `0x6`–`0xF` remain reserved. Firmware must reject a recognized band as u
 it has an explicitly supported profile for that identity.
 
 The machine map separates `preset_cv_presence_required` from `preset_cv_presence_qualified`.
-For both revisions of the mono and stereo front ends these are `true` and `false`, respectively.
-Dev v1, Dev v2 and unassigned codes keep both unspecified. The older `presence_sensing` field records qualification of future MIDI sensing,
+For Mono v1 and Stereo v1 these are `true` and `false`, respectively.
+The Dev identities, retired study bands and unassigned bands keep both unspecified.
+The older `presence_sensing` field records qualification of future MIDI sensing,
 not whether PRESET detection is required. Its `false` values must not cause firmware to ignore the
 required PRESET flag or claim that it is already usable. #24/#28 must qualify patched-0 V-safe PRESET
 detection before an operational module profile can claim that capability. #56 owns qualification of
@@ -67,8 +68,8 @@ the additional future MIDI sensing and arbitration.
 On 2026-11-28, the initial plan inserted Dev v1 at `0x0`, shifting Mono v1 from `0x0` to
 `0x1` and Stereo v1 from `0x1` to `0x2` while retaining the original windows. The 2026-11-29
 one-resistor revision moved the unassigned windows around the actual E24 ratios before
-board fabrication or ID firmware implementation. Adding Mono v2 and Stereo v2 keeps all 16
-window edges, coding resistors and invalid rail bands as defined by that revision. The push-encoder
+board fabrication or ID firmware implementation. The subsequent study assignments and retirement
+preserve all 16 window edges, coding resistors and invalid rail bands. The push-encoder
 and required PRESET detection remain tied to issue #7.
 
 <!-- FRONTEND_ID_BANDS_START -->
@@ -77,8 +78,8 @@ and required PRESET detection remain tied to issue #7.
 | `0x0` | 330 Ω           | 3.1946%          | `[1/64, 3/64)`          | `[1024, 3072)`           | `[16, 48)`     | `dev_v1`; capabilities TBD; no automatic profile enablement                                     |
 | `0x1` | 1 kΩ            | 9.0909%          | `[5/64, 7/64)`          | `[5120, 7168)`           | `[80, 112)`    | `mono_v1`; 1 channel; PRESET presence required, unqualified; future MIDI sensing unqualified    |
 | `0x2` | 1.8 kΩ          | 15.2542%         | `[9/64, 11/64)`         | `[9216, 11264)`          | `[144, 176)`   | `stereo_v1`; 2 channels; PRESET presence required, unqualified; future MIDI sensing unqualified |
-| `0x3` | 2.7 kΩ          | 21.2598%         | `[101/512, 117/512)`    | `[12928, 14976)`         | `[202, 234)`   | `mono_v2`; 1 channel; PRESET presence required, unqualified; future MIDI sensing unqualified    |
-| `0x4` | 3.9 kΩ          | 28.0576%         | `[271/1024, 303/1024)`  | `[17344, 19392)`         | `[271, 303)`   | `stereo_v2`; 2 channels; PRESET presence required, unqualified; future MIDI sensing unqualified |
+| `0x3` | 2.7 kΩ          | 21.2598%         | `[101/512, 117/512)`    | `[12928, 14976)`         | `[202, 234)`   | Retired `mono_v2` study; unsupported                                                            |
+| `0x4` | 3.9 kΩ          | 28.0576%         | `[271/1024, 303/1024)`  | `[17344, 19392)`         | `[271, 303)`   | Retired `stereo_v2` study; unsupported                                                          |
 | `0x5` | 5.1 kΩ          | 33.7748%         | `[165/512, 181/512)`    | `[21120, 23168)`         | `[330, 362)`   | `dev_v2`; capabilities TBD; no automatic profile enablement                                     |
 | `0x6` | 6.8 kΩ          | 40.4762%         | `[199/512, 215/512)`    | `[25472, 27520)`         | `[398, 430)`   | Reserved; unassigned                                                                            |
 | `0x7` | 9.1 kΩ          | 47.644%          | `[59/128, 63/128)`      | `[30208, 32256)`         | `[472, 504)`   | Reserved; unassigned                                                                            |
@@ -96,9 +97,9 @@ At a 3.3 V reference the acceptance windows are about 103.1 mV wide and adjacent
 windows are separated by at least 70.9 mV. Verify the ratios against the actual reference.
 
 The [Dev v1 panel ID selector](dev-v1-audio-and-id.md#panel-id-shunt) provides
-one shunt position for each of the 16 voltage bands. Positions `0x0`–`0x5`
-emulate the six assigned identities. Positions `0x6`–`0xF` let the bench
-fixture exercise the reserved codes and their rejection path. An empty
+one shunt position for each of the 16 voltage bands. Positions `0x0`–`0x2` and `0x5`
+emulate the four assigned identities. Positions `0x3`, `0x4` and `0x6`–`0xF`
+exercise the unsupported-code handling. An empty
 selector exercises invalid-high.
 
 ## Invalid and unsupported readings

@@ -1,0 +1,4661 @@
+{
+  "name": "smt-frontier-3face",
+  "tech": "smt",
+  "STEP": 0.25,
+  "margin": 0.2,
+  "variant": "repack-compact-lowrear",
+  "selected": [
+    "processor:F",
+    "processor:B",
+    "mono:B"
+  ],
+  "form": "left",
+  "grouping": "frontier",
+  "count": 247,
+  "nativeMiss": 0,
+  "tally": {
+    "mono:B": 102,
+    "processor:F": 107,
+    "processor:B": 93
+  },
+  "missing": {},
+  "missArea": 0,
+  "fitted": [
+    {
+      "ref": "CVSU01",
+      "group": "sel",
+      "face": "mono:B",
+      "package": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "box": [
+        105.91,
+        98.5,
+        111.66,
+        106.25
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 39.96000000000001
+    },
+    {
+      "ref": "CVSD02",
+      "group": "sel",
+      "face": "mono:B",
+      "package": "Diode_SMD:D_MiniMELF_Handsoldering",
+      "box": [
+        99.91,
+        108.75,
+        102.41,
+        118.25
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 20.460000000000004
+    },
+    {
+      "ref": "CVSD01",
+      "group": "sel",
+      "face": "mono:B",
+      "package": "Diode_SMD:D_MiniMELF_Handsoldering",
+      "box": [
+        116.16,
+        102.25,
+        118.66,
+        111.75
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 20.460000000000004
+    },
+    {
+      "ref": "CVSR02",
+      "group": "sel",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+      "box": [
+        99.91,
+        104.75,
+        102.16,
+        108.75
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 7.03
+    },
+    {
+      "ref": "CVSR03",
+      "group": "sel",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+      "box": [
+        105.91,
+        106.25,
+        108.16,
+        110.25
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 7.03
+    },
+    {
+      "ref": "CVSC01",
+      "group": "sel",
+      "face": "mono:B",
+      "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+      "box": [
+        108.16,
+        106.25,
+        110.41,
+        110.25
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 7.369599999999999
+    },
+    {
+      "ref": "CVSR04",
+      "group": "sel",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+      "box": [
+        105.91,
+        110.25,
+        109.91,
+        112.5
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 7.03
+    },
+    {
+      "ref": "CVSR01",
+      "group": "sel",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+      "box": [
+        106.41,
+        112.5,
+        110.41,
+        114.75
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 7.03
+    },
+    {
+      "ref": "CV03K01",
+      "group": "vol",
+      "face": "processor:F",
+      "package": "Panasonic:AQW212EHAX-courtyard-proxy",
+      "box": [
+        100.5,
+        42.5,
+        109.75,
+        53.5
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 95.23
+    },
+    {
+      "ref": "CV05K01",
+      "group": "mid",
+      "face": "processor:F",
+      "package": "Panasonic:AQW212EHAX-courtyard-proxy",
+      "box": [
+        100.5,
+        53.5,
+        109.75,
+        64.5
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 95.23
+    },
+    {
+      "ref": "CV02K01",
+      "group": "thrsh",
+      "face": "processor:F",
+      "package": "Panasonic:AQW212EHAX-courtyard-proxy",
+      "box": [
+        109.75,
+        42.5,
+        119,
+        53.5
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 95.23
+    },
+    {
+      "ref": "CV06K01",
+      "group": "high",
+      "face": "processor:F",
+      "package": "Panasonic:AQW212EHAX-courtyard-proxy",
+      "box": [
+        109.75,
+        53.5,
+        119,
+        64.5
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 95.23
+    },
+    {
+      "ref": "CV04K01",
+      "group": "low",
+      "face": "processor:F",
+      "package": "Panasonic:AQW212EHAX-courtyard-proxy",
+      "box": [
+        104,
+        64.5,
+        113.25,
+        75.5
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 95.23
+    },
+    {
+      "ref": "CV01K01",
+      "group": "gain",
+      "face": "processor:F",
+      "package": "Panasonic:AQW212EHAX-courtyard-proxy",
+      "box": [
+        104,
+        75.5,
+        113.25,
+        86.5
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 95.23
+    },
+    {
+      "ref": "mono:U3",
+      "group": "native",
+      "face": "mono:B",
+      "package": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "box": [
+        99.91,
+        42.5,
+        105.66,
+        50.25
+      ],
+      "rotation": 90,
+      "isNative": true,
+      "area": 39.96000000000007
+    },
+    {
+      "ref": "processor:U20",
+      "group": "native",
+      "face": "processor:F",
+      "package": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "box": [
+        100.5,
+        30.5,
+        108.25,
+        36.25
+      ],
+      "rotation": 0,
+      "isNative": true,
+      "area": 39.96000000000007
+    },
+    {
+      "ref": "CVXU05",
+      "group": "shared",
+      "face": "processor:F",
+      "package": "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm",
+      "box": [
+        119.75,
+        60,
+        127.5,
+        69.5
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 67.784
+    },
+    {
+      "ref": "CVSK01",
+      "group": "sel",
+      "face": "mono:B",
+      "package": "Panasonic:AQY212EHAX-courtyard-proxy",
+      "box": [
+        110.66,
+        45.75,
+        119.91,
+        51.75
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 49.839999999999996
+    },
+    {
+      "ref": "CVPRU1",
+      "group": "pot_refs",
+      "face": "mono:B",
+      "package": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "box": [
+        102.66,
+        56.5,
+        108.41,
+        64.25
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 39.96000000000001
+    },
+    {
+      "ref": "CV05U01",
+      "group": "mid",
+      "face": "processor:F",
+      "package": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "box": [
+        108.25,
+        30.5,
+        116,
+        36.25
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 39.96000000000001
+    },
+    {
+      "ref": "CV03U01",
+      "group": "vol",
+      "face": "processor:F",
+      "package": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "box": [
+        104,
+        86.5,
+        111.75,
+        92.25
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 39.96000000000001
+    },
+    {
+      "ref": "CVXU07",
+      "group": "shared",
+      "face": "processor:F",
+      "package": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "box": [
+        119.75,
+        69.5,
+        127.5,
+        75.25
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 39.96000000000001
+    },
+    {
+      "ref": "CVW3U1",
+      "group": "wiper_vol_high",
+      "face": "mono:B",
+      "package": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "box": [
+        102.66,
+        71.25,
+        108.41,
+        79
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 39.96000000000001
+    },
+    {
+      "ref": "CVW1U1",
+      "group": "wiper_gain_low",
+      "face": "mono:B",
+      "package": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "box": [
+        119.41,
+        60,
+        125.16,
+        67.75
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 39.96000000000001
+    },
+    {
+      "ref": "CVXU04",
+      "group": "shared",
+      "face": "processor:F",
+      "package": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "box": [
+        104,
+        92.25,
+        111.75,
+        98
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 39.96000000000001
+    },
+    {
+      "ref": "CV04U01",
+      "group": "low",
+      "face": "processor:F",
+      "package": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "box": [
+        119.75,
+        75.25,
+        127.5,
+        81
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 39.96000000000001
+    },
+    {
+      "ref": "CV02U01",
+      "group": "thrsh",
+      "face": "processor:F",
+      "package": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "box": [
+        119.75,
+        81,
+        127.5,
+        86.75
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 39.96000000000001
+    },
+    {
+      "ref": "CV06U01",
+      "group": "high",
+      "face": "processor:F",
+      "package": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "box": [
+        104,
+        98,
+        109.75,
+        105.75
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 39.96000000000001
+    },
+    {
+      "ref": "CV01U01",
+      "group": "gain",
+      "face": "processor:F",
+      "package": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "box": [
+        119.75,
+        86.75,
+        127.5,
+        92.5
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 39.96000000000001
+    },
+    {
+      "ref": "CVXU06",
+      "group": "shared",
+      "face": "processor:F",
+      "package": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "box": [
+        119.75,
+        92.5,
+        127.5,
+        98.25
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 39.96000000000001
+    },
+    {
+      "ref": "CVSU03",
+      "group": "sel",
+      "face": "mono:B",
+      "package": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "box": [
+        118.91,
+        71.25,
+        124.66,
+        79
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 39.96000000000001
+    },
+    {
+      "ref": "CVSU02",
+      "group": "sel",
+      "face": "mono:B",
+      "package": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "box": [
+        109.66,
+        64.75,
+        117.41,
+        70.5
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 39.96000000000001
+    },
+    {
+      "ref": "CVW2U1",
+      "group": "wiper_thrsh_mid",
+      "face": "mono:B",
+      "package": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "box": [
+        122.16,
+        96,
+        127.91,
+        103.75
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 39.96000000000001
+    },
+    {
+      "ref": "mono:Q1",
+      "group": "native",
+      "face": "mono:B",
+      "package": "SOT-23",
+      "box": [
+        99.91,
+        50.25,
+        104.16,
+        54
+      ],
+      "rotation": 0,
+      "isNative": true,
+      "area": 13.123999999999999
+    },
+    {
+      "ref": "processor:Q701",
+      "group": "native",
+      "face": "processor:F",
+      "package": "SOT-23",
+      "box": [
+        113.25,
+        64.5,
+        117,
+        68.75
+      ],
+      "rotation": 90,
+      "isNative": true,
+      "area": 13.123999999999999
+    },
+    {
+      "ref": "processor:C204",
+      "group": "native",
+      "face": "processor:F",
+      "package": "C_1206_3216Metric_Pad1.33x1.80mm_HandSolder",
+      "box": [
+        116,
+        30.5,
+        118.5,
+        35.75
+      ],
+      "rotation": 90,
+      "isNative": true,
+      "area": 11.408
+    },
+    {
+      "ref": "processor:C202",
+      "group": "native",
+      "face": "processor:F",
+      "package": "C_1206_3216Metric_Pad1.33x1.80mm_HandSolder",
+      "box": [
+        118.5,
+        30.5,
+        123.75,
+        33
+      ],
+      "rotation": 0,
+      "isNative": true,
+      "area": 11.408
+    },
+    {
+      "ref": "processor:D201",
+      "group": "native",
+      "face": "processor:F",
+      "package": "D_SOD-123",
+      "box": [
+        113.25,
+        68.75,
+        115.75,
+        73.75
+      ],
+      "rotation": 90,
+      "isNative": true,
+      "area": 10.809999999999999
+    },
+    {
+      "ref": "processor:C62",
+      "group": "native",
+      "face": "processor:F",
+      "package": "C_1206_3216Metric_Pad1.33x1.80mm_HandSolder",
+      "box": [
+        113.25,
+        73.75,
+        115.75,
+        79
+      ],
+      "rotation": 90,
+      "isNative": true,
+      "area": 11.408
+    },
+    {
+      "ref": "processor:C203",
+      "group": "native",
+      "face": "processor:F",
+      "package": "C_1206_3216Metric_Pad1.33x1.80mm_HandSolder",
+      "box": [
+        113.25,
+        79,
+        115.75,
+        84.25
+      ],
+      "rotation": 90,
+      "isNative": true,
+      "area": 11.408
+    },
+    {
+      "ref": "mono:C21",
+      "group": "native",
+      "face": "mono:B",
+      "package": "C_1206_3216Metric_Pad1.33x1.80mm_HandSolder",
+      "box": [
+        105.66,
+        42.5,
+        110.91,
+        45
+      ],
+      "rotation": 0,
+      "isNative": true,
+      "area": 11.408
+    },
+    {
+      "ref": "mono:D21",
+      "group": "native",
+      "face": "mono:B",
+      "package": "D_SOD-123",
+      "box": [
+        108.16,
+        45,
+        110.66,
+        50
+      ],
+      "rotation": 90,
+      "isNative": true,
+      "area": 10.809999999999999
+    },
+    {
+      "ref": "mono:C22",
+      "group": "native",
+      "face": "mono:B",
+      "package": "C_1206_3216Metric_Pad1.33x1.80mm_HandSolder",
+      "box": [
+        104.41,
+        66.5,
+        109.66,
+        69
+      ],
+      "rotation": 0,
+      "isNative": true,
+      "area": 11.408
+    },
+    {
+      "ref": "processor:C60",
+      "group": "native",
+      "face": "processor:F",
+      "package": "C_1206_3216Metric_Pad1.33x1.80mm_HandSolder",
+      "box": [
+        104,
+        105.75,
+        109.25,
+        108.25
+      ],
+      "rotation": 0,
+      "isNative": true,
+      "area": 11.408
+    },
+    {
+      "ref": "processor:C2",
+      "group": "native",
+      "face": "processor:F",
+      "package": "C_1206_3216Metric_Pad1.33x1.80mm_HandSolder",
+      "box": [
+        111.75,
+        86.5,
+        114.25,
+        91.75
+      ],
+      "rotation": 90,
+      "isNative": true,
+      "area": 11.408
+    },
+    {
+      "ref": "mono:C20",
+      "group": "native",
+      "face": "mono:B",
+      "package": "C_1206_3216Metric_Pad1.33x1.80mm_HandSolder",
+      "box": [
+        99.91,
+        94.25,
+        102.41,
+        99.5
+      ],
+      "rotation": 90,
+      "isNative": true,
+      "area": 11.408
+    },
+    {
+      "ref": "processor:C1",
+      "group": "native",
+      "face": "processor:F",
+      "package": "C_1206_3216Metric_Pad1.33x1.80mm_HandSolder",
+      "box": [
+        111.75,
+        91.75,
+        114.25,
+        97
+      ],
+      "rotation": 90,
+      "isNative": true,
+      "area": 11.408
+    },
+    {
+      "ref": "processor:C201",
+      "group": "native",
+      "face": "processor:F",
+      "package": "C_1206_3216Metric_Pad1.33x1.80mm_HandSolder",
+      "box": [
+        104,
+        108.25,
+        109.25,
+        110.75
+      ],
+      "rotation": 0,
+      "isNative": true,
+      "area": 11.408
+    },
+    {
+      "ref": "processor:C61",
+      "group": "native",
+      "face": "processor:F",
+      "package": "C_1206_3216Metric_Pad1.33x1.80mm_HandSolder",
+      "box": [
+        109.75,
+        98,
+        112.25,
+        103.25
+      ],
+      "rotation": 90,
+      "isNative": true,
+      "area": 11.408
+    },
+    {
+      "ref": "mono:D20",
+      "group": "native",
+      "face": "mono:B",
+      "package": "D_SOD-123",
+      "box": [
+        112.41,
+        59.75,
+        114.91,
+        64.75
+      ],
+      "rotation": 90,
+      "isNative": true,
+      "area": 10.809999999999999
+    },
+    {
+      "ref": "processor:D202",
+      "group": "native",
+      "face": "processor:F",
+      "package": "D_SOD-123",
+      "box": [
+        119.25,
+        113.75,
+        121.75,
+        118.75
+      ],
+      "rotation": 90,
+      "isNative": true,
+      "area": 10.809999999999999
+    },
+    {
+      "ref": "mono:D22",
+      "group": "native",
+      "face": "mono:B",
+      "package": "D_SOD-123",
+      "box": [
+        99.91,
+        124,
+        102.41,
+        129
+      ],
+      "rotation": 90,
+      "isNative": true,
+      "area": 10.809999999999999
+    },
+    {
+      "ref": "CVSD04",
+      "group": "sel",
+      "face": "mono:B",
+      "package": "Diode_SMD:D_MiniMELF_Handsoldering",
+      "box": [
+        99.91,
+        134,
+        102.41,
+        143.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 20.460000000000004
+    },
+    {
+      "ref": "CVSD03",
+      "group": "sel",
+      "face": "mono:B",
+      "package": "Diode_SMD:D_MiniMELF_Handsoldering",
+      "box": [
+        99.91,
+        81.25,
+        109.41,
+        83.75
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 20.460000000000004
+    },
+    {
+      "ref": "CVXU01",
+      "group": "shared",
+      "face": "processor:F",
+      "package": "Package_TO_SOT_SMD:SOT-23",
+      "box": [
+        123.75,
+        30.5,
+        127.5,
+        34.75
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 13.123999999999999
+    },
+    {
+      "ref": "CVPRU2",
+      "group": "pot_refs",
+      "face": "mono:B",
+      "package": "Package_TO_SOT_SMD:SOT-23",
+      "box": [
+        99.91,
+        64.75,
+        103.66,
+        69
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 13.123999999999999
+    },
+    {
+      "ref": "CV06Q01",
+      "group": "high",
+      "face": "processor:B",
+      "package": "Package_TO_SOT_SMD:SOT-23",
+      "box": [
+        100.5,
+        30.5,
+        104.25,
+        34.75
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 13.123999999999999
+    },
+    {
+      "ref": "CVXQ02",
+      "group": "shared",
+      "face": "processor:B",
+      "package": "Package_TO_SOT_SMD:SOT-23",
+      "box": [
+        104.25,
+        30.5,
+        108,
+        34.75
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 13.123999999999999
+    },
+    {
+      "ref": "CVSQ03",
+      "group": "sel",
+      "face": "mono:B",
+      "package": "Package_TO_SOT_SMD:SOT-23",
+      "box": [
+        108.41,
+        56.5,
+        112.16,
+        60.75
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 13.123999999999999
+    },
+    {
+      "ref": "CV01Q01",
+      "group": "gain",
+      "face": "processor:B",
+      "package": "Package_TO_SOT_SMD:SOT-23",
+      "box": [
+        108,
+        30.5,
+        111.75,
+        34.75
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 13.123999999999999
+    },
+    {
+      "ref": "CV03Q01",
+      "group": "vol",
+      "face": "processor:B",
+      "package": "Package_TO_SOT_SMD:SOT-23",
+      "box": [
+        100.5,
+        41.75,
+        104.25,
+        46
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 13.123999999999999
+    },
+    {
+      "ref": "CVXU02",
+      "group": "shared",
+      "face": "processor:B",
+      "package": "Package_TO_SOT_SMD:SOT-23",
+      "box": [
+        100.5,
+        46,
+        104.25,
+        50.25
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 13.123999999999999
+    },
+    {
+      "ref": "CVXQ03",
+      "group": "shared",
+      "face": "processor:B",
+      "package": "Package_TO_SOT_SMD:SOT-23",
+      "box": [
+        111.75,
+        30.5,
+        115.5,
+        34.75
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 13.123999999999999
+    },
+    {
+      "ref": "CVSQ01",
+      "group": "sel",
+      "face": "mono:B",
+      "package": "Package_TO_SOT_SMD:SOT-23",
+      "box": [
+        112.16,
+        55.25,
+        115.91,
+        59.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 13.123999999999999
+    },
+    {
+      "ref": "CVXQ01",
+      "group": "shared",
+      "face": "processor:B",
+      "package": "Package_TO_SOT_SMD:SOT-23",
+      "box": [
+        104.25,
+        41.75,
+        108,
+        46
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 13.123999999999999
+    },
+    {
+      "ref": "CVXQ04",
+      "group": "shared",
+      "face": "processor:B",
+      "package": "Package_TO_SOT_SMD:SOT-23",
+      "box": [
+        100.5,
+        50.25,
+        104.25,
+        54.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 13.123999999999999
+    },
+    {
+      "ref": "CVSQ02",
+      "group": "sel",
+      "face": "mono:B",
+      "package": "Package_TO_SOT_SMD:SOT-23",
+      "box": [
+        108.41,
+        71.5,
+        112.16,
+        75.75
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 13.123999999999999
+    },
+    {
+      "ref": "CV05Q01",
+      "group": "mid",
+      "face": "processor:B",
+      "package": "Package_TO_SOT_SMD:SOT-23",
+      "box": [
+        104.25,
+        46,
+        108,
+        50.25
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 13.123999999999999
+    },
+    {
+      "ref": "CVXU03",
+      "group": "shared",
+      "face": "processor:B",
+      "package": "Package_TO_SOT_SMD:SOT-23",
+      "box": [
+        115.5,
+        30.5,
+        119.25,
+        34.75
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 13.123999999999999
+    },
+    {
+      "ref": "CV04Q01",
+      "group": "low",
+      "face": "processor:B",
+      "package": "Package_TO_SOT_SMD:SOT-23",
+      "box": [
+        108,
+        41.75,
+        111.75,
+        46
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 13.123999999999999
+    },
+    {
+      "ref": "CV02Q01",
+      "group": "thrsh",
+      "face": "processor:B",
+      "package": "Package_TO_SOT_SMD:SOT-23",
+      "box": [
+        100.5,
+        54.5,
+        104.25,
+        58.75
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 13.123999999999999
+    },
+    {
+      "ref": "CVPRC2",
+      "group": "pot_refs",
+      "face": "mono:B",
+      "package": "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder",
+      "box": [
+        99.91,
+        99.5,
+        102.41,
+        104.75
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 11.408
+    },
+    {
+      "ref": "CVXC01",
+      "group": "shared",
+      "face": "processor:B",
+      "package": "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder",
+      "box": [
+        100.5,
+        34.75,
+        105.75,
+        37.25
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 11.408
+    },
+    {
+      "ref": "CVXC02",
+      "group": "shared",
+      "face": "processor:B",
+      "package": "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder",
+      "box": [
+        105.75,
+        34.75,
+        111,
+        37.25
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 11.408
+    },
+    {
+      "ref": "CVXC03",
+      "group": "shared",
+      "face": "processor:B",
+      "package": "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder",
+      "box": [
+        111,
+        34.75,
+        116.25,
+        37.25
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 11.408
+    },
+    {
+      "ref": "CVPRC1",
+      "group": "pot_refs",
+      "face": "mono:B",
+      "package": "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder",
+      "box": [
+        115.91,
+        55.5,
+        118.41,
+        60.75
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 11.408
+    },
+    {
+      "ref": "CVXC05",
+      "group": "shared",
+      "face": "processor:B",
+      "package": "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder",
+      "box": [
+        104.25,
+        50.25,
+        106.75,
+        55.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 11.408
+    },
+    {
+      "ref": "CVXC04",
+      "group": "shared",
+      "face": "processor:B",
+      "package": "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder",
+      "box": [
+        119.25,
+        30.5,
+        124.5,
+        33
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 11.408
+    },
+    {
+      "ref": "CVXD01",
+      "group": "shared",
+      "face": "processor:B",
+      "package": "Diode_SMD:D_SOD-123",
+      "box": [
+        111.75,
+        41.75,
+        116.75,
+        44.25
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 10.809999999999999
+    },
+    {
+      "ref": "CVXD04",
+      "group": "shared",
+      "face": "processor:B",
+      "package": "Diode_SMD:D_SOD-123",
+      "box": [
+        100.5,
+        60,
+        105.5,
+        62.5
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 10.809999999999999
+    },
+    {
+      "ref": "CVXD03",
+      "group": "shared",
+      "face": "processor:B",
+      "package": "Diode_SMD:D_SOD-123",
+      "box": [
+        108,
+        46,
+        110.5,
+        51
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 10.809999999999999
+    },
+    {
+      "ref": "CVXD02",
+      "group": "shared",
+      "face": "processor:B",
+      "package": "Diode_SMD:D_SOD-123",
+      "box": [
+        105.5,
+        60,
+        110.5,
+        62.5
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 10.809999999999999
+    },
+    {
+      "ref": "processor:R206",
+      "group": "native",
+      "face": "processor:F",
+      "package": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        118.5,
+        33,
+        122,
+        34.75
+      ],
+      "rotation": 0,
+      "isNative": true,
+      "area": 4.818
+    },
+    {
+      "ref": "processor:R60",
+      "group": "native",
+      "face": "processor:F",
+      "package": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        115.75,
+        117,
+        119.25,
+        118.75
+      ],
+      "rotation": 0,
+      "isNative": true,
+      "area": 4.818
+    },
+    {
+      "ref": "processor:R4",
+      "group": "native",
+      "face": "processor:F",
+      "package": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        104,
+        110.75,
+        107.5,
+        112.5
+      ],
+      "rotation": 0,
+      "isNative": true,
+      "area": 4.818
+    },
+    {
+      "ref": "processor:R204",
+      "group": "native",
+      "face": "processor:F",
+      "package": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        100.5,
+        121.5,
+        102.25,
+        125
+      ],
+      "rotation": 90,
+      "isNative": true,
+      "area": 4.818
+    },
+    {
+      "ref": "mono:R22",
+      "group": "native",
+      "face": "mono:B",
+      "package": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        104.16,
+        50.25,
+        105.91,
+        53.75
+      ],
+      "rotation": 90,
+      "isNative": true,
+      "area": 4.818
+    },
+    {
+      "ref": "mono:R41",
+      "group": "native",
+      "face": "mono:B",
+      "package": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        99.91,
+        79.5,
+        103.41,
+        81.25
+      ],
+      "rotation": 0,
+      "isNative": true,
+      "area": 4.818
+    },
+    {
+      "ref": "mono:R29",
+      "group": "native",
+      "face": "mono:B",
+      "package": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        99.91,
+        54,
+        101.66,
+        57.5
+      ],
+      "rotation": 90,
+      "isNative": true,
+      "area": 4.818
+    },
+    {
+      "ref": "processor:R202",
+      "group": "native",
+      "face": "processor:F",
+      "package": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        100.5,
+        118,
+        102.25,
+        121.5
+      ],
+      "rotation": 90,
+      "isNative": true,
+      "area": 4.818
+    },
+    {
+      "ref": "processor:R5",
+      "group": "native",
+      "face": "processor:F",
+      "package": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        113.25,
+        84.25,
+        116.75,
+        86
+      ],
+      "rotation": 0,
+      "isNative": true,
+      "area": 4.818
+    },
+    {
+      "ref": "mono:R27",
+      "group": "native",
+      "face": "mono:B",
+      "package": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        106.16,
+        64.75,
+        109.66,
+        66.5
+      ],
+      "rotation": 0,
+      "isNative": true,
+      "area": 4.818
+    },
+    {
+      "ref": "processor:R64",
+      "group": "native",
+      "face": "processor:F",
+      "package": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        114.25,
+        86,
+        116,
+        89.5
+      ],
+      "rotation": 90,
+      "isNative": true,
+      "area": 4.818
+    },
+    {
+      "ref": "mono:R28",
+      "group": "native",
+      "face": "mono:B",
+      "package": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        116.16,
+        42.5,
+        119.66,
+        44.25
+      ],
+      "rotation": 0,
+      "isNative": true,
+      "area": 4.818
+    },
+    {
+      "ref": "processor:R65",
+      "group": "native",
+      "face": "processor:F",
+      "package": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        114.25,
+        89.5,
+        116,
+        93
+      ],
+      "rotation": 90,
+      "isNative": true,
+      "area": 4.818
+    },
+    {
+      "ref": "processor:R61",
+      "group": "native",
+      "face": "processor:F",
+      "package": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        114.25,
+        93,
+        116,
+        96.5
+      ],
+      "rotation": 90,
+      "isNative": true,
+      "area": 4.818
+    },
+    {
+      "ref": "mono:R21",
+      "group": "native",
+      "face": "mono:B",
+      "package": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        111.66,
+        101,
+        115.16,
+        102.75
+      ],
+      "rotation": 0,
+      "isNative": true,
+      "area": 4.818
+    },
+    {
+      "ref": "mono:R30",
+      "group": "native",
+      "face": "mono:B",
+      "package": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        106.41,
+        114.75,
+        108.16,
+        118.25
+      ],
+      "rotation": 90,
+      "isNative": true,
+      "area": 4.818
+    },
+    {
+      "ref": "processor:R63",
+      "group": "native",
+      "face": "processor:F",
+      "package": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        102.25,
+        121.5,
+        104,
+        125
+      ],
+      "rotation": 90,
+      "isNative": true,
+      "area": 4.818
+    },
+    {
+      "ref": "processor:R203",
+      "group": "native",
+      "face": "processor:F",
+      "package": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        104.5,
+        121,
+        108,
+        122.75
+      ],
+      "rotation": 0,
+      "isNative": true,
+      "area": 4.818
+    },
+    {
+      "ref": "processor:R702",
+      "group": "native",
+      "face": "processor:F",
+      "package": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        124,
+        98.25,
+        127.5,
+        100
+      ],
+      "rotation": 0,
+      "isNative": true,
+      "area": 4.818
+    },
+    {
+      "ref": "mono:R20",
+      "group": "native",
+      "face": "mono:B",
+      "package": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        99.91,
+        69,
+        101.66,
+        72.5
+      ],
+      "rotation": 90,
+      "isNative": true,
+      "area": 4.818
+    },
+    {
+      "ref": "mono:R23",
+      "group": "native",
+      "face": "mono:B",
+      "package": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        124.41,
+        94.25,
+        127.91,
+        96
+      ],
+      "rotation": 0,
+      "isNative": true,
+      "area": 4.818
+    },
+    {
+      "ref": "processor:R3",
+      "group": "native",
+      "face": "processor:F",
+      "package": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        120.5,
+        98.25,
+        124,
+        100
+      ],
+      "rotation": 0,
+      "isNative": true,
+      "area": 4.818
+    },
+    {
+      "ref": "processor:R6",
+      "group": "native",
+      "face": "processor:F",
+      "package": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        124,
+        100,
+        127.5,
+        101.75
+      ],
+      "rotation": 0,
+      "isNative": true,
+      "area": 4.818
+    },
+    {
+      "ref": "mono:R26",
+      "group": "native",
+      "face": "mono:B",
+      "package": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        116.41,
+        51.75,
+        119.91,
+        53.5
+      ],
+      "rotation": 0,
+      "isNative": true,
+      "area": 4.818
+    },
+    {
+      "ref": "processor:R205",
+      "group": "native",
+      "face": "processor:F",
+      "package": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        120.5,
+        100,
+        124,
+        101.75
+      ],
+      "rotation": 0,
+      "isNative": true,
+      "area": 4.818
+    },
+    {
+      "ref": "processor:R1",
+      "group": "native",
+      "face": "processor:F",
+      "package": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        112.25,
+        97,
+        114,
+        100.5
+      ],
+      "rotation": 90,
+      "isNative": true,
+      "area": 4.818
+    },
+    {
+      "ref": "processor:R207",
+      "group": "native",
+      "face": "processor:F",
+      "package": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        112.25,
+        100.5,
+        114,
+        104
+      ],
+      "rotation": 90,
+      "isNative": true,
+      "area": 4.818
+    },
+    {
+      "ref": "mono:R33",
+      "group": "native",
+      "face": "mono:B",
+      "package": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        110.16,
+        51.75,
+        111.91,
+        55.25
+      ],
+      "rotation": 90,
+      "isNative": true,
+      "area": 4.818
+    },
+    {
+      "ref": "mono:R24",
+      "group": "native",
+      "face": "mono:B",
+      "package": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        102.41,
+        139.75,
+        105.91,
+        141.5
+      ],
+      "rotation": 0,
+      "isNative": true,
+      "area": 4.818
+    },
+    {
+      "ref": "processor:R201",
+      "group": "native",
+      "face": "processor:F",
+      "package": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        100.5,
+        135.5,
+        102.25,
+        139
+      ],
+      "rotation": 90,
+      "isNative": true,
+      "area": 4.818
+    },
+    {
+      "ref": "processor:R701",
+      "group": "native",
+      "face": "processor:F",
+      "package": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        100.5,
+        139,
+        102.25,
+        142.5
+      ],
+      "rotation": 90,
+      "isNative": true,
+      "area": 4.818
+    },
+    {
+      "ref": "mono:R25",
+      "group": "native",
+      "face": "mono:B",
+      "package": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        99.91,
+        83.75,
+        101.66,
+        87.25
+      ],
+      "rotation": 90,
+      "isNative": true,
+      "area": 4.818
+    },
+    {
+      "ref": "processor:R2",
+      "group": "native",
+      "face": "processor:F",
+      "package": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        124,
+        101.75,
+        127.5,
+        103.5
+      ],
+      "rotation": 0,
+      "isNative": true,
+      "area": 4.818
+    },
+    {
+      "ref": "processor:R62",
+      "group": "native",
+      "face": "processor:F",
+      "package": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        120.5,
+        101.75,
+        124,
+        103.5
+      ],
+      "rotation": 0,
+      "isNative": true,
+      "area": 4.818
+    },
+    {
+      "ref": "CV01C02",
+      "group": "gain",
+      "face": "processor:B",
+      "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+      "box": [
+        125.25,
+        30.5,
+        127.5,
+        34.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 7.369599999999999
+    },
+    {
+      "ref": "CV06C02",
+      "group": "high",
+      "face": "processor:B",
+      "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+      "box": [
+        111.75,
+        44.25,
+        115.75,
+        46.5
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 7.369599999999999
+    },
+    {
+      "ref": "CV02C02",
+      "group": "thrsh",
+      "face": "processor:B",
+      "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+      "box": [
+        117.75,
+        41.75,
+        120,
+        45.75
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 7.369599999999999
+    },
+    {
+      "ref": "CVW1C2",
+      "group": "wiper_gain_low",
+      "face": "mono:B",
+      "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+      "box": [
+        103.41,
+        79,
+        107.41,
+        81.25
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 7.369599999999999
+    },
+    {
+      "ref": "CV03C01",
+      "group": "vol",
+      "face": "processor:B",
+      "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+      "box": [
+        117.75,
+        45.75,
+        120,
+        49.75
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 7.369599999999999
+    },
+    {
+      "ref": "CV02C01",
+      "group": "thrsh",
+      "face": "processor:B",
+      "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+      "box": [
+        104.25,
+        55.5,
+        106.5,
+        59.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 7.369599999999999
+    },
+    {
+      "ref": "CVXC09",
+      "group": "shared",
+      "face": "processor:B",
+      "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+      "box": [
+        106.5,
+        56,
+        108.75,
+        60
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 7.369599999999999
+    },
+    {
+      "ref": "CVXC08",
+      "group": "shared",
+      "face": "processor:B",
+      "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+      "box": [
+        106.75,
+        52,
+        109,
+        56
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 7.369599999999999
+    },
+    {
+      "ref": "CV04C02",
+      "group": "low",
+      "face": "processor:B",
+      "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+      "box": [
+        108.75,
+        56,
+        111,
+        60
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 7.369599999999999
+    },
+    {
+      "ref": "CVSC08",
+      "group": "sel",
+      "face": "mono:B",
+      "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+      "box": [
+        125.66,
+        114.25,
+        127.91,
+        118.25
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 7.369599999999999
+    },
+    {
+      "ref": "CV04C01",
+      "group": "low",
+      "face": "processor:B",
+      "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+      "box": [
+        109,
+        52,
+        111.25,
+        56
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 7.369599999999999
+    },
+    {
+      "ref": "CVSC07",
+      "group": "sel",
+      "face": "mono:B",
+      "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+      "box": [
+        125.66,
+        64.75,
+        127.91,
+        68.75
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 7.369599999999999
+    },
+    {
+      "ref": "CVXC11",
+      "group": "shared",
+      "face": "processor:B",
+      "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+      "box": [
+        117.75,
+        49.75,
+        120,
+        53.75
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 7.369599999999999
+    },
+    {
+      "ref": "CV05C01",
+      "group": "mid",
+      "face": "processor:B",
+      "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+      "box": [
+        110.5,
+        60.25,
+        114.5,
+        62.5
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 7.369599999999999
+    },
+    {
+      "ref": "CVSC06",
+      "group": "sel",
+      "face": "mono:B",
+      "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+      "box": [
+        125.66,
+        68.75,
+        127.91,
+        72.75
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 7.369599999999999
+    },
+    {
+      "ref": "CV05C02",
+      "group": "mid",
+      "face": "processor:B",
+      "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+      "box": [
+        111,
+        56.25,
+        113.25,
+        60.25
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 7.369599999999999
+    },
+    {
+      "ref": "CVPRC3",
+      "group": "pot_refs",
+      "face": "mono:B",
+      "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+      "box": [
+        116.66,
+        71.75,
+        118.91,
+        75.75
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 7.369599999999999
+    },
+    {
+      "ref": "CVSC05",
+      "group": "sel",
+      "face": "mono:B",
+      "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+      "box": [
+        112.16,
+        70.5,
+        114.41,
+        74.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 7.369599999999999
+    },
+    {
+      "ref": "CV06C01",
+      "group": "high",
+      "face": "processor:B",
+      "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+      "box": [
+        111.25,
+        52.25,
+        113.5,
+        56.25
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 7.369599999999999
+    },
+    {
+      "ref": "CVXC10",
+      "group": "shared",
+      "face": "processor:B",
+      "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+      "box": [
+        117.75,
+        53.75,
+        120,
+        57.75
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 7.369599999999999
+    },
+    {
+      "ref": "CVSC02",
+      "group": "sel",
+      "face": "mono:B",
+      "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+      "box": [
+        114.41,
+        70.5,
+        116.66,
+        74.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 7.369599999999999
+    },
+    {
+      "ref": "CVW3C2",
+      "group": "wiper_vol_high",
+      "face": "mono:B",
+      "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+      "box": [
+        102.41,
+        94.5,
+        104.66,
+        98.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 7.369599999999999
+    },
+    {
+      "ref": "CV03C02",
+      "group": "vol",
+      "face": "processor:B",
+      "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+      "box": [
+        114.5,
+        60.25,
+        118.5,
+        62.5
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 7.369599999999999
+    },
+    {
+      "ref": "CVW2C2",
+      "group": "wiper_thrsh_mid",
+      "face": "mono:B",
+      "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+      "box": [
+        104.66,
+        94.5,
+        106.91,
+        98.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 7.369599999999999
+    },
+    {
+      "ref": "CVPRC4",
+      "group": "pot_refs",
+      "face": "mono:B",
+      "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+      "box": [
+        102.66,
+        92.25,
+        106.66,
+        94.5
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 7.369599999999999
+    },
+    {
+      "ref": "CVSC03",
+      "group": "sel",
+      "face": "mono:B",
+      "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+      "box": [
+        102.66,
+        90,
+        106.66,
+        92.25
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 7.369599999999999
+    },
+    {
+      "ref": "CVXC07",
+      "group": "shared",
+      "face": "processor:B",
+      "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+      "box": [
+        113.25,
+        56.25,
+        115.5,
+        60.25
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 7.369599999999999
+    },
+    {
+      "ref": "CVXC06",
+      "group": "shared",
+      "face": "processor:B",
+      "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+      "box": [
+        115.5,
+        56.25,
+        117.75,
+        60.25
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 7.369599999999999
+    },
+    {
+      "ref": "CVW1C1",
+      "group": "wiper_gain_low",
+      "face": "mono:B",
+      "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+      "box": [
+        106.91,
+        94.5,
+        109.16,
+        98.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 7.369599999999999
+    },
+    {
+      "ref": "CVW3C1",
+      "group": "wiper_vol_high",
+      "face": "mono:B",
+      "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+      "box": [
+        109.16,
+        94.5,
+        111.41,
+        98.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 7.369599999999999
+    },
+    {
+      "ref": "CV01C01",
+      "group": "gain",
+      "face": "processor:B",
+      "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+      "box": [
+        113.5,
+        52.25,
+        115.75,
+        56.25
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 7.369599999999999
+    },
+    {
+      "ref": "CVSC04",
+      "group": "sel",
+      "face": "mono:B",
+      "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+      "box": [
+        112.41,
+        74.5,
+        114.66,
+        78.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 7.369599999999999
+    },
+    {
+      "ref": "CVSR12",
+      "group": "sel",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+      "box": [
+        101.66,
+        86,
+        105.66,
+        88.25
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 7.03
+    },
+    {
+      "ref": "CVSR07",
+      "group": "sel",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+      "box": [
+        105.66,
+        86,
+        109.66,
+        88.25
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 7.03
+    },
+    {
+      "ref": "CVW2C1",
+      "group": "wiper_thrsh_mid",
+      "face": "mono:B",
+      "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+      "box": [
+        125.66,
+        79.5,
+        127.91,
+        83.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 7.369599999999999
+    },
+    {
+      "ref": "CVSR14",
+      "group": "sel",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+      "box": [
+        125.66,
+        83.5,
+        127.91,
+        87.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 7.03
+    },
+    {
+      "ref": "CVSR08",
+      "group": "sel",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+      "box": [
+        123.41,
+        79.75,
+        125.66,
+        83.75
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 7.03
+    },
+    {
+      "ref": "CVSR11",
+      "group": "sel",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+      "box": [
+        121.16,
+        79.75,
+        123.41,
+        83.75
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 7.03
+    },
+    {
+      "ref": "CVSR13",
+      "group": "sel",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+      "box": [
+        118.91,
+        79,
+        121.16,
+        83
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 7.03
+    },
+    {
+      "ref": "CVSR18",
+      "group": "sel",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",
+      "box": [
+        116.66,
+        79.5,
+        118.91,
+        83.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 7.03
+    },
+    {
+      "ref": "CVXR05",
+      "group": "shared",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        119.25,
+        33,
+        122.75,
+        34.75
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVPRR3",
+      "group": "pot_refs",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        107.41,
+        79.5,
+        110.91,
+        81.25
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV01R01",
+      "group": "gain",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        108.16,
+        50,
+        109.91,
+        53.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVXR21",
+      "group": "shared",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        116.25,
+        34.75,
+        119.75,
+        36.5
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV06R09",
+      "group": "high",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        115.75,
+        52.75,
+        117.5,
+        56.25
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV04R09",
+      "group": "low",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        116,
+        49.25,
+        117.75,
+        52.75
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV04R14",
+      "group": "low",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        116,
+        45.75,
+        117.75,
+        49.25
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVXR13",
+      "group": "shared",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        112.5,
+        46.5,
+        116,
+        48.25
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV05R13",
+      "group": "mid",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        112.5,
+        48.25,
+        116,
+        50
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV05R10",
+      "group": "mid",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        112.5,
+        50,
+        116,
+        51.75
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV01R04",
+      "group": "gain",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        110.75,
+        46.5,
+        112.5,
+        50
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVSR05",
+      "group": "sel",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        110.16,
+        115.25,
+        111.91,
+        118.75
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVXR04",
+      "group": "shared",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        124,
+        60,
+        127.5,
+        61.75
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV01R16",
+      "group": "gain",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        120.5,
+        60,
+        124,
+        61.75
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV01R14",
+      "group": "gain",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        121.5,
+        70,
+        123.25,
+        73.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV03R15",
+      "group": "vol",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        123.25,
+        70,
+        125,
+        73.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV04R10",
+      "group": "low",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        121.5,
+        73.5,
+        123.25,
+        77
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVXR29",
+      "group": "shared",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        125,
+        70,
+        126.75,
+        73.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV03R07",
+      "group": "vol",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        123.25,
+        73.5,
+        125,
+        77
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV02R02",
+      "group": "thrsh",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        117.41,
+        64.75,
+        119.16,
+        68.25
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV01R05",
+      "group": "gain",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        121.5,
+        77,
+        123.25,
+        80.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV06R15",
+      "group": "high",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        125,
+        73.5,
+        126.75,
+        77
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV03R11",
+      "group": "vol",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        123.25,
+        77,
+        126.75,
+        78.75
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVXR31",
+      "group": "shared",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        121.5,
+        80.5,
+        123.25,
+        84
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV01R06",
+      "group": "gain",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        121.5,
+        84,
+        123.25,
+        87.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV05R07",
+      "group": "mid",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        121.5,
+        87.5,
+        123.25,
+        91
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV06R13",
+      "group": "high",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        121.5,
+        91,
+        123.25,
+        94.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVXR11",
+      "group": "shared",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        121.5,
+        94.5,
+        123.25,
+        98
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV02R01",
+      "group": "thrsh",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        99.91,
+        88.25,
+        103.41,
+        90
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVSR10",
+      "group": "sel",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        103.41,
+        88.25,
+        106.91,
+        90
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV06R12",
+      "group": "high",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        121.5,
+        98,
+        123.25,
+        101.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV03R09",
+      "group": "vol",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        121.5,
+        101.5,
+        123.25,
+        105
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV03R05",
+      "group": "vol",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        101.25,
+        131,
+        104.75,
+        132.75
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVSR23",
+      "group": "sel",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        106.41,
+        124.75,
+        108.16,
+        128.25
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVSR19",
+      "group": "sel",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        110.16,
+        124.25,
+        111.91,
+        127.75
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV04R05",
+      "group": "low",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        125.75,
+        86.5,
+        127.5,
+        90
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV03R14",
+      "group": "vol",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        125.75,
+        90,
+        127.5,
+        93.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV06R08",
+      "group": "high",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        125.75,
+        93.5,
+        127.5,
+        97
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV01R12",
+      "group": "gain",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        124,
+        86.5,
+        125.75,
+        90
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV01R07",
+      "group": "gain",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        124,
+        90,
+        125.75,
+        93.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV02R11",
+      "group": "thrsh",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        124,
+        93.5,
+        125.75,
+        97
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVXR23",
+      "group": "shared",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        124,
+        97,
+        127.5,
+        98.75
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVSR17",
+      "group": "sel",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        106.91,
+        88.25,
+        110.41,
+        90
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV04R15",
+      "group": "low",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        124,
+        98.75,
+        127.5,
+        100.5
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV02R06",
+      "group": "thrsh",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        124,
+        100.5,
+        127.5,
+        102.25
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV04R02",
+      "group": "low",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        114.91,
+        79.5,
+        116.66,
+        83
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV06R03",
+      "group": "high",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        99.91,
+        118.25,
+        101.66,
+        121.75
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVXR19",
+      "group": "shared",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        121.5,
+        105,
+        123.25,
+        108.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV02R10",
+      "group": "thrsh",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        124,
+        102.25,
+        127.5,
+        104
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV02R08",
+      "group": "thrsh",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        109.75,
+        103.25,
+        111.5,
+        106.75
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVXR25",
+      "group": "shared",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        109.25,
+        106.75,
+        111,
+        110.25
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV02R15",
+      "group": "thrsh",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        101.5,
+        135.5,
+        103.25,
+        139
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV03R12",
+      "group": "vol",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        101.5,
+        139,
+        103.25,
+        142.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV06R05",
+      "group": "high",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        124,
+        103.5,
+        127.5,
+        105.25
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV04R06",
+      "group": "low",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        120.5,
+        103.5,
+        124,
+        105.25
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV06R04",
+      "group": "high",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        124,
+        104,
+        127.5,
+        105.75
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV04R07",
+      "group": "low",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        102.25,
+        135.5,
+        104,
+        139
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVSR21",
+      "group": "sel",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        109.66,
+        84.75,
+        111.41,
+        88.25
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVSR20",
+      "group": "sel",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        109.66,
+        81.25,
+        111.41,
+        84.75
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV05R06",
+      "group": "mid",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        102.25,
+        139,
+        104,
+        142.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV01R10",
+      "group": "gain",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        121.5,
+        108.5,
+        123.25,
+        112
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVXR24",
+      "group": "shared",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        124,
+        105.25,
+        127.5,
+        107
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVXR16",
+      "group": "shared",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        120.5,
+        105.25,
+        124,
+        107
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV05R08",
+      "group": "mid",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        101.25,
+        122.5,
+        104.75,
+        124.25
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV05R12",
+      "group": "mid",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        124,
+        105.75,
+        127.5,
+        107.5
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVXR07",
+      "group": "shared",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        124,
+        107,
+        127.5,
+        108.75
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVXR18",
+      "group": "shared",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        120.5,
+        107,
+        124,
+        108.75
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVSR15",
+      "group": "sel",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        113.16,
+        78.5,
+        114.91,
+        82
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV05R02",
+      "group": "mid",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        111.41,
+        79.5,
+        113.16,
+        83
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV06R16",
+      "group": "high",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        124,
+        107.5,
+        127.5,
+        109.25
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV01R09",
+      "group": "gain",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        100.5,
+        116,
+        104,
+        117.75
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV03R01",
+      "group": "vol",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        111.41,
+        83,
+        113.16,
+        86.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV01R08",
+      "group": "gain",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        107.5,
+        111.25,
+        111,
+        113
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV06R14",
+      "group": "high",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        111,
+        111.25,
+        114.5,
+        113
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV01R13",
+      "group": "gain",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        124,
+        108.75,
+        127.5,
+        110.5
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVXR03",
+      "group": "shared",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        120.5,
+        108.75,
+        124,
+        110.5
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVPRR5",
+      "group": "pot_refs",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        113.16,
+        82,
+        114.91,
+        85.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV03R04",
+      "group": "vol",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        115.25,
+        96.5,
+        117,
+        100
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVXR12",
+      "group": "shared",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        115.25,
+        100,
+        117,
+        103.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV03R06",
+      "group": "vol",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        115.25,
+        103.5,
+        117,
+        107
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVXR28",
+      "group": "shared",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        115.25,
+        107,
+        117,
+        110.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVXR22",
+      "group": "shared",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        111,
+        107.75,
+        112.75,
+        111.25
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVXR30",
+      "group": "shared",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        112.75,
+        107.75,
+        114.5,
+        111.25
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV03R16",
+      "group": "vol",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        111.75,
+        106,
+        115.25,
+        107.75
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV05R15",
+      "group": "mid",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        111.75,
+        104.25,
+        115.25,
+        106
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV02R03",
+      "group": "thrsh",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        114.91,
+        83.5,
+        118.41,
+        85.25
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV04R12",
+      "group": "low",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        124,
+        109.25,
+        127.5,
+        111
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV02R16",
+      "group": "thrsh",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        104,
+        133.25,
+        105.75,
+        136.75
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV05R04",
+      "group": "mid",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        105.75,
+        133.25,
+        107.5,
+        136.75
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV03R08",
+      "group": "vol",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        104,
+        136.75,
+        105.75,
+        140.25
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV02R05",
+      "group": "thrsh",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        105.75,
+        136.75,
+        107.5,
+        140.25
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVPRR6",
+      "group": "pot_refs",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        114.91,
+        85.25,
+        118.41,
+        87
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVXR02",
+      "group": "shared",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        124,
+        110.5,
+        127.5,
+        112.25
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV04R03",
+      "group": "low",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        113.16,
+        85.5,
+        114.91,
+        89
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV04R01",
+      "group": "low",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        111.41,
+        86.5,
+        113.16,
+        90
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV04R11",
+      "group": "low",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        124,
+        112.25,
+        127.5,
+        114
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVXR20",
+      "group": "shared",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        122.25,
+        110.5,
+        124,
+        114
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV05R01",
+      "group": "mid",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        114.91,
+        87,
+        118.41,
+        88.75
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVSR06",
+      "group": "sel",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        114.91,
+        88.75,
+        118.41,
+        90.5
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV06R06",
+      "group": "high",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        100.5,
+        129.25,
+        104,
+        131
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVSR09",
+      "group": "sel",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        118.41,
+        86,
+        120.16,
+        89.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVXR15",
+      "group": "shared",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        124,
+        111,
+        127.5,
+        112.75
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV01R11",
+      "group": "gain",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        104,
+        140.25,
+        107.5,
+        142
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVXR26",
+      "group": "shared",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        122.75,
+        116.75,
+        124.5,
+        120.25
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVXR01",
+      "group": "shared",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        107.5,
+        133.5,
+        111,
+        135.25
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVSR22",
+      "group": "sel",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        120.16,
+        86,
+        121.91,
+        89.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV06R11",
+      "group": "high",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        107.75,
+        130,
+        109.5,
+        133.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV04R04",
+      "group": "low",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        109.5,
+        130,
+        111.25,
+        133.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV01R15",
+      "group": "gain",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        107.75,
+        128.25,
+        111.25,
+        130
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV04R13",
+      "group": "low",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        111,
+        133.5,
+        114.5,
+        135.25
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVPRR1",
+      "group": "pot_refs",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        121.91,
+        86,
+        123.66,
+        89.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV06R07",
+      "group": "high",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        111.25,
+        130,
+        113,
+        133.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVXR17",
+      "group": "shared",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        113,
+        130,
+        114.75,
+        133.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV05R03",
+      "group": "mid",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        123.66,
+        86,
+        125.41,
+        89.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV06R02",
+      "group": "high",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        113.16,
+        89,
+        114.91,
+        92.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVXR10",
+      "group": "shared",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        111.25,
+        128.25,
+        114.75,
+        130
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV05R16",
+      "group": "mid",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        125.75,
+        121.75,
+        127.5,
+        125.25
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV05R05",
+      "group": "mid",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        107.5,
+        140.25,
+        111,
+        142
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV02R12",
+      "group": "thrsh",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        125.75,
+        125.25,
+        127.5,
+        128.75
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVXR14",
+      "group": "shared",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        124,
+        128.25,
+        127.5,
+        130
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV05R11",
+      "group": "mid",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        124,
+        126.5,
+        127.5,
+        128.25
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV02R07",
+      "group": "thrsh",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        124,
+        124.75,
+        127.5,
+        126.5
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV05R14",
+      "group": "mid",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        122.25,
+        124.5,
+        124,
+        128
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVXR27",
+      "group": "shared",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        122.25,
+        128,
+        124,
+        131.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV01R03",
+      "group": "gain",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        99.91,
+        129,
+        101.66,
+        132.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVXR32",
+      "group": "shared",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        120.5,
+        125,
+        122.25,
+        128.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV05R09",
+      "group": "mid",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        122.25,
+        131.5,
+        124,
+        135
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV03R02",
+      "group": "vol",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        111.41,
+        94.25,
+        113.16,
+        97.75
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVSR16",
+      "group": "sel",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        118.91,
+        89.5,
+        120.66,
+        93
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVXR08",
+      "group": "shared",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        114.5,
+        133.5,
+        118,
+        135.25
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV03R13",
+      "group": "vol",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        114.75,
+        130,
+        116.5,
+        133.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVPRR2",
+      "group": "pot_refs",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        120.66,
+        89.5,
+        122.41,
+        93
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV04R16",
+      "group": "low",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        116.5,
+        130,
+        118.25,
+        133.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV03R03",
+      "group": "vol",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        122.41,
+        89.5,
+        124.16,
+        93
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV02R14",
+      "group": "thrsh",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        114.75,
+        128.25,
+        118.25,
+        130
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV02R09",
+      "group": "thrsh",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        107.25,
+        129.25,
+        109,
+        132.75
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV01R02",
+      "group": "gain",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        118.91,
+        93,
+        122.41,
+        94.75
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVPRR4",
+      "group": "pot_refs",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        106.16,
+        118.25,
+        107.91,
+        121.75
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV02R04",
+      "group": "thrsh",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        121.75,
+        129.25,
+        123.5,
+        132.75
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV02R13",
+      "group": "thrsh",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        120.5,
+        131,
+        122.25,
+        134.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV03R10",
+      "group": "vol",
+      "face": "processor:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        121.75,
+        124.5,
+        123.5,
+        128
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV04R08",
+      "group": "low",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        111,
+        140.25,
+        114.5,
+        142
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVXR06",
+      "group": "shared",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        122.25,
+        135,
+        124,
+        138.5
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV06R10",
+      "group": "high",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        120.5,
+        134.5,
+        122.25,
+        138
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CV06R01",
+      "group": "high",
+      "face": "mono:B",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        110.41,
+        112.25,
+        113.91,
+        114
+      ],
+      "rotation": 0,
+      "isNative": false,
+      "area": 4.818
+    },
+    {
+      "ref": "CVXR09",
+      "group": "shared",
+      "face": "processor:F",
+      "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+      "box": [
+        118.75,
+        131.75,
+        120.5,
+        135.25
+      ],
+      "rotation": 90,
+      "isNative": false,
+      "area": 4.818
+    }
+  ],
+  "unplaced": [],
+  "partCounts": {
+    "mono:B": {
+      "candidate": 81,
+      "existingMoved": 21,
+      "candidateByGroup": {
+        "sel": 42,
+        "pot_refs": 12,
+        "wiper_vol_high": 3,
+        "wiper_gain_low": 3,
+        "wiper_thrsh_mid": 3,
+        "gain": 3,
+        "thrsh": 3,
+        "low": 3,
+        "high": 3,
+        "mid": 3,
+        "vol": 3
+      },
+      "existingRepacked": [
+        "mono:U3",
+        "mono:Q1",
+        "mono:C21",
+        "mono:D21",
+        "mono:C22",
+        "mono:C20",
+        "mono:D20",
+        "mono:D22",
+        "mono:R22",
+        "mono:R41",
+        "mono:R29",
+        "mono:R27",
+        "mono:R28",
+        "mono:R21",
+        "mono:R30",
+        "mono:R20",
+        "mono:R23",
+        "mono:R26",
+        "mono:R33",
+        "mono:R24",
+        "mono:R25"
+      ]
+    },
+    "processor:F": {
+      "candidate": 73,
+      "existingMoved": 34,
+      "candidateByGroup": {
+        "vol": 7,
+        "mid": 9,
+        "thrsh": 8,
+        "high": 7,
+        "low": 9,
+        "gain": 7,
+        "shared": 26
+      },
+      "existingRepacked": [
+        "processor:U20",
+        "processor:Q701",
+        "processor:C204",
+        "processor:C202",
+        "processor:D201",
+        "processor:C62",
+        "processor:C203",
+        "processor:C60",
+        "processor:C2",
+        "processor:C1",
+        "processor:C201",
+        "processor:C61",
+        "processor:D202",
+        "processor:R206",
+        "processor:R60",
+        "processor:R4",
+        "processor:R204",
+        "processor:R202",
+        "processor:R5",
+        "processor:R64",
+        "processor:R65",
+        "processor:R61",
+        "processor:R63",
+        "processor:R203",
+        "processor:R702",
+        "processor:R3",
+        "processor:R6",
+        "processor:R205",
+        "processor:R1",
+        "processor:R207",
+        "processor:R201",
+        "processor:R701",
+        "processor:R2",
+        "processor:R62"
+      ]
+    },
+    "processor:B": {
+      "candidate": 93,
+      "existingMoved": 0,
+      "candidateByGroup": {
+        "high": 11,
+        "shared": 32,
+        "gain": 11,
+        "vol": 11,
+        "mid": 9,
+        "low": 9,
+        "thrsh": 10
+      },
+      "existingRepacked": []
+    }
+  }
+}

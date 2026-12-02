@@ -59,9 +59,10 @@ Each issue has one coherent outcome, scoped acceptance criteria, source entry po
 
 Dev v1 combines the Seed3 processor and the Mono/Stereo I/O circuits on a single bench PCB. Use the
 Seed's USB-C port for the stock four-slot baseline before adding encoder firmware in [#95](https://github.com/tahoma/t3k-diy-euro/issues/95).
-The product Processing, T3K Mono and ST3K Stereo designs continue in parallel. Compare targeted
-hand-solderable SMT passive alternatives in crowded product sections under [#35](https://github.com/tahoma/t3k-diy-euro/issues/35) using
-placement, routing and assembly evidence. Product BOM changes require owner review.
+Develop one v1 each for shared Processing, T3K Mono and ST3K Stereo in parallel.
+Under [#35](https://github.com/tahoma/t3k-diy-euro/issues/35), review the two-face Processing and one-face I/O
+SMT layouts for fit, routing and hand assembly. Product BOM changes require owner review.
+[Product layout decision](decisions/0011-single-product-v1-layouts.md)
 
 The J1/J2 coupon gives the product stack its own early connector check. Dev v2 is the later
 processor-mated bench fixture. Use its existing mated I/O draft as the starting point.

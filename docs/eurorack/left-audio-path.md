@@ -1,7 +1,8 @@
 # Shared rack audio path
 
-The left AD823ANZ stage is on the [shared processor](../../hardware/eurorack/processor/t3k-euro-processor.kicad_pro).
-Stereo and the mated Dev reference each carry the right AD823ANZ stage on their I/O PCB.
+The left AD823 stage is on the [shared processor](../../hardware/eurorack/processor/t3k-euro-processor.kicad_pro).
+Stereo and the mated Dev fixture each carry the right AD823 stage on their I/O PCB.
+Use the [product package review](product-io-draft.md#package-review) for the captured order codes.
 All mated I/O boards carry the jacks and physical normaling. J2 carries left
 rack-level audio and right codec-level audio. Single-board Dev v1 runs the same two stages
 locally with independent bench isolation. The previous Dev-only OPA1652

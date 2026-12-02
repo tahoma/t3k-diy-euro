@@ -29,18 +29,26 @@ The bench designs add raw audio shunts, Berg posts and independent bypass comman
 
 ## Package review
 
-Processor, Mono and Stereo v1 use the through-hole **AD823ANZ** audio and
-**LM2903P** bypass circuit packages. The left amplifier sits on the Processor.
-Dev v2 and Stereo add the right amplifier on their I/O board. Each gate
-channel uses one comparator on its I/O board. Dev v2 and the separate
-SMT v2 trials use the corresponding **AD823ARZ-R7** and **LM2903DR**
-SOIC-8 variants, with the same pin numbers and device grades. The left
+The current v1 product schematics carry **AD823ARZ-R7** audio and
+**LM2903DR** gate comparator candidates in 1.27 mm-pitch SOIC-8. They
+carry forward the matching circuit and pin numbers from the reviewed
+through-hole and Dev v2 package trials. The left amplifier sits on the
+Processor. Dev v2 and Stereo add the right amplifier on their I/O board.
+Each gate channel uses one comparator on its I/O board. The left
 2N7000 receiver stays on the Processor. Dev v2 and Stereo carry the
 right receiver on their I/O boards.
-[Complete board comparison](full-cv-placement.md)
+[Product layout decision](decisions/0011-single-product-v1-layouts.md)
 
 Keep the rack converter, fitted connectors, controls and jacks through-hole.
 The captured ID, power and logic passives still use axial or radial footprints.
+Processing and Mono have the reviewed SOIC candidates in the PCB drafts.
+Stereo has the candidates in the schematic and needs native placement.
+The package replay keeps every schematic pin-to-net assignment across
+84 Processing nets, 49 Mono nets and 69 Stereo nets. KiCad 10.0.8 reported
+zero configured ERC and no added physical DRC or parity findings. The
+Processor and Mono layouts still have 123 and 69 unrouted connections.
+Stereo retains its outline and 76 missing-footprint findings.
+
 Place the VIN bypass close to the Seed3 supply and return and qualify its rail
 response under #14. The optional Panel ID capacitor is DNP. Compare compact
 passives and check routing and hand-solder access under #35. Review the CV

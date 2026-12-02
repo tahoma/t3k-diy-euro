@@ -80,13 +80,15 @@ records the #16 trial for common CV conditioning and the area recovered by movin
 right-channel circuitry to the mated Stereo I/O board.
 Develop Dev v2, Processor, Mono and Stereo in parallel with Dev v1. Follow the
 [fabrication waves](fabrication-waves.md) for physical builds and feedback between them.
-Use the through-hole Processor, Mono and Stereo v1 drafts as the 6 HP
-comparison baseline. Dev v2 and the separate product v2 trials use the
-same 1.27 mm-pitch SOICs for audio and gate qualification. Compare 0603-or-larger
-SMT passives where area or routing is tight and keep mechanically loaded
-connectors and controls through-hole. Review fit, routing, costs and kit
-assembly before selecting further packages.
-[Full CV placement and board roles](full-cv-placement.md)
+Develop one Processing v1, one Mono v1 I/O board and one Stereo v1 I/O
+board under [ADR 0011](decisions/0011-single-product-v1-layouts.md).
+The shared Processing layout trial uses SMT on both faces. Each product
+I/O trial uses one SMT face. Use 0603 or larger passives and keep
+mechanically loaded connectors and controls through-hole. Dev v2 and the
+product drafts carry corresponding 1.27 mm-pitch SOIC audio and bypass
+packages for evaluation. Review the actual fit, routing, costs and kit
+assembly before package freeze.
+[Two-board placement and service clearances](two-board-cv-feasibility.md)
 
 ## Single-board Dev v1
 
@@ -99,9 +101,9 @@ Keep a through-hole stuffing option for all Dev v1 circuitry, including
 optional sections. Its ICs use through-hole packages.
 On both Dev v1 and Dev v2, give the assembler a choice of through-hole
 or hand-solderable SMT at accessible resistor and capacitor sites,
-including fixed values. On Processor, Mono and Stereo v1, default to
-the same choice for resistors and give each capacitor a single footprint.
-Prefer same-face SMT alternates and fit one package per reference.
+including fixed values. Keep product resistor alternates where the layout
+can support them. Use single-land SMT at constrained sites and one footprint
+per product capacitor. Fit one package per reference.
 Preserve the product circuit functions, voltage domains and
 Seed3 pin map with local nets between sheets. A passive, selectable divider
 provides all 16 ID codes.
@@ -123,12 +125,11 @@ in the ADC scan; the encoder frees no ADC. Profile identity is latched before au
 
 The core/reference-side resistor and front-end coding resistor produce ratiometric voltage bands.
 The [permanent 16-code map](frontend-identification.md) defines fixed guarded windows: `0x0` is
-Dev v1 for the initial development board, `0x1` is Mono v1, `0x2` is Stereo v1, `0x3` is Mono v2
-and `0x4` is Stereo v2. Dev v2 uses a fixed `0x5` identity. Codes `0x6`–`0xF` remain unassigned.
-The two Dev identities have unspecified operational capabilities. Both module revisions require
-qualified PRESET presence sensing. Detector validation
-and firmware support for the v2 profiles remain open. #56 owns future qualification of the other
-eight reserved source-presence inputs.
+Dev v1, `0x1` is Mono v1, `0x2` is Stereo v1 and `0x5` is fixed Dev v2.
+The retired product study bands `0x3` and `0x4` and unassigned bands `0x6`–`0xF` are unsupported.
+The two Dev identities have unspecified operational capabilities. Mono and Stereo require
+qualified PRESET presence sensing. #56 owns future qualification of the other eight
+reserved source-presence inputs.
 Reject rail-zone, ambiguous or unsupported readings. #14/#20/#34 choose rail, parts and connector/return
 details; #24 qualifies acquisition and implements startup identification, thresholds and invalid-ID behavior.
 The code can identify channel count and revision/capabilities, but future sensing is usable only

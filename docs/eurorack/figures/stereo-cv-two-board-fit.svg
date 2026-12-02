@@ -1,0 +1,999 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="758" viewBox="0 0 1140 758" role="img" aria-labelledby="name desc">
+<title id="name">Stereo CV fit with the shared Processor</title>
+<desc id="desc">Three projections show 81 candidate CV sites on the rear of Stereo I/O and 73 on the front and 93 on the rear of the shared Processor.</desc>
+<defs>
+  <pattern id="reserve" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M-1 1l2-2m-1 6l5-5m-1 6l2-2" stroke="#80927d" stroke-width=".65" opacity=".57"/></pattern>
+  <pattern id="hazard" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M-1 1l2-2m-1 5l4-4m-1 5l2-2" stroke="#ae4141" stroke-width=".8"/></pattern>
+</defs>
+<style>text{font-family:Arial,sans-serif;fill:#243e35}.title{font-size:26px;font-weight:700}.face{font-size:17px;font-weight:700}.caption{font-size:13px;fill:#4e6258}.legend{font-size:13.5px}.call{font-size:14px;font-weight:700}.note{font-size:11px}</style>
+<rect width="1140" height="758" fill="#fafcf9"/>
+<text x="38" y="42" class="title">Stereo CV fit with the shared Processor</text>
+<text x="38" y="67" class="caption">Top-up board projections at a common scale · 0.25 mm grid · 0.20 mm extra per courtyard</text>
+<text x="38" y="97" class="face">Stereo I/O · B.Cu</text>
+<text x="38" y="116" class="caption">81 CV sites · 63 existing sites shown</text>
+<rect x="38" y="132.5" width="191.95" height="572.75" fill="#ebf3ec" stroke="#8a9f89" stroke-width="1.2" rx="2"/>
+<rect x="56.72" y="161.23" width="7" height="7" fill="#6e836f" opacity=".40"/>
+<rect x="69.42" y="161.23" width="7" height="7" fill="#6e836f" opacity=".40"/>
+<rect x="82.12" y="161.23" width="7" height="7" fill="#6e836f" opacity=".40"/>
+<rect x="94.82" y="161.23" width="7" height="7" fill="#6e836f" opacity=".40"/>
+<rect x="107.52" y="148.53" width="7" height="7" fill="#6e836f" opacity=".40"/>
+<rect x="94.82" y="148.53" width="7" height="7" fill="#6e836f" opacity=".40"/>
+<rect x="82.12" y="148.53" width="7" height="7" fill="#6e836f" opacity=".40"/>
+<rect x="69.42" y="148.53" width="7" height="7" fill="#6e836f" opacity=".40"/>
+<rect x="56.72" y="148.53" width="7" height="7" fill="#6e836f" opacity=".40"/>
+<rect x="73.77" y="462.63" width="7.5" height="7.5" fill="#6e836f" opacity=".40"/>
+<rect x="86.47" y="462.63" width="7.5" height="7.5" fill="#6e836f" opacity=".40"/>
+<rect x="173.77" y="462.63" width="7.5" height="7.5" fill="#6e836f" opacity=".40"/>
+<rect x="186.47" y="462.63" width="7.5" height="7.5" fill="#6e836f" opacity=".40"/>
+<rect x="65.15" y="172" width="99.15" height="27.65" fill="#6e836f" opacity=".67"/>
+<rect x="104.03" y="581.3" width="67.4" height="27.65" fill="#6e836f" opacity=".67"/>
+<rect x="52.87" y="694.23" width="12" height="11.03" fill="#6e836f" opacity=".40"/>
+<rect x="52.87" y="652.72" width="12" height="12" fill="#6e836f" opacity=".40"/>
+<rect x="53.37" y="637.73" width="11" height="11" fill="#6e836f" opacity=".40"/>
+<rect x="48.37" y="665.13" width="21" height="21" fill="#6e836f" opacity=".40"/>
+<rect x="152.87" y="694.23" width="12" height="11.03" fill="#6e836f" opacity=".40"/>
+<rect x="152.87" y="652.72" width="12" height="12" fill="#6e836f" opacity=".40"/>
+<rect x="153.37" y="637.73" width="11" height="11" fill="#6e836f" opacity=".40"/>
+<rect x="148.37" y="665.13" width="21" height="21" fill="#6e836f" opacity=".40"/>
+<rect x="102.87" y="481.28" width="12" height="12" fill="#6e836f" opacity=".40"/>
+<rect x="102.87" y="522.78" width="12" height="12" fill="#6e836f" opacity=".40"/>
+<rect x="103.37" y="538.78" width="11" height="11" fill="#6e836f" opacity=".40"/>
+<rect x="98.37" y="501.37" width="21" height="21" fill="#6e836f" opacity=".40"/>
+<rect x="102.87" y="694.23" width="12" height="11.03" fill="#6e836f" opacity=".40"/>
+<rect x="102.87" y="652.72" width="12" height="12" fill="#6e836f" opacity=".40"/>
+<rect x="103.37" y="637.73" width="11" height="11" fill="#6e836f" opacity=".40"/>
+<rect x="98.37" y="665.13" width="21" height="21" fill="#6e836f" opacity=".40"/>
+<rect x="202.87" y="694.23" width="12" height="11.03" fill="#6e836f" opacity=".40"/>
+<rect x="202.87" y="652.72" width="12" height="12" fill="#6e836f" opacity=".40"/>
+<rect x="203.37" y="637.73" width="11" height="11" fill="#6e836f" opacity=".40"/>
+<rect x="198.37" y="665.13" width="21" height="21" fill="#6e836f" opacity=".40"/>
+<rect x="202.87" y="481.28" width="12" height="12" fill="#6e836f" opacity=".40"/>
+<rect x="202.87" y="522.78" width="12" height="12" fill="#6e836f" opacity=".40"/>
+<rect x="203.37" y="538.78" width="11" height="11" fill="#6e836f" opacity=".40"/>
+<rect x="198.37" y="501.37" width="21" height="21" fill="#6e836f" opacity=".40"/>
+<rect x="62.12" y="537.53" width="12" height="12" fill="#6e836f" opacity=".40"/>
+<rect x="62.12" y="579.03" width="12" height="12" fill="#6e836f" opacity=".40"/>
+<rect x="62.62" y="595.03" width="11" height="11" fill="#6e836f" opacity=".40"/>
+<rect x="57.62" y="557.62" width="21" height="21" fill="#6e836f" opacity=".40"/>
+<rect x="127.97" y="537.53" width="12" height="12" fill="#6e836f" opacity=".40"/>
+<rect x="127.97" y="579.03" width="12" height="12" fill="#6e836f" opacity=".40"/>
+<rect x="128.47" y="595.03" width="11" height="11" fill="#6e836f" opacity=".40"/>
+<rect x="123.47" y="557.62" width="21" height="21" fill="#6e836f" opacity=".40"/>
+<rect x="193.82" y="537.53" width="12" height="12" fill="#6e836f" opacity=".40"/>
+<rect x="193.82" y="579.03" width="12" height="12" fill="#6e836f" opacity=".40"/>
+<rect x="194.32" y="595.03" width="11" height="11" fill="#6e836f" opacity=".40"/>
+<rect x="189.32" y="557.62" width="21" height="21" fill="#6e836f" opacity=".40"/>
+<rect x="62.12" y="640.48" width="12" height="12" fill="#6e836f" opacity=".40"/>
+<rect x="62.12" y="598.97" width="12" height="12" fill="#6e836f" opacity=".40"/>
+<rect x="62.62" y="583.97" width="11" height="11" fill="#6e836f" opacity=".40"/>
+<rect x="57.62" y="611.37" width="21" height="21" fill="#6e836f" opacity=".40"/>
+<rect x="127.97" y="640.48" width="12" height="12" fill="#6e836f" opacity=".40"/>
+<rect x="127.97" y="598.97" width="12" height="12" fill="#6e836f" opacity=".40"/>
+<rect x="128.47" y="583.97" width="11" height="11" fill="#6e836f" opacity=".40"/>
+<rect x="123.47" y="611.37" width="21" height="21" fill="#6e836f" opacity=".40"/>
+<rect x="193.82" y="640.48" width="12" height="12" fill="#6e836f" opacity=".40"/>
+<rect x="193.82" y="598.97" width="12" height="12" fill="#6e836f" opacity=".40"/>
+<rect x="194.32" y="583.97" width="11" height="11" fill="#6e836f" opacity=".40"/>
+<rect x="189.32" y="611.37" width="21" height="21" fill="#6e836f" opacity=".40"/>
+<rect x="91.62" y="201.53" width="12" height="12" fill="#6e836f" opacity=".40"/>
+<rect x="91.62" y="243.03" width="12" height="12" fill="#6e836f" opacity=".40"/>
+<rect x="92.12" y="259.02" width="11" height="11" fill="#6e836f" opacity=".40"/>
+<rect x="87.12" y="221.62" width="21" height="21" fill="#6e836f" opacity=".40"/>
+<rect x="73.62" y="344.13" width="12" height="12" fill="#6e836f" opacity=".40"/>
+<rect x="64.12" y="308.62" width="8" height="8" fill="#6e836f" opacity=".40"/>
+<rect x="51.62" y="308.62" width="8" height="8" fill="#6e836f" opacity=".40"/>
+<rect x="39.12" y="308.62" width="8" height="8" fill="#6e836f" opacity=".40"/>
+<rect x="139.47" y="344.13" width="12" height="12" fill="#6e836f" opacity=".40"/>
+<rect x="91.47" y="344.13" width="12" height="12" fill="#6e836f" opacity=".40"/>
+<rect x="129.97" y="308.62" width="8" height="8" fill="#6e836f" opacity=".40"/>
+<rect x="117.47" y="308.62" width="8" height="8" fill="#6e836f" opacity=".40"/>
+<rect x="104.97" y="308.62" width="8" height="8" fill="#6e836f" opacity=".40"/>
+<rect x="205.32" y="344.13" width="12" height="12" fill="#6e836f" opacity=".40"/>
+<rect x="157.32" y="344.13" width="12" height="12" fill="#6e836f" opacity=".40"/>
+<rect x="195.82" y="308.62" width="8" height="8" fill="#6e836f" opacity=".40"/>
+<rect x="183.32" y="308.62" width="8" height="8" fill="#6e836f" opacity=".40"/>
+<rect x="170.82" y="308.62" width="8" height="8" fill="#6e836f" opacity=".40"/>
+<rect x="73.62" y="442.12" width="12" height="12" fill="#6e836f" opacity=".40"/>
+<rect x="64.12" y="406.62" width="8" height="8" fill="#6e836f" opacity=".40"/>
+<rect x="51.62" y="406.62" width="8" height="8" fill="#6e836f" opacity=".40"/>
+<rect x="39.12" y="406.62" width="8" height="8" fill="#6e836f" opacity=".40"/>
+<rect x="139.47" y="442.12" width="12" height="12" fill="#6e836f" opacity=".40"/>
+<rect x="91.47" y="442.12" width="12" height="12" fill="#6e836f" opacity=".40"/>
+<rect x="129.97" y="406.62" width="8" height="8" fill="#6e836f" opacity=".40"/>
+<rect x="117.47" y="406.62" width="8" height="8" fill="#6e836f" opacity=".40"/>
+<rect x="104.97" y="406.62" width="8" height="8" fill="#6e836f" opacity=".40"/>
+<rect x="205.32" y="442.12" width="12" height="12" fill="#6e836f" opacity=".40"/>
+<rect x="157.32" y="442.12" width="12" height="12" fill="#6e836f" opacity=".40"/>
+<rect x="195.82" y="406.62" width="8" height="8" fill="#6e836f" opacity=".40"/>
+<rect x="183.32" y="406.62" width="8" height="8" fill="#6e836f" opacity=".40"/>
+<rect x="170.82" y="406.62" width="8" height="8" fill="#6e836f" opacity=".40"/>
+<rect x="52.75" y="529.25" width="12.25" height="12.25" fill="#6e836f" opacity=".40"/>
+<rect x="52.75" y="505.75" width="12.25" height="12.25" fill="#6e836f" opacity=".40"/>
+<rect x="52.75" y="482.25" width="12.25" height="12.25" fill="#6e836f" opacity=".40"/>
+<rect x="152.75" y="529.25" width="12.25" height="12.25" fill="#6e836f" opacity=".40"/>
+<rect x="152.75" y="505.75" width="12.25" height="12.25" fill="#6e836f" opacity=".40"/>
+<rect x="152.75" y="482.25" width="12.25" height="12.25" fill="#6e836f" opacity=".40"/>
+<rect x="200.57" y="240.13" width="9" height="9" fill="#6e836f" opacity=".40"/>
+<rect x="200.57" y="227.63" width="9" height="9" fill="#6e836f" opacity=".40"/>
+<rect x="200.57" y="215.13" width="9" height="9" fill="#6e836f" opacity=".40"/>
+<rect x="128.07" y="240.13" width="9" height="9" fill="#6e836f" opacity=".40"/>
+<rect x="128.07" y="215.13" width="9" height="9" fill="#6e836f" opacity=".40"/>
+<rect x="158.32" y="246.38" width="18.5" height="18.5" fill="#6e836f" opacity=".40"/>
+<rect x="158.32" y="199.38" width="18.5" height="18.5" fill="#6e836f" opacity=".40"/>
+<rect x="38" y="134.37" width="97.12" height="48" fill="url(#reserve)" stroke="#738771" stroke-width=".40"/>
+<rect x="190.62" y="132.5" width="39.33" height="61.37" fill="url(#reserve)" stroke="#738771" stroke-width=".40"/>
+<rect x="164.47" y="162.63" width="64.5" height="125" fill="url(#reserve)" stroke="#738771" stroke-width=".40"/>
+<rect x="65.15" y="199.65" width="99.15" height="5" fill="url(#reserve)" stroke="#738771" stroke-width=".40"/>
+<rect x="104.03" y="576.3" width="67.4" height="5" fill="url(#reserve)" stroke="#738771" stroke-width=".40"/>
+<g><title>CVSU01 Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</title><rect x="58" y="212.5" width="28.75" height="38.75" fill="#c5832c" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVSD01 Diode_SMD:D_MiniMELF_Handsoldering</title><rect x="109.25" y="208.75" width="12.5" height="47.5" fill="#c5832c" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVSD02 Diode_SMD:D_MiniMELF_Handsoldering</title><rect x="45.5" y="208.75" width="12.5" height="47.5" fill="#c5832c" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVSC01 Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder</title><rect x="70.5" y="251.25" width="20" height="11.25" fill="#c5832c" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVSR01 Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder</title><rect x="121.75" y="226.25" width="20" height="11.25" fill="#c5832c" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVSR02 Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder</title><rect x="88" y="271.25" width="20" height="11.25" fill="#c5832c" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVSR03 Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder</title><rect x="104.25" y="256.25" width="20" height="11.25" fill="#c5832c" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVSR04 Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder</title><rect x="68" y="262.5" width="20" height="11.25" fill="#c5832c" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVSK01 Panasonic:AQY212EHAX-datasheet-envelope</title><rect x="38" y="261.25" width="30" height="46.25" fill="#a55551" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>U21 Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</title><rect x="135.5" y="132.5" width="28.75" height="38.75" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>U3 Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</title><rect x="38" y="317.5" width="28.75" height="38.75" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>U5 Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</title><rect x="38" y="356.25" width="28.75" height="38.75" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVW1U1 Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</title><rect x="38" y="415" width="28.75" height="38.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVW2U1 Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</title><rect x="66.75" y="356.25" width="28.75" height="38.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVW3U1 Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</title><rect x="95.5" y="356.25" width="28.75" height="38.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVPRU1 Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</title><rect x="104.25" y="317.5" width="28.75" height="38.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVSU02 Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</title><rect x="75.5" y="305" width="28.75" height="38.75" fill="#6485a4" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVSU03 Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</title><rect x="124.25" y="356.25" width="28.75" height="38.75" fill="#6485a4" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVSD03 Diode_SMD:D_MiniMELF_Handsoldering</title><rect x="38" y="453.75" width="12.5" height="47.5" fill="#6485a4" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVSD04 Diode_SMD:D_MiniMELF_Handsoldering</title><rect x="38" y="501.25" width="12.5" height="47.5" fill="#6485a4" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>C20 Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm</title><rect x="68" y="273.75" width="16.25" height="28.75" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>C211 Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm</title><rect x="84.25" y="282.5" width="28.75" height="16.25" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>Q1 Package_TO_SOT_SMD:SOT-23</title><rect x="38" y="548.75" width="18.75" height="21.25" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>Q3 Package_TO_SOT_SMD:SOT-23</title><rect x="38" y="570" width="18.75" height="21.25" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>Q702 Package_TO_SOT_SMD:SOT-23</title><rect x="38" y="611.25" width="18.75" height="21.25" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVPRU2 Package_TO_SOT_SMD:SOT-23</title><rect x="38" y="592.5" width="21.25" height="18.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVSQ01 Package_TO_SOT_SMD:SOT-23</title><rect x="50.5" y="453.75" width="18.75" height="21.25" fill="#6485a4" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVSQ02 Package_TO_SOT_SMD:SOT-23</title><rect x="66.75" y="420" width="18.75" height="21.25" fill="#6485a4" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVSQ03 Package_TO_SOT_SMD:SOT-23</title><rect x="85.5" y="420" width="18.75" height="21.25" fill="#6485a4" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVPRC1 Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</title><rect x="51.75" y="182.5" width="12.5" height="26.25" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVPRC2 Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</title><rect x="164.25" y="150" width="26.25" height="12.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>R27 Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</title><rect x="38" y="632.5" width="12.5" height="26.25" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>R57 Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder</title><rect x="73" y="407.5" width="26.25" height="12.5" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>D20 Diode_SMD:D_SOD-123</title><rect x="73" y="395" width="25" height="12.5" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>D21 Diode_SMD:D_SOD-123</title><rect x="65.5" y="692.5" width="25" height="12.5" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>D211 Diode_SMD:D_SOD-123</title><rect x="98" y="563.75" width="25" height="12.5" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>D212 Diode_SMD:D_SOD-123</title><rect x="145.5" y="563.75" width="25" height="12.5" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>D22 Diode_SMD:D_SOD-123</title><rect x="70.5" y="667.5" width="12.5" height="25" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>D50 Diode_SMD:D_SOD-123</title><rect x="83" y="667.5" width="12.5" height="25" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>D51 Diode_SMD:D_SOD-123</title><rect x="74.25" y="578.75" width="12.5" height="25" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>D52 Diode_SMD:D_SOD-123</title><rect x="115.5" y="692.5" width="25" height="12.5" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>C21 Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder</title><rect x="38" y="395" width="20" height="11.25" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>C213 Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder</title><rect x="98" y="395" width="20" height="11.25" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>C214 Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder</title><rect x="118" y="395" width="20" height="11.25" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>C22 Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder</title><rect x="138" y="205" width="20" height="11.25" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>C51 Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder</title><rect x="138" y="395" width="11.25" height="20" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>C52 Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder</title><rect x="79.25" y="558.75" width="11.25" height="20" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVW1C1 Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder</title><rect x="103" y="610" width="20" height="11.25" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVW1C2 Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder</title><rect x="103" y="621.25" width="20" height="11.25" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVW2C1 Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder</title><rect x="115.5" y="632.5" width="11.25" height="20" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVW2C2 Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder</title><rect x="115.5" y="652.5" width="20" height="11.25" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVW3C1 Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder</title><rect x="115.5" y="530" width="11.25" height="20" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVW3C2 Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder</title><rect x="120.5" y="663.75" width="11.25" height="20" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVPRC3 Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder</title><rect x="108" y="267.5" width="20" height="11.25" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVPRC4 Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder</title><rect x="113" y="278.75" width="11.25" height="20" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVSC02 Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder</title><rect x="103" y="552.5" width="20" height="11.25" fill="#6485a4" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVSC03 Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder</title><rect x="91.75" y="576.25" width="11.25" height="20" fill="#6485a4" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVSC04 Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder</title><rect x="91.75" y="596.25" width="11.25" height="20" fill="#6485a4" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVSC05 Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder</title><rect x="91.75" y="616.25" width="11.25" height="20" fill="#6485a4" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVSC06 Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder</title><rect x="80.5" y="603.75" width="11.25" height="20" fill="#6485a4" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVSC07 Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder</title><rect x="153" y="218.75" width="11.25" height="20" fill="#6485a4" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVSC08 Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder</title><rect x="141.75" y="216.25" width="11.25" height="20" fill="#6485a4" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVSR07 Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder</title><rect x="104.25" y="415" width="11.25" height="20" fill="#6485a4" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVSR08 Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder</title><rect x="104.25" y="435" width="11.25" height="20" fill="#6485a4" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVSR11 Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder</title><rect x="115.5" y="415" width="11.25" height="20" fill="#6485a4" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVSR12 Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder</title><rect x="115.5" y="435" width="11.25" height="20" fill="#6485a4" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVSR13 Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder</title><rect x="126.75" y="415" width="20" height="11.25" fill="#6485a4" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVSR14 Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder</title><rect x="126.75" y="426.25" width="20" height="11.25" fill="#6485a4" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVSR18 Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder</title><rect x="126.75" y="437.5" width="11.25" height="20" fill="#6485a4" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>TP1 TestPoint:TestPoint_Pad_D1.5mm</title><rect x="38" y="691.25" width="13.75" height="13.75" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>TP2 TestPoint:TestPoint_Pad_D1.5mm</title><rect x="215.5" y="691.25" width="13.75" height="13.75" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>TP201 TestPoint:TestPoint_Pad_D1.5mm</title><rect x="89.25" y="636.25" width="13.75" height="13.75" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>TP211 TestPoint:TestPoint_Pad_D1.5mm</title><rect x="88" y="650" width="13.75" height="13.75" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>TP212 TestPoint:TestPoint_Pad_D1.5mm</title><rect x="74.25" y="653.75" width="13.75" height="13.75" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>TP251 TestPoint:TestPoint_Pad_D1.5mm</title><rect x="74.25" y="640" width="13.75" height="13.75" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>TP402 TestPoint:TestPoint_Pad_D1.5mm</title><rect x="145.5" y="610" width="13.75" height="13.75" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>R20 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="66.75" y="317.5" width="8.75" height="17.5" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>R21 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="104.25" y="298.75" width="17.5" height="8.75" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>R211 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="38" y="658.75" width="8.75" height="17.5" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>R212 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="120.5" y="683.75" width="17.5" height="8.75" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>R213 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="220.5" y="673.75" width="8.75" height="17.5" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>R214 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="50.5" y="495" width="17.5" height="8.75" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>R215 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="50.5" y="518.75" width="17.5" height="8.75" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>R216 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="220.5" y="501.25" width="8.75" height="17.5" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>R217 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="121.75" y="298.75" width="17.5" height="8.75" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>R22 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="124.25" y="281.25" width="8.75" height="17.5" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>R23 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="133" y="281.25" width="8.75" height="17.5" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>R24 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="220.5" y="656.25" width="8.75" height="17.5" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>R25 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="133" y="317.5" width="8.75" height="17.5" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>R26 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="133" y="335" width="17.5" height="8.75" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>R28 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="141.75" y="317.5" width="8.75" height="17.5" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>R29 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="155.5" y="265" width="8.75" height="17.5" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>R30 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="124.25" y="250" width="8.75" height="17.5" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>R33 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="133" y="250" width="8.75" height="17.5" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>R42 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="128" y="267.5" width="17.5" height="8.75" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>R50 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="220.5" y="518.75" width="8.75" height="17.5" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>R51 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="138" y="308.75" width="17.5" height="8.75" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>R52 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="139.25" y="300" width="17.5" height="8.75" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>R53 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="141.75" y="282.5" width="8.75" height="17.5" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>R54 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="150.5" y="282.5" width="8.75" height="17.5" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>R55 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="146.75" y="265" width="8.75" height="17.5" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>R56 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="149.25" y="247.5" width="8.75" height="17.5" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>R58 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="150.5" y="317.5" width="8.75" height="17.5" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>R59 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="150.5" y="335" width="17.5" height="8.75" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>R60 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="159.25" y="317.5" width="8.75" height="17.5" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>R63 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="168" y="317.5" width="8.75" height="17.5" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>R703 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="94.25" y="546.25" width="8.75" height="17.5" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>R704 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="109.25" y="455" width="17.5" height="8.75" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV01R01 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="65.5" y="528.75" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV01R02 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="68" y="520" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV01R03 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="74.25" y="537.5" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV02R01 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="83" y="541.25" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV02R02 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="68" y="511.25" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV02R03 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="68" y="502.5" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV03R01 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="68" y="493.75" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV03R02 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="65.5" y="485" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV03R03 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="65.5" y="476.25" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV04R01 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="83" y="476.25" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV04R02 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="85.5" y="493.75" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV04R03 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="85.5" y="511.25" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV05R01 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="83" y="528.75" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV05R02 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="91.75" y="476.25" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV05R03 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="131.75" y="666.25" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV06R01 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="145.5" y="555" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV06R02 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="165.5" y="696.25" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV06R03 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="126.75" y="528.75" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVPRR1 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="153" y="356.25" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVPRR2 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="153" y="365" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVPRR3 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="153" y="373.75" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVPRR4 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="153" y="382.5" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVPRR5 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="211.75" y="288.75" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVPRR6 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="194.25" y="288.75" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVSR05 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="176.75" y="288.75" width="17.5" height="8.75" fill="#6485a4" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVSR06 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="159.25" y="288.75" width="17.5" height="8.75" fill="#6485a4" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVSR09 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="211.75" y="297.5" width="17.5" height="8.75" fill="#6485a4" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVSR10 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="194.25" y="297.5" width="17.5" height="8.75" fill="#6485a4" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVSR15 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="176.75" y="297.5" width="17.5" height="8.75" fill="#6485a4" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVSR16 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="159.25" y="297.5" width="17.5" height="8.75" fill="#6485a4" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVSR17 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="211.75" y="306.25" width="17.5" height="8.75" fill="#6485a4" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVSR19 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="211.75" y="315" width="17.5" height="8.75" fill="#6485a4" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVSR20 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="211.75" y="323.75" width="17.5" height="8.75" fill="#6485a4" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVSR21 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="100.5" y="472.5" width="17.5" height="8.75" fill="#6485a4" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVSR22 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="100.5" y="455" width="8.75" height="17.5" fill="#6485a4" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVSR23 Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder</title><rect x="109.25" y="463.75" width="17.5" height="8.75" fill="#6485a4" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<circle cx="97.62" cy="232.13" r="60" fill="none" stroke="#ab641c" stroke-width="1" stroke-dasharray="4 3"/>
+          <circle cx="97.62" cy="232.13" r="2.2" fill="#ab641c" stroke="white" stroke-width="1"/>
+<rect x="65.15" y="172" width="69.98" height="10.38" fill="url(#hazard)" stroke="#ae4141" stroke-width="1.25"/>
+<text x="320" y="97" class="face">Processor · F.Cu</text>
+<text x="320" y="116" class="caption">73 CV sites · faces Stereo I/O</text>
+<rect x="320" y="140.13" width="135" height="560" fill="#ebf3ec" stroke="#8a9f89" stroke-width="1.2" rx="2"/>
+<rect x="320" y="172.13" width="97.7" height="27.4" fill="#6e836f" opacity=".67"/>
+<rect x="427" y="558.08" width="16" height="51.6" fill="#6e836f" opacity=".67"/>
+<rect x="357.67" y="581.42" width="67.15" height="27.4" fill="#6e836f" opacity=".67"/>
+<rect x="361.25" y="610.13" width="12.5" height="12.5" fill="#6e836f" opacity=".67"/>
+<rect x="415" y="630.13" width="12.5" height="12.5" fill="#6e836f" opacity=".67"/>
+<rect x="320.75" y="613.08" width="16" height="51.6" fill="#6e836f" opacity=".67"/>
+<rect x="438.25" y="638.08" width="16" height="51.6" fill="#6e836f" opacity=".67"/>
+<rect x="368.75" y="552.63" width="27.5" height="27.5" fill="#6e836f" opacity=".67"/>
+<rect x="339.5" y="601.83" width="16" height="51.6" fill="#6e836f" opacity=".67"/>
+<rect x="338.75" y="552.63" width="27.5" height="27.5" fill="#6e836f" opacity=".67"/>
+<rect x="442.75" y="585.38" width="9.5" height="9.5" fill="#6e836f" opacity=".67"/>
+<rect x="442.75" y="572.88" width="9.5" height="9.5" fill="#6e836f" opacity=".67"/>
+<rect x="378.82" y="610.63" width="9" height="13" fill="#6e836f" opacity=".67"/>
+<rect x="391.52" y="610.63" width="9" height="13" fill="#6e836f" opacity=".67"/>
+<rect x="404.22" y="610.63" width="9" height="13" fill="#6e836f" opacity=".67"/>
+<rect x="407.9" y="677.72" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="407.9" y="665.02" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="395.2" y="677.72" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="395.2" y="665.02" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="382.5" y="677.72" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="382.5" y="665.02" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="369.8" y="677.72" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="369.8" y="665.02" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="357.1" y="677.72" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="357.1" y="665.02" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="330.25" y="581.63" width="9.5" height="9.5" fill="#6e836f" opacity=".67"/>
+<rect x="340.25" y="581.63" width="9.5" height="9.5" fill="#6e836f" opacity=".67"/>
+<rect x="403.34" y="316.17" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="403.34" y="328.87" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="403.34" y="341.57" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="403.34" y="354.27" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="403.34" y="366.97" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="403.34" y="379.67" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="403.34" y="392.37" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="403.34" y="405.07" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="403.34" y="417.77" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="403.34" y="430.47" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="403.34" y="443.17" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="403.34" y="455.87" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="403.34" y="468.57" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="403.34" y="481.27" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="403.34" y="493.97" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="403.34" y="506.67" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="403.34" y="519.37" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="403.34" y="532.07" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="403.34" y="544.77" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="403.34" y="557.47" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="327.14" y="557.47" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="327.14" y="544.77" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="327.14" y="532.07" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="327.14" y="519.37" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="327.14" y="506.67" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="327.14" y="493.97" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="327.14" y="481.27" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="327.14" y="468.57" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="327.14" y="455.87" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="327.14" y="443.17" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="327.14" y="430.47" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="327.14" y="417.77" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="327.14" y="405.07" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="327.14" y="392.37" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="327.14" y="379.67" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="327.14" y="366.97" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="327.14" y="354.27" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="327.14" y="341.57" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="327.14" y="328.87" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="327.14" y="316.17" width="10" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="418" y="162.63" width="37" height="72.5" fill="url(#reserve)" stroke="#738771" stroke-width=".40"/>
+<rect x="418" y="212.63" width="37" height="75" fill="url(#reserve)" stroke="#738771" stroke-width=".40"/>
+<g><title>CV03K01 </title><rect x="320" y="200.13" width="46.25" height="55" fill="#a55551" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV05K01 </title><rect x="320" y="255.13" width="46.25" height="55" fill="#a55551" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV02K01 </title><rect x="366.25" y="200.13" width="46.25" height="55" fill="#a55551" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV06K01 </title><rect x="366.25" y="255.13" width="46.25" height="55" fill="#a55551" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV04K01 </title><rect x="337.5" y="310.13" width="46.25" height="55" fill="#a55551" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV01K01 </title><rect x="337.5" y="365.13" width="46.25" height="55" fill="#a55551" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>processor:U20 </title><rect x="320" y="140.13" width="38.75" height="28.75" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXU05 </title><rect x="416.25" y="287.63" width="38.75" height="47.5" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV05U01 </title><rect x="358.75" y="140.13" width="38.75" height="28.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV03U01 </title><rect x="337.5" y="420.13" width="38.75" height="28.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXU07 </title><rect x="416.25" y="335.13" width="38.75" height="28.75" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXU04 </title><rect x="337.5" y="448.88" width="38.75" height="28.75" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV04U01 </title><rect x="416.25" y="363.88" width="38.75" height="28.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV02U01 </title><rect x="416.25" y="392.63" width="38.75" height="28.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV06U01 </title><rect x="337.5" y="477.63" width="28.75" height="38.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV01U01 </title><rect x="416.25" y="421.38" width="38.75" height="28.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXU06 </title><rect x="416.25" y="450.13" width="38.75" height="28.75" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>processor:Q701 </title><rect x="383.75" y="310.13" width="18.75" height="21.25" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>processor:C204 </title><rect x="397.5" y="140.13" width="12.5" height="26.25" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>processor:C202 </title><rect x="410" y="140.13" width="26.25" height="12.5" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>processor:D201 </title><rect x="383.75" y="331.38" width="12.5" height="25" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>processor:C62 </title><rect x="383.75" y="356.38" width="12.5" height="26.25" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>processor:C203 </title><rect x="383.75" y="382.63" width="12.5" height="26.25" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>processor:C60 </title><rect x="337.5" y="516.38" width="26.25" height="12.5" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>processor:C2 </title><rect x="376.25" y="420.13" width="12.5" height="26.25" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>processor:C1 </title><rect x="376.25" y="446.38" width="12.5" height="26.25" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>processor:C201 </title><rect x="337.5" y="528.88" width="26.25" height="12.5" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>processor:C61 </title><rect x="366.25" y="477.63" width="12.5" height="26.25" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>processor:D202 </title><rect x="413.75" y="556.38" width="12.5" height="25" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXU01 </title><rect x="436.25" y="140.13" width="18.75" height="21.25" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>processor:R206 </title><rect x="410" y="152.63" width="17.5" height="8.75" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>processor:R60 </title><rect x="396.25" y="572.63" width="17.5" height="8.75" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>processor:R4 </title><rect x="337.5" y="541.38" width="17.5" height="8.75" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>processor:R204 </title><rect x="320" y="595.13" width="8.75" height="17.5" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>processor:R202 </title><rect x="320" y="577.63" width="8.75" height="17.5" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>processor:R5 </title><rect x="383.75" y="408.88" width="17.5" height="8.75" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>processor:R64 </title><rect x="388.75" y="417.63" width="8.75" height="17.5" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>processor:R65 </title><rect x="388.75" y="435.13" width="8.75" height="17.5" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>processor:R61 </title><rect x="388.75" y="452.63" width="8.75" height="17.5" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>processor:R63 </title><rect x="328.75" y="595.13" width="8.75" height="17.5" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>processor:R203 </title><rect x="340" y="592.63" width="17.5" height="8.75" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>processor:R702 </title><rect x="437.5" y="478.88" width="17.5" height="8.75" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>processor:R3 </title><rect x="420" y="478.88" width="17.5" height="8.75" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>processor:R6 </title><rect x="437.5" y="487.63" width="17.5" height="8.75" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>processor:R205 </title><rect x="420" y="487.63" width="17.5" height="8.75" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>processor:R1 </title><rect x="378.75" y="472.63" width="8.75" height="17.5" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>processor:R207 </title><rect x="378.75" y="490.13" width="8.75" height="17.5" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>processor:R201 </title><rect x="320" y="665.13" width="8.75" height="17.5" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>processor:R701 </title><rect x="320" y="682.63" width="8.75" height="17.5" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>processor:R2 </title><rect x="437.5" y="496.38" width="17.5" height="8.75" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>processor:R62 </title><rect x="420" y="496.38" width="17.5" height="8.75" fill="#7b877a" fill-opacity="0.7" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV02R08 </title><rect x="366.25" y="503.88" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXR25 </title><rect x="363.75" y="521.38" width="8.75" height="17.5" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV06R05 </title><rect x="437.5" y="505.13" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV04R06 </title><rect x="420" y="505.13" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV04R07 </title><rect x="328.75" y="665.13" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV05R06 </title><rect x="328.75" y="682.63" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXR24 </title><rect x="437.5" y="513.88" width="17.5" height="8.75" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXR16 </title><rect x="420" y="513.88" width="17.5" height="8.75" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXR07 </title><rect x="437.5" y="522.63" width="17.5" height="8.75" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXR18 </title><rect x="420" y="522.63" width="17.5" height="8.75" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV01R09 </title><rect x="320" y="567.63" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV01R08 </title><rect x="355" y="543.88" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV06R14 </title><rect x="372.5" y="543.88" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV01R13 </title><rect x="437.5" y="531.38" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXR03 </title><rect x="420" y="531.38" width="17.5" height="8.75" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV03R04 </title><rect x="393.75" y="470.13" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXR12 </title><rect x="393.75" y="487.63" width="8.75" height="17.5" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV03R06 </title><rect x="393.75" y="505.13" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXR28 </title><rect x="393.75" y="522.63" width="8.75" height="17.5" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXR22 </title><rect x="372.5" y="526.38" width="8.75" height="17.5" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXR30 </title><rect x="381.25" y="526.38" width="8.75" height="17.5" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV03R16 </title><rect x="376.25" y="517.63" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV05R15 </title><rect x="376.25" y="508.88" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV02R16 </title><rect x="337.5" y="653.88" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV05R04 </title><rect x="346.25" y="653.88" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV03R08 </title><rect x="337.5" y="671.38" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV02R05 </title><rect x="346.25" y="671.38" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXR02 </title><rect x="437.5" y="540.13" width="17.5" height="8.75" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV04R11 </title><rect x="437.5" y="548.88" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXR20 </title><rect x="428.75" y="540.13" width="8.75" height="17.5" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV01R11 </title><rect x="337.5" y="688.88" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXR01 </title><rect x="355" y="655.13" width="17.5" height="8.75" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV06R11 </title><rect x="356.25" y="637.63" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV04R04 </title><rect x="365" y="637.63" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV01R15 </title><rect x="356.25" y="628.88" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV04R13 </title><rect x="372.5" y="655.13" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV06R07 </title><rect x="373.75" y="637.63" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXR17 </title><rect x="382.5" y="637.63" width="8.75" height="17.5" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXR10 </title><rect x="373.75" y="628.88" width="17.5" height="8.75" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV05R05 </title><rect x="355" y="688.88" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXR14 </title><rect x="437.5" y="628.88" width="17.5" height="8.75" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV05R11 </title><rect x="437.5" y="620.13" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV02R07 </title><rect x="437.5" y="611.38" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV05R14 </title><rect x="428.75" y="610.13" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXR27 </title><rect x="428.75" y="627.63" width="8.75" height="17.5" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXR32 </title><rect x="420" y="612.63" width="8.75" height="17.5" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV05R09 </title><rect x="428.75" y="645.13" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXR08 </title><rect x="390" y="655.13" width="17.5" height="8.75" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV03R13 </title><rect x="391.25" y="637.63" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV04R16 </title><rect x="400" y="637.63" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV02R14 </title><rect x="391.25" y="628.88" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV02R13 </title><rect x="420" y="642.63" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV04R08 </title><rect x="372.5" y="688.88" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXR06 </title><rect x="428.75" y="662.63" width="8.75" height="17.5" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV06R10 </title><rect x="420" y="660.13" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXR09 </title><rect x="411.25" y="646.38" width="8.75" height="17.5" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<text x="523" y="97" class="face">Processor · B.Cu</text>
+<text x="523" y="116" class="caption">93 CV sites · faces rack</text>
+<rect x="523" y="140.13" width="135" height="560" fill="#ebf3ec" stroke="#8a9f89" stroke-width="1.2" rx="2"/>
+<rect x="630" y="300.63" width="26" height="34" fill="#6e836f" opacity=".67"/>
+<rect x="523.42" y="175.72" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="523.42" y="188.43" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="529.78" y="175.72" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="529.78" y="188.43" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="536.13" y="175.72" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="536.13" y="188.43" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="542.48" y="175.72" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="542.48" y="188.43" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="548.82" y="175.72" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="548.82" y="188.43" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="555.17" y="175.72" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="555.17" y="188.43" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="561.53" y="175.72" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="561.53" y="188.43" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="567.88" y="175.72" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="567.88" y="188.43" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="574.22" y="175.72" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="574.22" y="188.43" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="580.58" y="175.72" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="580.58" y="188.43" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="586.92" y="175.72" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="586.92" y="188.43" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="593.28" y="175.72" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="593.28" y="188.43" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="599.63" y="175.72" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="599.63" y="188.43" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="605.98" y="175.72" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="605.98" y="188.43" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="612.32" y="175.72" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="612.32" y="188.43" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="631.75" y="596.68" width="12.5" height="12.5" fill="#6e836f" opacity=".67"/>
+<rect x="631.75" y="558.58" width="12.5" height="12.5" fill="#6e836f" opacity=".67"/>
+<rect x="619.45" y="597.72" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="619.45" y="585.03" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="613.1" y="597.72" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="613.1" y="585.03" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="606.75" y="597.72" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="606.75" y="585.03" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="600.4" y="597.72" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="600.4" y="585.03" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="594.05" y="597.72" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="594.05" y="585.03" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="587.7" y="597.72" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="587.7" y="585.03" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="581.35" y="597.72" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="581.35" y="585.03" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="575" y="597.72" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="575" y="585.03" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="568.65" y="597.72" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="568.65" y="585.03" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="562.3" y="597.72" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="562.3" y="585.03" width="6.75" height="7.5" fill="#6e836f" opacity=".67"/>
+<rect x="525.5" y="651.68" width="12.5" height="12.5" fill="#6e836f" opacity=".67"/>
+<rect x="525.5" y="613.58" width="12.5" height="12.5" fill="#6e836f" opacity=".67"/>
+<rect x="643" y="676.68" width="12.5" height="12.5" fill="#6e836f" opacity=".67"/>
+<rect x="643" y="638.58" width="12.5" height="12.5" fill="#6e836f" opacity=".67"/>
+<rect x="575.75" y="561.63" width="9.5" height="9.5" fill="#6e836f" opacity=".67"/>
+<rect x="585.75" y="561.63" width="9.5" height="9.5" fill="#6e836f" opacity=".67"/>
+<rect x="544.25" y="640.43" width="12.5" height="12.5" fill="#6e836f" opacity=".67"/>
+<rect x="544.25" y="602.33" width="12.5" height="12.5" fill="#6e836f" opacity=".67"/>
+<rect x="545.75" y="561.63" width="9.5" height="9.5" fill="#6e836f" opacity=".67"/>
+<rect x="555.75" y="561.63" width="9.5" height="9.5" fill="#6e836f" opacity=".67"/>
+<rect x="643" y="572.38" width="15" height="23" fill="#6e836f" opacity=".67"/>
+<rect x="549.25" y="616.38" width="12.5" height="12.5" fill="#6e836f" opacity=".67"/>
+<rect x="568.47" y="605.88" width="60.55" height="45" fill="#6e836f" opacity=".67"/>
+<rect x="645.5" y="555.13" width="12.5" height="12.5" fill="#6e836f" opacity=".67"/>
+<rect x="537.1" y="651.62" width="106.8" height="48.5" fill="#6e836f" opacity=".67"/>
+<rect x="529.25" y="572.63" width="27.5" height="27.5" fill="#6e836f" opacity=".67"/>
+<rect x="643" y="387.63" width="12.5" height="12.5" fill="#6e836f" opacity=".67"/>
+<rect x="598" y="572.63" width="30" height="10" fill="#6e836f" opacity=".67"/>
+<rect x="527.54" y="313.57" width="91.4" height="256.5" fill="#6e836f" opacity=".67"/>
+<rect x="643" y="407.63" width="12.5" height="12.5" fill="#6e836f" opacity=".67"/>
+<rect x="621" y="162.63" width="37" height="125" fill="url(#reserve)" stroke="#738771" stroke-width=".40"/>
+<rect x="523" y="300.13" width="105" height="277.5" fill="url(#reserve)" stroke="#738771" stroke-width=".40"/>
+<rect x="628" y="297.63" width="30" height="40" fill="url(#reserve)" stroke="#738771" stroke-width=".40"/>
+<g><title>CV06Q01 </title><rect x="523" y="140.13" width="18.75" height="21.25" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXQ02 </title><rect x="541.75" y="140.13" width="18.75" height="21.25" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV01Q01 </title><rect x="560.5" y="140.13" width="18.75" height="21.25" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV03Q01 </title><rect x="523" y="196.38" width="18.75" height="21.25" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXU02 </title><rect x="523" y="217.63" width="18.75" height="21.25" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXQ03 </title><rect x="579.25" y="140.13" width="18.75" height="21.25" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXQ01 </title><rect x="541.75" y="196.38" width="18.75" height="21.25" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXQ04 </title><rect x="523" y="238.88" width="18.75" height="21.25" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV05Q01 </title><rect x="541.75" y="217.63" width="18.75" height="21.25" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXU03 </title><rect x="598" y="140.13" width="18.75" height="21.25" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV04Q01 </title><rect x="560.5" y="196.38" width="18.75" height="21.25" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV02Q01 </title><rect x="523" y="260.13" width="18.75" height="21.25" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXC01 </title><rect x="523" y="161.38" width="26.25" height="12.5" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXC02 </title><rect x="549.25" y="161.38" width="26.25" height="12.5" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXC03 </title><rect x="575.5" y="161.38" width="26.25" height="12.5" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXC05 </title><rect x="541.75" y="238.88" width="12.5" height="26.25" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXC04 </title><rect x="616.75" y="140.13" width="26.25" height="12.5" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXD01 </title><rect x="579.25" y="196.38" width="25" height="12.5" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXD04 </title><rect x="523" y="287.63" width="25" height="12.5" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXD03 </title><rect x="560.5" y="217.63" width="12.5" height="25" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXD02 </title><rect x="548" y="287.63" width="25" height="12.5" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV01C02 </title><rect x="646.75" y="140.13" width="11.25" height="20" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV06C02 </title><rect x="579.25" y="208.88" width="20" height="11.25" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV02C02 </title><rect x="609.25" y="196.38" width="11.25" height="20" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV03C01 </title><rect x="609.25" y="216.38" width="11.25" height="20" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV02C01 </title><rect x="541.75" y="265.13" width="11.25" height="20" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXC09 </title><rect x="553" y="267.63" width="11.25" height="20" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXC08 </title><rect x="554.25" y="247.63" width="11.25" height="20" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV04C02 </title><rect x="564.25" y="267.63" width="11.25" height="20" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV04C01 </title><rect x="565.5" y="247.63" width="11.25" height="20" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXC11 </title><rect x="609.25" y="236.38" width="11.25" height="20" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV05C01 </title><rect x="573" y="288.88" width="20" height="11.25" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV05C02 </title><rect x="575.5" y="268.88" width="11.25" height="20" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV06C01 </title><rect x="576.75" y="248.88" width="11.25" height="20" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXC10 </title><rect x="609.25" y="256.38" width="11.25" height="20" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV03C02 </title><rect x="593" y="288.88" width="20" height="11.25" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXC07 </title><rect x="586.75" y="268.88" width="11.25" height="20" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXC06 </title><rect x="598" y="268.88" width="11.25" height="20" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV01C01 </title><rect x="588" y="248.88" width="11.25" height="20" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXR05 </title><rect x="616.75" y="152.63" width="17.5" height="8.75" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXR21 </title><rect x="601.75" y="161.38" width="17.5" height="8.75" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV06R09 </title><rect x="599.25" y="251.38" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV04R09 </title><rect x="600.5" y="233.88" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV04R14 </title><rect x="600.5" y="216.38" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXR13 </title><rect x="583" y="220.13" width="17.5" height="8.75" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV05R13 </title><rect x="583" y="228.88" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV05R10 </title><rect x="583" y="237.63" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV01R04 </title><rect x="574.25" y="220.13" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXR04 </title><rect x="640.5" y="287.63" width="17.5" height="8.75" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV01R16 </title><rect x="623" y="287.63" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV01R14 </title><rect x="628" y="337.63" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV03R15 </title><rect x="636.75" y="337.63" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV04R10 </title><rect x="628" y="355.13" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXR29 </title><rect x="645.5" y="337.63" width="8.75" height="17.5" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV03R07 </title><rect x="636.75" y="355.13" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV01R05 </title><rect x="628" y="372.63" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV06R15 </title><rect x="645.5" y="355.13" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV03R11 </title><rect x="636.75" y="372.63" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXR31 </title><rect x="628" y="390.13" width="8.75" height="17.5" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV01R06 </title><rect x="628" y="407.63" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV05R07 </title><rect x="628" y="425.13" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV06R13 </title><rect x="628" y="442.63" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXR11 </title><rect x="628" y="460.13" width="8.75" height="17.5" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV06R12 </title><rect x="628" y="477.63" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV03R09 </title><rect x="628" y="495.13" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV03R05 </title><rect x="526.75" y="642.63" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV04R05 </title><rect x="649.25" y="420.13" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV03R14 </title><rect x="649.25" y="437.63" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV06R08 </title><rect x="649.25" y="455.13" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV01R12 </title><rect x="640.5" y="420.13" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV01R07 </title><rect x="640.5" y="437.63" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV02R11 </title><rect x="640.5" y="455.13" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXR23 </title><rect x="640.5" y="472.63" width="17.5" height="8.75" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV04R15 </title><rect x="640.5" y="481.38" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV02R06 </title><rect x="640.5" y="490.13" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXR19 </title><rect x="628" y="512.63" width="8.75" height="17.5" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV02R10 </title><rect x="640.5" y="498.88" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV02R15 </title><rect x="528" y="665.13" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV03R12 </title><rect x="528" y="682.63" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV06R04 </title><rect x="640.5" y="507.63" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV01R10 </title><rect x="628" y="530.13" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV05R08 </title><rect x="526.75" y="600.13" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV05R12 </title><rect x="640.5" y="516.38" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV06R16 </title><rect x="640.5" y="525.13" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV04R12 </title><rect x="640.5" y="533.88" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV06R06 </title><rect x="523" y="633.88" width="17.5" height="8.75" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXR15 </title><rect x="640.5" y="542.63" width="17.5" height="8.75" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CVXR26 </title><rect x="634.25" y="571.38" width="8.75" height="17.5" fill="#458e86" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV05R16 </title><rect x="649.25" y="596.38" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV02R12 </title><rect x="649.25" y="613.88" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV02R09 </title><rect x="556.75" y="633.88" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV02R04 </title><rect x="629.25" y="633.88" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<g><title>CV03R10 </title><rect x="629.25" y="610.13" width="8.75" height="17.5" fill="#3c7e7b" fill-opacity="0.92" stroke="#f4fbf3" stroke-width=".35" rx=".6"/>
+</g>
+<text x="725" y="155" class="face">Placement evidence</text>
+<rect x="725" y="172" width="15" height="11" rx="1" fill="#6e836f" stroke="#63796e" stroke-width=".4"/>
+<text x="749" y="182" class="legend">Fixed body, posts or solder tails</text>
+<rect x="725" y="200" width="15" height="11" rx="1" fill="url(#reserve)" stroke="#63796e" stroke-width=".4"/>
+<text x="749" y="210" class="legend">Display, PROG, Seed3 and connector reserves</text>
+<rect x="725" y="228" width="15" height="11" rx="1" fill="#7b877a" stroke="#63796e" stroke-width=".4"/>
+<text x="749" y="238" class="legend">Movable baseline circuit footprints</text>
+<rect x="725" y="256" width="15" height="11" rx="1" fill="#3c7e7b" stroke="#63796e" stroke-width=".4"/>
+<text x="749" y="266" class="legend">Ordinary CV cells and support</text>
+<rect x="725" y="284" width="15" height="11" rx="1" fill="#a55551" stroke="#63796e" stroke-width=".4"/>
+<text x="749" y="294" class="legend">PhotoMOS footprint envelopes</text>
+<rect x="725" y="312" width="15" height="11" rx="1" fill="#6485a4" stroke="#63796e" stroke-width=".4"/>
+<text x="749" y="322" class="legend">SEL.CV circuit and presence detector</text>
+<rect x="725" y="340" width="15" height="11" rx="1" fill="#c5832c" stroke="#63796e" stroke-width=".4"/>
+<text x="749" y="350" class="legend">Eight sensitive SEL.CV sites near the jack</text>
+<rect x="725" y="368" width="15" height="11" rx="1" fill="url(#hazard)" stroke="#63796e" stroke-width=".4"/>
+<text x="749" y="378" class="legend">Projected J1/display-tail overlap</text>
+<text x="725" y="434" class="call">All 247 CV footprints have a trial position.</text>
+<text x="725" y="457" class="legend">Stereo uses one SMT face. The shared</text>
+<text x="725" y="476" class="legend">Processor uses both, with low-profile</text>
+<text x="725" y="495" class="legend">parts on the rack-facing side.</text>
+<text x="725" y="528" class="legend">The eight sensitive SEL.CV footprints</text>
+<text x="725" y="547" class="legend">are within 9.18 mm of the jack center.</text>
+<text x="725" y="580" class="legend">J1/display-tail projection still overlaps</text>
+<text x="725" y="599" class="legend">14.00 × 2.08 mm. Verify the gap in Z.</text>
+<text x="725" y="624" class="caption">2 through-hole caps are on Stereo F.Cu.</text>
+<path d="M 726 643 v 8 M 726 647 h 50 m 0 -4 v 8" stroke="#313e38" stroke-width="1.1" fill="none"/>
+<text x="784" y="652" class="caption">10 mm</text>
+<text x="38" y="736" class="caption">Footprint envelopes only. Display-driver integration, the J1/J2 signal allocation and four-layer routing still need review.</text>
+</svg>

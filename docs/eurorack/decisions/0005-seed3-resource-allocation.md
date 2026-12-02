@@ -57,13 +57,13 @@ parts remain #15/#14 choices. No extra ADC or scan mux may appear silently in im
   resistor divider uses the fixed sixteen-code map in the
   [front-end identification contract](../frontend-identification.md): code 0 is `dev_v1` for the
   initial development board (channel count/capabilities still open). Codes 1 and 2 are `mono_v1`
-  and `stereo_v1`. Codes 3 and 4 are `mono_v2` and `stereo_v2` using the existing 2.7 kΩ and
-  3.9 kΩ bands. Codes 5–F remain reserved. Both module revisions require PRESET sensing. Hardware
-  validation and firmware support for the v2 identities remain open. The original planning correction
-  shifted the v1 module assignments before ID firmware implementation. The later single-E24 design
-  recentered the then-reserved windows before fabrication. The v2 assignments keep every resistor,
-  acceptance window and invalid rail from that design. The contract defines every valid window and
-  invalid guard band. Assigned codes must never be reassigned.
+  and `stereo_v1`. Both require PRESET sensing. Code 5 is the fixed `dev_v2` fixture.
+  Codes 3 and 4 retain their original 2.7 kΩ and 3.9 kΩ study bands and are unsupported
+  under [ADR 0011](0011-single-product-v1-layouts.md). Codes 6–F remain reserved.
+  The original planning correction shifted the v1 module assignments before ID firmware
+  implementation. The later single-E24 design recentered the then-reserved windows
+  before fabrication. Keep every coding resistor, acceptance window and invalid rail
+  from that design. Assigned codes must never be reassigned.
   Accept only a stable known code before audio startup and latch the profile for that boot. Do not
   hot-swap front ends. Invalid rail/guard readings are not a guaranteed diagnosis of an open or
   short circuit and must not start an assumed mono profile. Future assignments require explicit
