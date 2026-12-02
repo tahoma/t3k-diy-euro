@@ -144,8 +144,8 @@ net map. Configured ERC reports zero findings on all four schematics.
 | ---------------------------- | --------------: | ----------------: | ---------------: | ------------------------------------------ |
 | Processor                    |               0 |                28 |              123 | 0                                          |
 | Dev v2                       |               0 |                 0 |              252 | 0                                          |
-| T3K Mono                     |             136 |               109 |               69 | 0                                          |
-| ST3K Stereo, schematic only  |               1 |                 0 |                0 | 76 footprints awaiting initial placement   |
+| Mono                         |             136 |               109 |               69 | 0                                          |
+| Stereo, schematic only       |               1 |                 0 |                0 | 76 footprints awaiting initial placement   |
 
 Processor warnings are inherited silkscreen findings. Mono removes six
 inherited errors and one warning compared with the through-hole baseline.

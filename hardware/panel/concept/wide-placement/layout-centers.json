@@ -10,6 +10,11 @@
   "mono": {
     "hp": 8,
     "width_mm": 40.34,
+    "panel_mark": {
+      "name": "euT3K",
+      "wordmark_svg": "eut3k-panel-wordmark.svg",
+      "wordmark_width_mm": 20.65
+    },
     "centers": {
       "display": [13.70, 12.15], "usb": [35.50, 20.25], "pot_preset": [20.17, 27.40],
       "pot_drive": [10.17, 40.76], "pot_noise_gate": [10.17, 55.58], "pot_level": [10.17, 70.40],
@@ -24,6 +29,11 @@
   "stereo": {
     "hp": 10,
     "width_mm": 50.50,
+    "panel_mark": {
+      "name": "euST3K",
+      "wordmark_svg": "eust3k-panel-wordmark.svg",
+      "wordmark_width_mm": 25.69975
+    },
     "centers": {
       "display": [14.40, 12.15], "usb": [45.66, 20.25], "pot_preset": [32.25, 27.40], "cv_preset": [18.25, 26.90],
       "pot_drive": [10.00, 43.00], "pot_noise_gate": [25.25, 43.00], "pot_level": [40.50, 43.00],

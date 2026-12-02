@@ -1,4 +1,4 @@
-# T3K and ST3K Eurorack
+# euT3K and euST3K Eurorack
 
 A Seed3-based Eurorack adaptation of the TONE3000 IR/NAM pedal, developed in
 [tahoma/t3k-diy-euro](https://github.com/tahoma/t3k-diy-euro).
@@ -51,23 +51,23 @@ Stereo v1. Keep the passive J1/J2 mating coupon as a separate check.
 [Fabrication waves](docs/eurorack/fabrication-waves.md) · [Early 3D views](docs/eurorack/board-mockups.md)
 
 Develop one v1 each for the shared Processing PCB, Mono I/O and Stereo I/O.
-Target one SMT assembly face per PCB with through-hole mechanical parts.
-The wider layout still needs native KiCad placement and routing.
+The wider placement trial targets one SMT face per PCB with through-hole mechanical
+parts. Native placement and routing still need review.
 [Product layout decision](docs/eurorack/decisions/0011-single-product-v1-layouts.md)
 
-The active panel art uses light lettering on a black field, the pedal's solid T3K letter faces,
-and Arial Narrow labels. See the [artwork reference](docs/eurorack/front-panel-sketch.md#pedal-artwork-reference).
+The active panel art uses a joined lowercase cursive `eu` prefix, the pedal's solid T3K
+letter faces, and Arial Narrow labels in light ink on a black field. See the [artwork reference](docs/eurorack/front-panel-sketch.md#pedal-artwork-reference).
 
-**T3K (8 HP Mono)** is the initial MVP and follows the pedal's single-channel DSP
+**euT3K (8 HP Mono target)** is the initial MVP and follows the pedal's single-channel DSP
 architecture. First bring up Mono audio and USB preset loading with the existing
 [pedal firmware and four-slot companion app](docs/eurorack/dev-v1-board-interface.md#first-mono-audio-with-the-pedal-firmware).
 Then test the push encoder with the same four presets in
 [#95](https://github.com/tahoma/t3k-diy-euro/issues/95).
-**ST3K (10 HP Stereo)** follows after
+**euST3K (10 HP Stereo target)** follows after
 [#4](https://github.com/tahoma/t3k-diy-euro/issues/4) qualifies its processing
 profiles and any required DSP changes are complete.
-Verify the manufactured widths, selected parts, connector access, and the assembled
-39.8 mm depth target. The product BOM remains open. [Current front-panel sketches with screw-mounted PROG](docs/eurorack/front-panel-sketch.md)
+Panel widths, parts, board stack, connector clearances and ergonomics still need
+physical validation. [Current front-panel sketches with screw-mounted PROG](docs/eurorack/front-panel-sketch.md)
 Both sketches put the vertical `PROG` USB-C port below the upper rail near the right edge.
 Mono puts `SEL` below the `PRESET` display. Stereo puts `SEL.CV` and `SEL` in that row.
 The Mono pots form three rows with GAIN/THRSH/VOL down the left and LOW/MID/HIGH

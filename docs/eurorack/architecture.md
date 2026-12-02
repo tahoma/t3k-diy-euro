@@ -248,8 +248,8 @@ The upstream [performance table](../../README-pedal.md#performance) reports mono
 48 frames/48 kHz and 480 MHz. These were not remeasured on a physical device in the initial baseline.
 Naively doubling those percentages is only a warning about feasibility, not a stereo measurement.
 
-The 6 HP T3K Mono is the initial MVP. It follows the pedal's single-channel DSP
-architecture while the 8 HP ST3K Stereo qualifies independent processing paths.
+The euT3K Mono is the initial MVP. It follows the pedal's single-channel DSP
+architecture while the euST3K Stereo qualifies independent processing paths.
 Start [#4](https://github.com/tahoma/t3k-diy-euro/issues/4) with one A2-Lite NAM
 per channel and no IR. Then run the same cab IR on both channels with independent
 convolution histories at trial lengths of 256, 512, 1,024, 2,048 and 4,096 taps. Record a supported-profile matrix with worst-case callback
@@ -311,7 +311,7 @@ The [selector/capacity study](preset-capacity-and-selection.md) records the acce
 push-encoder/CV selector alongside historical pot comparisons, 64/75-slot storage examples and
 per-GiB SD estimates. The [catalog contract](preset-catalog-contract.md#admit-payloads-against-a-bounded-profile)
 records the accepted caps of 8 KiB per canonically packed NAM, 4,096 mono IR taps at 48 kHz
-and 1.75 MiB per V2 bank. ST3K Stereo runtime limits are pending #4. The variable-count
+and 1.75 MiB per V2 bank. euST3K Stereo runtime limits are pending #4. The variable-count
 bank format supports 61 rows.
 
 Qualify the accepted 61 positions against CV accuracy/noise, quantization stability, display

@@ -1,20 +1,17 @@
-# T3K and ST3K panel concepts
+# Eurorack front-panel concepts
 
 Editable millimetre-scale studies for [#20](https://github.com/tahoma/t3k-diy-euro/issues/20),
-following the initial [#44](https://github.com/tahoma/t3k-diy-euro/issues/44) sketch. The product targets
-are **T3K (8 HP Mono)** and **ST3K (10 HP Stereo)**, each with six parameter
-pots and one SEL encoder. The drawings support placement and manufacturing review.
-
-## Current layouts
-
-![8 HP T3K Mono and 10 HP ST3K Stereo layout](wide-placement/wider-fronts.png)
+following the initial [#44](https://github.com/tahoma/t3k-diy-euro/issues/44) sketch. The current
+wide designs are **euT3K (8 HP Mono)** and **euST3K (10 HP Stereo)**, each with six parameter
+pots and one SEL encoder. The sketches illustrate provisional fit.
 
 The [single-sided assembly study](../../../docs/eurorack/front-panel-sketch.md#single-sided-assembly-study)
-shows the centered controls and the one-SMT-face placement for each PCB.
-Use the [center coordinates](wide-placement/layout-centers.json) and
-[rear projections](wide-placement/wider-rear-projections.svg) for native
-KiCad placement. Verify routing, cable service within the assembled
-39.8 mm depth target, and the production BOM.
+shows the centered control positions in the 8 HP Mono and 10 HP Stereo
+placement trial. Use its [center coordinates](wide-placement/layout-centers.json)
+and [rear projections](wide-placement/wider-rear-projections.svg) for the
+wider inter-board placement work.
+
+![euT3K and euST3K front panels](wide-placement/wider-fronts.png)
 
 To regenerate the wider views from the source coordinates and mating projections:
 
@@ -26,14 +23,13 @@ for drawing in wider-fronts wider-rear-projections; do
 done
 ```
 
-## Compact placement references
+## Compact fit references
 
-![6 HP Mono and 8 HP Stereo compact reference sketches with screw-mounted PROG](current-layouts.png)
+![Current mono and stereo sketches with screw-mounted PROG](current-layouts.png)
 
-The compact [editable overview](current-layouts.svg) and the individual
-[Mono](mono/6hp-mono.svg) and [Stereo](8hp-compact.svg) drawings document the
-earlier 6 HP and 8 HP reference. The individual drawings include the assumptions
-and calculated warnings. The figures below use that compact geometry.
+The [editable overview](current-layouts.svg) and the individual
+[Mono](mono/6hp-mono.svg) and [Stereo](8hp-compact.svg) drawings use the same
+geometry. The individual drawings include the assumptions and calculated warnings.
 
 | Variant     | Parameter controls                                          | Preset section                                          | Panel envelope                  |
 | ----------- | ----------------------------------------------------------- | ------------------------------------------------------- | ------------------------------- |
@@ -69,7 +65,7 @@ and FX under the lens at (24.68, 82.85) mm. Stereo places BYP.L and BYP.R under 
 Its FX lenses are centered over the pairs at y=73.75 mm, with labels below each lens. Check
 access with patch cables under #20.
 
-The solid T3K and ST3K marks sit at the upper right of their panels. PRESET labels the display.
+The wordmarks sit at the upper right of the panels. PRESET labels the display.
 The display's rear envelope clears the illustrative upper rail band by 1.15 mm.
 Verify the mounting tolerance in #20. Legacy component IDs
 such as `pot_drive` preserve the inherited ADC and net names.
@@ -84,15 +80,16 @@ jacks, two bypass toggles, two FX LEDs, one display and front USB.
 define the common target for cap height, ink width and spacing.
 
 Active layouts set `artwork_style: "pedal"`: black panel, light regular Arial Narrow label outlines
-and solid wordmarks derived from the original pedal artwork. The model sets
-`wordmark_width_mm` to 16.5 mm for T3K and 20.45 mm for ST3K.
+and solid wordmarks derived from the original pedal artwork. The wide layouts
+apply joined cursive `eu` prefixes to make the 20.65 mm euT3K and 25.70 mm
+euST3K wordmarks. Their physical sizes are set in the wide layout source.
 [Artwork sources and regeneration](artwork/README.md) record
 the upstream PDF/AI and font evidence. Generated SVGs embed paths, with literal labels retained in
 `aria-label`/`title`, avoiding runtime font substitution. Normal panel regeneration still uses only
 the Python standard library; changing the outlined legend assets uses the separate artwork helper.
 Physical hardware colors remain illustrations.
 
-The compact Stereo reference uses a 19.6 mm parameter-pot row pitch. The FX LED row has at least
+Stereo parameter pots use a 19.6 mm row pitch. The current FX LED row has at least
 3.975 mm of rear clearance to the EQ pots and 1.60 mm to the bypass gate jack bodies.
 Selected-part and patched-hand access remain #20 work.
 
@@ -109,7 +106,7 @@ Other controls keep their inherited envelopes: 8.5 mm pot knobs, 12 mm washers a
 12.5 x 11.35 mm rear tab-span boxes; for packing, jack nuts are an assumed 8.7 mm and rear bodies 9 x 10.5 mm,
 6 mm above / 4.5 mm below the axis. Nothing is shrunk to manufacture a passing result.
 
-| Compact study                  | Front overlaps / outside | Mounting overlaps / outside | Rear overlaps / outside | Hand/plug overlaps / outside | USB cable-to-body conflicts / outside |
+| Current study                  | Front overlaps / outside | Mounting overlaps / outside | Rear overlaps / outside | Hand/plug overlaps / outside | USB cable-to-body conflicts / outside |
 | ------------------------------ | ------------------------ | --------------------------- | ----------------------- | ---------------------------- | ------------------------------------- |
 | [6 HP Mono](mono/6hp-mono.png) | 0 / 0                    | 0 / 0                       | 2 / 1                   | 20 / 13                      | 2 / 0                                 |
 | [8 HP Stereo](8hp-compact.png) | 0 / 0                    | 0 / 0                       | 1 / 1                   | 20 / 8                       | 3 / 0                                 |

@@ -42,7 +42,7 @@ measurement. The current pedal firmware only scans A0–A5.
 The following table is generated from [resource-allocation.json](resource-allocation.json).
 Code `0x0` is **Dev v1**, the initial development-board identity for the modules. Its channel count
 and sensing capabilities remain to be defined; assigning its identity does not qualify an operational
-profile or enable MIDI. Codes `0x1` and `0x2` identify **Mono v1 (T3K)** and **Stereo v1 (ST3K)**.
+profile or enable MIDI. Codes `0x1` and `0x2` identify **Mono v1 (euT3K)** and **Stereo v1 (euST3K)**.
 Codes `0x3` and `0x4` retain the voltage bands and names of the retired Mono v2 and Stereo v2
 studies. Treat both as unsupported and reserve their allocations against reuse.
 Mono v1 and Stereo v1 require PRESET CV insertion detection for the push-encoder selector.

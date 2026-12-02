@@ -5,24 +5,27 @@ Current layout and mechanical integration: [#20](https://github.com/tahoma/t3k-d
 
 ## Single-sided assembly study
 
-The product targets are 8 HP T3K Mono and 10 HP ST3K Stereo. The placement
-screen puts SMT on one assembly face per PCB. Mono `SEL` is centered in
+The 8 HP euT3K Mono and 10 HP euST3K Stereo draft gives each circuit PCB one
+SMT assembly face in the placement screen. Mono `SEL` is centered in
 its row. Stereo `SEL.CV` and `SEL` straddle the centerline by 7.00 mm
 each. Mono `SEL.CV` stays in the bottom row between IN and OUT. PROG
 stays at the right edge with the screw-mounted opening.
+The upper-right wordmarks join the lowercase cursive `eu` to the solid
+capitals. [Wordmark dimensions and print checks](panel-print-requirements.md)
 
-![Centered 8 HP T3K Mono and 10 HP ST3K Stereo sketches](../../hardware/panel/concept/wide-placement/wider-fronts.png)
+![Centered 8 HP euT3K Mono and 10 HP euST3K Stereo sketches](../../hardware/panel/concept/wide-placement/wider-fronts.png)
 
-| Center from top-left | 8 HP T3K Mono      | 10 HP ST3K Stereo |
-| -------------------- | ------------------ | ----------------- |
-| SEL                  | (20.17, 27.40) mm  | (32.25, 27.40) mm |
-| SEL.CV               | (20.17, 115.60) mm | (18.25, 26.90) mm |
-| PROG                 | (35.50, 20.25) mm  | (45.66, 20.25) mm |
+| Center from top-left | 8 HP euT3K Mono    | 10 HP euST3K Stereo |
+| -------------------- | ------------------ | ------------------- |
+| SEL                  | (20.17, 27.40) mm  | (32.25, 27.40) mm   |
+| SEL.CV               | (20.17, 115.60) mm | (18.25, 26.90) mm   |
+| PROG                 | (35.50, 20.25) mm  | (45.66, 20.25) mm   |
 
-Use the same control centers for the front and rear, and carry the
-trial connector datums and 39.00 mm Processing outline into native KiCad.
-Verify routing, tolerances, PROG cable clearance within the assembled
-39.8 mm depth target, and the product BOM.
+Check the front and rear against the same centers before moving native
+footprints. Both I/O trials use an 8.59 × 14.50 mm edge notch behind
+PROG. The placement study sets the shared connector datums and the
+39.00 mm Processing outline. Routing, actual extender dimensions,
+assembled fit and manufacturing costs still need verification.
 [Editable front view](../../hardware/panel/concept/wide-placement/wider-fronts.svg) ·
 [Rear projections](../../hardware/panel/concept/wide-placement/wider-rear-projections.png) ·
 [Placement and mating results](two-board-cv-feasibility.md#8-hp-mono-and-10-hp-stereo-one-smt-face-per-pcb)

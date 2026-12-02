@@ -1,12 +1,12 @@
 # Fixed Mono and Stereo I/O drafts
 
-T3K Mono is the first product build. ST3K Stereo shares the processor and adds a second audio
+euT3K Mono is the first product build. euST3K Stereo shares the processor and adds a second audio
 and bypass path. Advance all three product PCB designs alongside single-board Dev v1.
 The KiCad hierarchy follows the mated Dev sheet order for equivalent circuits. Open either product project and select
 a child sheet from **Board overview** or the schematic hierarchy. See the
 [inter-board interface](dev-v1-board-interface.md).
 
-| Sheet                      | 6 HP T3K Mono                         | 8 HP ST3K Stereo                  |
+| Sheet                      | 6 HP Mono                             | 8 HP Stereo                       |
 | -------------------------- | ------------------------------------- | --------------------------------- |
 | Board overview             | Project entry and sheet links         | Project entry and sheet links     |
 | Processing board interface | Panel power, J2.3 grounded, J2.7 open | Panel power and both rack paths   |

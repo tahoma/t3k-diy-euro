@@ -24,12 +24,12 @@ const centerOf = ([x0, y0, x1, y1]) => [(x0 + x1) / 2, (y0 + y1) / 2];
 const boundsSize = ([x0, y0, x1, y1]) => [x1 - x0, y1 - y0];
 const kindFor = (id) => id === 'pot_preset' ? 'encoder' : id === 'display' ? 'display' : id === 'usb' ? 'usb'
     : id.startsWith('led_') ? 'led' : id.split('_')[0];
-const variants = [{ id: 'mono', name: 'T3K', label: 'Mono' }, { id: 'stereo', name: 'ST3K', label: 'Stereo' }]
+const variants = [{ id: 'mono', label: 'Mono' }, { id: 'stereo', label: 'Stereo' }]
     .map((variant) => {
         const layout = centers[variant.id];
         const controls = Object.entries(layout.centers).map(([id, [x_mm, y_mm]]) => ({ id, x_mm, y_mm,
             kind: kindFor(id), front_width_mm: centers.common.PROG_aperture_mm[1] }));
-        return { ...variant, controls, width: layout.width_mm, hp: layout.hp, progMount: {
+        return { ...variant, name: layout.panel_mark.name, controls, width: layout.width_mm, hp: layout.hp, progMount: {
             screw_pitch_mm: centers.common.PROG_screw_pitch_mm,
             illustrative_head_diameter_mm: centers.common.PROG_head_diameter_mm,
         }, board: data.boards[variant.id] };
@@ -217,13 +217,7 @@ function frontControls(drawing, variant, offset, order) {
 }
 
 function perimeter(board) {
-    if (board.perimeter) return board.perimeter.map(toPanel);
-    const [x0, y0, x1, y1] = board.outline;
-    const boot = board.reserves.find(({ ref, face }) => ref === 'PROG_body_reserve_front' && face === 'F');
-    if (!boot) return rect(...centerOf(toPanelBox(board.outline)), ...boundsSize(board.outline));
-    const [left, top, , bottom] = boot.box;
-    return [[x0, y0], [x1, y0], [x1, top], [left, top], [left, bottom],
-        [x1, bottom], [x1, y1], [x0, y1]].map(toPanel);
+    return board.perimeter.map(toPanel);
 }
 
 const connectors = Object.entries(data.mating).map(([ref, center]) => ({
@@ -362,7 +356,7 @@ function stack(variant, origin, exploded) {
         { order: order(0), ink: faceInk(variant.id), inkLeft: -variant.width / 2 });
     draw.solid(perimeter(variant.board), ...ioDepth, colors.io, { order: order(1), ...boardSide });
     frontControls(draw, variant, offset, order);
-    platedTails(draw, variant.board.fixed, ioDepth, (value) => order(1, value));
+    platedTails(draw, [...variant.board.fixed, ...variant.board.packed], ioDepth, (value) => order(1, value));
     for (const part of variant.board.packed) {
         const sign = part.face === 'F' ? -1 : 1;
         drawSite(draw, part, ioDepth[sign > 0 ? 1 : 0], sign, order(1, .31 * sign));
@@ -440,8 +434,8 @@ function ruler() {
 }
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1590" height="1002" viewBox="0 0 1590 1002" role="img" aria-labelledby="title description">
-<title id="title">Centered wider T3K and ST3K stack-up mockups</title>
-<desc id="description">The 8 HP Mono and 10 HP Stereo assemblies each show the front, I/O PCB, shared 39 by 113 millimeter Processing PCB and Seed3. The exploded projections show the through-board USB service reserve without representing a verified cable route. A detail shows the populated Processing face.</desc>
+<title id="title">${variants.map(({name}) => name).join(' and ')} stack-up mockups</title>
+<desc id="description">The 8 HP Mono and 10 HP Stereo assemblies each show the front, I/O PCB, shared 39 by 113 millimeter Processing PCB and Seed3. Both I/O outlines include the same PROG socket notch. The exploded projections show the separate Processing USB withdrawal reserve. A detail shows the populated Processing face.</desc>
 <style>
 text{font-family:Arial,Helvetica,sans-serif;fill:#23333d}
 .heading{font-size:34px;font-weight:700;letter-spacing:-.8px}
@@ -454,7 +448,7 @@ text{font-family:Arial,Helvetica,sans-serif;fill:#23333d}
 .depth{font-size:12.5px;font-variant-numeric:tabular-nums;fill:#4b626d}
 </style>
 <rect width="1590" height="1002" fill="#eef1f1"/>
-${label(43, 48, 'T3K Mono and ST3K Stereo · Wider stack-up', 'heading')}
+${label(43, 48, variants.map(({name, label}) => name + ' ' + label).join(' and ') + ' · Wider stack-up', 'heading')}
 ${label(44, 74, `8 HP and 10 HP front ends share one ${coreW} × ${coreH} mm Processing PCB`, 'lead')}
 ${variants.map((variant, index) => {
     const x = 28 + index * 777;

@@ -23,8 +23,8 @@ path per PCB. The original layout nicknames below identify recorded trials.
 | Dev v1       | Standalone through-hole bench for all circuitry and local stimulus and probe access. |
 | Dev v2       | Mated bench I/O. Processor v2 supplies common circuitry in the SMT trial.            |
 | Processor v1 | Shared through-hole core for Mono v1 and Stereo v1.                                  |
-| Mono v1      | Through-hole 6 HP T3K I/O with panel ID 0x1.                                         |
-| Stereo v1    | Through-hole 8 HP ST3K I/O with panel ID 0x2.                                        |
+| Mono v1      | Through-hole 6 HP Mono I/O with panel ID 0x1.                                        |
+| Stereo v1    | Through-hole 8 HP Stereo I/O with panel ID 0x2.                                      |
 | Processor v2 | Historical SMT core overlay with the same mechanical datums.                       |
 | Mono v2      | Historical SMT 6 HP overlay. Its 0x3 study code is retired.                         |
 | Stereo v2    | Historical SMT 8 HP overlay. Its 0x4 study code is retired.                         |
@@ -198,7 +198,7 @@ projection on both faces to align coordinates across the stack.
 [Annotated face maps](figures/processor-cv-face-map.png) ·
 [Editable face-map fragment](figures/processor-cv-face-map.html)
 
-![Assembled and exploded two-board mockups for T3K Mono and ST3K Stereo](figures/processor-cv-stack-mockup.png)
+![Assembled and exploded two-board compact mockups for Mono and Stereo](figures/processor-cv-stack-mockup.png)
 
 The stack mockups use two carrier PCBs and the removable Seed3 module.
 The assembled depth uses the FR-4 faceplate trial, 10 mm between the

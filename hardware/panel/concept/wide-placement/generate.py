@@ -29,6 +29,7 @@ for variant, filename in (('mono', 'mono-layout.json'), ('stereo', 'layout.json'
     shape = geometry[variant]
     layout['id'] = variant
     layout['hp'] = shape['hp']
+    layout['panel_mark'].update(shape['panel_mark'])
     placements = layout['placements']
     assert set(shape['centers']) == {item['id'] for item in placements}, variant
     for item in placements:

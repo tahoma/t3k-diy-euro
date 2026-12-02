@@ -60,7 +60,7 @@ require review.
 
 The wider panel pair gives each PCB one SMT assembly face in the placement screen. A
 **39.00 × 113 mm** common Processing PCB places **208/208** movable
-footprints on its I/O-facing side. The count includes 34 existing sites
+footprint envelopes on its I/O-facing side. The count includes 34 existing sites
 and the provisional local reference, D26 receiver and moved SEL.CV
 guard parts scoped in [#16](https://github.com/tahoma/t3k-diy-euro/issues/16).
 Through-hole parts still enter from whichever face their mechanical
@@ -70,13 +70,25 @@ side** between the nominal Processing outline and faceplate edges.
 | PCB                      | SMT face        | Movable sites placed | Included in the count                         |
 | ------------------------ | --------------- | -------------------: | --------------------------------------------- |
 | Shared Processing        | I/O-facing      |              208/208 | Existing circuits and revised CV receivers.   |
-| 8 HP T3K Mono I/O        | Processing side |              100/100 | 79 CV/support sites and 21 baseline sites.    |
-| 10 HP ST3K Stereo I/O    | Processing side |              151/151 | 86 CV/support sites and 65 baseline sites.    |
+| 8 HP euT3K Mono I/O      | Processing side |              100/100 | 79 CV/support sites and 21 baseline sites.    |
+| 10 HP euST3K Stereo I/O  | Processing side |              151/151 | 86 CV/support sites and 65 baseline sites.    |
 
 The I/O placement includes the centered SEL controls and rotated jack
-landing envelopes. The Stereo count includes two baseline through-hole
-capacitors on the control face. The eight sensitive SEL.CV sites stay
-within 9.37 mm of the Mono jack and 9.01 mm of the Stereo jack in XY.
+land envelopes. The euST3K through-hole capacitors C212 (right audio
+rail bypass) and C50 (right bypass filter) now mount on the
+Processing-facing side, with their plated tails on the panel face.
+The closest new body has 0.15 mm to an already padded encoder tail
+in the nominal screen. The 27 mm trial span from C212 to U21 still
+needs tighter placement for the native audio layout. The eight
+sensitive SEL.CV sites stay within 9.37 mm of the Mono jack and 9.01 mm
+of the Stereo jack in XY.
+
+Both I/O boards use the same **8.59 × 14.50 mm right-edge PROG notch**,
+from 13.00 to 27.50 mm below the panel top. It covers the trial deep
+8 × 14 mm socket body with 0.25 mm allowance and opens to the board
+edge. The shallow mounting flange sits in front of the I/O PCB.
+Processing has a separate, larger cable and withdrawal cut. Check the
+actual cable mold, corner radius and copper setback in #20 and #21.
 
 The trial moves the connector pair left and the Seed3 socket 12.00 mm
 right and 4.50 mm down. The Processing screen reserves the shifted
@@ -113,6 +125,39 @@ larger boards and single-sided assembly together to estimate the net
 manufactured cost change.
 The protected CV receivers and shared rails retain their electrical review
 gates. [PROG and Seed3 motion](usb-c-adapter.md#moving-the-seed3-toward-the-face)
+
+### Processing circuit locality
+
+A second placement pass used the native Processing schematic netlist
+and trial footprint pad centers to bring the left-audio feedback,
+clamps and bypass capacitors closer to U20. It also moved the Seed VIN
+bypass capacitor toward the VIN and ground pins. The six provisional
+CV cells use the input isolation, amplifier, filter and ADC-shunt
+relationships from the parameter circuit model as placement guides.
+The same 208 courtyard envelopes fit on one face within the existing
+board outline, connector datums and PROG reserves.
+[Parameter circuit model](../../hardware/eurorack/dev-v1-io/cv-input-prototype/parameter/parameter-cell-through-hole.cir)
+
+| Left-audio pad pair                   | Packed trial | Circuit-local trial |
+| ------------------------------------- | -----------: | ------------------: |
+| U20.1 to R202.2, input feedback       |      26.5 mm |              4.1 mm |
+| U20.1 to C203.2, input feedback       |      62.9 mm |             12.7 mm |
+| U20.7 to R206.2, output feedback      |      51.1 mm |              6.7 mm |
+| U20.7 to C204.2, output feedback      |      54.1 mm |             12.5 mm |
+| U20.8 to C201.1, positive rail bypass |      15.1 mm |             13.3 mm |
+| U20.4 to C202.1, negative rail bypass |      55.9 mm |              8.8 mm |
+
+These are straight-line spans between estimated pad centers. For the
+native placement, place feedback and bypass parts against their IC
+pins, then route those loops and the converter supply/return loops
+before packing the remaining passives. Check the J2 pad escape, the
+route to each Seed ADC and a continuous analog return. Inspect the
+critical routes individually and use schematic parity and DRC to
+review the completed placement. The 174 provisional sites still need
+their complete native pad assignments before this can qualify the
+single-sided assembly.
+[#34 schematic integration](https://github.com/tahoma/t3k-diy-euro/issues/34) ·
+[#35 placement review](https://github.com/tahoma/t3k-diy-euro/issues/35)
 
 ## Electrical cut and routing gates
 

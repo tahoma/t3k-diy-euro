@@ -1,6 +1,6 @@
 # Eurorack prototype fabrication waves
 
-Build the standalone Dev v1 first, then the processor-mated Dev v2 and shared Processor v1, then 6 HP T3K Mono, and finally 8 HP ST3K Stereo. Use findings from the bench and each assembled wave to revise every affected design before committing its next build. Build only the board revisions needed for each wave.
+Build the standalone Dev v1 first, then the processor-mated Dev v2 and shared Processor v1, then euT3K Mono, and finally euST3K Stereo. Use findings from the bench and each assembled wave to revise every affected design before committing its next build. Build only the board revisions needed for each wave.
 
 Keep schematics, layout, mechanical checks, and fabrication-package preparation moving in parallel. Complete design tasks when their drawings, analyses, checks, and test plans are reviewable. Keep powered and assembled-hardware checks in their own issues. The sequence applies to fabrication and assembly decisions. Each purchase requires separate authorization. [Roadmap](roadmap.md) · [Architecture](architecture.md)
 
@@ -23,12 +23,12 @@ rails. These measurements qualify the package and layout used for the
 product. Dev v1's through-hole results establish the circuit baseline.
 [Two-board placement and service clearances](two-board-cv-feasibility.md)
 
-## 3. T3K Mono v1
+## 3. euT3K Mono v1
 
-Apply the mated bench findings before ordering the 6 HP stack and faceplate. Build a revised Dev or Processor board with this wave if those findings require it. On the assembled Mono, verify left audio, rack power and USB, front-panel fit and access, and four-slot encoder operation with the existing bank and updater. Mono is the hardware MVP. Use the product workflow to review the exact fabrication package, identify the assembled lot, and record measured bring-up separately. [Package review #37](https://github.com/tahoma/t3k-diy-euro/issues/37) · [Assembly #38](https://github.com/tahoma/t3k-diy-euro/issues/38) · [Powered Mono smoke #129](https://github.com/tahoma/t3k-diy-euro/issues/129)
+Apply the mated bench findings before ordering the Mono stack and faceplate. Build a revised Dev or Processor board with this wave if those findings require it. On the assembled Mono, verify left audio, rack power and USB, front-panel fit and access, and four-slot encoder operation with the existing bank and updater. Mono is the hardware MVP. Use the product workflow to review the exact fabrication package, identify the assembled lot, and record measured bring-up separately. [Package review #37](https://github.com/tahoma/t3k-diy-euro/issues/37) · [Assembly #38](https://github.com/tahoma/t3k-diy-euro/issues/38) · [Powered Mono smoke #129](https://github.com/tahoma/t3k-diy-euro/issues/129)
 
-## 4. ST3K Stereo v1
+## 4. euST3K Stereo v1
 
-Apply Mono and bench findings before ordering the 8 HP stack. Include further Dev or Processor re-spins where the evidence warrants them. Use the measured stereo profiles to settle any design implications before the build. On assembled Stereo hardware, verify both audio paths, per-channel bypass, and the shared controls against the [electrical interface](interfaces.md). [Stereo DSP qualification #4](https://github.com/tahoma/t3k-diy-euro/issues/4) · [Stereo fabrication #130](https://github.com/tahoma/t3k-diy-euro/issues/130) · [Bring-up #39](https://github.com/tahoma/t3k-diy-euro/issues/39)
+Apply Mono and bench findings before ordering the Stereo stack. Include further Dev or Processor re-spins where the evidence warrants them. Use the measured stereo profiles to settle any design implications before the build. On assembled Stereo hardware, verify both audio paths, per-channel bypass, and the shared controls against the [electrical interface](interfaces.md). [Stereo DSP qualification #4](https://github.com/tahoma/t3k-diy-euro/issues/4) · [Stereo fabrication #130](https://github.com/tahoma/t3k-diy-euro/issues/130) · [Bring-up #39](https://github.com/tahoma/t3k-diy-euro/issues/39)
 
 Before ordering each wave, identify the reviewed source and fabrication package, BOM and stuffing options, and evidence from preceding builds that affects the proposed hardware. Record the decision to proceed or hold. If a measurement is missing or a failure could change that build, record the affected board, the required evidence, and the issue that owns it. Continue independent design work while it is resolved.

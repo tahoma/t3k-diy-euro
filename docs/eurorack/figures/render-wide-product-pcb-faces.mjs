@@ -200,12 +200,17 @@ function renderBoard(id, board, face, vertical, horizontal) {
     const allReserves = board.reserves.filter(p=>p.face===face);
     const reserve = allReserves.filter(p=>/prog|sweep|boot|slot|notch|relief/i.test(p.ref) && !/original/i.test(p.ref));
     const paint = [outline+` id="board-${kind}" fill="url(#mask)" stroke="#6c806b" stroke-width=".31"/>`];
-    for(const span of reserve) {
+    const reserveInk = [];
+    for (const span of reserve) {
         const [w,h]=size(span.box);
         const [x,y]=span.box;
-        paint.push(`<g class="reserve"><title>${esc(span.ref)}</title>${rect(x,y,w,h,'fill="url(#cable-hatch)" stroke="#d8a05f" stroke-width=".29" stroke-dasharray="1.1 .65" rx=".20"')}</g>`);
+        reserveInk.push(`<g class="reserve"><title>${esc(span.ref)}</title>${rect(x,y,w,h,'fill="url(#cable-hatch)" stroke="#d8a05f" stroke-width=".29" stroke-dasharray="1.1 .65" rx=".20"')}</g>`);
     }
-    for(const placed of board.fixed.filter(p=>p.face!==face)) {
+    if (reserveInk.length) {
+        const clip = `laminate-${kind}`;
+        paint.push(`<defs><clipPath id="${clip}">${outline}/></clipPath></defs><g clip-path="url(#${clip})">${reserveInk.join('')}</g>`);
+    }
+    for (const placed of [...board.fixed, ...board.packed].filter(p => p.face !== face)) {
         if (!/Seed3/.test(placed.package ?? '')) paint.push(...(placed.tails ?? []).map(platedTail));
     }
     for (const packed of board.packed.filter(p=>p.face===face)) paint.push(component(packed));
@@ -218,16 +223,23 @@ function renderBoard(id, board, face, vertical, horizontal) {
     if(id==='processor'&&face==='B') fixed.push(seedOverlay());
     const labels = fixed.filter(p=>p.id).map(p=>p.id);
     labels.push(...Object.values(controls).flatMap(p=>p.label?[p.label]:[]));
+    if (id === 'processor' && face === 'F') {
+        const audioAmplifier = board.packed.find(site => site.ref === 'U20');
+        if (audioAmplifier) {
+            const [x, y] = center(audioAmplifier.box);
+            labels.push([x, y + .4, 'U20', 1.1]);
+        }
+    }
     paint.push(...fixed.map(p=>p.svg));
     const silk = labels.map(([x,y,text,pixels])=>mark(projectX(x),projectY(y),text,(pixels??1.55)*scale)).join('');
-    const description = `${id==='processor'?'Shared Processing':id==='mono'?'T3K Mono I/O':'ST3K Stereo I/O'} ${face==='F'?'front':'back'} face`;
+    const description = `${id === 'processor' ? 'Shared Processing' : panels[id].panel_mark.name + ' I/O'} ${face === 'F' ? 'front' : 'back'} face`;
     return `<g class="pcb-face" data-board="${id}" data-face="${face}" aria-label="${description}"><title>${description}</title><g transform="translate(${round(originX)} ${round(originY)}) scale(${signedScale} ${scale})">${paint.join('')}</g>${silk}</g>`;
 }
 
 const boards = [
-    {id:'mono',title:'T3K Mono',detail:'8 HP I/O',faces:['Panel side','Processing side'],filled:'B'},
+    {id:'mono',title:panels.mono.panel_mark.name,detail:'8 HP Mono I/O',faces:['Panel side','Processing side'],filled:'B'},
     {id:'processor',title:'Shared Processing',detail:'39 × 113 mm',faces:['I/O side','Rack side'],filled:'F'},
-    {id:'stereo',title:'ST3K Stereo',detail:'10 HP I/O',faces:['Panel side','Processing side'],filled:'B'},
+    {id:'stereo',title:panels.stereo.panel_mark.name,detail:'10 HP Stereo I/O',faces:['Panel side','Processing side'],filled:'B'},
 ];
 
 const pictures = boards.map((spec,i) => {
@@ -250,7 +262,7 @@ const iconY=805;
 const key = [
     [31,rect(31,iconY-11,24,13,'fill="#263537" stroke="#ba9861" stroke-width="2" rx="2"'),'Component outline'],
     [282,circ(289,iconY-5,5,`fill="${bronze}"`)+circ(289,iconY-5,2.5,'fill="#132320"'),'Plated pad or solder tail'],
-    [584,rect(584,iconY-12,24,14,'fill="url(#cable-hatch)" stroke="#d69148" stroke-width="1.3" stroke-dasharray="3 2" rx="2"'),'PROG clearance reserve'],
+    [584,rect(584,iconY-12,24,14,'fill="url(#cable-hatch)" stroke="#d69148" stroke-width="1.3" stroke-dasharray="3 2" rx="2"'),'PROG component clearance'],
     [1393,`<path d="M1393 ${iconY-13}v8h${10*scale}v-8" fill="none" stroke="#486059" stroke-width="1.4"/>`,'10 mm'],
 ];
 const legend = key.map(([x,svg,title])=>svg+label(x+(title==='10 mm'?58:35),iconY,title,'class="body-text"')).join('');
@@ -270,9 +282,9 @@ text{font-family:Arial,Helvetica,sans-serif;fill:#233c37}.headline{font-weight:7
 </style>
 <rect width="100%" height="100%" fill="#ecf1ed"/>
 ${label(28,49,'Wider Eurorack PCB mockups','class="headline"')}
-${label(28,78,'Same scale · One SMT assembly side per PCB · Proposed 8 HP Mono and 10 HP Stereo','class="body-text"')}
+${label(28,78,'Same scale · Single-sided SMT placement trial · 8 HP Mono and 10 HP Stereo','class="body-text"')}
 ${pictures.join('\n')}
 ${legend}
-${label(31,847,'Trial footprints and mechanical envelopes. Routing, actual cable motion, and assembled clearances remain open.','class="body-text"')}
+${label(31,847,'PCB silhouettes show the trial PROG cutouts. Routing, cable motion, and assembled clearances remain open.','class="body-text"')}
 </svg>\n`);
 execFileSync('rsvg-convert',['--zoom','1.6',artwork,'-o',join(output,'wide-product-pcb-faces.png')]);
