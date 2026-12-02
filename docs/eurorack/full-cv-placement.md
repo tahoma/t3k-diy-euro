@@ -142,8 +142,27 @@ The pot and switched-jack signals enter Params from Mono I/O and the
 conditioned outputs return to Mono I/O for J2. Supply the daughterboard
 from the qualified rails and returns already carried to the I/O side.
 Keep the direct Mono-to-Processor J1/J2 path and keep raw rack CV off the
-ADC-ready output contacts. Select the additional connector and its
-solder and removal access only after the in-gap volume check.
+ADC-ready output contacts. A 24-position through-hole pair gives six
+selected inputs and six conditioned returns room for supply, reference
+and ground contacts. The Harwin M50 candidate has a 15.64 × 3.40 mm body
+envelope and mates at 5.40 mm. With a 1.6 mm Params PCB in the existing
+10 mm gap, 3.0 mm remains behind Params before solder tails and opposing
+parts. Its unpolarized mate would need an asymmetric mounting datum.
+[Connector drawings and mating chart](component-datasheets.md#optional-params-connector)
+
+A static 0.25 mm XY screen checked both axial orientations of that body
+between J1 and J2 in the common 6 HP Processor span. It used existing
+rear courtyards, opposite-face solder-tail projections and the PROG
+reserve. The Mono base had no opening even for the bare body. Stereo
+had a rear pocket in its base with a 0.5 mm reserve around the body.
+Both I/O-side SMT trials ran out of openings once their provisional CV
+placements were included. Any Params layout needs to reserve the header
+before repacking and check its exact pad clearances on the front, mounting
+hardware, opposing Processor heights and straight withdrawal access.
+For example, a horizontal reservation at (110, 88) mm in the shared
+board datum would move Mono D20, D21, D22 and R20 on the base. The same
+reservation overlaps Processor D201, D202 and some Seed socket tails in
+projection. Resolve those overlaps in Z before choosing that location.
 
 Compare this envelope against a repacked two-board assembly with smaller
 protection parts or redistributed references. Check screws, solder joints,

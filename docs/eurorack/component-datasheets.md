@@ -42,6 +42,13 @@ Preserve through-hole connectors, pots, encoder, switches and jacks.
 | Yageo `RC0805FR-0710KL`      | [0805 resistor data](https://www.yageogroup.com/component-documentation/download/specsheet/RC0805FR-0710KL)                                                 | Representative 10 kΩ, 1% low-power SMT pricing and placement sample.                    |
 | KEMET `C0805C104K5RACTU`     | [0805 capacitor data](https://search.kemet.com/component-documentation/download/specsheet/C0805C104K5RACTU)                                                 | Representative 100 nF, 50 V X7R decoupler. Verify effective capacitance for each site.  |
 
+### Optional Params connector
+
+| Part                 | Datasheet or drawing                                                                                                                           | Candidate use                                                                                                              |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Harwin `M50-3501242` | [Plug drawing](https://www.harwin.com/products/M50-3501242)                                                                                    | 24-position through-hole plug at 1.27 mm pitch.                                                                            |
+| Harwin `M50-3001245` | [Socket drawing](https://www.harwin.com/products/M50-3001245), [mating chart](https://cdn.harwin.com/pdfs/Harwin_Product_Catalog_page_236.pdf) | Through-hole socket giving a nominal 5.40 mm board spacing with this plug. Screened for the optional Params daughterboard. |
+
 ### Protected CV prototypes
 
 | Part                                                 | Datasheet or drawing                                                                                                                                                    | Candidate use                                                                                                              |
