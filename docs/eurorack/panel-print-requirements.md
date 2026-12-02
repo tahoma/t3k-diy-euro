@@ -24,19 +24,17 @@ feature, get the chosen printer's limit and inspect a printed sample of that fea
 
 The wide [euT3K](../../hardware/panel/concept/artwork/eut3k-panel-wordmark.svg)
 and [euST3K](../../hardware/panel/concept/artwork/eust3k-panel-wordmark.svg)
-marks are horizontally centered. Mono measures 17.55 × 3.98 mm with its
-top 1.20 mm below the panel edge. The `e` stays at its original size.
-The narrowed `u` sits beneath the T crossbar and its exit stroke joins
-the T stem. The Stereo mark measures 25.70 × 3.98 mm with its top
-1.10 mm below the panel edge. Each mark retains a connected ink path
+marks are horizontally centered, with their tops 1.20 mm below the panel edge.
+Both use the [same cursive outline](../../hardware/panel/concept/artwork/eu-prefix.svg)
+at the same size. Mono measures 17.55 × 3.98 mm and Stereo measures 24.65 × 3.98 mm. Each mark retains a connected ink path
 under a 0.25 mm round probe, and all four enclosed cutouts admit a 0.30 mm
 probe. The script body clears the adjacent capital before the intended
-join by at least 0.35 mm on Mono and 0.37 mm on Stereo. The marks clear the
+join by at least 0.35 mm on both variants. The marks clear the
 display window by at least 2.71 mm and the upper PROG screw head by
 at least 6.51 mm.
 
 The wordmarks clear the swept Ø6.3 mm rack washers by 0.38 mm on Mono
-and 0.82 mm on Stereo. The closest bottom audio legend clears the
+and 1.34 mm on Stereo. The closest bottom audio legend clears the
 washer sweep by 0.17 mm and the actual slot edge by 1.82 mm. Inspect
 the wordmarks and lower legends on an actual-size proof with the rack
 hardware used for the fit check. A 7.0 mm head reaches 0.35 mm farther

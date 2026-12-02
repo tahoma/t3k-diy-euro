@@ -81,8 +81,8 @@ define the common target for cap height, ink width and spacing.
 
 Active layouts set `artwork_style: "pedal"`: black panel, light regular Arial Narrow label outlines
 and solid wordmarks derived from the original pedal artwork. The wide layouts
-apply joined cursive `eu` prefixes and center the 17.55 mm euT3K and
-25.70 mm euST3K wordmarks between the upper rack slots. Both faces use
+use the same joined cursive `eu` outline and center the 17.55 mm euT3K and
+24.65 mm euST3K wordmarks between the upper rack slots. Both faces use
 four centered slots on the fixed threaded-strip grid. The two upper
 Mono slots are 4.4 × 3.2 mm. The lower Mono slots and the four Stereo
 slots are 5.4 × 3.2 mm. The wide layout source sets their positions

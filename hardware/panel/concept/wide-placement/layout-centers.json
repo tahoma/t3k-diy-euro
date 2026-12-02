@@ -44,7 +44,8 @@
       "name": "euST3K",
       "wordmark_svg": "eust3k-panel-wordmark.svg",
       "align": "center",
-      "wordmark_width_mm": 25.69975
+      "wordmark_width_mm": 24.65,
+      "name_y_mm": 5.18449
     },
     "centers": {
       "display": [14.40, 12.15], "usb": [45.66, 20.25], "pot_preset": [32.25, 27.40], "cv_preset": [18.25, 26.90],

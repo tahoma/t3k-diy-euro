@@ -10,8 +10,8 @@ SMT assembly face in the placement screen. Mono `SEL` is centered in
 its row. Stereo `SEL.CV` and `SEL` straddle the centerline by 7.00 mm
 each. Mono `SEL.CV` stays in the bottom row between IN and OUT. PROG
 stays at the right edge with the screw-mounted opening.
-The centered wordmarks join the lowercase cursive `eu` to the solid
-capitals. On Mono, the `u` tucks beneath the T crossbar. Each panel has
+The centered wordmarks join the same lowercase cursive `eu` outline to
+the solid capitals at matching print height. On Mono, the `u` tucks beneath the T crossbar. Each panel has
 four rack slots centered on the fixed threaded-strip grid. The rows
 are 3.00 and 125.50 mm below the top edge. The columns are 7.47 and 32.87 mm
 from the finished left edge on euT3K, and 7.47 and 43.03 mm on euST3K.
