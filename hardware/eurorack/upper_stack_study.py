@@ -11,8 +11,8 @@ import cadquery as cq
 
 from display_stack_study import houkem_body, houkem_lead_positions
 from usb_adt_13p_clip_study import VARIANTS, export_assembly
-from usb_j1_stack_study import CORE_BACK, CORE_FRONT, FACE_BACK, IO_BACK, IO_FRONT, box, centered, panel_geometry
-from usb_seed_route_study import PORT_Y, PORT_Z
+from usb_j1_stack_study import CORE_BACK, CORE_FRONT, CORE_TOP, FACE_BACK, IO_BACK, IO_FRONT, box, centered, panel_geometry
+from usb_seed_route_study import PORT_Y, PORT_Z, SEED_UNDERSIDE
 
 
 DEPTH = 39.8
@@ -52,7 +52,8 @@ def round_result(value):
     return round(value, 3)
 
 
-def trial(width, placements, name, revised, output, display_lift=0):
+def trial(width, placements, name, revised, output, display_lift=0, processor_step=None,
+          seed_step=None, processor_j1_x=None):
     mono = name == 't3k-mono'
     core_left = (width - 28.0) / 2
     dx, dy = [placements['display'][key] for key in ('x_mm', 'y_mm')]
@@ -60,6 +61,8 @@ def trial(width, placements, name, revised, output, display_lift=0):
     ux = 25.55 if mono else 35.50
     sx, sy = ((12.55 if mono else 22.50), 27.40) if revised else ((14.30 if mono else 24.25), 26.90)
     local_jx, jy = (9.80, 17.64) if revised else (10.50, 17.20)
+    if processor_j1_x is not None:
+        local_jx = processor_j1_x
     jy -= display_lift / 2
     jx = core_left + local_jx
 
@@ -140,16 +143,42 @@ def trial(width, placements, name, revised, output, display_lift=0):
         assert measured['boot_encoder_pad_overlap_mm3'] > 1e-6
     assert measured['minimum_bend_depth'] > DEPTH and measured['seed_plug_depth'] > DEPTH
 
+    boards = {'face': face, 'I/O_with_notch': io, 'processor_with_notch': processor}
+    processor_models = {}
+    if processor_step is not None:
+        # KiCad STEP uses y up and exports the back board surface at z=0.
+        # The supplied STEP has its XY origin at the top left of the PCB outline.
+        processor = processor_step.rotate((0, 0, 0), (1, 0, 0), 180).translate(
+            (core_left, CORE_TOP, CORE_BACK)
+        )
+        del boards['processor_with_notch']
+        processor_models['KiCad_processor'] = processor
+        measured['kicad_processor_depth_mm'] = processor.BoundingBox().zmax
+        measured['kicad_processor_to_prog_boot_overlap_mm3'] = processor.intersect(boot).Volume()
+        measured['kicad_processor_to_seed_plug_sweep_overlap_mm3'] = max(
+            processor.intersect(plug).Volume() for plug in plugs.values()
+        )
+        if seed_step is not None:
+            seed = seed_step.translate((seed_x - 9, PORT_Y + 1.28, SEED_UNDERSIDE))
+            processor_models['Seed3_Rev5'] = seed
+            measured['kicad_processor_to_seed_distance_mm'] = processor.distance(seed)
+
     if output:
-        study = 'raised-window' if display_lift else ('clearance-trial' if revised else 'initial-trial')
-        export_assembly(output / f'{name}-{study}.step', (
-            ((0.65, 0.68, 0.70), {'face': face, 'I/O_with_notch': io, 'processor_with_notch': processor}),
+        if processor_step is not None:
+            study = 'kicad-processor'
+        else:
+            study = 'raised-window' if display_lift else ('clearance-trial' if revised else 'initial-trial')
+        groups = (
+            ((0.65, 0.68, 0.70), boards),
             ((0.82, 0.52, 0.26), {'J1': j1}),
             ((0.20, 0.52, 0.74), {'display': display, 'socket_tails': display_tails, **sockets}),
             ((0.38, 0.55, 0.45), {'encoder': encoder, 'encoder_pads': encoder_pads, **selector_cv}),
             ((0.58, 0.28, 0.28), {'flange': flange, 'boot_budget': boot, 'bend': bend,
                                    'upper_screw': screws[0], 'lower_screw': screws[1], 'seed_plug': plugs['seed_plug_withdrawal_0mm']}),
-        ))
+        )
+        if processor_models:
+            groups += (((0.24, 0.48, 0.35), processor_models),)
+        export_assembly(output / f'{name}-{study}.step', groups)
     return {
         'j1_processor_x_panel_y_mm': [local_jx, jy],
         'sel_center_mm': [sx, sy], 'display_center_mm': [dx, dy],
@@ -163,8 +192,23 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path)
     parser.add_argument('--step', action='store_true', help='also export the STEP studies')
+    parser.add_argument('--processor-step', type=Path, help='also export both upper assemblies with the KiCad processor STEP, origin at the outline top left')
+    parser.add_argument('--processor-j1-x', type=float, metavar='MM',
+                        help='J1 center from the left edge for the KiCad processor assembly (default 9.80 mm)')
     args = parser.parse_args()
+    if args.processor_j1_x is not None and args.processor_step is None:
+        parser.error('--processor-j1-x requires --processor-step')
     args.output.mkdir(parents=True, exist_ok=True)
+    processor_step = cq.importers.importStep(str(args.processor_step)).val() if args.processor_step else None
+    seed_step = None
+    if processor_step is not None:
+        bounds = processor_step.BoundingBox()
+        if any(abs(a - b) > 0.05 for a, b in zip(
+            (bounds.xmin, bounds.xmax, bounds.ymin, bounds.ymax), (0.0, 28.0, -113.0, 0.0)
+        )):
+            parser.error('processor STEP must use the outline top-left origin and the 28 × 113 mm trial envelope')
+        seed_file = Path(__file__).resolve().parents[1] / 'pcb' / '3d-models' / 'ES_Daisy_Seed3_Rev5.step'
+        seed_step = cq.importers.importStep(str(seed_file)).val()
     results = {}
     for file, layout, name in VARIANTS:
         width, placements = panel_geometry(file, layout)
@@ -173,6 +217,11 @@ def main():
             'clearance_trial': trial(width, placements, name, True, args.output if args.step else None),
             'raised_window': trial(width, placements, name, True, args.output if args.step else None, display_lift=0.70),
         }
+        if processor_step is not None:
+            results[name]['kicad_processor'] = trial(
+                width, placements, name, True, args.output, processor_step=processor_step,
+                seed_step=seed_step, processor_j1_x=args.processor_j1_x
+            )
     (args.output / 'measurements.json').write_text(json.dumps(results, indent=2) + '\n')
 
 

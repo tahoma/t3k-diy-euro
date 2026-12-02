@@ -297,10 +297,11 @@ reference for a cabled fixture.
 ### KiCad placement and assembly preview
 
 The [processor PCB](../../hardware/eurorack/processor/t3k-euro-processor.kicad_pcb)
-has 51 placed schematic-linked footprints, including the Seed3 socket, J1/J2
+has 55 placed schematic-linked footprints, including the Seed3 socket, J1/J2
 mating patterns, power inlet and regulation, left audio and bypass, and encoder
-support. The board is unrouted. The four optional MIDI footprints J4 and R4–R6
-remain unplaced.
+support. The unrouted trial places J4 and R4–R6. J4 is DNP. The
+[current Processor and Mono placement trial](mono-processor-placement-trial.md)
+records the projected service clearance and the space needed for control circuits.
 
 ![KiCad 3D views of the processor rough-in](figures/processor-rough-in-kicad.png)
 
@@ -379,10 +380,10 @@ row, so break the signals out away from the rows. A layer split is a candidate
 for #35. Verify pad escape, a continuous reference, separation from the
 converter and left audio return, and the longer path to the ADC.
 
-The product hardwire update has zero physical DRC errors. KiCad reports 28
-silkscreen warnings, 115 unrouted connections and four schematic-parity
-findings for the unplaced MIDI footprints. PROG relief, component clearances
-to the I/O board and routing remain open.
+The current trial has zero physical DRC errors and zero schematic-parity
+findings. KiCad reports 28 inherited silkscreen warnings and 123 unrouted
+connections. PROG relief, component clearances to the I/O board and routing
+remain open.
 
 ### Common control circuitry on the processor
 
