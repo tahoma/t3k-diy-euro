@@ -144,8 +144,10 @@ PRESET presence still determine which functions the fixture can exercise.
    inputs and measure noise, mismatch and crosstalk.
 3. Measure the settled ID in all sixteen positions. Under [#24](https://github.com/tahoma/t3k-diy-euro/issues/24),
    log raw samples, normalized ratios and distance to the window edge at boot
-   and during scans with A6 swinging across its range. Confirm that `0x3`–`0xF`
-   report unsupported codes. Test open/high, a deliberate short/low and power/USB
+   and during scans with A6 swinging across its range. Positions `0x3` and `0x4` emulate Mono v2
+   and Stereo v2. Confirm that firmware diagnoses those identities as unsupported until it has
+   explicit support for them. Confirm that reserved `0x5`–`0xF` report unsupported codes.
+   Test open/high, a deliberate short/low and power/USB
    sequencing. Repeat on the assembled carrier under [#81](https://github.com/tahoma/t3k-diy-euro/issues/81).
 
 The mated KiCad draft covers both analog channels and all sixteen ID settings. Single-board

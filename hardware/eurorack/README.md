@@ -34,10 +34,13 @@ mechanical layers. Fit the fixed hardware and access volumes first, then place
 enough audio, power and CV components to see whether the return paths and routing
 channels are credible. Use the 6 HP stack to size the shared processor.
 Continue processor, Mono and Stereo schematic and placement work alongside Dev v1.
-The mated projects use a SOIC-8 placement trial for their captured audio and
-gate ICs. Dev v1 remains through-hole. Compare 0603-or-larger hand-solderable
-SMT passives where fit or routing is tight. Record the routing, cost and kit
-assembly trade-offs before selecting other packages for the product.
+If the through-hole trial exposes a routing or fit constraint, capture a targeted large or
+medium hand-solderable SMT passive placement for comparison. Record the routing, cost and
+kit assembly trade-offs before owner selection.
+Keep the through-hole product project files as v1. Use separate v2 layouts
+for the [full CV SMT study](../../docs/eurorack/full-cv-placement.md).
+The study includes the complete candidate inventory and identifies which
+board owns each group in the Dev v2 and product stacks.
 
 Use KiCad's **3D Viewer** for individual boards and STEP exports for the mechanical
 assembly. KiCad's **Physical Stackup** describes the layers within one PCB. The

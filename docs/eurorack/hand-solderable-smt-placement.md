@@ -1,5 +1,9 @@
 # 6 HP single-face SMT placement screen
 
+This package-only trial records the #143 geometry. The
+[full CV placement study](full-cv-placement.md) reuses it for the separate
+SMT v2 layouts and uses the through-hole product circuits for v1.
+
 The captured Processor audio amplifier moves from DIP-8 to SOIC-8 in this
 trial, recovering about **65 mm²** on the I/O-facing side. The six ordinary CV
 conditioners still need a placement or partition study. The closest

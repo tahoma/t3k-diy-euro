@@ -80,12 +80,13 @@ records the #16 trial for common CV conditioning and the area recovered by movin
 right-channel circuitry to the mated Stereo I/O board.
 Develop Dev v2, Processor, Mono and Stereo in parallel with Dev v1. Follow the
 [fabrication waves](fabrication-waves.md) for physical builds and feedback between them.
-Use the through-hole placement study as the 6 HP comparison baseline. The mated
-Dev v2, Processor, Mono and Stereo drafts trial the same 1.27 mm-pitch SOICs
-for audio and gate qualification. Compare 0603-or-larger SMT passives where
-area or routing is tight and keep the mechanically loaded connectors and
-controls through-hole. Review fit, routing, costs and kit assembly before
-selecting further packages.
+Use the through-hole Processor, Mono and Stereo v1 drafts as the 6 HP
+comparison baseline. Dev v2 and the separate product v2 trials use the
+same 1.27 mm-pitch SOICs for audio and gate qualification. Compare 0603-or-larger
+SMT passives where area or routing is tight and keep mechanically loaded
+connectors and controls through-hole. Review fit, routing, costs and kit
+assembly before selecting further packages.
+[Full CV placement and board roles](full-cv-placement.md)
 
 ## Single-board Dev v1
 
@@ -117,10 +118,11 @@ in the ADC scan; the encoder frees no ADC. Profile identity is latched before au
 
 The core/reference-side resistor and front-end coding resistor produce ratiometric voltage bands.
 The [permanent 16-code map](frontend-identification.md) defines fixed guarded windows: `0x0` is
-Dev v1 for the initial development board, `0x1` is mono v1, `0x2` is stereo v1, and `0x3`–`0xF` remain
-unassigned. Dev v1's operational capabilities remain unspecified. The module profiles require
-qualified PRESET presence sensing; the actual detector and its hardware validation remain pending. The other eight
-reserved source-presence inputs are not enabled for v1.
+Dev v1 for the initial development board, `0x1` is Mono v1, `0x2` is Stereo v1, `0x3` is Mono v2
+and `0x4` is Stereo v2. Codes `0x5`–`0xF` remain unassigned. Dev v1's operational capabilities remain
+unspecified. Both module revisions require qualified PRESET presence sensing. Detector validation
+and firmware support for the v2 profiles remain open. #56 owns future qualification of the other
+eight reserved source-presence inputs.
 Reject rail-zone, ambiguous or unsupported readings. #14/#20/#34 choose rail, parts and connector/return
 details; #24 qualifies acquisition and implements startup identification, thresholds and invalid-ID behavior.
 The code can identify channel count and revision/capabilities, but future sensing is usable only

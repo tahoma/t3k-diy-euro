@@ -8,7 +8,8 @@ footprints at the current artwork centers. The display and PROG have
 provisional mechanical envelopes. Both boards are unrouted. The missing
 ordinary and SEL.CV circuitry belongs to #16, and the physical fit and
 layout decisions belong to #20 and #35.
-[SOIC and compact-passive fit trial](hand-solderable-smt-placement.md) ·
+[Full CV v1 and v2 placement comparison](full-cv-placement.md) ·
+[Earlier SOIC and compact-passive fit trial](hand-solderable-smt-placement.md) ·
 [CV designs and test limits](protected-cv-prototypes.md) ·
 [Placement issue #35](https://github.com/tahoma/t3k-diy-euro/issues/35)
 

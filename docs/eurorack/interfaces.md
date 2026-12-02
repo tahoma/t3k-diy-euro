@@ -445,12 +445,11 @@ from an unsupported or unstable reading.
 #24 checks ADC source impedance/acquisition settling, implements the fixed supported-code windows
 and explicit invalid-ID behavior, and samples/latches a stable supported identity before audio startup.
 The [permanent 16-code map](frontend-identification.md) assigns `0x0` to Dev v1 for the initial
-development board, `0x1` to mono v1 and `0x2` to stereo v1; `0x3`–`0xF` stay unassigned. Dev v1's channel
-count and capabilities remain unspecified; both module profiles require PRESET-only detection,
-without claiming it has been qualified or enabling the other eight future flags. The reserved
-windows follow the nominal outputs of single E24 resistors. The three assigned windows and both
-invalid rail zones retain their original thresholds. Hardware qualification remains open. A profile must
-explicitly state qualified presence support before #56 uses it.
+development board, `0x1` to Mono v1, `0x2` to Stereo v1, `0x3` to Mono v2 and `0x4` to Stereo v2.
+Codes `0x5`–`0xF` stay unassigned. Dev v1's channel count and capabilities remain unspecified. Both
+module revisions require PRESET insertion detection. The existing E24 resistors, voltage windows
+and invalid rail thresholds apply unchanged. Hardware qualification and v2 firmware support remain
+open. A profile must explicitly state qualified presence support before #56 uses it.
 Front-board exchange is power-off only. One image selects the mono left-channel or independent stereo
 left/right profile, with six shared parameter pot/CV mappings and one PRESET encoder/CV mapping. Identity does not establish
 measured stereo DSP capacity or sensing reliability. See [ADR 0005](decisions/0005-seed3-resource-allocation.md).

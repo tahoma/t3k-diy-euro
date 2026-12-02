@@ -19,9 +19,9 @@ Decode the ratio `x = V_ID / V_REF`. The reference is the ADC reference domain. 
 pull-up uses Seed3 H21/3V3A, whose tracking of the actual ADC reference is a bench check.
 
 Each code uses one standard E24 coding resistor against the 10 kΩ pull-up. The ratio in
-the table is the nominal divider output. For assigned codes `0x0`–`0x2`, keep the original
-acceptance windows. For reserved codes `0x3`–`0xF`, round the nominal divider output to
-the nearest 10-bit count and place the window 16 counts either side. Each window includes
+the table is the nominal divider output. The original `0x0`–`0x2` acceptance windows stay fixed.
+For `0x3`–`0xF`, the existing windows use the nominal divider output rounded to
+the nearest 10-bit count, with bounds 16 counts on either side. Each window includes
 its lower bound and excludes its upper bound. Windows span 32 counts (3.125% of full
 scale). The closest neighboring windows have 22 invalid counts (2.15% of full scale)
 between them. The [Dev v1 divider table](dev-v1-audio-and-id.md#panel-id-shunt) lists the
@@ -42,16 +42,18 @@ measurement. The current pedal firmware only scans A0–A5.
 The following table is generated from [resource-allocation.json](resource-allocation.json).
 Code `0x0` is **Dev v1**, the initial development-board identity for the modules. Its channel count
 and sensing capabilities remain to be defined; assigning its identity does not qualify an operational
-profile or enable MIDI. Codes `0x1` and `0x2` identify **mono v1 (T3K)** and **stereo v1 (ST3K)**, respectively.
-Both module profiles now **require PRESET CV insertion detection** for the accepted push-encoder
-selector. This is a design requirement, not a claim that detection is implemented or qualified.
-The eight other parameter/bypass presence flags stay reserved for future MIDI and are ignored by v1.
-Codes `0x3`–`0xF` remain reserved without an assigned identity or capabilities; a decoder may recognize
-their voltage band, but firmware must reject them as unsupported until an explicit assignment is adopted.
+profile or enable MIDI. Codes `0x1` and `0x2` identify **Mono v1 (T3K)** and **Stereo v1 (ST3K)**.
+Codes `0x3` and `0x4` identify **Mono v2** and **Stereo v2** using the existing 2.7 kΩ and 3.9 kΩ
+bands. Distinct identities let firmware select each panel revision's profile explicitly once it is
+supported. Both revisions require PRESET CV insertion detection for the push-encoder selector.
+Hardware qualification and firmware support for the v2 identities remain open. The eight other
+parameter/bypass presence flags require separate qualification before use.
+Codes `0x5`–`0xF` remain reserved. Firmware must reject a recognized band as unsupported unless it
+has an explicitly supported profile for that identity.
 
 The machine map separates `preset_cv_presence_required` from `preset_cv_presence_qualified`.
-For mono v1 and stereo v1 these are `true` and `false`, respectively; Dev v1 and unassigned codes keep
-both unspecified. The older `presence_sensing` field records qualification of future MIDI sensing,
+For both revisions of the mono and stereo front ends these are `true` and `false`, respectively.
+Dev v1 and unassigned codes keep both unspecified. The older `presence_sensing` field records qualification of future MIDI sensing,
 not whether PRESET detection is required. Its `false` values must not cause firmware to ignore the
 required PRESET flag or claim that it is already usable. #24/#28 must qualify patched-0 V-safe PRESET
 detection before an operational module profile can claim that capability. #56 owns qualification of
@@ -60,9 +62,9 @@ the additional future MIDI sensing and arbitration.
 On 2026-11-28, the initial plan inserted Dev v1 at `0x0`, shifting Mono v1 from `0x0` to
 `0x1` and Stereo v1 from `0x1` to `0x2` while retaining the original windows. The 2026-11-29
 one-resistor revision moved the unassigned windows around the actual E24 ratios before
-board fabrication or ID firmware implementation. It preserves all three assigned
-windows and both invalid rails. Issue #7's push-encoder and required PRESET-detection
-contract applies to the same module profiles.
+board fabrication or ID firmware implementation. Adding Mono v2 and Stereo v2 keeps all 16
+window edges, coding resistors and invalid rail bands as defined by that revision. The push-encoder
+and required PRESET detection remain tied to issue #7.
 
 <!-- FRONTEND_ID_BANDS_START -->
 | Code  | Coding resistor | Nominal (% Vref) | Accepted V_ID / V_REF   | libDaisy sample (16-bit) | 10-bit example | Assignment                                                                                      |
@@ -70,8 +72,8 @@ contract applies to the same module profiles.
 | `0x0` | 330 Ω           | 3.1946%          | `[1/64, 3/64)`          | `[1024, 3072)`           | `[16, 48)`     | `dev_v1`; capabilities TBD; no automatic profile enablement                                     |
 | `0x1` | 1 kΩ            | 9.0909%          | `[5/64, 7/64)`          | `[5120, 7168)`           | `[80, 112)`    | `mono_v1`; 1 channel; PRESET presence required, unqualified; future MIDI sensing unqualified    |
 | `0x2` | 1.8 kΩ          | 15.2542%         | `[9/64, 11/64)`         | `[9216, 11264)`          | `[144, 176)`   | `stereo_v1`; 2 channels; PRESET presence required, unqualified; future MIDI sensing unqualified |
-| `0x3` | 2.7 kΩ          | 21.2598%         | `[101/512, 117/512)`    | `[12928, 14976)`         | `[202, 234)`   | Reserved; unassigned                                                                            |
-| `0x4` | 3.9 kΩ          | 28.0576%         | `[271/1024, 303/1024)`  | `[17344, 19392)`         | `[271, 303)`   | Reserved; unassigned                                                                            |
+| `0x3` | 2.7 kΩ          | 21.2598%         | `[101/512, 117/512)`    | `[12928, 14976)`         | `[202, 234)`   | `mono_v2`; 1 channel; PRESET presence required, unqualified; future MIDI sensing unqualified    |
+| `0x4` | 3.9 kΩ          | 28.0576%         | `[271/1024, 303/1024)`  | `[17344, 19392)`         | `[271, 303)`   | `stereo_v2`; 2 channels; PRESET presence required, unqualified; future MIDI sensing unqualified |
 | `0x5` | 5.1 kΩ          | 33.7748%         | `[165/512, 181/512)`    | `[21120, 23168)`         | `[330, 362)`   | Reserved; unassigned                                                                            |
 | `0x6` | 6.8 kΩ          | 40.4762%         | `[199/512, 215/512)`    | `[25472, 27520)`         | `[398, 430)`   | Reserved; unassigned                                                                            |
 | `0x7` | 9.1 kΩ          | 47.644%          | `[59/128, 63/128)`      | `[30208, 32256)`         | `[472, 504)`   | Reserved; unassigned                                                                            |
@@ -89,8 +91,8 @@ At a 3.3 V reference the acceptance windows are about 103.1 mV wide and adjacent
 windows are separated by at least 70.9 mV. Verify the ratios against the actual reference.
 
 The [Dev v1 panel ID selector](dev-v1-audio-and-id.md#panel-id-shunt) provides
-one shunt position for each of the 16 voltage bands. Positions `0x0`–`0x2`
-emulate the three assigned identities. Positions `0x3`–`0xF` let the bench
+one shunt position for each of the 16 voltage bands. Positions `0x0`–`0x4`
+emulate the five assigned identities. Positions `0x5`–`0xF` let the bench
 fixture exercise the reserved codes and their rejection path. An empty
 selector exercises invalid-high.
 
@@ -107,6 +109,23 @@ for the boot and defines explicit invalid-ID startup behavior. Continued ADC sca
 the selected profile during use. Front ends are exchanged only with power off. Never round a gap to
 the closest code or fall back silently to another channel count or capability set.
 
+## Processor identity option
+
+The eight allocated scan channels use A0–A7. Seed3 A10 is ADC-capable
+on D25/PA0, physical header 32. In the current pin plan that pad has
+the internal `EXP_GPIO_D25` route and the preferred SPI software
+chip-select role. A local Processor divider on A10 would use a ninth
+scan index and require a deliberate decision about that expansion
+contact and SPI chip-select. The stock pedal also drives D25 as an LED
+output. Review its boot behavior before attaching an ID circuit.
+
+Keep Processor and panel identity independent if Processor variants
+eventually need different firmware behavior. Compare an A10 divider
+with a board identity read on the existing I²C bus if preserving the
+full SPI option matters. The current allocation leaves D25 available
+for expansion. The two new panel profiles use the existing A7 divider.
+[Internal expansion and ADC alternatives](interfaces.md#required-encoder-and-internal-spare-gpio-connector)
+
 ## Assignment and qualification rules
 
 - Keep assigned codes and windows stable. Never reuse an assigned code for a different front-end
@@ -114,7 +133,7 @@ the closest code or fall back silently to another channel count or capability se
 - Assign a future code through a reviewed update to this map, the machine-readable profile table
   and firmware support. Record channel count and explicit capabilities; a number alone does not
   enable source-aware MIDI behavior.
-- Mono v1 and stereo v1 require PRESET insertion detection, including a patched 0 V. #24/#28 qualify
+- Both revisions of Mono and Stereo require PRESET insertion detection, including a patched 0 V. #24/#28 qualify
   this capability; an identity match alone is not evidence that its detector works. The accepted
   61-slot selector retains PRESET CV at index 6, with nominal slot centers `V = stable_id / 12`
   from 0 to +5 V. Manual/CV behavior is accepted in ADR 0008; capture, display, persistence and

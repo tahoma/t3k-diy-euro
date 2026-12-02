@@ -47,10 +47,10 @@ mating hardware.
 
 ## Mated SOIC package trial
 
-The captured mated drafts trial one AD823ARZ-R7 on the Processor and one
-LM2903DR per I/O bypass channel. Dev v2 and Stereo add a right-channel
+The SMT v2 comparison uses one AD823ARZ-R7 on Processor v2 and one
+LM2903DR per I/O bypass channel. Dev v2 and Stereo v2 add a right-channel
 AD823ARZ-R7. These are 1.27 mm-pitch SOIC-8 equivalents of the DIP devices
-in Dev v1. The current schematic package count is one amplifier and one
+in the v1 drafts. The package count is one amplifier and one
 comparator per Mono set, or two of each per Dev v2 or Stereo set.
 
 The table isolates those two package changes. Figures are USD per built set
