@@ -60,6 +60,7 @@ def shape(item, envelope, layer):
     cy = item["y_mm"] + dx * math.sin(angle) + dy * math.cos(angle)
     w, h = spec["width_mm"], spec["height_mm"]
     if layer == "front":
+        w = item.get("front_width_mm", w)
         h = item.get("front_height_mm", h)
     if item.get("rotation_deg", 0) % 180 == 90:
         w, h = h, w
@@ -241,6 +242,17 @@ def panel_svg(model, layout, diag, x=0, y=0):
     for my in (3, height - 3):
         out.append(f'<rect x="4.8" y="{my-1.5}" width="5.4" height="3" rx="1.5"/>')
     out.append('</g>')
+    if mount := layout.get('prog_mount'):
+        port = next(p for p in ps if p['id'] == 'usb')
+        px, py = port['x_mm'], port['y_mm']
+        pitch = mount['screw_pitch_mm']
+        head_radius = mount['illustrative_head_diameter_mm'] / 2
+        out.append(f'<g class="prog-screw-heads" aria-label="Screw heads at {pitch:g} mm pitch">')
+        for sy in (py - pitch / 2, py + pitch / 2):
+            out.append(f'<circle cx="{px}" cy="{sy}" r="{head_radius}" fill="#9b9896"/>'
+                       f'<path d="M {px-0.85} {sy} h1.7 M {px} {sy-0.85} v1.7" '
+                       'fill="none" stroke="#3d3a39" stroke-width="0.25"/>')
+        out.append('</g>')
     mark = layout.get('panel_mark')
     if mark:
         mx = width - mark['right_inset_mm']
@@ -415,21 +427,31 @@ def document(model, layout, diag):
     return '\n'.join(out)+'\n'
 
 
-def current_layouts_overview(stereo_model, mono_model):
+def current_layouts_overview(stereo_model, mono_model, prog_fit=None):
     """Use the canonical panel geometry at the same physical scale, without diagnostic columns."""
     pairs = [(mono_model, '6hp-mono', 7, '6 HP Mono'),
              (stereo_model, '8hp-compact', 46, '8 HP Stereo')]
+    title = ('Screw-in PROG fit trial on T3K and ST3K' if prog_fit else
+             'Current T3K and ST3K front-panel studies')
+    description = ('Lower vertical PROG, mounting screws and revised selector centers from the stack trial. '
+                   'Cable fit and production cutouts are open.' if prog_fit else
+                   'Same-scale current layouts with a provisional PRESET encoder; not fabrication artwork or verified fit.')
     out = ['<svg xmlns="http://www.w3.org/2000/svg" width="95mm" height="148mm" viewBox="0 0 95 148">',
-           '<title>Current T3K and ST3K front-panel studies</title>',
-           '<desc>Same-scale current layouts with a provisional PRESET encoder; not fabrication artwork or verified fit.</desc>',
+           f'<title>{title}</title>', f'<desc>{description}</desc>',
            SVG_DEFS, SVG_STYLE, '<rect width="95" height="148" fill="#f6f8fa"/>']
-    for model, layout_id, x, title in pairs:
+    for model, layout_id, x, variant in pairs:
         layout = next(item for item in model['layouts'] if item['id'] == layout_id)
+        if prog_fit:
+            offsets = prog_fit['placements'][layout_id]
+            placements = [{**part, **offsets.get(part['id'], {})} for part in layout['placements']]
+            layout = {**layout, 'placements': placements, 'prog_mount': prog_fit['mount']}
         diag = diagnostic(model, layout)
         name = layout['panel_mark']['name']
-        out.append(text(x + diag['panel_width_mm'] / 2, 7, f'{name} · {title}', 2.5, extra='font-weight="700"'))
+        out.append(text(x + diag['panel_width_mm'] / 2, 7, f'{name} · {variant}', 2.5, extra='font-weight="700"'))
         out.append(panel_svg(model, layout, diag, x=x, y=13))
-    out.append(text(47.5, 146, 'Encoder rear 13 x 14 mm assumed; parts, depth and fit unverified.', 1.6))
+    note = ('Screw-in PROG fit trial · Cable depth and unplugging pending.' if prog_fit else
+            'Encoder rear 13 x 14 mm assumed; parts, depth and fit unverified.')
+    out.append(text(47.5, 146, note, 1.6))
     out.append('</svg>')
     return '\n'.join(out) + '\n'
 
@@ -456,6 +478,8 @@ def main():
     if args.model.resolve() == (HERE/'layout.json').resolve():
         mono_model = load_model(HERE/'mono-layout.json')
         (args.output_dir/'current-layouts.svg').write_text(current_layouts_overview(model, mono_model))
+        prog_fit = json.loads((HERE/'prog-fit.json').read_text())
+        (args.output_dir/'prog-fit-layouts.svg').write_text(current_layouts_overview(model, mono_model, prog_fit))
     for d in output['layouts']:
         print(f'{d["id"]}: {d["panel_width_mm"]:.2f} mm, {d["required_signal_jacks"]} jacks; front+hardware overlaps={d["layers"]["mounting"]["required_overlap_count"]}, rear overlaps={d["layers"]["rear"]["required_overlap_count"]}')
 

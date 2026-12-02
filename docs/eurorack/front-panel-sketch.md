@@ -13,6 +13,9 @@ seating heights and hardware clearance for all front components.
 
 ![Current T3K Mono and ST3K Stereo front panels](../../hardware/panel/concept/current-layouts.png)
 
+The [lower PROG fit trial](#lower-prog-fit-trial) shows a screw-mounted alternative
+on both full-height panels.
+
 The solid **T3K** and **ST3K** wordmarks sit at the upper right of their panels.
 The `PRESET` display and vertical USB-C port sit side by side. The port is labeled `PROG`
 and sits near the right edge.
@@ -54,15 +57,12 @@ The current provisional centers, measured from each panel's upper-left corner, a
 | SEL.CV                | (15.09, 115.60) mm          | (12.90, 26.90) mm           |
 | Parameter row centers | y=40.76 / 55.58 / 70.40 mm  | y=43.0 / 62.6 mm            |
 
-Both USB-C openings sit 4.84 mm from the right edge. The provisional 16 mm-wide
-rotated USB rear envelope extends 3.16 mm past that edge on both variants. On Mono it
-also overlaps the display's 20 mm-wide carrier envelope by 3.16 × 10.00 mm in projection.
-The [3D stack trial](front-panel-z-stackup.md#usb-c-and-j1-3d-stack-trial) clears the display and
-J1 at the current USB-C centers using the compact extender, a shorter J1 shifted left and
-upper-right relief in both boards. The [direct faceplate fit study](usb-c-adapter.md#direct-faceplate-fit-study)
-proposes a lower opening and ordinary screws. Verify the selected extender,
-plug seating, through-hole J1 clearance and full cable route in #20 and #21
-before freezing the layout.
+Both baseline USB-C openings sit 4.84 mm from the right edge. The concept
+diagnostics still use the older 16 mm-wide rotated USB body and 20 mm-wide
+display carrier projections. On Mono those proxies overlap by 3.16 × 10.00 mm.
+The earlier [compact extender trial](front-panel-z-stackup.md#compact-usb-c-extender-trial)
+tested that packaging. The lower PROG trial below screens a stock faceplate mount
+with the display on the I/O PCB.
 
 Mono uses a 14.82 mm parameter-pot pitch to fit the labels below the 12 mm washers.
 The Mono BYP and FX legends share a y=89.45 mm baseline.
@@ -98,6 +98,48 @@ Panel names preserve the inherited firmware identities and ADC scan order:
 The [interface map](interfaces.md#panel-names-and-parameter-order) gives the corresponding pins and
 nets. Stable legacy sketch IDs such as `pot_drive` are source identifiers, not proposed face labels.
 
+## Lower PROG fit trial
+
+![Full-height T3K Mono and ST3K Stereo panels with the lower screw-mounted PROG trial](../../hardware/panel/concept/prog-fit-layouts.png)
+
+[Editable trial SVG](../../hardware/panel/concept/prog-fit-layouts.svg) ·
+[Trial geometry](../../hardware/panel/concept/prog-fit.json)
+
+This trial moves PROG below the upper rail so a stock extender can screw
+directly to the faceplate. It also shifts the SEL controls as screened in the
+combined 3D study. The **16 × 8.5 mm** display window stays centered at
+**(10.50, 12.15) mm** on both panels. The six parameter pots and the lower jack
+bank keep their baseline positions.
+
+Coordinates are in mm from the upper-left corner.
+
+| Control     | Mono baseline   | Mono trial      | Stereo baseline | Stereo trial   |
+| ----------- | --------------- | --------------- | --------------- | -------------- |
+| PROG center | (25.34, 12.25)  | (25.55, 20.25)  | (35.50, 12.25)  | (35.50, 20.25) |
+| SEL shaft   | (15.09, 26.90)  | (12.55, 27.40)  | (26.89, 26.90)  | (22.50, 27.40) |
+| SEL.CV      | (15.09, 115.60) | (15.09, 115.60) | (12.90, 26.90)  | (9.70, 26.90)  |
+
+The candidate **17 mm vertical screw pitch** puts the upper screw center at
+y=11.75 mm in the trial, below the illustrative 6 mm rail band. At the baseline
+PROG center it would fall at y=3.75 mm. The 26.4 mm flange envelope from the
+combined stack screen has 1.05 mm nominal rail clearance at the lower center.
+The 5.6 mm diameter circles illustrate screw heads. The preview grows the
+PROG opening from 4.00 × 9.00 mm to 4.00 × 9.55 mm. Production cutout and
+fastener dimensions depend on the selected extender. The trial puts the
+PROG label baseline at y=34.20 mm below the lower screw head.
+
+The revised 3D screen leaves about **0.58 mm** from display solder to J1 and
+**0.47 mm** from the Mono PROG mold proxy to J1 after the screening allowances.
+The J1 body still needs a processor-edge tolerance check. The SparkFun screen
+exceeds the 39.8 mm depth target. A lower Seed3 seating trial with USBFever
+UF006446 puts the estimated Seed-side plug heel at 38.29–38.69 mm, while the
+estimated faceplate bend still spans 38.4–40.4 mm. Acquire a sample and check
+fastener fit, bend radius, the full 300 mm cable path, and plug access through
+withdrawal under #20 and #21. Measure the assembled fit and USB behavior in #107.
+[Combined rear fit](figures/upper-stack-fit.png) ·
+[Seed-side withdrawal section](figures/uf006446-seed-clearance.png) ·
+[PROG candidate and bench checks](usb-c-adapter.md)
+
 ## Pedal artwork reference
 
 The active panels use light lettering on a black field, following the
@@ -120,9 +162,12 @@ illustrate placement and appearance. The inventory and behavior contract define 
 
 [ADR 0008](decisions/0008-61-preset-push-encoder.md) requires a preset push encoder and a separate
 preset CV jack, labeled SEL and SEL.CV respectively. Both encoder sketches use an
-illustrative **13 × 14 mm rear body, 12 mm mounting envelope and 8.5 mm face**. The Same Sky
-`ACZ11BR1E-15FD1-20C` is the provisional encoder. See the [Stereo stack-up check](stereo-preset-stackup.md)
-for J1 and knob travel. The knob shows a curved arrow. A solid white 0.85 mm-wide semicircle
+illustrative **13 × 14 mm rear body, 12 mm mounting envelope and 8.5 mm face**.
+The current fit candidate is the longer-bushing Same Sky
+`ACZ11BR2E-20FD1-20CZ-0546`. The [10 mm fit coupon](../../hardware/eurorack/fit-coupon/README.md)
+uses that candidate at earlier control centers to check seating and travel.
+The [earlier Stereo stack-up check](stereo-preset-stackup.md) used the short-bushing
+variant at an older position. The knob shows a curved arrow. A solid white 0.85 mm-wide semicircle
 with level, flat ends surrounds the upper half of the washer, echoing the
 [pedal rotary-switch artwork](../../hardware/renders/pedal-top.jpg). #20 qualifies the parts
 and assembled fit.
@@ -193,17 +238,17 @@ The width convention is `HP × 5.08 - 0.30 mm`, giving illustrative widths **30.
 **40.34 mm stereo**, each 128.5 mm high. These are study dimensions, not accepted fabrication widths.
 
 | Study                                                        | Front overlaps | Faces + mounting overlaps | Rear-body overlaps | Status                                                               |
-| ---                                                          | ---            | ---                       | ---                | ---                                                                  |
-| [6 HP mono](../../hardware/panel/concept/mono/6hp-mono.svg)  | 0              | 0                         | 1                  | Active; provisional USB housing crosses the display carrier.         |
+| ------------------------------------------------------------ | -------------- | ------------------------- | ------------------ | -------------------------------------------------------------------- |
+| [6 HP mono](../../hardware/panel/concept/mono/6hp-mono.svg)  | 0              | 0                         | 1                  | Baseline; the older USB and display proxies overlap.                 |
 | [8 HP stereo](../../hardware/panel/concept/8hp-compact.svg)  | 0              | 0                         | 0                  | Active; six pots and one illustrative encoder.                       |
 | [4 HP mono](../../hardware/panel/concept/mono/4hp-mono.svg)  | 0              | 6                         | 21                 | Historical pressure study retaining the PRESET pot.                  |
 | [4 HP stereo](../../hardware/panel/concept/4hp-overflow.svg) | 10             | 13                        | 23                 | Historical pressure study retaining the PRESET pot; bodies overflow. |
 | [6 HP stereo](../../hardware/panel/concept/6hp-packing.svg)  | 0              | 0                         | 8                  | Historical pressure study retaining the PRESET pot.                  |
 
-The active layouts have no front or mounting overlaps. The provisional USB rear body extends
-3.16 mm past the right edge on both variants. It crosses the Mono display rear envelope and
-clears the Stereo display rear envelope by 7.00 mm. The [compact extender trial](front-panel-z-stackup.md#compact-usb-c-extender-trial)
-checks a narrower inlet separately.
+The baseline 2D layouts have no front or mounting overlaps. Their older
+USB body proxy extends 3.16 mm past the right edge on both variants, crosses
+the Mono display proxy, and clears the Stereo display proxy by 7.00 mm.
+Use the lower PROG trial for the new stock faceplate-mount screen.
 
 | Active study | Hand/plug-envelope overlaps | Hand/plug envelopes beyond panel | USB cable-to-rear-body projection intersections |
 | ---          | ---                         | ---                              | ---                                             |
@@ -215,8 +260,11 @@ both variants. Use the assembled 3D stack and a patched 1:1 prototype to check t
 cable bends, hand access, connector alignment, board relief and the Seed/header stack.
 
 The bottom pair of Mono pots clears the
-BYP GATE rear projection by 0.775 mm. The bypass-toggle-to-CV gap and the smallest
-jack-row rear gap are 0.25 mm. The bottom audio rear bodies clear the illustrative lower rail
+BYP GATE rear projection by 0.775 mm. The smallest gap between the illustrative
+rear bodies is 0.25 mm. The [native Mono placement](mono-processor-placement-trial.md#mono-io-fit)
+shows a separate **0.25 mm overlap** between neighboring WQP518MA plated slots
+at the current row pitch with equal orientations. Check other jack footprints or
+spacing before release. The bottom audio rear bodies clear the illustrative lower rail
 band by 2.40 mm. The projected hand/plug overlaps include the Mono VOL pot and bypass toggle.
 The display rear clears the illustrative upper rail band by 1.15 mm and the left panel edge
 by 0.50 mm. Check rail and washer tolerances, the display body and USB extender, and connector
@@ -255,8 +303,10 @@ returns and stack envelope remain #34/#20 work.
 [layout.json](../../hardware/panel/concept/layout.json) owns shared envelopes, labels and stereo
 placements. [mono-layout.json](../../hardware/panel/concept/mono-layout.json) inherits them and owns
 mono placements/overrides. [generate.py](../../hardware/panel/concept/generate.py) produces SVGs,
-diagnostics and the same-scale current overview from that geometry. Change the source and
-regenerate instead of editing a preview alone:
+diagnostics and the same-scale current overview from that geometry. The separate
+[PROG trial source](../../hardware/panel/concept/prog-fit.json) overlays the trial
+positions for its own overview. Edit the owning source, then regenerate. The
+render script writes both the baseline and lower PROG overview PNGs.
 
 ```sh
 python3 hardware/panel/concept/generate.py
