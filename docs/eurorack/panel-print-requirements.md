@@ -57,15 +57,19 @@ turn at the inward limit. Check the installed screw head, washer or other
 hardware by its largest actual envelope.
 [EIS screw-head envelope](https://lzxindustries.net/eis/spec/part-core.html#mounting-screws)
 
-The current bottom audio legends are a separate fit item. At full travel
-a nominal Ø7.0 mm head covers up to 0.18 mm of `IN`/`OUT` on Mono and
-`IN.L`/`OUT.R` on Stereo. The lower legend legibility check remains open in #20.
+Use the current lower jack and slot centers. Partial coverage of the
+outer audio legends by some heads or washers is an accepted artwork
+trade-off. At full travel a nominal Ø7.0 mm head covers up to 0.18 mm of
+`IN`/`OUT` on Mono and `IN.L`/`OUT.R` on Stereo.
 The output squares are filled inside their existing 8.24 mm outside
 edges, with a circular relief at the modeled Ø7.8 mm nut. The narrowest
 bridge of ink is 0.22 mm. The filled squares clear the nominal lower
 head envelope by at least 2.18 mm and the envelope with the 0.65 mm
 allowance by at least 1.53 mm. The input outlines and output fills
-distinguish the jacks even if a screw covers part of a label.
+distinguish the jacks even if a screw covers part of a label. In the
+[#107](https://github.com/tahoma/t3k-diy-euro/issues/107) fit check, seat
+the installed rack hardware, including the intended thumbscrews, and
+record any legend coverage and whether the jack markings remain visible.
 
 ### Vertical placement screen
 
@@ -77,13 +81,10 @@ to the nominal head sweep and only 0.65 mm after the allowance. The
 modeled PROG mold can move up only 0.25 mm before it reaches the current
 PCB notch. [Current panel and notch placement](front-panel-sketch.md#single-sided-assembly-study)
 
-A lower-row trial can keep the display, PROG and rack centers in place.
-In the planar screen, moving the parameter CV row up 0.53 mm, the EQ CV
-row up 0.76 mm and the audio row up 0.90 mm leaves about 0.07 mm at the
-limiting legend after the allowance. The EQ captions also rise 0.07 mm
-relative to their jacks, and the Mono FX caption rises about 0.15 mm.
-The tightest modeled J2-to-EQ through-hole gap falls to 0.25 mm.
-That trial needs PCB placement and 3D fit rechecks before adoption.
+A stepped lower-row move would buy about 0.07 mm of legend clearance
+after the allowance and reduce the modeled J2-to-EQ through-hole gap to
+0.25 mm. Keep the current positions to preserve that connector margin
+and avoid moving the PCB footprints to recapture the label clearance.
 
 The solid donor's 3/K gap is 0.329 mm at the flat tip. Its K tip flats
 measure 0.249 and 0.264 mm. Check the artwork at 1:1 in #20 and inspect

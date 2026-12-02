@@ -85,7 +85,9 @@ gap in its row from 0.63 to 1.26 mm on Mono and from 2.17 to 2.90 mm on Stereo.
 [#20](https://github.com/tahoma/t3k-diy-euro/issues/20) covers the actual-size print check.
 The current bypass study labels the Mono switch-and-gate pair `BYP` and the Stereo pairs
 `BYP.L` and `BYP.R`. Octagonal outlines identify the gate jacks. Audio inputs use
-outlined squares and audio outputs use filled squares.
+outlined squares and audio outputs use filled squares. This also identifies the
+jacks when rack hardware partly covers the outer audio legends, an accepted fit
+trade-off for the current layout. [Rack hardware and print proof](panel-print-requirements.md#rack-screw-head-clearance)
 Mono reads `IN`, `SEL.CV`, `OUT` across its bottom row.
 Stereo reads `IN.L`, `IN.R`, `OUT.L`, `OUT.R`. `IN.L` feeds both processing channels
 when `IN.R` is unpatched.
