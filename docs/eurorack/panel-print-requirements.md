@@ -67,6 +67,24 @@ head envelope by at least 2.18 mm and the envelope with the 0.65 mm
 allowance by at least 1.53 mm. The input outlines and output fills
 distinguish the jacks even if a screw covers part of a label.
 
+### Vertical placement screen
+
+The outer bottom audio legends need about 0.83 mm of rise to clear a
+Ø7 mm head under the prototype allowance, or 0.93 mm to leave another
+0.10 mm of clearance. A uniform upward shift hits two constraints.
+The PRESET opening starts at (y=7.90) mm on both panels, with 1.30 mm
+to the nominal head sweep and only 0.65 mm after the allowance. The
+modeled PROG mold can move up only 0.25 mm before it reaches the current
+PCB notch. [Current panel and notch placement](front-panel-sketch.md#single-sided-assembly-study)
+
+A lower-row trial can keep the display, PROG and rack centers in place.
+In the planar screen, moving the parameter CV row up 0.53 mm, the EQ CV
+row up 0.76 mm and the audio row up 0.90 mm leaves about 0.07 mm at the
+limiting legend after the allowance. The EQ captions also rise 0.07 mm
+relative to their jacks, and the Mono FX caption rises about 0.15 mm.
+The tightest modeled J2-to-EQ through-hole gap falls to 0.25 mm.
+That trial needs PCB placement and 3D fit rechecks before adoption.
+
 The solid donor's 3/K gap is 0.329 mm at the flat tip. Its K tip flats
 measure 0.249 and 0.264 mm. Check the artwork at 1:1 in #20 and inspect
 the cursive joins and K tip flats on the production-intent printed proof in
