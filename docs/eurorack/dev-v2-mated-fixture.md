@@ -6,7 +6,7 @@ draft. The 180 × 145 mm placement keeps bench controls and probe access
 outside the 28 × 113 mm Processor projection. The four outer holes are
 for holding the bench fixture. Product standoff locations and connector
 height still need the fit and mating review.
-[3D placement](figures/dev-v2-with-control-models.png) ·
+[Current dual-land placement views](full-cv-placement.md#dev-v2) ·
 [Design #112](https://github.com/tahoma/t3k-diy-euro/issues/112) ·
 [Physical build #128](https://github.com/tahoma/t3k-diy-euro/issues/128)
 
@@ -60,7 +60,7 @@ for left audio. The separate Processor v2 layout trial uses the corresponding
 AD823ARZ-R7. The [full CV placement study](full-cv-placement.md) accounts for
 the Processor parts outside the Dev v2 I/O board. Qualify hand soldering
 and the actual mated package and layout in [#128](https://github.com/tahoma/t3k-diy-euro/issues/128).
-The 3D preview shows the earlier through-hole placement and the
+The 3D previews use the
 [datasheet-derived controls and trial sockets](../../hardware/eurorack/3d-models/README.md).
 
 Keep the codec-side shunts open on first power. Probe each return separately
