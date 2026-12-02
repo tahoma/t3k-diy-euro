@@ -14,6 +14,9 @@
   rationale, evidence, consequences, and issue link before treating it as an implementation contract.
 - Keep each change small enough to explain and review as one coherent outcome. Split investigations,
   interface decisions, and implementation when they have different acceptance criteria.
+- Before sending boards to fabrication, update the active CAD, sketches, pinouts and documentation
+  in place. Use Git for superseded drafts. Maintain parallel design variants only at the project
+  owner's request. Start tracking hardware revisions and compatibility when boards are sent to fab.
 
 ## Preserve the agreed UX
 
@@ -290,11 +293,11 @@
   supplies panel power. J2 carries left rack-level and right codec-level audio. Follow the interface
   pinout. Verify processor-side CV conditioning within the shared two-face placement candidate
   and check safe analog signal and supply domains before freezing J1/J2.
-- Use the frozen v1 [resource map](docs/eurorack/interfaces.md#seed3-resource-allocation) and
+- Use the current v1 [resource map](docs/eurorack/interfaces.md#seed3-resource-allocation) and
   [ADR 0005](docs/eurorack/decisions/0005-seed3-resource-allocation.md) for schematic and firmware
   design. Track received-module checks in #80 before fabrication-package approval in #37 and
-  assembled-carrier verification in #81 before bring-up completion in #39. Review any hardware
-  discrepancy against the frozen map before releasing the affected design.
+  assembled-carrier verification in #81 before bring-up completion in #39. Update any affected
+  schematic, firmware and documentation together when the map changes.
   Run `python3 tools/check_eurorack_resources.py --self-test --check`
   after changing the machine map, and regenerate its marked table with the checker's `--table` output.
 

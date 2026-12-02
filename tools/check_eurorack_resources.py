@@ -351,7 +351,7 @@ def validate_frontend_bands(bands):
         'raw_bits': 16, 'normalization': 'raw/65536', 'normalization_denominator': 65536,
         'raw_domain_min_inclusive': 0, 'raw_domain_max_exclusive': 65536,
         'boundaries': 'inclusive_min_exclusive_max', 'band_map_policy': 'permanent',
-        'assigned_code_reuse': 'forbidden', 'reserved_codes': 'reject_no_default_no_auto_enable',
+        'assigned_code_reuse': 'forbidden_after_fabrication', 'reserved_codes': 'reject_no_default_no_auto_enable',
         'initial_assignment_revision': 'dev_v1_inserted_before_hardware_and_firmware_2026_11_28',
         'divider': {'pull_up_ohms': 10000, 'pull_up_tolerance_ppm': 2500,
                     'coding_resistor_tolerance_ppm': 15000, 'comparison_bits': 10,
@@ -364,8 +364,7 @@ def validate_frontend_bands(bands):
     need(len(codes) == 16, 'Define every frontend ID code 0x0-0xF, including unassigned codes')
     profiles = {0: ('dev_v1', None, None), 1: ('mono_v1', 1, False),
                 2: ('stereo_v1', 2, False), 5: ('dev_v2', None, None)}
-    retired = {3: 'mono_v2', 4: 'stereo_v2'}
-    permanent_resistors = (330, 1000, 1800, 2700, 3900, 5100)
+    assigned_resistors = {0: 330, 1: 1000, 2: 1800, 5: 5100}
     e24 = (10, 11, 12, 13, 15, 16, 18, 20, 22, 24, 27, 30, 33, 36, 39, 43, 47, 51, 56, 62, 68, 75, 82, 91)
     e24_ohms = {value * 10**decade for value in e24 for decade in range(5)}
     divider = bands['divider']
@@ -377,14 +376,14 @@ def validate_frontend_bands(bands):
     raw_step = raw_scale // comparison_scale
     sample_error = Fraction(divider['non_resistor_error_counts'] + 1, comparison_scale)
     for n, code in enumerate(codes):
-        assignment, channels, sensing = profiles.get(n, (retired.get(n), None, None))
-        status = 'assigned' if n in profiles else 'retired' if n in retired else 'reserved'
+        assignment, channels, sensing = profiles.get(n, (None, None, None))
+        status = 'assigned' if assignment is not None else 'reserved'
         resistance = code['coding_resistor_ohms']
         need(type(resistance) is int and resistance in e24_ohms,
              f'Frontend code 0x{n:X}: use a single E24 coding resistor')
         nominal = Fraction(resistance, resistance + pull_up)
         if assignment is not None:
-            need(resistance == permanent_resistors[n], f'Frontend code 0x{n:X}: coding resistor changed')
+            need(resistance == assigned_resistors[n], f'Frontend code 0x{n:X}: coding resistor changed')
         if n < 3:  # Preserve the original windows for the three earliest assignments.
             center = 2048 + 4096 * n
         else:
@@ -432,9 +431,7 @@ def frontend_id_table(data):
         resistance = code['coding_resistor_ohms']
         nominal = f"{100 * resistance / (resistance + divider['pull_up_ohms']):.4f}".rstrip('0').rstrip('.')
         part = f'{resistance} Ω' if resistance < 1000 else f'{resistance / 1000:g} kΩ'
-        if code['status'] == 'retired':
-            assignment = f"Retired `{code['assignment']}` study; unsupported"
-        elif code['status'] == 'reserved':
+        if code['status'] == 'reserved':
             assignment = 'Reserved; unassigned'
         elif code['channels'] is None or code['presence_sensing'] is None:
             assignment = f"`{code['assignment']}`; capabilities TBD; no automatic profile enablement"
@@ -611,10 +608,8 @@ def self_test(data, source):
     case('frontend ID changes code identity')['architecture']['frontend_variant']['code_bands']['codes'][0]['code'] = '0x2'
     case('known frontend wrongly enables sensing')['architecture']['frontend_variant']['code_bands']['codes'][1]['presence_sensing'] = True
     case('reserved frontend acquires a default')['architecture']['frontend_variant']['code_bands']['codes'][6]['assignment'] = 'mono_v1'
-    case('retired band reused for an active identity')['architecture']['frontend_variant']['code_bands']['codes'][3]['assignment'] = 'mono_v1'
-    case('retired Stereo study gets an active profile')['architecture']['frontend_variant']['code_bands']['codes'][4]['status'] = 'assigned'
-    case('retired Mono study claims qualified PRESET sensing')['architecture']['frontend_variant']['code_bands']['codes'][3]['preset_cv_presence_qualified'] = True
-    case('retired Stereo band changes its coding resistor')['architecture']['frontend_variant']['code_bands']['codes'][4]['coding_resistor_ohms'] = 4300
+    case('unassigned band gains a profile status')['architecture']['frontend_variant']['code_bands']['codes'][4]['status'] = 'assigned'
+    case('unassigned band claims qualified PRESET sensing')['architecture']['frontend_variant']['code_bands']['codes'][3]['preset_cv_presence_qualified'] = True
     case('dev frontend invents channel count')['architecture']['frontend_variant']['code_bands']['codes'][0]['channels'] = 2
     case('dev frontend invents sensing capability')['architecture']['frontend_variant']['code_bands']['codes'][0]['presence_sensing'] = True
     case('Dev v2 reuses the Dev v1 identity')['architecture']['frontend_variant']['code_bands']['codes'][5]['assignment'] = 'dev_v1'

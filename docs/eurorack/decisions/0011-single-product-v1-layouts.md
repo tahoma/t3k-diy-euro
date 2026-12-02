@@ -28,10 +28,9 @@ product PCB releases.
 Dev v1 remains the standalone through-hole bench board with alternate
 passive lands. Dev v2 remains the separate mated I/O fixture and mates
 to Processing v1 in the second fabrication wave. The product IDs
-remain `0x1` Mono and `0x2` Stereo. The earlier product study codes
-`0x3` and `0x4` are retired and unsupported. Keep their original voltage
-bands and historical assignments. Dev v1 stays `0x0` and Dev v2 stays
-fixed at `0x5`. [Front-end ID map](../frontend-identification.md) ·
+are `0x1` Mono and `0x2` Stereo. Codes `0x3` and `0x4` are unassigned.
+Dev v1 is `0x0` and Dev v2 is `0x5`.
+[Front-end ID map](../frontend-identification.md) ·
 [Fabrication waves](../fabrication-waves.md)
 
 ## Evidence and release gates

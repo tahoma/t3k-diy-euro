@@ -43,8 +43,6 @@ The following table is generated from [resource-allocation.json](resource-alloca
 Code `0x0` is **Dev v1**, the initial development-board identity for the modules. Its channel count
 and sensing capabilities remain to be defined; assigning its identity does not qualify an operational
 profile or enable MIDI. Codes `0x1` and `0x2` identify **Mono v1 (T3K)** and **Stereo v1 (ST3K)**.
-Codes `0x3` and `0x4` retain the voltage bands and names of the retired Mono v2 and Stereo v2
-studies. Treat both as unsupported and reserve their allocations against reuse.
 Mono v1 and Stereo v1 require PRESET CV insertion detection for the push-encoder selector.
 The eight other parameter and bypass presence flags require separate qualification before use.
 [Product layout consolidation](decisions/0011-single-product-v1-layouts.md)
@@ -53,24 +51,20 @@ resistor to AGND using the existing `0x5` window. Keep the selectable divider on
 experiments. Use resistor rework on Dev v2 if an experiment requires a different identity on a
 mated stack. [Fixture design #112](https://github.com/tahoma/t3k-diy-euro/issues/112)
 
-Codes `0x6`–`0xF` remain reserved. Firmware must reject a recognized band as unsupported unless
+Codes `0x3`, `0x4` and `0x6`–`0xF` remain unassigned. Firmware must reject a recognized band as unsupported unless
 it has an explicitly supported profile for that identity.
 
 The machine map separates `preset_cv_presence_required` from `preset_cv_presence_qualified`.
 For Mono v1 and Stereo v1 these are `true` and `false`, respectively.
-The Dev identities, retired study bands and unassigned bands keep both unspecified.
+The Dev identities and unassigned bands keep both unspecified.
 The older `presence_sensing` field records qualification of future MIDI sensing,
 not whether PRESET detection is required. Its `false` values must not cause firmware to ignore the
 required PRESET flag or claim that it is already usable. #24/#28 must qualify patched-0 V-safe PRESET
 detection before an operational module profile can claim that capability. #56 owns qualification of
 the additional future MIDI sensing and arbitration.
 
-On 2026-11-28, the initial plan inserted Dev v1 at `0x0`, shifting Mono v1 from `0x0` to
-`0x1` and Stereo v1 from `0x1` to `0x2` while retaining the original windows. The 2026-11-29
-one-resistor revision moved the unassigned windows around the actual E24 ratios before
-board fabrication or ID firmware implementation. The subsequent study assignments and retirement
-preserve all 16 window edges, coding resistors and invalid rail bands. The push-encoder
-and required PRESET detection remain tied to issue #7.
+Use one E24 resistor for each code. The table lists all 16 windows, coding resistors and
+invalid rail bands for Dev v1's selectable test network.
 
 <!-- FRONTEND_ID_BANDS_START -->
 | Code  | Coding resistor | Nominal (% Vref) | Accepted V_ID / V_REF   | libDaisy sample (16-bit) | 10-bit example | Assignment                                                                                      |
@@ -78,8 +72,8 @@ and required PRESET detection remain tied to issue #7.
 | `0x0` | 330 Ω           | 3.1946%          | `[1/64, 3/64)`          | `[1024, 3072)`           | `[16, 48)`     | `dev_v1`; capabilities TBD; no automatic profile enablement                                     |
 | `0x1` | 1 kΩ            | 9.0909%          | `[5/64, 7/64)`          | `[5120, 7168)`           | `[80, 112)`    | `mono_v1`; 1 channel; PRESET presence required, unqualified; future MIDI sensing unqualified    |
 | `0x2` | 1.8 kΩ          | 15.2542%         | `[9/64, 11/64)`         | `[9216, 11264)`          | `[144, 176)`   | `stereo_v1`; 2 channels; PRESET presence required, unqualified; future MIDI sensing unqualified |
-| `0x3` | 2.7 kΩ          | 21.2598%         | `[101/512, 117/512)`    | `[12928, 14976)`         | `[202, 234)`   | Retired `mono_v2` study; unsupported                                                            |
-| `0x4` | 3.9 kΩ          | 28.0576%         | `[271/1024, 303/1024)`  | `[17344, 19392)`         | `[271, 303)`   | Retired `stereo_v2` study; unsupported                                                          |
+| `0x3` | 2.7 kΩ          | 21.2598%         | `[101/512, 117/512)`    | `[12928, 14976)`         | `[202, 234)`   | Reserved; unassigned                                                                            |
+| `0x4` | 3.9 kΩ          | 28.0576%         | `[271/1024, 303/1024)`  | `[17344, 19392)`         | `[271, 303)`   | Reserved; unassigned                                                                            |
 | `0x5` | 5.1 kΩ          | 33.7748%         | `[165/512, 181/512)`    | `[21120, 23168)`         | `[330, 362)`   | `dev_v2`; capabilities TBD; no automatic profile enablement                                     |
 | `0x6` | 6.8 kΩ          | 40.4762%         | `[199/512, 215/512)`    | `[25472, 27520)`         | `[398, 430)`   | Reserved; unassigned                                                                            |
 | `0x7` | 9.1 kΩ          | 47.644%          | `[59/128, 63/128)`      | `[30208, 32256)`         | `[472, 504)`   | Reserved; unassigned                                                                            |
@@ -130,12 +124,12 @@ boot implementation and future SPI peripheral remain open.
 
 ## Assignment and qualification rules
 
-- Keep assigned codes and windows stable. Never reuse an assigned code for a different front-end
-  revision or capability set. Leave unused codes unassigned until needed.
+- Keep unused codes unassigned until needed. Once an assigned code goes to fabrication, keep
+  that code and window stable for the board and its capability set.
 - Assign a future code through a reviewed update to this map, the machine-readable profile table
   and firmware support. Record channel count and explicit capabilities; a number alone does not
   enable source-aware MIDI behavior.
-- Both revisions of Mono and Stereo require PRESET insertion detection, including a patched 0 V. #24/#28 qualify
+- Mono and Stereo require PRESET insertion detection, including a patched 0 V. #24/#28 qualify
   this capability; an identity match alone is not evidence that its detector works. The accepted
   61-slot selector retains PRESET CV at index 6, with nominal slot centers `V = stable_id / 12`
   from 0 to +5 V. Manual/CV behavior is accepted in ADR 0008; capture, display, persistence and

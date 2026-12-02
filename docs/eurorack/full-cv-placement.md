@@ -25,9 +25,9 @@ path per PCB. The original layout nicknames below identify recorded trials.
 | Processor v1 | Shared through-hole core for Mono v1 and Stereo v1.                                  |
 | Mono v1      | Through-hole 6 HP T3K I/O with panel ID 0x1.                                         |
 | Stereo v1    | Through-hole 8 HP ST3K I/O with panel ID 0x2.                                        |
-| Processor v2 | Historical SMT core overlay with the same mechanical datums.                       |
-| Mono v2      | Historical SMT 6 HP overlay. Its 0x3 study code is retired.                         |
-| Stereo v2    | Historical SMT 8 HP overlay. Its 0x4 study code is retired.                         |
+| Processor v2 | SMT core overlay for the same mechanical datums.                                     |
+| Mono v2      | SMT overlay for the 6 HP Mono fit screen. Code `0x3` is unassigned.                  |
+| Stereo v2    | SMT overlay for the 8 HP Stereo fit screen. Code `0x4` is unassigned.                |
 
 Dev v1 includes rack power conversion, Seed3 and both audio stages. In every
 mated case, rack power, Seed3, left audio, encoder filtering and the core
