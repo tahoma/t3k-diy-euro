@@ -55,10 +55,10 @@ between R305 package alternatives and 206 unrouted pairs. Both bypass inputs
 use the product LM2903 circuit in the LM2903DR SOIC-8 package with fixture
 isolation preserved.
 The right audio stage uses AD823ARZ-R7 SOIC-8. All three ICs are on F.Cu at
-their prior body centers. The through-hole Processor v1 uses AD823ANZ
-for left audio. The separate Processor v2 layout trial uses the corresponding
-AD823ARZ-R7. The [full CV placement study](full-cv-placement.md) accounts for
-the Processor parts outside the Dev v2 I/O board. Qualify hand soldering
+their prior body centers. Dev v2 mates to the shared Processing v1 board,
+which uses the matching AD823ARZ-R7 candidate for left audio.
+The [full CV study](full-cv-placement.md) records the earlier split
+between the fixture and Processor. Qualify hand soldering
 and the actual mated package and layout in [#128](https://github.com/tahoma/t3k-diy-euro/issues/128).
 The 3D previews use the
 [datasheet-derived controls and trial sockets](../../hardware/eurorack/3d-models/README.md).

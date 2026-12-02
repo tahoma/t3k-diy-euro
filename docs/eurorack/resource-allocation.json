@@ -192,12 +192,12 @@
             "center_fraction": "109/512",
             "min_fraction": "101/512",
             "max_fraction": "117/512",
-            "status": "assigned",
+            "status": "retired",
             "assignment": "mono_v2",
-            "channels": 1,
-            "presence_sensing": false,
-            "preset_cv_presence_required": true,
-            "preset_cv_presence_qualified": false
+            "channels": null,
+            "presence_sensing": null,
+            "preset_cv_presence_required": null,
+            "preset_cv_presence_qualified": null
           },
           {
             "code": "0x4",
@@ -208,12 +208,12 @@
             "center_fraction": "287/1024",
             "min_fraction": "271/1024",
             "max_fraction": "303/1024",
-            "status": "assigned",
+            "status": "retired",
             "assignment": "stereo_v2",
-            "channels": 2,
-            "presence_sensing": false,
-            "preset_cv_presence_required": true,
-            "preset_cv_presence_qualified": false
+            "channels": null,
+            "presence_sensing": null,
+            "preset_cv_presence_required": null,
+            "preset_cv_presence_qualified": null
           },
           {
             "code": "0x5",
@@ -1007,7 +1007,7 @@
       "exti": null,
       "pedal_function": null,
       "pedal_net": null,
-      "notes": "Ratiometric resistor-divider ID on A7, ADC scan index 7 after the six parameter controls and retained PRESET CV input. Stabilize and latch a qualified profile before audio startup; later ADC scans must not reselect it. Permanent 16-code windows are in frontend_variant.code_bands: 0x0 dev_v1, 0x1 mono_v1, 0x2 stereo_v1, 0x3 mono_v2, 0x4 stereo_v2, 0x5 dev_v2 (fixed 5.1 kΩ). 0x6-0xF unassigned. Dev identities require explicitly qualified audio and sensing profiles. Guard/rail/unknown codes are invalid without identifying a physical fault cause. Resistor implementation remains #20/#34/#24; source impedance/loading remain #24/#14. No hot swap. Both revisions of the mono/stereo front ends require PRESET insertion sensing under #7. PRESET and future MIDI presence sensing remain unqualified. A v2 assignment requires explicit firmware support before use."
+      "notes": "Ratiometric resistor-divider ID on A7, ADC scan index 7 after the six parameter controls and retained PRESET CV input. Stabilize and latch a qualified profile before audio startup. Permanent bands are in frontend_variant.code_bands. 0x0 dev_v1, 0x1 mono_v1, 0x2 stereo_v1 and 0x5 dev_v2 (fixed 5.1 kΩ) are assigned. Reject retired study bands 0x3 and 0x4 and unassigned bands 0x6-0xF. Dev identities require explicitly qualified profiles. Guard and rail bands are invalid without identifying a physical fault cause. Resistor implementation remains #20/#34/#24, and source impedance/loading remain #24/#14. Power off before exchanging front ends. Mono and Stereo require PRESET insertion sensing under #7. PRESET and future MIDI presence sensing remain unqualified."
     },
     {
       "logical": "D23",

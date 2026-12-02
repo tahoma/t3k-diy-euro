@@ -64,7 +64,7 @@ function fpInfo(f, defaultRef) {
   return {ref,side,lib:f[1],center:[x,y],court,tail};
 }
 const boards={
-  tht:{processor:path.join(hw,'processor/t3k-euro-processor.kicad_pcb'),mono:path.join(fits,'bases/mono-base.kicad_pcb')},
+  tht:{processor:path.join(fits,'bases/processor-tht-base.kicad_pcb'),mono:path.join(fits,'bases/mono-base.kicad_pcb')},
   smt:{processor:path.join(fits,'bases/processor-smt-base.kicad_pcb'),mono:path.join(fits,'bases/mono-smt-base.kicad_pcb')},
 };
 const bounds={processor:[100,30,128,143],mono:read(path.join(fits,'bases/mono-smt-base.json')).outline_mm};

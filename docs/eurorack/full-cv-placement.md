@@ -1,7 +1,7 @@
 # Full CV placement study
 
-The study keeps the through-hole product drafts as v1 and uses separate
-layouts to test SMT for v2. The assemblies share circuit values, control
+This historical study compared the through-hole product draft with separate
+SMT overlays. The assemblies share circuit values, control
 behavior, the Seed pin map and the mechanical J1/J2 datums. Fixed panel
 parts and the rack and board-to-board connectors keep their through-hole
 mounting. The SMT trial uses exact SOIC package geometry from #143 in
@@ -13,8 +13,10 @@ copied board files.
 The [two-board feasibility study](two-board-cv-feasibility.md) advances
 the fixed-control screen with a shared two-face Processor layout for
 both products and a separate PROG service-clearance comparison.
+[ADR 0011](decisions/0011-single-product-v1-layouts.md) adopts one product v1
+path per PCB. The original layout nicknames below identify recorded trials.
 
-## Eight board designs
+## Historical trial configurations
 
 | Board        | Assembly role                                                                        |
 | ------------ | ------------------------------------------------------------------------------------ |
@@ -23,9 +25,9 @@ both products and a separate PROG service-clearance comparison.
 | Processor v1 | Shared through-hole core for Mono v1 and Stereo v1.                                  |
 | Mono v1      | Through-hole 6 HP T3K I/O with panel ID 0x1.                                         |
 | Stereo v1    | Through-hole 8 HP ST3K I/O with panel ID 0x2.                                        |
-| Processor v2 | Separate SMT core layout with the same mechanical datums.                            |
-| Mono v2      | Separate SMT 6 HP T3K I/O layout with panel ID 0x3.                                  |
-| Stereo v2    | Separate SMT 8 HP ST3K I/O layout with panel ID 0x4.                                 |
+| Processor v2 | Historical SMT core overlay with the same mechanical datums.                       |
+| Mono v2      | Historical SMT 6 HP overlay. Its 0x3 study code is retired.                         |
+| Stereo v2    | Historical SMT 8 HP overlay. Its 0x4 study code is retired.                         |
 
 Dev v1 includes rack power conversion, Seed3 and both audio stages. In every
 mated case, rack power, Seed3, left audio, encoder filtering and the core
@@ -269,8 +271,8 @@ daughterboard remains an unbudgeted option for the placement review.
 ## Regenerate the KiCad overlays
 
 Run with KiCad 10.0.8 Python and the installed footprint directory.
-The replay uses the v1 files in the current checkout and archived SOIC
-geometry from PR #143. It writes each trial PCB and a per-reference
+The replay pins the leaded comparison to the #144 merge and the SOIC
+geometry to PR #143. It writes each trial PCB and a per-reference
 `placement.json` into the chosen output directory. Open the
 `.kicad_pcb` copies in PCB Editor and enable the Fab and Dwgs.User layers
 to see the candidate references and tray labels. The candidate footprints

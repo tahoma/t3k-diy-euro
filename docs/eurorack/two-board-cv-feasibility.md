@@ -1,8 +1,8 @@
 # Two-board CV placement feasibility
 
-Continue the 6 HP Mono MVP and 8 HP Stereo with a shared two-board
-layout as the next design trial. Both compact products pass the
-component-envelope placement screen with SMT on both Processor faces.
+Use this two-board layout as the placement candidate for the single product
+v1 set in [ADR 0011](decisions/0011-single-product-v1-layouts.md). Both compact
+products pass the component-envelope screen with SMT on both Processor faces.
 The current Mono PROG clearance consumes enough of that space to reopen
 placement. Keep the Params daughterboard as a contingency while the
 two-board design resolves that specific interference.

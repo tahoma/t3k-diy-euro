@@ -50,6 +50,11 @@ audio and the Seed's onboard USB-C. Follow it with Dev v2 and Processor v1, then
 Stereo v1. Keep the passive J1/J2 mating coupon as a separate check.
 [Fabrication waves](docs/eurorack/fabrication-waves.md) · [Early 3D views](docs/eurorack/board-mockups.md)
 
+Develop one v1 each for the shared Processing PCB, Mono I/O and Stereo I/O.
+The product placement candidate uses both Processing SMT faces and one SMT face per
+I/O board, with through-hole mechanical parts.
+[Product layout decision](docs/eurorack/decisions/0011-single-product-v1-layouts.md)
+
 The active panel art uses light lettering on a black field, the pedal's solid T3K letter faces,
 and Arial Narrow labels. See the [artwork reference](docs/eurorack/front-panel-sketch.md#pedal-artwork-reference).
 

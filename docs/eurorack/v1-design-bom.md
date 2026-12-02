@@ -47,11 +47,13 @@ mating hardware.
 
 ## Mated SOIC package trial
 
-The SMT v2 comparison uses one AD823ARZ-R7 on Processor v2 and one
-LM2903DR per I/O bypass channel. Dev v2 and Stereo v2 add a right-channel
-AD823ARZ-R7. These are 1.27 mm-pitch SOIC-8 equivalents of the DIP devices
-in the v1 drafts. The package count is one amplifier and one
-comparator per Mono set, or two of each per Dev v2 or Stereo set.
+The consolidated v1 product draft carries one AD823ARZ-R7 on Processing
+and one LM2903DR per I/O bypass channel. Dev v2 and Stereo add a
+right-channel AD823ARZ-R7. These 1.27 mm-pitch SOIC-8 candidates
+follow the earlier leaded circuit trial. The package count is one
+amplifier and one comparator per Mono set, or two of each per Dev v2
+or Stereo set. Final package counts and layout remain subject to
+[ADR 0011's review gates](decisions/0011-single-product-v1-layouts.md#evidence-and-release-gates).
 
 The table isolates those two package changes. Figures are USD per built set
 before freight and tax, using published U.S. DigiKey cut-tape breaks checked
@@ -61,6 +63,9 @@ above those quantities. Full reels may shift these figures. Savings use this
 document's through-hole budget. The larger cost tables retain that baseline
 for comparison and keep their existing bare-PCB and unpublished circuit
 allowances. The Dev v1 count and cost basis remain through-hole.
+Quote two-face SMT assembly separately if a later production order uses
+outsourced assembly. These component and bare-board estimates cover hand
+assembly.
 [AD823ARZ-R7 cut tape](https://www.digikey.com/en/products/detail/analog-devices-inc/AD823ARZ-R7/620930) ·
 [TI LM2903DR cut tape](https://www.digikey.com/en/products/detail/texas-instruments/LM2903DR/276656) ·
 [Product package review](product-io-draft.md#package-review)

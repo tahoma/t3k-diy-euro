@@ -132,26 +132,22 @@
   front-end code table intact. Qualify the actual CS inactive level and partial-power loading
   before enabling SPI with a populated Processor ID circuit.
 - Follow UX-27/UX-28 in [requirements](docs/eurorack/requirements.md) for hobbyist hardware.
-  Verify exact parts can be purchased in small quantities before BOM selection. Prefer through-hole
-  components, including passives, on Dev v1, Mono v1, Stereo v1 and the shared processing board.
-  On Dev v1, retain a through-hole stuffing option for all circuitry, including optional and DNP
-  sections. Keep its ICs through-hole.
-  Default to same-face through-hole and hand-solderable SMT resistor lands on Dev v1,
-  Processor v1, Mono v1 and Stereo v1, including fixed-value sites. Keep broad resistor
-  package choice on Dev v2. Prefer to fit the SMT lands between the lead holes. Limit
-  dual-land capacitors to Dev v1 and Dev v2 and use a single package footprint for each
-  product capacitor. Fit one part per reference. Document resistor exceptions for part
-  equivalence, leakage, placement, iron/tweezer access or routing.
+  Verify exact parts can be purchased in small quantities before BOM selection. Keep all fitted
+  connectors, jacks, knobs and other mechanically loaded parts through-hole. Keep a through-hole
+  stuffing option for all Dev v1 circuitry, including optional and DNP sections, and keep its ICs
+  through-hole. Offer through-hole and hand-solderable SMT resistor and capacitor lands broadly
+  on both Dev boards. Fit one part per reference.
+  For the product candidate in [ADR 0011](docs/eurorack/decisions/0011-single-product-v1-layouts.md),
+  use hand-solderable SMT on both Processing faces and one SMT face on each I/O PCB. Use 0603 or larger
+  passives. Evaluate IC packages individually for hand soldering and rework. Keep dual-land product
+  resistors where verified to fit and use single-land SMT at constrained sites. Give each product
+  capacitor one footprint. Record the actual assembly and rework trade-offs before BOM selection.
   Follow [ADR 0010](docs/eurorack/decisions/0010-dual-land-passives-and-four-layer-routing.md)
   for four copper layers on the circuit boards. Keep ICs and mechanical parts under their
   separate package rules. Run
   `tools/check_dev_v1_packages.py` with KiCad's Python alongside schematic parity before publishing
-  a Dev v1 layout. For a product circuit with a
-  demonstrated placement or routing constraint, evaluate targeted large or medium hand-solderable
-  SMT passives alongside the through-hole alternative. Compare fit, routing, parts cost and DIY
-  assembly effort. Get project-owner approval before selecting an SMT alternative for the product
-  BOM or committing it at PCB freeze. Favor board-mounted connections and preterminated plug-in
-  cables to minimize flying wires.
+  a Dev v1 layout. Get project-owner approval for the product BOM and PCB freeze.
+  Favor board-mounted connections and preterminated plug-in cables to minimize flying wires.
 - Check with the project owner before adopting or budgeting any extra custom-fabricated part,
   tooling, or paid fabrication step beyond the planned PCBs and faceplates, including for prototypes.
   Show the stock-hardware option, one-off setup and tooling costs, minimum order and actual cash
@@ -265,12 +261,11 @@
   through Dev v2 + Processor v1, T3K Mono and ST3K Stereo. Apply earlier build findings
   before releasing the next package. Keep physical milestones and purchase authorization
   separate from design acceptance.
-- Preserve the through-hole v1 sources for Processor, Mono and Stereo. Compare SMT in separate
-  v2 layout trials using the same circuits, fixed connector datums and per-variant panel IDs.
-  Use the [full CV inventory and placement study](docs/eurorack/full-cv-placement.md).
-  In each mated Dev v2 trial, account for common parts on the Processor and populate only
-  the fixture's own sections on its I/O board. Show unplaced parts and clearance conflicts
-  before making circuit-partition or package decisions.
+- Develop one v1 product layout in each existing Processing, Mono and Stereo project.
+  Use the [two-board placement study](docs/eurorack/two-board-cv-feasibility.md) and preserve
+  the through-hole and SMT trial overlays as reference evidence. In Dev v2, account for the
+  common parts on Processing v1 and populate only the fixture's sections on the I/O board.
+  Show unplaced parts and clearance conflicts before choosing final parts and circuit domains.
 - Use the same active devices, values and electrical topology in each bench circuit intended
   to validate a product circuit. Keep bench shunts, probes and alternate sources outside the
   matching block. Record the exact shared candidate and any unresolved product placement.
@@ -293,8 +288,8 @@
   isolation JP1, and left output source selector JP201 on standalone Dev v1 only.
   Keep jack normaling, gate qualification, physical controls and ID coding on the I/O boards. J1
   supplies panel power. J2 carries left rack-level and right codec-level audio. Follow the interface
-  pinout. Trial processor-side CV conditioning within the common THT envelope before committing
-  its connector signal domains.
+  pinout. Verify processor-side CV conditioning within the shared two-face placement candidate
+  and check safe analog signal and supply domains before freezing J1/J2.
 - Use the frozen v1 [resource map](docs/eurorack/interfaces.md#seed3-resource-allocation) and
   [ADR 0005](docs/eurorack/decisions/0005-seed3-resource-allocation.md) for schematic and firmware
   design. Track received-module checks in #80 before fabrication-package approval in #37 and

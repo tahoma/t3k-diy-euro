@@ -5,6 +5,11 @@
 - Date: 2026-12-02
 - Decision owner: Tahoma
 
+[ADR 0011](0011-single-product-v1-layouts.md) updates the product footprint
+policy for the compact layouts. Keep alternate resistor lands where the
+verified product placement supports them. Use single-land SMT at constrained
+sites. The four-layer and Dev-board decisions below still apply.
+
 ## Decision
 
 Default to through-hole or hand-solderable SMT resistor lands on every
