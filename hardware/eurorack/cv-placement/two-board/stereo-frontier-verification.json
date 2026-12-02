@@ -1,0 +1,71 @@
+{
+  "candidateInventory": 247,
+  "stereoCV": 81,
+  "processorCV": {
+    "front": 73,
+    "back": 93
+  },
+  "processorRackPackages": [
+    "Package_TO_SOT_SMD:SOT-23",
+    "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder",
+    "Diode_SMD:D_SOD-123",
+    "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+    "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+  ],
+  "stereoExistingReplanned": 65,
+  "stereoExistingReplannedFront": [
+    "C212",
+    "C50"
+  ],
+  "stereoNewGeometryCollisions": 0,
+  "guard": [
+    {
+      "ref": "CVSU01",
+      "x": 101.68,
+      "y": 48.85,
+      "d": 5.05
+    },
+    {
+      "ref": "CVSD01",
+      "x": 110.305,
+      "y": 48.975,
+      "d": 3.576
+    },
+    {
+      "ref": "CVSD02",
+      "x": 97.555,
+      "y": 48.975,
+      "d": 9.175
+    },
+    {
+      "ref": "CVSC01",
+      "x": 103.305,
+      "y": 53.85,
+      "d": 6.019
+    },
+    {
+      "ref": "CVSR01",
+      "x": 113.555,
+      "y": 48.85,
+      "d": 6.825
+    },
+    {
+      "ref": "CVSR02",
+      "x": 106.805,
+      "y": 57.85,
+      "d": 8.95
+    },
+    {
+      "ref": "CVSR03",
+      "x": 110.055,
+      "y": 54.85,
+      "d": 6.816
+    },
+    {
+      "ref": "CVSR04",
+      "x": 102.805,
+      "y": 56.1,
+      "d": 8.2
+    }
+  ]
+}

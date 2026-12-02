@@ -1,0 +1,264 @@
+// Usage: node dev-v1-dual-land-study.mjs FULL_CV_BOARD KICAD_MODELS OUTPUT_DIRECTORY
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const [source, modelDirectory, output] = process.argv.slice(2);
+if (!source || !modelDirectory || !output) {
+    throw new Error('Supply the Dev v1 full-CV overlay, KiCad models, and output directory.');
+}
+mkdirSync(output, { recursive: true });
+const root = fileURLToPath(new URL('../../../', import.meta.url));
+const activeBoard = join(root, 'hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_pcb');
+const seed = join(root, 'hardware/pcb/3d-models/ES_Daisy_Seed3_Rev5.step');
+const sourceBoard = readFileSync(source, 'utf8');
+const native = sourceBoard.includes('"In1.Cu"') ? sourceBoard
+    : sourceBoard.replace('\t\t(2 "B.Cu" signal)', '\t\t(4 "In1.Cu" signal)\n\t\t(6 "In2.Cu" signal)\n\t\t(2 "B.Cu" signal)');
+const footprintPattern = /^\t\(footprint "([^"]+)"[\s\S]*?^\t\)/gm;
+const padPattern = /^\t\t\(pad "([^"]+)" (thru_hole|smd)[\s\S]*?^\t\t\)/gm;
+const modelPattern = /^\t\t\(model [\s\S]*?^\t\t\)\n?/gm;
+const graphicPattern = /^\t\t\(fp_(?:rect|line|circle|arc|poly)[\s\S]*?^\t\t\)\n?/gm;
+const powerCapacitorCenters = { C80: [1.4, -2], C81: [2.2, 2] };
+const movedTrialSites = {
+    CV01C02: [49.77, 115.27],
+    CV02R02: [80.07, 139.30],
+    CVSC03: [239.52, 96.77],
+    CVXR21: [75.32, 50.30],
+    CVXR29: [89.07, 38.30],
+};
+const sites = [];
+const ties = [];
+let seedFound = false;
+
+const packages = {
+    'R_Axial_P7.62mm_or_1206': {
+        kind: 'R', through: 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal',
+        chip: 'R_1206_3216Metric', center: [3.81, 0], spacing: 1.55,
+        land: [1.30, 1.75, 0.192308], courtyard: [4.90, 2.25], existing: true,
+    },
+    'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal': {
+        kind: 'R', chip: 'R_1206_3216Metric', center: [3.81, 0], spacing: 1.55,
+        land: [1.30, 1.75, 0.192308], courtyard: [4.90, 2.25],
+    },
+    'R_Axial_DIN0204_L3.6mm_D1.6mm_P5.08mm_Horizontal': {
+        kind: 'R', chip: 'R_0805_2012Metric', center: [2.54, 0], spacing: 1.0,
+        land: [1.20, 1.40, 0.208333], courtyard: [3.70, 1.90],
+    },
+    'C_Radial_P2.50mm_or_1206': {
+        kind: 'C', through: 'C_Disc_D5.0mm_W2.5mm_P2.50mm', chip: 'C_1206_3216Metric',
+        center: [1.25, 3.0], spacing: 1.5625, land: [1.325, 1.80, 0.188679],
+        courtyard: [4.96, 2.30], existing: true,
+    },
+    'C_Disc_D5.0mm_W2.5mm_P2.50mm': {
+        kind: 'C', chip: 'C_0603_1608Metric', center: [1.25, 0], spacing: 0.8625,
+        land: [1.075, 0.95, 0.25], rotation: 90, courtyard: [3.30, 1.46], compact: true,
+    },
+    'C_Rect_L4.0mm_W2.5mm_P2.50mm': {
+        kind: 'C', chip: 'C_0603_1608Metric', center: [1.25, 0], spacing: 0.8625,
+        land: [1.075, 0.95, 0.25], rotation: 90, courtyard: [3.30, 1.46], compact: true,
+    },
+    'C_Rect_L7.0mm_W3.5mm_P5.00mm': {
+        kind: 'C', chip: 'C_1206_3216Metric', center: [2.5, 0], spacing: 1.5625,
+        land: [1.325, 1.80, 0.188679], rotation: 90, courtyard: [4.96, 2.30],
+    },
+    'CP_Radial_D5.0mm_P2.00mm': {
+        kind: 'C', chip: 'CP_Elec_4x5.8', center: [1, 2], spacing: 1.8,
+        land: [2.60, 1.60, 0.15625], courtyard: [6.70, 4.80],
+    },
+};
+
+function packageOptions(part, ref) {
+    const options = packages[part];
+    if (!options) return undefined;
+    if (/^CVXC0[1-4]$/.test(ref)) {
+        return { ...options, chip: 'C_0805_2012Metric', spacing: 1.0375,
+            land: [1.175, 1.45, 0.212766], courtyard: [3.76, 1.96] };
+    }
+    const center = powerCapacitorCenters[ref];
+    return center ? { ...options, center } : options;
+}
+
+function addInside(block, contents) {
+    return block.slice(0, -3) + contents + '\n\t)';
+}
+
+function number(value) {
+    return Number(value.toFixed(5));
+}
+
+function placement(block) {
+    const [, x, y, angle = '0'] = block.match(/^\t\t\(at (\S+) (\S+?)(?: (\S+))?\)$/m);
+    return [Number(x), Number(y), Number(angle)];
+}
+
+function position([x, y, angle], [dx, dy]) {
+    const theta = angle * Math.PI / 180;
+    const c = Math.cos(theta);
+    const s = Math.sin(theta);
+    return [number(x + c * dx + s * dy), number(y - s * dx + c * dy)];
+}
+
+function addedLand(block, originalPads, options) {
+    const [w, h, round] = options.land;
+    const rotation = options.rotation ?? 0;
+    const [x, y] = options.center;
+    const pose = placement(block);
+    const pads = [];
+    for (const [index, [pad, pin]] of originalPads.entries()) {
+        const offset = options.spacing * (index === 0 ? -1 : 1);
+        const local = rotation ? [x, y + offset] : [x + offset, y];
+        const net = pad.match(/\(net "([^"]+)"\)/)?.[1];
+        const from = pad.match(/\(at ([-\d.]+) ([-\d.]+)/).slice(1).map(Number);
+        pads.push(`\n\t\t(pad "${pin}" smd roundrect (at ${local.join(' ')} ${pose[2] + rotation})
+\t\t\t(size ${w} ${h}) (layers "F.Cu" "F.Mask") (roundrect_rratio ${round})
+\t\t\t${net ? `(net ${JSON.stringify(net)})` : ''}
+\t\t)`);
+        if (net) {
+            ties.push(`\n\t(segment (start ${position(pose, from).join(' ')}) (end ${position(pose, local).join(' ')})
+\t\t(width 0.20) (layer "F.Cu") (net ${JSON.stringify(net)}))`);
+        }
+    }
+    const smallerPlatedPads = options.compact
+        ? block.replace(padPattern, (pad, _pin, kind) => kind === 'thru_hole'
+            ? pad.replace(/\(size [\d.]+ [\d.]+\)/, '(size 1.4 1.4)') : pad)
+        : block;
+    return addInside(smallerPlatedPads, pads.join(''));
+}
+
+function combinedCourtyard(block, options) {
+    const points = [];
+    for (const [item] of block.matchAll(graphicPattern)) {
+        if (!item.includes('(layer "F.CrtYd")')) continue;
+        const circle = item.match(/\(fp_circle\s+\(center ([-\d.]+) ([-\d.]+)\)\s+\(end ([-\d.]+) ([-\d.]+)\)/);
+        if (circle) {
+            const [x, y, endX, endY] = circle.slice(1).map(Number);
+            const radius = Math.hypot(endX - x, endY - y);
+            points.push([x - radius, y - radius], [x + radius, y + radius]);
+            continue;
+        }
+        for (const [, x, y] of item.matchAll(/\((?:start|end|mid|xy) ([-\d.]+) ([-\d.]+)\)/g)) {
+            points.push([Number(x), Number(y)]);
+        }
+    }
+    if (!points.length) throw Error('Sample footprint lacks a readable courtyard.');
+    const [cx, cy] = options.center;
+    const [dx, dy] = options.rotation ? options.courtyard.toReversed() : options.courtyard;
+    const minX = Math.min(cx - dx / 2, ...points.map(([x]) => x));
+    const maxX = Math.max(cx + dx / 2, ...points.map(([x]) => x));
+    const minY = Math.min(cy - dy / 2, ...points.map(([, y]) => y));
+    const maxY = Math.max(cy + dy / 2, ...points.map(([, y]) => y));
+    const plain = block.replace(graphicPattern,
+        item => item.includes('(layer "F.CrtYd")') ? '' : item);
+    return addInside(plain, `\n\t\t(fp_rect (start ${number(minX)} ${number(minY)}) (end ${number(maxX)} ${number(maxY)})
+\t\t\t(stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd")
+\t\t)`);
+}
+
+const board = native.replace(footprintPattern, (block, library) => {
+    const ref = block.match(/\(property "Reference" "([^"]+)"/)[1];
+    const part = library.split(':').at(-1);
+    const options = packageOptions(part, ref);
+    if (!options) {
+        if (/^(?:Resistor_THT|Capacitor_THT|T3K_Dev_Tuning):/.test(library)) {
+            throw Error(`Unrepresented passive site ${ref} (${library})`);
+        }
+        return block;
+    }
+    const legs = [...block.matchAll(padPattern)].filter(([, , kind]) => kind === 'thru_hole');
+    legs.sort((a, b) => Number(a[1]) - Number(b[1]));
+    if (legs.length !== 2 || !block.includes('(layer "F.Cu")')) throw Error(`Unexpected ${ref} land pattern`);
+    const netted = legs.every(([pad]) => pad.includes('(net "'));
+    const newLocation = movedTrialSites[ref];
+    if (newLocation) {
+        if (legs.some(([pad]) => pad.includes('(net "'))) {
+            throw Error(`Trial re-packing must not move the routed footprint ${ref}`);
+        }
+        block = block.replace(/^(\t\t\(at )[-\d.]+ [-\d.]+/m,
+            (_at, prefix) => prefix + newLocation.join(' '));
+    }
+    sites.push({ ref, kind: options.kind, sourceFootprint: part, value: block.match(/\(property "Value" "([^"]+)"/)?.[1],
+        through: options.through ?? part, smt: options.chip, netted, location: placement(block) });
+    if (options.existing) return block;
+    return combinedCourtyard(addedLand(block, legs, options), options);
+});
+const copper = board.replace(/\n\)\s*$/, ties.join('') + '\n)\n');
+
+function model(path, x, y, z, angle) {
+    if (!existsSync(path)) throw Error(`Missing STEP model ${path}`);
+    return `\n\t\t(model ${JSON.stringify(path)}
+\t\t\t(offset (xyz ${x} ${y} ${z}))
+\t\t\t(scale (xyz 1 1 1))
+\t\t\t(rotate (xyz 0 0 ${angle}))
+\t\t)`;
+}
+
+function assembly(variant) {
+    if (variant === 'bare') return copper.replace(modelPattern, '');
+    return copper.replace(footprintPattern, (block, library) => {
+        const ref = block.match(/\(property "Reference" "([^"]+)"/)[1];
+        if (ref === 'J3' && library.startsWith('T3K_Processor:Seed3_Socket')) {
+            seedFound = true;
+            return addInside(block, model(seed, 16.65, 1.45, 10.50, -180));
+        }
+        const part = library.split(':').at(-1);
+        const options = packageOptions(part, ref);
+        if (!options) return block;
+        const smt = variant === 'smt';
+        const family = options.kind === 'R' ? 'Resistor' : 'Capacitor';
+        const filename = smt ? options.chip : options.through ?? part;
+        const path = resolve(modelDirectory, `${family}_${smt ? 'SMD' : 'THT'}.3dshapes`, `${filename}.step`);
+        const [x, y] = smt ? options.center : [0, 0];
+        return addInside(block.replace(modelPattern, '').replace(
+            /(\(attr [^)]*)\bdnp\b/, '$1'), model(path, x, -y, 0, smt ? options.rotation ?? 0 : 0));
+    }).replaceAll('${KIPRJMOD}/', dirname(activeBoard) + '/');
+}
+
+const modes = [
+    ['bare', 'Bare board', 'All alternate lands exposed'],
+    ['through-hole', 'Through-hole assembly', `All ${sites.length} passives shown with leaded bodies`],
+    ['smt', 'SMT assembly', `All ${sites.length} passives shown with alternate bodies`],
+];
+const render = !process.argv.includes('--boards-only');
+for (const [variant] of modes) {
+    const input = join(output, `dev-v1-dual-land-${variant}.kicad_pcb`);
+    writeFileSync(input, assembly(variant));
+    if (!render) continue;
+    execFileSync('kicad-cli', [
+        'pcb', 'render', '--width', '2000', '--height', '1500', '--side', 'top',
+        '--zoom', '0.94', '--rotate', '-18,0,0', '--background', 'transparent',
+        '--output', join(output, `dev-v1-dual-land-${variant}.png`), input,
+    ]);
+}
+if (!seedFound) throw Error('Seed3 trial socket not found in the overlay.');
+writeFileSync(join(output, 'dev-v1-dual-land-sites.json'), JSON.stringify(sites, null, 2) + '\n');
+console.log(`Represented ${sites.length} passive sites; added ${ties.length} tentative same-pad copper links.`);
+
+if (render) {
+    const resistors = sites.filter(site => site.kind === 'R').length;
+    const panels = modes.map(([variant, title, caption], index) => {
+        const input = join(output, `dev-v1-dual-land-${variant}.png`);
+        // Shared crop for the fixed 2000 × 1500 orthographic camera above.
+        const image = execFileSync('magick', [input, '-crop', '1430x982+281+247', '+repage', 'png:-'])
+            .toString('base64');
+        return `<g transform="translate(${30 + 855 * index},0)">
+<text y="112" font-size="32">${title}</text>
+<text y="144" font-size="22" fill="#49606a">${caption}</text>
+<image y="164" width="800" height="550" href="data:image/png;base64,${image}"/>
+</g>`;
+    });
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="2580" height="770" viewBox="0 0 2580 770">
+<rect width="2580" height="770" fill="#edf2f2"/>
+<g fill="#1e2d34" font-family="Arial, sans-serif">
+<text x="30" y="48" font-size="39">Dev v1 full-CV dual-land placement trial</text>
+<text x="2545" y="48" text-anchor="end" font-size="25" fill="#49606a">${resistors} resistors · ${sites.length - resistors} capacitors · 220 × 155 mm</text>
+<path d="M 858,83 V 714 M 1713,83 V 714" fill="none" stroke="#c4d0d3"/>
+${panels.join('\n')}
+<text x="30" y="744" font-size="22" fill="#49606a">Both assemblies include Seed3, panel controls and test hardware. Trial placements include optional and unnetted CV parts.</text>
+</g>
+</svg>
+`;
+    const preview = join(output, 'dev-v1-assembly-review.svg');
+    writeFileSync(preview, svg);
+    execFileSync('rsvg-convert', [preview, '--output', join(output, 'dev-v1-assembly-review.png')]);
+}
