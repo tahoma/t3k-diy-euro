@@ -284,8 +284,8 @@
   for Mono v1, Stereo v1 and processor-mated Dev v2. Carry the selected connector pair,
   orientation, placement datums, spacing and logical pin mapping across those layouts.
   Track the passive J1/J2 coupon design in #110 and physical mating, clearance and continuity
-  checks in #111. Design Dev v2 in `hardware/eurorack/dev-v2/` under #112, with the older
-  mated draft as reference. Fit a single 2.7 kΩ coding resistor for front-end ID `0x3` on Dev v2.
+  checks in #111. Design Dev v2 in `hardware/eurorack/dev-v2/` under #112.
+  Fit a single 2.7 kΩ coding resistor for front-end ID `0x3` on Dev v2.
   Use Dev v1's selector or Dev v2 resistor rework for alternate ID experiments.
   #128 owns powered exercise of that fixture and Processor v1.
   Run `tools/check_dev_v2_mating.py` in KiCad's Python environment after editing trial

@@ -4,8 +4,8 @@ One Seed3 processing PCB will mate directly to Mono v1, Stereo v1 and Dev v2.
 Use the same through-hole J1/J2 mating parts, relative connector centers, orientation, board spacing
 and pin mapping on those three I/O boards. Dev v2 can extend past the module footprint to expose
 bench controls, section shunts and probe posts. Mate or exchange boards with all power removed,
-including USB. The [Dev v2 project](../../hardware/eurorack/dev-v2/t3k-euro-dev-v2.kicad_pro)
-starts from the original mated draft in `hardware/eurorack/dev-v1-io/`.
+including USB. Open the [Dev v2 project](../../hardware/eurorack/dev-v2/t3k-euro-dev-v2.kicad_pro)
+for the processor-mated bench fixture.
 
 [Single-board Dev v1](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_pro) carries equivalent
 circuits and Seed3 interfaces on local nets with bench isolation. This page specifies the detachable
@@ -69,8 +69,8 @@ J1.9–11 carry the three contact signals. The processor's **Front-end connector
 sheet biases them from Seed H38 through 10 kΩ per line and uses 1 kΩ in series
 with each GPIO. C60–C62 allow optional 10 nF edge filtering at the GPIO ends.
 Start with those capacitors unpopulated and qualify bias, reset and fast turns
-with the selected encoder and #95 firmware. Leave the three encoder links open during stock
-pedal bring-up on Dev v1. In the mated reference, these links are JP31–JP33.
+with the selected encoder and #95 firmware. Leave JP31–JP33 open during stock
+pedal bring-up on Dev v1.
 [Processor connector and encoder sheet](figures/processor-interface-encoder-draft.png)
 
 ### First Mono audio with the pedal firmware
@@ -437,12 +437,12 @@ series limiter and the fixture's 99.68 kΩ load biased at 0.169 V, removing
 the wiper buffer adds up to 68 mV of unipolar and 49 mV of bipolar wiper
 error across travel. This estimate excludes part tolerances and transients.
 A candidate generates the pot references on each I/O board from the
-protected ±12 V feeds that also supply the right audio stages on the mated Dev fixture and
+protected ±12 V feeds that also supply the right audio stages on Dev v2 and
 Stereo. On single-board Dev v1, these rail feeds and analog paths are local. Preserve the
 Seed ADC indices, SEL.CV sensing, the nine presence contacts and SPI spares.
 
 The right in/out halves share U21, separate from the left channel's U20.
-The whole right audio stage and the bypass receiver now sit on the mated Dev reference and
+The whole right audio stage and the bypass receiver sit on Dev v2 and
 Stereo and save about 519 mm² of footprint courtyard on the processor.
 The right audio signals cross J2.3 and J2.7 at codec levels. Recheck those
 returns, the unused Mono input termination,
