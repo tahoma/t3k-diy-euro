@@ -70,7 +70,8 @@ left codec output to its driver stage. Standalone Dev v1 carries the bench sourc
 isolation and left codec output bridge so those experiments do not add parts to the product.
 Mated I/O boards carry the jacks, normaling, gate qualification, controls and their
 variant ID. J1 carries panel power, the left PROCESS command and the right open-drain
-bypass signal. J2 carries left rack-level audio and right codec-level audio. Seed3
+bypass signal. J2 carries left rack-level audio, right codec-level audio, the six attenuated CV links
+and buffered SEL.CV into their Processing receivers, and panel ID. Seed3
 pin assignments are unchanged.
 The [v1 inter-board draft](dev-v1-board-interface.md) defines board ownership, common
 mating geometry and optional bench breakout use. A separate passive coupon checks mating,
