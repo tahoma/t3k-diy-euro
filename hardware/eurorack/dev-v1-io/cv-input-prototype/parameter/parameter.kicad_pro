@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "filename": "parameter.kicad_pro",
+    "version": 3
+  },
+  "sheets": [
+    [
+      "c6e06481-bcd4-585b-b722-dd0bf8ba99ce",
+      "Parameter CV bench fixture"
+    ],
+    [
+      "d7e318a5-514d-5d78-93e8-fd74e3b84780",
+      "Protected parameter cell"
+    ],
+    [
+      "ca4e9310-0097-517a-852b-b9c5414fe8bf",
+      "Pot reference supply"
+    ]
+  ],
+  "erc": {
+    "erc_exclusions": []
+  }
+}

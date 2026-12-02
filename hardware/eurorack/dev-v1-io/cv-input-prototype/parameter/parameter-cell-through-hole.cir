@@ -1,0 +1,88 @@
+* #15 through-hole ordinary CV fixture: idealized AQW212EH and ADC shunt.
+* Isolated block with independent 2.8 V analog and Seed domains.
+* Do not use this model to qualify IC pin injection or rail sequencing.
+Vsource source 0 PWL(0 0 2m 0 2.00001m 5 3m 5 3.00001m -5
++ 4m -5 4.00001m 15 5m 15 5.00001m -15 6m -15 6.00001m 5)
+Vpatched patch 0 PWL(0 0 1m 0 1.00001m 1)
+Bnormal normal 0 V=1-V(patch)
+Vpot pot 0 5.1105
+Vref ref 0 2.5
+* Simulate a 50 us rail collapse while the analog stage remains powered.
+Vcore core_v 0 PWL(0 3.3 7m 3.3 7.05m 0)
+Vcore_fast fast_v 0 PWL(0 3.3 7m 3.3 7.0005m 0)
+* Intentionally delay relay turn-off to demonstrate the unguarded ADC risk.
+Visolation relay 0 PWL(0 1 8m 1 8.00001m 0)
+* This imposed shunt transition is only an example. The timing must be proven.
+Vshunt clamp 0 PWL(0 0 7.005m 0 7.00501m 1)
+Rsu source patch_u 1k
+Rsb source patch_b 1k
+Xu patch_u pot patch normal ref relay clamp adc_u unguarded_u CELL
++ rf=66.5k rt=10.5k rb=16.9k
+Xb patch_b pot patch normal ref relay clamp adc_b unguarded_b CELL
++ rf=28.7k rt=11.8k rb=13.7k
+
+.subckt CELL PATCH POT INSERT NORMAL REF RELAY CLAMP ADC UNGUARDED
++ params: rf=66.5k rt=10.5k rb=16.9k
+.model CONTACT SW(Ron=20m Roff=1T Vt=0.5 Vh=0.05)
+.model PHOTOMOS SW(Ron=2.5 Roff=1T Vt=0.5 Vh=0.05)
+.model JFET_SHUNT SW(Ron=30 Roff=1T Vt=0.5 Vh=0.05)
+Spot POT POT_CONTACT NORMAL 0 CONTACT
+Rpot POT_CONTACT TIP 2.2k
+Spatch PATCH TIP INSERT 0 CONTACT
+Rtop TIP ATT 86.6k
+Rbot ATT 0 20k
+Sinput ATT MUXED RELAY 0 PHOTOMOS
+Rdrain MUXED 0 47k
+Rmix MUXED VP 100k
+Rshift REF VP 93.1k
+Rset_top REF DIV {rt}
+Rset_bot DIV 0 {rb}
+Eset VSET 0 DIV 0 1
+Rgain VSET VM 10k
+Rfb OUT VM {rf}
+Bamp OUT 0 V=max(0.02,min(2.78,1Meg*(V(VP)-V(VM))))
+Rfilter OUT FILTERED 470
+Cfilter FILTERED 0 100n
+Soutput FILTERED ISOLATED RELAY 0 PHOTOMOS
+* Put the current limiter after the filter capacitor and before the local shunt.
+Rlimit ISOLATED ADC 1.50k
+Sshunt ADC 0 CLAMP 0 JFET_SHUNT
+Rbleed ADC 0 47k
+* Unloaded copy of the same buffered voltage for comparison without a shunt.
+Ecopy COPY 0 OUT 0 1
+Rtest_filter COPY TEST_FILTER 470
+Ctest_filter TEST_FILTER 0 100n
+Stest TEST_FILTER TEST_NODE RELAY 0 PHOTOMOS
+Rtest TEST_NODE UNGUARDED 1.50k
+Rtest_bleed UNGUARDED 0 47k
+.ends CELL
+
+.nodeset V(xu.OUT)=2.61 V(xb.OUT)=2.65
+
+.control
+tran 0.2u 9m
+meas tran tip_zero FIND v(patch_u) AT=1.9m
+meas tran tip_five FIND v(patch_u) AT=2.9m
+let tip_delta = tip_five - tip_zero
+let input_resistance = 1000 * tip_delta / (5 - tip_delta)
+print input_resistance
+meas tran uni_knob_max FIND v(adc_u) AT=0.9m
+meas tran uni_patched_zero FIND v(adc_u) AT=1.9m
+meas tran uni_patched_five FIND v(adc_u) AT=2.9m
+meas tran eq_patched_neg_five FIND v(adc_b) AT=3.9m
+meas tran eq_patched_zero FIND v(adc_b) AT=1.9m
+meas tran eq_patched_five FIND v(adc_b) AT=2.9m
+meas tran uni_positive_fault FIND v(adc_u) AT=4.9m
+meas tran uni_negative_fault FIND v(adc_u) AT=5.9m
+meas tran uni_step_t95 TRIG v(source) VAL=2.5 RISE=1 TARG v(adc_u) VAL=2.367 RISE=1
+let guarded_fast_above_rail = v(adc_u) - v(fast_v)
+let guarded_above_rail = v(adc_u) - v(core_v)
+let unguarded_above_rail = v(unguarded_u) - v(core_v)
+meas tran unguarded_peak_above_rail MAX unguarded_above_rail FROM=7m TO=8m
+meas tran guarded_peak_above_rail MAX guarded_above_rail FROM=7m TO=8m
+meas tran guarded_fast_peak_above_rail MAX guarded_fast_above_rail FROM=7m TO=8m
+meas tran guarded_during_hold FIND v(adc_u) AT=7.1m
+meas tran guarded_after_open FIND v(adc_u) AT=8.5m
+quit
+.endc
+.end
