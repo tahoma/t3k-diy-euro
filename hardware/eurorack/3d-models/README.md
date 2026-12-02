@@ -15,11 +15,12 @@ trials, apply the documented spacer, faceplate, nut and washer stack separately.
 | Houkem `2521` common anode           | [Display](Houkem_2521_CA.step)                                                                                                | [Display source](houkem_2521_model.py)                | [Houkem drawing](https://img.waimaoniu.net/538/538-202108192048050973.jpg)                                             |
 | Qingpu `WQP518MA`                    | [TS jack](Qingpu_WQP518MA.step)                                                                                               | [Jack source](jack_models.py)                         | [Qingpu drawing](https://www.taydaelectronics.com/datasheets/files/w-qp-518ma_drawings.pdf)                            |
 | Same Sky `SJ3-350103A`               | [TRS jack](Same-Sky_SJ3-350103A.step)                                                                                         | [Jack source](jack_models.py)                         | [Same Sky drawing](https://www.sameskydevices.com/product/resource/sj3-350103a.pdf)                                    |
+| J1/J2 trial mating pair              | [J1 male](Trial_J1_DWM.step) · [J2 male](Trial_J2_DWM.step) · [J1 socket](Trial_J1_SLM.step) · [J2 socket](Trial_J2_SLM.step) | [Connector source](interboard_models.py)              | [DWM](https://suddendocs.samtec.com/catalog_english/dwm.pdf) and [SLM](https://suddendocs.samtec.com/prints/slm-d.pdf) |
 
 Model X follows footprint X. Model Y is the negative of KiCad footprint Y.
 Model Z is zero at the PCB seating plane and increases toward the part
 body. With a zero-offset model assignment, KiCad handles footprint
-placement and rotation.
+rotation and the back-side placement of the Dev v2 sockets.
 
 The Qingpu TS and normalled footprints use the same mechanical jack,
 including the normal lug and the separate coupon hex nut. The modeled
@@ -39,7 +40,10 @@ actual samples before deciding whether product panel mounting needs a socket.
 
 The encoder model shows the released shaft. The toggle shows one detent,
 with a simplified actuator pivot. Use a sweep over both toggle positions
-when checking close panel clearance.
+when checking close panel clearance. The J1/J2 models are family-based envelopes
+drawn for the current pad patterns. Final connector order codes, mechanical
+keying, standoffs and measured seating still belong to the
+[mating coupon](https://github.com/tahoma/t3k-diy-euro/issues/111).
 
 The STEP files can be re-imported for dimensional and seating checks. To
 rebuild them without replacing the checked files,
@@ -51,4 +55,5 @@ python hardware/eurorack/3d-models/switch_encoder_models.py --output-dir "$step_
 python hardware/eurorack/3d-models/jack_models.py --output-dir "$step_dir"
 python hardware/eurorack/3d-models/potentiometer_model.py --output-dir "$step_dir"
 python hardware/eurorack/3d-models/houkem_2521_model.py --output-dir "$step_dir"
+python hardware/eurorack/3d-models/interboard_models.py --output-dir "$step_dir"
 ```
