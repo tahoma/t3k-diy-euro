@@ -57,6 +57,15 @@ the 2.50 mm radial example. The existing radial/1206 footprint instead
 adds 2.70 mm of courtyard depth. Use these as geometry screens, then
 check actual mask, parts and solder access.
 
+![Same dual-land board shown bare, with through-hole parts, and with SMT parts](../figures/dual-land-surface.png)
+
+This routed demonstration uses the actual Dev 7.62 mm axial and 2.50 mm
+radial dual-land footprints and a proposed compact 5.08 mm axial/0805
+footprint. The three KiCad renders change only the 3D model assignments.
+The board geometry, copper, drills and mask share one source. Use it to
+compare assembly access before assigning alternate footprints to the
+actual boards. [Editable mockup generator](../../../hardware/eurorack/cv-placement/dual-land-surface.mjs)
+
 The five KiCad circuit drafts declare four copper layers. KiCad
 exported all four copper layers on each draft and existing open
 connection counts were unchanged. Mono's five existing overlapping
