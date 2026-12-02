@@ -51,23 +51,23 @@ Stereo v1. Keep the passive J1/J2 mating coupon as a separate check.
 [Fabrication waves](docs/eurorack/fabrication-waves.md) · [Early 3D views](docs/eurorack/board-mockups.md)
 
 Develop one v1 each for the shared Processing PCB, Mono I/O and Stereo I/O.
-The product placement candidate uses both Processing SMT faces and one SMT face per
-I/O board, with through-hole mechanical parts.
+Target one SMT assembly face per PCB with through-hole mechanical parts.
+The wider layout still needs native KiCad placement and routing.
 [Product layout decision](docs/eurorack/decisions/0011-single-product-v1-layouts.md)
 
 The active panel art uses light lettering on a black field, the pedal's solid T3K letter faces,
 and Arial Narrow labels. See the [artwork reference](docs/eurorack/front-panel-sketch.md#pedal-artwork-reference).
 
-**T3K (6 HP Mono)** is the initial MVP and follows the pedal's single-channel DSP
+**T3K (8 HP Mono)** is the initial MVP and follows the pedal's single-channel DSP
 architecture. First bring up Mono audio and USB preset loading with the existing
 [pedal firmware and four-slot companion app](docs/eurorack/dev-v1-board-interface.md#first-mono-audio-with-the-pedal-firmware).
 Then test the push encoder with the same four presets in
 [#95](https://github.com/tahoma/t3k-diy-euro/issues/95).
-**ST3K (8 HP Stereo)** follows after
+**ST3K (10 HP Stereo)** follows after
 [#4](https://github.com/tahoma/t3k-diy-euro/issues/4) qualifies its processing
 profiles and any required DSP changes are complete.
-Panel widths, parts, board stack, connector clearances and ergonomics still need
-physical validation. [Current front-panel sketches with screw-mounted PROG](docs/eurorack/front-panel-sketch.md)
+Verify the manufactured widths, selected parts, connector access, and the assembled
+39.8 mm depth target. The product BOM remains open. [Current front-panel sketches with screw-mounted PROG](docs/eurorack/front-panel-sketch.md)
 Both sketches put the vertical `PROG` USB-C port below the upper rail near the right edge.
 Mono puts `SEL` below the `PRESET` display. Stereo puts `SEL.CV` and `SEL` in that row.
 The Mono pots form three rows with GAIN/THRSH/VOL down the left and LOW/MID/HIGH

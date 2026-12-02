@@ -5,8 +5,8 @@ Current layout and mechanical integration: [#20](https://github.com/tahoma/t3k-d
 
 ## Single-sided assembly study
 
-The 8 HP T3K Mono and 10 HP ST3K Stereo draft gives each circuit PCB one
-SMT assembly face in the placement screen. Mono `SEL` is centered in
+The product targets are 8 HP T3K Mono and 10 HP ST3K Stereo. The placement
+screen puts SMT on one assembly face per PCB. Mono `SEL` is centered in
 its row. Stereo `SEL.CV` and `SEL` straddle the centerline by 7.00 mm
 each. Mono `SEL.CV` stays in the bottom row between IN and OUT. PROG
 stays at the right edge with the screw-mounted opening.
@@ -19,26 +19,27 @@ stays at the right edge with the screw-mounted opening.
 | SEL.CV               | (20.17, 115.60) mm | (18.25, 26.90) mm |
 | PROG                 | (35.50, 20.25) mm  | (45.66, 20.25) mm |
 
-Check the front and rear against the same centers before moving native
-footprints. The placement study sets the shared connector datums and
-the 39.00 mm Processing outline. Routing, actual extender dimensions,
-assembled fit and manufacturing costs still need verification.
+Use the same control centers for the front and rear, and carry the
+trial connector datums and 39.00 mm Processing outline into native KiCad.
+Verify routing, tolerances, PROG cable clearance within the assembled
+39.8 mm depth target, and the product BOM.
 [Editable front view](../../hardware/panel/concept/wide-placement/wider-fronts.svg) ·
 [Rear projections](../../hardware/panel/concept/wide-placement/wider-rear-projections.png) ·
 [Placement and mating results](two-board-cv-feasibility.md#8-hp-mono-and-10-hp-stereo-one-smt-face-per-pcb)
 
 ## Current KiCad placement reference
 
-The native board trials still use **T3K (6 HP Mono)** and **ST3K (8 HP Stereo)**.
-These drawings show that outline at a common scale. The panel components,
-board stack and patched ergonomics remain subject to #20 validation.
+This section records the earlier 6 HP Mono and 8 HP Stereo layouts used
+in the native KiCad drafts. Dimensions and fit figures below refer to
+those compact layouts. Recheck the board stack and patched ergonomics on
+the 8 HP and 10 HP targets under #20.
 
 The [faceplate-to-I/O Z check](front-panel-z-stackup.md) tracks the shared mechanical datum,
 seating heights and hardware clearance for all front components.
 
 ![T3K Mono and ST3K Stereo with screw-mounted PROG](../../hardware/panel/concept/current-layouts.png)
 
-The latest sketch shows the stock screw-in PROG extender at **y = 20.25 mm**.
+The stock screw-in PROG trial puts the extender at **y = 20.25 mm**.
 The exact extender and rear clearance still need qualification. The
 [PROG fit check](#lower-prog-fit-trial) records the mounting dimensions and
 remaining assembly checks.
@@ -59,10 +60,10 @@ ink geometry before exporting the artwork for fabrication.
 Use **GAIN, THRSH, VOL / LOW, MID, HIGH** in the pedal's control order. `THRSH` and `THRSH.CV` control
 the noise-gate threshold.
 
-| Active variant | Parameter arrangement                                      | Preset section                                         |
-| -------------- | ---------------------------------------------------------- | ------------------------------------------------------ |
-| 6 HP mono      | GAIN/THRSH/VOL down the left, LOW/MID/HIGH down the right. | SEL below the display. SEL.CV stays in the lower bank. |
-| 8 HP stereo    | GAIN/THRSH/VOL above LOW/MID/HIGH.                         | SEL.CV and SEL below the display.                      |
+| Product         | Parameter arrangement                                      | Preset section                                         |
+| --------------- | ---------------------------------------------------------- | ------------------------------------------------------ |
+| T3K Mono        | GAIN/THRSH/VOL down the left, LOW/MID/HIGH down the right. | SEL below the display. SEL.CV stays in the lower bank. |
+| ST3K Stereo     | GAIN/THRSH/VOL above LOW/MID/HIGH.                         | SEL.CV and SEL below the display.                      |
 
 Both parameter-CV banks read `GAIN.CV`, `THRSH.CV`, `VOL.CV`, then `LOW.CV`, `MID.CV`, `HIGH.CV`.
 At the same print height, the shorter `THRSH.CV` legend increases the nearest ink-to-ink
@@ -74,7 +75,7 @@ Mono reads `IN`, `SEL.CV`, `OUT` across its bottom row.
 Stereo reads `IN.L`, `IN.R`, `OUT.L`, `OUT.R`. `IN.L` feeds both processing channels
 when `IN.R` is unpatched.
 
-The current centers are measured from each panel's upper-left corner.
+The compact reference centers are measured from each panel's upper-left corner.
 
 | Element               | 6 HP mono                   | 8 HP stereo                 |
 | --------------------- | --------------------------- | --------------------------- |
@@ -120,7 +121,7 @@ nets. Stable legacy sketch IDs such as `pot_drive` are source identifiers, not p
 
 ## Lower PROG fit trial
 
-[Editable current sketch](../../hardware/panel/concept/current-layouts.svg)
+[Editable compact sketch](../../hardware/panel/concept/current-layouts.svg)
 
 PROG sits below the upper rail so a stock extender can screw directly
 to the faceplate. The display's **16 × 8.5 mm** window is centered at
@@ -239,17 +240,19 @@ one firmware increment per detent with the chosen part and pull-ups.
 
 ## Packing findings and remaining validation
 
-The width convention is `HP × 5.08 - 0.30 mm`, giving illustrative widths **30.18 mm mono** and
-**40.34 mm stereo**, each 128.5 mm high. These are study dimensions, not accepted fabrication widths.
+The `HP × 5.08 - 0.30 mm` convention gives **40.34 mm** for 8 HP Mono and
+**50.50 mm** for 10 HP Stereo, each 128.5 mm high. The compact reference
+below used **30.18 mm Mono** and **40.34 mm Stereo**. Verify the production
+widths and actual rail clearances under #20.
 
 The 2D diagrams report zero front and mounting overlaps and retain conservative
 rear and cable projections. Use the [PROG fit check](#lower-prog-fit-trial)
 for the stock faceplate-mount studies and the remaining assembled checks.
 
-| Active study | Hand/plug-envelope overlaps | Hand/plug envelopes beyond panel | USB cable-to-rear-body projection intersections |
-| ------------ | --------------------------- | -------------------------------- | ----------------------------------------------- |
-| 6 HP mono    | 20                          | 13                               | 2                                               |
-| 8 HP stereo  | 20                          | 8                                | 3                                               |
+| Compact study | Hand/plug-envelope overlaps | Hand/plug envelopes beyond panel | USB cable-to-rear-body projection intersections |
+| ------------- | --------------------------- | -------------------------------- | ----------------------------------------------- |
+| 6 HP mono     | 20                          | 13                               | 2                                               |
+| 8 HP stereo   | 20                          | 8                                | 3                                               |
 
 The cable projections stay within the panel edges and intersect nearby rear envelopes.
 Use the assembled 3D stack and a patched 1:1 prototype to check tolerance,
@@ -298,8 +301,10 @@ returns and stack envelope remain #34/#20 work.
 [layout.json](../../hardware/panel/concept/layout.json) owns shared envelopes, labels and stereo
 placements. [mono-layout.json](../../hardware/panel/concept/mono-layout.json) inherits them and owns
 mono placements/overrides. [generate.py](../../hardware/panel/concept/generate.py) produces SVGs,
-diagnostics and the same-scale current overview from that geometry. Edit the
-owning source, then regenerate the overview and detailed PNGs.
+diagnostics and the same-scale compact overview from that geometry. The
+[wider placement source](../../hardware/panel/concept/wide-placement/layout-centers.json)
+records the 8 HP and 10 HP control centers. Regenerate the corresponding
+views after updating the owning source.
 
 ```sh
 python3 hardware/panel/concept/generate.py
@@ -339,13 +344,11 @@ study; no such envelope is reserved in the current v1 sketches.
 Any diagnostic overlap is a specific issue for #20 to resolve; a clear 2D drawing is not a 3D fit test.
 
 The [Seed3 technical drawing, page 8](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Daisy_Seed3_datasheet.pdf)
-gives an **18 by 51 mm** board. With its long axis vertical behind the panel, its body is narrower
-than either a roughly 30 mm 6 HP or 40 mm 8 HP panel: about 12 or 22 mm gross width remains in total.
-This is dimensional arithmetic, not a carrier-fit result. The present front-panel model does not
-include a placed Seed3, its sockets, carrier margin, board separation or USB plug/bend envelope.
-Putting the 51 mm axis across the module would exceed both widths; putting it into rack depth
-would require a different board arrangement. #20 must compare orientations and the complete 3D
-stack before choosing HP. Seed3 body width alone does not establish a need for 8 HP.
+gives an **18 by 51 mm** board. With its long axis vertical behind the
+panel, the bare Seed3 leaves 22.34 mm of gross width on the 8 HP Mono
+panel and 32.50 mm on the 10 HP Stereo panel. Check its actual seat,
+carrier margins, board separations, USB plug and bend in the complete
+stack under #20.
 
 ## Evolving the sketch
 

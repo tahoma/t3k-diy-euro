@@ -34,7 +34,7 @@
   flat ends on the faceplate outside the SEL washer. Follow the [working sketch](docs/eurorack/front-panel-sketch.md) for the
   current bypass pair and audio legends. #20 verifies front USB fit, packaging, and patched
   access. See [requirements](docs/eurorack/requirements.md).
-- Name the 6 HP Mono panel **T3K** and the 8 HP Stereo panel **ST3K**. Use the solid
+- Name the 8 HP Mono panel **T3K** and the 10 HP Stereo panel **ST3K**. Use the solid
   wordmarks with the small S/T join on ST3K, light lettering on a black field, and regular
   Arial Narrow labels. Follow the [artwork source guide](hardware/panel/concept/artwork/README.md).
   Preserve upstream originals and avoid font substitution. Physical part colors illustrate the layout.
@@ -138,8 +138,8 @@
   through-hole. Offer through-hole and hand-solderable SMT resistor and capacitor lands broadly
   on both Dev boards. Fit one part per reference.
   For the product candidate in [ADR 0011](docs/eurorack/decisions/0011-single-product-v1-layouts.md),
-  use hand-solderable SMT on both Processing faces and one SMT face on each I/O PCB. Use 0603 or larger
-  passives. Evaluate IC packages individually for hand soldering and rework. Keep dual-land product
+  use one hand-solderable SMT assembly face per PCB. Verify the placement and routing in native CAD.
+  Use 0603 or larger passives. Evaluate IC packages individually for hand soldering and rework. Keep dual-land product
   resistors where verified to fit and use single-land SMT at constrained sites. Give each product
   capacitor one footprint. Record the actual assembly and rework trade-offs before BOM selection.
   Follow [ADR 0010](docs/eurorack/decisions/0010-dual-land-passives-and-four-layer-routing.md)
@@ -163,13 +163,13 @@
   actual vector ink geometry. Verify the exported art and an actual-size print with the
   candidate hardware before panel release.
 - Power must follow the agreed Eurorack electrical interface and measured power budget.
-- Build **6 HP T3K Mono** as the initial MVP using the pedal's single-channel DSP
-  architecture. Qualify the **8 HP ST3K Stereo** processing profiles separately in
+- Build **8 HP T3K Mono** as the initial MVP using the pedal's single-channel DSP
+  architecture. Qualify the **10 HP ST3K Stereo** processing profiles separately in
   [#4](https://github.com/tahoma/t3k-diy-euro/issues/4). Use the evolving
   [front-panel sketch](docs/eurorack/front-panel-sketch.md) to discuss layout early and update it as
   component/display/SD decisions develop. Keep assumed envelopes and packing conflicts visible;
   #20 owns final component, cable/hand clearance, board-stack and manufactured-width validation.
-- Start hardware bring-up for 6 HP T3K Mono with the unchanged pedal firmware,
+- Start hardware bring-up for 8 HP T3K Mono with the unchanged pedal firmware,
   companion app, and four-slot bank on a verified, pedal-compatible bench fixture.
   Then verify the push encoder on the same four slots with the existing app in
   [#95](https://github.com/tahoma/t3k-diy-euro/issues/95). Keep expanded presets,

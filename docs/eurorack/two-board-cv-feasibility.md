@@ -1,19 +1,19 @@
 # Two-board CV placement feasibility
 
-Use this two-board layout as the placement candidate for the single product
-v1 set in [ADR 0011](decisions/0011-single-product-v1-layouts.md). Both compact
-products pass the component-envelope screen with SMT on both Processor faces.
-The current Mono PROG clearance consumes enough of that space to reopen
-placement. Keep the Params daughterboard as a contingency while the
-two-board design resolves that specific interference.
+The product targets in [ADR 0011](decisions/0011-single-product-v1-layouts.md)
+are 8 HP T3K Mono and 10 HP ST3K Stereo with one SMT assembly face per PCB.
+The wider screen supplies placement geometry for the native KiCad pass.
+Verify routing, tolerances, the assembled 39.8 mm PROG clearance, and the
+product BOM. The compact screens below record the two-face Processor
+comparison and the sites displaced by the PROG service reserve.
 [#35 placement](https://github.com/tahoma/t3k-diy-euro/issues/35) ·
 [#20 packaging](https://github.com/tahoma/t3k-diy-euro/issues/20) ·
 [#21 PROG](https://github.com/tahoma/t3k-diy-euro/issues/21)
 
 ## What fits
 
-The study keeps the existing panel controls, J1/J2 datums, 28 × 113 mm
-Processor, closed under-Seed reserve and existing v2 placement keepouts.
+The compact screen keeps the earlier panel controls, J1/J2 datums,
+28 × 113 mm Processor, closed under-Seed reserve and v2 placement keepouts.
 It counts the full 247-site protected CV candidate inventory, including
 the 58 shared rail, reference and supervision slots. It also represents
 each board's movable baseline electronics and the fixed footprints.
@@ -58,7 +58,7 @@ require review.
 
 ## 8 HP Mono and 10 HP Stereo, one SMT face per PCB
 
-The rebalanced panel pair opens a single-sided SMT placement path. A
+The wider panel pair gives each PCB one SMT assembly face in the placement screen. A
 **39.00 × 113 mm** common Processing PCB places **208/208** movable
 footprints on its I/O-facing side. The count includes 34 existing sites
 and the provisional local reference, D26 receiver and moved SEL.CV

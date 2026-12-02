@@ -4,13 +4,14 @@
 
 ![8 HP T3K and 10 HP ST3K front panel mockups](../../hardware/panel/concept/wide-placement/wider-fronts.png)
 
-Both panels use the right-edge screw-mounted PROG position and the
-centered selector layout. [Panel drawing and control centers](front-panel-sketch.md#single-sided-assembly-study)
+These mockups show the selected 8 HP Mono and 10 HP Stereo widths. Both
+panels use right-edge screw-mounted PROG and a centered selector layout. [Panel drawing and control centers](front-panel-sketch.md#single-sided-assembly-study)
 
 ![Both PCB faces for Mono I/O, shared Processing, and Stereo I/O](figures/wide-product-pcb-faces.png)
 
-Each I/O PCB puts SMT on the Processing-facing side. The shared
-39 × 113 mm Processing PCB puts its SMT on the I/O-facing side. The
+The placement model puts SMT on one face per board. Each I/O PCB uses
+the Processing-facing side. The shared 39 × 113 mm Processing outline
+uses the I/O-facing side. The
 rack-facing side carries the Seed3 sockets and rack power connector.
 [Editable PCB face drawing](figures/wide-product-pcb-faces.svg)
 
@@ -20,9 +21,9 @@ The assembled views use the nominal 10 mm faceplate-to-I/O gap, 10 mm
 I/O-to-Processing gap and 7.11 mm Seed3 seating height. The exploded
 views add space between layers for inspection. Both stacks use the
 same shifted J1/J2 datums, Seed3 position and Processing cable cutout.
-Component bodies illustrate the placement footprints. Routing, hardware
-tolerances and the installed PROG bend and withdrawal at 39.8 mm remain
-open. [Editable stack drawing](figures/wide-product-stacks.svg) ·
+Component bodies illustrate the placement footprints. Native KiCad
+placement and routing, tolerances, the installed PROG bend and withdrawal
+within 39.8 mm, and the product BOM remain open. [Editable stack drawing](figures/wide-product-stacks.svg) ·
 [Placement results](two-board-cv-feasibility.md#8-hp-mono-and-10-hp-stereo-one-smt-face-per-pcb)
 
 The PCB and stack renderers use the same [placement geometry](../../hardware/eurorack/cv-placement/two-board/wide-placement.json).
@@ -35,8 +36,8 @@ node docs/eurorack/figures/render-wide-product-stacks.mjs
 
 ## Native KiCad references
 
-The native KiCad views include datasheet-derived STEP models for the bench
-controls and trial mating connectors. The exploded Mono and Stereo studies
+The native KiCad views retain the compact placement references and include
+datasheet-derived STEP models for the bench controls and trial mating connectors. The exploded Mono and Stereo studies
 use provisional I/O envelopes and exaggerated spacing.
 [Mechanical models and sources](../../hardware/eurorack/3d-models/README.md)
 
