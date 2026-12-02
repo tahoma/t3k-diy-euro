@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="449" viewBox="0 0 1050 449">
+<title>Rear plan-view fit at the current USB-C positions</title>
+<desc>The ADT-Link UT2H-UT4F nominal 4 by 10.5 millimetre centered box clears the display carrier,
+right panel edge and the illustrative upper rail in the panel plane. Depth is a separate check.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4L0 8" fill="#233449"/></marker>
+<style>
+text{font:15px Arial,sans-serif;fill:#233449}.heading{font-size:24px;font-weight:700}
+.subhead{font-size:17px;font-weight:700}.fine{font-size:14px}.display{fill:#e9edf2;stroke:#6c8097;stroke-width:1.4}
+.rail{fill:#f1ebe5;stroke:#b6a183;stroke-width:1.2}.proxy{fill:none;stroke:#bd6049;stroke-width:2;stroke-dasharray:6 4}
+.candidate{fill:#ddf4f2;stroke:#007f76;stroke-width:2}.line{stroke:#233449;stroke-width:1.2}
+.dim{stroke:#233449;stroke-width:1;marker-start:url(#arrow);marker-end:url(#arrow)}
+</style>
+</defs>
+<rect width="1050" height="449" fill="#f8fafc"/>
+<text x="29.00" y="37.00" class="heading" text-anchor="start">Rear plan-view fit at the current USB-C positions</text>
+<text x="29.00" y="67.00" class="subhead" text-anchor="start">T3K · 6 HP Mono</text>
+<rect x="29.00" y="86.00" width="421.00" height="279.00" fill="#fff" stroke="#ced8e3"/>
+<rect x="29.00" y="86.00" width="421.00" height="36.00" class="rail"/>
+<line x1="450.00" x2="450.00" y1="86.00" y2="365.00" class="line"/>
+<rect x="29.00" y="142.70" width="246.76" height="180.00" class="display"/>
+<rect x="218.88" y="126.50" width="288.00" height="216.00" class="proxy"/>
+<rect x="326.88" y="140.00" width="72.00" height="189.00" class="candidate"/>
+<text x="36.00" y="110.30" class="fine" text-anchor="start">Upper rail band</text>
+<text x="37.00" y="239.00" class="fine" text-anchor="start">Display</text>
+<text x="37.00" y="257.00" class="fine" text-anchor="start">carrier</text>
+<line x1="275.76" x2="326.88" y1="346.10" y2="346.10" class="dim"/>
+<text x="301.32" y="365.10" class="fine" text-anchor="middle">2.84 mm</text>
+<line x1="398.88" x2="450.00" y1="346.10" y2="346.10" class="dim"/>
+<text x="424.44" y="365.10" class="fine" text-anchor="middle">2.84 mm</text>
+<text x="448.00" y="385.70" class="fine" text-anchor="end">Right edge</text>
+<text x="540.00" y="67.00" class="subhead" text-anchor="start">ST3K · 8 HP Stereo</text>
+<rect x="540.00" y="86.00" width="421.00" height="279.00" fill="#fff" stroke="#ced8e3"/>
+<rect x="540.00" y="86.00" width="421.00" height="36.00" class="rail"/>
+<line x1="961.00" x2="961.00" y1="86.00" y2="365.00" class="line"/>
+<rect x="540.00" y="142.70" width="63.88" height="180.00" class="display"/>
+<rect x="729.88" y="126.50" width="288.00" height="216.00" class="proxy"/>
+<rect x="837.88" y="140.00" width="72.00" height="189.00" class="candidate"/>
+<text x="547.00" y="110.30" class="fine" text-anchor="start">Upper rail band</text>
+<text x="548.00" y="239.00" class="fine" text-anchor="start">Display</text>
+<text x="548.00" y="257.00" class="fine" text-anchor="start">carrier</text>
+<line x1="909.88" x2="961.00" y1="346.10" y2="346.10" class="dim"/>
+<text x="935.44" y="365.10" class="fine" text-anchor="middle">2.84 mm</text>
+<text x="959.00" y="385.70" class="fine" text-anchor="end">Right edge</text>
+<rect x="29.00" y="401.00" width="30.00" height="13.00" class="proxy"/>
+<text x="68.00" y="413.00" class="" text-anchor="start">Provisional USB-C housing</text>
+<rect x="333.00" y="401.00" width="30.00" height="13.00" class="candidate"/>
+<text x="372.00" y="413.00" class="" text-anchor="start">Compact extender envelope</text>
+<text x="29.00" y="438.00" class="fine" text-anchor="start">Measured CAD, rounded outward about the mating center. Bracket and depth are evaluated separately.</text>
+</svg>

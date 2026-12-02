@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1030" height="630" viewBox="0 0 1030 630">
+<title>Through-hole GCT carrier and inline USB-C comparison for T3K and ST3K</title>
+<desc>The vertical USB openings remain fixed. The compact carrier is held perpendicular to the I/O PCB by two tab-and-slot joints. Installed USB depth matches the Amphenol at 39.78 mm. A screened inline rear receptacle and representative straight boot reach 46.97 mm before the free cable.</desc>
+<style>
+text {font-family:system-ui,sans-serif;fill:#edf3f8}
+.note {font-size:13px;fill:#bfd0df}.tiny {font-size:11px;fill:#dce7ef}
+.h1 {font-size:25px;font-weight:680}.h2 {font-size:16px;font-weight:650}
+.num {font-size:14px;font-weight:700}.dark {font-size:12px;font-weight:650;fill:#273d55}
+</style>
+<rect width="1030" height="630" rx="18" fill="#102032"/>
+
+<text x="30" y="40" class="h1" text-anchor="start">Through-hole USB-C at the existing openings</text>
+<text x="30" y="63" class="note" text-anchor="start">GCT USB4085 · nominal stack study · depth measured from finished face</text>
+<text x="33" y="99" class="h2" text-anchor="start">6 HP T3K Mono</text>
+<rect x="33.00" y="112.00" width="153.92" height="168.30" fill="#273d55" rx="4" stroke="#59748d"/>
+<rect x="33.00" y="112.00" width="153.92" height="30.60" fill="#415972"/>
+<text x="41" y="132" class="tiny" text-anchor="start">Upper rail</text>
+<rect x="35.55" y="148.47" width="102.00" height="51.00" fill="#376184" rx="3"/>
+<text x="40" y="165" class="tiny" text-anchor="start">Display</text>
+<rect x="43.66" y="157.90" width="96.90" height="40.80" fill="none" rx="2" stroke="#ffc27d" stroke-dasharray="4 3"/>
+<text x="41" y="189" class="tiny" text-anchor="start">J1</text>
+<rect x="154.18" y="151.68" width="16.12" height="45.59" fill="#c6d3df" rx="5"/>
+<rect x="171.87" y="147.19" width="4.08" height="54.57" fill="#48d7b7"/>
+<rect x="135.20" y="221.65" width="47.94" height="40.80" fill="#205f5c" rx="3"/>
+<text x="152.034" y="240" class="tiny" text-anchor="middle">Rear</text>
+<text x="152.034" y="254" class="tiny" text-anchor="middle">header</text>
+<text x="33" y="301" class="num" text-anchor="start">3.26 mm to display</text>
+<text x="33" y="323" class="num" text-anchor="start">4.86 mm to J1</text>
+<text x="221" y="99" class="h2" text-anchor="start">8 HP ST3K Stereo</text>
+<rect x="221.00" y="112.00" width="205.73" height="168.30" fill="#273d55" rx="4" stroke="#59748d"/>
+<rect x="221.00" y="112.00" width="205.73" height="30.60" fill="#415972"/>
+<text x="229" y="132" class="tiny" text-anchor="start">Upper rail</text>
+<rect x="223.55" y="148.47" width="102.00" height="51.00" fill="#376184" rx="3"/>
+<text x="228" y="165" class="tiny" text-anchor="start">Display</text>
+<rect x="257.57" y="157.90" width="96.90" height="40.80" fill="none" rx="2" stroke="#ffc27d" stroke-dasharray="4 3"/>
+<text x="229" y="189" class="tiny" text-anchor="start">J1</text>
+<rect x="393.99" y="151.68" width="16.12" height="45.59" fill="#c6d3df" rx="5"/>
+<rect x="411.69" y="147.19" width="4.08" height="54.57" fill="#48d7b7"/>
+<rect x="375.02" y="221.65" width="47.94" height="40.80" fill="#205f5c" rx="3"/>
+<text x="391.85" y="240" class="tiny" text-anchor="middle">Rear</text>
+<text x="391.85" y="254" class="tiny" text-anchor="middle">header</text>
+<text x="221" y="301" class="num" text-anchor="start">13.42 mm to display</text>
+<text x="221" y="323" class="num" text-anchor="start">8.75 mm to J1</text>
+<line x1="466.00" y1="83.00" x2="466.00" y2="327.00" stroke="#385871"/>
+<text x="490" y="99" class="h2" text-anchor="start">Section through the receptacle</text>
+<rect x="520.00" y="124.00" width="33.60" height="33.00" fill="#506b83"/>
+<rect x="520.00" y="217.00" width="33.60" height="33.00" fill="#506b83"/>
+<rect x="520.00" y="163.30" width="192.57" height="47.40" fill="#c6d3df" rx="5"/>
+<rect x="763.60" y="124.00" width="33.60" height="126.00" fill="#4c7194"/>
+<rect x="572.71" y="215.35" width="190.89" height="12.00" fill="#48d7b7"/>
+<rect x="763.60" y="215.35" width="46.20" height="12.00" fill="#48d7b7" stroke="#98f4e1" stroke-dasharray="3 2"/>
+<rect x="745.75" y="204.25" width="17.85" height="10.80" fill="#ffc27d"/>
+<rect x="797.20" y="168.25" width="88.20" height="37.50" fill="#205f5c" rx="3"/>
+<text x="532" y="120" class="tiny" text-anchor="start">Faceplate</text>
+<text x="775" y="120" class="tiny" text-anchor="start">I/O PCB</text>
+<text x="584" y="190" class="dark" text-anchor="start">GCT body</text>
+<text x="844" y="153" class="tiny" text-anchor="start">Rear cable header</text>
+<text x="844" y="168" class="tiny" text-anchor="start">(lower in panel)</text>
+<line x1="861.00" y1="171.00" x2="859.00" y2="184.00" stroke="#657e95"/>
+<text x="624" y="259" class="tiny" text-anchor="start">0.8 mm daughterboard</text>
+<line x1="701.00" y1="247.00" x2="699.00" y2="225.00" stroke="#657e95"/>
+<text x="772" y="277" class="tiny" text-anchor="start">Tabs through I/O PCB</text>
+<line x1="833.00" y1="265.00" x2="804.00" y2="225.00" stroke="#657e95"/>
+<text x="714" y="302" class="tiny" text-anchor="start">Seven solder lands at 90°</text>
+<line x1="755.00" y1="289.00" x2="755.00" y2="209.00" stroke="#657e95"/>
+<text x="490" y="323" class="tiny" text-anchor="start">Tabs and rear header are projected into this section.</text>
+<line x1="30.00" y1="344.00" x2="998.00" y2="344.00" stroke="#385871"/>
+<text x="30" y="383" class="h1" text-anchor="start">Depth comparison · both variants</text>
+<text x="30" y="430" class="h2" text-anchor="start">Amphenol + Seed harness</text>
+<rect x="270.00" y="414.00" width="487.31" height="21.00" fill="#83a5c3" rx="4"/>
+<text x="769.3050000000001" y="429" class="num" text-anchor="start">39.78 mm</text>
+<text x="30" y="476" class="h2" text-anchor="start">GCT carrier + same harness</text>
+<rect x="270.00" y="460.00" width="487.31" height="21.00" fill="#48d7b7" rx="4"/>
+<text x="769.3050000000001" y="475" class="num" text-anchor="start">39.78 mm</text>
+<text x="30" y="522" class="h2" text-anchor="start">Inline socket + straight plug</text>
+<rect x="270.00" y="506.00" width="575.38" height="21.00" fill="#ffc27d" rx="4"/>
+<text x="857.3824999999999" y="521" class="num" text-anchor="start">46.97 mm</text>
+<text x="861.3824999999999" y="539" class="tiny" text-anchor="start">to cable exit</text>
+<text x="30" y="584" class="note" text-anchor="start">The existing Seed plug determines depth for both single-port designs, including 10 mm of withdrawal.</text>
+<text x="30" y="607" class="note" text-anchor="start">The inline example measures the rigid rear plug only. Its free cable and bend would add depth.</text>
+</svg>

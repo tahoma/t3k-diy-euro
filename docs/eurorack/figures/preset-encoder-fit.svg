@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="555" viewBox="0 0 920 555">
+<rect width="920" height="555" fill="#f5f7fa"/>
+<style>text{font-family:Arial,sans-serif;fill:#14283e} .head{font-size:25px;font-weight:700}.note{font-size:14px}.section{font-size:20px;font-weight:700}.part{font-size:12px;font-weight:600}.edge{stroke:#243a51;stroke-width:1.2}</style>
+<text x="34" y="35" class="head" text-anchor="start">Through-hole encoder fit at the current PRESET centers</text>
+<text x="34" y="59" class="note" text-anchor="start">Nominal rear projection · millimetres scaled equally · front-panel geometry at left and right</text>
+<text x="216.9835" y="92" class="section" text-anchor="middle">6 HP Mono</text>
+<rect x="94.00" y="104.00" width="245.97" height="407.50" fill="#ffffff" class="edge"/>
+<rect x="94.00" y="104.00" width="245.97" height="48.90" fill="#d9e1eb"/>
+<rect x="100.11" y="385.38" width="101.88" height="92.50" fill="#e6ebf1" stroke="#9aa9b8" rx="5"/>
+<rect x="231.98" y="385.38" width="101.88" height="92.50" fill="#e6ebf1" stroke="#9aa9b8" rx="5"/>
+<rect x="106.22" y="154.94" width="163.00" height="81.50" fill="#e6ebf1" stroke="#9aa9b8" rx="5"/>
+<rect x="102.15" y="249.88" width="97.80" height="130.40" fill="#e6ebf1" stroke="#9aa9b8" rx="5"/>
+<rect x="106.96" y="177.35" width="220.05" height="65.20" fill="#ffe3ac" fill-opacity=".55" stroke="#a86e16" stroke-dasharray="5 4" rx="3"/>
+<rect x="234.83" y="246.62" width="96.17" height="132.84" fill="#dfd2f9" fill-opacity=".50" stroke="#7244ae" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="233.61" y="255.59" width="98.61" height="118.99" fill="#d0eff0" fill-opacity=".37" stroke="#008294" stroke-width="2"/>
+<rect x="220.57" y="260.08" width="109.21" height="110.03" fill="none" stroke="#c4492d" stroke-width="2" stroke-dasharray="2 3"/><path d="M276.92 315.09h12m-6 -6v12" stroke="#14283e" stroke-width="2"/><text x="282.92" y="336.09" class="part" text-anchor="middle">PRESET</text>
+<text x="151.05" y="435.63000000000005" class="part" text-anchor="middle">INPUT</text>
+<text x="282.91700000000003" y="435.63000000000005" class="part" text-anchor="middle">LOW</text>
+<text x="187.72500000000002" y="199.6875" class="part" text-anchor="middle">Display</text>
+<text x="151.05" y="319.08500000000004" class="part" text-anchor="middle">USB-C</text>
+<text x="304.1885" y="213.95" class="part" text-anchor="middle">J1</text>
+<text x="670.3855" y="92" class="section" text-anchor="middle">8 HP Stereo</text>
+<rect x="506.00" y="104.00" width="328.77" height="407.50" fill="#ffffff" class="edge"/>
+<rect x="506.00" y="104.00" width="328.77" height="48.90" fill="#d9e1eb"/>
+<rect x="512.11" y="408.20" width="101.88" height="92.50" fill="#e6ebf1" stroke="#9aa9b8" rx="5"/>
+<rect x="726.78" y="408.20" width="101.88" height="92.50" fill="#e6ebf1" stroke="#9aa9b8" rx="5"/>
+<rect x="619.45" y="408.20" width="101.88" height="92.50" fill="#e6ebf1" stroke="#9aa9b8" rx="5"/>
+<rect x="633.71" y="266.19" width="73.35" height="85.58" fill="#e6ebf1" stroke="#9aa9b8" rx="5"/>
+<rect x="518.23" y="154.94" width="163.00" height="81.50" fill="#e6ebf1" stroke="#9aa9b8" rx="5"/>
+<rect x="514.15" y="249.88" width="97.80" height="130.40" fill="#e6ebf1" stroke="#9aa9b8" rx="5"/>
+<rect x="560.36" y="177.35" width="220.05" height="65.20" fill="#ffe3ac" fill-opacity=".55" stroke="#a86e16" stroke-dasharray="5 4" rx="3"/>
+<rect x="729.64" y="243.37" width="96.17" height="132.84" fill="#dfd2f9" fill-opacity=".50" stroke="#7244ae" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="728.41" y="248.25" width="98.61" height="118.99" fill="#d0eff0" fill-opacity=".37" stroke="#008294" stroke-width="2"/>
+<rect x="715.37" y="252.74" width="109.21" height="110.03" fill="none" stroke="#c4492d" stroke-width="2" stroke-dasharray="2 3"/><path d="M771.72 307.75h12m-6 -6v12" stroke="#14283e" stroke-width="2"/><text x="777.72" y="328.75" class="part" text-anchor="middle">PRESET</text>
+<text x="563.05" y="458.45" class="part" text-anchor="middle">INPUT</text>
+<text x="777.721" y="458.45" class="part" text-anchor="middle">OUTPUT</text>
+<text x="670.3855" y="458.45" class="part" text-anchor="middle">GATE</text>
+<text x="670.3855" y="312.97249999999997" class="part" text-anchor="middle">PRESET CV</text>
+<text x="599.725" y="199.6875" class="part" text-anchor="middle">Display</text>
+<text x="563.05" y="319.08500000000004" class="part" text-anchor="middle">USB-C</text>
+<text x="757.5905" y="213.95" class="part" text-anchor="middle">J1</text>
+<path d="M41 530h28" stroke="#008294" stroke-width="2"/><text x="77" y="535" class="note">ACZ09 estimate</text><path d="M247 530h28" stroke="#7244ae" stroke-width="2" stroke-dasharray="5 4"/><text x="283" y="535" class="note">ACZ11 estimate</text><path d="M453 530h28" stroke="#c4492d" stroke-width="2" stroke-dasharray="2 3"/><text x="489" y="535" class="note">E33, pins inward</text><path d="M659 530h28" stroke="#a86e16" stroke-width="2" stroke-dasharray="5 4"/><text x="695" y="535" class="note">J1 trial envelope</text></svg>

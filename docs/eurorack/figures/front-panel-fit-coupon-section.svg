@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1450" height="790" viewBox="0 0 1450 790">
+<rect x="0" y="0" width="1450" height="790" rx="0" fill="#eff4f7" stroke="none" stroke-width="1.3"/>
+<text x="45" y="57" font-family="Inter, DejaVu Sans, sans-serif" font-size="40" font-weight="700" text-anchor="start" fill="#1a3044">10 mm front-panel fit coupon</text>
+<text x="47" y="88" font-family="Inter, DejaVu Sans, sans-serif" font-size="20" font-weight="400" text-anchor="start" fill="#476176">Axial sections through the trial hardware</text>
+<text x="47" y="115" font-family="Inter, DejaVu Sans, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#476176">Dimensions in mm. Depths show nominal values from the drawings. Widths are schematic and shaft tips are cropped.</text>
+<rect x="206" y="133" width="388" height="599" rx="15" fill="#fff" stroke="#d6e0e8" stroke-width="1.3"/>
+<rect x="611" y="133" width="388" height="599" rx="15" fill="#fff" stroke="#d6e0e8" stroke-width="1.3"/>
+<rect x="1016" y="133" width="388" height="599" rx="15" fill="#fff" stroke="#d6e0e8" stroke-width="1.3"/>
+<path d="M146,293 L1400,293" fill="none" stroke="#9fb0be" stroke-width="1" stroke-dasharray="5 4"/>
+<path d="M146,325 L1400,325" fill="none" stroke="#9fb0be" stroke-width="1" stroke-dasharray="5 4"/>
+<path d="M146,525 L1400,525" fill="none" stroke="#9fb0be" stroke-width="1" stroke-dasharray="5 4"/>
+<path d="M146,557 L1400,557" fill="none" stroke="#9fb0be" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="47" y="222" font-family="Inter, DejaVu Sans, sans-serif" font-size="17" font-weight="600" text-anchor="start" fill="#3c5972">Toward rack</text>
+<path d="M85,233 L85,272" fill="none" stroke="#3c5972" stroke-width="2"/>
+<path d="M79,264 L85,273 L91,264" fill="none" stroke="#3c5972" stroke-width="2"/>
+<path d="M183,293 L183,325" fill="none" stroke="#486177" stroke-width="1.4"/>
+<path d="M176,293 L190,293" fill="none" stroke="#486177" stroke-width="1.4"/>
+<path d="M176,325 L190,325" fill="none" stroke="#486177" stroke-width="1.4"/>
+<text x="47" y="311" font-family="Inter, DejaVu Sans, sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#314e65">1.6 faceplate</text>
+<text x="47" y="341" font-family="Inter, DejaVu Sans, sans-serif" font-size="17" font-weight="650" text-anchor="start" fill="#1a3044">z = 0 rear face</text>
+<path d="M183,325 L183,525" fill="none" stroke="#486177" stroke-width="1.4"/>
+<path d="M176,325 L190,325" fill="none" stroke="#486177" stroke-width="1.4"/>
+<path d="M176,525 L190,525" fill="none" stroke="#486177" stroke-width="1.4"/>
+<text x="47" y="427" font-family="Inter, DejaVu Sans, sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#314e65">10.0 standoff</text>
+<path d="M183,525 L183,557" fill="none" stroke="#486177" stroke-width="1.4"/>
+<path d="M176,525 L190,525" fill="none" stroke="#486177" stroke-width="1.4"/>
+<path d="M176,557 L190,557" fill="none" stroke="#486177" stroke-width="1.4"/>
+<text x="47" y="548" font-family="Inter, DejaVu Sans, sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#314e65">1.6 PCB</text>
+<text x="47" y="580" font-family="Inter, DejaVu Sans, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#476176">solder side</text>
+<text x="404" y="165" font-family="Inter, DejaVu Sans, sans-serif" font-size="25" font-weight="650" text-anchor="middle" fill="#1d3449">PRESET encoder</text>
+<text x="404" y="189" font-family="Inter, DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#50687b">Same Sky ACZ11 · 7 mm bushing</text>
+<rect x="394.0" y="202" width="20" height="173" rx="1" fill="#aab9c8" stroke="#5e7385" stroke-width="1.3"/>
+<path d="M390.0,210 l8,-4 l7,4 l8,-4" fill="none" stroke="#fff" stroke-width="2.5"/>
+<rect x="382" y="235" width="44" height="140" rx="2" fill="#aac0d1" stroke="#63859d" stroke-width="1.3"/>
+<path d="M383,240 L388,240" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M420,240 L425,240" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M383,247 L388,247" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M420,247 L425,247" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M383,254 L388,254" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M420,254 L425,254" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M383,261 L388,261" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M420,261 L425,261" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M383,268 L388,268" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M420,268 L425,268" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M383,275 L388,275" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M420,275 L425,275" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M383,282 L388,282" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M420,282 L425,282" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M383,289 L388,289" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M420,289 L425,289" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M383,296 L388,296" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M420,296 L425,296" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M383,303 L388,303" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M420,303 L425,303" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M383,310 L388,310" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M420,310 L425,310" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M383,317 L388,317" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M420,317 L425,317" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M383,324 L388,324" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M420,324 L425,324" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M383,331 L388,331" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M420,331 L425,331" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M383,338 L388,338" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M420,338 L425,338" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M383,345 L388,345" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M420,345 L425,345" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M383,352 L388,352" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M420,352 L425,352" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M383,359 L388,359" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M420,359 L425,359" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M383,366 L388,366" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M420,366 L425,366" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<rect x="267" y="293" width="113" height="32" rx="0" fill="#354a5e" stroke="none" stroke-width="1.3"/>
+<rect x="428" y="293" width="113" height="32" rx="0" fill="#354a5e" stroke="none" stroke-width="1.3"/>
+<path d="M267,325 L541,325" fill="none" stroke="#55708a" stroke-width="1"/>
+<path d="M267,293 L267,325" fill="none" stroke="#26394a" stroke-width="1.4"/>
+<path d="M541,293 L541,325" fill="none" stroke="#26394a" stroke-width="1.4"/>
+<text x="279" y="315" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" font-weight="600" text-anchor="start" fill="#f1f5f8">FACEPLATE</text>
+<rect x="370" y="243" width="12" height="40" rx="2" fill="#91a2b0" stroke="#5e7385" stroke-width="1.3"/>
+<rect x="426" y="243" width="12" height="40" rx="2" fill="#91a2b0" stroke="#5e7385" stroke-width="1.3"/>
+<rect x="364" y="283" width="80" height="10" rx="1" fill="#c5cfd9" stroke="#657989" stroke-width="1.3"/>
+<rect x="354" y="325" width="26" height="50" rx="3" fill="#efbe77" stroke="#b57936" stroke-width="1.3"/>
+<rect x="428" y="325" width="26" height="50" rx="3" fill="#efbe77" stroke="#b57936" stroke-width="1.3"/>
+<rect x="348" y="375" width="112" height="130" rx="5" fill="#b9d8f0" stroke="#6d9bbf" stroke-width="1.3"/>
+<rect x="267" y="525" width="274" height="32" rx="0" fill="#247469" stroke="none" stroke-width="1.3"/>
+<text x="279" y="546" font-family="Inter, DejaVu Sans, sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#edf9f6">I/O PCB</text>
+<path d="M365,505 L365,585" fill="none" stroke="#f5c759" stroke-width="6"/>
+<path d="M369,505 L369,585" fill="none" stroke="#9a752c" stroke-width="1"/>
+<path d="M386,505 L386,585" fill="none" stroke="#f5c759" stroke-width="6"/>
+<path d="M390,505 L390,585" fill="none" stroke="#9a752c" stroke-width="1"/>
+<path d="M422,505 L422,585" fill="none" stroke="#f5c759" stroke-width="6"/>
+<path d="M426,505 L426,585" fill="none" stroke="#9a752c" stroke-width="1"/>
+<path d="M443,505 L443,585" fill="none" stroke="#f5c759" stroke-width="6"/>
+<path d="M447,505 L447,585" fill="none" stroke="#9a752c" stroke-width="1"/>
+<path d="M476,325 L476,375" fill="none" stroke="#486177" stroke-width="1.4"/>
+<path d="M469,325 L483,325" fill="none" stroke="#486177" stroke-width="1.4"/>
+<path d="M469,375 L483,375" fill="none" stroke="#486177" stroke-width="1.4"/>
+<text x="484" y="355" font-family="Inter, DejaVu Sans, sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#314e65">2.5 shim</text>
+<path d="M476,505 L476,525" fill="none" stroke="#486177" stroke-width="1.4"/>
+<path d="M469,505 L483,505" fill="none" stroke="#486177" stroke-width="1.4"/>
+<path d="M469,525 L483,525" fill="none" stroke="#486177" stroke-width="1.4"/>
+<text x="484" y="520" font-family="Inter, DejaVu Sans, sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#314e65">1.0 gap</text>
+<path d="M476,557 L476,585" fill="none" stroke="#486177" stroke-width="1.4"/>
+<path d="M469,557 L483,557" fill="none" stroke="#486177" stroke-width="1.4"/>
+<path d="M469,585 L483,585" fill="none" stroke="#486177" stroke-width="1.4"/>
+<text x="484" y="578" font-family="Inter, DejaVu Sans, sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#314e65">1.4 pin</text>
+<path d="M381,238 L349,222" fill="none" stroke="#486177" stroke-width="1.4"/>
+<path d="M349,222 L289,222" fill="none" stroke="#486177" stroke-width="1.4"/>
+<text x="232" y="219" font-family="Inter, DejaVu Sans, sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#314e65">0.4 thread</text>
+<text x="225" y="638" font-family="Inter, DejaVu Sans, sans-serif" font-size="20" font-weight="650" text-anchor="start" fill="#1d3449">Panel spacer sets the encoder depth</text>
+<text x="225" y="669" font-family="Inter, DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#3b5367">0.5 washer and 2.0 nut are trial hardware.</text>
+<text x="225" y="694" font-family="Inter, DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#3b5367">At 2.0 faceplate thickness the 0.4 margin is used.</text>
+<text x="809" y="165" font-family="Inter, DejaVu Sans, sans-serif" font-size="25" font-weight="650" text-anchor="middle" fill="#1d3449">Parameter pot</text>
+<text x="809" y="189" font-family="Inter, DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#50687b">Alpha RD901F-40 · 10 kΩ linear</text>
+<rect x="799.0" y="204" width="20" height="126" rx="1" fill="#aab9c8" stroke="#5e7385" stroke-width="1.3"/>
+<path d="M795.0,212 l8,-4 l7,4 l8,-4" fill="none" stroke="#fff" stroke-width="2.5"/>
+<rect x="787" y="225" width="44" height="100" rx="2" fill="#aac0d1" stroke="#63859d" stroke-width="1.3"/>
+<rect x="672" y="293" width="113" height="32" rx="0" fill="#354a5e" stroke="none" stroke-width="1.3"/>
+<rect x="833" y="293" width="113" height="32" rx="0" fill="#354a5e" stroke="none" stroke-width="1.3"/>
+<path d="M672,325 L946,325" fill="none" stroke="#55708a" stroke-width="1"/>
+<path d="M672,293 L672,325" fill="none" stroke="#26394a" stroke-width="1.4"/>
+<path d="M946,293 L946,325" fill="none" stroke="#26394a" stroke-width="1.4"/>
+<text x="684" y="315" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" font-weight="600" text-anchor="start" fill="#f1f5f8">FACEPLATE</text>
+<rect x="775" y="243" width="12" height="40" rx="2" fill="#91a2b0" stroke="#5e7385" stroke-width="1.3"/>
+<rect x="831" y="243" width="12" height="40" rx="2" fill="#91a2b0" stroke="#5e7385" stroke-width="1.3"/>
+<rect x="769" y="283" width="80" height="10" rx="1" fill="#c5cfd9" stroke="#657989" stroke-width="1.3"/>
+<rect x="754" y="325" width="110" height="200" rx="5" fill="#f1e1ae" stroke="#b69f50" stroke-width="1.3"/>
+<rect x="672" y="525" width="274" height="32" rx="0" fill="#247469" stroke="none" stroke-width="1.3"/>
+<text x="684" y="546" font-family="Inter, DejaVu Sans, sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#edf9f6">I/O PCB</text>
+<path d="M774,525 L774,588" fill="none" stroke="#f5c759" stroke-width="6"/>
+<path d="M778,525 L778,588" fill="none" stroke="#9a752c" stroke-width="1"/>
+<path d="M809,525 L809,588" fill="none" stroke="#f5c759" stroke-width="6"/>
+<path d="M813,525 L813,588" fill="none" stroke="#9a752c" stroke-width="1"/>
+<path d="M844,525 L844,588" fill="none" stroke="#f5c759" stroke-width="6"/>
+<path d="M848,525 L848,588" fill="none" stroke="#9a752c" stroke-width="1"/>
+<path d="M884,325 L884,525" fill="none" stroke="#486177" stroke-width="1.4"/>
+<path d="M877,325 L891,325" fill="none" stroke="#486177" stroke-width="1.4"/>
+<path d="M877,525 L891,525" fill="none" stroke="#486177" stroke-width="1.4"/>
+<text x="892" y="428" font-family="Inter, DejaVu Sans, sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#314e65">10.0 seat</text>
+<text x="630" y="638" font-family="Inter, DejaVu Sans, sans-serif" font-size="20" font-weight="650" text-anchor="start" fill="#1d3449">Pot sets the nominal plane</text>
+<text x="630" y="669" font-family="Inter, DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#3b5367">Check sample seating before fixing standoff height.</text>
+<text x="630" y="694" font-family="Inter, DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#3b5367">The reference pot drawing allows ±0.5 at the seat.</text>
+<text x="1214" y="165" font-family="Inter, DejaVu Sans, sans-serif" font-size="25" font-weight="650" text-anchor="middle" fill="#1d3449">Switched jack</text>
+<text x="1214" y="189" font-family="Inter, DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#50687b">Qingpu WQP-WQP518MA · 3.5 mm TS</text>
+<rect x="1188" y="215" width="52" height="110" rx="2" fill="#aac0d1" stroke="#63859d" stroke-width="1.3"/>
+<rect x="1202" y="215" width="24" height="110" rx="2" fill="#fff" stroke="#63859d" stroke-width="1.3"/>
+<path d="M1189,222 L1194,222" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M1234,222 L1239,222" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M1189,229 L1194,229" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M1234,229 L1239,229" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M1189,236 L1194,236" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M1234,236 L1239,236" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M1189,243 L1194,243" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M1234,243 L1239,243" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M1189,250 L1194,250" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M1234,250 L1239,250" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M1189,257 L1194,257" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M1234,257 L1239,257" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M1189,264 L1194,264" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M1234,264 L1239,264" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M1189,271 L1194,271" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M1234,271 L1239,271" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M1189,278 L1194,278" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M1234,278 L1239,278" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M1189,285 L1194,285" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M1234,285 L1239,285" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M1189,292 L1194,292" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M1234,292 L1239,292" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M1189,299 L1194,299" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M1234,299 L1239,299" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M1189,306 L1194,306" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<path d="M1234,306 L1239,306" fill="none" stroke="#63859d" stroke-width="0.8"/>
+<rect x="1077" y="293" width="109" height="32" rx="0" fill="#354a5e" stroke="none" stroke-width="1.3"/>
+<rect x="1242" y="293" width="109" height="32" rx="0" fill="#354a5e" stroke="none" stroke-width="1.3"/>
+<path d="M1077,325 L1351,325" fill="none" stroke="#55708a" stroke-width="1"/>
+<path d="M1077,293 L1077,325" fill="none" stroke="#26394a" stroke-width="1.4"/>
+<path d="M1351,293 L1351,325" fill="none" stroke="#26394a" stroke-width="1.4"/>
+<text x="1089" y="315" font-family="Inter, DejaVu Sans, sans-serif" font-size="12" font-weight="600" text-anchor="start" fill="#f1f5f8">FACEPLATE</text>
+<rect x="1176" y="268" width="12" height="25" rx="2" fill="#91a2b0" stroke="#5e7385" stroke-width="1.3"/>
+<rect x="1240" y="268" width="12" height="25" rx="2" fill="#91a2b0" stroke="#5e7385" stroke-width="1.3"/>
+<rect x="1158" y="325" width="112" height="180" rx="5" fill="#c9e3df" stroke="#62998f" stroke-width="1.3"/>
+<rect x="1077" y="525" width="274" height="32" rx="0" fill="#247469" stroke="none" stroke-width="1.3"/>
+<text x="1089" y="546" font-family="Inter, DejaVu Sans, sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#edf9f6">I/O PCB</text>
+<path d="M1179,505 L1179,575" fill="none" stroke="#f5c759" stroke-width="6"/>
+<path d="M1183,505 L1183,575" fill="none" stroke="#9a752c" stroke-width="1"/>
+<path d="M1214,505 L1214,575" fill="none" stroke="#f5c759" stroke-width="6"/>
+<path d="M1218,505 L1218,575" fill="none" stroke="#9a752c" stroke-width="1"/>
+<path d="M1249,505 L1249,575" fill="none" stroke="#f5c759" stroke-width="6"/>
+<path d="M1253,505 L1253,575" fill="none" stroke="#9a752c" stroke-width="1"/>
+<path d="M1286,505 L1286,525" fill="none" stroke="#486177" stroke-width="1.4"/>
+<path d="M1279,505 L1293,505" fill="none" stroke="#486177" stroke-width="1.4"/>
+<path d="M1279,525 L1293,525" fill="none" stroke="#486177" stroke-width="1.4"/>
+<text x="1294" y="520" font-family="Inter, DejaVu Sans, sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#314e65">1.0 gap</text>
+<path d="M1286,557 L1286,575" fill="none" stroke="#486177" stroke-width="1.4"/>
+<path d="M1279,557 L1293,557" fill="none" stroke="#486177" stroke-width="1.4"/>
+<path d="M1279,575 L1293,575" fill="none" stroke="#486177" stroke-width="1.4"/>
+<text x="1294" y="573" font-family="Inter, DejaVu Sans, sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#314e65">0.9 pin</text>
+<text x="1035" y="638" font-family="Inter, DejaVu Sans, sans-serif" font-size="20" font-weight="650" text-anchor="start" fill="#1d3449">Jack shoulder clamps to faceplate</text>
+<text x="1035" y="669" font-family="Inter, DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#3b5367">Lead reach accommodates the 1.0 body gap.</text>
+<text x="1035" y="694" font-family="Inter, DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#3b5367">Verify plug insertion and switch transfer on sample.</text>
+<rect x="48" y="756" width="13" height="12" rx="2" fill="#efbe77" stroke="#b57936" stroke-width="1.3"/>
+<text x="69" y="768" font-family="Inter, DejaVu Sans, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#476176">Spacer</text>
+<path d="M161,762 L177,762" fill="none" stroke="#f5c759" stroke-width="5"/>
+<text x="185" y="768" font-family="Inter, DejaVu Sans, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#476176">Through-hole lead</text>
+<text x="423" y="768" font-family="Inter, DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#476176">The standoffs set board spacing. The panel nuts and encoder spacer carry hand loads.</text>
+</svg>
