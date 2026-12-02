@@ -32,7 +32,7 @@ measures the first populated pair.
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Shared processor   | Rack power and protected rails, +5 V regulator, hardwired Seed3 VIN and left audio stage, left bypass receiver, both bypass pull-ups, encoder bias and filters, ID reference, MIDI RX provision and USB service.                                        |
 | Mated I/O boards   | Audio jacks and physical normaling, pots and CV jacks, bypass jack/toggle conditioning, encoder contacts, local display and FX, and the ID coding resistor.                                                                                             |
-| Dev v2 fixture     | Right audio stage and bypass receiver, stereo jack/control inventory, I/O section shunts and probe posts, and fixed ID 0x5 (5.1 kΩ).                                                                                                                      |
+| Dev v2 fixture     | Right audio stage and bypass receiver, stereo jack/control inventory, I/O section shunts and probe posts, and fixed ID 0x3 (2.7 kΩ).                                                                                                                      |
 | Mono v1 (ID 0x1)   | Left panel audio, bypass and FX. Grounds the unused right codec input at J2.3 and leaves J2.7, right bypass and right FX open.                                                                                                                          |
 | Stereo v1 (ID 0x2) | Right audio stage and bypass receiver, both audio jack and bypass pairs, and shared parameter controls and selector. LEFT/MONO normaling remains with #17.                                                                                              |
 
@@ -112,7 +112,7 @@ for supply, target identification, and restoration before applying power or flas
   Check startup defaults, rail ramps and input injection before connecting the Seed.
   Allocate one set of I²C pull-ups once the display is selected in
   [#19](https://github.com/tahoma/t3k-diy-euro/issues/19).
-- Rack audio, conditioned ADC and panel ID use AGND on J2. The core biases
+- Rack audio, the attenuated CV links, buffered SEL.CV and panel ID use AGND on J2. The core biases
   `FRONTEND_ID_ADC`; the coding resistor and quiet return stay together at J2.19/.20.
   Verify off-state behavior and settled voltage against the [permanent ID bands](frontend-identification.md).
   Keep the processor's AGND/DGND bond. Review return currents with USB, rack power and
@@ -212,7 +212,7 @@ connector. `PROCESS_CMD_L` is a bounded 0–5 V input to the processor receiver.
 |   9 | SEL_CONTACT_A         | I/O contact to DGND                      | H4 / D3              |
 |  10 | SEL_CONTACT_B         | I/O contact to DGND                      | H5 / D4              |
 |  11 | SEL_CONTACT_PUSH      | I/O contact to DGND                      | H6 / D5              |
-|  12 | CV_PRESET_PRESENT     | I/O → core, required                     | H33 / D26            |
+|  12 | SEL_CV_PRESENT_PANEL  | I/O → core, qualified active HIGH        | Receiver → H33 / D26 |
 |  13 | DGND                  | Logic return                             | H40                  |
 |  14 | PROCESS_CMD_L         | I/O → core, bounded 0–5 V                | Receiver → H30 / D23 |
 |  15 | BYPASS_EFFECTIVE_R    | I/O → core, open drain                   | H31 / D24            |
@@ -234,35 +234,38 @@ connector. `PROCESS_CMD_L` is a bounded 0–5 V input to the processor receiver.
 
 ### J2, lower connector, 20 logical contacts
 
-Audio contacts carry left rack levels and right codec levels. ADC contacts use the qualified unipolar Seed3
-ADC range, bounded by its local reference. [#15](https://github.com/tahoma/t3k-diy-euro/issues/15),
+Audio contacts carry left rack levels and right codec levels. The six ordinary CV contacts
+carry the selected attenuated signals into protected Processing receivers. The buffered SEL.CV
+link feeds the local ADC guard. The ADC nodes behind those stages use the qualified unipolar
+Seed3 range. Capture these still-open CV contacts on all four mated schematics together.
+[Inter-board review](interboard-cv-review.md) · [#15](https://github.com/tahoma/t3k-diy-euro/issues/15),
 [#17](https://github.com/tahoma/t3k-diy-euro/issues/17) and
 [#24](https://github.com/tahoma/t3k-diy-euro/issues/24) establish actual voltage limits, bias, source
 and load impedances, and powered/unpowered tolerance. Retain the adjacent AGND paths. Verify clean audio,
 channel isolation, connector faults, preset CV acquisition and ID margins with the actual cable or mating connector.
 
-|  J2 | Net                    | Direction / use                    | Seed3                        |
-| --: | ---------------------- | ---------------------------------- | ---------------------------- |
-|   1 | AGND                   | Audio input L return               | H20                          |
-|   2 | RACK_AUDIO_IN_L        | I/O → core, rack-level audio       | Processor input stage → H16  |
-|   3 | SEED_AUDIO_IN_R        | I/O → core, codec-level audio      | H17                          |
-|   4 | AGND                   | Audio input R return               | H20                          |
-|   5 | AGND                   | Audio output L return              | H20                          |
-|   6 | RACK_AUDIO_OUT_L       | Core → I/O, rack-level audio       | H18 → processor output stage |
-|   7 | SEED_AUDIO_OUT_R       | Core → I/O, codec-level audio      | H19                          |
-|   8 | AGND                   | Audio output R return              | H20                          |
-|   9 | CONTROL_INPUT_GAIN_ADC | I/O → core                         | H22 / D15 / A0 / index 0     |
-|  10 | CONTROL_OUTPUT_ADC     | I/O → core                         | H23 / D16 / A1 / index 1     |
-|  11 | AGND                   | ADC return                         | H20                          |
-|  12 | CONTROL_BASS_ADC       | I/O → core                         | H24 / D17 / A2 / index 2     |
-|  13 | CONTROL_MID_ADC        | I/O → core                         | H25 / D18 / A3 / index 3     |
-|  14 | CONTROL_TREBLE_ADC     | I/O → core                         | H26 / D19 / A4 / index 4     |
-|  15 | AGND                   | ADC return                         | H20                          |
-|  16 | CONTROL_NOISE_GATE_ADC | I/O → core                         | H27 / D20 / A5 / index 5     |
-|  17 | CONTROL_PRESET_ADC     | I/O → core                         | H28 / D21 / A6 / index 6     |
-|  18 | AGND                   | PRESET ADC return                  | H20                          |
-|  19 | FRONTEND_ID_ADC        | Core-biased sense, resistor on I/O | H29 / D22 / A7 / index 7     |
-|  20 | AGND                   | ID coding resistor return          | H20                          |
+|  J2 | Net                    | Direction / use                    | Seed3                                           |
+| --: | ---------------------- | ---------------------------------- | ----------------------------------------------- |
+|   1 | AGND                   | Audio input L return               | H20                                             |
+|   2 | RACK_AUDIO_IN_L        | I/O → core, rack-level audio       | Processor input stage → H16                     |
+|   3 | SEED_AUDIO_IN_R        | I/O → core, codec-level audio      | H17                                             |
+|   4 | AGND                   | Audio input R return               | H20                                             |
+|   5 | AGND                   | Audio output L return              | H20                                             |
+|   6 | RACK_AUDIO_OUT_L       | Core → I/O, rack-level audio       | H18 → processor output stage                    |
+|   7 | SEED_AUDIO_OUT_R       | Core → I/O, codec-level audio      | H19                                             |
+|   8 | AGND                   | Audio output R return              | H20                                             |
+|   9 | CONTROL_INPUT_GAIN_ATT | I/O → core, attenuated GAIN        | Processing receiver → H22 / D15 / A0 / index 0  |
+|  10 | CONTROL_OUTPUT_ATT     | I/O → core, attenuated VOL         | Processing receiver → H23 / D16 / A1 / index 1  |
+|  11 | AGND                   | ADC return                         | H20                                             |
+|  12 | CONTROL_BASS_ATT       | I/O → core, attenuated LOW         | Processing receiver → H24 / D17 / A2 / index 2  |
+|  13 | CONTROL_MID_ATT        | I/O → core, attenuated MID         | Processing receiver → H25 / D18 / A3 / index 3  |
+|  14 | CONTROL_TREBLE_ATT     | I/O → core, attenuated HIGH        | Processing receiver → H26 / D19 / A4 / index 4  |
+|  15 | AGND                   | ADC return                         | H20                                             |
+|  16 | CONTROL_NOISE_GATE_ATT | I/O → core, attenuated THRSH       | Processing receiver → H27 / D20 / A5 / index 5  |
+|  17 | SEL_CV_BUFFERED        | I/O → core, buffered SEL.CV        | Processing ADC guard → H28 / D21 / A6 / index 6 |
+|  18 | AGND                   | PRESET ADC return                  | H20                                             |
+|  19 | FRONTEND_ID_ADC        | Core-biased sense, resistor on I/O | H29 / D22 / A7 / index 7                        |
+|  20 | AGND                   | ID coding resistor return          | H20                                             |
 
 ### Numbering and mating
 

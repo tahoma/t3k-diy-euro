@@ -40,10 +40,10 @@ parameters. Both variants place the `PRESET` display on the left and a vertical 
 inlet labeled `PROG` near the right edge. Mono centers the `SEL` encoder below them. Stereo
 centers the `SEL.CV` jack and `SEL` encoder as a pair.
 
-| Active sketch | Control arrangement                                                                                                                  |
-| ---           | ---                                                                                                                                  |
-| 6 HP Mono     | Centered `SEL` above GAIN/THRSH/VOL down the left and LOW/MID/HIGH down the right. `IN`, `SEL.CV`, and `OUT` across the bottom.      |
-| 8 HP Stereo   | Centered `SEL.CV` and `SEL` above GAIN/THRSH/VOL, then LOW/MID/HIGH. `IN.L`, `IN.R`, `OUT.L`, and `OUT.R` across the bottom.         |
+| Active sketch | Control arrangement                                                                                                             |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| 8 HP Mono     | Centered `SEL` above GAIN/THRSH/VOL down the left and LOW/MID/HIGH down the right. `IN`, `SEL.CV`, and `OUT` across the bottom. |
+| 10 HP Stereo  | Centered `SEL.CV` and `SEL` above GAIN/THRSH/VOL, then LOW/MID/HIGH. `IN.L`, `IN.R`, `OUT.L`, and `OUT.R` across the bottom.    |
 
 Below the pots, both variants put bypass and FX first, followed by parameter CV, EQ CV, and audio.
 Mono labels the switch-and-gate pair BYP and puts FX to its right. Stereo labels the pairs BYP.L
@@ -70,7 +70,8 @@ left codec output to its driver stage. Standalone Dev v1 carries the bench sourc
 isolation and left codec output bridge so those experiments do not add parts to the product.
 Mated I/O boards carry the jacks, normaling, gate qualification, controls and their
 variant ID. J1 carries panel power, the left PROCESS command and the right open-drain
-bypass signal. J2 carries left rack-level audio and right codec-level audio. Seed3
+bypass signal. J2 carries left rack-level audio, right codec-level audio, the six attenuated CV links
+and buffered SEL.CV into their Processing receivers, and panel ID. Seed3
 pin assignments are unchanged.
 The [v1 inter-board draft](dev-v1-board-interface.md) defines board ownership, common
 mating geometry and optional bench breakout use. A separate passive coupon checks mating,
@@ -82,8 +83,8 @@ Develop Dev v2, Processor, Mono and Stereo in parallel with Dev v1. Follow the
 [fabrication waves](fabrication-waves.md) for physical builds and feedback between them.
 Develop one Processing v1, one Mono v1 I/O board and one Stereo v1 I/O
 board under [ADR 0011](decisions/0011-single-product-v1-layouts.md).
-The shared Processing layout trial uses SMT on both faces. Each product
-I/O trial uses one SMT face. Use 0603 or larger passives and keep
+The 8 HP Mono and 10 HP Stereo layouts target one SMT assembly face on
+each PCB. Use 0603 or larger passives and keep
 mechanically loaded connectors and controls through-hole. Dev v2 and the
 product drafts carry corresponding 1.27 mm-pitch SOIC audio and bypass
 packages for evaluation. Review the actual fit, routing, costs and kit
@@ -125,8 +126,8 @@ in the ADC scan; the encoder frees no ADC. Profile identity is latched before au
 
 The core/reference-side resistor and front-end coding resistor produce ratiometric voltage bands.
 The [permanent 16-code map](frontend-identification.md) defines fixed guarded windows: `0x0` is
-Dev v1, `0x1` is Mono v1, `0x2` is Stereo v1 and `0x5` is fixed Dev v2.
-The retired product study bands `0x3` and `0x4` and unassigned bands `0x6`–`0xF` are unsupported.
+Dev v1, `0x1` is Mono v1, `0x2` is Stereo v1 and `0x3` is fixed Dev v2.
+Unassigned bands `0x4`–`0xF` are unsupported.
 The two Dev identities have unspecified operational capabilities. Mono and Stereo require
 qualified PRESET presence sensing. #56 owns future qualification of the other eight
 reserved source-presence inputs.
@@ -248,8 +249,8 @@ The upstream [performance table](../../README-pedal.md#performance) reports mono
 48 frames/48 kHz and 480 MHz. These were not remeasured on a physical device in the initial baseline.
 Naively doubling those percentages is only a warning about feasibility, not a stereo measurement.
 
-The euT3K Mono is the initial MVP. It follows the pedal's single-channel DSP
-architecture while the euST3K Stereo qualifies independent processing paths.
+The 8 HP euT3K Mono is the initial MVP. It follows the pedal's single-channel DSP
+architecture while the 10 HP euST3K Stereo qualifies independent processing paths.
 Start [#4](https://github.com/tahoma/t3k-diy-euro/issues/4) with one A2-Lite NAM
 per channel and no IR. Then run the same cab IR on both channels with independent
 convolution histories at trial lengths of 256, 512, 1,024, 2,048 and 4,096 taps. Record a supported-profile matrix with worst-case callback

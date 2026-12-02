@@ -364,7 +364,9 @@ would require a separate quote. Several PCB outlines and all manufacturing
 stackups are subject to layout and fit. The 500- and 1,000-build inputs extend each
 board's 100-to-300 cost slope. Add the difference between the 300- and
 100-piece order costs for each 200 boards beyond 300. Supplier quotes need
-the production files.
+the production files. The compact product outline allowances below apply to the
+placement study. Reprice the 8 HP Mono, 10 HP Stereo and shared 39 × 113 mm
+Processing PCB from their routed files.
 
 | PCB                           | Budget construction                 |      1 |      5 |     25 |     100 |     300 |     500 |   1,000 |
 | ----------------------------- | ----------------------------------- | -----: | -----: | -----: | ------: | ------: | ------: | ------: |

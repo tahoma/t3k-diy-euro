@@ -14935,7 +14935,7 @@
 				)
 			)
 		)
-		(property "Value" "5.1 kΩ / 1%"
+		(property "Value" "2.7 kΩ / 1%"
 			(at 3.81 2.35 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14958,7 +14958,7 @@
 				)
 			)
 		)
-		(property "Description" "Fixed coding resistor for Dev v2 (0x5). Fit one axial or 1206 package."
+		(property "Description" "Fixed coding resistor for Dev v2 (0x3). Fit one axial or 1206 package."
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)

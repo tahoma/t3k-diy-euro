@@ -11,7 +11,7 @@ magick -size 1512x548 canvas:'#fbfcfc' \
   \( "$out/dev-v2-bare.png" -crop 889x683+395+151 +repage -resize 466x \) -geometry +35+136 -composite \
   \( "$out/dev-v2-through-hole.png" -crop 889x683+395+151 +repage -resize 466x \) -geometry +521+136 -composite \
   \( "$out/dev-v2-smt-passives.png" -crop 889x683+395+151 +repage -resize 466x \) -geometry +1007+136 -composite \
-  -fill '#45615d' -font "$font" -pointsize 17 -annotate '+35+524' '34 resistors · 10 capacitors · fixed 0x5 ID · install one part per site' \
+  -fill '#45615d' -font "$font" -pointsize 17 -annotate '+35+524' '34 resistors · 10 capacitors · fixed 0x3 ID · install one part per site' \
   "$out/dev-v2-passive-assembly-comparison.png"
 
 magick -size 1512x672 canvas:'#fbfcfc' \
