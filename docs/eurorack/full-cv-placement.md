@@ -112,6 +112,44 @@ cases preserve the quiet SEL.CV input guard and startup ID thresholds.
 Run the existing board-mating check and review the pin domains before
 changing the schematic interface.
 
+## Optional Params daughterboard
+
+If the two-board repack still runs short, compare this physical order:
+`faceplate → Mono I/O → Params → Processor → Seed3`. Put Params in a
+clear pocket of the existing 10 mm I/O-to-Processor gap while J1/J2
+continue to mate directly. A 1.6 mm daughterboard leaves 8.4 mm in that
+gap for both facing component heights, leads, mounts and tolerances.
+Another full 10 mm board spacing plus a 1.6 mm PCB would move the
+modeled 35.39 mm rear Processor assembly to about 47 mm before the USB
+cable. The current depth target is 39.8 mm.
+[Current stack and rear depth](front-panel-z-stackup.md#moving-the-preset-display-upward) ·
+[PROG cable depth and service](usb-c-adapter.md#moving-the-seed3-toward-the-face)
+
+A 28 × 113 mm face provides 3,164 mm² gross. The entire SMT CV inventory
+already requires about 3,148 mm² of courtyards. Reserving the full J1 and
+J2 courtyards reduces the simple in-gap rectangle to about 28 × 76 mm,
+or 2,137 mm² before cable, mounting and routing clearances. The six
+ordinary cells need about 1,711 mm² in SMT. Their pot buffers and references
+bring that to about 2,008 mm². Compare a shaped daughterboard with shorter
+circuits or some support on the existing PCBs. Keep the pot and jack
+mechanics on Mono I/O. Keep the high-impedance SEL.CV guard and input
+buffer at its jack and the final ADC limiter and clamp near Seed3. Review
+the added ground, low-impedance signal, power and qualification connections
+under both rail orders before choosing the partition.
+
+Mount and directly mate Params to the Mono I/O PCB as a daughterboard.
+The pot and switched-jack signals enter Params from Mono I/O and the
+conditioned outputs return to Mono I/O for J2. Supply the daughterboard
+from the qualified rails and returns already carried to the I/O side.
+Keep the direct Mono-to-Processor J1/J2 path and keep raw rack CV off the
+ADC-ready output contacts. Select the additional connector and its
+solder and removal access only after the in-gap volume check.
+
+Compare this envelope against a repacked two-board assembly with smaller
+protection parts or redistributed references. Check screws, solder joints,
+stack access, rack rails and PROG withdrawal in the same 3D model. The
+daughterboard remains an unbudgeted option for the placement review.
+
 ## Regenerate the KiCad overlays
 
 Run with KiCad 10.0.8 Python and the installed footprint directory.

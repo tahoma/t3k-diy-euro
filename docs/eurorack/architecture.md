@@ -80,10 +80,13 @@ records the #16 trial for common CV conditioning and the area recovered by movin
 right-channel circuitry to the mated Stereo I/O board.
 Develop Dev v2, Processor, Mono and Stereo in parallel with Dev v1. Follow the
 [fabrication waves](fabrication-waves.md) for physical builds and feedback between them.
-Start with through-hole placement in the 6 HP processor stack. If that screen shows a
-routing or area limit, compare targeted large or medium hand-solderable SMT passives with
-the through-hole implementation. Record fit, routing, costs and kit assembly steps for owner
-review before selecting a product package.
+Use the through-hole Processor, Mono and Stereo v1 drafts as the 6 HP
+comparison baseline. Dev v2 and the separate product v2 trials use the
+same 1.27 mm-pitch SOICs for audio and gate qualification. Compare 0603-or-larger
+SMT passives where area or routing is tight and keep mechanically loaded
+connectors and controls through-hole. Review fit, routing, costs and kit
+assembly before selecting further packages.
+[Full CV placement and board roles](full-cv-placement.md)
 
 ## Single-board Dev v1
 
