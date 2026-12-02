@@ -32,3 +32,21 @@ Apply the mated bench findings before ordering the 8 HP stack and faceplate. Bui
 Apply Mono and bench findings before ordering the 10 HP stack. Include further Dev or Processor re-spins where the evidence warrants them. Use the measured stereo profiles to settle any design implications before the build. On assembled Stereo hardware, verify both audio paths, per-channel bypass, and the shared controls against the [electrical interface](interfaces.md). [Stereo DSP qualification #4](https://github.com/tahoma/t3k-diy-euro/issues/4) · [Stereo fabrication #130](https://github.com/tahoma/t3k-diy-euro/issues/130) · [Bring-up #39](https://github.com/tahoma/t3k-diy-euro/issues/39)
 
 Before ordering each wave, identify the reviewed source and fabrication package, BOM and stuffing options, and evidence from preceding builds that affects the proposed hardware. Record the decision to proceed or hold. If a measurement is missing or a failure could change that build, record the affected board, the required evidence, and the issue that owns it. Continue independent design work while it is resolved.
+
+## Circuit-board assembly legends
+
+Use top silkscreen on Dev v1 for component references, pin 1 and polarity
+where they guide assembly, and readable names by probes, shunts and
+external connectors used at the bench. Put the board name and a light,
+uninterrupted field for a fine-tip permanent-marker serial on an area
+accessible with Seed3, controls and shunts installed. Check the assembled
+view and a 1:1 print for readability. Review the solder-mask-subtracted
+silkscreen export for clipped characters and confirm the writable ink
+finish on the first bare board.
+
+For Processor v1, euT3K Mono v1 and euT3Ks Stereo v1, start with a
+single legend side. Keep the design free to use both sides when a
+back-side mark materially helps hand assembly, polarity checks, mating
+or service after stacking. Compare quotes for one or two legend sides
+before selecting the fabrication options. The legend sides and SMT
+assembly sides are independent choices.

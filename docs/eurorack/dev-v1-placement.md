@@ -2,7 +2,8 @@
 
 Open the [standalone KiCad project](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_pro)
 or the [native placement](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_pcb).
-The current bench envelope is **220 × 155 mm**. The board has four M3 clearance
+See [the integrated protection layout](#native-protected-cv-integration) below.
+The working integrated layout uses a provisional **250 × 190 mm** enclosure-free bench outline. The board has four M3 clearance
 holes, an approach at the top edge for the Seed's onboard USB cable, and
 six control columns that keep each CV jack with its pot and probes.
 [Annotated floorplan](figures/dev-v1-pcb-floorplan.png) ·
@@ -18,8 +19,8 @@ Recheck the envelope after parts and routing are settled. The area-only
 three sizes on the same basis.
 
 After assigning the 14 control footprints and sharing the ordinary CV fault
-switches, the draft contains 502 of 508 electrical footprints and all four M3
-holes. Sharing the fault switches recovered 320 mm² of courtyard area with
+switches, the full-CV placement study contained 502 of 508 electrical footprints
+and all four M3 holes. Sharing the fault switches recovered 320 mm² of courtyard area with
 the surviving components kept in place.
 
 The initial placement keeps power and VIN service near the supply entry,
@@ -226,6 +227,92 @@ return geometry, pot/CV and display routing, and native capture of the
 isolated protection blocks before BOM and fabrication review. Check the
 long gate probe branches and codec return paths during #109.
 [Dev v1 design #108](https://github.com/tahoma/t3k-diy-euro/issues/108)
+
+### Routing and assembly before CV integration
+
+The preceding layout had 3,846 track segments and 122 vias. KiCad reported 22
+unrouted connections across the four copper layers. The amber lines below
+mark unresolved connections in the captured schematic. This checkpoint predates the native protected CV blocks. [Routing checkpoint](dev-v1-control-sections.md#routing-checkpoint)
+
+![Dev v1 copper and remaining connections](figures/dev-v1-routing-layout.png)
+
+![Bare Dev v1, through-hole assembly and SMT-passive assembly](figures/dev-v1-current-assembly.png)
+
+[Full-size bare board](figures/dev-v1-current-bare.png) ·
+[Through-hole assembly](figures/dev-v1-current-through-hole.png) ·
+[SMT-passive assembly](figures/dev-v1-current-smt-passives.png) ·
+[Routing vector](figures/dev-v1-routing-layout.svg)
+
+Both assembled views include Seed3, the through-hole ICs and the mechanical
+parts. The SMT-passive view fits the chip model in place of the leaded model
+at the PCB's 79 native dual lands (72 resistors and seven capacitors). This pass added
+34 axial/1206 choices while retaining the through-hole pad locations and
+existing copper.
+The broader [placement study](figures/dev-v1-dual-land-assembly.png)
+added trial footprints to a separate overlay. Check footprint-library
+and schematic parity, alternate pad connectivity, courtyard, mask and
+silkscreen before promoting additional sites into the normal PCB.
+
+The top legend identifies 362 of the 365 footprints, marks bench
+supplies and probes, and places the board name and a 25.6 × 4.1 mm
+white serial field in the upper-right corner. Use the schematic and
+KiCad assembly view to locate C1223, R1201 and R1222. Read R309, R311
+and R313 before installing the resistor bodies. Check print legibility
+and the serial-field ink finish at the first-board inspection.
+[Assembly legend guidance](fabrication-waves.md#circuit-board-assembly-legends)
+
+### Native protected CV integration
+
+Dev v1 now has all six leaded parameter receivers, their regulator and
+rail supervisor, the buffered SEL.CV input, the independent normal-contact
+detector and both Seed isolation paths in native KiCad. This added 175
+electrical footprints and took the board to 540 footprints including the
+four mounting holes. [Schematic and bench interfaces](dev-v1-control-sections.md#protected-conditioning-at-the-bench)
+
+The 220 × 155 mm fit scattered critical analog parts into distant
+pockets. The 250 × 190 mm working outline keeps six receiver groups in the
+lower strip and SEL.CV to the right of its existing jack. The summing node
+stays on top copper, with no vias. Review guard geometry, connector reach,
+mounting, and fabrication pricing before settling the outline.
+
+Initial local routing closed 84 of the integrated board's 391 airwires,
+leaving 307. KiCad 10.0.8 reported zero physical DRC, silkscreen,
+schematic-parity and configured ERC findings. The top silkscreen shows
+528 of 540 designators and retains the writable serial field. Use the
+assembly layers for the remaining designators. Finish the analog,
+return, rail and interconnect routing before fabrication.
+[Assembly options](figures/dev-v1-protected-cv-assembly.png) ·
+[Top silkscreen](figures/dev-v1-protected-cv-silkscreen.png)
+
+![Dev v1 copper after protected CV integration](figures/dev-v1-protected-cv-routing.png)
+
+#### Passive package audit before fabrication
+
+The current PCB has 196 dual-land sites, including 32 capacitors and 164
+resistors. New CV cells account for 89 sites. Of the 30 previously
+single-land nonpolar capacitors with 2.50 mm lead
+pitch, 19 now have compact perpendicular 0603 lands. The drill centers
+and holes are shared with the original through-hole position. Keep the
+specified dielectric, voltage rating and capacitance under bias. Use
+C0G for the 15 pF and 20 pF audio capacitors and check the response on
+the assembled board.
+
+| Added alternatives | References                                                                                      |
+| ------------------ | ----------------------------------------------------------------------------------------------- |
+| Compact capacitors | C1, C2, C52, C60–C62, C83, C202–C204, C212, C900, C930, C960, C1223, C1230, C1701, C2602, C2603 |
+| Existing resistors | R4, R53, R54, R205, R206, R211, R212, R216, R2604                                               |
+
+C9, C201, C211, C213, C214, C610, C611 and C1222 intersect existing copper
+with the new lands. The other three, C901/C931/C961, share a schematic
+footprint assignment. A local encoder trace jog was checked on the
+previous PCB for C931 and would enable that group. R309 needs a reference
+label move. R930 fits individually and shares a footprint assignment with
+R900 and R960, where the alternate lands conflict with existing traces.
+The remaining single-land resistor sites need local copper changes or
+more clearance. Keep C80, C81, C82 and C1220 polarized leaded parts until
+electrolytic fit, ESR and supply behavior have been checked. Keep the
+leakage-sensitive SEL.CV parts on single footprints.
+[Full resistor fit checklist](dev-v1-resistor-footprints.md)
 
 ### Seed3 seating and probe access
 

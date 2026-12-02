@@ -15,6 +15,11 @@ DEFAULT_BOARD = (
 TUNING_FOOTPRINTS = {
     "T3K_Dev_Tuning:R_Axial_P7.62mm_or_1206": "R",
     "T3K_Dev_Tuning:C_Radial_P2.50mm_or_1206": "C",
+    "T3K_Dev_Tuning:C_Disc_D5.0mm_W2.5mm_P2.50mm_or_0603_RightAngle": "C",
+    "T3K_Dev_Tuning:C_Rect_L4.0mm_W2.5mm_P2.50mm_or_0603_RightAngle": "C",
+    "T3K_Dev_Tuning:R_Axial_P7.62mm_or_1206_3p26_0_0": "R",
+    "T3K_Dev_Tuning:R_Axial_P7.62mm_or_1206_4p76_0_0": "R",
+    "T3K_Dev_Tuning:R_Axial_P7.62mm_or_0603_2p86_0_0": "R",
 }
 
 
