@@ -25,6 +25,23 @@
 | Samtec `TSW-103-07-G-S`    | [TSW header drawing and model](https://www.samtec.com/products/tsw-103-07-g-s)                            | Candidate 2.54 mm male JP5 header for Dev v1.                            |
 | Analog Devices `DG419LDJ+` | [DG419L datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/DG417L-DG419L.pdf) | PDIP SPDT candidate for the optional #18 logic-controlled bench adapter. |
 
+### Hand-solderable SMT study
+
+Price and placement candidates for [#35](https://github.com/tahoma/t3k-diy-euro/issues/35).
+Screen passives in 0603 or larger and review exact IC packages individually.
+Preserve through-hole connectors, pots, encoder, switches and jacks.
+
+| Part                         | Primary data                                                                                                                                                | Candidate use                                                                           |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Analog Devices `AD823ARZ-R7` | [AD823 package table](https://www.analog.com/media/en/technical-documentation/data-sheets/ad823.pdf#page=19)                                                | SOIC-8 package of the AD823 for the existing audio and Dev v1 wiper stages.             |
+| TI `LM2903DR`                | [LM2903 data sheet](https://www.ti.com/lit/ds/symlink/lm393.pdf)                                                                                            | SOIC-8 package of the LM2903 for bypass threshold stages.                               |
+| TI `P82B96DR`                | [P82B96DR product and data sheet](https://www.ti.com/product/P82B96/part-details/P82B96DR)                                                                  | SOIC-8 display I²C interface corresponding to the Dev v1 DIP trial.                     |
+| Microchip `MCP23017-E/SO`    | [MCP23017 package drawings](https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MCP23017-Data-Sheet-DS20001952.pdf) | Wide SOIC-28 display GPIO expander. Check both axes for placement.                      |
+| Analog Devices `MAX4512ESE+` | [MAX4512 data sheet and order codes](https://www.analog.com/en/products/max4512.html)                                                                       | SOIC-16 rack-side fault switch candidate for #15. Check fault-state output and loading. |
+| Analog Devices `MAX4712ESE+` | [MAX4712 data sheet](https://www.analog.com/media/en/technical-documentation/data-sheets/max4711-max4713.pdf)                                               | SOIC-16 candidate for the bounded ADC path. Check powered-off behavior and acquisition. |
+| Yageo `RC0805FR-0710KL`      | [0805 resistor data](https://www.yageogroup.com/component-documentation/download/specsheet/RC0805FR-0710KL)                                                 | Representative 10 kΩ, 1% low-power SMT pricing and placement sample.                    |
+| KEMET `C0805C104K5RACTU`     | [0805 capacitor data](https://search.kemet.com/component-documentation/download/specsheet/C0805C104K5RACTU)                                                 | Representative 100 nF, 50 V X7R decoupler. Verify effective capacitance for each site.  |
+
 ### Protected CV prototypes
 
 | Part                                                 | Datasheet or drawing                                                                                                                                                    | Candidate use                                                                                                              |
@@ -63,6 +80,7 @@
 | JST `B4B-PH-K-S` and Adafruit `4424` | [JST PH series](https://www.jst-mfg.com/product/pdf/eng/ePH.pdf) · [PH-to-SH cable](https://www.adafruit.com/product/4424)                            | J1220 and keyed cable for optional 3.3 V I²C accessory testing.                                          |
 | JST `B04B-SZ` / `S04B-SZ`            | [JST SR/SZ drawing](https://www.jst.com/wp-content/uploads/2025/06/eSR_SZ.pdf)                                                                        | Screened direct 1 mm-pitch through-hole candidates for Qwiic. Small-lot availability remains unverified. |
 | onsemi `H11L1M`                      | [H11L1M datasheet](https://www.onsemi.com/pdf/datasheet/h11l3m-d.pdf)                                                                                 | Optional DIP-6 Type A TRS MIDI optocoupler. Verify 3.3 V switching and the input-loop budget.            |
+| TI `LM4040BIZ-5.0/NOPB`              | [LM4040-N datasheet](https://www.ti.com/lit/ds/symlink/lm4040-n.pdf)                                                                                  | TO-92 shunt reference fitted on the Dev v1 pot-reference trial.                                          |
 
 ### Dev v1 panel ID selector
 
