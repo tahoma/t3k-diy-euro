@@ -227,9 +227,9 @@ The optional control/receiver requirements decision [#56](https://github.com/tah
 ## Electrical blocks and front-panel packaging
 
 [#44](https://github.com/tahoma/t3k-diy-euro/issues/44) creates an evolving front-panel sketch now,
-using the completed UX/electrical contracts. Current targets are 6 HP mono and 8 HP stereo;
-4 HP and stereo 6 HP studies remain historical. The sketch records assumed envelopes and packing
-limits. SD is deferred; display and real component choices remain open, and #20 validates final
+using the completed UX/electrical contracts. The current native placement targets 6 HP Mono
+and 8 HP Stereo. The 8 HP Mono and 10 HP Stereo mockups screen single-sided SMT assembly.
+The sketch records assumed envelopes and packing limits. SD is deferred; display and real component choices remain open, and #20 validates final
 panel/board mechanics.
 
 | Issue                                                   | Status                                                          | Outcome                                                                                                                | Blocked by                                                                                                                                                                                                                                                                                                                                                                                                |

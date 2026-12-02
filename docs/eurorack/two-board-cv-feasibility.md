@@ -56,6 +56,64 @@ require review.
 [Editable Stereo diagram](figures/stereo-cv-two-board-fit.svg) ·
 [Stereo machine-readable placement](../../hardware/eurorack/cv-placement/two-board/stereo-frontier-placement.json)
 
+## 8 HP Mono and 10 HP Stereo, one SMT face per PCB
+
+The rebalanced panel pair opens a single-sided SMT placement path. A
+**39.00 × 113 mm** common Processing PCB places **208/208** movable
+footprints on its I/O-facing side. The count includes 34 existing sites
+and the provisional local reference, D26 receiver and moved SEL.CV
+guard parts scoped in [#16](https://github.com/tahoma/t3k-diy-euro/issues/16).
+Through-hole parts still enter from whichever face their mechanical
+function requires. The 40.34 mm Mono faceplate allows **0.67 mm per
+side** between the nominal Processing outline and faceplate edges.
+
+| PCB                      | SMT face        | Movable sites placed | Included in the count                         |
+| ------------------------ | --------------- | -------------------: | --------------------------------------------- |
+| Shared Processing        | I/O-facing      |              208/208 | Existing circuits and revised CV receivers.   |
+| 8 HP T3K Mono I/O        | Processing side |              100/100 | 79 CV/support sites and 21 baseline sites.    |
+| 10 HP ST3K Stereo I/O    | Processing side |              151/151 | 86 CV/support sites and 65 baseline sites.    |
+
+The I/O placement includes the centered SEL controls and rotated jack
+landing envelopes. The Stereo count includes two baseline through-hole
+capacitors on the control face. The eight sensitive SEL.CV sites stay
+within 9.37 mm of the Mono jack and 9.01 mm of the Stereo jack in XY.
+
+The trial moves the connector pair left and the Seed3 socket 12.00 mm
+right and 4.50 mm down. The Processing screen reserves the shifted
+11.18 × 37.2 mm PROG withdrawal envelope, another 0.50 mm around the
+cutout and 1 mm routing strips at both mates. It uses a 0.5 mm component
+edge setback and 0.20 mm allowance per footprint dimension. Power parts,
+test points and the reserved MIDI space move to free the edges of the
+cable and Seed envelopes. Roughly 11% of usable planar area remains
+after packing, in small pockets.
+
+Connector centers use the same panel centerline on both I/O boards and
+the shared Processing PCB. X increases rightward and Y is measured down
+from the top of the faceplate.
+
+| Connector | X from centerline | Y from panel top | KiCad study X, Y     |
+| --------- | ----------------: | ---------------: | -------------------- |
+| J1        |          −8.00 mm |         17.65 mm | (106.00, 39.65) mm   |
+| J2        |          −7.75 mm |         99.50 mm | (106.25, 121.50) mm  |
+
+The projected J1 body has about 1.04 mm or more to the display solder
+tails before stack allowances. J2 clears the lower I/O solder-tail
+envelopes by about 1.01 mm with the selected jack rotations. The flow
+into native KiCad placement starts with these datums, then the Seed3
+socket, rotated jack land patterns, power and audio blocks, and finally
+the protected CV groups. Verify connector guidance and solder-tool
+access together with that pass. [Current panel sketches](front-panel-sketch.md#single-sided-assembly-study)
+
+Routing, fabrication tolerances, the narrow Processing shoulder beside
+the PROG cutout, the bend at the extender and the full **39.8 mm**
+assembled depth remain open. Plated tails cross the Mono fan-out
+reserves at each mate. Split the copper escape around those tails and
+verify the guide holes and standoff bodies across all boards. Quote the
+larger boards and single-sided assembly together to estimate the net
+manufactured cost change.
+The protected CV receivers and shared rails retain their electrical review
+gates. [PROG and Seed3 motion](usb-c-adapter.md#moving-the-seed3-toward-the-face)
+
 ## Electrical cut and routing gates
 
 Keep each channel's pot overlap limiter and rack attenuator on the I/O

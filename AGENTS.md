@@ -21,10 +21,10 @@
   pedal's control order. Matching jacks append `.CV`. `THRSH` controls the noise-gate threshold. `LOW` and
   `HIGH` are UI aliases of BASS and TREBLE. Preserve the inherited ADC order, GPIO allocation,
   firmware mappings, and gain laws.
-- Label the vertical USB-C port `PROG` and place it beside the PRESET display above the six
-  primary pots on both variants.
-  Center the SEL encoder alone on Mono and the SEL.CV jack/SEL encoder pair on Stereo
-  in the row below the display. Mono keeps SEL.CV between IN and OUT in the bottom row.
+- Label the USB-C port `PROG` and mount it vertically below the upper rail near the right edge.
+  Put the SEL encoder alone on Mono and the SEL.CV jack/SEL encoder pair on Stereo in the row
+  below the display. Use the current sketch for their exact centers. Mono keeps SEL.CV between
+  IN and OUT in the bottom row.
   Mono aligns GAIN/THRSH/VOL down the left and LOW/MID/HIGH down the right. Stereo puts GAIN/THRSH/VOL
   above LOW/MID/HIGH. SEL and SEL.CV are panel labels for the preset controls.
 - Below the pots, place the bypass and FX area above the parameter CV jacks, EQ CV jacks, and audio
@@ -165,8 +165,7 @@
 - Power must follow the agreed Eurorack electrical interface and measured power budget.
 - Build **6 HP T3K Mono** as the initial MVP using the pedal's single-channel DSP
   architecture. Qualify the **8 HP ST3K Stereo** processing profiles separately in
-  [#4](https://github.com/tahoma/t3k-diy-euro/issues/4). The 4 HP studies and the
-  6 HP stereo study are historical. Use the evolving
+  [#4](https://github.com/tahoma/t3k-diy-euro/issues/4). Use the evolving
   [front-panel sketch](docs/eurorack/front-panel-sketch.md) to discuss layout early and update it as
   component/display/SD decisions develop. Keep assumed envelopes and packing conflicts visible;
   #20 owns final component, cable/hand clearance, board-stack and manufactured-width validation.

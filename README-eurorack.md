@@ -67,11 +67,10 @@ Then test the push encoder with the same four presets in
 [#4](https://github.com/tahoma/t3k-diy-euro/issues/4) qualifies its processing
 profiles and any required DSP changes are complete.
 Panel widths, parts, board stack, connector clearances and ergonomics still need
-physical validation. [Working front-panel sketch](docs/eurorack/front-panel-sketch.md)
-Both active sketches place the vertical `PROG` USB-C port near the right edge, beside the
-`PRESET` display.
-The Mono `SEL` encoder is centered below them. Stereo centers the `SEL.CV` jack and `SEL` encoder
-as a pair. The Mono pots form three rows with GAIN/THRSH/VOL down the left and LOW/MID/HIGH
+physical validation. [Current front-panel sketches with screw-mounted PROG](docs/eurorack/front-panel-sketch.md)
+Both sketches put the vertical `PROG` USB-C port below the upper rail near the right edge.
+Mono puts `SEL` below the `PRESET` display. Stereo puts `SEL.CV` and `SEL` in that row.
+The Mono pots form three rows with GAIN/THRSH/VOL down the left and LOW/MID/HIGH
 down the right. Stereo puts GAIN/THRSH/VOL above LOW/MID/HIGH.
 
 Below the pots, both variants place bypass and FX first, then the parameter CV and EQ CV rows,

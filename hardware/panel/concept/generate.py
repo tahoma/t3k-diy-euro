@@ -427,31 +427,22 @@ def document(model, layout, diag):
     return '\n'.join(out)+'\n'
 
 
-def current_layouts_overview(stereo_model, mono_model, prog_fit=None):
+def current_layouts_overview(stereo_model, mono_model):
     """Use the canonical panel geometry at the same physical scale, without diagnostic columns."""
     pairs = [(mono_model, '6hp-mono', 7, '6 HP Mono'),
              (stereo_model, '8hp-compact', 46, '8 HP Stereo')]
-    title = ('Screw-in PROG fit trial on T3K and ST3K' if prog_fit else
-             'Current T3K and ST3K front-panel studies')
-    description = ('Lower vertical PROG, mounting screws and revised selector centers from the stack trial. '
-                   'Cable fit and production cutouts are open.' if prog_fit else
-                   'Same-scale current layouts with a provisional PRESET encoder; not fabrication artwork or verified fit.')
     out = ['<svg xmlns="http://www.w3.org/2000/svg" width="95mm" height="148mm" viewBox="0 0 95 148">',
-           f'<title>{title}</title>', f'<desc>{description}</desc>',
+           '<title>Current T3K and ST3K front-panel studies</title>',
+           '<desc>Same-scale current layouts with screw-mounted vertical PROG and two-digit PRESET displays. '
+           'Cable fit and production cutouts are open.</desc>',
            SVG_DEFS, SVG_STYLE, '<rect width="95" height="148" fill="#f6f8fa"/>']
     for model, layout_id, x, variant in pairs:
         layout = next(item for item in model['layouts'] if item['id'] == layout_id)
-        if prog_fit:
-            offsets = prog_fit['placements'][layout_id]
-            placements = [{**part, **offsets.get(part['id'], {})} for part in layout['placements']]
-            layout = {**layout, 'placements': placements, 'prog_mount': prog_fit['mount']}
         diag = diagnostic(model, layout)
         name = layout['panel_mark']['name']
         out.append(text(x + diag['panel_width_mm'] / 2, 7, f'{name} · {variant}', 2.5, extra='font-weight="700"'))
         out.append(panel_svg(model, layout, diag, x=x, y=13))
-    note = ('Screw-in PROG fit trial · Cable depth and unplugging pending.' if prog_fit else
-            'Encoder rear 13 x 14 mm assumed; parts, depth and fit unverified.')
-    out.append(text(47.5, 146, note, 1.6))
+    out.append(text(47.5, 146, 'Screw-mounted PROG · Cable depth and unplugging pending.', 1.6))
     out.append('</svg>')
     return '\n'.join(out) + '\n'
 
@@ -478,8 +469,6 @@ def main():
     if args.model.resolve() == (HERE/'layout.json').resolve():
         mono_model = load_model(HERE/'mono-layout.json')
         (args.output_dir/'current-layouts.svg').write_text(current_layouts_overview(model, mono_model))
-        prog_fit = json.loads((HERE/'prog-fit.json').read_text())
-        (args.output_dir/'prog-fit-layouts.svg').write_text(current_layouts_overview(model, mono_model, prog_fit))
     for d in output['layouts']:
         print(f'{d["id"]}: {d["panel_width_mm"]:.2f} mm, {d["required_signal_jacks"]} jacks; front+hardware overlaps={d["layers"]["mounting"]["required_overlap_count"]}, rear overlaps={d["layers"]["rear"]["required_overlap_count"]}')
 
