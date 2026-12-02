@@ -7,14 +7,17 @@
 
 ## Decision
 
-Give builders a through-hole or hand-solderable SMT choice at ordinary
-passive sites wherever both packages fit without displacing other
-parts, consuming needed placement clearance or making either option
-harder to solder and rework. Apply this extensively on standalone
-Dev v1 and processor-mated Dev v2, including fixed-value passives.
-Use the same default for eligible sites on the compact through-hole
-product layouts. Prefer same-face 1206 alternates where the lead
-spacing allows. The kit carries one chosen part per reference.
+Default to through-hole or hand-solderable SMT resistor lands on every
+v1 circuit board, including Dev v1, Processor v1, Mono v1 and Stereo
+v1. Include fixed-value resistors and document sites with a fit,
+electrical or rework-access constraint. Continue broad resistor package
+choice on Dev v2. Prefer same-face SMT pads between the lead holes
+where possible. The kit carries one chosen part per reference.
+
+Limit dual-land capacitors to Dev v1 and Dev v2. The offset SMT
+pattern increases placement area on the current radial footprint.
+Give each capacitor on a product layout one footprint appropriate
+to that layout's package technology.
 
 Use four copper layers as the routing baseline for Dev v1, Dev v2,
 shared Processor, Mono and Stereo circuit layouts. Keep the
@@ -32,10 +35,11 @@ escape during layout. Faceplate artwork uses its separate construction.
   for controllable soldering, and retain one installed part per reference.
 - Prioritize axial resistors with room for the SMT pads between leads.
   Check adjacent components, solder joints and iron/tweezer access.
-  Use single-land parts where the alternate would crowd placement,
+  Use a single resistor footprint where the alternate would crowd placement,
   compromise a guarded node, or move a critical bypass or filter part.
   Check electrical equivalence in the two packages, including voltage,
-  power, tolerance and capacitance under bias as applicable.
+  power and tolerance. For Dev capacitor alternates, check capacitance
+  under bias and package clearance as applicable.
 - Track each assembly option in the BOM and check continuity, routing
   and DRC for the chosen footprint. Keep the separate approvals for
   SMT active devices and conventional through-hole panel mechanics.
@@ -56,6 +60,17 @@ the drilled lands. Only 0.90 mm separates the opposing plated lands on
 the 2.50 mm radial example. The existing radial/1206 footprint instead
 adds 2.70 mm of courtyard depth. Use these as geometry screens, then
 check actual mask, parts and solder access.
+
+A compact Dev experiment centers a hand-solder 0603 at 90° between the
+2.50 mm radial holes. With 1.40 mm plated pads and the existing 0.80 mm
+drills, its nominal clearance from each chip land to the plated pads is
+0.22 mm. The courtyard grows 0.30 mm in depth. A standalone KiCad screen
+found zero physical violations and zero unconnected items, plus one
+warning for the experimental footprint library. Keep the solder-mask
+openings separate because an open plated hole within the SMT joint can
+wick away molten solder. Soldering, rework and exact part suitability
+still require a Dev test.
+[Open-hole solder wicking](https://jlcpcb.com/help/article/via-in-pad-pofv-guide)
 
 ![Same dual-land board shown bare, with through-hole parts, and with SMT parts](../figures/dual-land-surface.png)
 

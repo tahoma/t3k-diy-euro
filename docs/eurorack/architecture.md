@@ -98,9 +98,11 @@ to Qwiic through a stock PH-to-SH cable.
 Keep a through-hole stuffing option for all Dev v1 circuitry, including
 optional sections. Its ICs use through-hole packages.
 On both Dev v1 and Dev v2, give the assembler a choice of through-hole
-or large SMT at accessible ordinary passive sites, including fixed
-values. Prefer same-face 1206 alternates and fit one package per
-reference. Preserve the product circuit functions, voltage domains and
+or hand-solderable SMT at accessible resistor and capacitor sites,
+including fixed values. On Processor, Mono and Stereo v1, default to
+the same choice for resistors and give each capacitor a single footprint.
+Prefer same-face SMT alternates and fit one package per reference.
+Preserve the product circuit functions, voltage domains and
 Seed3 pin map with local nets between sheets. A passive, selectable divider
 provides all 16 ID codes.
 The staged bench plan starts with isolated power, stock left-channel audio and the Seed3 USB port,

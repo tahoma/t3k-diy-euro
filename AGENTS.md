@@ -136,12 +136,13 @@
   components, including passives, on Dev v1, Mono v1, Stereo v1 and the shared processing board.
   On Dev v1, retain a through-hole stuffing option for all circuitry, including optional and DNP
   sections. Keep its ICs through-hole.
-  For both Dev v1 and Dev v2, give assemblers a same-face through-hole or large SMT option
-  by default for accessible ordinary resistors and nonpolar capacitors. Include fixed-value
-  sites and prefer 1206 alternates when compatible. Keep one fitted part per reference.
-  Document exceptions for part equivalence, leakage, electrical placement, iron/tweezer access,
-  or routing. Apply the same choice on compact through-hole product layouts where it preserves
-  usable placement and clearance. Follow [ADR 0010](docs/eurorack/decisions/0010-dual-land-passives-and-four-layer-routing.md)
+  Default to same-face through-hole and hand-solderable SMT resistor lands on Dev v1,
+  Processor v1, Mono v1 and Stereo v1, including fixed-value sites. Keep broad resistor
+  package choice on Dev v2. Prefer to fit the SMT lands between the lead holes. Limit
+  dual-land capacitors to Dev v1 and Dev v2 and use a single package footprint for each
+  product capacitor. Fit one part per reference. Document resistor exceptions for part
+  equivalence, leakage, placement, iron/tweezer access or routing.
+  Follow [ADR 0010](docs/eurorack/decisions/0010-dual-land-passives-and-four-layer-routing.md)
   for four copper layers on the circuit boards. Keep ICs and mechanical parts under their
   separate package rules. Run
   `tools/check_dev_v1_packages.py` with KiCad's Python alongside schematic parity before publishing
