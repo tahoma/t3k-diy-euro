@@ -124,7 +124,7 @@ powered/unpowered review; the exposure requirement does not imply those checks h
   0 V command. Existing D26 reservation alone does not supply detection hardware. PRESET CV keeps
   A6/D21 at ADC index 6; six parameter pot/CV paths remain unchanged.
 - #20 checks the actual encoder body, pads/tabs, mounting hardware, knob/push access, depth and
-  board support in the 6 HP mono and 8 HP stereo concepts. It also validates the mandatory four-signal
+  board support in the 8 HP Mono and 10 HP Stereo layouts. It also validates the mandatory four-signal
   inter-board exposure and nearby DGND return, plus any optional R&D test pads/header. Reserving
   pins or contacts does not prove assembly fit.
 - #34 assigns actual inter-board contacts and routes `EXP_GPIO_D1/D2/D6/D25` with the reviewed

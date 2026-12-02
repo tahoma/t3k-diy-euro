@@ -14,6 +14,9 @@
   rationale, evidence, consequences, and issue link before treating it as an implementation contract.
 - Keep each change small enough to explain and review as one coherent outcome. Split investigations,
   interface decisions, and implementation when they have different acceptance criteria.
+- Before sending boards to fabrication, update the active CAD, sketches, pinouts and documentation
+  in place. Use Git for superseded drafts. Maintain parallel design variants only at the project
+  owner's request. Start tracking hardware revisions and compatibility when boards are sent to fab.
 
 ## Preserve the agreed UX
 
@@ -275,7 +278,7 @@
   orientation, placement datums, spacing and logical pin mapping across those layouts.
   Track the passive J1/J2 coupon design in #110 and physical mating, clearance and continuity
   checks in #111. Design Dev v2 in `hardware/eurorack/dev-v2/` under #112, with the older
-  mated draft as reference. Fit a single 5.1 kΩ coding resistor for front-end ID `0x5` on Dev v2.
+  mated draft as reference. Fit a single 2.7 kΩ coding resistor for front-end ID `0x3` on Dev v2.
   Use Dev v1's selector or Dev v2 resistor rework for alternate ID experiments.
   #128 owns powered exercise of that fixture and Processor v1.
   Run `tools/check_dev_v2_mating.py` in KiCad's Python environment after editing trial
@@ -288,13 +291,13 @@
   isolation JP1, and left output source selector JP201 on standalone Dev v1 only.
   Keep jack normaling, gate qualification, physical controls and ID coding on the I/O boards. J1
   supplies panel power. J2 carries left rack-level and right codec-level audio. Follow the interface
-  pinout. Verify processor-side CV conditioning within the shared two-face placement candidate
-  and check safe analog signal and supply domains before freezing J1/J2.
-- Use the frozen v1 [resource map](docs/eurorack/interfaces.md#seed3-resource-allocation) and
+  pinout. Verify processor-side CV conditioning in the shared single-sided SMT layout and
+  check safe analog signal and supply domains before freezing J1/J2.
+- Use the current v1 [resource map](docs/eurorack/interfaces.md#seed3-resource-allocation) and
   [ADR 0005](docs/eurorack/decisions/0005-seed3-resource-allocation.md) for schematic and firmware
   design. Track received-module checks in #80 before fabrication-package approval in #37 and
-  assembled-carrier verification in #81 before bring-up completion in #39. Review any hardware
-  discrepancy against the frozen map before releasing the affected design.
+  assembled-carrier verification in #81 before bring-up completion in #39. Update any affected
+  schematic, firmware and documentation together when the map changes.
   Run `python3 tools/check_eurorack_resources.py --self-test --check`
   after changing the machine map, and regenerate its marked table with the checker's `--table` output.
 

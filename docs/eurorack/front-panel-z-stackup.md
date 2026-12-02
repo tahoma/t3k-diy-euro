@@ -3,8 +3,9 @@
 This is the working design depth check for [#20](https://github.com/tahoma/t3k-diy-euro/issues/20).
 Measure the fabricated stack and mounted PROG route in
 [#107](https://github.com/tahoma/t3k-diy-euro/issues/107).
-It covers the T3K (6 HP Mono) and ST3K (8 HP Stereo) front assemblies, with controls in the current
-[panel positions](front-panel-sketch.md). The faceplate carries the artwork and supports
+The compact T3K (6 HP Mono) and ST3K (8 HP Stereo) CAD models below
+provide the prior fit dimensions for the [current 8 HP and 10 HP layouts](front-panel-sketch.md).
+Repeat the fit checks with the widened native placements. The faceplate carries the artwork and supports
 panel hardware. Controls solder directly to the I/O PCB where practical. The product review
 needs the faceplate, fasteners, actual parts and PCB modeled together, including what the
 parts do when a user presses, turns, plugs or removes something.

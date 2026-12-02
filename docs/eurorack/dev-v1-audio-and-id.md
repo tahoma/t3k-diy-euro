@@ -144,9 +144,9 @@ PRESET presence still determine which functions the fixture can exercise.
    inputs and measure noise, mismatch and crosstalk.
 3. Measure the settled ID in all sixteen positions. Under [#24](https://github.com/tahoma/t3k-diy-euro/issues/24),
    log raw samples, normalized ratios and distance to the window edge at boot
-   and during scans with A6 swinging across its range. Confirm that the retired study bands
-   `0x3` and `0x4` and reserved bands `0x6`–`0xF` report unsupported codes.
-   Exercise assigned Dev v2 `0x5` independently.
+   and during scans with A6 swinging across its range. Confirm that unassigned bands
+   `0x4`–`0xF` report unsupported codes.
+   Exercise assigned Dev v2 `0x3` independently.
    Test open/high, a deliberate short/low and power/USB
    sequencing. Repeat on the assembled carrier under [#81](https://github.com/tahoma/t3k-diy-euro/issues/81).
 

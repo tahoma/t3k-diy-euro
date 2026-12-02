@@ -6,7 +6,10 @@ The KiCad hierarchy follows the mated Dev sheet order for equivalent circuits. O
 a child sheet from **Board overview** or the schematic hierarchy. See the
 [inter-board interface](dev-v1-board-interface.md).
 
-| Sheet                      | 6 HP T3K Mono                         | 8 HP ST3K Stereo                  |
+The schematic scope applies to the 8 HP Mono and 10 HP Stereo targets. The native
+board outlines must be updated from the compact placement drafts.
+
+| Sheet                      | T3K Mono                              | ST3K Stereo                       |
 | -------------------------- | ------------------------------------- | --------------------------------- |
 | Board overview             | Project entry and sheet links         | Project entry and sheet links     |
 | Processing board interface | Panel power, J2.3 grounded, J2.7 open | Panel power and both rack paths   |
