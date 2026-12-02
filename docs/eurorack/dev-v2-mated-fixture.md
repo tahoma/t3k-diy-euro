@@ -10,14 +10,21 @@ height still need the fit and mating review.
 [Design #112](https://github.com/tahoma/t3k-diy-euro/issues/112) ·
 [Physical build #128](https://github.com/tahoma/t3k-diy-euro/issues/128)
 
-| Area                    | Current capture                                                                |
-| ----------------------- | ------------------------------------------------------------------------------ |
-| Processor interface     | J1 and J2 trial lands on the back-face mating side.                            |
-| Power and returns       | TP1/TP2 protected ±12 V, TP3 CTRL_5V, TP4 DGND and TP5 AGND.                   |
-| Audio                   | Left rack-level paths, local right codec stage and four jack links.            |
-| Right codec isolation   | JP12 connects the local input stage to J2.3. JP13 connects J2.7 to the driver. |
-| Bypass                  | Both gate/toggle circuits, independent bench supply shunts and test posts.     |
-| SEL and panel ID        | Three encoder links and a 16-position single-shunt resistor selector.          |
+| Area                  | Current capture                                                                   |
+| --------------------- | --------------------------------------------------------------------------------- |
+| Processor interface   | J1 and J2 trial lands on the back-face mating side.                               |
+| Power and returns     | TP1/TP2 protected ±12 V, TP3 CTRL_5V, TP4 DGND and TP5 AGND.                      |
+| Audio                 | Left rack-level paths, local right codec stage and four jack links.               |
+| Right codec isolation | JP12 connects the local input stage to J2.3. JP13 connects J2.7 to the driver.    |
+| Bypass                | Both gate/toggle circuits, independent bench supply shunts and test posts.        |
+| SEL and panel ID      | Three encoder links and fixed ID `0x5` using R305 (5.1 kΩ) from J2.19 to J2.20.   |
+
+Fit one 1% resistor at R305, using either the axial or 1206 lands.
+Measure the divider at TP301 (ID) and TP302 (AGND) against the Processor
+reference. Use the Dev v1 selector or replace R305 for alternate-ID experiments.
+[Fixed ID schematic preview](figures/dev-v2-fixed-frontend-id.png) ·
+[Front-end ID map](frontend-identification.md) ·
+[Bench qualification #128](https://github.com/tahoma/t3k-diy-euro/issues/128)
 
 ## Check the opposing mating faces
 
@@ -41,11 +48,12 @@ standoffs and seating height with the coupon before selecting a pair.
 
 ## Staged scope
 
-The ten-sheet draft places all 126 electrical footprints and
+The ten-sheet draft places all 110 electrical footprints and
 four mounting holes. KiCad 10.0.8 reports zero configured ERC, physical
-DRC and schematic parity findings. The board has zero routed segments
-and 252 unrouted pairs. Both bypass inputs use the product LM2903
-circuit in the LM2903DR SOIC-8 package with fixture isolation preserved.
+DRC errors and schematic parity findings. The board has two local copper ties
+between R305 package alternatives and 206 unrouted pairs. Both bypass inputs
+use the product LM2903 circuit in the LM2903DR SOIC-8 package with fixture
+isolation preserved.
 The right audio stage uses AD823ARZ-R7 SOIC-8. All three ICs are on F.Cu at
 their prior body centers. The through-hole Processor v1 uses AD823ANZ
 for left audio. The separate Processor v2 layout trial uses the corresponding

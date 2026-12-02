@@ -32,7 +32,7 @@ measures the first populated pair.
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Shared processor   | Rack power and protected rails, +5 V regulator, hardwired Seed3 VIN and left audio stage, left bypass receiver, both bypass pull-ups, encoder bias and filters, ID reference, MIDI RX provision and USB service.                                        |
 | Mated I/O boards   | Audio jacks and physical normaling, pots and CV jacks, bypass jack/toggle conditioning, encoder contacts, local display and FX, and the ID coding resistor.                                                                                             |
-| Dev v2 fixture     | Right audio stage and bypass receiver, stereo jack/control inventory, I/O section shunts and probe posts, and all 16 ID positions.                                                                                                                      |
+| Dev v2 fixture     | Right audio stage and bypass receiver, stereo jack/control inventory, I/O section shunts and probe posts, and fixed ID 0x5 (5.1 kΩ).                                                                                                                      |
 | Mono v1 (ID 0x1)   | Left panel audio, bypass and FX. Grounds the unused right codec input at J2.3 and leaves J2.7, right bypass and right FX open.                                                                                                                          |
 | Stereo v1 (ID 0x2) | Right audio stage and bypass receiver, both audio jack and bypass pairs, and shared parameter controls and selector. LEFT/MONO normaling remains with #17.                                                                                              |
 
@@ -41,7 +41,7 @@ current draft coverage, inter-board signals and isolated test sequence.
 The [product schematics](product-io-draft.md) show how the fixed jack, bypass and ID circuits mate to the common stages. The [bench serial receiver](dev-v1-midi-select-bus.md)
 uses the processor-local expansion header.
 Use the [16-position Dev selector](dev-v1-audio-and-id.md#panel-id-shunt)
-to exercise all five assigned identities and the remaining reserved bands.
+on standalone Dev v1 to exercise all six assigned identities and the remaining reserved bands.
 Use the onboard Seed3 USB-C port for the first Dev v1 tests. Then qualify the
 [factory-terminated PROG connection and mount](usb-c-adapter.md#kit-assembly) on a fixture
 that reproduces the product I/O mounting and processor clearance. Test both
