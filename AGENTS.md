@@ -161,8 +161,9 @@
   capacitor one footprint. Record the actual assembly and rework trade-offs before BOM selection.
   Follow [ADR 0010](docs/eurorack/decisions/0010-dual-land-passives-and-four-layer-routing.md)
   for the preferred circuit-board stack. From top to bottom, use F.Cu for components and signals,
-  In1.Cu for ground, In2.Cu for power and ground, and B.Cu for signals. Use ground on In2.Cu for
-  nearby rear-layer returns where needed. Review reference continuity at plane boundaries and
+  In1.Cu for ground, In2.Cu for power with opportunistic ground fill, and B.Cu for signals.
+  Lay out the In2.Cu supply domains first. Use spare copper for ground, including AGND under
+  rear-layer analog routes where useful. Review reference continuity at plane boundaries and
   signal vias. Document any necessary inner-layer signal escape and its return path before
   fabrication. Keep ICs and mechanical parts under their separate package rules. Run
   `tools/check_dev_v1_packages.py` with KiCad's Python alongside schematic parity before publishing
