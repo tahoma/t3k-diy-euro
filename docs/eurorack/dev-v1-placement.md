@@ -301,8 +301,8 @@ with the received parts on the first board.
 The active board uses the [agreed four-layer assignment](decisions/0010-dual-land-passives-and-four-layer-routing.md).
 The filled In1.Cu artwork covers 84.5% of the 250 × 190 mm outline. A broad AGND
 pour serves audio and CV, with DGND regions under the power entry, the digital side
-of Seed3, and the display. NT1 remains the only AGND/DGND bond. The clearances at
-MIDI isolation and beneath the guarded SEL.CV summing node stay in place.
+of Seed3, and the display. The clearances at MIDI isolation and beneath the
+guarded SEL.CV summing node stay in place.
 
 | Layer  | Current allocation                                                        |
 | ------ | ------------------------------------------------------------------------- |
@@ -310,6 +310,22 @@ MIDI isolation and beneath the guarded SEL.CV summing node stay in place.
 | In1.Cu | Primary AGND and DGND pours and ground tracks.                            |
 | In2.Cu | Power and distributed references, plus ground tracks and local AGND fill. |
 | B.Cu   | Signal routing and local power connections.                               |
+
+**NT1 is the only intentional AGND–DGND bond on the Dev v1 carrier.** Its
+2 mm-wide F.Cu copper bridge spans the 2 mm gap between the pads. Each side
+has a separate plated via into its own In1.Cu pour. Those pours connect to the
+corresponding Seed3 socket pins, H40 for DGND and H20 for AGND. Daisy calls for
+an external connection between those grounds. [Seed3 datasheet, p. 12](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Daisy_Seed3_datasheet.pdf#page=12)
+
+![NT1 top-copper bridge at left and the separate In1.Cu pours beneath it at right](figures/dev-v1-nt1-detail.png)
+
+[Editable NT1 diagram](figures/dev-v1-nt1-detail.svg)
+
+The separate pours give digital switching current a local return path,
+limiting shared impedance with the audio return. The short, wide bridge
+limits the voltage difference between the two ground references when current
+crosses the bond. Confirm continuity during [unpowered inspection](dev-v1-bringup.md#unpowered-inspection-and-initial-link-state)
+and measure the actual noise on the assembled board. [Analog Devices grounding guide](https://www.analog.com/media/en/training-seminars/tutorials/MT-031.pdf#page=2)
 
 In2.Cu distributes the rails on dedicated tracks and pours `CTRL_5V` and
 `CV_RX_2V8` in the receiver area. The codec region uses available In2.Cu copper
