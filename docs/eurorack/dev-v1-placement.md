@@ -251,8 +251,8 @@ AGND–DGND bond. The SEL.CV summing-node copper stays on
 F.Cu with a local VREF_A guard and no vias. A rule area clears the
 back and both inner copper pours beneath the guard.
 
-The native layout gives every fixed resistor and capacitor a leaded and
-an SMT land on the front face, including DNP sites. The drawing shows
+The native layout gives every fixed resistor, capacitor and axial diode
+a leaded and an SMT land on the front face, including DNP sites. The drawing shows
 the assembly lands and surrounding copper. Use the PCB designators on
 silkscreen or F.Fab to identify individual positions. The writable
 serial field remains on the top face.
@@ -265,8 +265,8 @@ serial field remains on the top face.
 ### Current assembly and copper views
 
 The bare board and both assemblies use the same native PCB. The two
-assemblies show the leaded or SMT choices at fitted resistor and capacitor
-sites. Each populated view shows all 29 DIP sockets, with 27 ICs seated.
+assemblies show the leaded or SMT choices at fitted resistor, capacitor
+and axial diode sites. Each populated view shows all 29 DIP sockets, with 27 ICs seated.
 U610 and U1701 are empty for later bypass and MIDI experiments. The
 socket leads use the corresponding DIP IC holes. The top legend marks
 the bench supplies, probes and serial field.
@@ -287,11 +287,11 @@ with the received parts on the first board.
 [Dev v1 purchasing BOM](https://github.com/tahoma/t3k-diy-euro/pull/156) ·
 [First-power assembly checks](dev-v1-bringup.md#unpowered-inspection-and-initial-link-state)
 
-![Current Dev v1 bare board, through-hole assembly and SMT-passive assembly](figures/dev-v1-current-assembly.png)
+![Current Dev v1 bare board and both assemblies, including axial diode alternates](figures/dev-v1-current-assembly.png)
 
 [Full-size bare board](figures/dev-v1-current-bare.png) ·
 [Through-hole assembly](figures/dev-v1-current-through-hole.png) ·
-[SMT-passive assembly](figures/dev-v1-current-smt-passives.png) ·
+[SMT resistor, capacitor and diode assembly](figures/dev-v1-current-smt-passives.png) ·
 [Oblique socket detail](figures/dev-v1-dip-socket-detail.png) ·
 [All-layer copper vector](figures/dev-v1-routing-layout.svg) ·
 [Assembly rendering source](../../hardware/eurorack/cv-placement/dev-v1-dual-land-study.mjs)
@@ -422,6 +422,39 @@ the reviewed source after the package audit. Earlier exports predate
 the completed dual-land board.
 [Resistor assembly guidance](dev-v1-resistor-footprints.md) ·
 [Dev v1 bench qualification](https://github.com/tahoma/t3k-diy-euro/issues/109)
+
+#### Axial diode assembly options
+
+All 24 axial diode sites keep their plated leads and have a front SMT
+option. Seat one package per reference. Pad 1 and the striped device end
+are the cathode for both choices. The Vishay SOD-123 drawings number that
+physical terminal 2. The PCB numbers follow the schematic's cathode and
+anode pins. The FX LEDs and numeric display retain their optical footprints.
+
+| Native parts and sites                  | SMT assembly candidate  | Package  | Bench comparison                                   |
+| --------------------------------------- | ----------------------- | -------- | -------------------------------------------------- |
+| 10 BAT46 audio and bypass diodes        | Vishay BAT46W-E3-18     | SOD-123  | Dry noise and distortion, bypass gate thresholds.  |
+| 3 BAT85S sense and Baker clamps         | Vishay BAT54W-E3-18     | SOD-123  | Rail trip and fault release.                       |
+| D1701 optional 1N4148                   | Vishay 1N4148W-E3-08    | SOD-123  | Optional MIDI receiver detection.                  |
+| D1101–D1104 1N3595 SEL.CV clamps        | onsemi FDLL3595         | MiniMELF | Settled leakage and all 61 slots, including 0 V.   |
+| D80–D84 and D1100 power Schottky diodes | Nexperia PMEG4010ER,115 | SOD-123W | Forward drop, heating, inrush and reverse leakage. |
+
+The existing axial parts remain the first-power build choices. Fit the
+SMT alternatives when comparing the two packages in #109. Check the
+warm 100 mV/1 kΩ backfeed limit at the inactive supply, and verify SEL.CV
+isolation with jack faults and partial power. Keep D84 and D1701 empty
+until their optional tests. The F.Cu guard and via-free SEL_SUM route
+remain the reference for comparing the low-leakage diodes.
+
+Four SOD-123 sites (D7, D51, D201 and D211) use a local offset or rotated
+land pair and short outer-layer ties to preserve the existing plated
+leads. KiCad's saved and refilled board checks report zero unconnected
+items, configured DRC violations or schematic differences.
+[BAT46W](https://www.vishay.com/docs/86406/bat46w.pdf) ·
+[BAT54W](https://www.vishay.com/docs/86408/bat54w.pdf) ·
+[1N4148W](https://www.vishay.com/docs/86356/1n4148w.pdf) ·
+[FDLL3595](https://www.onsemi.com/pdf/datasheet/fdll3595-d.pdf) ·
+[PMEG4010ER](https://assets.nexperia.com/documents/data-sheet/PMEG4010ER.pdf)
 
 ### Assembly silkscreen
 

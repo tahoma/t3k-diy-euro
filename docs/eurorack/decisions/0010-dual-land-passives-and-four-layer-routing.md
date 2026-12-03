@@ -26,6 +26,13 @@ Adjust placement and routing to clear both assembly options. Apply this coverage
 schematic, and purchasing BOM under
 [#108](https://github.com/tahoma/t3k-diy-euro/issues/108).
 
+Dev v1 also provides leaded and front SMT lands at all axial diode sites,
+including optional sites. Keep the plated holes and use separate mask openings.
+Connect both pad 1 lands to the schematic cathode and both pad 2 lands to the
+anode. Use the package’s cathode mark to map vendor terminal numbers. Select
+SMT alternatives by circuit function and fit one part per position. FX LEDs
+and the numeric display carry their own optical footprints.
+
 Default to through-hole or hand-solderable SMT resistor lands on every
 other v1 circuit board. Include fixed-value resistors and document sites with a fit,
 electrical or rework-access constraint. Continue broad resistor package

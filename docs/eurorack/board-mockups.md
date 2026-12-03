@@ -50,11 +50,11 @@ use provisional I/O envelopes and exaggerated spacing.
 
 ### Standalone Dev v1
 
-![Current standalone Dev v1 native KiCad bare board, through-hole assembly and SMT-passive assembly](figures/dev-v1-current-assembly.png)
+![Current standalone Dev v1 native KiCad bare board and both assemblies, including axial diode alternates](figures/dev-v1-current-assembly.png)
 
 [Full-size bare board](figures/dev-v1-current-bare.png) ·
 [Through-hole assembly](figures/dev-v1-current-through-hole.png) ·
-[SMT-passive assembly](figures/dev-v1-current-smt-passives.png) ·
+[SMT resistor, capacitor and diode assembly](figures/dev-v1-current-smt-passives.png) ·
 [Oblique socket detail](figures/dev-v1-dip-socket-detail.png) ·
 [Current assembly and routing views](dev-v1-placement.md#current-assembly-and-copper-views)
 

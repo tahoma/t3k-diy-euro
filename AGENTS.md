@@ -155,6 +155,10 @@
   polarized SMT cans. Revisit placement or routing to clear the standard lands, and document
   any remaining footprint exceptions. Offer alternate lands broadly on Dev v2. Fit one part
   per reference.
+  Give Dev v1 axial diodes both leaded and front SMT lands. Keep the plated holes and independent
+  mask openings. Tie each cathode and anode to its matching schematic pin and mark polarity
+  for either assembly choice. Select the alternate by circuit function, including leakage for
+  SEL.CV and thermal and reverse-current behavior for power rectifiers.
   For the product candidate in [ADR 0011](docs/eurorack/decisions/0011-single-product-v1-layouts.md),
   use one hand-solderable SMT assembly face per PCB. Verify the placement and routing in native CAD.
   Use 0603 or larger passives. Evaluate IC packages individually for hand soldering and rework. Keep dual-land product

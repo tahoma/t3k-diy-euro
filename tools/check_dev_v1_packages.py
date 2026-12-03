@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check Dev v1 assembly face and passive land coverage with KiCad's Python."""
+"""Check Dev v1 assembly face and resistor, capacitor and diode lands with KiCad's Python."""
 
 import argparse
 from collections import Counter
@@ -15,11 +15,12 @@ DEFAULT_BOARD = (
     / "hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_pcb"
 )
 PASSIVE_REFERENCE = re.compile(r"[RC]\d+[A-Za-z0-9_]*")
+AXIAL_DIODE = re.compile(r"(?:Diode_THT|T3K_Dev_Tuning):D_DO-?(?:35|41)_")
 PANEL_ID_RESISTORS = {"R40", "R41", "R42"} | {f"R{number}" for number in range(303, 316)}
 PANEL_ID_FOOTPRINT = "T3K_Dev_Tuning:R_Axial_P7.62mm_or_1206_IDBank"
 
 
-def passive_lands_match(footprint, pads, smd):
+def dual_lands_match(footprint, pads, smd):
     plated = [pad for pad in pads if pad.GetAttribute() == pcbnew.PAD_ATTRIB_PTH]
     if len(pads) != 4 or len(plated) != 2 or len(smd) != 2:
         return False
@@ -61,7 +62,7 @@ def check(board):
         raise ValueError("board has no footprints")
     invalid = []
     alternates = Counter()
-    seen_passives = set()
+    seen_alternates = set()
     for footprint in footprints:
         ref = footprint.GetReference()
         library_id = footprint.GetFPIDAsString()
@@ -73,11 +74,11 @@ def check(board):
         if footprint.GetLayer() != pcbnew.F_Cu:
             invalid.append(f"{ref} is mounted on the rear face")
 
-        if PASSIVE_REFERENCE.fullmatch(ref):
-            if ref in seen_passives:
+        if PASSIVE_REFERENCE.fullmatch(ref) or AXIAL_DIODE.match(library_id):
+            if ref in seen_alternates:
                 invalid.append(f"{ref} is duplicated")
-            seen_passives.add(ref)
-            if passive_lands_match(footprint, pads, smd):
+            seen_alternates.add(ref)
+            if dual_lands_match(footprint, pads, smd):
                 alternates[ref[0]] += 1
                 if ref.startswith("C"):
                     centered, perpendicular = capacitor_land_geometry(pads)
@@ -96,17 +97,18 @@ def check(board):
         if not smd:
             continue
         disposition = " DNP" if footprint.IsDNP() else ""
-        invalid.append(f"{ref}{disposition} has SMT lands outside the passive library [{library_id}]")
-    if not alternates["R"] or not alternates["C"]:
-        invalid.append("expected both resistors and capacitors")
+        invalid.append(f"{ref}{disposition} has SMT lands outside the dual-land library [{library_id}]")
+    if not all(alternates[kind] for kind in "RCD"):
+        invalid.append("expected resistor, capacitor and axial diode alternates")
     if invalid:
         raise ValueError(
             f"{len(invalid)} Dev v1 assembly package violations\n"
             + "\n".join(sorted(invalid))
         )
     print(
-        "Single-sided Dev v1 assembly verified. Each of "
-        f"{alternates['R']} resistors and {alternates['C']} capacitors has a front SMT alternate."
+        "Verified front SMT alternates on "
+        f"{alternates['R']} resistors, {alternates['C']} capacitors and "
+        f"{alternates['D']} axial diodes. Single-sided assembly verified."
     )
 
 

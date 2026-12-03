@@ -66,14 +66,16 @@ function readFootprint(footprint) {
     const holes = pads.filter(pad => pad.type === 'thru_hole');
     const alternate = pads.filter(pad => pad.type === 'smd'
         && holes.some(hole => hole.number === pad.number && hole.net === pad.net));
-    const passive = /^R\d+$/.test(ref) ? 'resistor' : /^C\d+$/.test(ref) ? 'capacitor' : null;
-    const dual = passive && holes.length === 2
+    const axialDiode = /:D_DO-?(35|41)_/.test(footprint[1]);
+    const type = /^R\d+$/.test(ref) ? 'resistor' : /^C\d+$/.test(ref) ? 'capacitor'
+        : axialDiode ? 'diode' : null;
+    const dual = type && holes.length === 2
         && holes.every(hole => alternate.some(pad => pad.number === hole.number));
     if (dual) {
-        for (const pad of alternate) pad.option = passive;
+        for (const pad of alternate) pad.option = type;
         for (const pad of holes) pad.option = 'paired-hole';
     }
-    return { ref, pads, dual, type: passive };
+    return { ref, pads, dual, type };
 }
 
 const footprints = forms(board, 'footprint').map(readFootprint);
@@ -94,6 +96,7 @@ const colors = {
     paired: '#e1bc6f',
     resistor: '#f29fa3',
     capacitor: '#7cdddf',
+    diode: '#c8a8ff',
     other: '#66878a',
     drill: '#101a21',
     edge: '#739a99',
@@ -180,7 +183,7 @@ ${annotations}
 function faceCounts(face) {
     const selected = footprints.filter(footprint => footprint.dual
         && footprint.pads.some(pad => pad.option === footprint.type && padOn(pad, face)));
-    return ['resistor', 'capacitor'].map(type => selected.filter(item => item.type === type).length);
+    return ['resistor', 'capacitor', 'diode'].map(type => selected.filter(item => item.type === type).length);
 }
 
 function key(x, y, type, label) {
@@ -202,8 +205,8 @@ const details = [249, 88.5, 29, 27];
 const detailHeight = 329;
 const detailWidth = detailHeight * details[2] / details[3];
 const totalHeight = Math.ceil(fitY + detailHeight + 34);
-const [frontR, frontC] = faceCounts('F');
-const [backR, backC] = faceCounts('B');
+const [frontR, frontC, frontD] = faceCounts('F');
+const [backR, backC, backD] = faceCounts('B');
 const allR = footprints.filter(item => item.dual && item.type === 'resistor').length;
 const allC = footprints.filter(item => item.dual && item.type === 'capacitor').length;
 if (allR < 1 || allC < 1) throw Error('No native resistor or capacitor options could be verified.');
@@ -325,22 +328,23 @@ const out = `<svg xmlns="http://www.w3.org/2000/svg" width="1814" height="${tota
 <g fill="${colors.ink}" font-family="Arial, Helvetica, sans-serif">
 <text x="32" y="60" font-size="42" font-weight="700">Dev v1 dual-land PCB review</text>
 <text x="1782" y="57" text-anchor="end" fill="${colors.quiet}" font-size="23">${boardView[2]} × ${boardView[3]} mm · actual KiCad lands</text>
-<text x="32" y="102" fill="${colors.quiet}" font-size="22">${allR} resistor sites · ${allC} capacitor sites · fit one part per designator</text>
+<text x="32" y="102" fill="${colors.quiet}" font-size="22">${allR} resistor sites · ${allC} capacitor sites · ${frontD + backD} axial diode sites · fit one part per designator</text>
 <g font-size="24" font-weight="700">
 <text x="${xFront}" y="143">Front component face</text>
 <text x="${xBack}" y="143">Rear copper</text>
 </g>
 <g fill="${colors.quiet}" font-size="19" text-anchor="end">
-<text x="${xFront + viewWidth}" y="143">SMT options · ${frontR} R / ${frontC} C</text>
-<text x="${xBack + viewWidth}" y="143">SMT options · ${backR} R / ${backC} C</text>
+<text x="${xFront + viewWidth}" y="143">SMT options · ${frontR} R / ${frontC} C / ${frontD} D</text>
+<text x="${xBack + viewWidth}" y="143">SMT options · ${backR} R / ${backC} C / ${backD} D</text>
 </g>
 ${panel(xFront, viewY, viewWidth, boardView, 'F', details)}
 ${panel(xBack, viewY, viewWidth, boardView, 'B', details)}
 <g font-size="19">
 ${key(32, viewY + viewHeight + 38, 'resistor', 'Resistor SMT lands')}
-${key(294, viewY + viewHeight + 38, 'capacitor', 'Capacitor SMT lands')}
-${key(576, viewY + viewHeight + 38, 'paired', 'Plated through-hole at a dual-land site')}
-${key(1020, viewY + viewHeight + 38, 'other', 'Other copper shown for context')}
+${key(284, viewY + viewHeight + 38, 'capacitor', 'Capacitor SMT lands')}
+${key(546, viewY + viewHeight + 38, 'diode', 'Diode SMT lands')}
+${key(780, viewY + viewHeight + 38, 'paired', 'Plated through-hole at a dual-land site')}
+${key(1210, viewY + viewHeight + 38, 'other', 'Other copper shown for context')}
 </g>
 <g font-size="19" fill="${colors.quiet}">
 <text x="32" y="${fitY - 16}">SEL.CV · Front detail</text>
@@ -358,4 +362,4 @@ ${panel(xBack, fitY, detailWidth, details, 'B')}
 </svg>
 `;
 writeFileSync(output, out);
-console.log(`${allR} resistor and ${allC} capacitor sites. Front ${frontR}/${frontC}; back ${backR}/${backC}.`);
+console.log(`${allR} resistor, ${allC} capacitor and ${frontD + backD} axial diode sites. Front ${frontR}/${frontC}/${frontD}; back ${backR}/${backC}/${backD}.`);

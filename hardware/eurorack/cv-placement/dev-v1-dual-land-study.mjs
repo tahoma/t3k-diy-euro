@@ -130,9 +130,10 @@ function hideModels(source) {
 }
 
 function nativeOptions(block, part, ref) {
-    if (!/^[RC]\d+$/.test(ref)) return undefined;
+    const axialDiode = /^D_DO-?(35|41)_/.test(part) && part.includes('_or_');
+    if (!/^[RC]\d+$/.test(ref) && !axialDiode) return undefined;
     const family = ref[0];
-    const alternate = part.match(/_or_(0603|0805|1206|AlCanD5)(?:_|$)/)?.[1];
+    const alternate = part.match(/_or_(0603|0805|1206|AlCanD5|SOD-123|SMF|FDLL3595_MiniMELF)(?:_|$)/)?.[1];
     if (!alternate) throw Error(`Unrecognized native alternate at ${ref} (${part})`);
     const pads = [...block.matchAll(/^[ \t]*\(pad "([^"]+)" (thru_hole|smd)\b/gm)]
         .map(match => [block.slice(match.index, formEnd(block, match.index)), match[1], match[2]]);
@@ -161,13 +162,16 @@ function nativeOptions(block, part, ref) {
         if (Math.abs(dot) > 0.0001) throw Error(`Expected perpendicular capacitor lands at ${ref}`);
     }
     const chipNames = { '0603': '0603_1608Metric', '0805': '0805_2012Metric', '1206': '1206_3216Metric' };
+    const diodeModels = {
+        'SOD-123': 'D_SOD-123', SMF: 'Nexperia_CFP3_SOD-123W', FDLL3595_MiniMELF: 'D_MiniMELF',
+    };
     const through = family === 'R' ? packages['R_Axial_P7.62mm_or_1206'].through
         : part.startsWith('C_Radial_') ? 'C_Disc_D5.0mm_W2.5mm_P2.50mm'
             : part.startsWith('CP_Radial_') ? 'CP_Radial_D5.0mm_P2.00mm' : part.split('_or_')[0];
     const attr = block.match(/\(attr ([^)]*)\)/)?.[1] ?? '';
     return {
         kind: family, through,
-        chip: alternate === 'AlCanD5' ? 'CP_Elec_5x5.8' : `${family}_${chipNames[alternate]}`,
+        chip: diodeModels[alternate] ?? (alternate === 'AlCanD5' ? 'CP_Elec_5x5.8' : `${family}_${chipNames[alternate]}`),
         center: a.map((value, index) => (value + b[index]) / 2),
         rotation: angle, existing: true, dnp: attr.split(' ').includes('dnp'),
     };
@@ -359,7 +363,7 @@ function assembly(variant) {
         const smt = variant === 'smt';
         if (nativeReview && options.dnp) return hideModels(block);
         if (nativeReview && !smt && hideModels(block) !== block) return block;
-        const family = options.kind === 'R' ? 'Resistor' : 'Capacitor';
+        const family = { R: 'Resistor', C: 'Capacitor', D: 'Diode' }[options.kind];
         const filename = smt ? options.chip : options.through ?? part;
         const path = resolve(modelDirectory, `${family}_${smt ? 'SMD' : 'THT'}.3dshapes`, `${filename}.step`);
         const [x, y] = smt ? options.center : [0, 0];
@@ -370,11 +374,12 @@ function assembly(variant) {
 }
 
 const populated = nativeReview ? sites.filter(site => !site.dnp).length : sites.length;
+const diodes = sites.filter(site => site.kind === 'D').length;
 const fittedDips = [...dipSites.values()].filter(site => site.installedIc).length;
 const modes = [
     ['bare', 'Bare board', 'All alternate lands exposed'],
-    ['through-hole', 'Through-hole assembly', `Leaded models at ${populated} populated passive sites`],
-    ['smt', nativeReview ? 'SMT-passive assembly' : 'SMT assembly', `SMT models at ${populated} populated passive sites`],
+    ['through-hole', 'Through-hole assembly', `Leaded models at ${populated} populated dual-land sites`],
+    ['smt', nativeReview ? 'SMT alternate assembly' : 'SMT assembly', `SMT models at ${populated} populated dual-land sites`],
 ];
 const render = !process.argv.includes('--boards-only');
 for (const [variant] of modes) {
@@ -389,7 +394,7 @@ for (const [variant] of modes) {
 }
 if (!seedFound) throw Error('Seed3 trial socket not found in the overlay.');
 writeFileSync(join(output, 'dev-v1-dual-land-sites.json'), JSON.stringify(sites, null, 2) + '\n');
-console.log(`Represented ${sites.length} passive sites; added ${ties.length} tentative same-pad copper links.`);
+console.log(`Represented ${sites.length} dual-land sites; added ${ties.length} tentative same-pad copper links.`);
 if (nativeReview) {
     const dipReport = [...dipSites.values()].map(({socket, ic, ...site}) => ({
         ...site, socket: socket.split('/').at(-1), ic: ic.split('/').at(-1),
@@ -419,13 +424,13 @@ if (render) {
     });
     const title = nativeReview ? 'Dev v1 board assembly' : 'Dev v1 full-CV dual-land placement trial';
     const footer = nativeReview
-        ? `Both assemblies show Seed3 and ${dipSites.size} DIP sockets, with ${fittedDips} ICs installed. DNP passives stay empty.`
+        ? `Both assemblies show Seed3 and ${dipSites.size} DIP sockets, with ${fittedDips} ICs installed. DNP dual-land sites stay empty.`
         : 'Both assemblies include Seed3, panel controls and test hardware. Trial placements include optional and unnetted CV parts.';
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="2580" height="770" viewBox="0 0 2580 770">
 <rect width="2580" height="770" fill="#edf2f2"/>
 <g fill="#1e2d34" font-family="Arial, sans-serif">
 <text x="30" y="48" font-size="39">${title}</text>
-<text x="2545" y="48" text-anchor="end" font-size="25" fill="#49606a">${resistors} resistors · ${sites.length - resistors} capacitors · ${boardSize}</text>
+<text x="2545" y="48" text-anchor="end" font-size="25" fill="#49606a">${resistors} resistors · ${sites.length - resistors - diodes} capacitors${diodes ? ` · ${diodes} axial diodes` : ''} · ${boardSize}</text>
 <path d="M 858,83 V 714 M 1713,83 V 714" fill="none" stroke="#c4d0d3"/>
 ${panels.join('\n')}
 <text x="30" y="744" font-size="22" fill="#49606a">${footer}</text>
