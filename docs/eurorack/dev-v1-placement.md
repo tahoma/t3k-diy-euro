@@ -323,6 +323,17 @@ B.Cu stretches use the farther In1.Cu reference across openings in the In2.Cu fi
 The SEL.CV jack sleeve has a B.Cu ground connection and an AGND pour path
 around the display's DGND area. Removing the old crossing recovered 29.1 mm²
 of DGND copper in that area with no open connections.
+
+The Seed-side audit removed three redundant AGND crossings and recovered another
+17.2 mm² of DGND copper. R313 retains its In2.Cu ground connection and front
+alternate-land tie. Seed3's analog ground and NT1 retain their existing paths
+through the other layers. The D201 ground pad retains its local via and AGND
+reference. Removing the AGND diagonal near D201 also allowed removal of its
+unused branch on F.Cu and its unused via. All four codec return-path projections
+match the preceding layout. Keep the DGND crossings that connect R1120, the
+U1221 I²C translator, and the D8 bypass clamp. Isolated KiCad refill trials
+reported one open for each of those three branches when removed.
+
 The guarded SEL.CV summing-node copper remains on F.Cu. The last 35.64 mm of the
 preset ADC route stays on the outer layers across the display fanout. Include
 ADC settling and both codec noise measurements with the display and USB active
