@@ -3,8 +3,10 @@
 Use the [one-board purchasing CSV](dev-v1-purchasing-bom.csv) for [#108](https://github.com/tahoma/t3k-diy-euro/issues/108).
 It reconciles all 535 component references against the standalone Dev v1
 [KiCad snapshot from PR #153](https://github.com/tahoma/t3k-diy-euro/tree/0ad2ba878231940a409ad811280f4771a860f3e7/hardware/eurorack/dev-v1).
-The worksheet uses the exact circuit inventory dated 2026-12-02. Recheck references,
-values, DNP and package land choices against the final schematic and PCB before release.
+The [routed PR #157 snapshot](https://github.com/tahoma/t3k-diy-euro/tree/d09496c278e715ac31ae7f2cca037ae8d6241ea7/hardware/eurorack/dev-v1)
+has the same schematic inventory, footprints, alternate lands and placements. The
+worksheet uses that verified inventory dated 2026-12-02. Recheck later changes
+to references, values, DNP and package choices before release.
 
 ## First power and stock left audio
 
@@ -64,8 +66,9 @@ checked, and an alternate part code at each of the 196 dual-land sites. A
 **Verify exact listing** entry calls for confirmation of the exact suffix, package,
 stock and minimum at order. Family codes for commodity passives and SMT alternatives
 are starting points. Stock and price can change. **Hold selection** calls for review
-before ordering that item. **Check fit and rating at review** identifies a sourced
-candidate whose body or behavior needs checking on the actual placement.
+before ordering that item. **Vendor inquiry only** identifies a part that still
+needs a written confirmation and sample order. **CAD clearance passed** identifies a candidate with verified layout clearance and
+outstanding checks on the assembled hardware.
 
 - R1107 and R1108 need 2.20 MΩ and 1.10 MΩ respectively at ±0.1% in leaded footprints.
   The ordinary 1% parts exceed the specified tolerance. The checked 2.20 MΩ axial
@@ -74,14 +77,21 @@ candidate whose body or behavior needs checking on the actual placement.
   or a reviewed tolerance and footprint change is available. These sites affect later
   SEL.CV tests. [Vishay 2.20 MΩ listing](https://www.mouser.com/ProductDetail/Vishay-Dale/CMF552M2000BHEB) ·
   [Vishay 1.10 MΩ listing](https://www.digikey.com/en/products/detail/vishay-dale/RNC55J1104BSRE8/10620608)
-- DS1230 needs the red common-anode 2521 order code, the exact nine-lead pin map
-  and a small-lot source. The manufacturer's family page combines anode and cathode
-  variants. Confirm before buying this part or selecting a replacement footprint.
-  [Houkem 2521 family](https://www.dghongke.com/product/red-green-yellow-white-025-inch-mini-7-segment-led-display-2-digits)
-- The 2.2 µF TDK leaded candidate for C2601, C2900 and C2901 uses a 4.5 × 3.0 mm body
-  compared with the modeled 2.5 mm thickness. Verify final fit, dielectric, and
-  effective capacitance under the actual bias. C2601 has a 1206 alternate. The two
-  rail supervisor capacitors have leaded-only footprints. [TDK FG14 listing](https://www.digikey.com/en/products/detail/tdk/FG14X7R1H225KRT00/7326532)
+- For DS1230, ask Houkem to quote HOUKEM-2521-BSR. That suffix is inferred from
+  the manufacturer's 3021 red common-anode version. The 2521 family page offers
+  samples and combines both polarities. Get written confirmation of the exact
+  red common-anode suffix, PCB pin map for the nine leads, and small-quantity
+  sample terms before placing an order.
+  [Houkem 2521 family](https://www.dghongke.com/product/red-green-yellow-white-025-inch-mini-7-segment-led-display-2-digits) ·
+  [Houkem 3021 suffix reference](https://www.houkem.com.cn/electronic-led-digital-display-0-3-inch-two-digit-7-segment-led-display-red-common-anode-15-5-15mm-s)
+- The 2.2 µF leaded TDK FG14X7R1H225KRT00 cleared the CAD screen at C2601,
+  C2900 and C2901. The test enlarged the front courtyards in a temporary KiCad
+  copy to cover the 4.5 × 3.0 mm maximum board-plane body plus 0.25 mm per
+  side. KiCad 10.0.8 found no courtyard, board-edge or connectivity issues.
+  It reported three library-mismatch findings from the temporary outlines.
+  Check actual seating and effective capacitance under bias on the bench.
+  C2601 also offers a 1206 land. C2900 and C2901 use leaded footprints.
+  [TDK specifications](https://product.tdk.com/en/search/capacitor/ceramic/lead-mlcc/info?part_no=FG14X7R1H225KRT00) · [Quantity-one listing](https://www.digikey.com/en/products/detail/tdk/FG14X7R1H225KRT00/7326532)
 - Use the exact TO-92 supervisors and inspect the package drawing before orienting
   them. Order the open-drain MCP120-460DI/TO directly from Microchip if a distributor
   requires a full factory pack. The two voltage thresholds serve different rails.
