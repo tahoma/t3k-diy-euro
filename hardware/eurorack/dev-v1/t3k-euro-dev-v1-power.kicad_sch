@@ -1899,7 +1899,7 @@
 		(in_bom yes) (on_board yes) (dnp no) (uuid "38b91799-2f1f-5e3d-bdc8-9c1332537e56")
 		(property "Reference" "C83" (at 142.24 144.78 0) (effects (font (size 1.27 1.27))))
 		(property "Value" "100 nF" (at 142.24 149.86 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Capacitor_THT:C_Rect_L4.0mm_W2.5mm_P2.50mm" (at 132.08 147.32 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "T3K_Dev_Tuning:C_Rect_L4.0mm_W2.5mm_P2.50mm_or_0603_RightAngle" (at 132.08 147.32 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "https://www.vishay.com/docs/45171/kseries.pdf" (at 132.08 147.32 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Description" "" (at 132.08 147.32 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "35b0f1eb-ffd5-5668-a577-8b90d2a5d182"))

@@ -83,24 +83,20 @@ Test hand assembly and individual IC rework on the Dev v2/Processor pair
 before release. Power modules, fitted connectors and panel hardware retain
 their through-hole cost basis.
 
-### Standalone Dev v1 PCB allowance
+### Standalone Dev v1 bare PCB
 
-The current placement trial is 220 × 155 mm. Until the stack and manufacturing
-files settle, model the bare-board lot by scaling the earlier two-layer
-100 × 130 mm mated Dev allowance by area. This isolates the cost of the
-outline decision. Use an actual fabricator quote once layer count, drill
-slots and tolerances are fixed.
+The [current KiCad layout](dev-v1-placement.md#native-protected-cv-integration)
+uses a provisional 250 × 190 mm outline, four copper layers and 1.6 mm
+nominal thickness. The previous estimates used a two-layer reference
+board and smaller outlines. Use a fabricator quote for the actual four-layer
+board, including the minimum lot, shipping and any drill or finish premiums.
+Confirm the layer order and available standard stack before exporting the
+release package.
 
-| Trial outline | Amount basis |      1 |      5 |      25 |     100 |     300 |       500 |     1,000 |
-| ------------- | ------------ | -----: | -----: | ------: | ------: | ------: | --------: | --------: |
-| 200 × 140 mm  | Bare PCB lot | $43.08 | $43.08 |  $96.92 | $236.92 | $570.77 |   $904.62 | $1,739.23 |
-| 210 × 150 mm  | Bare PCB lot | $48.46 | $48.46 | $109.04 | $266.54 | $642.12 | $1,017.69 | $1,956.63 |
-| 220 × 155 mm  | Bare PCB lot | $52.46 | $52.46 | $118.04 | $288.54 | $695.12 | $1,101.69 | $2,118.13 |
-
-Keep the whole minimum PCB lot in the one-build cash estimate. Populate
-power, left audio and the stock bench controls first. Price optional
-experiments from their recorded fitting plan, including any remaining
-precision parts and connector choices.
+Populate power, left audio and the stock bench controls first. Include
+the full minimum bare-board lot in the one-build cash estimate. Keep the
+optional circuits and alternate passive packages identifiable in the final
+BOM. [First-power sequence](dev-v1-bringup.md)
 
 ### Historical ordinary CV fault-switch cost
 
@@ -118,15 +114,22 @@ These counts come from the current standalone KiCad PCB. They cover the
 through-hole devices affected by the package, display and control changes.
 The mated fixture totals below use a separate design.
 
-| Device                        | Package    | Qty | PCB references                    | Purpose                                                      |
-| ----------------------------- | ---------- | --: | --------------------------------- | ------------------------------------------------------------ |
-| AD823ANZ                      | DIP-8      |   6 | U20, U21, U2601, U900, U930, U960 | Audio, shared pot references and six pot-wiper buffers.      |
-| LM2903P                       | DIP-8      |   2 | U3, U5                            | Left and right bypass gate and toggle processing.            |
-| LM4040BIZ-5.0/NOPB            | TO-92      |   1 | U2600                             | Shared nominal 5 V shunt reference for the pot supply.       |
-| P82B96P                       | DIP-8      |   1 | U1221                             | Display I²C buffer.                                          |
-| MCP23017-E/SP                 | SPDIP-28   |   1 | U1230                             | Onboard display I²C expander.                                |
-| Houkem 2521, red common anode | 9-lead THT |   1 | DS1230                            | Two-digit display. Confirm exact order suffix and lead fit.  |
-| 2N3906BU                      | TO-92      |   2 | Q1230, Q1231                      | Multiplexed display digit switches.                          |
+| Device                        | Package       | Qty | PCB references                                      | Purpose                                                                 |
+| ----------------------------- | ------------- | --: | --------------------------------------------------- | ----------------------------------------------------------------------- |
+| AD823ANZ                      | DIP-8         |   6 | U20, U21, U2601, U900, U930, U960                   | Audio, shared pot references and six pot-wiper buffers.                 |
+| LM2903P                       | DIP-8         |   2 | U3, U5                                              | Left and right bypass gate and toggle processing.                       |
+| LM4040BIZ-5.0/NOPB            | TO-92         |   1 | U2600                                               | Shared nominal 5 V shunt reference for the pot supply.                  |
+| P82B96P                       | DIP-8         |   1 | U1221                                               | Display I²C buffer.                                                     |
+| MCP23017-E/SP                 | SPDIP-28      |   1 | U1230                                               | Onboard display I²C expander.                                           |
+| Houkem 2521, red common anode | 9-lead THT    |   1 | DS1230                                              | Two-digit display. Confirm exact order suffix and lead fit.             |
+| 2N3906BU                      | TO-92         |   2 | Q1230, Q1231                                        | Multiplexed display digit switches.                                     |
+| 2.54 mm male 1×2 header       | THT           |   7 | JP2701–JP2707                                       | Control split headers. Leave the removable shunts open for first power. |
+| 2.54 mm male 1×1 header       | THT           |  17 | TP2700, TP2708–TP2709, TP2711–TP2717, TP2721–TP2727 | Fourteen split signal posts and three analog return posts.              |
+| 86.6 kΩ resistor              | Axial or 1206 |   6 | R2731–R2736                                         | Series leg of the parameter split attenuator.                           |
+| 20.0 kΩ resistor              | Axial or 1206 |   6 | R2741–R2746                                         | Analog return leg of the parameter split attenuator.                    |
+
+Fit one package per resistor and supply seven removable shunts for the
+[CV split headers](dev-v1-control-sections.md#io-and-processing-split-jumpers).
 
 The left analog bypass switch (U610, DG419LDJ+), TRS MIDI optocoupler
 (U1701, H11L1M) and I²C accessory header (J1220, B4B-PH-K-S) are DNP in

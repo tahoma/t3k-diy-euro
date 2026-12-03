@@ -6,6 +6,172 @@
 	(paper "USLetter")
 	(title_block (title "Dev v1 — SEL.CV probe injection and Seed isolation") (rev "Draft") (comment 1 "#108 hand-solderable standalone fixture. #109 qualifies the return before connection."))
 	(lib_symbols
+		(symbol "Jumper:Jumper_2_Open"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "JP"
+				(at 0 2.794 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Jumper_2_Open"
+				(at 0 -2.286 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Jumper, 2-pole, open"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "Jumper SPST"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Jumper* TestPoint*2Pads* TestPoint*Bridge*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Jumper_2_Open_0_0"
+				(circle
+					(center -2.032 0)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.032 0)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Jumper_2_Open_0_1"
+				(arc
+					(start -1.524 1.27)
+					(mid 0 1.778)
+					(end 1.524 1.27)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Jumper_2_Open_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Connector_Generic:Conn_01x02"
 			(pin_names
 				(offset 1.016)
@@ -584,7 +750,7 @@
 		)
 	)
 	(text "SEL.CV / conditioned stimulus and Seed isolation links" (at 19.05 16.51 0) (effects (font (size 1.2 1.2)) (justify left top)) (uuid "ea854358-da23-5cf3-898a-0261f4604730"))
-	(text "Leave both shunts open at first power. Apply isolated, calibrated stimulus at TP1102 or TP1104 only." (at 19.05 23.81 0) (effects (font (size 1.2 1.2)) (justify left top)) (uuid "95fa3a8d-5772-5ebe-a375-66063f3778e2"))
+	(text "Leave JP1101 and JP1102 open at first power. Apply isolated, calibrated stimulus at TP1102 or TP1104 only." (at 19.05 23.81 0) (effects (font (size 1.2 1.2)) (justify left top)) (uuid "95fa3a8d-5772-5ebe-a375-66063f3778e2"))
 	(text "Probe Seed H21 for A6 rail limits and H38 for D26. Use the corresponding TP1107 or TP1108 return." (at 19.05 28.89 0) (effects (font (size 1.2 1.2)) (justify left top)) (uuid "b6b54a17-2474-59b8-a9c0-3234ec16de98"))
 	(text "Use a low-impedance 0–3.3 V source bounded by the destination rail. Verify no off-state backfeed." (at 19.05 33.97 0) (effects (font (size 1.2 1.2)) (justify left top)) (uuid "4b76deb2-0cab-5abd-ad80-03311d49015e"))
 	(text "Keep JP1102 open with stock pedal firmware. It drives D26 as an LED output." (at 19.05 39.05 0) (effects (font (size 1.2 1.2)) (justify left top)) (uuid "cf7c5842-c83b-557e-b338-16873c4a8a67"))
@@ -685,7 +851,7 @@
 		(in_bom yes) (on_board yes) (dnp no) (uuid "e7657587-0e18-5b24-b34c-ac516c67bc3e")
 		(property "Reference" "R1120" (at 187.88 117.92 0) (effects (font (size 1.1 1.1))))
 		(property "Value" "10k" (at 187.88 120.17 0) (effects (font (size 1.1 1.1))))
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal" (at 187.88 121.92 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(property "Footprint" "T3K_Dev_Tuning:R_Axial_P7.62mm_or_1206" (at 187.88 121.92 0) (effects (font (size 1.1 1.1)) (hide yes)))
 		(property "Datasheet" "" (at 187.88 121.92 0) (effects (font (size 1.1 1.1)) (hide yes)))
 		(property "Description" "" (at 187.88 121.92 0) (effects (font (size 1.1 1.1)) (hide yes)))
 		(pin "1" (uuid "3b1634d9-8496-5594-8770-e5508447861d"))
@@ -704,7 +870,7 @@
 		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/c5f4f5fa-4f3d-50a7-87fc-80dacfc9edd7" (reference "C1109") (unit 1))))
 	)
 	(wire (pts (xy 106.68 55.88) (xy 119.38 55.88)) (stroke (width 0) (type default)) (uuid "f7046061-4199-5625-9111-ba02d3549873"))
-	(label "SEL_A6_STIM" (at 106.68 55.88 0) (effects (font (size 1.05 1.05)) (justify left bottom)) (uuid "306509ba-af89-54a8-9436-c38eb4633361"))
+	(hierarchical_label "SEL_A6_STIM" (shape input) (at 106.68 55.88 180) (effects (font (size 1 1)) (justify right)) (uuid "2ab35011-d43d-5c4d-804e-4f52773be41c"))
 	(wire (pts (xy 119.38 55.88) (xy 139.7 55.88)) (stroke (width 0) (type default)) (uuid "72497294-e9a5-5b4a-b28d-ba79eeffd72b"))
 	(junction (at 119.38 55.88) (diameter 0) (color 0 0 0 0) (uuid "3e663216-258a-57b8-945e-b30c459e1017"))
 	(wire (pts (xy 139.7 58.42) (xy 132.08 58.42)) (stroke (width 0) (type default)) (uuid "06f81ef1-93ce-567d-9485-1da77de09496"))
@@ -728,7 +894,7 @@
 	(wire (pts (xy 203.2 58.42) (xy 251.46 58.42)) (stroke (width 0) (type default)) (uuid "27e791d9-7ddf-5656-956f-a5419e146f88"))
 	(hierarchical_label "CONTROL_PRESET_ADC" (shape output) (at 251.46 58.42 0) (effects (font (size 1.05 1.05)) (justify left)) (uuid "9857c6c1-c8f9-5e55-9bfd-544fdf21f3d8"))
 	(wire (pts (xy 106.68 106.68) (xy 119.38 106.68)) (stroke (width 0) (type default)) (uuid "35ce30d6-cb2f-559c-9b70-b2c978b7fcd7"))
-	(label "SEL_D26_STIM" (at 106.68 106.68 0) (effects (font (size 1.05 1.05)) (justify left bottom)) (uuid "6ceba837-6a5a-5a3a-bfc5-a609d1a458e6"))
+	(hierarchical_label "SEL_D26_STIM" (shape input) (at 106.68 106.68 180) (effects (font (size 1 1)) (justify right)) (uuid "da4d151c-9952-5402-b39a-2a2c0d4fd6de"))
 	(wire (pts (xy 119.38 106.68) (xy 139.7 106.68)) (stroke (width 0) (type default)) (uuid "05c89122-bcbd-57bf-a9ef-3f4f90db42f6"))
 	(junction (at 119.38 106.68) (diameter 0) (color 0 0 0 0) (uuid "49f6bd89-4a19-5d98-b774-5c8e5f3839e4"))
 	(wire (pts (xy 139.7 109.22) (xy 132.08 109.22)) (stroke (width 0) (type default)) (uuid "e15127a8-a6e9-5108-9daa-3947d5178f65"))
@@ -746,5 +912,50 @@
 	(wire (pts (xy 233.68 132.08) (xy 233.68 121.92)) (stroke (width 0) (type default)) (uuid "932ddc4d-4603-541d-90a5-15a8f18eb4b6"))
 	(wire (pts (xy 182.88 109.22) (xy 251.46 109.22)) (stroke (width 0) (type default)) (uuid "a7e3b977-1a69-5df8-b3ae-62a9995d0dab"))
 	(hierarchical_label "CV_PRESET_PRESENT" (shape output) (at 251.46 109.22 0) (effects (font (size 1.05 1.05)) (justify left)) (uuid "b584e7db-6a95-5668-aa64-6623344c457d"))
+	(text "SEL.CV / standalone equivalent of product J2.17" (at 19.05 143.51 0) (effects (font (size 1.2 1.2)) (justify left top)) (uuid "25059a8e-bcec-5340-90a1-b0d6c7c3b4d3"))
+	(symbol (lib_id "Jumper:Jumper_2_Open") (at 114.3 163.83 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "a17acb01-dec8-534d-93fb-7fea9ba53e4f")
+		(property "Reference" "JP2707" (at 114.3 171.45 0) (effects (font (size 1.1 1.1))))
+		(property "Value" "SPLIT / OPEN" (at 114.3 173.99 0) (effects (font (size 1.1 1.1))))
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical" (at 114.3 163.83 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(property "Datasheet" "" (at 114.3 163.83 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(property "Description" "Fit the two-pin header and leave the removable shunt off at first power." (at 114.3 163.83 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(pin "1" (uuid "08a07fcb-8868-532d-b5ea-0351045e104c"))
+		(pin "2" (uuid "abb3ea1f-1fbe-53fe-a06a-8c1436ed8872"))
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/c5f4f5fa-4f3d-50a7-87fc-80dacfc9edd7" (reference "JP2707") (unit 1))))
+	)
+	(symbol (lib_id "Connector:TestPoint") (at 68.58 157.48 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "e882d411-f5b7-56b6-a7bb-64e7b722c622")
+		(property "Reference" "TP2717" (at 68.58 147.32 0) (effects (font (size 1.1 1.1))))
+		(property "Value" "I/O OUTPUT" (at 68.58 149.86 0) (effects (font (size 1.1 1.1))))
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical" (at 68.58 157.48 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(property "Datasheet" "" (at 68.58 157.48 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(property "Description" "Probe at the low-impedance output of the I/O buffer." (at 68.58 157.48 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(pin "1" (uuid "c5e3bf9a-63ef-524e-bfa9-a644e5a9f7d2"))
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/c5f4f5fa-4f3d-50a7-87fc-80dacfc9edd7" (reference "TP2717") (unit 1))))
+	)
+	(symbol (lib_id "Connector:TestPoint") (at 154.94 157.48 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "a64f3a13-c15a-542b-a951-ed3d6911e5b4")
+		(property "Reference" "TP2727" (at 154.94 147.32 0) (effects (font (size 1.1 1.1))))
+		(property "Value" "PROCESSING INPUT" (at 154.94 149.86 0) (effects (font (size 1.1 1.1))))
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical" (at 154.94 157.48 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(property "Datasheet" "" (at 154.94 157.48 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(property "Description" "Probe or drive the Processing guard input. This is upstream of the Seed-side shunt." (at 154.94 157.48 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(pin "1" (uuid "49cb9e00-23d2-5a7d-b047-1f39a9bedf30"))
+		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/c5f4f5fa-4f3d-50a7-87fc-80dacfc9edd7" (reference "TP2727") (unit 1))))
+	)
+	(wire (pts (xy 26.67 163.83) (xy 68.58 163.83)) (stroke (width 0) (type default)) (uuid "061e6106-f7b2-5848-bd39-19edb2c9b73a"))
+	(wire (pts (xy 68.58 163.83) (xy 109.22 163.83)) (stroke (width 0) (type default)) (uuid "58746109-f609-56d8-8cbd-79e09a9ee4f9"))
+	(wire (pts (xy 68.58 157.48) (xy 68.58 163.83)) (stroke (width 0) (type default)) (uuid "c9fdad07-4fc4-5764-b267-ba706d1c11c6"))
+	(junction (at 68.58 163.83) (diameter 0) (color 0 0 0 0) (uuid "438c2458-0f5c-5c6c-8af3-de6ac9b8ced5"))
+	(wire (pts (xy 119.38 163.83) (xy 154.94 163.83)) (stroke (width 0) (type default)) (uuid "ff668b34-29e7-51ea-9a34-ae56cacf0712"))
+	(wire (pts (xy 154.94 163.83) (xy 204.47 163.83)) (stroke (width 0) (type default)) (uuid "9c439bfa-2099-5d69-9c8c-836ae59c6cdf"))
+	(wire (pts (xy 154.94 157.48) (xy 154.94 163.83)) (stroke (width 0) (type default)) (uuid "c0feb2ae-9884-55a9-be15-5282f9a6b338"))
+	(junction (at 154.94 163.83) (diameter 0) (color 0 0 0 0) (uuid "01b7b76e-4543-5ed1-8552-887620220ff2"))
+	(hierarchical_label "SEL_CV_BUFFERED_IO" (shape input) (at 26.67 163.83 180) (effects (font (size 1 1)) (justify right)) (uuid "a3287ea5-41ce-54c8-be5f-7f2b7b142802"))
+	(hierarchical_label "SEL_CV_BUFFERED_PROC" (shape output) (at 204.47 163.83 0) (effects (font (size 1 1)) (justify left)) (uuid "90b94277-b4e1-5eaf-968a-8deb2389b950"))
+	(text "From low-impedance buffer output" (at 26.67 166.37 0) (effects (font (size 1.2 1.2)) (justify left top)) (uuid "6f30d709-f3e0-5ff2-9c49-25289b89538b"))
+	(text "To Processing ADC guard input" (at 160.02 166.37 0) (effects (font (size 1.2 1.2)) (justify left top)) (uuid "3bf49944-f0df-575a-b772-635eddd3d550"))
+	(text "Leave JP2707 open to exercise the onboard buffer and ADC guard independently." (at 19.05 182.88 0) (effects (font (size 1.2 1.2)) (justify left top)) (uuid "c38ad914-af4c-5f0f-ad5d-1327ee0e7924"))
 	(embedded_fonts no)
 )

@@ -87,6 +87,16 @@ Preserve through-hole connectors, pots, encoder, switches and jacks.
 | onsemi `1N3595`                                      | [1N3595 datasheet](https://www.onsemi.com/pdf/datasheet/1n3595-d.pdf)                                                                                                   | Axial guard clamps for SEL.CV. Measure hot leakage.                                                                        |
 | Microchip `MCP6542-I/P`                              | [MCP6542 datasheet](https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/DataSheets/MCP6541-Output-Sub-Microamp-Comparators-DS20001696.pdf) | DIP comparator for normal-contact sensing on SEL.CV.                                                                       |
 
+### Dev v1 CV rail supervision
+
+| Part                        | Primary document                                                                                                                       | Candidate use                                       |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| TI `LM339N`                 | [LM339](https://www.ti.com/lit/ds/symlink/lm339.pdf)                                                                                   | Through-hole quad rail monitor.                     |
+| TI `LM4040BIZ-2.5/NOPB`     | [LM4040-N](https://www.ti.com/lit/ds/symlink/lm4040-n.pdf)                                                                             | Reference for ordinary CV bias and rail thresholds. |
+| Microchip `MCP120-460DI/TO` | [MCP120](https://www.microchip.com/en-us/product/MCP120)                                                                               | Open-drain 5 V startup and brownout interlock.      |
+| Microchip `MCP102-270E/TO`  | [MCP102](https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MCP102-Data-Sheet-DS20001906.pdf) | Local 3.0 V SEL.CV supply monitor.                  |
+| Vishay `BAT85`              | [BAT85](https://www.vishay.com/docs/85615/bat85.pdf)                                                                                   | Negative sense and driver anti-saturation clamps.   |
+
 ### Dev v1 bypass controls
 
 | Part              | Datasheet                                                                           | Candidate use                                                                           |

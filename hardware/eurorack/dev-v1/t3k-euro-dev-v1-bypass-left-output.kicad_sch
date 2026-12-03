@@ -481,7 +481,7 @@
 		(in_bom yes) (on_board yes) (dnp no) (uuid "6d1cd0ed-e582-52bd-b4e9-0b2c6a99af38")
 		(property "Reference" "R701" (at 62.23 91.44 0) (effects (font (size 1.27 1.27))))
 		(property "Value" "100 kΩ" (at 62.23 93.98 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal" (at 55.88 92.71 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "T3K_Dev_Tuning:R_Axial_P7.62mm_or_1206" (at 55.88 92.71 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 55.88 92.71 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Description" "1%" (at 55.88 92.71 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "e3fdfefb-d70d-5157-b86c-f7d4b9eed2fe"))

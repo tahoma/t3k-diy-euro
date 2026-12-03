@@ -2,9 +2,9 @@
 
 [#15](https://github.com/tahoma/t3k-diy-euro/issues/15) is evaluating
 leaded replacements for the earlier protection and SEL.CV coupons.
-This study preserves the Dev v1 shunts and probe boundaries. The
-candidates require supply-transition design and bench testing before
-connecting them to Seed3 or copying them to the product under #16.
+This study preserves the Dev v1 shunts and probe boundaries. The [active standalone schematic](dev-v1-control-sections.md#protected-conditioning-at-the-bench)
+captures the candidate rails, interlock and leaded channels. Controlled supply
+transition tests remain before fitting the Seed links or replicating the circuits.
 [Existing prototype circuits and qualification limits](protected-cv-prototypes.md)
 
 ## Six normalled parameter inputs
@@ -41,8 +41,9 @@ A nominal 30 Ω shunt limits the ADC node to about 57 mV in a static
 2.884 V worst-rail case with the relay still closed. The shunt resistance
 and turn-on under a fault need measurement. The shunt gate must return
 to ground promptly if the negative rail, local regulation or Seed rail
-fails. An unpowered control must not hold the shunt off. A shared
-qualifier, hysteresis and power-up holdoff still need capture and review.
+fails. An unpowered control must not hold the shunt off. The captured prototype uses a shared comparator, independent startup
+supervisor and a default-open JP2900. Check trip tolerances, hysteresis needs
+and assert and release timing on an isolated ADC surrogate.
 Keep the two relay LEDs in series from the protected 5 V supply if their
 enable conditions match. A 300 Ω trial resistor reaches 5 mA at 4.75 V
 with 1.5 V across each LED and 0.2 V at the driver. Check the full

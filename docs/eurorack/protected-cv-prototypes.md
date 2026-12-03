@@ -29,8 +29,8 @@ isolation and low-leakage signal conditioning. The standalone Dev v1
 PCB retains through-hole component options, with accessible 1206
 alternates for ordinary passives. In the guarded SEL.CV network, use a
 single footprint unless the dual lands also meet the leakage allocation.
-Qualify matching leaded designs against the same fault, leakage and
-settling tests before reintegrating the conditioners under #15/#16.
+Dev v1 now has leaded receivers and SEL.CV stages. Qualify those circuits
+against the same fault, leakage and settling tests.
 
 The [parameter fixture](../../hardware/eurorack/dev-v1-io/cv-input-prototype/parameter/README.md)
 uses a switched TS jack with a buffered 10 kΩ pot on
@@ -43,9 +43,9 @@ and Seed supply states.
 The [standalone Dev v1 board](dev-v1-control-sections.md#protected-conditioning-at-the-bench)
 retains raw and return probe posts with one default-open Seed ADC shunt
 per channel. The earlier onboard trial evaluated MCP6022-I/P output stages
-and the original fine-pitch protection parts. Preserve its electrical evidence
-while developing a through-hole protection implementation in #15/#16.
-The standalone board retains the through-hole pot references and wiper buffers.
+and the original fine-pitch protection parts. The [active standalone schematic](dev-v1-control-sections.md#protected-conditioning-at-the-bench)
+uses leaded PhotoMOS, shared rail supervision, and the earlier pot references
+and wiper buffers.
 
 The [SEL.CV fixture](../../hardware/eurorack/dev-v1-io/cv-input-prototype/selector/README.md)
 uses a 2.2 MΩ resistor into the summing node of a low-input-bias dual
@@ -58,8 +58,8 @@ digital links provide independent power-off protection candidates.
 
 ## Bench verification
 
-Standalone Dev v1 separates the raw SEL.CV jack from the conditioned Seed
-test nodes. JP1101 isolates A6/H28 and JP1102 isolates D26/H33. Both start open.
+Standalone Dev v1 buffers the SEL.CV tip and senses the jack normal on
+separate paths. The test nodes expose raw and isolated signals. JP1101 isolates A6/H28 and JP1102 isolates D26/H33. Both start open.
 Keep JP1102 open with stock pedal firmware, which drives D26. The retained
 probe posts expose the tip, jack normal, and each side of the isolation shunts.
 Power-state references are at TP4 (H21), H38 and TP80.

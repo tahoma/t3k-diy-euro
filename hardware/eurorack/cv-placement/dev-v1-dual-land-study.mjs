@@ -1,4 +1,4 @@
-// Usage: node dev-v1-dual-land-study.mjs FULL_CV_BOARD KICAD_MODELS OUTPUT_DIRECTORY
+// Usage: node dev-v1-dual-land-study.mjs INPUT_BOARD KICAD_MODELS OUTPUT_DIRECTORY [--native]
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -6,18 +6,19 @@ import { fileURLToPath } from 'node:url';
 
 const [source, modelDirectory, output] = process.argv.slice(2);
 if (!source || !modelDirectory || !output) {
-    throw new Error('Supply the Dev v1 full-CV overlay, KiCad models, and output directory.');
+    throw new Error('Supply the Dev v1 board, KiCad models, and output directory.');
 }
 mkdirSync(output, { recursive: true });
 const root = fileURLToPath(new URL('../../../', import.meta.url));
 const activeBoard = join(root, 'hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_pcb');
 const seed = join(root, 'hardware/pcb/3d-models/ES_Daisy_Seed3_Rev5.step');
 const sourceBoard = readFileSync(source, 'utf8');
+const nativeReview = process.argv.includes('--native');
 const native = sourceBoard.includes('"In1.Cu"') ? sourceBoard
     : sourceBoard.replace('\t\t(2 "B.Cu" signal)', '\t\t(4 "In1.Cu" signal)\n\t\t(6 "In2.Cu" signal)\n\t\t(2 "B.Cu" signal)');
 const footprintPattern = /^\t\(footprint "([^"]+)"[\s\S]*?^\t\)/gm;
-const padPattern = /^\t\t\(pad "([^"]+)" (thru_hole|smd)[\s\S]*?^\t\t\)/gm;
-const modelPattern = /^\t\t\(model [\s\S]*?^\t\t\)\n?/gm;
+const padPattern = /^\t\t\(pad "([^"]+)" (thru_hole|smd)(?:[^\n]*\)\)$|[\s\S]*?^\t\t\))/gm;
+const modelPattern = /^\t\t\(model (?:[^\n]*\)\)$|[\s\S]*?^\t\t\))\n?/gm;
 const graphicPattern = /^\t\t\(fp_(?:rect|line|circle|arc|poly)[\s\S]*?^\t\t\)\n?/gm;
 const powerCapacitorCenters = { C80: [1.4, -2], C81: [2.2, 2] };
 const movedTrialSites = {
@@ -69,6 +70,22 @@ const packages = {
 };
 
 function packageOptions(part, ref) {
+    const compactCap = part.match(/^(C_(?:Disc_D5\.0mm|Rect_L4\.0mm)_W2\.5mm_P2\.50mm)_or_0603_RightAngle$/);
+    if (compactCap) {
+        return {
+            kind: 'C', through: compactCap[1], chip: 'C_0603_1608Metric',
+            center: [1.25, 0], rotation: 90, existing: true,
+        };
+    }
+    const shiftedResistor = part.match(/^R_Axial_P7\.62mm_or_(0603|1206)_(\dp\d+)_0_0$/);
+    if (shiftedResistor) {
+        const [, size, center] = shiftedResistor;
+        return {
+            kind: 'R', through: packages['R_Axial_P7.62mm_or_1206'].through,
+            chip: size === '0603' ? 'R_0603_1608Metric' : 'R_1206_3216Metric',
+            center: [Number(center.replace('p', '.')), 0], existing: true,
+        };
+    }
     const options = packages[part];
     if (!options) return undefined;
     if (/^CVXC0[1-4]$/.test(ref)) {
@@ -159,6 +176,7 @@ const board = native.replace(footprintPattern, (block, library) => {
     const ref = block.match(/\(property "Reference" "([^"]+)"/)[1];
     const part = library.split(':').at(-1);
     const options = packageOptions(part, ref);
+    if (nativeReview && !options?.existing) return block;
     if (!options) {
         if (/^(?:Resistor_THT|Capacitor_THT|T3K_Dev_Tuning):/.test(library)) {
             throw Error(`Unrepresented passive site ${ref} (${library})`);
@@ -167,8 +185,10 @@ const board = native.replace(footprintPattern, (block, library) => {
     }
     const legs = [...block.matchAll(padPattern)].filter(([, , kind]) => kind === 'thru_hole');
     legs.sort((a, b) => Number(a[1]) - Number(b[1]));
-    if (legs.length !== 2 || !block.includes('(layer "F.Cu")')) throw Error(`Unexpected ${ref} land pattern`);
-    const netted = legs.every(([pad]) => pad.includes('(net "'));
+    if (!nativeReview && (legs.length !== 2 || !block.includes('(layer "F.Cu")'))) {
+        throw Error(`Unexpected ${ref} land pattern`);
+    }
+    const netted = nativeReview ? block.includes('(net "') : legs.every(([pad]) => pad.includes('(net "'));
     const newLocation = movedTrialSites[ref];
     if (newLocation) {
         if (legs.some(([pad]) => pad.includes('(net "'))) {
@@ -182,7 +202,7 @@ const board = native.replace(footprintPattern, (block, library) => {
     if (options.existing) return block;
     return combinedCourtyard(addedLand(block, legs, options), options);
 });
-const copper = board.replace(/\n\)\s*$/, ties.join('') + '\n)\n');
+const copper = nativeReview ? sourceBoard : board.replace(/\n\)\s*$/, ties.join('') + '\n)\n');
 
 function model(path, x, y, z, angle) {
     if (!existsSync(path)) throw Error(`Missing STEP model ${path}`);
@@ -203,21 +223,22 @@ function assembly(variant) {
         }
         const part = library.split(':').at(-1);
         const options = packageOptions(part, ref);
-        if (!options) return block;
+        if (!options || (nativeReview && !options.existing)) return block;
         const smt = variant === 'smt';
         const family = options.kind === 'R' ? 'Resistor' : 'Capacitor';
         const filename = smt ? options.chip : options.through ?? part;
         const path = resolve(modelDirectory, `${family}_${smt ? 'SMD' : 'THT'}.3dshapes`, `${filename}.step`);
         const [x, y] = smt ? options.center : [0, 0];
-        return addInside(block.replace(modelPattern, '').replace(
-            /(\(attr [^)]*)\bdnp\b/, '$1'), model(path, x, -y, 0, smt ? options.rotation ?? 0 : 0));
+        const cleaned = block.replace(modelPattern, '');
+        const populated = nativeReview ? cleaned : cleaned.replace(/(\(attr [^)]*)\bdnp\b/, '$1');
+        return addInside(populated, model(path, x, -y, 0, smt ? options.rotation ?? 0 : 0));
     }).replaceAll('${KIPRJMOD}/', dirname(activeBoard) + '/');
 }
 
 const modes = [
     ['bare', 'Bare board', 'All alternate lands exposed'],
-    ['through-hole', 'Through-hole assembly', `All ${sites.length} passives shown with leaded bodies`],
-    ['smt', 'SMT assembly', `All ${sites.length} passives shown with alternate bodies`],
+    ['through-hole', 'Through-hole assembly', `Leaded passives at ${sites.length} dual-land sites`],
+    ['smt', nativeReview ? 'SMT-passive assembly' : 'SMT assembly', `${sites.length} dual-land sites use chip models`],
 ];
 const render = !process.argv.includes('--boards-only');
 for (const [variant] of modes) {
@@ -236,10 +257,16 @@ console.log(`Represented ${sites.length} passive sites; added ${ties.length} ten
 
 if (render) {
     const resistors = sites.filter(site => site.kind === 'R').length;
+    const nativeOutline = sourceBoard.match(/\(gr_rect[\s]+\(start ([-\d.]+) ([-\d.]+)\)[\s]+\(end ([-\d.]+) ([-\d.]+)\)(?:(?!^\t\().)*?\(layer "Edge.Cuts"\)/ms);
+    const boardSize = nativeReview && nativeOutline
+        ? `${Number(nativeOutline[3]) - Number(nativeOutline[1])} × ${Number(nativeOutline[4]) - Number(nativeOutline[2])} mm`
+        : '220 × 155 mm';
     const panels = modes.map(([variant, title, caption], index) => {
         const input = join(output, `dev-v1-dual-land-${variant}.png`);
         // Shared crop for the fixed 2000 × 1500 orthographic camera above.
-        const image = execFileSync('magick', [input, '-crop', '1430x982+281+247', '+repage', 'png:-'])
+        const image = execFileSync('magick', nativeReview
+            ? [input, '-trim', '+repage', 'png:-']
+            : [input, '-crop', '1430x982+281+247', '+repage', 'png:-'])
             .toString('base64');
         return `<g transform="translate(${30 + 855 * index},0)">
 <text y="112" font-size="32">${title}</text>
@@ -247,14 +274,18 @@ if (render) {
 <image y="164" width="800" height="550" href="data:image/png;base64,${image}"/>
 </g>`;
     });
+    const title = nativeReview ? 'Dev v1 board assembly' : 'Dev v1 full-CV dual-land placement trial';
+    const footer = nativeReview
+        ? 'Both assemblies show Seed3 and the same mechanical parts. The SMT view changes only the fitted dual-land passives.'
+        : 'Both assemblies include Seed3, panel controls and test hardware. Trial placements include optional and unnetted CV parts.';
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="2580" height="770" viewBox="0 0 2580 770">
 <rect width="2580" height="770" fill="#edf2f2"/>
 <g fill="#1e2d34" font-family="Arial, sans-serif">
-<text x="30" y="48" font-size="39">Dev v1 full-CV dual-land placement trial</text>
-<text x="2545" y="48" text-anchor="end" font-size="25" fill="#49606a">${resistors} resistors · ${sites.length - resistors} capacitors · 220 × 155 mm</text>
+<text x="30" y="48" font-size="39">${title}</text>
+<text x="2545" y="48" text-anchor="end" font-size="25" fill="#49606a">${resistors} resistors · ${sites.length - resistors} capacitors · ${boardSize}</text>
 <path d="M 858,83 V 714 M 1713,83 V 714" fill="none" stroke="#c4d0d3"/>
 ${panels.join('\n')}
-<text x="30" y="744" font-size="22" fill="#49606a">Both assemblies include Seed3, panel controls and test hardware. Trial placements include optional and unnetted CV parts.</text>
+<text x="30" y="744" font-size="22" fill="#49606a">${footer}</text>
 </g>
 </svg>
 `;

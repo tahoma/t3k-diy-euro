@@ -6,4 +6,6 @@
     (lib (name "T3K_Dev_v1_CV")(type "KiCad")(uri "${KIPRJMOD}/T3K_Dev_v1_CV.kicad_sym")(options "")(descr "Dev v1 shared CV package"))
     (lib (name "T3K_Dev_v1_Bench")(type "KiCad")(uri "${KIPRJMOD}/T3K_Dev_v1_Bench.kicad_sym")(options "")(descr "Dev v1 through-hole bench devices"))
     (lib (name "T3K_Dev_v1_Display")(type "KiCad")(uri "${KIPRJMOD}/T3K_Dev_v1_Display.kicad_sym")(options "")(descr "Through-hole two-digit panel display"))
+	(lib (name "T3K_Dev_v1_Receiver") (type "KiCad") (uri "${KIPRJMOD}/T3K_Dev_v1_Receiver.kicad_sym") (options "") (descr "Through-hole protected parameter receiver"))
+  (lib (name "T3K_Dev_v1_Selector")(type "KiCad")(uri "${KIPRJMOD}/T3K_Dev_v1_Selector.kicad_sym")(options "")(descr "Through-hole SEL.CV precision buffer and insertion receiver"))
 )
