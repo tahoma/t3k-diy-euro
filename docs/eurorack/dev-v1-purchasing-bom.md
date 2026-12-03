@@ -67,8 +67,9 @@ checked, and an alternate part code at each of the 196 dual-land sites. A
 stock and minimum at order. Family codes for commodity passives and SMT alternatives
 are starting points. Stock and price can change. **Hold selection** calls for review
 before ordering that item. **Vendor inquiry only** identifies a part that still
-needs a written confirmation and sample order. **CAD clearance passed** identifies a candidate with verified layout clearance and
-outstanding checks on the assembled hardware.
+needs a written confirmation and sample order. **CAD clearance passed, bench checks pending**
+identifies a candidate with verified layout clearance and outstanding checks on
+the assembled hardware.
 
 - R1107 and R1108 need 2.20 MΩ and 1.10 MΩ respectively at ±0.1% in leaded footprints.
   The ordinary 1% parts exceed the specified tolerance. The checked 2.20 MΩ axial
