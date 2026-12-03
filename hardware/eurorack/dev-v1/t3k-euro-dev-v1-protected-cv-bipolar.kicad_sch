@@ -887,7 +887,7 @@
 		(in_bom yes) (on_board yes) (dnp no) (uuid "060d3d6d-fc06-54ad-8b19-1b37b32ffdfa")
 		(property "Reference" "C2807" (at 154.94 156.21 0) (effects (font (size 1.12 1.12))))
 		(property "Value" "100 nF" (at 154.94 158.75 0) (effects (font (size 1.12 1.12))))
-		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm" (at 146.05 158.75 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Footprint" "T3K_Dev_Tuning:C_Disc_D5.0mm_W2.5mm_P2.50mm_or_0603_F0_0p895_1p65_2p605_1p65" (at 146.05 158.75 0) (effects (font (size 1.12 1.12)) (hide yes)))
 		(property "Datasheet" "" (at 146.05 158.75 0) (effects (font (size 1.12 1.12)) (hide yes)))
 		(property "Description" "Place at MCP6022 pins 8/4." (at 146.05 158.75 0) (effects (font (size 1.12 1.12)) (hide yes)))
 		(pin "1" (uuid "a2b70352-d3ab-5c7f-bf95-fb422e6127b8"))

@@ -12,17 +12,22 @@ sites. The four-layer and Dev-board decisions below still apply.
 
 ## Decision
 
+Dev v1 carries through-hole and hand-solderable SMT lands on every fixed
+resistor and capacitor, including optional and DNP positions. Verify that
+both pad pairs are routed. Use the opposite board face or adjust placement
+and routing when an alternate cannot fit on the original face. Apply this
+coverage to the native board, schematic, and purchasing BOM under
+[#108](https://github.com/tahoma/t3k-diy-euro/issues/108).
+
 Default to through-hole or hand-solderable SMT resistor lands on every
-v1 circuit board, including Dev v1, Processor v1, Mono v1 and Stereo
-v1. Include fixed-value resistors and document sites with a fit,
+other v1 circuit board. Include fixed-value resistors and document sites with a fit,
 electrical or rework-access constraint. Continue broad resistor package
 choice on Dev v2. Prefer same-face SMT pads between the lead holes
 where possible. The kit carries one chosen part per reference.
 
-Limit dual-land capacitors to Dev v1 and Dev v2. The offset SMT
-pattern increases placement area on the current radial footprint.
-Give each capacitor on a product layout one footprint appropriate
-to that layout's package technology.
+Give each capacitor on a product layout one footprint appropriate to
+that layout's package technology. Dev v2 offers both packages where
+placement and electrical suitability allow.
 
 Use four copper layers as the routing baseline for Dev v1, Dev v2,
 shared Processor, Mono and Stereo circuit layouts. Keep the
@@ -40,7 +45,7 @@ escape during layout. Faceplate artwork uses its separate construction.
   for controllable soldering, and retain one installed part per reference.
 - Prioritize axial resistors with room for the SMT pads between leads.
   Check adjacent components, solder joints and iron/tweezer access.
-  Use a single resistor footprint where the alternate would crowd placement,
+  On boards other than Dev v1, use a single resistor footprint where the alternate would crowd placement,
   compromise a guarded node, or move a critical bypass or filter part.
   Check electrical equivalence in the two packages, including voltage,
   power and tolerance. For Dev capacitor alternates, check capacitance

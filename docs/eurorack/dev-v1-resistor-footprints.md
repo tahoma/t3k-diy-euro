@@ -1,69 +1,22 @@
-# Dev v1 resistor footprint study
+# Dev v1 resistor assembly options
 
-The nine-reference patch keeps every through-hole pad and all existing copper. The table records results from screening centered, offset, and rotated hand-solder 1206, 0805 and 0603 lands. All existing copper was held fixed. Check physical assembly and rework before qualifying an alternative package.
+All 241 fixed resistor references on the native Dev v1 PCB have both a
+leaded landing pattern and a 0603, 0805 or 1206 SMT option. This includes
+DNP positions. Fit the specified value at one land per populated
+reference. Potentiometers retain their own through-hole footprints.
+The [two-face board drawing](figures/dev-v1-dual-land-faces.svg) marks
+the locations, and the [purchasing BOM PR](https://github.com/tahoma/t3k-diy-euro/pull/156)
+records the actual SMT package and face at each reference.
 
-Keep the same tolerance and suitable temperature coefficient for panel-ID and comparator ratios. Audio feedback and input cells favor precision low-noise thin film consistent with the existing metal-film approach. The Yageo RC family provides general-purpose 1% options for digital and low-stress functions and a rated zero-ohm variant for the expansion link. No purchasing substitutions have been adopted. [Yageo RC series](https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L#page=5) · [Vishay TNPW precision series](https://www.vishay.com/docs/28758/tnpw_e3.pdf)
+Preserve the specified tolerance and suitably low temperature
+coefficient for panel ID and comparator ratios. Audio feedback, low
+noise and leakage-sensitive nodes need equivalent parts when swapping
+packages. Check power rating for the chosen package under the circuit's
+fault and bench-supply conditions. The compact SMT pads have solder-mask
+openings for hand assembly. Support the board before rear-side soldering
+and check body and through-hole lead clearance over the bench.
 
-| Ref   | Value       | Disposition           | Evidence                                                                                                                                                   |
-| ----- | ----------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| R1    | 10 kΩ       | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R3    | 10 kΩ       | Through-hole retained | Stub corridor in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                 |
-| R4    | 1 kΩ        | 1206 verified         | Center x=3.26 mm, y=0 mm, rotation 0°. 3.3 V logic series. A 1 kΩ part dissipates at most 10.9 mW at that voltage.                                         |
-| R5    | 100 kΩ      | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R6    | 0 Ω         | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R20   | 10 kΩ       | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R21   | 47 kΩ       | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R22   | 100 kΩ      | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R23   | 100 kΩ      | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R24   | 22 kΩ       | Through-hole retained | Stub corridor in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                 |
-| R28   | 4.7 kΩ      | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R29   | 2.2 kΩ      | Through-hole retained | Stub corridor in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                 |
-| R40   | 330 Ω / 1%  | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R42   | 1.8 kΩ / 1% | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R50   | 10 kΩ       | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R51   | 47 kΩ       | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R52   | 100 kΩ      | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R53   | 100 kΩ      | 1206 verified         | Center x=3.26 mm, y=0 mm, rotation 0°. 100 kΩ gate comparator input. Match ±1% and the input fault envelope.                                               |
-| R54   | 22 kΩ       | 0603 verified         | Center x=2.86 mm, y=0 mm, rotation 0°. 22 kΩ gate sense leg. An 18 V screening bound gives 14.7 mW. Preserve ±1%.                                          |
-| R55   | 100 kΩ      | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R59   | 2.2 kΩ      | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R61   | 1 kΩ        | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R62   | 10 kΩ       | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R64   | 10 kΩ       | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R65   | 1 kΩ        | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R201  | 100 kΩ 1%   | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R203  | 1.30 kΩ     | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R204  | 200 Ω       | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R205  | 10.0 kΩ     | 1206 verified         | Center x=3.81 mm, y=0 mm, rotation 0°. Audio 10.0 kΩ. A 24 V screening bound gives 57.6 mW. Preserve matching and noise.                                   |
-| R206  | 100 kΩ      | 1206 verified         | Center x=3.81 mm, y=0 mm, rotation 0°. Audio 100 kΩ. A 24 V screening bound gives 5.8 mW. Preserve matching and noise.                                     |
-| R211  | 100 kΩ 1%   | 1206 verified         | Center x=4.76 mm, y=0 mm, rotation 0°. 100 kΩ, ±1% input/fault series. ±15 V gives 2.25 mW. Use a low-noise precision part.                                |
-| R212  | 75.0 kΩ     | 1206 verified         | Center x=3.81 mm, y=0 mm, rotation 0°. Audio 75.0 kΩ. A 24 V screening bound gives 7.7 mW. Preserve matching and noise.                                    |
-| R213  | 1.30 kΩ     | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R214  | 200 Ω       | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R216  | 100 kΩ      | 1206 verified         | Center x=3.81 mm, y=0 mm, rotation 0°. Audio 100 kΩ. A 24 V screening bound gives 5.8 mW. Preserve matching and noise.                                     |
-| R308  | 12 kΩ / 1%  | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R309  | 15 kΩ / 1%  | Deferred              | 1206 fits. The existing centered reference silk intersects both solder-mask apertures.                                                                     |
-| R310  | 20 kΩ / 1%  | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R311  | 27 kΩ / 1%  | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R312  | 36 kΩ / 1%  | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R313  | 56 kΩ / 1%  | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R314  | 100 kΩ / 1% | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R610  | 2.2 kΩ      | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R611  | 100 kΩ      | Through-hole retained | Stub corridor in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                 |
-| R702  | 2.2 kΩ      | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R703  | 100 kΩ      | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R704  | 2.2 kΩ      | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R900  | 2.20 kΩ     | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R930  | 2.20 kΩ     | Deferred              | Individual 1206 fits. Shares a schematic symbol with R900/R960, which have no direct fit.                                                                  |
-| R960  | 2.20 kΩ     | Through-hole retained | Stub corridor in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                 |
-| R1200 | 8.2 kΩ      | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R1201 | 100 kΩ      | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R1210 | 8.2 kΩ      | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R1211 | 100 kΩ      | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R1230 | 10 kΩ       | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R1238 | 750 Ω       | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R1239 | 750 Ω       | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R1240 | 100 kΩ      | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R1703 | 4.7 kΩ      | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R1705 | 1 kΩ        | Through-hole retained | Neighbor trace in fixed-placement 1206/0805/0603 scan. Rerouting may enable an alternative.                                                                |
-| R2604 | 1.00 Ω      | 1206 verified         | Center x=4.76 mm, y=0 mm, rotation 0°. 1.00 Ω decoupling-cap series resistor downstream of the LM4040 shunt feed. Use 1206 and qualify transient behavior. |
+The buffered SEL.CV path retains the specified 2.2 MΩ and 1.10 MΩ
+precision resistors. The VREF_A guard and via-free top-layer summing
+node still require a cleaned and assembled board to qualify leakage and
+slot selection from a 1 kΩ source. [Control circuit and verification](dev-v1-control-sections.md)

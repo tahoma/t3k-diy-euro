@@ -146,13 +146,13 @@ transitions, settling and patched 0 V separately in
 
 ## Passive assembly choices on the bench
 
-Use through-hole and hand-solderable SMT options extensively on Dev v1
-and Dev v2, including fixed-value sites where either package fits and is
-electrically suitable. The assembler chooses one package per reference.
+Every fixed resistor and capacitor on Dev v1 has a through-hole and
+hand-solderable SMT option, including DNP positions. Dev v2 offers
+both options broadly. The assembler chooses one package per reference.
 Confirm that both options can be soldered and reworked. The reusable
 [bench alternate footprint library](../../hardware/eurorack/dev-v1-io/T3K_Dev_Tuning.pretty)
-uses top-side SMT lands with no stencil openings. Reference designators
-below document the tuning subset in the earlier mated draft.
+includes front and rear lands without stencil openings. The table lists
+the bypass tuning positions shared by the two Dev boards.
 [Assembly policy](decisions/0010-dual-land-passives-and-four-layer-routing.md)
 [Axial resistor footprint preview](figures/dev-v1-axial-or-1206.png) ·
 [Radial capacitor footprint preview](figures/dev-v1-radial-or-1206.png)
@@ -163,8 +163,9 @@ below document the tuning subset in the earlier mated draft.
 | Bypass comparator hysteresis     | R27    | R57      |
 | Bypass toggle and gate filtering | C7, C8 | C50, C51 |
 
-Use the assigned alternate lands to tune gain, offset and filtering. Keep fault-limiting parts fixed and review
-stray capacitance and leakage on the high-impedance SEL.CV node before adding lands.
+Use the assigned alternate lands to tune gain, offset and filtering. Use
+the specified protection values at fault-limiting sites. Check stray
+capacitance and leakage on the guarded SEL.CV input on the built board.
 
 At layout, route both lands for each pad number with continuous copper. The pad
 numbers identify the shared net. Leave KiCad's duplicate-pad jumper setting off

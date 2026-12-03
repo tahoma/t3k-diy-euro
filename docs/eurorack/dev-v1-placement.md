@@ -249,9 +249,9 @@ at the PCB's 79 native dual lands (72 resistors and seven capacitors). This pass
 34 axial/1206 choices while retaining the through-hole pad locations and
 existing copper.
 The broader [placement study](figures/dev-v1-dual-land-assembly.png)
-added trial footprints to a separate overlay. Check footprint-library
-and schematic parity, alternate pad connectivity, courtyard, mask and
-silkscreen before promoting additional sites into the normal PCB.
+used a separate overlay to check assembly. The complete native board is
+shown in the [protected CV integration](#native-protected-cv-integration)
+section below.
 
 The top legend identifies 362 of the 365 footprints, marks bench
 supplies and probes, and places the board name and a 25.6 × 4.1 mm
@@ -284,16 +284,16 @@ preserve the AGND–DGND net tie. The SEL.CV summing-node copper stays on
 F.Cu with a local VREF_A guard and no vias. A rule area clears the
 back and both inner copper pours beneath the guard.
 
-KiCad 10.0.8 reported zero unrouted connections, physical DRC findings
-and schematic parity findings with the saved copper and after refill.
-Configured ERC reported zero findings, and the package check counted
-196 passive alternate lands. The existing project rule severities remain
-in force. The top silkscreen shows 528 of 540 designators and retains the
-writable serial field. Use the assembly layers for the remaining designators.
-[Assembly options](figures/dev-v1-protected-cv-assembly.png) ·
-[Top silkscreen](figures/dev-v1-protected-cv-silkscreen.png)
+The native layout gives every fixed resistor and capacitor a leaded and
+an SMT land, including DNP sites. The drawing shows which face holds
+each alternate and the surrounding copper. Use the PCB designators on
+silkscreen or F.Fab to identify individual positions. The writable
+serial field remains on the top face.
 
-![Dev v1 copper after protected CV integration](figures/dev-v1-protected-cv-routing.png)
+![Dev v1 resistor and capacitor lands on both board faces](figures/dev-v1-dual-land-faces.png)
+
+[Editable rendering source](../../hardware/eurorack/cv-placement/render-dev-v1-dual-land-faces.mjs) ·
+[Full-resolution vector](figures/dev-v1-dual-land-faces.svg)
 
 ### Bare-board quote and release review
 
@@ -322,31 +322,37 @@ powered checks and SEL.CV leakage measurements follow in #109.
 
 #### Passive package audit before fabrication
 
-The current PCB has 196 dual-land sites, including 32 capacitors and 164
-resistors. New CV cells account for 89 sites. Of the 30 previously
-single-land nonpolar capacitors with 2.50 mm lead
-pitch, 19 now have compact perpendicular 0603 lands. The drill centers
-and holes are shared with the original through-hole position. Keep the
-specified dielectric, voltage rating and capacitance under bias. Use
-C0G for the 15 pF and 20 pF audio capacitors and check the response on
-the assembled board.
+The complete PCB has 304 dual-land sites: 241 fixed resistors and 63
+capacitors. That includes every DNP reference. Fit one component per
+populated reference. Each SMT pad pair connects to the same two nets
+as the leaded pads. The 27 resistor and eight capacitor positions with
+rear SMT pads retain their original through-hole drill centers and sizes. The hand-solder lands have exposed
+solder mask and no paste apertures. The procurement BOM identifies the
+SMT package and face for each site.
 
-| Added alternatives | References                                                                                      |
-| ------------------ | ----------------------------------------------------------------------------------------------- |
-| Compact capacitors | C1, C2, C52, C60–C62, C83, C202–C204, C212, C900, C930, C960, C1223, C1230, C1701, C2602, C2603 |
-| Existing resistors | R4, R53, R54, R205, R206, R211, R212, R216, R2604                                               |
+Four polarized 10 µF positions, C80/C81/C82/C1220, have 5 mm rear SMT
+can lands. C81's positive terminal goes to AGND and its negative terminal
+to the negative rail. Check standoff clearance and regulator behavior
+with the intended capacitors installed. The C901/C931/C961 and C1102
+leaded holes keep their specified drill size and use a nominal 0.30 mm
+radial annulus to clear the new pad copper. Check voltage rating,
+dielectric and effective capacitance under bias when selecting parts.
+Keep C0G for the 15 pF and 20 pF audio positions.
 
-C9, C201, C211, C213, C214, C610, C611 and C1222 intersect existing copper
-with the new lands. The other three, C901/C931/C961, share a schematic
-footprint assignment. A local encoder trace jog was checked on the
-previous PCB for C931 and would enable that group. R309 needs a reference
-label move. R930 fits individually and shares a footprint assignment with
-R900 and R960, where the alternate lands conflict with existing traces.
-The remaining single-land resistor sites need local copper changes or
-more clearance. Keep C80, C81, C82 and C1220 polarized leaded parts until
-electrolytic fit, ESR and supply behavior have been checked. Keep the
-leakage-sensitive SEL.CV parts on single footprints.
-[Full resistor fit checklist](dev-v1-resistor-footprints.md)
+KiCad 10.0.8 reported zero configured ERC, physical DRC, unconnected
+pads and schematic parity findings with both the saved and refilled
+copper. The 304-reference audit includes nine DNP resistors and seven
+DNP capacitors. All 341 named nets, including their schematic pin
+assignments, and all original plated drill centers and sizes match
+the pre-change design. The project rule settings are unchanged.
+
+The SEL.CV summing net remains on the top copper without a via. Verify
+leakage and the full 61-slot transfer with the actual footprint, assembly
+cleaning and the 1 kΩ source under #109. Pull Gerbers and drill files from
+the reviewed source after the package audit. Earlier exports predate
+the completed dual-land board.
+[Resistor assembly guidance](dev-v1-resistor-footprints.md) ·
+[Dev v1 bench qualification](https://github.com/tahoma/t3k-diy-euro/issues/109)
 
 ### Seed3 seating and probe access
 

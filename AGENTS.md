@@ -144,8 +144,9 @@
   Verify exact parts can be purchased in small quantities before BOM selection. Keep all fitted
   connectors, jacks, knobs and other mechanically loaded parts through-hole. Keep a through-hole
   stuffing option for all Dev v1 circuitry, including optional and DNP sections, and keep its ICs
-  through-hole. Offer through-hole and hand-solderable SMT resistor and capacitor lands broadly
-  on both Dev boards. Fit one part per reference.
+  through-hole. Put through-hole and hand-solderable SMT lands on every fixed resistor and
+  capacitor on Dev v1, including DNP positions. Use local rerouting, another face or a placement
+  adjustment when needed. Offer alternate lands broadly on Dev v2. Fit one part per reference.
   For the product candidate in [ADR 0011](docs/eurorack/decisions/0011-single-product-v1-layouts.md),
   use one hand-solderable SMT assembly face per PCB. Verify the placement and routing in native CAD.
   Use 0603 or larger passives. Evaluate IC packages individually for hand soldering and rework. Keep dual-land product
