@@ -43,7 +43,8 @@ CV conditioning, SEL.CV, FX indicators and the display.
 [Earlier estimate](https://github.com/tahoma/t3k-diy-euro/blob/96eaa65b183b3c80ce7d92f8ea94eb988c61e49d/docs/eurorack/v1-design-bom.md#hardware-budget-per-build-before-prog)
 
 The standalone Dev v1 draft uses one PCB, direct Seed3 USB-C and no J1/J2
-mating hardware.
+mating hardware. The [standalone purchasing BOM](dev-v1-purchasing-bom.md)
+tracks the staged one-board inventory from the protected-CV design.
 
 ## Mated SOIC package trial
 
