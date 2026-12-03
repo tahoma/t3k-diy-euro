@@ -1396,7 +1396,7 @@
 		(in_bom yes) (on_board yes) (dnp no) (uuid "d5fa5f1b-c99d-5c3d-be2d-a1db044c2204")
 		(property "Reference" "R900" (at 87.63 76.2 90) (effects (font (size 1.12 1.12))))
 		(property "Value" "2.20 kΩ" (at 87.63 78.74 90) (effects (font (size 1.12 1.12))))
-		(property "Footprint" "T3K_Dev_Tuning:R_Axial_P7.62mm_or_1206_B_3p81_0_0" (at 87.63 81.28 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Footprint" "T3K_Dev_Tuning:R_Axial_P7.62mm_or_1206" (at 87.63 81.28 0) (effects (font (size 1.12 1.12)) (hide yes)))
 		(property "Datasheet" "" (at 87.63 81.28 0) (effects (font (size 1.12 1.12)) (hide yes)))
 		(property "Description" "Limits pot buffer current during switched-jack contact overlap." (at 87.63 81.28 0) (effects (font (size 1.12 1.12)) (hide yes)))
 		(pin "1" (uuid "788233c8-b5ff-5b99-a457-9d7bbfdde940"))

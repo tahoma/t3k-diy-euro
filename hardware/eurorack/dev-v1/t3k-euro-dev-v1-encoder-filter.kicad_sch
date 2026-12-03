@@ -435,7 +435,7 @@
         (uuid "e0819626-e361-5acd-86eb-91ba7d684c09")
         (property "Reference" "R65" (at 86.36 152.40 90) (effects (font (size 1.1 1.1))))
         (property "Value" "1 kΩ" (at 86.36 154.94 90) (effects (font (size 1.1 1.1))))
-        (property "Footprint" "T3K_Dev_Tuning:R_Axial_P7.62mm_or_0805_B_11p62_8_0" (at 86.36 157.48 0) (effects (font (size 1.27 1.27)) (hide yes)))
+        (property "Footprint" "T3K_Dev_Tuning:R_Axial_P7.62mm_or_1206" (at 86.36 157.48 0) (effects (font (size 1.27 1.27)) (hide yes)))
         (property "Datasheet" "" (at 86.36 157.48 0) (effects (font (size 1.27 1.27)) (hide yes)))
         (property "Description" "GPIO series resistor. Retains low-level margin with the firmware pull-up enabled." (at 86.36 157.48 0) (effects (font (size 1.27 1.27)) (hide yes)))
         (pin "1" (uuid "22450a48-64df-5403-9ac3-c1158ec5daac"))

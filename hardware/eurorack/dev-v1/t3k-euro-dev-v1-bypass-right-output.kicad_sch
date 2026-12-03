@@ -490,7 +490,7 @@
 		(in_bom yes) (on_board yes) (dnp no) (uuid "b7405096-3afd-56e6-8d13-bd87182e9c91")
 		(property "Reference" "R704" (at 124.46 71.12 90) (effects (font (size 1.27 1.27))))
 		(property "Value" "2.2 kΩ" (at 124.46 73.66 90) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "T3K_Dev_Tuning:R_Axial_P7.62mm_or_1206_B_3p81_0_0" (at 124.46 66.04 90) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "T3K_Dev_Tuning:R_Axial_P7.62mm_or_1206" (at 124.46 66.04 90) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 124.46 66.04 90) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Description" "1%. Limits contention current and preserves LOW with the Seed3 carrier pull-up." (at 124.46 66.04 90) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "3aab3cd4-e6ff-52c8-a903-349f9dc3ca69"))

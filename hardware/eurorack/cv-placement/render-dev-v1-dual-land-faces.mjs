@@ -266,15 +266,15 @@ if (section) throw Error('Unknown view: ' + section);
 
 const out = `<svg xmlns="http://www.w3.org/2000/svg" width="1814" height="${totalHeight}" viewBox="0 0 1814 ${totalHeight}" role="img" aria-labelledby="title description">
 <title id="title">Dev v1 dual-land PCB review</title>
-<desc id="description">Front and mirrored back of the same native KiCad board, with two enlarged SEL.CV views.</desc>
+<desc id="description">Component face and mirrored rear copper of the same native KiCad board, with two enlarged SEL.CV views.</desc>
 <rect width="1814" height="${totalHeight}" fill="#102025"/>
 <g fill="${colors.ink}" font-family="Arial, Helvetica, sans-serif">
 <text x="32" y="60" font-size="42" font-weight="700">Dev v1 dual-land PCB review</text>
 <text x="1782" y="57" text-anchor="end" fill="${colors.quiet}" font-size="23">${boardView[2]} × ${boardView[3]} mm · actual KiCad lands</text>
 <text x="32" y="102" fill="${colors.quiet}" font-size="22">${allR} resistor sites · ${allC} capacitor sites · fit one part per designator</text>
 <g font-size="24" font-weight="700">
-<text x="${xFront}" y="143">Front</text>
-<text x="${xBack}" y="143">Back</text>
+<text x="${xFront}" y="143">Front component face</text>
+<text x="${xBack}" y="143">Rear copper</text>
 </g>
 <g fill="${colors.quiet}" font-size="19" text-anchor="end">
 <text x="${xFront + viewWidth}" y="143">SMT options · ${frontR} R / ${frontC} C</text>
@@ -290,15 +290,15 @@ ${key(1020, viewY + viewHeight + 38, 'other', 'Other copper shown for context')}
 </g>
 <g font-size="19" fill="${colors.quiet}">
 <text x="32" y="${fitY - 16}">SEL.CV · Front detail</text>
-<text x="${xBack}" y="${fitY - 16}">SEL.CV · Back detail</text>
+<text x="${xBack}" y="${fitY - 16}">SEL.CV · Rear copper detail</text>
 </g>
 ${panel(xFront, fitY, detailWidth, details, 'F')}
 ${panel(xBack, fitY, detailWidth, details, 'B')}
 <g font-size="20" fill="${colors.quiet}">
 <text x="420" y="${fitY + 45}">Colored pads mark the native solder-mask</text>
 <text x="420" y="${fitY + 72}">openings for the alternate SMT parts.</text>
-<text x="1326" y="${fitY + 45}">The back is mirrored as viewed</text>
-<text x="1326" y="${fitY + 72}">from the assembly side.</text>
+<text x="1326" y="${fitY + 45}">Rear copper is shown as viewed</text>
+<text x="1326" y="${fitY + 72}">from the solder side.</text>
 </g>
 </g>
 </svg>

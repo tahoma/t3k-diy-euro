@@ -18,10 +18,12 @@ both pad pairs are routed. Place and check both footprint options before
 committing to routing. Set the land patterns to suit the components and
 leave the traces enough room to pass. Use centered 1206 pads for the
 Panel ID resistor bank and as the default on other axial resistors.
-Place the radial ceramic SMT pair perpendicular to the plated leads.
-Keep the polarized cans on their own manufacturer-derived land pattern.
-Use the opposite board face or adjust placement and routing when an
-alternate cannot fit. Apply this coverage to the native board,
+Place each capacitor SMT pair perpendicular to the plated leads.
+Center radial ceramic pads. Keep the polarized cans on their own manufacturer-derived
+land pattern and offset it where needed for plated-hole clearance.
+Place all components and alternate lands on the front face of Dev v1.
+Adjust placement and routing to clear both assembly options. Keep all
+four copper layers available for routing. Apply this coverage to the native board,
 schematic, and purchasing BOM under
 [#108](https://github.com/tahoma/t3k-diy-euro/issues/108).
 

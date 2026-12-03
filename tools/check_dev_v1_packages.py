@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check complete Dev v1 passive land coverage with KiCad's pcbnew Python."""
+"""Check Dev v1 assembly face and passive land coverage with KiCad's Python."""
 
 import argparse
 from collections import Counter
@@ -31,33 +31,28 @@ def passive_lands_match(footprint, pads, smd):
     if not all(plated_nets.values()) or plated_nets != smd_nets:
         return False
 
-    copper = (pcbnew.F_Cu, pcbnew.B_Cu)
-    faces = [
-        [layer for layer in copper if pad.GetLayerSet().Contains(layer)]
-        for pad in smd
-    ]
-    if len(faces[0]) != 1 or faces[0] != faces[1]:
-        return False
-    mask = pcbnew.F_Mask if faces[0][0] == pcbnew.F_Cu else pcbnew.B_Mask
     for pad in smd:
         layers = pad.GetLayerSet()
-        if not layers.Contains(mask) or layers.Contains(pcbnew.F_Paste) or layers.Contains(pcbnew.B_Paste):
+        if not layers.Contains(pcbnew.F_Cu) or not layers.Contains(pcbnew.F_Mask):
+            return False
+        forbidden = (pcbnew.B_Cu, pcbnew.B_Mask, pcbnew.F_Paste, pcbnew.B_Paste)
+        if any(layers.Contains(layer) for layer in forbidden):
             return False
         if min(pad.GetSize().x, pad.GetSize().y) < pcbnew.FromMM(0.6):
             return False
     return footprint.GetFPIDAsString().startswith("T3K_Dev_Tuning:")
 
 
-def capacitor_lands_use_centered_cross(pads):
+def capacitor_land_geometry(pads):
     plated = [pad.GetPosition() for pad in pads if pad.GetAttribute() == pcbnew.PAD_ATTRIB_PTH]
     surface = [pad.GetPosition() for pad in pads if pad.GetAttribute() == pcbnew.PAD_ATTRIB_SMD]
     leads = plated[1] - plated[0]
     lands = surface[1] - surface[0]
     midpoint_delta = plated[0] + plated[1] - surface[0] - surface[1]
-    if hypot(midpoint_delta.x, midpoint_delta.y) > pcbnew.FromMM(0.002):
-        return False
+    centered = hypot(midpoint_delta.x, midpoint_delta.y) <= pcbnew.FromMM(0.002)
     dot = abs(leads.x * lands.x + leads.y * lands.y)
-    return dot <= 0.01 * hypot(leads.x, leads.y) * hypot(lands.x, lands.y)
+    perpendicular = dot <= 0.01 * hypot(leads.x, leads.y) * hypot(lands.x, lands.y)
+    return centered, perpendicular
 
 
 def check(board):
@@ -72,6 +67,11 @@ def check(board):
         library_id = footprint.GetFPIDAsString()
         pads = list(footprint.Pads())
         smd = [pad for pad in pads if pad.GetAttribute() == pcbnew.PAD_ATTRIB_SMD]
+        if ref == "NT1" and footprint.IsNetTie():
+            # The AGND–DGND bond is part of the PCB copper.
+            continue
+        if footprint.GetLayer() != pcbnew.F_Cu:
+            invalid.append(f"{ref} is mounted on the rear face")
 
         if PASSIVE_REFERENCE.fullmatch(ref):
             if ref in seen_passives:
@@ -79,20 +79,21 @@ def check(board):
             seen_passives.add(ref)
             if passive_lands_match(footprint, pads, smd):
                 alternates[ref[0]] += 1
-                is_radial_ceramic = ref.startswith("C") and not library_id.startswith(
-                    "T3K_Dev_Tuning:CP_"
-                )
-                if is_radial_ceramic and not capacitor_lands_use_centered_cross(pads):
-                    invalid.append(f"{ref} needs centered perpendicular ceramic lands [{library_id}]")
+                if ref.startswith("C"):
+                    centered, perpendicular = capacitor_land_geometry(pads)
+                    polarized = library_id.startswith("T3K_Dev_Tuning:CP_")
+                    if not perpendicular:
+                        invalid.append(f"{ref} needs perpendicular capacitor lands [{library_id}]")
+                    elif not polarized and not centered:
+                        invalid.append(f"{ref} needs centered ceramic lands [{library_id}]")
                 if ref in PANEL_ID_RESISTORS and library_id != PANEL_ID_FOOTPRINT:
                     invalid.append(f"{ref} needs the common front 1206 footprint [{library_id}]")
             else:
-                invalid.append(f"{ref} needs matching through-hole and hand-solder SMT lands [{library_id}]")
+                invalid.append(
+                    f"{ref} needs matching through-hole and front hand-solder SMT lands [{library_id}]"
+                )
             continue
         if not smd:
-            continue
-        if ref == "NT1" and footprint.IsNetTie():
-            # The AGND–DGND bond is part of the PCB copper.
             continue
         disposition = " DNP" if footprint.IsDNP() else ""
         invalid.append(f"{ref}{disposition} has SMT lands outside the passive library [{library_id}]")
@@ -104,8 +105,8 @@ def check(board):
             + "\n".join(sorted(invalid))
         )
     print(
-        "Through-hole assembly verified. Each of "
-        f"{alternates['R']} resistors and {alternates['C']} capacitors has an SMT alternate."
+        "Single-sided Dev v1 assembly verified. Each of "
+        f"{alternates['R']} resistors and {alternates['C']} capacitors has a front SMT alternate."
     )
 
 

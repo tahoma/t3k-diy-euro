@@ -145,10 +145,12 @@
   connectors, jacks, knobs and other mechanically loaded parts through-hole. Keep a through-hole
   stuffing option for all Dev v1 circuitry, including optional and DNP sections, and keep its ICs
   through-hole. Put through-hole and hand-solderable SMT lands on every fixed resistor and
-  capacitor on Dev v1, including DNP positions. Resolve both assembly options during placement,
-  with room for the component bodies and separate solder-mask openings. Use centered 1206 lands
+  capacitor on Dev v1, including DNP positions. Place all assembled components and alternate
+  lands on the front face. Use the four copper layers for routing. Resolve both options during
+  placement, with room for the component bodies and separate solder-mask openings. Use centered 1206 lands
   across the Dev v1 Panel ID resistor bank and as the default on the other axial resistors.
-  Center radial ceramic SMT lands at 90 degrees to the plated leads. Use the part drawing for
+  Orient capacitor SMT lands at 90 degrees to the plated leads. Center radial ceramics and
+  offset the polarized can pattern where needed to keep mask openings separate. Use the part drawing for
   polarized SMT cans. Revisit placement or routing to clear the standard lands, and document
   any remaining footprint exceptions. Offer alternate lands broadly on Dev v2. Fit one part
   per reference.

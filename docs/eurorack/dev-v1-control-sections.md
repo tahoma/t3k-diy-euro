@@ -145,12 +145,12 @@ transitions, settling and patched 0 V separately in
 
 ## Passive assembly choices on the bench
 
-Every fixed resistor and capacitor on Dev v1 has a through-hole and
-hand-solderable SMT option, including DNP positions. Dev v2 offers
+Every fixed resistor and capacitor on Dev v1 has through-hole and
+hand-solderable SMT options on the front face, including DNP positions. Dev v2 offers
 both options broadly. The assembler chooses one package per reference.
 Confirm that both options can be soldered and reworked. The reusable
 [bench alternate footprint library](../../hardware/eurorack/dev-v1-io/T3K_Dev_Tuning.pretty)
-includes front and rear lands without stencil openings. The reference
+includes hand-solder lands with independent mask openings. The reference
 designators below identify the bypass tuning sites on Dev v1 and Dev v2.
 [Assembly policy](decisions/0010-dual-land-passives-and-four-layer-routing.md)
 [Axial resistor footprint preview](figures/dev-v1-axial-or-1206.png) ·

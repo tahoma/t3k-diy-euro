@@ -788,7 +788,7 @@
 	(symbol (lib_id "Device:R") (at 196.85 156.21 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "4ab244a7-587b-50dd-b030-17cf0bec3b40")
 		(property "Reference" "R1106" (at 203.2 151.13 0) (effects (font (size 1 1))))
 		(property "Value" "2.87 kΩ 0.1%" (at 203.2 153.67 0) (effects (font (size 1 1))))
-		(property "Footprint" "T3K_Dev_Tuning:R_Axial_P7.62mm_or_1206_B_3p81_0_0" (at 196.85 156.21 0) (effects (font (size 1 1)) (hide yes)))
+		(property "Footprint" "T3K_Dev_Tuning:R_Axial_P7.62mm_or_1206" (at 196.85 156.21 0) (effects (font (size 1 1)) (hide yes)))
 		(property "Datasheet" "" (at 196.85 156.21 0) (effects (font (size 1 1)) (hide yes)))
 		(property "Description" "" (at 196.85 156.21 0) (effects (font (size 1 1)) (hide yes)))
 		(pin "1" (uuid "318ac513-f8f4-5148-8c63-371dcad368b2"))

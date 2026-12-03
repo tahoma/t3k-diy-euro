@@ -285,12 +285,12 @@ F.Cu with a local VREF_A guard and no vias. A rule area clears the
 back and both inner copper pours beneath the guard.
 
 The native layout gives every fixed resistor and capacitor a leaded and
-an SMT land, including DNP sites. The drawing shows which face holds
-each alternate and the surrounding copper. Use the PCB designators on
+an SMT land on the front face, including DNP sites. The drawing shows
+the assembly lands and surrounding copper. Use the PCB designators on
 silkscreen or F.Fab to identify individual positions. The writable
 serial field remains on the top face.
 
-![Dev v1 resistor and capacitor lands on both board faces](figures/dev-v1-dual-land-faces.png)
+![Dev v1 front assembly lands and rear copper](figures/dev-v1-dual-land-faces.png)
 
 [Editable rendering source](../../hardware/eurorack/cv-placement/render-dev-v1-dual-land-faces.mjs) ·
 [Full-resolution vector](figures/dev-v1-dual-land-faces.svg)
@@ -325,8 +325,8 @@ powered checks and SEL.CV leakage measurements follow in #109.
 The complete PCB has 304 dual-land sites: 241 fixed resistors and 63
 capacitors. That includes every DNP reference. Fit one component per
 populated reference. Each SMT pad pair connects to the same two nets
-as the leaded pads. Rear SMT options keep the plated leads accessible
-from the front. The through-hole drill sizes remain the same. The SMT
+as the leaded pads. All 304 SMT alternatives and all through-hole bodies
+assemble on the front. The through-hole drill sizes remain the same. The SMT
 lands have solder-mask openings for hand soldering and no paste
 apertures. The purchasing BOM identifies each package and face.
 
@@ -339,15 +339,20 @@ The 16 Panel ID resistors use the same centered front-side 1206 footprint.
 Their 0.90 mm designators sit outside the bank outline. The vertical
 labels serve the left column and the horizontal labels serve the right
 column. R314 is printed above the adjacent R69 courtyard.
-Across the board, 233 resistors share the centered 1206 pattern.
+Across the board, 234 resistors share the centered 1206 pattern.
 
 ![Consistent through-hole and 1206 lands next to the Panel ID selector](figures/dev-v1-panel-id-lands.png)
 
 [Panel ID vector drawing](figures/dev-v1-panel-id-lands.svg)
 
-Four polarized 10 µF positions, C80/C81/C82/C1220, have 5 mm rear SMT
-can lands. C81's positive terminal goes to AGND and its negative terminal
-to the negative rail. Check standoff clearance and regulator behavior
+Four polarized 10 µF positions, C80/C81/C82/C1220, have front SMT
+lands for 5 mm cans. Each 4.3 mm SMT pair turns 90° relative to the
+plated leads and has its own mask openings and polarity mark. C81's
+positive terminal goes to AGND and its negative terminal to the negative
+rail. C82 moved 1.6 mm and C1220
+moved 14.6 mm and rotated for clearance with either package. These were
+the only changes to the through-hole placements in the single-face pass.
+Check standoff clearance and regulator behavior
 with the intended capacitors installed. The C901/C931/C961 and C1102
 leaded holes keep their specified drill size and use a nominal 0.30 mm
 radial annulus to clear the new pad copper. Check voltage rating,
@@ -357,9 +362,8 @@ Keep C0G for the 15 pF and 20 pF audio positions.
 KiCad 10.0.8 reported zero configured ERC, physical DRC, unconnected
 pads and schematic parity findings with both the saved and refilled
 copper. The 304-reference audit includes nine DNP resistors and seven
-DNP capacitors. All 341 named nets, their schematic pin assignments,
-and the plated drill sizes match the previous design. C1109, R6 and
-R1230 have local placement adjustments. The project rules are unchanged.
+DNP capacitors. Moving 38 rear alternatives to the front keeps the
+existing electrical netlist, drill sizes and 250 × 190 mm outline.
 
 The SEL.CV summing net remains on the top copper without a via. Verify
 leakage and the full 61-slot transfer with the actual footprint, assembly

@@ -1827,7 +1827,7 @@
 		(in_bom yes) (on_board yes) (dnp yes) (uuid "0614f0b5-9ae1-59ce-b72c-135dc94dfdaf")
 		(property "Reference" "R1705" (at 219.71 147.32 90) (effects (font (size 1.27 1.27))))
 		(property "Value" "1 kΩ" (at 219.71 149.86 90) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "T3K_Dev_Tuning:R_Axial_P7.62mm_or_1206_B_3p81_0_0" (at 219.71 153.67 90) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "T3K_Dev_Tuning:R_Axial_P7.62mm_or_1206" (at 219.71 153.67 90) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 219.71 153.67 90) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Description" "Series limit on the receiver output before JP1701." (at 219.71 153.67 90) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "4f0967df-5857-5daf-a21a-ce8331e8a85b"))
