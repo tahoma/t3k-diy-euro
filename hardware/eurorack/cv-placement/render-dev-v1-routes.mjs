@@ -13,6 +13,13 @@ const layers = new Map([
     ['In2.Cu', '#dcb795'],
     ['B.Cu', '#64b3ec'],
 ]);
+const layerRoles = new Map([
+    ['F.Cu', 'Components and signals'],
+    ['In1.Cu', 'Ground'],
+    ['In2.Cu', 'Power and ground fill'],
+    ['B.Cu', 'Signals'],
+]);
+const groundColors = new Map([['/AGND', '#86cc90'], ['/DGND', '#74c8c4']]);
 const airwire = '#ffce6d';
 
 function forms(source, tag) {
@@ -61,14 +68,18 @@ const vias = forms(board, 'via').map(form => circle(coords(form, 'at'), coords(f
 if (traces.length < 100) throw Error('Missing Dev v1 routes.');
 
 const copperFills = new Map([...layers.keys()].map(layer => [layer, []]));
-for (const region of forms(board, 'filled_polygon')) {
-    const layer = layerName(region);
-    const vertices = [...region.matchAll(/\(xy (\S+) ([^\s)]+)\)/g)];
-    if (!copperFills.has(layer) || vertices.length < 3) {
-        throw Error(`Unexpected filled polygon on ${layer}.`);
+for (const zone of forms(board, 'zone')) {
+    const net = zone.match(/\(net "([^"]+)"\)/)?.[1];
+    for (const region of forms(zone, 'filled_polygon')) {
+        const layer = layerName(region);
+        const vertices = [...region.matchAll(/\(xy (\S+) ([^\s)]+)\)/g)];
+        if (!copperFills.has(layer) || vertices.length < 3) {
+            throw Error(`Unexpected filled polygon on ${layer}.`);
+        }
+        const outline = vertices.map(([, x, y]) => `${x},${y}`).join(' ');
+        const fill = groundColors.get(net) ?? layers.get(layer);
+        copperFills.get(layer).push(`<path d="M${outline}Z" fill="${fill}" fill-rule="evenodd"/>`);
     }
-    const outline = vertices.map(([, x, y]) => `${x},${y}`).join(' ');
-    copperFills.get(layer).push(`<path d="M${outline}Z" fill-rule="evenodd"/>`);
 }
 
 const holes = [];
@@ -97,7 +108,7 @@ const unrouted = report.unconnected_items.flatMap(({ items }) => {
 
 function panel(x, y, width, selected, open = false) {
     const fills = selected.map(layer => (
-        `<g fill="${layers.get(layer)}" opacity="${open ? '0.12' : '0.30'}">`
+        `<g opacity="${open ? '0.12' : selected.length === 1 ? '0.62' : '0.30'}">`
         + copperFills.get(layer).join('')
         + '</g>'
     )).join('');
@@ -126,26 +137,32 @@ const layerViewTop = layerTitleY + 16;
 const height = Math.ceil(layerViewTop + 458 * aspect + 28);
 const layerViews = allLayers.map((layer, index) => {
     const x = 34 + index * 486;
-    return `<text x="${x}" y="${layerTitleY}" fill="${layers.get(layer)}" font-size="25">${layer}</text>`
+    return `<text x="${x}" y="${layerTitleY}" fill="${layers.get(layer)}" font-size="25">${layer} · ${layerRoles.get(layer)}</text>`
         + panel(x, layerViewTop, 458, [layer]);
 }).join('\n');
 const layerKey = allLayers.map((layer, index) => (
     `<text x="${34 + 109 * index}" y="${legendY}" fill="${layers.get(layer)}">${layer}</text>`
 )).join('');
+const groundKey = [...groundColors].map(([net, color], index) => (
+    `<text x="${520 + 148 * index}" y="${legendY}" fill="${color}">${net.slice(1)} fill</text>`
+)).join('');
 const connectivityCaption = unrouted.length
     ? 'Amber lines show the remaining KiCad airwires.'
     : 'KiCad reports every connection routed.';
+const reviewCaption = unrouted.length ? `${unrouted.length} unrouted connections` : 'In1.Cu ground plane';
+const reviewLayers = unrouted.length ? allLayers : ['In1.Cu'];
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1984" height="${height}" viewBox="0 0 1984 ${height}">
 <rect width="1984" height="${height}" fill="#101a22"/>
 <g fill="#edf4fa" font-family="Arial, sans-serif">
 <text x="34" y="57" font-size="42" font-weight="bold">Dev v1 routing</text>
 <text x="1950" y="55" text-anchor="end" font-size="23" fill="#b0c5d6">${right - left} × ${bottom - top} mm · four copper layers</text>
 <text x="34" y="107" font-size="28">Routed copper</text>
-<text x="1008" y="107" font-size="28" fill="${airwire}">${report.unconnected_items.length} unrouted connections</text>
+<text x="1008" y="107" font-size="28" fill="${unrouted.length ? airwire : '#edf4fa'}">${reviewCaption}</text>
 ${panel(34, mainViewTop, 942, allLayers)}
-${panel(1008, mainViewTop, 942, allLayers, true)}
+${panel(1008, mainViewTop, 942, reviewLayers, Boolean(unrouted.length))}
 <g font-size="22">
 ${layerKey}
+${groundKey}
 <text x="1008" y="${legendY}" fill="#b0c5d6">${connectivityCaption}</text>
 </g>
 ${layerViews}

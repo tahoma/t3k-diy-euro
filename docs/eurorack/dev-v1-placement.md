@@ -296,48 +296,42 @@ with the received parts on the first board.
 [All-layer copper vector](figures/dev-v1-routing-layout.svg) ·
 [Assembly rendering source](../../hardware/eurorack/cv-placement/dev-v1-dual-land-study.mjs)
 
-### Ground and power layer review
+### Four-layer routing and ground reference
 
-The connected layout at `09ab60a` needs a dedicated routing pass to meet
-the [layer allocation](decisions/0010-dual-land-passives-and-four-layer-routing.md).
-These lengths are sums of KiCad track centerlines. Copper pours are
-listed separately.
+The active board uses the [agreed four-layer assignment](decisions/0010-dual-land-passives-and-four-layer-routing.md).
+The filled In1.Cu artwork covers 84.5% of the 250 × 190 mm outline. A broad AGND
+pour serves audio and CV, with DGND regions under the power entry, the digital side
+of Seed3, and the display. NT1 remains the only AGND/DGND bond. The clearances at
+MIDI isolation and beneath the guarded SEL.CV summing node stay in place.
 
-| Layer  | Routed track | Ground track | Routing finding                                        |
-| ------ | ------------ | ------------ | -----------------------------------------------------  |
-| F.Cu   | 9.26 m       | 1.00 m       | Use for signals that need the inner ground reference.  |
-| In1.Cu | 2.58 m       | 0.32 m       | Move 2.25 m of non-ground tracks off the ground layer. |
-| In2.Cu | 5.73 m       | 1.12 m       | 1.90 m of supply and bias tracks, 2.71 m of signals.   |
-| B.Cu   | 6.78 m       | 0.97 m       | Check the reference under routes that cross rail gaps. |
+| Layer  | Current allocation                                                        |
+| ------ | ------------------------------------------------------------------------- |
+| F.Cu   | Components, signal routing and local power connections.                   |
+| In1.Cu | Primary AGND and DGND pours and ground tracks.                            |
+| In2.Cu | Power and distributed references, plus ground tracks and local AGND fill. |
+| B.Cu   | Signal routing and local power connections.                               |
 
-At that checkpoint the only In1.Cu pours were two regional AGND fills around the CV
-receivers and SEL supervisor. Together their filled copper covers about
-one third of the board. In2.Cu has no power pours. The right codec output
-uses 119 mm on In1.Cu. The left codec output uses 96 mm on B.Cu beside an
-In2.Cu region with no plane. The SEL ADC signal has 93 mm on In2.Cu. Review
-these routes and their returns together. KiCad DRC checks the configured
-design rules and connectivity. Review reference continuity in the copper
-layout. [TI High-Speed Layout Guidelines](https://www.ti.com/lit/an/scaa082a/scaa082a.pdf)
+In2.Cu distributes the rails on dedicated tracks and pours `CTRL_5V` and
+`CV_RX_2V8` in the receiver area. The codec region uses available In2.Cu copper
+for AGND, stitched to the main analog reference. The original front-side rack
+input and regulator capacitor loops retain their local geometry. The layer
+check found zero signal tracks on In1.Cu or In2.Cu and zero supply tracks on In1.Cu.
 
-The first pass moves 59 supply track segments (102 mm) from In1.Cu to
-In2.Cu at their existing coordinates and clears two unused vias. It also
-joins the two In1.Cu AGND regions with an 11 mm wide corridor at x ≈ 244 mm,
-outside the SEL keepout. Refilling yields one linked zone with a clear
-crossing. KiCad 10.0.8 reports zero DRC, connectivity or schematic parity
-findings on both the saved and refilled copper. About 2.15 m of non-ground
-track remains on In1.Cu.
+The return-path review checks the outer traces against both inner layers. The
+codec fill and stitches improve the reference under the rear audio routes. Some
+B.Cu stretches use the farther In1.Cu reference across openings in the In2.Cu fill.
+The guarded SEL.CV summing-node copper remains on F.Cu. The last 35.64 mm of the
+preset ADC route stays on the outer layers across the display fanout. Include
+ADC settling and both codec noise measurements with the display and USB active
+in [bench qualification #109](https://github.com/tahoma/t3k-diy-euro/issues/109).
+[All four copper layers](figures/dev-v1-routing-layout.svg)
 
-In [#108](https://github.com/tahoma/t3k-diy-euro/issues/108), reserve In1.Cu
-for AGND and DGND. Plan the ground regions and the existing NT1 bond around
-actual return currents, keeping the MIDI isolation and SEL guard clearances.
-Lay out In2.Cu for supply distribution first. Fill available areas with
-the appropriate ground, including AGND behind B.Cu analog routes where
-useful. Route codec, control and digital signals
-on F.Cu and B.Cu against those references. For any short signal
-escape on In2.Cu, document the path, the reason and its reference. Check
-the refilled ground continuity, B.Cu routes over rail boundaries, local
-return transitions and the converter and decoupling loops before releasing
-fabrication outputs. Keep the powered audio and CV measurements in #109.
+The configured KiCad checks report zero unrouted connections, clearance errors
+and schematic parity differences. Four dangling-copper warnings remain on the
+VOL/HIGH bipolar return, display driver and display segment B. Their terminal
+connections were checked after trimming. The footprint, pad, drill, guard and
+isolation geometry matches the previous board. Loading the raw routed board
+in KiCad changes zero track or via net assignments.
 
 ### Bare-board quote and release review
 
