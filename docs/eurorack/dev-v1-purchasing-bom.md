@@ -3,7 +3,7 @@
 Use the [one-board purchasing CSV](dev-v1-purchasing-bom.csv) for [#108](https://github.com/tahoma/t3k-diy-euro/issues/108).
 It reconciles all 535 component references and both assembly choices for every
 resistor and capacitor in the standalone Dev v1 design.
-[Routed Dev v1 and complete passive footprints](https://github.com/tahoma/t3k-diy-euro/tree/1197f3b5eb6bbc5d7dcbb8a2414bb2d551e9efeb/hardware/eurorack/dev-v1)
+[Routed Dev v1 and complete passive footprints](https://github.com/tahoma/t3k-diy-euro/tree/a0103665bdb145ab2bc3434ffc744961fa3e2bda/hardware/eurorack/dev-v1)
 [Routing review](https://github.com/tahoma/t3k-diy-euro/pull/157)
 
 ## First power and stock left audio
@@ -110,6 +110,10 @@ include 16 DNP references. DNP and first-power quantities follow the population
 plan. Select the technology for each populated site and consult the KiCad front
 and back layers for the soldering face. The SMT lands omit paste apertures for
 hand assembly.
+
+On the updated PCB, C201 uses a front-face 0603 alternate. C2800–C2811 share the
+same front-face 0603 SMT candidate across the six parameter receiver cells. The
+16 Panel ID coding sites use front-face 1206 SMT alternatives.
 
 The CSV identifies the exact new SMT order codes in **Alternate one-per-site**.
 **Electrical match, quantity one listed** indicates that the part meets the
