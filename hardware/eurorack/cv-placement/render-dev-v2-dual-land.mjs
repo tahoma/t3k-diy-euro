@@ -20,10 +20,9 @@ const pad = /^\t\t\(pad "([^"]+)" (thru_hole|smd)[\s\S]*?^\t\t\)/gm;
 const model = /^\t\t\(model [\s\S]*?^\t\t\)\n?/gm;
 const localPath = '${KIPRJMOD}/';
 const catalog = {
-    'R_Axial_P7.62mm_or_1206': ['R','R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal','R_1206_3216Metric',[3.81,0],1.55,[1.30,1.75,0.192308],0,true],
-    'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal': ['R',null,'R_1206_3216Metric',[3.81,0],1.55,[1.30,1.75,0.192308],0,false],
-    'C_Radial_P2.50mm_or_1206': ['C','C_Disc_D5.0mm_W2.5mm_P2.50mm','C_1206_3216Metric',[1.25,3],1.5625,[1.325,1.8,.188679],0,true],
-    'C_Disc_D5.0mm_W2.5mm_P2.50mm': ['C',null,'C_0603_1608Metric',[1.25,0],.8625,[1.075,.95,.25],90,false],
+    'R_Axial_P7.62mm_or_1206': ['R','R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal','R_1206_3216Metric',[3.81,0],0],
+    'C_Radial_P2.50mm_or_1206': ['C','C_Disc_D5.0mm_W2.5mm_P2.50mm','C_1206_3216Metric',[1.25,3],0],
+    'C_Disc_D5.0mm_W2.5mm_P2.50mm_or_0603_RightAngle': ['C','C_Disc_D5.0mm_W2.5mm_P2.50mm','C_0603_1608Metric',[1.25,0],90],
 };
 
 const ref = block => block.match(/\(property "Reference" "([^"]+)"/)[1];
@@ -59,7 +58,7 @@ if (!fixedId || val(fixedId) !== fixedIdValue ||
     throw Error(`Dev v2 native source must carry the fixed 0x3 Panel ID with R305 at ${fixedIdValue}`);
 }
 const mechanicalBase = insertBoard(ioBoard, proxies.join('\n'));
-const readSegments = board => [...board.matchAll(/^\t\(segment [^\n]*\)$/gm)].map(([segment])=>segment);
+const readSegments = board => [...board.matchAll(/^\t\(segment(?: [^\n]*\)|\n[\s\S]*?^\t\))/gm)].map(([segment])=>segment);
 const nativeSegments = readSegments(ioBoard);
 const tieKey = (start,end,signal) => JSON.stringify([[start.join(' '),end.join(' ')].sort(),signal]);
 const routedTies = new Set(nativeSegments.map(segment=>{
@@ -84,48 +83,29 @@ const coreFootprints = footprints(fullCore);
 const nativeCoreRefs = footprints(readFileSync(corePath,'utf8'));
 const coreCandidates = [...coreFootprints.keys()].filter(reference=>!nativeCoreRefs.has(reference));
 if (ioCandidates.length!==189 || coreCandidates.length!==58) throw Error('Unexpected CV candidate inventory');
-const sites=[];
-const shortTies=[];
-const dual = mechanicalBase.replace(footprint,(block,library)=>{
-    const type=library.split(':').at(-1);
-    const opts=catalog[type];
-    if (!opts) return block;
-    const [kind,through,chip,center,spacing,dimensions,rotation,existing]=opts;
-    const pads=[...block.matchAll(pad)];
-    const legs=pads.filter(m=>m[2]==='thru_hole').sort((a,b)=>Number(a[1])-Number(b[1]));
-    if (legs.length!==2) throw Error('Unexpected passive pad list on '+ref(block));
-    const placement=pos(block);
-    const openings=[];
-    for (const [index,[lead,pin]] of legs.entries()) {
-        const slide=(index===0?-spacing:spacing);
-        const target=existing?pos(pads.find(m=>m[1]===pin&&m[2]==='smd')[0]).slice(0,2)
-                             :rotation?[center[0],center[1]+slide]:[center[0]+slide,center[1]];
-        const signal=net(lead);
-        if (!signal) throw Error('Missing native passive net for '+ref(block));
-        if (!existing) {
-            const [w,h,corner]=dimensions;
-            openings.push(`\t\t(pad "${pin}" smd roundrect (at ${target.join(' ')} ${placement[2]+rotation}) (size ${w} ${h})\n\t\t\t(layers "F.Cu" "F.Mask") (roundrect_rratio ${corner}) (net ${signal})\n\t\t)`);
+const sites = [];
+for (const [reference, block] of nativeFootprints) {
+    const library = block.match(/\(footprint "([^"]+)"/)[1];
+    const spec = catalog[library.split(':').at(-1)];
+    if (!spec) continue;
+    const [kind, through, smt, center, rotation] = spec;
+    const pads = [...block.matchAll(pad)];
+    if (pads.length !== 4) throw Error('Unexpected alternate pad list on '+reference);
+    for (const pin of ['1', '2']) {
+        const lead = pads.find(match => match[1] === pin && match[2] === 'thru_hole')?.[0];
+        const chip = pads.find(match => match[1] === pin && match[2] === 'smd')?.[0];
+        if (!lead || !chip || !net(lead) || net(lead) !== net(chip)) {
+            throw Error('Missing matched alternate pad net on '+reference+'.'+pin);
         }
-        const start = global(placement,pos(lead));
-        const end = global(placement,target);
-        if (!routedTies.has(tieKey(start,end,signal))) {
-            shortTies.push(`\t(segment (start ${start.join(' ')}) (end ${end.join(' ')})\n\t\t(width 0.20) (layer "F.Cu") (net ${signal}))`);
+        const start = global(pos(block), pos(lead));
+        const end = global(pos(block), pos(chip));
+        if (!routedTies.has(tieKey(start, end, net(lead)))) {
+            throw Error('Missing native alternate pad tie on '+reference+'.'+pin);
         }
     }
-    sites.push({reference:ref(block),value:val(block),kind,source:library,through:through??type,smt:chip,existing,center,rotation});
-    if (existing) return block;
-    let next=block;
-    if (rotation===90) {
-        // The geometry trial uses the 1.40 mm plated land and 3.30 mm depth
-        // screened in ADR 0010. The hole dimensions and pitch stay fixed.
-        next=next.replace(pad,(original,_n,style)=>style==='thru_hole'?original.replace(/\(size 1\.6 1\.6\)/,'(size 1.4 1.4)'):original);
-        next=next.replace(/^\t\t\(fp_rect[\s\S]*?^\t\t\)/gm,item=>item.includes('F.CrtYd')
-            ?item.replace('(start -1.5 -1.5)','(start -1.5 -1.65)').replace('(end 4 1.5)','(end 4 1.65)'):item);
-    }
-    return insertFootprint(next,openings.join('\n'));
-});
-if (sites.length!==44 || shortTies.length!==86) throw Error('Unexpected passive ledger for fixed-ID Dev v2');
-const sameCopper=insertBoard(dual,shortTies.join('\n'));
+    sites.push({reference,value:val(block),kind,source:library,through,smt,center,rotation});
+}
+if (sites.length !== 44) throw Error('Unexpected native passive inventory');
 const byRef = new Map(sites.map(site=>[site.reference,site]));
 
 function partModel(site,smt) {
@@ -153,7 +133,7 @@ function write(name,board,side='top',doRender=true) {
 }
 
 write('dev-v2-comparison-base',preview(mechanicalBase,ioPath,null),'top',false);
-for (const state of ['bare','through-hole','smt-passives']) write(`dev-v2-${state}`,preview(sameCopper,ioPath,state));
+for (const state of ['bare','through-hole','smt-passives']) write(`dev-v2-${state}`,preview(mechanicalBase,ioPath,state));
 write('dev-v2-full-cv-smt',preview(currentFullIo,ioPath,'through-hole'));
 write('processor-v2-full-cv-smt',preview(fullCore,corePath,null));
 const nativeCore = preview(readFileSync(corePath,'utf8'),corePath,null);
@@ -181,11 +161,9 @@ const cvSitesWithPadNets = [
 writeFileSync(join(output,'passive-sites.json'),JSON.stringify({
     nativeDesignatorFootprints:nativeFootprints.size,
     mechanicalProxies:proxies.length,
-    existingAlternateSites:sites.filter(site=>site.existing).length,
-    proposedAlternateSites:sites.filter(site=>!site.existing).length,
+    nativeAlternateSites:sites.length,
     resistors:sites.filter(site=>site.kind==='R').length,
     capacitors:sites.filter(site=>site.kind==='C').length,
-    temporaryLocalTies:shortTies.length,
     nativeSegments:nativeSegments.length,
     overlay:{ioCvSites:ioCandidates.length,processorCvSites:coreCandidates.length,cvSitesWithPadNets,removedNativeRefs},
     sites,
