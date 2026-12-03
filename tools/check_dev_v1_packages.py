@@ -3,6 +3,7 @@
 
 import argparse
 from collections import Counter
+from math import hypot
 from pathlib import Path
 import re
 
@@ -14,6 +15,8 @@ DEFAULT_BOARD = (
     / "hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_pcb"
 )
 PASSIVE_REFERENCE = re.compile(r"[RC]\d+[A-Za-z0-9_]*")
+PANEL_ID_RESISTORS = {"R40", "R41", "R42"} | {f"R{number}" for number in range(303, 316)}
+PANEL_ID_FOOTPRINT = "T3K_Dev_Tuning:R_Axial_P7.62mm_or_1206_IDBank"
 
 
 def passive_lands_match(footprint, pads, smd):
@@ -45,6 +48,18 @@ def passive_lands_match(footprint, pads, smd):
     return footprint.GetFPIDAsString().startswith("T3K_Dev_Tuning:")
 
 
+def capacitor_lands_use_centered_cross(pads):
+    plated = [pad.GetPosition() for pad in pads if pad.GetAttribute() == pcbnew.PAD_ATTRIB_PTH]
+    surface = [pad.GetPosition() for pad in pads if pad.GetAttribute() == pcbnew.PAD_ATTRIB_SMD]
+    leads = plated[1] - plated[0]
+    lands = surface[1] - surface[0]
+    midpoint_delta = plated[0] + plated[1] - surface[0] - surface[1]
+    if hypot(midpoint_delta.x, midpoint_delta.y) > pcbnew.FromMM(0.002):
+        return False
+    dot = abs(leads.x * lands.x + leads.y * lands.y)
+    return dot <= 0.01 * hypot(leads.x, leads.y) * hypot(lands.x, lands.y)
+
+
 def check(board):
     footprints = tuple(board.GetFootprints())
     if not footprints:
@@ -64,6 +79,13 @@ def check(board):
             seen_passives.add(ref)
             if passive_lands_match(footprint, pads, smd):
                 alternates[ref[0]] += 1
+                is_radial_ceramic = ref.startswith("C") and not library_id.startswith(
+                    "T3K_Dev_Tuning:CP_"
+                )
+                if is_radial_ceramic and not capacitor_lands_use_centered_cross(pads):
+                    invalid.append(f"{ref} needs centered perpendicular ceramic lands [{library_id}]")
+                if ref in PANEL_ID_RESISTORS and library_id != PANEL_ID_FOOTPRINT:
+                    invalid.append(f"{ref} needs the common front 1206 footprint [{library_id}]")
             else:
                 invalid.append(f"{ref} needs matching through-hole and hand-solder SMT lands [{library_id}]")
             continue

@@ -14,9 +14,15 @@ sites. The four-layer and Dev-board decisions below still apply.
 
 Dev v1 carries through-hole and hand-solderable SMT lands on every fixed
 resistor and capacitor, including optional and DNP positions. Verify that
-both pad pairs are routed. Use the opposite board face or adjust placement
-and routing when an alternate cannot fit on the original face. Apply this
-coverage to the native board, schematic, and purchasing BOM under
+both pad pairs are routed. Place and check both footprint options before
+committing to routing. Set the land patterns to suit the components and
+leave the traces enough room to pass. Use centered 1206 pads for the
+Panel ID resistor bank and as the default on other axial resistors.
+Place the radial ceramic SMT pair perpendicular to the plated leads.
+Keep the polarized cans on their own manufacturer-derived land pattern.
+Use the opposite board face or adjust placement and routing when an
+alternate cannot fit. Apply this coverage to the native board,
+schematic, and purchasing BOM under
 [#108](https://github.com/tahoma/t3k-diy-euro/issues/108).
 
 Default to through-hole or hand-solderable SMT resistor lands on every

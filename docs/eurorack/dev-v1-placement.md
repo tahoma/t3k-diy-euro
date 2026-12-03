@@ -325,10 +325,22 @@ powered checks and SEL.CV leakage measurements follow in #109.
 The complete PCB has 304 dual-land sites: 241 fixed resistors and 63
 capacitors. That includes every DNP reference. Fit one component per
 populated reference. Each SMT pad pair connects to the same two nets
-as the leaded pads. The 27 resistor and eight capacitor positions with
+as the leaded pads. The 27 resistor and seven capacitor positions with
 rear SMT pads retain their original through-hole drill centers and sizes. The hand-solder lands have exposed
 solder mask and no paste apertures. The procurement BOM identifies the
 SMT package and face for each site.
+
+All 59 radial ceramic capacitors use centered perpendicular SMT pads.
+Separate openings leave a solder-mask web at the 2.5 mm lead pitch.
+The CV receiver banks use the 0603 cross, and seven sites retain a
+1206 cross. Route around the selected lands before settling the copper.
+C1109 moved 0.40 mm to keep the leaded and alternate bodies clear.
+The 16 Panel ID resistors use the same centered front-side 1206 footprint.
+Their 0.90 mm top-side designators sit in the matching silk breaks.
+
+![Consistent through-hole and 1206 lands next to the Panel ID selector](figures/dev-v1-panel-id-lands.png)
+
+[Panel ID vector drawing](figures/dev-v1-panel-id-lands.svg)
 
 Four polarized 10 µF positions, C80/C81/C82/C1220, have 5 mm rear SMT
 can lands. C81's positive terminal goes to AGND and its negative terminal

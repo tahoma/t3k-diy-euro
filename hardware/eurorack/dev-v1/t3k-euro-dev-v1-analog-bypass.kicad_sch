@@ -684,7 +684,7 @@
 		(in_bom yes) (on_board yes) (dnp yes) (uuid "19ae5692-108a-505c-bb14-5f8758105e5c")
 		(property "Reference" "C610" (at 224.79 60.96 0) (effects (font (size 1.27 1.27))))
 		(property "Value" "100 nF" (at 224.79 63.50 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "T3K_Dev_Tuning:C_Disc_D5.0mm_W2.5mm_P2.50mm_or_0603_F0_0p395_1p65_2p105_1p65" (at 217.17 63.50 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "T3K_Dev_Tuning:C_Disc_D5.0mm_W2.5mm_P2.50mm_or_0603_F90_1p25_0p995_1p25_m0p995" (at 217.17 63.50 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 217.17 63.50 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Description" "Ceramic rail bypass. Locate close to U20." (at 217.17 63.50 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "a945020f-501c-56f8-b7c8-f19359297c1d"))

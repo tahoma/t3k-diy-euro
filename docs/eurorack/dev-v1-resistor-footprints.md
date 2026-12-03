@@ -4,7 +4,7 @@ All 241 fixed resistor references on the native Dev v1 PCB have both a
 leaded landing pattern and a 0603, 0805 or 1206 SMT option. This includes
 DNP positions. Fit the specified value at one land per populated
 reference. Potentiometers retain their own through-hole footprints.
-The [two-face board drawing](figures/dev-v1-dual-land-faces.svg) marks
+Use the same centered 1206 pads across all 16 Panel ID resistors and as\nthe placement default elsewhere. The selector footprint has centered\nreference designators with clearance breaks in the top silkscreen.\nThe [two-face board drawing](figures/dev-v1-dual-land-faces.svg) marks
 the locations, and the [purchasing BOM PR](https://github.com/tahoma/t3k-diy-euro/pull/156)
 records the actual SMT package and face at each reference.
 

@@ -1120,7 +1120,7 @@
 		(in_bom yes) (on_board yes) (dnp no) (uuid "3556cc31-0aca-5b47-8515-6268eb005243")
 		(property "Reference" "C201" (at 187.96 45.72 0) (effects (font (size 1.27 1.27))))
 		(property "Value" "100 nF" (at 187.96 48.26 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "T3K_Dev_Tuning:C_Disc_D5.0mm_W2.5mm_P2.50mm_or_0603_B0_m0p355_m1p65_1p355_m1p65" (at 180.34 48.26 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "T3K_Dev_Tuning:C_Disc_D5.0mm_W2.5mm_P2.50mm_or_0603_F90_1p25_0p995_1p25_m0p995" (at 180.34 48.26 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 180.34 48.26 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Description" "Place near the op-amp supply pins." (at 180.34 48.26 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "f7bb1759-2c82-5795-9dab-452eb60b19c1"))
