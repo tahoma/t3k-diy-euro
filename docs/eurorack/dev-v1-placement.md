@@ -275,37 +275,50 @@ lower strip and SEL.CV to the right of its existing jack. The summing node
 stays on top copper, with no vias. Review guard geometry, connector reach,
 mounting, and fabrication pricing before settling the outline.
 
-Local routing closed 84 of the integrated board's 391 airwires. A second
-pass closed another 57, leaving **250 unrouted connections**. It adds
-short F.Cu routes for the PhotoMOS controls and rail supervisor and a
-regional In1.Cu analog return under the six receivers. That fill stops
-before the SEL.CV buffer and summing node. Keep the existing AGND–DGND
-tie and review the receiver and shared supply return paths as routing
-continues.
+The routing candidate closes the remaining 250 connections from PR #153.
+It routes the six parameter transfers from their pots and jacks through
+the protected receivers, probes and Seed-side shunts. It also completes
+the shared supplies, SEL.CV and D26 paths, display I²C and optional MIDI.
+The two regional In1.Cu AGND fills share the existing board return and
+preserve the AGND–DGND net tie. The SEL.CV summing-node copper stays on
+F.Cu with a local VREF_A guard and no vias. A rule area clears the
+back and both inner copper pours beneath the guard.
 
-| Remaining routing area                  | Connections |
-| --------------------------------------- | ----------: |
-| Six parameter paths and receiver supply |         140 |
-| Shared supply and ground                |          59 |
-| SEL.CV and insertion sensing            |          47 |
-| Display I²C                             |           2 |
-| Optional MIDI receive                   |           2 |
-
-KiCad 10.0.8 reported zero physical DRC and schematic parity findings
-both with the saved copper and after a zone refill. Configured ERC
-reported zero findings. The top silkscreen shows 528 of 540 designators
-and retains the writable serial field. Use the assembly layers for
-the remaining designators.
+KiCad 10.0.8 reported zero unrouted connections, physical DRC findings
+and schematic parity findings with the saved copper and after refill.
+Configured ERC reported zero findings, and the package check counted
+196 passive alternate lands. The existing project rule severities remain
+in force. The top silkscreen shows 528 of 540 designators and retains the
+writable serial field. Use the assembly layers for the remaining designators.
 [Assembly options](figures/dev-v1-protected-cv-assembly.png) ·
 [Top silkscreen](figures/dev-v1-protected-cv-silkscreen.png)
 
 ![Dev v1 copper after protected CV integration](figures/dev-v1-protected-cv-routing.png)
 
-KiCad successfully exported all four copper layers, both masks, top
-silkscreen, board outline and separate plated and unplated drills for
-review. The orderable BOM and release package follow the remaining
-routing, rail and return review, fabricator stackup, and component and
-stuffing reconciliation. [Dev v1 design scope](https://github.com/tahoma/t3k-diy-euro/issues/108)
+### Bare-board quote and release review
+
+Quote the 250 × 190 mm bench layout as four-layer 1.6 mm FR-4, with
+1 oz outer copper, 0.5 oz inner copper, lead-free HASL and white top
+silkscreen as the starting profile. Confirm the shop's standard stack,
+finish and price at its actual minimum lot. These are quote inputs.
+[JLCPCB capabilities](https://jlcpcb.com/capabilities/Capabilities?type=1)
+
+The drill data includes 56 plated slots. Thirty have a length less than
+twice their width. Ask the fabricator to confirm those short slots in the
+CAM review, including the 0.8 × 1.5 mm slots on J1701, before changing
+footprints or ordering. JLCPCB publishes a 2:1 requirement for plated
+slots. PCBWay lists shorter slots as a separate process tier.
+[JLCPCB slot rules](https://jlcpcb.com/capabilities/Capabilities?type=1) ·
+[PCBWay slot rules](https://www.pcbway.com/capabilities.html)
+
+Review the regulator and fault-current paths, long ADC routes and their
+returns, slot and hole fit, silk after mask subtraction, and the source
+matched Gerber and separate PTH/NPTH drills. Use the staged purchasing
+BOM and first-power plan for the initial mono bench build. Assembly,
+powered checks and SEL.CV leakage measurements follow in #109.
+[Dev v1 design scope](https://github.com/tahoma/t3k-diy-euro/issues/108) ·
+[Purchasing BOM PR](https://github.com/tahoma/t3k-diy-euro/pull/156) ·
+[First-power plan](dev-v1-bringup.md)
 
 #### Passive package audit before fabrication
 

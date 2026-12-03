@@ -35,13 +35,13 @@ if (outline.length !== 1) throw Error('Expected the single rectangular Dev v1 bo
 const [left, top] = coords(outline[0], 'start');
 const [right, bottom] = coords(outline[0], 'end');
 
-const traces = [...board.matchAll(/^\t\(segment\b[^\n]*\)\)\s*$|^\t\(segment\n[\s\S]+?^\t\)/gm)]
+const traces = [...board.matchAll(/^\t\(segment\b[^\n]*\)[ \t]*\)[ \t]*$|^\t\(segment\n[\s\S]+?^\t\)/gm)]
     .map(([form]) => {
         const layer = form.match(/\(layer "([^"]+)"\)/)[1];
         if (!layers.has(layer)) throw Error(`Unknown copper layer ${layer}`);
         return [layer, path(coords(form, 'start'), coords(form, 'end'), coords(form, 'width')[0])];
     });
-const vias = [...board.matchAll(/^\t\(via\b[^\n]*\)\)\s*$|^\t\(via\n[\s\S]+?^\t\)/gm)]
+const vias = [...board.matchAll(/^\t\(via\b[^\n]*\)[ \t]*\)[ \t]*$|^\t\(via\n[\s\S]+?^\t\)/gm)]
     .map(([form]) => circle(coords(form, 'at'), coords(form, 'size')[0] / 2));
 if (traces.length < 100) throw Error('Missing Dev v1 routes.');
 
@@ -116,6 +116,9 @@ const layerViews = allLayers.map((layer, index) => {
 const layerKey = allLayers.map((layer, index) => (
     `<text x="${34 + 109 * index}" y="${legendY}" fill="${layers.get(layer)}">${layer}</text>`
 )).join('');
+const connectivityCaption = unrouted.length
+    ? 'Amber lines show the remaining KiCad airwires.'
+    : 'KiCad reports every connection routed.';
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1984" height="${height}" viewBox="0 0 1984 ${height}">
 <rect width="1984" height="${height}" fill="#101a22"/>
 <g fill="#edf4fa" font-family="Arial, sans-serif">
@@ -127,7 +130,7 @@ ${panel(34, mainViewTop, 942, allLayers)}
 ${panel(1008, mainViewTop, 942, allLayers, true)}
 <g font-size="22">
 ${layerKey}
-<text x="1008" y="${legendY}" fill="#b0c5d6">Amber lines show the remaining KiCad airwires.</text>
+<text x="1008" y="${legendY}" fill="#b0c5d6">${connectivityCaption}</text>
 </g>
 ${layerViews}
 </g>
