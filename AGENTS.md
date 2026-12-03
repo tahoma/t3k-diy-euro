@@ -269,6 +269,9 @@
   against the assembly geometry as well as the solder-mask and silkscreen DRC checks.
 - Build Dev v1 as one bench PCB with the Seed3, two-digit display and the Mono/Stereo I/O
   superset. Use onboard circuits, jumper disconnects and probe posts for section tests.
+  Bring every otherwise unused Seed3 socket signal to a through-hole bench header.
+  Group the four SPI-capable spares with DGND and switchable Seed digital 3.3 V on J8.
+  Keep the eight reserved presence signals and grounds on J9. Leave JP2 open for first power.
   Keep keyed connectors for external power or the optional 3.3 V I²C accessory bus.
   Use the [dedicated KiCad project](hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_pro), retain the
   Seed-side signal names and domains, and provide all 16 panel-ID settings, default-open section

@@ -378,13 +378,24 @@ Seed3 marks show the module envelope across both socket rows.
 Run `python3 tools/check_dev_v1_silk_clearance.py` from the repository root.
 It tests KiCad's plotted reference strokes against same-face courtyards
 and the nominal fitted Seed3 and pot washer envelopes. The current
-layout has **524 printed references and zero overlaps**. The 16
+layout has **527 printed references and zero overlaps**. The 16
 references without silkscreen remain identifiable on the assembly
 layers. Standard KiCad DRC separately checks silk against solder mask
 and nearby ink. Check an actual-size print with the intended parts at
 the first assembly.
 
 ### Seed3 seating and probe access
+
+The SPI header J8, reserved-presence header J9 and SPI power jumper JP2
+sit beside the fitted module. Probe the posts from above. The nominal
+Seed3 projection clears the J8 and JP2 courtyards by at least 0.68 mm
+and the J9 courtyard by at least 2.88 mm in plan view. Check the actual
+lead housings and probe clips on the assembled board in #109.
+[Breakout pinout](dev-v1-bringup.md#seed3-bench-breakouts)
+
+![Dev v1 bench breakout posts beside the fitted Seed3 projection](figures/dev-v1-seed3-breakouts.png)
+
+[Editable vector](figures/dev-v1-seed3-breakouts.svg)
 
 ![Dev v1 with the Seed3 installed](figures/dev-v1-seed3-installed.png)
 

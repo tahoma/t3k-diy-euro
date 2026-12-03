@@ -43,6 +43,55 @@ analog path after both halves have been assembled and checked independently.
 Use DGND for digital switches and AGND for audio and ADC stimulus. Preserve the
 documented [return and section-isolation plan](dev-v1-control-sections.md).
 
+## Seed3 bench breakouts
+
+Disconnect both headers and leave JP2 open during first power and the
+stock pedal smoke test. Stock firmware uses D1 and D2 as preset switch
+inputs and drives D25 as a preset LED output. The breakouts expose
+unbuffered Seed pins in the 0–3.3 V logic domain. D25 is also A10
+for analog-input tests. Use the ADC limit and its analog reference.
+
+| J8 pin | Signal            | Seed3 contact |
+| -----: | ----------------- | ------------- |
+| 1      | SPI3 MISO         | H2 / D1       |
+| 2      | SPI3 MOSI         | H7 / D6       |
+| 3      | SPI3 SCLK         | H3 / D2       |
+| 4      | Software CS / A10 | H32 / D25     |
+| 5      | SPI_3V3           | H38 via JP2   |
+| 6      | DGND              | H40           |
+
+| J9 pin | Reserved use        | Seed3 contact |
+| -----: | ------------------- | ------------- |
+| 1      | GAIN.CV presence    | H1 / D0       |
+| 2      | VOL.CV presence     | H8 / D7       |
+| 3      | LOW.CV presence     | H9 / D8       |
+| 4      | MID.CV presence     | H10 / D9      |
+| 5      | HIGH.CV presence    | H11 / D10     |
+| 6      | THRSH.CV presence   | H14 / D13     |
+| 7      | Left gate presence  | H36 / D29     |
+| 8      | Right gate presence | H37 / D30     |
+| 9      | DGND                | H40           |
+| 10     | DGND                | H40           |
+
+Treat J8.5 as an accessory supply output with JP2 fitted and leave it
+unconnected for a separately powered accessory. Use a common DGND.
+Connect and disconnect with both circuits powered off. Configure only
+the pins the experiment owns and keep external drivers disabled when
+the Seed or accessory loses power.
+
+For #109, with power off and the Seed removed, verify all pin paths,
+DGND continuity, absence of shorts and isolation from Seed H38 to J8.5
+with JP2 open. With the Seed installed, meter the supply and fit the
+JP2 shunt with power removed. Use a current-limited load to qualify
+J8.5 up to the provisional 10 mA shared expansion target. Count
+simultaneous I²C and MIDI accessory loads against the same board margin.
+Record rail voltage, ripple, startup/shutdown, noise and lack of
+back-powering in USB-only, VIN-only and combined power configurations
+before using a bus-powered accessory. Check SCLK, data and chip-select
+at the chosen harness length and speed. The Seed3 datasheet identifies
+H38 as an output but does not specify an accessory current rating.
+[Seed3 datasheet, Tables 2–3](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Daisy_Seed3_datasheet.pdf#page=7)
+
 ## First power and USB isolation
 
 1. With the Seed out and both VIN shunts open, connect a verified keyed,

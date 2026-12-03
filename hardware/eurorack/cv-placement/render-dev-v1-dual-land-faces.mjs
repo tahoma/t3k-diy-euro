@@ -1,4 +1,4 @@
-// For the selector view, pass selector and the JSON report from check_dev_v1_silk_clearance.py.
+// For the selector or breakouts view, pass its name and the JSON silkscreen clearance report.
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const [input, output, section, silkReport] = process.argv.slice(2);
@@ -147,8 +147,8 @@ function panel(x, y, width, view, face, highlight = null, assembly = null) {
     const pads = selectedPads.map(pad => padShape(pad, face)).join('');
     let annotations = '';
     if (assembly) {
-        const outlines = assembly.obstacles.map(({ points }) =>
-            `<polygon points="${pathPoints(points)}" fill="none" stroke="${colors.quiet}" stroke-width=".075" stroke-dasharray=".27 .19"/>`).join('');
+        const outlines = assembly.obstacles.map(({ points, kind }) =>
+            `<polygon points="${pathPoints(points)}" fill="${kind === 'fitted module' ? '#d1ebbf' : 'none'}" fill-opacity=".16" stroke="${colors.quiet}" stroke-width=".075" stroke-dasharray=".27 .19"/>`).join('');
         const glyphs = assembly.labels.flatMap(({ strokes }) => strokes.map(([a, b, radius]) =>
             `<path d="M${pathPoints([a, b])}" stroke-width="${precision(2 * radius)}"/>`)).join('');
         const marks = forms(board, 'gr_line').filter(line => value(line, 'layer') === `${face}.SilkS`)
@@ -206,6 +206,38 @@ const [backR, backC] = faceCounts('B');
 const allR = footprints.filter(item => item.dual && item.type === 'resistor').length;
 const allC = footprints.filter(item => item.dual && item.type === 'capacitor').length;
 if (allR < 1 || allC < 1) throw Error('No native resistor or capacitor options could be verified.');
+
+if (section === 'breakouts') {
+    if (!silkReport) throw Error('Supply the silkscreen clearance report for this board.');
+    const report = JSON.parse(readFileSync(silkReport, 'utf8'));
+    const refs = new Set(['J8', 'J9', 'JP2']);
+    const assembly = {
+        labels: report.labels.filter(({ side, ref }) => side === 'F' && refs.has(ref)),
+        obstacles: report.obstacles.filter(({ side, ref, kind }) =>
+            side === 'F' && (refs.has(ref) || kind === 'fitted module')),
+    };
+    if (assembly.labels.length !== refs.size) throw Error('Expected three printed breakout references.');
+    const points = assembly.obstacles.flatMap(item => item.points);
+    const xs = points.map(([x]) => x);
+    const ys = points.map(([, y]) => y);
+    const xmin = Math.max(left, Math.floor(Math.min(...xs) - 4));
+    const ymin = Math.max(top, Math.floor(Math.min(...ys) - 3));
+    const view = [xmin, ymin, Math.ceil(Math.max(...xs) + 4 - xmin), Math.ceil(Math.max(...ys) + 3 - ymin)];
+    const contentWidth = Math.min(724, Math.round(920 * view[2] / view[3]));
+    const height = Math.ceil(132 + contentWidth * view[3] / view[2]);
+    const diagram = [
+        `<svg xmlns="http://www.w3.org/2000/svg" width="780" height="${height}" viewBox="0 0 780 ${height}" role="img" aria-labelledby="title">`,
+        '<title id="title">Dev v1 Seed3 bench breakouts</title>',
+        `<rect width="780" height="${height}" fill="#102025"/>`,
+        '<g fill="' + colors.ink + '" font-family="Arial, Helvetica, sans-serif">',
+        '<text x="28" y="47" font-size="33" font-weight="700">Dev v1 Seed3 bench breakouts</text>',
+        '<text x="28" y="77" font-size="19" fill="' + colors.quiet + '">Fitted Seed3 projection shaded · header courtyards dashed</text>',
+        panel((780 - contentWidth) / 2, 104, contentWidth, view, 'F', null, assembly),
+        '</g></svg>',
+    ].join('\n');
+    writeFileSync(output, diagram);
+    process.exit(0);
+}
 
 if (section === 'selector') {
     if (!silkReport) throw Error('Supply the silkscreen clearance report for this board.');
