@@ -46,6 +46,24 @@ The standalone Dev v1 draft uses one PCB, direct Seed3 USB-C and no J1/J2
 mating hardware. The [standalone purchasing BOM](dev-v1-purchasing-bom.md)
 tracks the staged one-board inventory from the protected-CV design.
 
+### Standalone Dev v1 DIP socket purchases
+
+The standalone bench fixture uses 29 sockets. This includes the unpopulated
+device positions U610 and U1701. U20 is the only DIP socket needed for the
+first-power purchase. These are socket hardware prices only. The DIP ICs
+and the four-layer PCB quote are separate.
+[Exact socket parts and distributor prices](dev-v1-purchasing-bom.md#dip-ic-sockets)
+
+| Socket cost in USD        |     1 |      5 |      25 |     100 |       300 |       500 |     1,000 |
+| ------------------------- | ----: | -----: | ------: | ------: | --------: | --------: | --------: |
+| Per fully prepared board  | $7.73 |  $6.74 |   $5.91 |   $5.59 |     $5.17 |     $5.17 |     $5.10 |
+| Full-fixture socket order | $7.73 | $33.72 | $147.77 | $559.26 | $1,551.98 | $2,586.63 | $5,096.11 |
+
+Extended prices use the next lower published U.S. distributor break for each
+order line, checked 2026-12-03. For the DIP-8 socket, the 300, 500 and
+1,000 scenarios carry the last verified 2,520-piece break. Confirm stock,
+tariffs and final prices at checkout. These amounts exclude shipping and tax.
+
 ## Mated SOIC package trial
 
 The consolidated v1 product draft carries one AD823ARZ-R7 on Processing

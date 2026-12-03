@@ -8,6 +8,19 @@
 
 ## Candidates
 
+### Standalone Dev v1 DIP IC sockets
+
+See the [staged purchases](dev-v1-purchasing-bom.md#dip-ic-sockets) for
+counts and distributor listings. The DIP ICs keep their native designators.
+
+| Part                   | Manufacturer    | Manufacturer drawing                                                         | Candidate use                                                        |
+| ---------------------- | --------------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `110-87-304-41-001101` | PRECI-DIP       | [Front and top drawings](https://precidip.com/product/110-87-304-41-001101/) | DIP-4 at U1103 and U1105.                                            |
+| `1-2199298-1`          | TE Connectivity | [Part data and drawing](https://www.te.com/en/product-1-2199298-1.html)      | DIP-6 at the U1701 optional MIDI position. Leave the socket empty.   |
+| `1-2199298-2`          | TE Connectivity | [Part data and drawing](https://www.te.com/en/product-1-2199298-2.html)      | DIP-8 at 24 positions, including U20 for first power and empty U610. |
+| `1-2199298-3`          | TE Connectivity | [Part data and drawing](https://www.te.com/en/product-1-2199298-3.html)      | DIP-14 at U2901.                                                     |
+| `1-2199298-9`          | TE Connectivity | [Part data and drawing](https://www.te.com/en/product-1-2199298-9.html)      | Narrow DIP-28 at U1230.                                              |
+
 ### Standalone Dev v1 passive alternatives
 
 [Purchasing guide and exact per-site choices](dev-v1-purchasing-bom.md#passive-assembly-choices) for [#108](https://github.com/tahoma/t3k-diy-euro/issues/108).

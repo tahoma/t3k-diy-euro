@@ -3,24 +3,24 @@
 Use the [one-board purchasing CSV](dev-v1-purchasing-bom.csv) for [#108](https://github.com/tahoma/t3k-diy-euro/issues/108).
 It reconciles all 538 component references and both assembly choices for every
 resistor and capacitor in the standalone Dev v1 design.
-[Routed Dev v1 and complete passive footprints](https://github.com/tahoma/t3k-diy-euro/tree/09ab60a324f0dad303548cfc4c22942f285cb6b1/hardware/eurorack/dev-v1)
+[Routed Dev v1 and complete passive footprints](https://github.com/tahoma/t3k-diy-euro/tree/82d6d94d5cede2a5fe8e0cc9beb6669030aeb51e/hardware/eurorack/dev-v1)
 [Routing review](https://github.com/tahoma/t3k-diy-euro/pull/157)
 
 ## First power and stock left audio
 
 Filter **First-power quantity** to nonzero and use **First-power references** to see the
-specific sites. The 73 on-board items include two socket strips for J3 and four probe
-posts. Add one verified Seed3, the data cable, stock bench hardware and the reviewed
-ADC stimulus. Add the left analog bypass option, right channel, controls and display
+specific sites. The 74 on-board items include two socket strips for J3, four probe
+posts and the separate DIP-8 socket for U20. Add one verified Seed3, the data
+cable, stock bench hardware and the reviewed ADC stimulus. Add the left analog bypass option, right channel, controls and display
 as the bench reaches their respective tests. [Dev v1 first-power plan](dev-v1-bringup.md)
 
-| Stage                 | Gather or populate                                                                                                                                       |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Inspect power first   | J5, U80, D80–D83, C80–C83, TP80/TP81 and TP481/TP482. Use the current-limited keyed harness. Keep J6 and D84 separate as the optional +5 V branch.       |
-| Bring up the Seed3    | Both J3 sockets, the carrier items, JP1/JP80 and TP1–TP4. Confirm orientation, reach and socket seating with the received Seed3 before fitting it.       |
-| Qualify the left path | Left audio and bypass receiver parts, J106/J7, JP3/JP4/JP201 and the codec/rack posts. Follow the shunt sequence in the first-power plan.                |
-| Set stock ADC levels  | Six ADC shunt headers plus R901/R931/R961/R973/R1003/R1033. Leave each shunt open. Use the isolated Seed-side pins for the qualified fixed-level source. |
-| Check the bench ID    | JP10, R40 for the 0x0 code and TP301/TP302. Populate the other 15 coding legs for the full fixture.                                                      |
+| Stage                 | Gather or populate                                                                                                                                                     |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Inspect power first   | J5, U80, D80–D83, C80–C83, TP80/TP81 and TP481/TP482. Use the current-limited keyed harness. Keep J6 and D84 separate as the optional +5 V branch.                     |
+| Bring up the Seed3    | Both J3 sockets, the carrier items, JP1/JP80 and TP1–TP4. Confirm orientation, reach and socket seating with the received Seed3 before fitting it.                     |
+| Qualify the left path | Fit U20 in its DIP-8 socket. Left audio and bypass receiver parts, J106/J7, JP3/JP4/JP201 and the codec/rack posts. Follow the shunt sequence in the first-power plan. |
+| Set stock ADC levels  | Six ADC shunt headers plus R901/R931/R961/R973/R1003/R1033. Leave each shunt open. Use the isolated Seed-side pins for the qualified fixed-level source.               |
+| Check the bench ID    | JP10, R40 for the 0x0 code and TP301/TP302. Populate the other 15 coding legs for the full fixture.                                                                    |
 
 TP1–TP4 are marked DNP in the sourced KiCad revision. The CSV counts them under a
 **first-power probe override** because the bench worksheet uses them for VIN, return
@@ -56,6 +56,32 @@ isolated parts. The Qwiic branch takes the optional J1220 cable and any
 pull-ups selected after rail and bus measurements. Leave C2 and the encoder
 filter capacitors C60–C62 empty for the first stock run. Supply and signal
 shunt headers can be present with their removable links stored off-board.
+
+### DIP IC sockets
+
+The complete fixture uses 29 soldered sockets and 27 installed DIP ICs.
+Leave the U610 analog bypass and U1701 MIDI optocoupler sockets empty until
+their optional tests. Start with the U20 socket and AD823ANZ for first power
+and stock left audio. The CSV counts socket bodies as separate purchases.
+Their sites are listed under **Notes** and the 538 KiCad references count
+the IC positions once.
+Align the socket notch or pin-1 mark, then match the IC orientation when
+installing it. The five options share 2.54 mm pin pitch and 7.62 mm row spacing.
+Compare the socket tails to the specified 0.8 mm plated holes and review
+nominal fit before fabrication. Check seating and access on the first board in
+[#109](https://github.com/tahoma/t3k-diy-euro/issues/109).
+
+| Size   | Order code             | Full board | First power | USD each for one board | Supplier                                                                                                 |
+| ------ | ---------------------- | ---------: | ----------: | ---------------------: | -------------------------------------------------------------------------------------------------------- |
+| DIP-4  | `110-87-304-41-001101` |          2 |           0 |                  $0.39 | [DigiKey](https://www.digikey.com/en/products/detail/preci-dip/110-87-304-41-001101/3757251)             |
+| DIP-6  | `1-2199298-1`          |          1 |           0 |                  $0.26 | [Mouser](https://www.mouser.com/ProductDetail/TE-Connectivity/1-2199298-1)                               |
+| DIP-8  | `1-2199298-2`          |         24 |           1 |                 $0.226 | [DigiKey](https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/1-2199298-2/5022039) |
+| DIP-14 | `1-2199298-3`          |          1 |           0 |                  $0.28 | [DigiKey](https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/1-2199298-3/5022040) |
+| DIP-28 | `1-2199298-9`          |          1 |           0 |                  $0.99 | [DigiKey](https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/1-2199298-9/5022045) |
+
+The 29 sockets add **$7.73** to the full board and **$0.27** to first power before
+shipping, tax and tariff. The full board uses the DIP-8 quantity break.
+[PRECI-DIP drawing](https://precidip.com/product/110-87-304-41-001101/) · [TE shared drawing](https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocFormat=pdf&DocLang=English&DocNm=2199298&DocType=Customer+Drawing&PartCntxt=1-2199298-9)
 
 ### Seed3 bench breakouts
 
