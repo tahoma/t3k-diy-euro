@@ -228,39 +228,6 @@ isolated protection blocks before BOM and fabrication review. Check the
 long gate probe branches and codec return paths during #109.
 [Dev v1 design #108](https://github.com/tahoma/t3k-diy-euro/issues/108)
 
-### Routing and assembly before CV integration
-
-The preceding layout had 3,846 track segments and 122 vias. KiCad reported 22
-unrouted connections across the four copper layers. The amber lines below
-mark unresolved connections in the captured schematic. This checkpoint predates the native protected CV blocks. [Routing checkpoint](dev-v1-control-sections.md#routing-checkpoint)
-
-![Dev v1 copper and remaining connections](figures/dev-v1-routing-layout.png)
-
-![Bare Dev v1, through-hole assembly and SMT-passive assembly](figures/dev-v1-current-assembly.png)
-
-[Full-size bare board](figures/dev-v1-current-bare.png) ·
-[Through-hole assembly](figures/dev-v1-current-through-hole.png) ·
-[SMT-passive assembly](figures/dev-v1-current-smt-passives.png) ·
-[Routing vector](figures/dev-v1-routing-layout.svg)
-
-Both assembled views include Seed3, the through-hole ICs and the mechanical
-parts. The SMT-passive view fits the chip model in place of the leaded model
-at the PCB's 79 native dual lands (72 resistors and seven capacitors). This pass added
-34 axial/1206 choices while retaining the through-hole pad locations and
-existing copper.
-The broader [placement study](figures/dev-v1-dual-land-assembly.png)
-used a separate overlay to check assembly. The complete native board is
-shown in the [protected CV integration](#native-protected-cv-integration)
-section below.
-
-The top legend identifies 362 of the 365 footprints, marks bench
-supplies and probes, and places the board name and a 25.6 × 4.1 mm
-white serial field in the upper-right corner. Use the schematic and
-KiCad assembly view to locate C1223, R1201 and R1222. Read R309, R311
-and R313 before installing the resistor bodies. Check print legibility
-and the serial-field ink finish at the first-board inspection.
-[Assembly legend guidance](fabrication-waves.md#circuit-board-assembly-legends)
-
 ### Native protected CV integration
 
 Dev v1 now has all six leaded parameter receivers, their regulator and
@@ -294,6 +261,20 @@ serial field remains on the top face.
 
 [Editable rendering source](../../hardware/eurorack/cv-placement/render-dev-v1-dual-land-faces.mjs) ·
 [Full-resolution vector](figures/dev-v1-dual-land-faces.svg)
+
+### Current assembly and copper views
+
+The bare board and both assemblies use the same native PCB. The two
+assemblies show the leaded or SMT choices at fitted resistor and capacitor
+sites. The top legend marks the bench supplies, probes and serial field.
+
+![Current Dev v1 bare board, through-hole assembly and SMT-passive assembly](figures/dev-v1-current-assembly.png)
+
+[Full-size bare board](figures/dev-v1-current-bare.png) ·
+[Through-hole assembly](figures/dev-v1-current-through-hole.png) ·
+[SMT-passive assembly](figures/dev-v1-current-smt-passives.png) ·
+[All-layer copper vector](figures/dev-v1-routing-layout.svg) ·
+[Assembly rendering source](../../hardware/eurorack/cv-placement/dev-v1-dual-land-study.mjs)
 
 ### Ground and power layer review
 
@@ -388,11 +369,17 @@ Across the board, 234 resistors share the centered 1206 pattern.
 
 [Panel ID vector drawing](figures/dev-v1-panel-id-lands.svg)
 
+The [capacitor footprint review](figures/dev-v1-capacitor-lands.svg) shows
+all 63 native sites at one scale. It turns every lead-hole axis horizontal.
+The 90° angle is measured between the two pad-center axes.
+
 Four polarized 10 µF positions, C80/C81/C82/C1220, have front SMT
 lands for 5 mm cans. Each 4.3 mm SMT pair turns 90° relative to the
-plated leads and has its own mask openings and polarity mark. C81's
-positive terminal goes to AGND and its negative terminal to the negative
-rail. C82 moved 1.6 mm and C1220
+plated leads. A centered pattern would overlap the copper of the 2 mm
+pitch lead pattern. Offset the pair to keep the specified can lands,
+separate solder-mask openings and the polarity mark. C81's positive
+terminal goes to AGND and its negative terminal to the negative rail.
+C82 moved 1.6 mm and C1220
 moved 14.6 mm and rotated for clearance with either package. These were
 the only changes to the through-hole placements in the single-face pass.
 Check standoff clearance and regulator behavior

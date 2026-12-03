@@ -15,10 +15,28 @@ const layers = new Map([
 ]);
 const airwire = '#ffce6d';
 
+function forms(source, tag) {
+    const pattern = new RegExp(`^[ \\t]*\\(${tag}\\b`, 'gm');
+    const tokens = /"(?:[^"\\]|\\.)*"|[()]/g;
+    return [...source.matchAll(pattern)].map(match => {
+        tokens.lastIndex = match.index;
+        let depth = 0;
+        for (let token = tokens.exec(source); token; token = tokens.exec(source)) {
+            if (token[0] === '(') depth += 1;
+            if (token[0] === ')' && --depth === 0) return source.slice(match.index, tokens.lastIndex);
+        }
+        throw Error(`Unbalanced ${tag} form`);
+    });
+}
+
 function coords(form, property) {
     const match = form.match(new RegExp(`\\(${property} ([^)]*)\\)`));
     if (!match) throw Error(`Missing ${property} in ${form.slice(0, 80)}`);
     return match[1].split(/\s+/).map(Number);
+}
+
+function layerName(form) {
+    return form.match(/\(layer "([^"]+)"\)/)?.[1];
 }
 
 function path(a, b, width) {
@@ -29,27 +47,23 @@ function circle([x, y], radius) {
     return `<circle cx="${x}" cy="${y}" r="${radius}"/>`;
 }
 
-const outline = [...board.matchAll(/^\t\(gr_rect[\s\S]+?^\t\)/gm)]
-    .map(([form]) => form).filter(form => form.includes('(layer "Edge.Cuts")'));
+const outline = forms(board, 'gr_rect').filter(form => layerName(form) === 'Edge.Cuts');
 if (outline.length !== 1) throw Error('Expected the single rectangular Dev v1 board edge.');
 const [left, top] = coords(outline[0], 'start');
 const [right, bottom] = coords(outline[0], 'end');
 
-const traces = [...board.matchAll(/^\t\(segment\b[^\n]*\)[ \t]*\)[ \t]*$|^\t\(segment\n[\s\S]+?^\t\)/gm)]
-    .map(([form]) => {
-        const layer = form.match(/\(layer "([^"]+)"\)/)[1];
-        if (!layers.has(layer)) throw Error(`Unknown copper layer ${layer}`);
-        return [layer, path(coords(form, 'start'), coords(form, 'end'), coords(form, 'width')[0])];
-    });
-const vias = [...board.matchAll(/^\t\(via\b[^\n]*\)[ \t]*\)[ \t]*$|^\t\(via\n[\s\S]+?^\t\)/gm)]
-    .map(([form]) => circle(coords(form, 'at'), coords(form, 'size')[0] / 2));
+const traces = forms(board, 'segment').map(form => {
+    const layer = layerName(form);
+    if (!layers.has(layer)) throw Error(`Unknown copper layer ${layer}`);
+    return [layer, path(coords(form, 'start'), coords(form, 'end'), coords(form, 'width')[0])];
+});
+const vias = forms(board, 'via').map(form => circle(coords(form, 'at'), coords(form, 'size')[0] / 2));
 if (traces.length < 100) throw Error('Missing Dev v1 routes.');
 
 const copperFills = new Map([...layers.keys()].map(layer => [layer, []]));
-for (const [, layer, points] of board.matchAll(
-    /^\t\t\(filled_polygon\s+\(layer "([^"]+)"\)\s+\(pts\s+(.*?)\s+\)\s+\)/gms,
-)) {
-    const vertices = [...points.matchAll(/\(xy (\S+) ([^\s)]+)\)/g)];
+for (const region of forms(board, 'filled_polygon')) {
+    const layer = layerName(region);
+    const vertices = [...region.matchAll(/\(xy (\S+) ([^\s)]+)\)/g)];
     if (!copperFills.has(layer) || vertices.length < 3) {
         throw Error(`Unexpected filled polygon on ${layer}.`);
     }
@@ -59,10 +73,12 @@ for (const [, layer, points] of board.matchAll(
 
 const holes = [];
 const centers = [];
-for (const [footprint] of board.matchAll(/^\t\(footprint .*?[\s\S]*?^\t\)/gm)) {
+for (const footprint of forms(board, 'footprint')) {
     const [x, y, angle = 0] = coords(footprint, 'at');
     const a = angle * Math.PI / 180;
-    for (const [pad, kind] of footprint.matchAll(/^\t\t\(pad "[^"]*" (thru_hole|np_thru_hole|smd)(?:[^\n]*\)\)$|[\s\S]*?^\t\t\))/gm)) {
+    for (const pad of forms(footprint, 'pad')) {
+        const kind = pad.match(/\(pad "[^"]*" (thru_hole|np_thru_hole|smd)\b/)?.[1];
+        if (!kind) continue;
         const [dx, dy] = coords(pad, 'at');
         const center = [
             Number((x + Math.cos(a) * dx + Math.sin(a) * dy).toFixed(5)),

@@ -96,8 +96,84 @@ function packageOptions(part, ref) {
     return center ? { ...options, center } : options;
 }
 
+function formEnd(source, start) {
+    const tokens = /"(?:[^"\\]|\\.)*"|[()]/g;
+    tokens.lastIndex = start;
+    let depth = 0;
+    for (let token = tokens.exec(source); token; token = tokens.exec(source)) {
+        if (token[0] === '(') depth += 1;
+        if (token[0] === ')' && --depth === 0) return tokens.lastIndex;
+    }
+    throw Error('Unbalanced KiCad form in the render input');
+}
+
+function replaceForms(source, pattern, replacement) {
+    const chunks = [];
+    let from = 0;
+    for (const match of source.matchAll(pattern)) {
+        const end = formEnd(source, match.index);
+        chunks.push(source.slice(from, match.index), replacement(source.slice(match.index, end), match[1]));
+        from = end;
+    }
+    return chunks.join('') + source.slice(from);
+}
+
+function onFootprints(source, replacement) {
+    return nativeReview
+        ? replaceForms(source, /^[ \t]*\(footprint "([^"]+)"/gm, replacement)
+        : source.replace(footprintPattern, replacement);
+}
+
+function hideModels(source) {
+    return nativeReview ? replaceForms(source, /^[ \t]*\(model\b/gm, () => '') : source.replace(modelPattern, '');
+}
+
+function nativeOptions(block, part, ref) {
+    if (!/^[RC]\d+$/.test(ref)) return undefined;
+    const family = ref[0];
+    const alternate = part.match(/_or_(0603|0805|1206|AlCanD5)(?:_|$)/)?.[1];
+    if (!alternate) throw Error(`Unrecognized native alternate at ${ref} (${part})`);
+    const pads = [...block.matchAll(/^[ \t]*\(pad "([^"]+)" (thru_hole|smd)\b/gm)]
+        .map(match => [block.slice(match.index, formEnd(block, match.index)), match[1], match[2]]);
+    const leaded = pads.filter(([, , kind]) => kind === 'thru_hole');
+    const chips = pads.filter(([, , kind]) => kind === 'smd');
+    if (leaded.length !== 2 || chips.length !== 2) throw Error(`Unexpected native pads on ${ref}`);
+    const pad = (pair, pin) => {
+        const match = pair.find(item => item[1] === pin);
+        if (!match) throw Error(`Missing pad ${ref}.${pin}`);
+        return match[0];
+    };
+    const center = block => block.match(/\(at ([-\d.]+) ([-\d.]+)/).slice(1).map(Number);
+    const supply = block => block.match(/\(net ("[^"]+")\)/)?.[1];
+    for (const pin of ['1', '2']) {
+        const chip = pad(chips, pin);
+        if (!chip.includes('(layers "F.Cu" "F.Mask")') || !supply(chip)
+            || supply(chip) !== supply(pad(leaded, pin))) {
+            throw Error(`Native paired lands disagree at ${ref}.${pin}`);
+        }
+    }
+    const [a, b] = ['1', '2'].map(pin => center(pad(chips, pin)));
+    const angle = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI;
+    if (family === 'C') {
+        const [u, v] = ['1', '2'].map(pin => center(pad(leaded, pin)));
+        const dot = (b[0] - a[0]) * (v[0] - u[0]) + (b[1] - a[1]) * (v[1] - u[1]);
+        if (Math.abs(dot) > 0.0001) throw Error(`Expected perpendicular capacitor lands at ${ref}`);
+    }
+    const chipNames = { '0603': '0603_1608Metric', '0805': '0805_2012Metric', '1206': '1206_3216Metric' };
+    const through = family === 'R' ? packages['R_Axial_P7.62mm_or_1206'].through
+        : part.startsWith('C_Radial_') ? 'C_Disc_D5.0mm_W2.5mm_P2.50mm'
+            : part.startsWith('CP_Radial_') ? 'CP_Radial_D5.0mm_P2.00mm' : part.split('_or_')[0];
+    const attr = block.match(/\(attr ([^)]*)\)/)?.[1] ?? '';
+    return {
+        kind: family, through,
+        chip: alternate === 'AlCanD5' ? 'CP_Elec_5x5.8' : `${family}_${chipNames[alternate]}`,
+        center: a.map((value, index) => (value + b[index]) / 2),
+        rotation: angle, existing: true, dnp: attr.split(' ').includes('dnp'),
+    };
+}
+
 function addInside(block, contents) {
-    return block.slice(0, -3) + contents + '\n\t)';
+    return block.replace(/\n[ \t]*\)$/, contents + '\n\t)');
 }
 
 function number(value) {
@@ -172,10 +248,10 @@ function combinedCourtyard(block, options) {
 \t\t)`);
 }
 
-const board = native.replace(footprintPattern, (block, library) => {
+const board = onFootprints(native, (block, library) => {
     const ref = block.match(/\(property "Reference" "([^"]+)"/)[1];
     const part = library.split(':').at(-1);
-    const options = packageOptions(part, ref);
+    const options = nativeReview ? nativeOptions(block, part, ref) : packageOptions(part, ref);
     if (nativeReview && !options?.existing) return block;
     if (!options) {
         if (/^(?:Resistor_THT|Capacitor_THT|T3K_Dev_Tuning):/.test(library)) {
@@ -198,7 +274,9 @@ const board = native.replace(footprintPattern, (block, library) => {
             (_at, prefix) => prefix + newLocation.join(' '));
     }
     sites.push({ ref, kind: options.kind, sourceFootprint: part, value: block.match(/\(property "Value" "([^"]+)"/)?.[1],
-        through: options.through ?? part, smt: options.chip, netted, location: placement(block) });
+        through: options.through ?? part, smt: options.chip, netted, location: placement(block),
+        ...(nativeReview ? { smtOffset: options.center, smtRotation: options.rotation, dnp: options.dnp } : {}),
+    });
     if (options.existing) return block;
     return combinedCourtyard(addedLand(block, legs, options), options);
 });
@@ -214,31 +292,34 @@ function model(path, x, y, z, angle) {
 }
 
 function assembly(variant) {
-    if (variant === 'bare') return copper.replace(modelPattern, '');
-    return copper.replace(footprintPattern, (block, library) => {
+    if (variant === 'bare') return hideModels(copper);
+    return onFootprints(copper, (block, library) => {
         const ref = block.match(/\(property "Reference" "([^"]+)"/)[1];
         if (ref === 'J3' && library.startsWith('T3K_Processor:Seed3_Socket')) {
             seedFound = true;
             return addInside(block, model(seed, 16.65, 1.45, 10.50, -180));
         }
         const part = library.split(':').at(-1);
-        const options = packageOptions(part, ref);
+        const options = nativeReview ? nativeOptions(block, part, ref) : packageOptions(part, ref);
         if (!options || (nativeReview && !options.existing)) return block;
         const smt = variant === 'smt';
+        if (nativeReview && options.dnp) return hideModels(block);
+        if (nativeReview && !smt && hideModels(block) !== block) return block;
         const family = options.kind === 'R' ? 'Resistor' : 'Capacitor';
         const filename = smt ? options.chip : options.through ?? part;
         const path = resolve(modelDirectory, `${family}_${smt ? 'SMD' : 'THT'}.3dshapes`, `${filename}.step`);
         const [x, y] = smt ? options.center : [0, 0];
-        const cleaned = block.replace(modelPattern, '');
+        const cleaned = hideModels(block);
         const populated = nativeReview ? cleaned : cleaned.replace(/(\(attr [^)]*)\bdnp\b/, '$1');
         return addInside(populated, model(path, x, -y, 0, smt ? options.rotation ?? 0 : 0));
     }).replaceAll('${KIPRJMOD}/', dirname(activeBoard) + '/');
 }
 
+const populated = nativeReview ? sites.filter(site => !site.dnp).length : sites.length;
 const modes = [
     ['bare', 'Bare board', 'All alternate lands exposed'],
-    ['through-hole', 'Through-hole assembly', `Leaded passives at ${sites.length} dual-land sites`],
-    ['smt', nativeReview ? 'SMT-passive assembly' : 'SMT assembly', `${sites.length} dual-land sites use chip models`],
+    ['through-hole', 'Through-hole assembly', `Leaded models at ${populated} populated passive sites`],
+    ['smt', nativeReview ? 'SMT-passive assembly' : 'SMT assembly', `SMT models at ${populated} populated passive sites`],
 ];
 const render = !process.argv.includes('--boards-only');
 for (const [variant] of modes) {
@@ -276,7 +357,7 @@ if (render) {
     });
     const title = nativeReview ? 'Dev v1 board assembly' : 'Dev v1 full-CV dual-land placement trial';
     const footer = nativeReview
-        ? 'Both assemblies show Seed3 and the same mechanical parts. The SMT view changes only the fitted dual-land passives.'
+        ? 'Both assemblies show Seed3 and the same mechanical parts. The 16 DNP passive sites stay empty.'
         : 'Both assemblies include Seed3, panel controls and test hardware. Trial placements include optional and unnetted CV parts.';
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="2580" height="770" viewBox="0 0 2580 770">
 <rect width="2580" height="770" fill="#edf2f2"/>

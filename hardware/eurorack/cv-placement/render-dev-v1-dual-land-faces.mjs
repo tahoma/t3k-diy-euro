@@ -1,4 +1,5 @@
-// For the selector or breakouts view, pass its name and the JSON silkscreen clearance report.
+// Pass `capacitors` for the footprint review sheet. The `selector` and `breakouts`
+// views also take a JSON silkscreen clearance report.
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const [input, output, section, silkReport] = process.argv.slice(2);
@@ -206,6 +207,59 @@ const [backR, backC] = faceCounts('B');
 const allR = footprints.filter(item => item.dual && item.type === 'resistor').length;
 const allC = footprints.filter(item => item.dual && item.type === 'capacitor').length;
 if (allR < 1 || allC < 1) throw Error('No native resistor or capacitor options could be verified.');
+
+if (section === 'capacitors') {
+    const columns = 7;
+    const cellWidth = 220;
+    const cellHeight = 160;
+    const width = columns * cellWidth + 48;
+    const capacitors = footprints.filter(footprint => footprint.dual && footprint.type === 'capacitor')
+        .sort((a, b) => Number(a.ref.slice(1)) - Number(b.ref.slice(1)));
+    const height = Math.ceil(capacitors.length / columns) * cellHeight + 135;
+    const cells = capacitors.map(({ ref, pads }, index) => {
+        const leads = pads.filter(pad => pad.type === 'thru_hole')
+            .sort((a, b) => Number(a.number) - Number(b.number));
+        const lands = pads.filter(pad => pad.option === 'capacitor')
+            .sort((a, b) => Number(a.number) - Number(b.number));
+        const [[ax, ay], [bx, by]] = leads.map(pad => pad.center);
+        const origin = [(ax + bx) / 2, (ay + by) / 2];
+        const distance = Math.hypot(bx - ax, by - ay);
+        const u = [(bx - ax) / distance, (by - ay) / distance];
+        const angle = Math.atan2(u[1], u[0]) * 180 / Math.PI;
+        const align = pad => {
+            const [x, y] = pad.center.map((coordinate, axis) => coordinate - origin[axis]);
+            return { ...pad, center: [x * u[0] + y * u[1], y * u[0] - x * u[1]], angle: pad.angle + angle };
+        };
+        const pair = lands.map(align);
+        const [[x1, y1], [x2, y2]] = pair.map(pad => pad.center);
+        if (Math.abs(x1 - x2) >= 0.01 || pair.some(pad => !padOn(pad, 'F'))) {
+            throw Error(`${ref} needs a perpendicular front-facing SMT pair.`);
+        }
+        const offset = Math.hypot(x1 + x2, y1 + y2) > 0.004;
+        const x = 26 + (index % columns) * cellWidth;
+        const y = 112 + Math.floor(index / columns) * cellHeight;
+        const geometry = [...leads.map(align), ...pair].map(pad => padShape(pad, 'F')).join('');
+        return `
+<rect x="${x}" y="${y}" width="${cellWidth - 9}" height="${cellHeight - 9}" rx="5" fill="${colors.substrate}"/>
+<text x="${x + 13}" y="${y + 26}" fill="${colors.ink}" font-size="19" font-weight="700">${ref}</text>
+${offset ? `<text x="${x + cellWidth - 20}" y="${y + 26}" text-anchor="end" fill="${colors.quiet}" font-size="15">Offset can lands</text>` : ''}
+<svg x="${x + 16}" y="${y + 34}" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="${colors.paired}" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M${precision(x1)} ${precision(Math.min(y1, y2) - 1.1)} V${precision(Math.max(y1, y2) + 1.1)}" fill="none" stroke="${colors.capacitor}" stroke-width=".09" stroke-dasharray=".28 .20"/>
+${geometry}
+</svg>`;
+    });
+    writeFileSync(output, `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title">
+<title id="title">Dev v1 capacitor footprint review</title>
+<rect width="${width}" height="${height}" fill="#102025"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="26" y="49" fill="${colors.ink}" font-size="36" font-weight="700">Dev v1 capacitor footprint review</text>
+<text x="26" y="82" fill="${colors.quiet}" font-size="19">${capacitors.length} native footprints at one scale · lead-hole axes turned horizontal for comparison</text>
+<g fill="${colors.ink}" font-size="19">${key(width - 520, 82, 'paired', 'Leaded holes')}${key(width - 340, 82, 'capacitor', 'Front SMT pads')}</g>
+${cells.join('\n')}
+</g></svg>\n`);
+    process.exit(0);
+}
 
 if (section === 'breakouts') {
     if (!silkReport) throw Error('Supply the silkscreen clearance report for this board.');

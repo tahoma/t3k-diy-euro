@@ -113,14 +113,11 @@ still require a Dev test.
 [KiCad study board](../../../hardware/eurorack/cv-placement/dual-land-capacitor-study.kicad_pcb) ·
 [Assembly renderer](../../../hardware/eurorack/cv-placement/render-dual-land-capacitor.mjs)
 
-![Same dual-land board shown bare, with through-hole parts, and with SMT parts](../figures/dual-land-surface.png)
-
-This routed demonstration uses the actual Dev 7.62 mm axial and 2.50 mm
-radial dual-land footprints and a proposed compact 5.08 mm axial/0805
-footprint. The three KiCad renders change only the 3D model assignments.
-The board geometry, copper, drills and mask share one source. Use it to
-compare assembly access before assigning alternate footprints to the
-actual boards. [Editable mockup generator](../../../hardware/eurorack/cv-placement/dual-land-surface.mjs)
+Use the current Dev v1 PCB drawings to review the assembly options and
+every capacitor land pair at a common scale. The standalone experiment
+above records the geometry that led to the centered ceramic pattern.
+[Native assembly views](../dev-v1-placement.md#native-protected-cv-integration) ·
+[Capacitor footprint review](../figures/dev-v1-capacitor-lands.svg)
 
 The five KiCad circuit drafts declare four copper layers. KiCad
 exported all four copper layers on each draft and existing open

@@ -154,7 +154,7 @@ includes hand-solder lands with independent mask openings. The reference
 designators below identify the bypass tuning sites on Dev v1 and Dev v2.
 [Assembly policy](decisions/0010-dual-land-passives-and-four-layer-routing.md)
 [Axial resistor footprint preview](figures/dev-v1-axial-or-1206.png) ·
-[Radial capacitor footprint preview](figures/dev-v1-radial-or-1206.png)
+[Native Dev v1 capacitor footprint review](figures/dev-v1-capacitor-lands.svg)
 
 | Tuning function                  | Left   | Right    |
 | -------------------------------- | ------ | -------- |
