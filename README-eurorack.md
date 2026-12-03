@@ -140,6 +140,7 @@ See the [MIDI evaluation](docs/eurorack/midi-evaluation.md) and
 | [Interfaces](docs/eurorack/interfaces.md)                                 | Electrical/control contracts and frozen v1 resource allocation.                                                        |
 | [Inter-board interface draft](docs/eurorack/dev-v1-board-interface.md)    | Shared processor, I/O board responsibilities, pinout and trial connector spacing.                                      |
 | [KiCad projects](hardware/eurorack/README.md)                             | Standalone Dev v1, processor-mated Dev v2, shared Processor, Mono v1 and Stereo v1.                                    |
+| [Dev v1 layout and fabrication review](docs/eurorack/dev-v1-placement.md) | Current standalone board, assembly and routing views, fab checks, BOM and bring-up links.                              |
 | [V1 design BOM and cost model](docs/eurorack/v1-design-bom.md)            | Component allowances and PCB fabrication budgets from one to 1,000 units.                                              |
 | [Decisions](docs/eurorack/decisions/README.md)                            | Accepted choices, proposals, evidence and consequences.                                                                |
 | [Roadmap](docs/eurorack/roadmap.md)                                       | Issue scopes, status snapshots and dependencies; coordinated in [#1](https://github.com/tahoma/t3k-diy-euro/issues/1). |

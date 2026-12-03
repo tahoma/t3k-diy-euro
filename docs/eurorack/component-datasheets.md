@@ -190,7 +190,7 @@ Preserve through-hole connectors, pots, encoder, switches and jacks.
 ### Dev v1 panel ID selector
 
 | Part                                | Datasheet or drawing                                                                                   | Candidate use                                                                                                                                           |
-| ---                                 | ---                                                                                                    | ---                                                                                                                                                     |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Samtec `TSW-116-07-G-D`             | [TSW header drawing](https://www.samtec.com/products/tsw-116-07-g-d)                                   | Through-hole 2 × 16 JP10.                                                                                                                               |
 | Samtec `SNT-100-BK-G-H`             | [SNT handled shunt drawing](https://www.samtec.com/products/snt-100-bk-g-h)                            | One handled removable shunt for JP10.                                                                                                                   |
 | TE Connectivity `YR1B10KCC`         | [Neohm YR1 specifications and drawing](https://www.te.com/en/product-1622796-6.html)                   | 10 kΩ ±0.1% axial ID pull-up on the processor. [DigiKey](https://www.digikey.com/en/products/detail/te-connectivity-passive-product/YR1B10KCC/2389737). |
@@ -253,7 +253,7 @@ for [#20](https://github.com/tahoma/t3k-diy-euro/issues/20).
 | Kycon `STX-353K7A-6N-KTTR` | [Drawing](https://www.mouser.com/datasheet/2/222/Kycon_03072018_STX-353K7A-6N-KTTR-1310118.pdf) · [Mouser](https://www.mouser.com/ProductDetail/Kycon/STX-353K7A-6N-KTTR)                  | Top-entry through-hole part with one switch. Drawing shows a switch terminal contacting the inserted tip. |
 | Amphenol `ACJS-MV35-5`     | [Drawing](https://www.amphenol-sine.com/pdf/datasheet/ACJS-MV35-5.pdf) · [DigiKey](https://www.digikey.com/en/products/detail/amphenol-audio/ACJS-MV35-5/10443422)                         | Vertical through-hole tip and ring normals. Larger 15.8 × 15.8 mm body, fit unchecked.                    |
 
-See the [Dev v1 fit study](dev-v1-control-sections.md#optional-plug-insertion-fit-study).
+See the [Dev v1 plug-insertion circuit and fit](dev-v1-control-sections.md#dev-v1-plug-insertion-sensing).
 
 ### Indicators, switches, and connectors
 

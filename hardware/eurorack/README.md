@@ -5,7 +5,7 @@ Open the projects in KiCad 10. Each main project uses landscape US Letter
 
 | Project                                                           | Role                                                                                     |
 | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| [Single-board Dev v1](dev-v1/t3k-euro-dev-v1.kicad_pro)           | Bench Seed3, power and Mono/Stereo I/O in one schematic draft. Selectable front-end ID.  |
+| [Single-board Dev v1](dev-v1/t3k-euro-dev-v1.kicad_pro)           | Routed bench PCB with Seed3, full Mono/Stereo I/O and all 16 front-end IDs.              |
 | [Shared processing board](processor/t3k-euro-processor.kicad_pro) | Seed3 and the common processing circuitry. Includes the provisional 28 × 113 mm outline. |
 | [Mono v1 I/O](mono-v1-io/t3k-euro-mono-v1-io.kicad_pro)           | 8 HP product front end target. Front-end ID 0x1.                                         |
 | [Stereo v1 I/O](stereo-v1-io/t3k-euro-stereo-v1-io.kicad_pro)     | 10 HP euT3Ks front end target. Front-end ID 0x2.                                         |
@@ -15,7 +15,7 @@ Use the [inter-board draft](../../docs/eurorack/dev-v1-board-interface.md) for b
 candidate connector numbering and spacing. Use the [panel studies](../../docs/eurorack/front-panel-sketch.md)
 for control positions and provisional envelopes.
 
-[Early 3D board previews](../../docs/eurorack/board-mockups.md) ·
+[Board and assembly views](../../docs/eurorack/board-mockups.md) ·
 [Fabrication waves](../../docs/eurorack/fabrication-waves.md) ·
 [Dev v2 fixture](../../docs/eurorack/dev-v2-mated-fixture.md)
 
@@ -66,43 +66,34 @@ the left codec output to its driver. Power-source selection, VIN isolation and t
 left codec output bridge are on standalone Dev v1 for the
 [bench checks](../../docs/eurorack/dev-v1-board-interface.md#dev-v1-bench-power-draft-14).
 
-Overview previews for [single-board Dev v1](../../docs/eurorack/figures/dev-v1-standalone-overview.png),
-[Mono v1](../../docs/eurorack/figures/mono-v1-io-overview.png),
+Overview previews for [Mono v1](../../docs/eurorack/figures/mono-v1-io-overview.png),
 [Stereo v1](../../docs/eurorack/figures/stereo-v1-io-overview.png) and
 [the shared processor](../../docs/eurorack/figures/processor-overview.png).
 
-Use the single-board Dev v1 project to develop the bench power, Seed3 carrier and left audio
-first. After assembly, run the stock audio and USB smoke tests before the four-slot encoder
-milestone. [#108 design](https://github.com/tahoma/t3k-diy-euro/issues/108) ·
+## Dev v1 bench board
+
+Open the [Board overview](dev-v1/t3k-euro-dev-v1.kicad_sch) for the circuit
+hierarchy and the [routed PCB](dev-v1/t3k-euro-dev-v1.kicad_pcb) for the native
+layout. The [layout and fabrication review](../../docs/eurorack/dev-v1-placement.md)
+links the current assembly and copper figures, drilling checks, and shop quote
+specification. Use the [purchasing BOM](../../docs/eurorack/dev-v1-purchasing-bom.md)
+to stage the first-power and full-fixture orders.
+
+After assembly, use the [first-power and stock pedal smoke plan](../../docs/eurorack/dev-v1-bringup.md).
+Qualify bench power, left audio and the Seed3 USB connection before exercising
+the push encoder on the existing four-slot workflow. [#108 design](https://github.com/tahoma/t3k-diy-euro/issues/108) ·
 [#109 assembly and checks](https://github.com/tahoma/t3k-diy-euro/issues/109) ·
 [#3 stock smoke test](https://github.com/tahoma/t3k-diy-euro/issues/3) ·
 [#95 encoder milestone](https://github.com/tahoma/t3k-diy-euro/issues/95)
 
-For stock bring-up, set defined levels at all six pedal ADCs and isolate new circuits from the
-pedal's D1–D4 selector and D24–D27 LED outputs. The stock code starts on preset 1 with no
-selector position asserted. An isolated pedal-compatible selector can exercise the other three
-positions before #95. See the [pedal pin definitions](../../t3k_pedal.h) and
-[#108](https://github.com/tahoma/t3k-diy-euro/issues/108)'s planned bench configuration.
+- [Bench power and 16-pin rack inlet](../../docs/eurorack/dev-v1-board-interface.md#dev-v1-bench-power-draft-14)
+- [Left and right audio and the 16-code Panel ID selector](../../docs/eurorack/dev-v1-audio-and-id.md)
+- [Pot/CV conditioning, plug detection, SEL encoder and SEL.CV](../../docs/eurorack/dev-v1-control-sections.md)
+- [Bypass controls and optional analog bypass](../../docs/eurorack/dev-v1-bypass-controls.md)
+- [Onboard display, FX indicators and I²C accessory provision](../../docs/eurorack/dev-v1-indicators.md)
+- [Optional onboard MIDI and Select Bus experiments](../../docs/eurorack/dev-v1-midi-select-bus.md#standalone-dev-v1)
 
-The schematic captures both audio and bypass paths, the SEL encoder and all 16 ID positions.
-Review the [standalone placement draft](../../docs/eurorack/dev-v1-placement.md)
-and [first-power plan](../../docs/eurorack/dev-v1-bringup.md) before layout release.
-The six parameter pots and normalled CV jacks have separate raw and return
-probe posts and default-open ADC shunts. SEL.CV retains independent probe
-posts and shunts for A6 and D26. Use the existing posts for bounded bench
-stimuli while the through-hole conditioner designs are developed.
-The optional left analog bypass shares the gate or toggle command. The [onboard FX and two-digit display](../../docs/eurorack/dev-v1-indicators.md)
-use independent shunts. The optional 3.3 V I²C accessory branch uses a
-stock Qwiic adapter cable. The ordinary control bank retains its onboard pot
-references. The optional
-[serial receiver](../../docs/eurorack/dev-v1-midi-select-bus.md#standalone-dev-v1)
-supports isolated MIDI and a conditioned Select Bus input. See the
-[#14 power draft](../../docs/eurorack/dev-v1-board-interface.md#dev-v1-bench-power-draft-14),
-[audio and ID guide](../../docs/eurorack/dev-v1-audio-and-id.md) and
-[#18 bypass guide](../../docs/eurorack/dev-v1-bypass-controls.md). The [control-section plan](../../docs/eurorack/dev-v1-control-sections.md)
-tracks stage isolation for the full Mono/Stereo input inventory. The
-[product I/O drafts](../../docs/eurorack/product-io-draft.md) use **Processing board interface**,
-fixed jack and gate circuits, and exposed probe pads.
+## Standalone circuit prototypes and product references
 
 The [#15 parameter and SEL.CV prototypes](../../docs/eurorack/protected-cv-prototypes.md),
 [#18 plug-in analog bypass adapter](../../docs/eurorack/dev-v1-bypass-controls.md), and

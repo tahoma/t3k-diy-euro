@@ -64,7 +64,8 @@ are from largest-first placement with circuit-region and part anchors,
 a 0.50 mm grid, a 0.5 mm board-edge setback, and 0.15 mm around
 opposite-face plated pad projections.
 
-![Through-hole Dev v1 full CV placement](figures/dev-v1-full-cv-top.png)
+Standalone Dev v1 now integrates CV conditioning in the routed bench PCB.
+[Current Dev v1 layout](dev-v1-placement.md)
 
 ![Dev v2 I/O control and display placement before adding the candidate CV circuitry](figures/dev-v2-cv-overlay.png)
 
@@ -121,22 +122,8 @@ changing the schematic interface.
 
 ## Dual-land passive placement
 
-![Dev v1 full-CV placement bare, with through-hole passives, and with SMT passives](figures/dev-v1-dual-land-assembly.png)
-
-The standalone Dev v1 mockup uses the full 542-footprint CV overlay and
-shows both package choices at **260 resistor and 71 capacitor sites** on
-the same 220 × 155 mm outline. Both assemblies include the Seed3. The
-two leaded and SMT options share one copper and drill design. Five
-unnetted CV trial sites move slightly, and the two power-capacitor
-alternates are offset to clear the existing rail trace and nearby lands.
-The four SMT bulk-capacitor bodies illustrate package envelopes.
-
-The four-layer copy had **zero DRC errors**. The 499 open connections
-from the original overlay remain and 213 added CV parts still have no
-pad nets. KiCad reports 257 library and 203 silkscreen warnings. The
-render demonstrates provisional fit. Package equivalence, guarded-node
-leakage, solder access, silkscreen and routing still need design review.
-[Dev v1 renderer and review-board generator](../../hardware/eurorack/cv-placement/dev-v1-dual-land-study.mjs)
+See the [routed Dev v1 board and assembly choices](dev-v1-placement.md#current-assembly-and-copper-views)
+for the standalone fixture.
 
 The product trial added 92 local ties across 46 placed axial resistor
 sites. Processor had 21 sites, Mono had 13, and the provisional Stereo

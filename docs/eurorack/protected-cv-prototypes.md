@@ -63,15 +63,16 @@ separate paths. The test nodes expose raw and isolated signals. JP1101 isolates 
 Keep JP1102 open with stock pedal firmware, which drives D26. The retained
 probe posts expose the tip, jack normal, and each side of the isolation shunts.
 Power-state references are at TP4 (H21), H38 and TP80.
-[Raw probe drawing](figures/dev-v1-sel-cv-raw-probes.png) ·
-[Seed and stimulus probes](figures/dev-v1-sel-cv-seed-probes.png)
+[Stand-alone CV split and probe map](dev-v1-control-sections.md#io-and-processing-split-jumpers) ·
+[SEL.CV isolation schematic](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-sel-cv-isolation.kicad_sch)
 
 The jack footprint is a trial mapping. Verify the exact Qingpu body, contacts
 and pad assignment. Before either link is closed, qualify the 2.2 MΩ buffer,
 the 4.0 µA total current ceiling, all 61 positions from a 1 kΩ source including
 patched 0 V, and the mixed-power cases. Probe the tip with at least 100 MΩ
 and the normal contact with at least 1 GΩ where practical. Record probe leakage.
-[Earlier buffer and detector study](figures/dev-v1-sel-cv-buffer.png)
+[Dev v1 SEL.CV buffer](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-sel-cv-buffer.kicad_sch) ·
+[Dev v1 D26 presence receiver](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-sel-cv-normal.kicad_sch)
 
 Keep the Seed-facing SEL.CV and D26 links open for initial tests with stock
 pedal firmware. Verify the positive-slope conditioned response, both powered and with

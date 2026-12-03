@@ -8,10 +8,10 @@ Open **Left bypass command** or **Right bypass command** in the Dev v1 project.
 The separate plug-in adapter is available for bench tests.
 
 - [Dev v1 left bypass command](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-bypass-left.kicad_sch)
-- [Onboard analog switch](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-analog-bypass.kicad_sch) · [Schematic preview](figures/dev-v1-analog-bypass-draft.png)
-- [Plug-in adapter project](../../hardware/eurorack/dev-v1-io/optional-bypass-adapter/t3k-euro-dev-v1-bypass-adapter.kicad_pro) · [Schematic preview](figures/dev-v1-bypass-adapter-draft.png)
+- [Onboard analog switch](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-analog-bypass.kicad_sch)
+- [Plug-in adapter project](../../hardware/eurorack/dev-v1-io/optional-bypass-adapter/t3k-euro-dev-v1-bypass-adapter.kicad_pro)
 - [Plug-in adapter schematic](../../hardware/eurorack/dev-v1-io/optional-bypass-adapter/t3k-euro-dev-v1-bypass-adapter.kicad_sch)
-- [Shared processor project](../../hardware/eurorack/processor/t3k-euro-processor.kicad_pro), **Bypass receivers** · [Receiver preview](figures/processor-left-bypass-draft.png)
+- [Shared processor bypass receiver schematic](../../hardware/eurorack/processor/t3k-euro-processor-bypass.kicad_sch)
 
 ## One command, two links
 
@@ -19,6 +19,10 @@ The normally closed jack contact selects the debounced maintained toggle
 with no plug. Inserting a plug gives the gate tip priority, even when the
 gate is low. The gate has its own divider, negative clamp and hysteresis.
 The toggle-only RC leaves short external gate pulses on the fast path.
+The Same Sky bypass jacks expose separate ring-normal flags through
+JP3007 and JP3008 for bench experiments. The gate command stays on the tip path.
+[Plug-insertion checks](dev-v1-bringup.md#plug-insertion-checks)
+
 On standalone Dev v1, JP202 connects the onboard CTRL_5V supply to the
 left bypass conditioner. Start with it open. Use the local supply and ground posts for checking the rail.
 On standalone Dev v1, use TP401 to probe BYPASS_H and TP402 to probe PROCESS_H.
@@ -66,8 +70,7 @@ JP11 open with the stock pedal firmware, which uses D24 for an LED.
 TP251/252 expose PROCESS_H and BYPASS_H, TP253 GATE_REF, TP254 local
 +5 V and TP255 DGND. The analog experiment uses the left path.
 [Dev v1 right bypass schematic](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-bypass-right.kicad_sch) ·
-[Earlier gate and toggle preview](figures/dev-v1-right-bypass-draft.png) ·
-[Earlier right open-drain output preview](figures/dev-v1-right-bypass-output-draft.png)
+[Right open-drain output schematic](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-bypass-right-output.kicad_sch)
 
 ## Optional selector checkout
 

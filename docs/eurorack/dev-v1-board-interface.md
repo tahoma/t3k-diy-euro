@@ -32,12 +32,12 @@ measures the first populated pair.
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Shared processor   | Rack power and protected rails, +5 V regulator, hardwired Seed3 VIN and left audio stage, left bypass receiver, both bypass pull-ups, encoder bias and filters, ID reference, MIDI RX provision and USB service.                                        |
 | Mated I/O boards   | Audio jacks and physical normaling, pots and CV jacks, bypass jack/toggle conditioning, encoder contacts, local display and FX, and the ID coding resistor.                                                                                             |
-| Dev v2 fixture     | Right audio stage and bypass receiver, stereo jack/control inventory, I/O section shunts and probe posts, and fixed ID 0x3 (2.7 kΩ).                                                                                                                      |
+| Dev v2 fixture     | Right audio stage and bypass receiver, stereo jack/control inventory, I/O section shunts and probe posts, and fixed ID 0x3 (2.7 kΩ).                                                                                                                    |
 | Mono v1 (ID 0x1)   | Left panel audio, bypass and FX. Grounds the unused right codec input at J2.3 and leaves J2.7, right bypass and right FX open.                                                                                                                          |
 | Stereo v1 (ID 0x2) | Right audio stage and bypass receiver, both audio jack and bypass pairs, and shared parameter controls and selector. LEFT/MONO normaling remains with #17.                                                                                              |
 
-The [Dev v1 control-section plan](dev-v1-control-sections.md) lists the full bench inventory,
-current draft coverage, inter-board signals and isolated test sequence.
+The [Dev v1 control and isolation guide](dev-v1-control-sections.md) lists the full bench inventory,
+its local shunts, and the equivalent inter-board signals on the mated designs.
 The [product schematics](product-io-draft.md) show how the fixed jack, bypass and ID circuits mate to the common stages. The [bench serial receiver](dev-v1-midi-select-bus.md)
 uses the processor-local expansion header.
 Use the [16-position Dev selector](dev-v1-audio-and-id.md#panel-id-shunt)
@@ -71,32 +71,19 @@ with each GPIO. C60–C62 allow optional 10 nF edge filtering at the GPIO ends.
 Start with those capacitors unpopulated and qualify bias, reset and fast turns
 with the selected encoder and #95 firmware. Leave JP31–JP33 open during stock
 pedal bring-up on Dev v1.
-[Processor connector and encoder sheet](figures/processor-interface-encoder-draft.png)
+[Processor connector and encoder sheet](../../hardware/eurorack/processor/t3k-euro-processor-interboard.kicad_sch) ·
+[Standalone Dev v1 encoder filter sheet](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-encoder-filter.kicad_sch)
 
 ### First Mono audio with the pedal firmware
 
 Use standalone Dev v1, or another qualified pedal-compatible fixture, to exercise the Mono
-signal path with an unchanged pedal build and the existing four-slot companion app.
-Follow [hardware qualification](hardware-compatibility.md#board-qualification-checklist)
-for supply, target identification, and restoration before applying power or flashing.
-
-- Check continuity and GPIO direction with all power removed. The pedal firmware drives
-  D24–D27 as preset LEDs. Disconnect any I/O drivers on D24 (right bypass), D25 (SPI spare),
-  and D26 (PRESET CV presence). Leave D27 open or verify its right FX load is suitable.
-  Leave J8 and J9 unplugged and the SPI 3.3 V link JP2 open.
-  Isolate the encoder phases on D3/D4 and leave the four pedal selector inputs D1–D4 open
-  to boot preset 1. A temporary selector that grounds one input at a time can check all
-  four positions.
-- Start with the conditioned left audio input and output, the six shared ADC channels
-  A0–A5, and D23 held inactive or wired to a pedal-style momentary switch. Check dry and
-  processed audio with a known working bank containing a model in slot 1. Exercise the
-  pots, upload the four-slot bank with the existing app, and verify it loads after reboot.
-- Record the board and firmware revisions, the fixture, and what passed under
-  [#3](https://github.com/tahoma/t3k-diy-euro/issues/3).
-- In [#95](https://github.com/tahoma/t3k-diy-euro/issues/95), use the production push
-  encoder with a Mono test build and the same four-slot app and bank format. Verify
-  turn-to-browse and push-to-load on a bank with four populated slots. Test the display,
-  preset CV, and maintained bypass once their firmware is available.
+signal path with an unchanged pedal build, the existing companion app, and a four-slot bank.
+The [stock-audio procedure](dev-v1-bringup.md#stock-mono-audio-and-four-slot-bank)
+specifies the isolated Seed pins, fixed ADC levels, left audio links, and onboard USB test.
+Record the fixture and results in [#3](https://github.com/tahoma/t3k-diy-euro/issues/3)
+and [#109](https://github.com/tahoma/t3k-diy-euro/issues/109). Then use the same bank and app
+for the first encoder firmware test in [#95](https://github.com/tahoma/t3k-diy-euro/issues/95).
+[Seed3 qualification checklist](hardware-compatibility.md#board-qualification-checklist)
 
 ### Standalone Seed3 GPIO access
 
@@ -104,8 +91,10 @@ Dev v1 brings all 12 otherwise unused Seed3 socket contacts to
 through-hole bench headers. J8 groups the four generic SPI-capable
 spares, DGND, and digital 3.3 V from H38 through the normally open JP2.
 J9 provides eight reserved presence lines and two DGND posts. The
-headers expose the logic pins directly. Firmware assigns their roles
-as needed for each experiment. Pin 1 is marked on both board headers.
+onboard detectors reach those lines through JP3001–JP3008. The optional
+MIDI plug detector can reach D6 on J8.2 through JP1702. Keep those shunts
+open through stock bring-up and leave JP1702 open for SPI testing.
+Pin 1 is marked on both board headers.
 [Pinout and first-power checks](dev-v1-bringup.md#seed3-bench-breakouts)
 
 ### Power, service and reference
@@ -148,7 +137,8 @@ as needed for each experiment. Pin 1 is marked on both board headers.
 
 Open **Bench power and service** and **Seed3 carrier** in the
 [single-board Dev v1 project](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_pro).
-See the [rack inlet and source selector drawing](figures/dev-v1-rack-power.png).
+[Rack inlet and source selectors](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-power.kicad_sch) ·
+[Seed3 VIN source and isolation](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-seed3.kicad_sch)
 
 On Dev v1, J5 is a keyed 16-pin inlet for the bench fixture or rack ribbon. Match
 pin 1 and the red stripe to −12 V. Pins 1–2 are −12 V, 3–8 are DGND, 9–10
@@ -181,22 +171,11 @@ converter operation, rail isolation and USB backfeed on the assembled board.
 [RECOM converter](https://recom-power.com/pdf/Innoline/R-78E-0.5.pdf) ·
 [Seed3 power, datasheet pp. 10–12](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Daisy_Seed3_datasheet.pdf#page=10)
 
-1. With USB and supplies disconnected and Seed removed, verify the J5 negative stripe,
-   continuity through the protection circuits and the AGND/DGND bond. Start with the
-   signal links, JP82 and both VIN jumpers open. Fit JP83 1–2 for the first local-rail test.
-2. Current-limit rack-style bipolar power and prove the protected analog rails plus
-   `CTRL_5V`. Measure DC, drop/ripple, startup and load steps. Confirm rail margin
-   for 20 Vpp into 10 kΩ.
-3. With all power off, select normal VIN at JP80 and close JP1. Repeat the VIN load steps
-   up to the qualified budget. Exercise each external control-rail selection separately,
-   then the Seed-only service branch if D84 is fitted. Use **4.25–5.25 V steady at H39**
-   and above **4.0 V** during load steps as provisional bench targets. Check that the
-   lowest loaded `CTRL_5V` also clears the CV receiver's startup supervisor.
-4. Exercise USB-only, rack-only, +5 V-only, dual-source and all-off cases with the received
-   Seed. Check startup and disconnection in both orders, VBUS and disabled-input backfeed,
-   rail injection, and the DNP expansion allowance. For an inactive protected source, test
-   the provisional 100 mV across 1 kΩ limit after five seconds. Repeat during USB enumeration.
-   Record standalone results under [#109](https://github.com/tahoma/t3k-diy-euro/issues/109).
+Use the [first-power checklist](dev-v1-bringup.md) for shunt states,
+current-limited rail testing, load transients, and USB backfeed. Verify
+that the lowest loaded `CTRL_5V` clears the CV receiver's startup supervisor
+and the analog rails support 20 Vpp output into 10 kΩ. Record powered
+results under [#109](https://github.com/tahoma/t3k-diy-euro/issues/109).
 
 ### Product rack-power checkout
 
@@ -330,130 +309,26 @@ reference for a cabled fixture.
 
 ### KiCad placement and assembly preview
 
-The [processor PCB](../../hardware/eurorack/processor/t3k-euro-processor.kicad_pcb)
-has 55 placed schematic-linked footprints, including the Seed3 socket, J1/J2
-mating patterns, power inlet and regulation, left audio and bypass, and encoder
-support. The unrouted trial places J4 and R4–R6. J4 is DNP. The
-[current Processor and Mono placement trial](mono-processor-placement-trial.md)
-records the projected service clearance and the space needed for control circuits.
-
-![KiCad 3D views of the processor rough-in](figures/processor-rough-in-kicad.png)
-
-Export from the repository root with the outline's upper-left corner
-at `(100, 30)` mm as the STEP origin. Use the installed KiCad model libraries
-and the repository's CadQuery environment.
-
-```sh
-placement_dir=$(mktemp -d)
-kicad-cli pcb export step --user-origin 100x30mm --subst-models --no-dnp \
-  -o "$placement_dir/processor.step" hardware/eurorack/processor/t3k-euro-processor.kicad_pcb
-python3 hardware/eurorack/upper_stack_study.py "$placement_dir" \
-  --processor-step "$placement_dir/processor.step" --processor-j1-x 10.15
-```
-
-The assembly script replaces the mock processor slab with the actual board
-export, placing its B.Cu face toward the rack for both panel widths. It
-includes the Seed3 model at the trial socket height. The I/O and faceplate
-are upper-section models. The screw-in PROG and motion envelopes come from
-the earlier fit study. The current uncut outline intersects that boot
-envelope on both widths. Recheck the selected cable, connector, board
-relief and assembly access in #35 before routing.
-
-The command omits the three unpopulated encoder filter capacitors. The
-generic KiCad capacitor model projects 10.1 mm past the rack-facing PCB
-surface. The earlier footprint study assumed a 5.5 mm part. If the filters
-are needed, use a capacitor with a verified body height and repeat the
-stack check with it included.
-
-### 6 HP processor placement and CV routing room
-
-The trial keeps the common 28 × 113 mm outline. J1 and J2 face the I/O board.
-Their through-hole patterns use 1.27 mm along rows and 2.54 mm between rows.
-J1 sits at processor-local x = 10.15 mm and panel y = 17.64 mm, 0.35 mm
-inboard from the earlier trial to clear the edge rule. J2 stays at x = 14.75 mm
-and y = 99.50 mm. Connector order codes, mated height and lead clearances
-remain open. [Samtec socket landing pattern](https://suddendocs.samtec.com/prints/slm-d.pdf)
-
-The Seed3 sockets and regulator are on the rack face. The left AD823 is on
-the I/O-facing side between the Seed socket rows. The RECOM's 10.4 mm body
-exceeds the 10 mm nominal gap between PCBs. Its KiCad model reaches 35.4 mm
-from the visible face in the assembly. The rack header reaches 34.0 mm before
-its mating plug and ribbon. The vendor Seed3 model at the nominal 8.5 mm seat
-reaches 38.2 mm before the USB plug. Recheck cable and seating before approving
-the 39.8 mm stack. [RECOM package drawing](https://recom-power.com/pdf/Innoline/R-78E-0.5.pdf)
-
-The earlier placement screen predates removal of the processor's bench links.
-It uses footprint courtyards on each mounting face,
-opposite-side through-hole pad access, the Seed projection, a 0.5 mm edge
-reserve, trial standoffs, and the current PROG and historical ADT reserves.
-It screens room near the regulator for quiet analog routing.
-
-| Remaining room                               |      I/O face |    Rack face |  Combined |
-| -------------------------------------------- | ------------: | -----------: | --------: |
-| Free within the screened outline             |     1,329 mm² |      812 mm² | 2,141 mm² |
-| Free from panel y = 50 mm to 100 mm          |       552 mm² |      287 mm² |   839 mm² |
-| Largest pocket with both axes at least 5 mm  | 11.9 × 8.1 mm | 7.8 × 5.5 mm |         — |
-| Free with the historical ADT reserve removed |     1,462 mm² |      945 mm² | 2,406 mm² |
-
-![6 HP CV component and route clearance screen](figures/processor-6hp-cv-room.png)
-
-[Editable clearance diagram](figures/processor-6hp-cv-room.svg)
-
-The six-cell #15 screen needs at least **2,807 mm²** even with compact flat
-DIN0204 passives and shared active-package proxies. An optimistic standing
-DIN0204 variant takes **2,438 mm²**, before the reference circuitry and routing.
-Lifting the historical ADT reserve alone leaves 2,406 mm², much of it split into
-strips. Placing parts under the Seed3 requires separate height and assembly
-checks. The six complete through-hole conditioners exceed this trial's available
-space. Keep that move open while developing a smaller circuit or partition.
-
-The J2–ADC breakout screen found a **2.25 mm** clear corridor over a short
-section. Six 0.25 mm traces with 0.25 mm spacing and edge allowance need
-**3.25 mm** on one layer. J2 has 0.22 mm between neighboring pads in each
-row, so break the signals out away from the rows. A layer split is a candidate
-for #35. Verify pad escape, a continuous reference, separation from the
-converter and left audio return, and the longer path to the ADC.
-
-The current trial has zero physical DRC errors and zero schematic-parity
-findings. KiCad reports 28 inherited silkscreen warnings and 123 unrouted
-connections. PROG relief, component clearances to the I/O board and routing
-remain open.
+Open the [native Processing PCB](../../hardware/eurorack/processor/t3k-euro-processor.kicad_pcb)
+alongside the [current product PCB and assembled-stack previews](board-mockups.md#8-hp-mono-and-10-hp-stereo).
+The current study keeps a nominal 10 mm gap between facing PCB surfaces and
+uses through-hole J1/J2 mates with the same shifted datums on both product
+panels. The connector bodies, plated tails, standoffs and screw-in PROG
+extender need a physical service-clearance check before #35 closes.
+Keep the Processing cutout provisional until the actual extender bend
+and unplugging stroke are measured.
+[Current connector centers](two-board-cv-feasibility.md#8-hp-mono-and-10-hp-stereo-one-smt-face-per-pcb) ·
+[PROG fit and installation](usb-c-adapter.md)
 
 ### Common control circuitry on the processor
 
-The earlier footprint-area screen uses the common 28 × 113 mm outline,
-which gives 3,164 mm² per face before placement. The 8 HP panel uses the
-same outline. The processor schematic and KiCad courtyards give these values.
-Area sums include both sides, with parts and mounting keepouts still to be placed.
-
-The encoder passives have a nominal outward-face placement near J1.
-The trial keeps at least 0.52 mm to the modeled connector and cable regions.
-The nominal envelope in that study assumed a maximum placement depth of
-30.3 mm from the visible faceplate surface.
-Check pad access, board routing and the final PROG cable on the shared
-stack in #35. [Placement preview](figures/processor-encoder-placement.png) ·
-[Editable placement diagram](figures/processor-encoder-placement.svg)
-
-| Screen or candidate                                                        | Area (mm²) |
-| -------------------------------------------------------------------------- | ---------: |
-| Gross two-face area                                                        |      6,328 |
-| Earlier processor with both right stages, including Seed and trial J1/J2   |      3,197 |
-| Processor encoder parts, including three optional filter sites             |        216 |
-| Six CV cells, horizontal axial parts and optimistic shared THT packages    |     +3,851 |
-| Trial total with CV cells and encoder                                      |      7,264 |
-| Move the right input passives, protection diodes and probe pad             |       −188 |
-| Move the whole right input and output stage, including its dual amplifier  |       −435 |
-| Move the right bypass receiver and keep its Seed pull-up local             |        −84 |
-| Trial total with CV cells and the right stages now off the processor       |      6,745 |
-
-The CV estimate uses 72 axial resistors, 18 radial capacitors and rough DIP
-and TO-92 package proxies. It assumes shared actives, fewer capacitors than
-the literal fixture and a separate solution for the pot buffers. These are
-footprint proxies, with through-hole electrical equivalents still to be
-qualified. References, SEL.CV, standoffs, plug travel and routing need
-additional space. Standing resistors reduce the area estimate by about
-1,000 mm² but consume inter-board height and still require an actual placement
-screen. [CV fixture](protected-cv-prototypes.md) ·
+The current [8 HP Mono and 10 HP Stereo placement screen](two-board-cv-feasibility.md#8-hp-mono-and-10-hp-stereo-one-smt-face-per-pcb)
+uses a 39 × 113 mm common Processing outline. It places the provisional
+CV receivers and the Seed-side SEL.CV protection on the I/O-facing SMT
+assembly face alongside shared power, encoder support and left audio.
+Verify the actual footprints, J2 escape, analog reference continuity,
+return paths around the converter, and solder access in native KiCad.
+[Processor routing gates](two-board-cv-feasibility.md#electrical-cut-and-routing-gates) ·
 [#35 placement](https://github.com/tahoma/t3k-diy-euro/issues/35)
 
 For #16, trial panel pots and switched jacks with one selected analog signal
@@ -495,7 +370,7 @@ to the nominal 6 HP panel edges and 6.17 mm to the 8 HP edges. Neither figure is
 tolerance allowance.
 
 | Item       | PCB-local center (x, y) | Panel y | Row pitch and long span                      | Trial projected area |
-| ---        |                    ---: |    ---: | ---                                          | ---                  |
+| ---------- | ----------------------: | ------: | -------------------------------------------- | -------------------- |
 | J1, top    |             (14.0, 5.0) |    13.0 | 1.27 mm pitch, 17.78 mm between end contacts | 27.0 × 8.0 mm        |
 | J2, bottom |           (14.0, 108.0) |   116.0 | 1.27 mm pitch, 11.43 mm between end contacts | 20.5 × 8.0 mm        |
 
@@ -548,7 +423,7 @@ The upper-right board edge reliefs make room for the front sleeve and clip. A
 separate slot in the shared processor clears the Seed-end sleeve and ribbon return.
 
 | Item                    | Product trial                                                                                                                                                                                                                                                                          |
-| ---                     | ---                                                                                                                                                                                                                                                                                    |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | J1 candidate            | Samtec `ERM5-020-05.0-L-DV-K-TR` and `ERF5-020-05.0-L-DV-K-TR`. The [manufacturer pairing](https://www.samtec.com/products/erm5?technicalDetailsblock=true) specifies 40 positions, 0.50 mm pitch and 10.00 mm nominal stack height. The modeled mating envelope is 19 × 8 mm in plan. |
 | J1 location             | Processor-local (10.50, 5.00) mm on both product builds. Panel x is 11.59 mm on Mono and 16.67 mm on Stereo at y=13.00 mm. J1 and J2 stay 103 mm apart along panel y.                                                                                                                  |
 | USB board passage       | Allow 5.00 × 11.50 mm for the sleeve, with y=6.50–18.00 mm on both panels, x=22.84–27.84 mm on Mono and x=33.00–38.00 mm on Stereo. Open the I/O cutout from the passage to the right board edge.                                                                                      |
