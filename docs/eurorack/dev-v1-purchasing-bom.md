@@ -1,9 +1,9 @@
 # Standalone Dev v1 purchasing BOM
 
 Use the [one-board purchasing CSV](dev-v1-purchasing-bom.csv) for [#108](https://github.com/tahoma/t3k-diy-euro/issues/108).
-It reconciles all 535 component references and both assembly choices for every
+It reconciles all 538 component references and both assembly choices for every
 resistor and capacitor in the standalone Dev v1 design.
-[Routed Dev v1 and complete passive footprints](https://github.com/tahoma/t3k-diy-euro/tree/a0103665bdb145ab2bc3434ffc744961fa3e2bda/hardware/eurorack/dev-v1)
+[Routed Dev v1 and complete passive footprints](https://github.com/tahoma/t3k-diy-euro/tree/cf2383f0bd1f469e85c89274e234a9b2f79f73a5/hardware/eurorack/dev-v1)
 [Routing review](https://github.com/tahoma/t3k-diy-euro/pull/157)
 
 ## First power and stock left audio
@@ -56,6 +56,29 @@ isolated parts. The Qwiic branch takes the optional J1220 cable and any
 pull-ups selected after rail and bus measurements. Leave C2 and the encoder
 filter capacitors C60–C62 empty for the first stock run. Supply and signal
 shunt headers can be present with their removable links stored off-board.
+
+### Seed3 bench breakouts
+
+The full fixture includes the J8 SPI header, J9 presence header and JP2
+SPI supply jumper. During first power leave JP2 open and both breakouts
+unplugged. Store the spare JP2 shunt off-board. J8.5 receives the Seed's
+digital 3.3 V supply only when JP2 is fitted. Use the shared load check
+and pin orientation in the [bring-up plan](dev-v1-bringup.md#seed3-bench-breakouts).
+
+| Reference       | Samtec order code | Qty-one list price |
+| --------------- | ----------------- | -----------------: |
+| J8 SPI header   | TSW-103-07-T-D    |             $0.250 |
+| J9 presence     | TSW-105-07-T-D    |             $0.422 |
+| JP2 header      | TSW-102-07-T-S    |             $0.078 |
+| JP2 loose shunt | SNT-100-BK-G      |             $0.347 |
+
+Samtec's posted quantity-one prices total $0.75 for the three headers
+or $1.10 with a new loose shunt before shipping and tax. Refresh at
+checkout. The two-row headers use 2.54 mm pitch and row spacing.
+[2 × 3](https://www.samtec.com/products/tsw-103-07-t-d) ·
+[2 × 5](https://www.samtec.com/products/tsw-105-07-t-d) ·
+[1 × 2](https://www.samtec.com/products/tsw-102-07-t-s) ·
+[Removable shunt](https://www.samtec.com/products/snt-100-bk-g)
 
 ## Review before buying the full fixture
 
