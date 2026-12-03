@@ -3,7 +3,7 @@
 Use the [one-board purchasing CSV](dev-v1-purchasing-bom.csv) for [#108](https://github.com/tahoma/t3k-diy-euro/issues/108).
 It reconciles all 538 component references and both assembly choices for every
 resistor and capacitor in the standalone Dev v1 design.
-[Routed Dev v1 and complete passive footprints](https://github.com/tahoma/t3k-diy-euro/tree/cf2383f0bd1f469e85c89274e234a9b2f79f73a5/hardware/eurorack/dev-v1)
+[Routed Dev v1 and complete passive footprints](https://github.com/tahoma/t3k-diy-euro/tree/09ab60a324f0dad303548cfc4c22942f285cb6b1/hardware/eurorack/dev-v1)
 [Routing review](https://github.com/tahoma/t3k-diy-euro/pull/157)
 
 ## First power and stock left audio
@@ -130,9 +130,8 @@ the assembled hardware.
 Fit one part per reference. Every Dev v1 resistor and capacitor has two leaded
 pads and two same-net SMT pads. The 241 resistor sites and 63 capacitor sites
 include 16 DNP references. DNP and first-power quantities follow the population
-plan. Select the technology for each populated site and consult the KiCad front
-and back layers for the soldering face. The SMT lands omit paste apertures for
-hand assembly.
+plan. Mount leaded and SMT bodies on the front face. The SMT lands omit paste
+apertures for hand assembly.
 
 On the updated PCB, C201 uses a front-face 0603 alternate. C2800–C2811 share the
 same front-face 0603 SMT candidate across the six parameter receiver cells. The
@@ -148,12 +147,13 @@ small-order source still needs confirmation.
 
 | SMT candidate                       | Sites                | Check before substituting                                                                                  |
 | ----------------------------------- | -------------------- | ---------------------------------------------------------------------------------------------------------- |
-| Panasonic EEE-FK1H100UR, Ø5 mm can  | C80, C81, C82, C1220 | Mount on back. Pin 1 is positive, including AGND on C81. Check ripple against the 85 mA rating at 100 kHz. |
+| Panasonic EEE-FK1H100UR, Ø5 mm can  | C80, C81, C82, C1220 | Pin 1 is positive, including AGND on C81. Check ripple against the 85 mA rating at 100 kHz.                |
 | KEMET C0805C105K3RACTU, 1 µF X7R    | C1100, C1101         | Check effective C at 5 V and 3 V respectively, including the MCP1700 output's 1 µF stability target.       |
-| TDK C2012X7R1H225K125AC, 2.2 µF X7R | C2900, C2901         | Check effective C at 5 V and 2.8 V respectively. C2901 has a back-side SMT land.                           |
+| TDK C2012X7R1H225K125AC, 2.2 µF X7R | C2900, C2901         | Check effective C at 5 V and 2.8 V respectively.                                                           |
 
-The can stands 5.8 mm above the bottom of the PCB. Check the 10 mm bench standoff
-clearance with the actual can, solder and hardware. Rubycon 50YXJ10M5X11 remains
+The four Ø5 mm cans keep their polarized land shape with the SMT pad axis
+at 90° to the leaded holes. The can stands 5.8 mm above the front face of the
+PCB. Check can and tool clearance on the assembled board. Rubycon 50YXJ10M5X11 remains
 the leaded bulk choice. Its 100 mA rated ripple and 1.50 Ω impedance differ from
 the Panasonic's 85 mA and 1.52 Ω, measured at 100 kHz under each manufacturer's
 rating conditions. Check startup and switching transients before using the
