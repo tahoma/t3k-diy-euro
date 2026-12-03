@@ -356,13 +356,6 @@ ADC settling and both codec noise measurements with the display and USB active
 in [bench qualification #109](https://github.com/tahoma/t3k-diy-euro/issues/109).
 [All four copper layers](figures/dev-v1-routing-layout.svg)
 
-The rack power and Select Bus layout at `84e7c4e` reports zero unrouted connections, clearance errors,
-silkscreen violations and schematic parity differences with both saved and
-refilled copper. The four existing dangling-copper warnings remain on the
-VOL/HIGH bipolar return, display driver and display segment B. Their terminal
-connections were checked after trimming. The reference-glyph audit found
-zero overlaps between 544 front labels and 598 assembled envelopes.
-
 ### Plug detector placement and routing
 
 The eight CV and bypass jack axes stay at their original locations. The
@@ -373,11 +366,20 @@ presence flag runs skirt the established audio and CV routing. Scope the flag
 at its shunt and J9 while switching neighboring controls during bench tests.
 [Probe locations and checks](dev-v1-bringup.md#plug-insertion-checks)
 
-KiCad reports no clearance errors, open connections, parity differences or
-silkscreen violations after refill. The glyph audit covers 618 front reference
-labels. The remaining 17 track-end and four via warnings are visible in the
-DRC report. Review those copper tails alongside the quote package. The part
-and touch clearance, contact sequence, and powered behavior are #109 checks.
+The quote layout clears 21 dangling-copper reports from earlier routing.
+Twelve flagged track ends were on AGND and DGND. Five were on the right
+bypass command, parameter CV paths, and display driver. The other four
+reports were for vias with routed copper on just one outer layer.
+Trimmed branches now stop at their last live pad, via, or junction. The
+right bypass command retains its connection to JP11 at an explicit
+junction. The ground cleanup preserves the active taps, the AGND stitching
+via at (150.2, 169.8) mm, and the NT1 bond.
+
+With zones refilled, KiCad reports zero DRC findings, open connections,
+and schematic parity differences. The glyph audit found zero overlaps
+between 622 front reference labels and the fitted-part envelopes. The
+part and touch clearance, contact sequence, and powered behavior are
+[#109](https://github.com/tahoma/t3k-diy-euro/issues/109) checks.
 
 ![Dev v1 with the eight top-entry jack models](figures/dev-v1-top-entry-jacks-installed.png)
 
