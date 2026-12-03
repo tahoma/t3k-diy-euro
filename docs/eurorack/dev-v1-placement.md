@@ -336,7 +336,9 @@ The CV receiver banks use the 0603 cross, and seven sites retain a
 1206 cross. Route around the selected lands before settling the copper.
 C1109 moved 0.40 mm to keep the leaded and alternate bodies clear.
 The 16 Panel ID resistors use the same centered front-side 1206 footprint.
-Their 0.90 mm top-side designators sit in the matching silk breaks.
+Their 0.90 mm designators sit outside the bank outline. The vertical
+labels serve the left column and the horizontal labels serve the right
+column. R314 is printed above the adjacent R69 courtyard.
 Across the board, 233 resistors share the centered 1206 pattern.
 
 ![Consistent through-hole and 1206 lands next to the Panel ID selector](figures/dev-v1-panel-id-lands.png)
@@ -366,6 +368,21 @@ the reviewed source after the package audit. Earlier exports predate
 the completed dual-land board.
 [Resistor assembly guidance](dev-v1-resistor-footprints.md) ·
 [Dev v1 bench qualification](https://github.com/tahoma/t3k-diy-euro/issues/109)
+
+### Assembly silkscreen
+
+Top-side marks outline the fitted Seed3 and the Panel ID resistor bank.
+Breaks keep the lettering, contact areas and USB approach clear. The
+Seed3 marks show the module envelope across both socket rows.
+
+Run `python3 tools/check_dev_v1_silk_clearance.py` from the repository root.
+It tests KiCad's plotted reference strokes against same-face courtyards
+and the nominal fitted Seed3 and pot washer envelopes. The current
+layout has **524 printed references and zero overlaps**. The 16
+references without silkscreen remain identifiable on the assembly
+layers. Standard KiCad DRC separately checks silk against solder mask
+and nearby ink. Check an actual-size print with the intended parts at
+the first assembly.
 
 ### Seed3 seating and probe access
 

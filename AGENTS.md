@@ -263,6 +263,10 @@
   common supply rails, and the occasional long connection that would otherwise obscure the circuit.
   Keep useful test-point and interface net names on the drawn network. For redraws, compare the
   project netlist and run ERC to verify the pin connections and named interfaces.
+- Place component reference designators on silkscreen outside the courtyards of parts on that
+  face, including their own part and either approved stuffing option. Check fitted bodies that
+  extend past their footprints, such as the Seed3 over its sockets. Verify the printed glyphs
+  against the assembly geometry as well as the solder-mask and silkscreen DRC checks.
 - Build Dev v1 as one bench PCB with the Seed3, two-digit display and the Mono/Stereo I/O
   superset. Use onboard circuits, jumper disconnects and probe posts for section tests.
   Keep keyed connectors for external power or the optional 3.3 V I²C accessory bus.

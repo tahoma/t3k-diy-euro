@@ -6,8 +6,8 @@ DNP positions. Fit the specified value at one land per populated
 reference. Potentiometers retain their own through-hole footprints.
 The centered 1206 pattern is used at 233 sites, with 203 on the front
 and 30 on the back. All 16 Panel ID resistors share the same front
-footprint. It has centered top-side reference designators and clearance
-breaks in the silkscreen. R6 rotated in place around one lead, and
+footprint. The top-side designators follow the bank's outer edges,
+outside the resistor courtyards. R6 rotated in place around one lead, and
 R1230 moved 7.5 mm and rotated. Three additional 1206 alternatives sit
 off center in the SEL.CV circuit. [Two-face board drawing](figures/dev-v1-dual-land-faces.svg) ·
 [Panel ID detail](figures/dev-v1-panel-id-lands.svg) ·

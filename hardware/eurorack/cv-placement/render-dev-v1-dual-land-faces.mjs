@@ -1,7 +1,7 @@
-// Usage: node render-dev-v1-dual-land-faces.mjs BOARD OUTPUT_SVG [selector]
+// For the selector view, pass selector and the JSON report from check_dev_v1_silk_clearance.py.
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const [input, output, section] = process.argv.slice(2);
+const [input, output, section, silkReport] = process.argv.slice(2);
 if (!input || !output) throw Error('Supply a native Dev v1 PCB and an output SVG.');
 
 function readBoard(path) {
@@ -132,7 +132,7 @@ function inside([x, y], [left, top, width, height], margin = 0) {
         && y > top - margin && y < top + height + margin;
 }
 
-function panel(x, y, width, view, face, highlight = null, labels = []) {
+function panel(x, y, width, view, face, highlight = null, assembly = null) {
     const [xmin, ymin, w, h] = view;
     const height = width * h / w;
     const mirror = face === 'B' ? `translate(${2 * xmin + w} 0) scale(-1 1)` : '';
@@ -145,12 +145,22 @@ function panel(x, y, width, view, face, highlight = null, labels = []) {
     }).join('');
     const selectedPads = allPads.filter(pad => inside(pad.center, view, 4));
     const pads = selectedPads.map(pad => padShape(pad, face)).join('');
-    const annotations = labels.map(({ ref, pads }) => {
-        const lead = pads.find(pad => pad.type === 'thru_hole' && pad.number === '1');
-        const [left, top] = lead.center;
-        return '<text x="' + precision(left + 3.81) + '" y="' + precision(top - 1.59)
-            + '" text-anchor="middle" font-size="0.92" fill="' + colors.ink + '">' + xml(ref) + '</text>';
-    }).join('');
+    let annotations = '';
+    if (assembly) {
+        const outlines = assembly.obstacles.map(({ points }) =>
+            `<polygon points="${pathPoints(points)}" fill="none" stroke="${colors.quiet}" stroke-width=".075" stroke-dasharray=".27 .19"/>`).join('');
+        const glyphs = assembly.labels.flatMap(({ strokes }) => strokes.map(([a, b, radius]) =>
+            `<path d="M${pathPoints([a, b])}" stroke-width="${precision(2 * radius)}"/>`)).join('');
+        const marks = forms(board, 'gr_line').filter(line => value(line, 'layer') === `${face}.SilkS`)
+            .map(line => ({
+                a: numbers(line, 'start'), b: numbers(line, 'end'),
+                width: numbers(form(line, 'stroke'), 'width')[0],
+            }))
+            .filter(line => inside(line.a, view, 2) || inside(line.b, view, 2))
+            .map(({ a, b, width }) => `<path d="M${pathPoints([a, b])}" stroke-width="${width}"/>`).join('');
+        annotations = outlines
+            + `<g stroke="${colors.ink}" fill="none" stroke-linecap="round">${glyphs}${marks}</g>`;
+    }
     const box = highlight ? `<rect x="${highlight[0]}" y="${highlight[1]}" width="${highlight[2]}" height="${highlight[3]}" fill="none" stroke="${colors.edge}" stroke-dasharray="1.15 0.85" stroke-width="0.35"/>` : '';
     return `
 <svg x="${x}" y="${y}" width="${width}" height="${height}" viewBox="${view.join(' ')}">
@@ -198,17 +208,23 @@ const allC = footprints.filter(item => item.dual && item.type === 'capacitor').l
 if (allR < 1 || allC < 1) throw Error('No native resistor or capacitor options could be verified.');
 
 if (section === 'selector') {
-    const selector = footprints.filter(({ ref }) => /^(R4[012]|R30[3-9]|R31[0-5])$/.test(ref));
-    const view = [93, 32.8, 30.6, 35.6];
-    if (selector.length !== 16) throw Error('Expected all 16 Panel ID resistors.');
+    if (!silkReport) throw Error('Supply the silkscreen clearance report for this board.');
+    const report = JSON.parse(readFileSync(silkReport, 'utf8'));
+    const selector = ref => /^(R4[012]|R30[3-9]|R31[0-5])$/.test(ref);
+    const assembly = {
+        labels: report.labels.filter(({ side, ref }) => side === 'F' && selector(ref)),
+        obstacles: report.obstacles.filter(({ side, ref }) => side === 'F' && selector(ref)),
+    };
+    const view = [93, 32, 34, 37];
+    if (assembly.labels.length !== 16) throw Error('Expected all 16 printed Panel ID references.');
     const diagram = [
-        '<svg xmlns="http://www.w3.org/2000/svg" width="780" height="970" viewBox="0 0 780 970" role="img" aria-labelledby="title">',
+        '<svg xmlns="http://www.w3.org/2000/svg" width="780" height="920" viewBox="0 0 780 920" role="img" aria-labelledby="title">',
         '<title id="title">Dev v1 Panel ID resistor lands</title>',
-        '<rect width="780" height="970" fill="#102025"/>',
+        '<rect width="780" height="920" fill="#102025"/>',
         '<g fill="' + colors.ink + '" font-family="Arial, Helvetica, sans-serif">',
         '<text x="28" y="47" font-size="33" font-weight="700">Dev v1 Panel ID resistor bank</text>',
-        '<text x="28" y="77" font-size="19" fill="' + colors.quiet + '">Front copper and plated holes · 16 identical centered 1206 lands</text>',
-        panel(28, 104, 724, view, 'F', null, selector),
+        '<text x="28" y="77" font-size="19" fill="' + colors.quiet + '">Printed references and bank outline in white · courtyards dashed</text>',
+        panel(28, 104, 724, view, 'F', null, assembly),
         '</g></svg>',
     ].join('\n');
     writeFileSync(output, diagram);
