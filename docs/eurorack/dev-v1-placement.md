@@ -320,6 +320,9 @@ check found zero signal tracks on In1.Cu or In2.Cu and zero supply tracks on In1
 The return-path review checks the outer traces against both inner layers. The
 codec fill and stitches improve the reference under the rear audio routes. Some
 B.Cu stretches use the farther In1.Cu reference across openings in the In2.Cu fill.
+The SEL.CV jack sleeve has a B.Cu ground connection and an AGND pour path
+around the display's DGND area. Removing the old crossing recovered 29.1 mm²
+of DGND copper in that area with no open connections.
 The guarded SEL.CV summing-node copper remains on F.Cu. The last 35.64 mm of the
 preset ADC route stays on the outer layers across the display fanout. Include
 ADC settling and both codec noise measurements with the display and USB active
