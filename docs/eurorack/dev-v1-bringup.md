@@ -41,7 +41,7 @@ when enabling that optional circuit.
 | Bypass                      | JP6 and JP7 open for the stock run. Keep JP11 open, as stock drives D24/H31 as a preset LED output. JP202 and JP252 open during the stock run to isolate both gate-command supply sections.      |
 | Analog bypass experiment    | Leave the optional parts unpopulated where specified and JP610 and JP611 open. Keep JP201 in the verified codec-direct position for stock audio.                                                 |
 | Encoder and SEL.CV          | JP31–JP33, JP1101 and JP1102 open. Stock uses D3/D4 as rotary inputs and drives D26/H33 as a preset LED output.                                                                                  |
-| FX, display and expansion   | Leave JP1200, JP1210, JP1220–JP1223, JP1701, JP1710, JP1720 and JP1721 open. Check all drivers on the stock LED pins D24–D27/H31–H34 before installing shunts.                                   |
+| FX, display and expansion   | Leave JP1200, JP1210, JP1220–JP1223, JP1701, JP1702, JP1710, JP1720 and JP1721 open. Check all drivers on the stock LED pins D24–D27/H31–H34 before installing shunts.                           |
 | Panel ID                    | JP10 open during inspection. The stock application reads six ADCs and ignores this ID. After the section is checked, fit one JP10 shunt at 1–2 for Dev code 0x0 if capturing the ID measurement. |
 | Parameter and SEL.CV splits | Leave JP2701–JP2707 open during inspection, first power and stock smoke. The ADC and presence shunts remain independent.                                                                         |
 | Plug detection              | Leave JP3000 and JP3001–JP3008 open for first power and stock smoke. Fit JP3000 after checking the detector rail, then exercise the eight outputs from their isolated shunt pins.                |
@@ -89,6 +89,10 @@ unconnected for a separately powered accessory. Use a common DGND.
 Connect and disconnect with both circuits powered off. Configure only
 the pins the experiment owns and keep external drivers disabled when
 the Seed or accessory loses power.
+Keep JP1702 open when using SPI3. The optional MIDI plug detector uses D6/H7
+and J8.2 when that shunt is fitted. Exercise detection with D6 configured as
+a GPIO input and the SPI accessory disconnected.
+[MIDI plug presence](dev-v1-midi-select-bus.md#trs-midi-plug-presence)
 
 For #109, with power off and the Seed removed, verify all pin paths,
 DGND continuity, absence of shorts and isolation from Seed H38 to J8.5

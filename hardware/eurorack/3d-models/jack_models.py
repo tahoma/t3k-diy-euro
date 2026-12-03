@@ -14,6 +14,8 @@ Same Sky SJ3-350103A manufacturer drawing, page 2
 https://www.sameskydevices.com/product/resource/sj3-350103a.pdf#page=2
 Same Sky SJ3-35053D manufacturer drawing, page 2
 https://www.sameskydevices.com/product/resource/sj3-3505x.pdf#page=2
+Same Sky SJ3-35063BG manufacturer drawing, page 2
+https://www.sameskydevices.com/product/resource/sj3-3506x.pdf#page=2
 """
 
 import argparse
@@ -137,6 +139,32 @@ def same_sky_normalled():
     return jack, (-5.6, 5.0, -4.5, 4.5, -4.5, 17.5), leads, None
 
 
+def same_sky_isolated():
+    """Model the side-entry jack from the front face of the housing."""
+    jack = cq.Assembly(name="Same_Sky_SJ3_35063BG")
+    axis = cq.Vector(1, 0, 0)
+    nose = cq.Solid.makeCylinder(3.0, 3.0, cq.Vector(-3, 0, 2.25), axis)
+    mouth = cq.Solid.makeCylinder(1.8, 13.5, cq.Vector(-3.05, 0, 2.25), axis)
+    body = centered_box(11, 9, 4.5, x=5.5, y=0.2).fuse(nose).cut(mouth)
+    add(jack, [("PBT_housing_and_nose", body, BLACK)])
+    pin_centers = (
+        (2.4, 0, 0.2, 0.8),
+        (10.5, 1.6, 0.8, 0.2),
+        (7.4, -3.6, 0.8, 0.25),
+        (10.5, -1.6, 0.8, 0.2),
+        (8.5, 3.1, 0.8, 0.2),
+        (10.5, 4.5, 0.8, 0.2),
+    )
+    leads = []
+    for pin, (x, y, width, length) in enumerate(pin_centers, start=1):
+        lead = centered_box(width, length, 2, -2, x=x, y=y)
+        add(jack, [(f"Contact_{pin}", lead, CONTACT)])
+        leads.append((x, y, -1))
+    for pin, (x, y) in enumerate(((3.5, 3.5), (3.5, -3)), start=1):
+        add(jack, [(f"Locating_boss_{pin}", cylinder(1, 1, -1, x, y), BLACK)])
+    return jack, (-3, 11, -4.3, 4.7, -2, 5.25), leads, (3.5, 3.5, -0.5)
+
+
 def export_and_check(output_dir, filename, model):
     assembly, bounds, leads, locator = model
     path = output_dir / filename
@@ -168,6 +196,7 @@ def main():
     export_and_check(args.output_dir, "Qingpu_WQP518MA.step", qingpu())
     export_and_check(args.output_dir, "Same-Sky_SJ3-350103A.step", same_sky())
     export_and_check(args.output_dir, "Same-Sky_SJ3-35053D.step", same_sky_normalled())
+    export_and_check(args.output_dir, "Same-Sky_SJ3-35063BG.step", same_sky_isolated())
 
 
 if __name__ == "__main__":

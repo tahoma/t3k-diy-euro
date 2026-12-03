@@ -6,6 +6,7 @@
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Electrosmith Daisy Seed3 | [Datasheet v2.1.0](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Daisy_Seed3_datasheet.pdf), [official pinout](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Seed3-Pinout.pdf) | Shared processing platform for Mono, Stereo and Dev v1. [ADR 0005](decisions/0005-seed3-resource-allocation.md)                                                                                                                         |
 | Same Sky `SJ3-35053D`    | [Drawing](https://www.sameskydevices.com/product/resource/sj3-3505x.pdf#page=2) · [DigiKey](https://www.digikey.com/en/products/detail/same-sky-formerly-cui-devices/SJ3-35053D/24627973)                    | Dev v1 top-entry through-hole jack with tip normaling and a separate ring normal for presence. [Decision and fit](dev-v1-control-sections.md#dev-v1-plug-insertion-sensing) · [#108](https://github.com/tahoma/t3k-diy-euro/issues/108) |
+| Same Sky `SJ3-35063BG`   | [Drawing](https://jp.sameskydevices.com/product/resource/sj3-3506x.pdf#page=2) · [DigiKey](https://www.digikey.com/en/products/detail/same-sky-formerly-cui-devices/SJ3-35063BG/24627961)                    | Optional Dev v1 Type A TRS MIDI jack with a dedicated isolated plug-insertion switch. [Detector and bench checks](dev-v1-midi-select-bus.md#trs-midi-plug-presence) · [#108](https://github.com/tahoma/t3k-diy-euro/issues/108)         |
 
 ## Candidates
 
@@ -249,7 +250,6 @@ for [#20](https://github.com/tahoma/t3k-diy-euro/issues/20).
 
 | Part                       | Datasheet and availability                                                                                                                                                                 | Intended use                                                                                              |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
-| Same Sky `SJ3-35063BG`     | [Drawing](https://www.sameskydevices.com/product/resource/sj3-3506x.pdf#page=2) · [DigiKey](https://www.digikey.com/en/products/detail/same-sky-formerly-cui-devices/SJ3-35063BG/24627961) | Right-angle through-hole tip normal and isolated detector for GAIN.CV and BYP.L trials.                   |
 | Kycon `STX-353K7A-6N-KTTR` | [Drawing](https://www.mouser.com/datasheet/2/222/Kycon_03072018_STX-353K7A-6N-KTTR-1310118.pdf) · [Mouser](https://www.mouser.com/ProductDetail/Kycon/STX-353K7A-6N-KTTR)                  | Top-entry through-hole part with one switch. Drawing shows a switch terminal contacting the inserted tip. |
 | Amphenol `ACJS-MV35-5`     | [Drawing](https://www.amphenol-sine.com/pdf/datasheet/ACJS-MV35-5.pdf) · [DigiKey](https://www.digikey.com/en/products/detail/amphenol-audio/ACJS-MV35-5/10443422)                         | Vertical through-hole tip and ring normals. Larger 15.8 × 15.8 mm body, fit unchecked.                    |
 
@@ -310,7 +310,6 @@ See the [Dev v1 fit study](dev-v1-control-sections.md#optional-plug-insertion-fi
 | Part                       | Primary document                                                                        | Dev v1 trial use                                                             |
 | -------------------------- | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
 | E-Switch `100SP1T1B1M2REH` | [Series drawing](https://configured-product-images.s3.amazonaws.com/Datasheets/100.pdf) | Maintained PCB-mounted bypass toggle, SW1 and SW2.                           |
-| Same Sky `SJ3-350103A`     | [Mechanical drawing](https://www.sameskydevices.com/product/resource/sj3-350103a.pdf)   | Optional PCB-mounted Type A TRS MIDI input, J1701.                           |
 | JST `B3B-PH-K-S` + `PHR-3` | [Series drawing](https://www.jst-mfg.com/product/pdf/eng/ePH.pdf)                       | Optional keyed through-hole conditioned RX connector and mating housing, J4. |
 
 ## Dev v1 larger-pitch alternatives

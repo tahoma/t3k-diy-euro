@@ -1,7 +1,7 @@
 # Standalone Dev v1 purchasing BOM
 
 Use the [one-board purchasing CSV](dev-v1-purchasing-bom.csv) for [#108](https://github.com/tahoma/t3k-diy-euro/issues/108).
-It lists all 629 component references that can receive a purchased part
+It lists all 633 component references that can receive a purchased part
 and both assembly choices for every resistor, capacitor and axial diode. NT1
 is the copper ground bond and needs no purchased part.
 [Routed Dev v1 and assembly footprints](../../hardware/eurorack/dev-v1/)
@@ -25,7 +25,7 @@ as the bench reaches their respective tests. [Dev v1 first-power plan](dev-v1-br
 TP1–TP4 are marked DNP in the sourced KiCad revision. The CSV counts them under a
 **first-power probe override** because the bench worksheet uses them for VIN, return
 and analog reference checks. Reconcile those four flags in the release BOM. The
-remaining 39 DNP references have zero default purchase quantity. The U1720
+remaining 43 DNP references have zero default purchase quantity. The U1720
 socket is a separate fitted purchase.
 
 The onboard ADC links require an external six-channel stimulus for this first run.
@@ -58,14 +58,17 @@ comparison covers jack bodies and excludes the detector parts, shipping and tax.
 
 J6 is the full-rail bench input when selected by JP82/JP83. D84 is optional
 for the separate Seed-only service path. The left analog-bypass experiment
-uses U610 and its local passives. TRS MIDI uses U1701/J1701 and its separately
-isolated parts. The protected Select Bus option uses U1720, its input divider and
+uses U610 and its local passives. TRS MIDI uses U1701 and the right-angle
+J1701 with a separate isolated plug-detect switch. Its optional detector adds
+R1706/R1707, C1702 and JP1702. Leave that shunt off for stock and SPI3 tests.
+The protected Select Bus option uses U1720, its input divider and
 clamp, Q1720 and the two normally open links. The Qwiic branch takes the optional J1220 cable and any
 pull-ups selected after rail and bus measurements. Leave C2 and the encoder
 filter capacitors C60–C62 empty for the first stock run. The ring-normal
 detectors are fitted for the full fixture. Fit the JP3000–JP3008 headers
 and store their removable power and output shunts off-board for the stock run.
-[Detector connection and qualification](dev-v1-bringup.md#plug-insertion-checks)
+[Detector connection and qualification](dev-v1-bringup.md#plug-insertion-checks) ·
+[MIDI plug presence](dev-v1-midi-select-bus.md#trs-midi-plug-presence)
 
 ### DIP IC sockets
 
@@ -73,7 +76,7 @@ The complete fixture uses 30 soldered sockets and 27 installed DIP ICs.
 Leave the U610 analog bypass, U1701 MIDI optocoupler and U1720 bus receiver sockets empty until
 their optional tests. Start with the U20 socket and AD823ANZ for first power
 and stock left audio. The CSV counts socket bodies as separate purchases.
-Their sites are listed under **Notes** and the 629 KiCad references count
+Their sites are listed under **Notes** and the 633 KiCad references count
 the IC positions once.
 Align the socket notch or pin-1 mark, then match the IC orientation when
 installing it. The five options share 2.54 mm pin pitch and 7.62 mm row spacing.
@@ -119,7 +122,7 @@ checkout. The two-row headers use 2.54 mm pitch and row spacing.
 ## Review before buying the full fixture
 
 The CSV supplies exact through-hole catalog candidates, quantity-one links where
-checked, and alternate part codes at all 345 resistor and capacitor sites
+checked, and alternate part codes at all 348 resistor and capacitor sites
 and 50 axial diode sites. A
 **Verify exact listing** entry calls for confirmation of the exact suffix, package,
 stock and minimum at order. Family codes for commodity passives and SMT alternatives
@@ -191,8 +194,8 @@ Qualify the alternatives during [Dev v1 bench bring-up](https://github.com/tahom
 ## Passive assembly choices
 
 Fit one part per reference. Every Dev v1 resistor and capacitor has two leaded
-pads and two same-net SMT pads. The 281 resistor sites and 64 capacitor sites
-include 25 DNP references. DNP and first-power quantities follow the population
+pads and two same-net SMT pads. The 283 resistor sites and 65 capacitor sites
+include 28 DNP references. DNP and first-power quantities follow the population
 plan. Mount leaded and SMT bodies on the front face. The SMT lands omit paste
 apertures for hand assembly.
 

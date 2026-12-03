@@ -365,9 +365,9 @@ zero overlaps between 544 front labels and 598 assembled envelopes.
 
 ### Plug detector placement and routing
 
-The eight jack axes and the other existing footprint anchors stay at their
-original locations. The detectors and their individual isolation links are all
-on the component face. New signal copper stays on F.Cu and B.Cu. The detector
+The eight CV and bypass jack axes stay at their original locations. The
+detectors and their individual isolation links are all on the component
+face. New signal copper stays on F.Cu and B.Cu. The detector
 returns use DGND with the existing In1.Cu split and NT1 ground bond. The longer
 presence flag runs skirt the established audio and CV routing. Scope the flag
 at its shunt and J9 while switching neighboring controls during bench tests.
@@ -403,19 +403,30 @@ silkscreen as the starting profile. Confirm the shop's standard stack,
 finish and price at its actual minimum lot. These are quote inputs.
 [JLCPCB capabilities](https://jlcpcb.com/capabilities/Capabilities?type=1)
 
-The eight Same Sky `SJ3-35053D` jacks preserve the previous socket centers
-and add a separate ring-normal contact at each CV and bypass input. Their
-five slots per footprint replace three slots per Qingpu footprint, for 72
-plated slots on the full board. Twenty-two are shorter than twice their
-width, including the 0.8 × 1.5 mm slots on J1701. Ask the fabricator to
-confirm the short slots during CAM review. JLCPCB publishes a 2:1 requirement
-for plated slots. PCBWay lists shorter slots as a separate process tier.
-The quote export from `84e7c4e` predates the plug detectors and is superseded.
-Run layout verification and export fresh Gerbers and drill data from the
-reviewed presence-enabled PCB before requesting a quote.
+Use plated slots at least twice as long as they are wide for JLCPCB. Keep the
+250 × 190 mm outline and the pot, Qingpu jack and encoder centers. The eight
+Same Sky `SJ3-35053D` CV and bypass jacks already meet the ratio. The right-angle
+J1701 uses its own manufacturer's land pattern for the independent MIDI switch.
+
+| Plated slots                       | Count | Width × length | Layout detail                                                            |
+| ---------------------------------- | ----: | -------------- | ------------------------------------------------------------------------ |
+| Alpha RD901F parameter pot tabs    |    12 | 1.10 × 2.30 mm | Orient along the line joining the two tabs, as on the Alpha drawing.     |
+| Qingpu WQP518MA jack sleeve tabs   |     5 | 0.90 × 1.80 mm | Keep the slot axis and the existing copper land.                         |
+| ACZ11 SEL encoder mechanical tabs  |     2 | 2.20 × 4.40 mm | Retain tab width and enlarge the copper land. Route around the new land. |
+| Same Sky SJ3-35063BG MIDI contacts |     6 | 0.80 × 1.60 mm | Keep the slot axes in the manufacturer's mounting drawing.               |
+
+The separate Excellon export contains 75 plated slots, all at least twice
+as long as they are wide. The closest drill to any of the 25 changed slots
+is 0.557 mm away, edge to edge, at J1701's detect contact. Include the drill
+check with the matching quote package. In #109, seat actual Alpha and ACZ11
+tabs to verify the rounded slot ends, plating tolerance and soldered
+retention. Verify J1701 cable entry and withdrawal with the surrounding
+bench hardware installed.
 [Top-entry jack fit and presence circuit](dev-v1-control-sections.md#dev-v1-plug-insertion-sensing) ·
-[JLCPCB slot rules](https://jlcpcb.com/capabilities/Capabilities?type=1) ·
-[PCBWay slot rules](https://www.pcbway.com/capabilities.html)
+[MIDI plug presence](dev-v1-midi-select-bus.md#trs-midi-plug-presence) ·
+[Alpha drawing](https://www.taydaelectronics.com/datasheets/files/A-4728-1.pdf#page=5) ·
+[ACZ11 drawing](https://www.sameskydevices.com/product/resource/acz11.pdf#page=4) ·
+[JLCPCB slot rules](https://jlcpcb.com/capabilities/Capabilities?type=1)
 
 Review the regulator and fault-current paths, long ADC routes and their
 returns, slot and hole fit, silk after mask subtraction, and the source
@@ -428,24 +439,24 @@ powered checks and SEL.CV leakage measurements follow in #109.
 
 #### Passive package audit before fabrication
 
-The complete PCB has 345 resistor and capacitor dual-land sites: 281 fixed resistors and 64
+The complete PCB has 348 resistor and capacitor dual-land sites, including 283 fixed resistors and 65
 capacitors. That includes every DNP reference. Fit one component per
 populated reference. Each SMT pad pair connects to the same two nets
-as the leaded pads. All 345 SMT alternatives and all through-hole bodies
+as the leaded pads. All 348 SMT alternatives and all through-hole bodies
 assemble on the front. The SMT
 lands have solder-mask openings for hand soldering and no paste
 apertures. The purchasing BOM identifies each package and face.
 
-All 60 radial ceramic capacitors use centered perpendicular SMT pads.
+All 61 radial ceramic capacitors use centered perpendicular SMT pads.
 Separate openings leave a solder-mask web at the 2.5 mm lead pitch.
-The CV receiver banks use the 0603 cross, and seven sites retain a
+The CV receiver banks use the 0603 cross, and eight sites use a
 1206 cross. Route around the selected lands before settling the copper.
 C1109 moved 0.40 mm to keep the leaded and alternate bodies clear.
 The 16 Panel ID resistors use the same centered front-side 1206 footprint.
 Their 0.90 mm designators sit outside the bank outline. The vertical
 labels serve the left column and the horizontal labels serve the right
 column. R314 is printed above the adjacent R69 courtyard.
-Across the board, 274 resistors share the centered 1206 pattern.
+Across the board, 276 resistors share the centered 1206 pattern.
 
 ![Consistent through-hole and 1206 lands next to the Panel ID selector](figures/dev-v1-panel-id-lands.png)
 

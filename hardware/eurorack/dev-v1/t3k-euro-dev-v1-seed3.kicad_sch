@@ -3443,7 +3443,7 @@
 	(wire (pts (xy 106.68 36.83) (xy 82.55 36.83)) (stroke (width 0) (type default)) (uuid "a56eaf1f-651e-57a5-9755-6a42944b0eb8"))
 	(label "EXP_GPIO_D1" (at 82.55 36.83 0) (effects (font (size 1.05 1.05)) (justify left bottom)) (uuid "0a5bbcb2-5ef8-5c16-8465-b913980f9574"))
 	(wire (pts (xy 119.38 36.83) (xy 144.78 36.83)) (stroke (width 0) (type default)) (uuid "1115d3ca-a45f-537b-86c5-964956a0ded4"))
-	(label "EXP_GPIO_D6" (at 144.78 36.83 180) (effects (font (size 1.05 1.05)) (justify right bottom)) (uuid "0d74aa7c-a415-5d11-8860-fa360c634b9b"))
+	(hierarchical_label "EXP_GPIO_D6" (shape passive) (at 144.78 36.83 180) (effects (font (size 1.0 1.0)) (justify right)) (uuid "fa73161f-6e57-5b45-b4e1-4db9f2dc9ac4"))
 	(wire (pts (xy 106.68 39.37) (xy 82.55 39.37)) (stroke (width 0) (type default)) (uuid "cca6245b-819a-5a04-a16d-6f6ee4283635"))
 	(label "EXP_GPIO_D2" (at 82.55 39.37 0) (effects (font (size 1.05 1.05)) (justify left bottom)) (uuid "3b87ffe3-c489-5103-9996-43d363526369"))
 	(wire (pts (xy 119.38 39.37) (xy 144.78 39.37)) (stroke (width 0) (type default)) (uuid "98e0532c-c6ea-5d8a-8de0-06dc77c43c8f"))

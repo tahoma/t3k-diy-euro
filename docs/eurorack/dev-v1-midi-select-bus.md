@@ -13,7 +13,7 @@ front panels, and J1/J2 interface follow the existing contract.
 
 ## Standalone Dev v1
 
-The receiver is an optional fit on Dev v1. JP1701, JP1710, JP1720 and
+The receiver is an optional fit on Dev v1. JP1701, JP1702, JP1710, JP1720 and
 JP1721 start open. Fit JP1701 at 1–2 for isolated TRS MIDI Type A or 2–3
 for conditioned Select Bus. Fit JP1710 to enable local 3.3 V for either receiver.
 D14/H15 sees the selected signal through R4. Keep both sources isolated
@@ -55,6 +55,46 @@ the raw input, conditioned edge timing and H15 serial stream, then verify the
 receiver releases when the on-board source is disconnected.
 [MIDI and Select Bus sheet](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-midi.kicad_sch) ·
 [Raw Select Bus conditioner drawing](figures/dev-v1-raw-select-bus.png)
+
+### TRS MIDI plug presence
+
+J1701 is a right-angle Same Sky `SJ3-35063BG`. Its isolated normally open
+contact on pins 5 and 6 closes on plug insertion. Pins 2 and 3 carry the
+Type A ring and tip current loop through the optocoupler. Leave sleeve pin 1
+and the tip normal on pin 4 open. The two detect terminals stay on the
+local logic side of the MIDI isolation boundary. The plug enters from the
+left edge of the PCB. The jack's molded nose clears the board edge by a
+nominal 0.25 mm where it extends below the top surface. Check that fit
+before soldering the prototype.
+[Same Sky contact and mounting drawing](https://jp.sameskydevices.com/product/resource/sj3-3506x.pdf#page=2)
+
+With JP1710 fitted, R1706 feeds the switch from `MIDI_LOCAL_3V3` through
+1 kΩ. R1707 pulls `MIDI_PRESENT_RAW` low through 10 kΩ. Closing the switch
+raises it to 3.0 V nominal. C1702 forms a 100 µs nominal release time
+constant with R1707. Qualify bounce separately in firmware.
+
+JP1702 connects `MIDI_PRESENT_RAW` to Seed3 D6/H7 and J8.2. It sits near J8
+with an approximately 8 mm branch from SPI3 MOSI. Leave the shunt
+off for initial bring-up and SPI3 tests. For the MIDI experiment, configure
+D6 as an input and disconnect any other use of J8.2 before fitting the shunt
+with power off. D14/H15 continues to carry the selected UART data path through
+JP1701.
+[Seed3 bench breakouts](dev-v1-bringup.md#seed3-bench-breakouts)
+
+In [#109](https://github.com/tahoma/t3k-diy-euro/issues/109), verify the detect
+contact changes with a floating TRS plug and with an idle, powered MIDI source.
+Measure both logic levels and check partial insertion, withdrawal and bounce.
+Verify continuity through JP1702 with its shunt fitted and isolation with it
+open. Inspect the assembled jack and U1701 socket and check tip/ring isolation
+from local logic in both plug states. Confirm UART receive with 3.3 V and 5 V MIDI
+transmitters while exercising plug detection.
+
+For future control arbitration in [#56](https://github.com/tahoma/t3k-diy-euro/issues/56),
+qualify the detection edge before using it to release MIDI ownership. A
+confirmed unplug returns each MIDI-controlled parameter to its patched CV or
+current knob position, with the usual control smoothing. Exercise unplug during a CV patch,
+including patched 0 V, and with the CV jack empty. Test the feature with a
+development firmware build that reads D6.
 
 ## Standalone plug-in fixtures
 

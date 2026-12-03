@@ -250,7 +250,7 @@
 	(pad "" thru_hole oval
 		(at 7.5 -2.3 90)
 		(size 2.72 3.24)
-		(drill oval 1.1 1.8)
+		(drill oval 2.3 1.1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(uuid "dfe03e0a-3a48-4b4c-831a-d33acedfab57")
@@ -258,7 +258,7 @@
 	(pad "" thru_hole oval
 		(at 7.5 7.3 90)
 		(size 2.72 3.24)
-		(drill oval 1.1 1.8)
+		(drill oval 2.3 1.1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(uuid "eb8fa706-eb61-4d8f-bd56-c1799dc8e195")
