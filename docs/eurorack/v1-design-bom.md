@@ -30,8 +30,7 @@ parts. Reallocate the costs by physical PCB and account for the common encoder
 bias and optional filter passives when the complete BOM is available.
 [Current interface](dev-v1-board-interface.md)
 
-The through-hole Dev v2 rows update the earlier mated fixture estimate for
-audio and bypass across its I/O board and the shared Processor.
+The through-hole Dev v2 rows cover audio and bypass across its I/O board and the shared Processor.
 Per set, the update replaces two OPA1652 and two LM393B with two AD823ANZ and
 two LM2903P, and adds two 4.02 kΩ reference resistors. With the dated price
 breaks and other allowances held constant, one modeled set rises from
@@ -147,7 +146,7 @@ quote before budgeting a complete standalone fixture.
 | euT3K Mono hardware set          | $155.16 | $121.73 | $105.14 |  $93.48 |  $86.36 |  $84.27 | $81.23 |
 | euT3Ks Stereo hardware set       | $185.23 | $139.88 | $121.88 | $109.97 | $101.26 |  $98.38 | $95.44 |
 
-The mated reference uses the Seed3 onboard USB-C and off-board current-limited supplies already
+The Dev v2 estimate assumes Seed3 onboard USB-C and off-board current-limited supplies already
 available at the bench. Its budget includes stereo control inventory, bench
 isolation hardware, a display on the I/O board, and the common direct-mating I/O
 connector pair. Price one stock PROG extender when qualifying the product
@@ -276,7 +275,7 @@ stays flat.
 [Header price](https://www.digikey.com/en/products/detail/samtec-inc/TSW-116-07-G-D/1101261) ·
 [Quantity-one resistor sources](dev-v1-audio-and-id.md#panel-id-shunt)
 
-The mated Dev reference, Mono and Stereo budget one common through-hole J1/J2 direct-mating pair
+Dev v2, Mono and Stereo budget one common through-hole J1/J2 direct-mating pair
 on the I/O board. The shared processor budget counts its two mating halves
 once. Exact connector prices follow the shared footprint and fit decision.
 The optional flat-test accessory below has a separate cable example.
@@ -404,9 +403,9 @@ either one or five builds, before freight, mount and interconnect hardware.
 The baseline now uses the I/O PCB for the display. Any separate carrier would
 need owner review of the full cost and assembly steps before it is budgeted.
 
-## Earlier mated fixture experiments
+## Optional plug-in bench fixtures
 
-The rows below are historical accessory options for the mated reference.
+The rows below cover separate plug-in fixtures for bench experiments.
 Standalone Dev v1 places the optional left analog bypass and TRS MIDI on
 its bench PCB. TP1701 accepts a conditioned Select Bus stimulus.
 
@@ -423,7 +422,7 @@ the budget retains the 1- and 5-build scenarios.
 | TRS MIDI/Select Bus receiver   | Selector PCB, TRS jack, optocoupler, buffer and keyed cables |  $15–25 |         $8–15 |
 | Raw Select Bus bench interface | Protected conditioner PCB and dedicated backplane breakout   |  $12–24 |         $6–13 |
 
-The earlier mated experiments use their own receiver and connector hardware.
+These fixtures use their own receiver and connector hardware.
 [Analog bypass](dev-v1-bypass-controls.md) · [MIDI and Select Bus](dev-v1-midi-select-bus.md)
 
 ### Optional engineering flat-test accessory

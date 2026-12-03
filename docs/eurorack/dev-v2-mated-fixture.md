@@ -1,8 +1,7 @@
 # Processor-mated Dev v2 bench fixture
 
 Open the [Dev v2 KiCad project](../../hardware/eurorack/dev-v2/t3k-euro-dev-v2.kicad_pro).
-It has its own schematic and PCB, seeded from the earlier mated Dev I/O
-draft. The 180 × 145 mm placement keeps bench controls and probe access
+The 180 × 145 mm placement keeps bench controls and probe access
 outside the 28 × 113 mm Processor projection. The four outer holes are
 for holding the bench fixture. Product standoff locations and connector
 height still need the fit and mating review.

@@ -4,9 +4,8 @@ Use the Stereo inventory as the bench superset. Single-board Dev v1 has room to 
 audio channels and bypass pairs, the six shared parameter controls, and the
 shared preset controls so each section can be tested on its own. The front-end
 identity selects a diagnostic or firmware profile. It does not supply missing
-I/O circuitry or establish support for a product profile. Use the J1/J2 and reference
-designator columns below to cross-check the earlier mated schematic and eventual Dev v2.
-Dev v1 implements the same signal domains as local nets and uses its own reference designators.
+I/O circuitry or establish support for a product profile. Use the J1/J2 columns below to cross-check the mated Dev v2 interface. Dev v1
+implements these signal domains as local nets.
 Start with isolated bench power, onboard Seed3 USB and the stock left-audio path before the
 four-slot encoder milestone. [Dev v1 design](https://github.com/tahoma/t3k-diy-euro/issues/108) ·
 [Dev v1 assembly](https://github.com/tahoma/t3k-diy-euro/issues/109) ·
@@ -96,8 +95,7 @@ and Dev v2, including fixed-value sites where either package fits and is
 electrically suitable. The assembler chooses one package per reference.
 Confirm that both options can be soldered and reworked. The reusable
 [bench alternate footprint library](../../hardware/eurorack/dev-v1-io/T3K_Dev_Tuning.pretty)
-uses top-side SMT lands with no stencil openings. Reference designators
-below document the tuning subset in the earlier mated draft.
+uses top-side SMT lands with no stencil openings. The reference designators below identify the bypass tuning sites on Dev v1 and Dev v2.
 [Assembly policy](decisions/0010-dual-land-passives-and-four-layer-routing.md)
 [Axial resistor footprint preview](figures/dev-v1-axial-or-1206.png) ·
 [Radial capacitor footprint preview](figures/dev-v1-radial-or-1206.png)

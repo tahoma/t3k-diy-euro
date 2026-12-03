@@ -10,26 +10,25 @@ The [Dev v1 control-section plan](dev-v1-control-sections.md)
 covers the rest of the Mono/Stereo front-panel inventory and isolation
 points.
 
-The diagrams, designators and J2 references below describe the earlier mated Dev draft,
-retained for Dev v2. Open the [mated reference project](../../hardware/eurorack/dev-v1-io/t3k-euro-dev-v1-io.kicad_pro).
-From **Board overview**, open **Left audio bench** or **Right audio bench** for jacks
-and isolation, **Processing board interface** for J2, or **Panel ID selector** for
-the 16 settings. The bypass circuits have separate left and right sheets.
+Open [single-board Dev v1](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_pro).
+From **Board overview**, open **Left audio jacks and isolation**, **Right audio and isolation**,
+or **Panel ID selector**. Use the [mated interface guide](dev-v1-board-interface.md)
+for J2 on Dev v2 and the product I/O boards.
 
-- [Dev v1 board overview preview](figures/dev-v1-io-overview-draft.png)
+- [Dev v1 board overview preview](figures/dev-v1-standalone-overview.png)
 - [Left audio and test points](left-audio-path.md)
-- [Right audio schematic](../../hardware/eurorack/dev-v1-io/t3k-euro-dev-v1-audio-right.kicad_sch) · [Preview](figures/dev-v1-right-audio-draft.png)
-- [ID selector schematic](../../hardware/eurorack/dev-v1-io/t3k-euro-dev-v1-panel-id.kicad_sch) · [Preview](figures/dev-v1-panel-id-draft.png)
+- [Right audio schematic](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-audio-right.kicad_sch)
+- [ID selector schematic](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-panel-id.kicad_sch)
 - [Shared processor project](../../hardware/eurorack/processor/t3k-euro-processor.kicad_pro) · [Audio stages and codec pins](left-audio-path.md#input-and-output)
 
 ## Audio links
 
-The common processor and Dev I/O each carry one through-hole AD823 stage.
+Dev v1 has a through-hole AD823 stage per channel.
 Dev JP3/JP4 isolate the left rack jacks and JP8/JP9 isolate the right. TP108
 and TP118 probe the jack-side rack inputs. TP106 and TP116 probe the rack
 outputs with their respective links closed. TP107 and TP117 provide AGND.
 Use product TP201 for the left codec input and TP203 for the left codec output.
-Use TP211/TP212 on the mated Dev draft for the corresponding right signals. Inject at a
+On Dev v1, use TP211/TP212 for the corresponding right signals. Inject at a
 product output test point only with the Seed removed. On standalone Dev v1, open JP201
 before injecting at the left driver input TP202 with a Seed fitted.
 [Shared stage and test points](left-audio-path.md)
@@ -43,17 +42,16 @@ before injecting at the left driver input TP202 with a Seed fitted.
 
 Fit the left shunts when the processor stages are qualified and the jack
 path is needed. Change shunts with audio, USB and bench sources disconnected.
-The standalone analog experiment still uses the separately powered #18 adapter.
-[Bypass fixture](dev-v1-bypass-controls.md)
+Use the [bypass guide](dev-v1-bypass-controls.md) for the optional onboard analog experiment.
 
 ## Panel ID shunt
 
 JP10 is a through-hole **2 × 16** header with one removable 2.54 mm shunt.
-Each numbered row connects J2.19 through its own coding leg to J2.20 AGND.
+Each numbered row connects the local ID ADC node through its own coding leg to AGND.
 Place the shunt **across one row** labeled `0`–`F`. Seed3 reads the divider
-at H29 (A7 / D22 / PA5, ADC index 7). The 10 kΩ upper resistor on the
-shared processor uses H21 / 3V3A as its provisional reference. In the mated draft the I/O
-board supplies the lower leg. In single-board Dev v1 both legs are local.
+at H29 (A7 / D22 / PA5, ADC index 7). The 10 kΩ upper resistor uses
+H21 / 3V3A as its provisional reference. Dev v1 carries both divider legs onboard.
+The mated interface carries the ID node and its return on J2.19 and J2.20.
 
 | Code  | JP10 pins | Refdes | Coding resistor | Nominal % FS | Initial tolerance % FS |
 | ---   | ---       | ---    | ---             | ---          | ---                    |
