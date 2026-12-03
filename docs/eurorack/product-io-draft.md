@@ -136,3 +136,24 @@ Connector footprints, board placement and routing remain open. ERC and
 netlist checks cover these draft connections. They leave electrical
 qualification and physical DRC to the assembled boards and routed layouts.
 [Bench control sections](dev-v1-control-sections.md)
+
+## Processor identity provision
+
+The [Seed3 carrier sheet](../../hardware/eurorack/processor/t3k-euro-processor-carrier.kicad_sch)
+connects physical H32 (D25/A10) to J1.30 on `EXP_GPIO_D25`. Populate R7 with
+10 kΩ ±1% from Seed3 H21/3V3A. Leave the R8 coding position open to select
+baseline Processor ID `0x0`. R8 returns to local AGND when a later coding
+resistor is fitted. Both use hand-solderable 0603 lands on the F.Cu assembly
+face. The lands are near H32 in the unrouted compact KiCad draft. Preserve the
+same placement intent when moving to the wider outline in #35.
+
+With R8 open and D25 driven LOW by the stock pedal LED output, the added
+pull-up current is 0.33 mA nominal and at most 0.364 mA using a 3.6 V
+upper-bound rail and a −1% resistor. With D25 in high impedance, R7
+biases it near H21 voltage. The actual H21-to-ADC reference relationship,
+acquisition time and leakage under both power sources need qualification
+before enabling startup decoding. Keep the A0–A7 scan and the A7 front-end
+divider independent. Future SPI must qualify CS inactive levels and
+both directions of partial-power loading with the actual peripheral.
+[ADR 0009](decisions/0009-processor-id-on-spi-select.md) ·
+[STM32H750 electrical characteristics](https://www.st.com/resource/en/datasheet/stm32h750vb.pdf)

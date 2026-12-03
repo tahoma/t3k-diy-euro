@@ -42,6 +42,12 @@ Preserve through-hole connectors, pots, encoder, switches and jacks.
 | Yageo `RC0805FR-0710KL`      | [0805 resistor data](https://www.yageogroup.com/component-documentation/download/specsheet/RC0805FR-0710KL)                                                 | Representative 10 kΩ, 1% low-power SMT pricing and placement sample.                    |
 | KEMET `C0805C104K5RACTU`     | [0805 capacitor data](https://search.kemet.com/component-documentation/download/specsheet/C0805C104K5RACTU)                                                 | Representative 100 nF, 50 V X7R decoupler. Verify effective capacitance for each site.  |
 
+### Processor identity
+
+| Part                      | Datasheet                                                                                                                                                                                                        | Candidate use                                                                                                 |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Panasonic `ERJ-3EKF1002V` | [Part data](https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ3EKF1002V) · [Cut tape](https://www.digikey.com/en/products/detail/panasonic-industry/ERJ-3EKF1002V/196066) | 10 kΩ ±1% 0603 R7 pull-up for the [Processor ID provision](product-io-draft.md#processor-identity-provision). |
+
 ### Compact J1/J2 review
 
 | Candidate                        | Datasheet or drawing                                                                                                                                                                                                                | Use in the review                                                                                                                                             |
