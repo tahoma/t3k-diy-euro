@@ -9161,7 +9161,7 @@
 		(descr "Dev v1 tuning resistor. Fit one DIN0207 axial at 7.62 mm pitch or one front 1206 by hand. Route the two physical lands for each pad number together on the PCB.")
 		(tags "resistor DIN0207 axial 1206 hand solder tuning")
 		(property "Reference" "R1701"
-			(at 4.802627 4 0)
+			(at 9.552627 -0 0)
 			(layer "F.SilkS")
 			(uuid "17d128ef-5456-4504-8eaa-d3a175946cc0")
 			(effects

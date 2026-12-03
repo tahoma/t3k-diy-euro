@@ -144,9 +144,10 @@
   Verify exact parts can be purchased in small quantities before BOM selection. Keep all fitted
   connectors, jacks, knobs and other mechanically loaded parts through-hole. Keep a through-hole
   stuffing option for all Dev v1 circuitry, including optional and DNP sections, and keep its ICs
-  through-hole. Put through-hole and hand-solderable SMT lands on every fixed resistor and
-  capacitor on Dev v1, including DNP positions. Place all assembled components and alternate
-  lands on the front face. Resolve both options during
+  through-hole. Specify a socket at every Dev v1 DIP IC site in the purchasing BOM and assembly
+  views. Show empty sockets where the ICs are DNP. Put through-hole and hand-solderable SMT lands
+  on every fixed resistor and capacitor on Dev v1, including DNP positions. Place all assembled
+  components and alternate lands on the front face. Resolve both options during
   placement, with room for the component bodies and separate solder-mask openings. Use centered 1206 lands
   across the Dev v1 Panel ID resistor bank and as the default on the other axial resistors.
   Orient capacitor SMT lands at 90 degrees to the plated leads. Center radial ceramics and

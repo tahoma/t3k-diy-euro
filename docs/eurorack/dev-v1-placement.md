@@ -266,13 +266,33 @@ serial field remains on the top face.
 
 The bare board and both assemblies use the same native PCB. The two
 assemblies show the leaded or SMT choices at fitted resistor and capacitor
-sites. The top legend marks the bench supplies, probes and serial field.
+sites. Each populated view shows all 29 DIP sockets, with 27 ICs seated.
+U610 and U1701 are empty for later bypass and MIDI experiments. The
+socket leads use the corresponding DIP IC holes. The top legend marks
+the bench supplies, probes and serial field.
+
+The renders use generic KiCad socket bodies scaled to the specified
+4.2 mm and 5.1 mm seating heights. The oblique detail shows the empty
+U610 socket beside seated ICs. Confirm actual fit and extraction access
+with the received parts on the first board.
+
+| Socket                      | Full fixture | First power | Empty socket in full fixture |
+| --------------------------- | -----------: | ----------: | ---------------------------- |
+| DIP-4, 7.62 mm row spacing  |            2 |           0 |                              |
+| DIP-6, 7.62 mm row spacing  |            1 |           0 | U1701                        |
+| DIP-8, 7.62 mm row spacing  |           24 |           1 | U610                         |
+| DIP-14, 7.62 mm row spacing |            1 |           0 |                              |
+| DIP-28, 7.62 mm row spacing |            1 |           0 |                              |
+
+[Dev v1 purchasing BOM](https://github.com/tahoma/t3k-diy-euro/pull/156) ·
+[First-power assembly checks](dev-v1-bringup.md#unpowered-inspection-and-initial-link-state)
 
 ![Current Dev v1 bare board, through-hole assembly and SMT-passive assembly](figures/dev-v1-current-assembly.png)
 
 [Full-size bare board](figures/dev-v1-current-bare.png) ·
 [Through-hole assembly](figures/dev-v1-current-through-hole.png) ·
 [SMT-passive assembly](figures/dev-v1-current-smt-passives.png) ·
+[Oblique socket detail](figures/dev-v1-dip-socket-detail.png) ·
 [All-layer copper vector](figures/dev-v1-routing-layout.svg) ·
 [Assembly rendering source](../../hardware/eurorack/cv-placement/dev-v1-dual-land-study.mjs)
 

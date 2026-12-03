@@ -55,6 +55,7 @@ use provisional I/O envelopes and exaggerated spacing.
 [Full-size bare board](figures/dev-v1-current-bare.png) ·
 [Through-hole assembly](figures/dev-v1-current-through-hole.png) ·
 [SMT-passive assembly](figures/dev-v1-current-smt-passives.png) ·
+[Oblique socket detail](figures/dev-v1-dip-socket-detail.png) ·
 [Current assembly and routing views](dev-v1-placement.md#current-assembly-and-copper-views)
 
 [KiCad board](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_pcb) ·

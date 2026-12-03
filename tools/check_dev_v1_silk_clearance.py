@@ -31,6 +31,7 @@ SEED_SOCKET = "T3K_Processor:Seed3_Socket_2x20_P2.54x15.24mm_Trial"
 SEED_BODY = ((-1.38, -1.37), (16.62, 49.63))
 SEED_USB_NOSE = ((3.62, -2.57), (11.62, -1.37))
 ALPHA_POT = "T3K_Dev_Controls:Potentiometer_Alpha_RD901F-40-15F-B10K"
+DIP_SOCKET = re.compile(r"Package_DIP:DIP-(4|6|8|14|28)_W7\.62mm")
 
 
 def children(node, key):
@@ -184,6 +185,15 @@ def board_geometry(board):
             # Reserve the nominal 12 mm washer projection from the assembly model.
             washer = circle((7.5, 2.5), (13.5, 2.5))
             obstacles.append(envelope(f"{ref} washer", face, "mounting washer", washer, pose))
+        socket = DIP_SOCKET.fullmatch(footprint[1])
+        if socket:
+            # Bound the stocked 7.62 mm sockets, including body tolerance.
+            pins_per_row = int(socket[1]) // 2
+            end_margin = (2.54 + 0.25) / 2
+            half_width = (10.16 + 0.25) / 2
+            body = rectangle((3.81 - half_width, -end_margin),
+                             (3.81 + half_width, (pins_per_row - 1) * 2.54 + end_margin))
+            obstacles.append(envelope(f"{ref} socket", face, "DIP socket", body, pose))
     return references, obstacles
 
 

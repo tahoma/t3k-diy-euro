@@ -29,6 +29,7 @@ const movedTrialSites = {
     CVXR29: [89.07, 38.30],
 };
 const sites = [];
+const dipSites = new Map();
 const ties = [];
 let seedFound = false;
 
@@ -172,6 +173,45 @@ function nativeOptions(block, part, ref) {
     };
 }
 
+// Stock KiCad sockets match these pad rows and lengths. Scale their
+// height to the candidate seating planes for the assembly preview.
+// PRECI-DIP 110-87-304-41-001101 is 4.20 mm. The TE 2199298 ladder
+// family (6/8/14/28 pins) is 5.10 mm. Pin tails remain representative.
+// The stock socket's body seats an IC at z = 3.967 mm and the stock
+// IC body's underside is at z = 0.380 mm.
+const stockSocketSeat = 3.967;
+const dipBodyUnderside = 0.38;
+
+function nativeDip(block, library, ref) {
+    if (!library.startsWith('Package_DIP:')) return;
+    const packageMatch = library.match(/^Package_DIP:(DIP-(4|6|8|14|28)_W7\.62mm)$/);
+    if (!packageMatch || !block.includes('(layer "F.Cu")')) {
+        throw Error(`Unrecognized front DIP socket footprint at ${ref} (${library})`);
+    }
+    const [, filename, pinCount] = packageMatch;
+    const pins = Number(pinCount);
+    const pads = [...block.matchAll(/^[ \t]*\(pad "(\d+)" thru_hole\b/gm)]
+        .map(match => {
+            const pad = block.slice(match.index, formEnd(block, match.index));
+            return [Number(match[1]), pad.match(/\(at ([-\d.]+) ([-\d.]+)/).slice(1).map(Number)];
+        });
+    const rows = pins / 2;
+    if (pads.length !== pins || pads.some(([pin, [x, y]]) => {
+        if (pin < 1 || pin > pins) return true;
+        const left = pin <= rows;
+        const row = left ? pin - 1 : pins - pin;
+        return x !== (left ? 0 : 7.62) || Math.abs(y - 2.54 * row) > 0.00001;
+    })) throw Error(`Socket pin coordinates disagree at ${ref}`);
+
+    const modelPath = join(modelDirectory, 'Package_DIP.3dshapes');
+    const installedIc = block.match(/\(attr [^)]*\bdnp\b/) === null;
+    const socket = join(modelPath, `${filename}_Socket.step`);
+    const ic = join(modelPath, `${filename}.step`);
+    if (!existsSync(socket) || !existsSync(ic)) throw Error(`Missing socket or DIP model at ${ref}`);
+    const seat = pins === 4 ? 4.20 : 5.10;
+    return { ref, pins, installedIc, socket, ic, seat, location: placement(block) };
+}
+
 function addInside(block, contents) {
     return block.replace(/\n[ \t]*\)$/, contents + '\n\t)');
 }
@@ -251,6 +291,10 @@ function combinedCourtyard(block, options) {
 const board = onFootprints(native, (block, library) => {
     const ref = block.match(/\(property "Reference" "([^"]+)"/)[1];
     const part = library.split(':').at(-1);
+    if (nativeReview) {
+        const dip = nativeDip(block, library, ref);
+        if (dip) dipSites.set(ref, dip);
+    }
     const options = nativeReview ? nativeOptions(block, part, ref) : packageOptions(part, ref);
     if (nativeReview && !options?.existing) return block;
     if (!options) {
@@ -282,11 +326,11 @@ const board = onFootprints(native, (block, library) => {
 });
 const copper = nativeReview ? sourceBoard : board.replace(/\n\)\s*$/, ties.join('') + '\n)\n');
 
-function model(path, x, y, z, angle) {
+function model(path, x, y, z, angle, scaleZ = 1) {
     if (!existsSync(path)) throw Error(`Missing STEP model ${path}`);
     return `\n\t\t(model ${JSON.stringify(path)}
 \t\t\t(offset (xyz ${x} ${y} ${z}))
-\t\t\t(scale (xyz 1 1 1))
+\t\t\t(scale (xyz 1 1 ${scaleZ}))
 \t\t\t(rotate (xyz 0 0 ${angle}))
 \t\t)`;
 }
@@ -298,6 +342,16 @@ function assembly(variant) {
         if (ref === 'J3' && library.startsWith('T3K_Processor:Seed3_Socket')) {
             seedFound = true;
             return addInside(block, model(seed, 16.65, 1.45, 10.50, -180));
+        }
+        const dip = dipSites.get(ref);
+        if (dip) {
+            // KiCad otherwise hides the render-only empty socket along with its DNP IC.
+            // The source footprint retains its DNP attribute.
+            const socketed = hideModels(block).replace(/(\(attr [^)]*?) \bdnp\b/, '$1');
+            const socket = model(dip.socket, 0, 0, 0, 0, number(dip.seat / stockSocketSeat));
+            const ic = dip.installedIc
+                ? model(dip.ic, 0, 0, number(dip.seat - dipBodyUnderside), 0) : '';
+            return addInside(socketed, socket + ic);
         }
         const part = library.split(':').at(-1);
         const options = nativeReview ? nativeOptions(block, part, ref) : packageOptions(part, ref);
@@ -316,6 +370,7 @@ function assembly(variant) {
 }
 
 const populated = nativeReview ? sites.filter(site => !site.dnp).length : sites.length;
+const fittedDips = [...dipSites.values()].filter(site => site.installedIc).length;
 const modes = [
     ['bare', 'Bare board', 'All alternate lands exposed'],
     ['through-hole', 'Through-hole assembly', `Leaded models at ${populated} populated passive sites`],
@@ -335,6 +390,13 @@ for (const [variant] of modes) {
 if (!seedFound) throw Error('Seed3 trial socket not found in the overlay.');
 writeFileSync(join(output, 'dev-v1-dual-land-sites.json'), JSON.stringify(sites, null, 2) + '\n');
 console.log(`Represented ${sites.length} passive sites; added ${ties.length} tentative same-pad copper links.`);
+if (nativeReview) {
+    const dipReport = [...dipSites.values()].map(({socket, ic, ...site}) => ({
+        ...site, socket: socket.split('/').at(-1), ic: ic.split('/').at(-1),
+    }));
+    writeFileSync(join(output, 'dev-v1-dip-sites.json'), JSON.stringify(dipReport, null, 2) + '\n');
+    console.log(`Represented ${dipSites.size} soldered DIP sockets and ${fittedDips} installed ICs in each assembly.`);
+}
 
 if (render) {
     const resistors = sites.filter(site => site.kind === 'R').length;
@@ -357,7 +419,7 @@ if (render) {
     });
     const title = nativeReview ? 'Dev v1 board assembly' : 'Dev v1 full-CV dual-land placement trial';
     const footer = nativeReview
-        ? 'Both assemblies show Seed3 and the same mechanical parts. The 16 DNP passive sites stay empty.'
+        ? `Both assemblies show Seed3 and ${dipSites.size} DIP sockets, with ${fittedDips} ICs installed. DNP passives stay empty.`
         : 'Both assemblies include Seed3, panel controls and test hardware. Trial placements include optional and unnetted CV parts.';
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="2580" height="770" viewBox="0 0 2580 770">
 <rect width="2580" height="770" fill="#edf2f2"/>
@@ -373,4 +435,12 @@ ${panels.join('\n')}
     const preview = join(output, 'dev-v1-assembly-review.svg');
     writeFileSync(preview, svg);
     execFileSync('rsvg-convert', [preview, '--output', join(output, 'dev-v1-assembly-review.png')]);
+    if (nativeReview) {
+        execFileSync('kicad-cli', [
+            'pcb', 'render', '--width', '1850', '--height', '1300', '--side', 'top',
+            '--zoom', '2.30', '--pan', '-1.6,0.3,0', '--rotate', '-39,0,-8',
+            '--background', 'transparent', '--output', join(output, 'dev-v1-dip-socket-detail.png'),
+            join(output, 'dev-v1-dual-land-through-hole.kicad_pcb'),
+        ]);
+    }
 }

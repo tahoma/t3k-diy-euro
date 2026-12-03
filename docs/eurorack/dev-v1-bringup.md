@@ -23,6 +23,16 @@ Measure rail-to-return resistance, regulator shorts, connector pin continuity,
 and the carrier's intended AGND–DGND bond. Use one controlled scope ground reference
 or isolated probes so instrumentation preserves the measured return path.
 
+Align each DIP socket's pin-1 mark to the PCB, then align the IC to the
+socket. The first-power audio build uses a socket at U20. In the full
+fixture, leave U610 and U1701 empty until their optional circuits are
+exercised. Check that the received parts seat fully and that there is
+room to lift each DIP before wiring the neighboring probes. Use the
+socketed circuit for the SEL.CV leakage and slot-selection checks. Clear
+JP33 of its shunt and probes before testing extractor access at U1230.
+Verify the U1701 socket assembly against the MIDI isolation boundary
+when enabling that optional circuit.
+
 | Circuit                     | Initial state and stock compatibility                                                                                                                                                            |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Power                       | Start with JP80 and JP1 open. Disconnect J5 and J6 while changing either shunt.                                                                                                                  |
