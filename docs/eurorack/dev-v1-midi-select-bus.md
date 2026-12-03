@@ -2,8 +2,8 @@
 
 The bench receiver tests how TRS MIDI Type A or Eurorack Select Bus reaches
 Seed3 USART1 RX. Standalone Dev v1 has the optional isolated TRS MIDI
-receiver and a conditioned Select Bus input onboard. The
-earlier plug-in fixtures remain available for the mated Dev reference.
+receiver and a conditioned Select Bus input onboard. Separate plug-in fixtures
+are available for receiver and raw Select Bus tests.
 The shared processor uses its #55 DNP JST SH J4. Fit it on a bench unit
 when needed, with power off. The production pin allocation, Mono/Stereo
 front panels, and J1/J2 interface follow the existing contract.
@@ -36,7 +36,7 @@ thresholds and both power orders before a rack connection.
 [Current optional receiver drawing](figures/dev-v1-midi-select-bus-post-only.png) ·
 [Earlier raw conditioner drawing](figures/dev-v1-onboard-select-bus-draft.png)
 
-## Earlier mated fixture
+## Standalone plug-in fixtures
 
 - [Receiver KiCad project](../../hardware/eurorack/dev-v1-io/optional-midi-receiver/t3k-euro-dev-v1-midi-receiver.kicad_pro) · [Preview](figures/dev-v1-midi-receiver-draft.png)
 - [Raw Select Bus conditioner KiCad project](../../hardware/eurorack/dev-v1-io/optional-midi-receiver/t3k-euro-dev-v1-select-bus-conditioner.kicad_pro) · [Preview](figures/dev-v1-select-bus-conditioner-draft.png)

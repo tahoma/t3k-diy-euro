@@ -1,8 +1,7 @@
 # Processor-mated Dev v2 bench fixture
 
 Open the [Dev v2 KiCad project](../../hardware/eurorack/dev-v2/t3k-euro-dev-v2.kicad_pro).
-It has its own schematic and PCB, seeded from the earlier mated Dev I/O
-draft. The 180 × 145 mm placement keeps bench controls and probe access
+The 180 × 145 mm placement keeps bench controls and probe access
 outside the 28 × 113 mm Processor projection. The four outer holes are
 for holding the bench fixture. Product standoff locations and connector
 height still need the fit and mating review.
@@ -48,14 +47,31 @@ standoffs and seating height with the coupon before selecting a pair.
 [Coupon design #110](https://github.com/tahoma/t3k-diy-euro/issues/110) ·
 [Physical checks #111](https://github.com/tahoma/t3k-diy-euro/issues/111)
 
+## Passive assembly choices
+
+Fit one part per reference. Use the same schematic value, tolerance, power and voltage
+ratings for either package. Preserve C213/C214’s C0G dielectric and verify the bias
+derating of MLCC supply and bypass capacitors. Alternate lands are for hand soldering
+and use separate mask openings from the drilled leads.
+
+| Through-hole or SMT            | Refs                                                   |
+| ------------------------------ | ------------------------------------------------------ |
+| Axial DIN0207, 7.62 mm or 1206 | R20–R30, R33, R50–R60, R63, R211–R217, R305, R703/R704 |
+| Radial disc, 2.50 mm or 0603   | C9, C52, C211–C214                                     |
+| Radial disc, 2.50 mm or 1206   | C7/C8, C50/C51                                         |
+
+The polarized bulk capacitors remain leaded. Review the small 0603 C0G alternatives for
+C213 and C214 against the audio-stage stability targets. Review the actual parts and tool access when selecting
+the assembly BOM. Recheck clearances after placing the remaining CV and indicator circuits.
+
 ## Staged scope
 
 The ten-sheet draft places all 110 electrical footprints and
 four mounting holes. KiCad 10.0.8 reports zero configured ERC, physical
-DRC errors and schematic parity findings. The board has two local copper ties
-between R305 package alternatives and 206 unrouted pairs. Both bypass inputs
-use the product LM2903 circuit in the LM2903DR SOIC-8 package with fixture
-isolation preserved.
+DRC errors and schematic parity findings. The 44 dual-land sites have 88
+short same-net copper ties on the front, with 190 inter-component connections
+still unrouted. Both bypass inputs use the product LM2903 circuit in the
+LM2903DR SOIC-8 package with fixture isolation preserved.
 The right audio stage uses AD823ARZ-R7 SOIC-8. All three ICs are on F.Cu at
 their prior body centers. Dev v2 mates to the shared Processing v1 board,
 which uses the matching AD823ARZ-R7 candidate for left audio.

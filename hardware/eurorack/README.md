@@ -3,14 +3,13 @@
 Open the projects in KiCad 10. Each main project uses landscape US Letter
 (8.5 × 11 in) throughout its schematic. Select **Actual size** when printing.
 
-| Project                                                                | Role                                                                                     |
-| ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| [Single-board Dev v1](dev-v1/t3k-euro-dev-v1.kicad_pro)                | Bench Seed3, power and Mono/Stereo I/O in one schematic draft. Selectable front-end ID.  |
-| [Shared processing board](processor/t3k-euro-processor.kicad_pro)      | Seed3 and the common processing circuitry. Includes the provisional 28 × 113 mm outline. |
-| [Mono v1 I/O](mono-v1-io/t3k-euro-mono-v1-io.kicad_pro)                | 8 HP product front end target. Front-end ID 0x1.                                         |
-| [Stereo v1 I/O](stereo-v1-io/t3k-euro-stereo-v1-io.kicad_pro)          | 10 HP euT3Ks front end target. Front-end ID 0x2.                                          |
-| [Processor-mated Dev v2](dev-v2/t3k-euro-dev-v2.kicad_pro)             | Bench I/O, section isolation, fixed ID 0x3 and the common Processor mating pattern.      |
-| [Mated Dev reference](dev-v1-io/t3k-euro-dev-v1-io.kicad_pro)          | Earlier direct-mate bench draft, retained as the starting point for Dev v2.              |
+| Project                                                           | Role                                                                                     |
+| ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| [Single-board Dev v1](dev-v1/t3k-euro-dev-v1.kicad_pro)           | Bench Seed3, power and Mono/Stereo I/O in one schematic draft. Selectable front-end ID.  |
+| [Shared processing board](processor/t3k-euro-processor.kicad_pro) | Seed3 and the common processing circuitry. Includes the provisional 28 × 113 mm outline. |
+| [Mono v1 I/O](mono-v1-io/t3k-euro-mono-v1-io.kicad_pro)           | 8 HP product front end target. Front-end ID 0x1.                                         |
+| [Stereo v1 I/O](stereo-v1-io/t3k-euro-stereo-v1-io.kicad_pro)     | 10 HP euT3Ks front end target. Front-end ID 0x2.                                         |
+| [Processor-mated Dev v2](dev-v2/t3k-euro-dev-v2.kicad_pro)        | Bench I/O, section isolation, fixed ID 0x3 and the common Processor mating pattern.      |
 
 Use the [inter-board draft](../../docs/eurorack/dev-v1-board-interface.md) for board ownership,
 candidate connector numbering and spacing. Use the [panel studies](../../docs/eurorack/front-panel-sketch.md)
@@ -56,7 +55,7 @@ will check the product mating interface before the powered Dev v2 fixture.
 Each project opens on **Board overview** (page 1). Open a child by double-clicking
 its sheet box or selecting it in the schematic hierarchy. The shared processor
 has **Rack power**, **Front-end connectors**, **Seed3 carrier and power**,
-**Left audio stage**, and **Left bypass receiver**. The mated Dev reference and Stereo carry their own
+**Left audio stage**, and **Left bypass receiver**. Dev v2 and Stereo carry their own
 right audio stage and right bypass receiver. **Front-end connectors** includes
 the processor-side bias and optional edge filtering for the **SEL encoder** sheet
 on each mated I/O board. The mated projects use the same J1/J2 pinout and mating arrangement. See the
@@ -68,7 +67,6 @@ left codec output bridge are on standalone Dev v1 for the
 [bench checks](../../docs/eurorack/dev-v1-board-interface.md#dev-v1-bench-power-draft-14).
 
 Overview previews for [single-board Dev v1](../../docs/eurorack/figures/dev-v1-standalone-overview.png),
-the [mated Dev reference](../../docs/eurorack/figures/dev-v1-io-overview-draft.png),
 [Mono v1](../../docs/eurorack/figures/mono-v1-io-overview.png),
 [Stereo v1](../../docs/eurorack/figures/stereo-v1-io-overview.png) and
 [the shared processor](../../docs/eurorack/figures/processor-overview.png).

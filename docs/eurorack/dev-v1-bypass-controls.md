@@ -4,16 +4,12 @@ Use two independent command links after resolving the gate or toggle. JP6
 drives the Seed3 bypass receiver. JP7 drives the optional analog selector on
 [single-board Dev v1](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_pro).
 The analog experiment uses the left audio path and is unpopulated by default.
-The earlier [mated Dev schematic](../../hardware/eurorack/dev-v1-io/t3k-euro-dev-v1-io.kicad_pro)
-retains its original plug-in fixture as a design reference.
+Open **Left bypass command** or **Right bypass command** in the Dev v1 project.
+The separate plug-in adapter is available for bench tests.
 
-Open **Left bypass command** or **Right bypass command** in the standalone
-Dev v1 project. The [mated Dev reference](../../hardware/eurorack/dev-v1-io/t3k-euro-dev-v1-io.kicad_pro)
-retains the corresponding earlier bench sheets.
-
-- [Dev v1 left bypass command](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-bypass-left.kicad_sch) · [Earlier mated preview](figures/dev-v1-bypass-controls-draft.png)
+- [Dev v1 left bypass command](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-bypass-left.kicad_sch)
 - [Onboard analog switch](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-analog-bypass.kicad_sch) · [Schematic preview](figures/dev-v1-analog-bypass-draft.png)
-- [Earlier plug-in adapter project](../../hardware/eurorack/dev-v1-io/optional-bypass-adapter/t3k-euro-dev-v1-bypass-adapter.kicad_pro) · [Schematic preview](figures/dev-v1-bypass-adapter-draft.png)
+- [Plug-in adapter project](../../hardware/eurorack/dev-v1-io/optional-bypass-adapter/t3k-euro-dev-v1-bypass-adapter.kicad_pro) · [Schematic preview](figures/dev-v1-bypass-adapter-draft.png)
 - [Plug-in adapter schematic](../../hardware/eurorack/dev-v1-io/optional-bypass-adapter/t3k-euro-dev-v1-bypass-adapter.kicad_sch)
 - [Shared processor project](../../hardware/eurorack/processor/t3k-euro-processor.kicad_pro), **Bypass receivers** · [Receiver preview](figures/processor-left-bypass-draft.png)
 
