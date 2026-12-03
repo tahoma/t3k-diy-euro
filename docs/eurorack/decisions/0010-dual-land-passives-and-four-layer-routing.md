@@ -22,8 +22,7 @@ Place each capacitor SMT pair perpendicular to the plated leads.
 Center radial ceramic pads. Keep the polarized cans on their own manufacturer-derived
 land pattern and offset it where needed for plated-hole clearance.
 Place all components and alternate lands on the front face of Dev v1.
-Adjust placement and routing to clear both assembly options. Keep all
-four copper layers available for routing. Apply this coverage to the native board,
+Adjust placement and routing to clear both assembly options. Apply this coverage to the native board,
 schematic, and purchasing BOM under
 [#108](https://github.com/tahoma/t3k-diy-euro/issues/108).
 
@@ -39,11 +38,24 @@ placement and electrical suitability allow.
 
 Use four copper layers as the routing baseline for Dev v1, Dev v2,
 shared Processor, Mono and Stereo circuit layouts. Keep the
-1.6 mm nominal board thickness in the fit models. Plan a continuous
-inner return reference under audio and control paths and use the
-other inner layer for power and additional routing as needed.
-Choose the fabrication stack and verify actual returns and trace
-escape during layout. Faceplate artwork uses its separate construction.
+1.6 mm nominal board thickness in the fit models. Assign the copper in
+order from the component face.
+
+| Layer  | Primary role                         |
+| ------ | ------------------------------------ |
+| F.Cu   | Signals with access to In1.Cu ground |
+| In1.Cu | Ground planes and return routing     |
+| In2.Cu | Supply planes and voltage routing    |
+| B.Cu   | Signals with reviewed return paths   |
+
+Reserve In1.Cu for ground. Put almost all signal routing on the outer
+layers. Document the reason and the return path for any short signal
+escape on In2.Cu. Give codec audio, ADC inputs and edge-sensitive signals
+a nearby, continuous return. Check the reference across supply regions
+under B.Cu and at layer transitions. Preserve each board's ground bonds
+and the deliberate isolation and high-impedance keepouts. Verify the
+fabricator's physical stackup before release. Faceplate artwork uses its
+separate construction.
 
 ## Applying the choice
 
