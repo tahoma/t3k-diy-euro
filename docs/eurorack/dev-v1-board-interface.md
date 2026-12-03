@@ -148,30 +148,50 @@ as needed for each experiment. Pin 1 is marked on both board headers.
 
 Open **Bench power and service** and **Seed3 carrier** in the
 [single-board Dev v1 project](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_pro).
-The [earlier bench power draft](figures/dev-v1-bench-power-draft.png) documents
-the origins of the standalone bench circuit.
+See the [rack inlet and source selector drawing](figures/dev-v1-rack-power.png).
 
-On Dev v1, use J5 for current-limited bipolar bench power through a verified rack-style
-fixture. J6 permits isolated +5 V Seed-only bring-up. JP80 selects the regulated
-rack-derived supply (1–2) or service input (2–3). Leave it open to disconnect both
-feeds. JP1 separately disconnects Seed VIN at H39. Set shunts with USB and external power
-removed. The service input powers only the Seed path when selected and JP1 is closed.
-With bipolar power present, the local analog and control rails remain live regardless
-of JP80 and JP1. The Schottky drops, converter headroom and USB backfeed limits need
-bench measurement.
+On Dev v1, J5 is a keyed 16-pin inlet for the bench fixture or rack ribbon. Match
+pin 1 and the red stripe to −12 V. Pins 1–2 are −12 V, 3–8 are DGND, 9–10
+are +12 V, 11–12 are optional rack +5 V, and 13–14 carry `INT_CV_RAW` to
+the optional [Select Bus receiver](dev-v1-midi-select-bus.md). Pins 15–16
+are unused. Use the local regulator for the initial ±12 V bench setup.
+[Doepfer bus orientation drawing](https://doepfer.de/a100_man/A100_bus_orientation.pdf)
+
+JP83 selects the local regulator (1–2) or the protected external feed (2–3)
+for the full `CTRL_5V` domain. JP82 selects rack +5 V (1–2) or bench +5 V
+from J6 (2–3) for the external path. Fit at most one shunt on each header and
+change selections with USB and external power removed. The local rail remains
+the default, with JP82 open. Pull JP83 to disconnect the control-feed sources
+or bridge the selected contacts with an ammeter for a rail-current measurement.
+Q85 is a through-hole P-channel reverse-polarity stage. Its specified maximum
+15 mΩ on-resistance at −4.5 V gate drive and 25 °C corresponds to 7.5 mV at
+0.5 A. The selector isolates the unused supply. Measure connector, shunt and
+board drops with the lowest intended loaded rack voltage.
+[Q85 datasheet](https://www.vishay.com/docs/77632/sup70101el.pdf)
+
+With +12 V present, U80 remains energized when JP83 selects the external
+feed. JP83 isolates U80's output from `CTRL_5V`, and C83 stays on the
+converter side.
+
+JP80 routes `CTRL_5V` through D83 (1–2) or the J6 Seed-only service branch
+through optional D84 (2–3) to `CORE_VIN`. JP1 separately disconnects H39.
+For a Seed-only J6 service test, leave JP82 and JP83 open. The ±12 V analog
+rails follow J5 independently of the 5 V selectors. Check voltage drop,
+converter operation, rail isolation and USB backfeed on the assembled board.
 [RECOM converter](https://recom-power.com/pdf/Innoline/R-78E-0.5.pdf) ·
 [Seed3 power, datasheet pp. 10–12](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Daisy_Seed3_datasheet.pdf#page=10)
 
 1. With USB and supplies disconnected and Seed removed, verify the J5 negative stripe,
    continuity through the protection circuits and the AGND/DGND bond. Start with the
-   signal links and both VIN jumpers open.
+   signal links, JP82 and both VIN jumpers open. Fit JP83 1–2 for the first local-rail test.
 2. Current-limit rack-style bipolar power and prove the protected analog rails plus
    `CTRL_5V`. Measure DC, drop/ripple, startup and load steps. Confirm rail margin
    for 20 Vpp into 10 kΩ.
 3. With all power off, select normal VIN at JP80 and close JP1. Repeat the VIN load steps
-   up to the qualified budget. Disconnect rack power and check the +5 V service selection
-   separately. Use **4.25–5.25 V steady at H39** and above **4.0 V** during load steps as
-   provisional bench targets. Record dropout and Schottky drop.
+   up to the qualified budget. Exercise each external control-rail selection separately,
+   then the Seed-only service branch if D84 is fitted. Use **4.25–5.25 V steady at H39**
+   and above **4.0 V** during load steps as provisional bench targets. Check that the
+   lowest loaded `CTRL_5V` also clears the CV receiver's startup supervisor.
 4. Exercise USB-only, rack-only, +5 V-only, dual-source and all-off cases with the received
    Seed. Check startup and disconnection in both orders, VBUS and disabled-input backfeed,
    rail injection, and the DNP expansion allowance. For an inactive protected source, test
@@ -183,8 +203,8 @@ bench measurement.
 Use **Rack power** and **Seed3 carrier and power** in the
 [shared processing project](../../hardware/eurorack/processor/t3k-euro-processor.kicad_pro).
 The product feeds H39 from D83 without a configuration step. TP2 probes the resulting
-`CORE_VIN` rail and TP3 provides DGND. The bench +5 V inlet and both power shunts belong
-to standalone Dev v1. The product left codec output also connects directly to its driver
+`CORE_VIN` rail and TP3 provides DGND. The bench +5 V inlet and the power selection
+shunts belong to standalone Dev v1. The product left codec output also connects directly to its driver
 stage, with [the isolation experiment on Dev v1](left-audio-path.md#optional-dev-v1-analog-bypass).
 See [#34](https://github.com/tahoma/t3k-diy-euro/issues/34) for the product integration decision.
 [Product rack power](figures/processor-rack-power-draft.png) ·

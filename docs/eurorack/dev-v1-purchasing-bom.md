@@ -1,23 +1,22 @@
 # Standalone Dev v1 purchasing BOM
 
 Use the [one-board purchasing CSV](dev-v1-purchasing-bom.csv) for [#108](https://github.com/tahoma/t3k-diy-euro/issues/108).
-It reconciles all 538 component references that can receive a purchased part
+It reconciles all 555 component references that can receive a purchased part
 and both assembly choices for every resistor, capacitor and axial diode. NT1
 is the copper ground bond and needs no purchased part.
-[Routed Dev v1 and assembly footprints](https://github.com/tahoma/t3k-diy-euro/tree/0a80de048dc3d1d7c852f6eaa61d185de9b3fcff/hardware/eurorack/dev-v1)
-[Routing review](https://github.com/tahoma/t3k-diy-euro/pull/157)
+[Routed Dev v1 and assembly footprints](../../hardware/eurorack/dev-v1/)
 
 ## First power and stock left audio
 
 Filter **First-power quantity** to nonzero and use **First-power references** to see the
-specific sites. The 74 on-board items include two socket strips for J3, four probe
+specific sites. The 75 on-board items include two socket strips for J3, four probe
 posts and the separate DIP-8 socket for U20. Add one verified Seed3, the data
 cable, stock bench hardware and the reviewed ADC stimulus. Add the left analog bypass option, right channel, controls and display
 as the bench reaches their respective tests. [Dev v1 first-power plan](dev-v1-bringup.md)
 
 | Stage                 | Gather or populate                                                                                                                                                     |
 | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Inspect power first   | J5, U80, D80–D83, C80–C83, TP80/TP81 and TP481/TP482. Use the current-limited keyed harness. Keep J6 and D84 separate as the optional +5 V branch.                     |
+| Inspect power first   | J5, U80, D80–D83, C80–C83, JP83, TP80/TP81 and TP481/TP482. Use the current-limited keyed harness with JP83 on 1–2 for local regulation.                               |
 | Bring up the Seed3    | Both J3 sockets, the carrier items, JP1/JP80 and TP1–TP4. Confirm orientation, reach and socket seating with the received Seed3 before fitting it.                     |
 | Qualify the left path | Fit U20 in its DIP-8 socket. Left audio and bypass receiver parts, J106/J7, JP3/JP4/JP201 and the codec/rack posts. Follow the shunt sequence in the first-power plan. |
 | Set stock ADC levels  | Six ADC shunt headers plus R901/R931/R961/R973/R1003/R1033. Leave each shunt open. Use the isolated Seed-side pins for the qualified fixed-level source.               |
@@ -26,7 +25,8 @@ as the bench reaches their respective tests. [Dev v1 first-power plan](dev-v1-br
 TP1–TP4 are marked DNP in the sourced KiCad revision. The CSV counts them under a
 **first-power probe override** because the bench worksheet uses them for VIN, return
 and analog reference checks. Reconcile those four flags in the release BOM. The
-remaining 26 DNP references have zero default purchase quantity.
+remaining 39 DNP references have zero default purchase quantity. The U1720
+socket is a separate fitted purchase.
 
 The onboard ADC links require an external six-channel stimulus for this first run.
 Use a tested existing source that tracks Seed analog power, or review a passive
@@ -34,13 +34,12 @@ divider harness before making one. Any divider calculation needs the fitted 47 k
 pulldowns. The stock pedal's optional selector and footswitch tests use separately
 qualified hardware. [Stock ADC and switch checks](dev-v1-bringup.md#set-known-adc-inputs-before-enabling-audio)
 
-Budget a known data-capable USB cable and one keyed 2 × 5 ribbon for the bench
-supply interface. A stocked SparkFun 150 mm ribbon and a compatible 3M header are
-listed in the CSV. Check the shroud and both ends of the keyed cable before
-attaching supply power. Use the existing bench source and an insulated bench
-breakout or termination. The 3M crimp socket is an alternate way to make that
-lead. [3M header](https://www.digikey.com/en/products/detail/3m/D2510-6002-AR/1886312) ·
-[SparkFun ribbon](https://www.sparkfun.com/2x5-pin-idc-ribbon-cable.html)
+Budget a known data-capable USB cable and one keyed 2 × 8 ribbon for the bench
+supply interface. The CSV lists a stock 16-way ribbon and Würth box header.
+Verify shroud keying and −12 V stripe continuity end to end. For bench power,
+use the existing source with an insulated, current-limited breakout or termination.
+[Würth header drawing](https://www.we-online.com/components/products/datasheet/6120xx21621.pdf) ·
+[Synthrotek keyed ribbon](https://store.synthrotek.com/keyed_16_pin_eurorack_modular_power_cable)
 
 Four insulating 10 mm M3 standoffs are a stock candidate for the bare bench
 board. Use fasteners sized for the actual support and confirm clearance below the
@@ -51,20 +50,22 @@ and separate from the Qingpu bodies. [Seed3 store](https://daisy.audio/products/
 
 ## Optional population
 
-The optional +5 V service feed is J6/D84. The left analog-bypass experiment
+J6 is the full-rail bench input when selected by JP82/JP83. D84 is optional
+for the separate Seed-only service path. The left analog-bypass experiment
 uses U610 and its local passives. TRS MIDI uses U1701/J1701 and its separately
-isolated parts. The Qwiic branch takes the optional J1220 cable and any
+isolated parts. The protected Select Bus option uses U1720, its input divider and
+clamp, Q1720 and the two normally open links. The Qwiic branch takes the optional J1220 cable and any
 pull-ups selected after rail and bus measurements. Leave C2 and the encoder
 filter capacitors C60–C62 empty for the first stock run. Supply and signal
 shunt headers can be present with their removable links stored off-board.
 
 ### DIP IC sockets
 
-The complete fixture uses 29 soldered sockets and 27 installed DIP ICs.
-Leave the U610 analog bypass and U1701 MIDI optocoupler sockets empty until
+The complete fixture uses 30 soldered sockets and 27 installed DIP ICs.
+Leave the U610 analog bypass, U1701 MIDI optocoupler and U1720 bus receiver sockets empty until
 their optional tests. Start with the U20 socket and AD823ANZ for first power
 and stock left audio. The CSV counts socket bodies as separate purchases.
-Their sites are listed under **Notes** and the 538 KiCad references count
+Their sites are listed under **Notes** and the 555 KiCad references count
 the IC positions once.
 Align the socket notch or pin-1 mark, then match the IC orientation when
 installing it. The five options share 2.54 mm pin pitch and 7.62 mm row spacing.
@@ -76,11 +77,11 @@ nominal fit before fabrication. Check seating and access on the first board in
 | ------ | ---------------------- | ---------: | ----------: | ---------------------: | -------------------------------------------------------------------------------------------------------- |
 | DIP-4  | `110-87-304-41-001101` |          2 |           0 |                  $0.39 | [DigiKey](https://www.digikey.com/en/products/detail/preci-dip/110-87-304-41-001101/3757251)             |
 | DIP-6  | `1-2199298-1`          |          1 |           0 |                  $0.26 | [Mouser](https://www.mouser.com/ProductDetail/TE-Connectivity/1-2199298-1)                               |
-| DIP-8  | `1-2199298-2`          |         24 |           1 |                 $0.226 | [DigiKey](https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/1-2199298-2/5022039) |
+| DIP-8  | `1-2199298-2`          |         25 |           1 |                $0.2116 | [DigiKey](https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/1-2199298-2/5022039) |
 | DIP-14 | `1-2199298-3`          |          1 |           0 |                  $0.28 | [DigiKey](https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/1-2199298-3/5022040) |
 | DIP-28 | `1-2199298-9`          |          1 |           0 |                  $0.99 | [DigiKey](https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/1-2199298-9/5022045) |
 
-The 29 sockets add **$7.73** to the full board and **$0.27** to first power before
+The 30 sockets add **$7.60** to the full board and **$0.27** to first power before
 shipping, tax and tariff. The full board uses the DIP-8 quantity break.
 [PRECI-DIP drawing](https://precidip.com/product/110-87-304-41-001101/) · [TE shared drawing](https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocFormat=pdf&DocLang=English&DocNm=2199298&DocType=Customer+Drawing&PartCntxt=1-2199298-9)
 
@@ -110,8 +111,8 @@ checkout. The two-row headers use 2.54 mm pitch and row spacing.
 ## Review before buying the full fixture
 
 The CSV supplies exact through-hole catalog candidates, quantity-one links where
-checked, and alternate part codes at all 304 resistor and capacitor sites
-and 24 axial diode sites. A
+checked, and alternate part codes at all 313 resistor and capacitor sites
+and 25 axial diode sites. A
 **Verify exact listing** entry calls for confirmation of the exact suffix, package,
 stock and minimum at order. Family codes for commodity passives and SMT alternatives
 are starting points. Stock and price can change. **Hold selection** calls for review
@@ -156,11 +157,11 @@ the assembled hardware.
 ## Diode assembly choices
 
 Fit one diode at each populated site. The axial parts remain the default.
-The 24 axial footprints also have separately masked SMT lands on the front.
+The 25 axial footprints also have separately masked SMT lands on the front.
 Pad 1 is the cathode and pad 2 is the anode for either package.
 For the Vishay SOD-123 choices, the manufacturer's cathode terminal is
 numbered 2. Align its cathode bar with the PCB's cathode mark.
-D84 and D1701 stay DNP until their respective optional tests. The LEDs and
+D84, D1701 and D1720 stay DNP until their respective optional tests. The LEDs and
 display have their own footprints.
 
 | Sites                                | SMT candidate and package      | Check before substituting                                                                               |
@@ -170,6 +171,7 @@ display have their own footprints.
 | D2900–D2902                          | `BAT54W-E3-18` (SOD-123)       | Check rail-sense trip and Baker-clamp release timing. The SMD surge limit is 0.6 A at 10 ms.            |
 | D1101–D1104                          | `FDLL3595` (MiniMELF / SOD-80) | Check hot leakage and SEL.CV transfer, including patched 0 V. Follow the wide white cathode band.       |
 | D1701                                | `1N4148W-E3-08` (SOD-123)      | Keep DNP for the base fixture. Check the reverse clamp when qualifying optional MIDI.                   |
+| D1720                                | `FDLL3595` (MiniMELF / SOD-80) | Check leakage and negative clamp behavior on the optional Select Bus input.                             |
 
 The Nexperia SOD-123W land and the Vishay SOD-123 land follow different
 package drawings. Use the package and part number listed for the site.
@@ -179,8 +181,8 @@ Qualify the alternatives during [Dev v1 bench bring-up](https://github.com/tahom
 ## Passive assembly choices
 
 Fit one part per reference. Every Dev v1 resistor and capacitor has two leaded
-pads and two same-net SMT pads. The 241 resistor sites and 63 capacitor sites
-include 16 DNP references. DNP and first-power quantities follow the population
+pads and two same-net SMT pads. The 249 resistor sites and 64 capacitor sites
+include 25 DNP references. DNP and first-power quantities follow the population
 plan. Mount leaded and SMT bodies on the front face. The SMT lands omit paste
 apertures for hand assembly.
 

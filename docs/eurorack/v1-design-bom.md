@@ -47,16 +47,16 @@ tracks the staged one-board inventory from the protected-CV design.
 
 ### Standalone Dev v1 DIP socket purchases
 
-The standalone bench fixture uses 29 sockets. This includes the unpopulated
-device positions U610 and U1701. U20 is the only DIP socket needed for the
+The standalone bench fixture uses 30 sockets. This includes the unpopulated
+device positions U610, U1701 and U1720. U20 is the only DIP socket needed for the
 first-power purchase. These are socket hardware prices only. The DIP ICs
 and the four-layer PCB quote are separate.
 [Exact socket parts and distributor prices](dev-v1-purchasing-bom.md#dip-ic-sockets)
 
 | Socket cost in USD        |     1 |      5 |      25 |     100 |       300 |       500 |     1,000 |
 | ------------------------- | ----: | -----: | ------: | ------: | --------: | --------: | --------: |
-| Per fully prepared board  | $7.73 |  $6.74 |   $5.91 |   $5.59 |     $5.17 |     $5.17 |     $5.10 |
-| Full-fixture socket order | $7.73 | $33.72 | $147.77 | $559.26 | $1,551.98 | $2,586.63 | $5,096.11 |
+| Per fully prepared board  | $7.60 |  $6.93 |   $6.08 |   $5.76 |     $5.33 |     $5.33 |     $5.25 |
+| Full-fixture socket order | $7.60 | $34.67 | $152.03 | $575.54 | $1,597.78 | $2,662.97 | $5,248.79 |
 
 Extended prices use the next lower published U.S. distributor break for each
 order line, checked 2026-12-03. For the DIP-8 socket, the 300, 500 and
@@ -151,10 +151,10 @@ Fit one package per resistor and supply seven removable shunts for the
 [CV split headers](dev-v1-control-sections.md#io-and-processing-split-jumpers).
 
 The left analog bypass switch (U610, DG419LDJ+), TRS MIDI optocoupler
-(U1701, H11L1M) and I²C accessory header (J1220, B4B-PH-K-S) are DNP in
-the baseline. Raw Select Bus and both kinds of CV conditioning still need
-qualified circuits. Finish the fitted parts list and obtain a bare-board
-quote before budgeting a complete standalone fixture.
+(U1701, H11L1M), Select Bus receiver (U1720, LM2903P) and I²C accessory
+header (J1220, B4B-PH-K-S) are DNP in the baseline. The [purchasing BOM](dev-v1-purchasing-bom.md)
+includes the 16-pin J5, Q85 and both 5 V source selectors. Use the actual
+bare-board quote when budgeting a complete standalone fixture.
 [Dev v1 board](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_pcb) ·
 [Display and accessory parts](dev-v1-indicators.md) ·
 [Ordinary CV bench interface](dev-v1-control-sections.md#protected-conditioning-at-the-bench) ·

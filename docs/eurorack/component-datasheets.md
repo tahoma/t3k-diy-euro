@@ -62,6 +62,20 @@ counts and distributor listings. The DIP ICs keep their native designators.
 | Vishay `1N5817`      | [1N5817 datasheet](https://www.vishay.com/docs/88525/1n5817.pdf)          | Series bench polarity and reverse-current protection in #14.                     |
 | Vishay `1N5819`      | [1N5817–1N5819 datasheet](https://www.vishay.com/docs/88525/1n5817.pdf)   | Candidate positive and negative rail polarity protection on both product drafts. |
 
+### Dev v1 rack inlet and external +5 V
+
+| Orderable part                 | Datasheet or drawing                                                                                 | Dev v1 use                                                                     |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Würth Elektronik `61201621621` | [WR-BHD box header drawing](https://www.we-online.com/components/products/datasheet/6120xx21621.pdf) | Keyed through-hole 2 × 8 J5 with rack +5 V and Select Bus receive access.      |
+| Würth Elektronik `61201623021` | [WR-BHD IDC socket drawing](https://www.we-online.com/components/products/datasheet/6120xx23021.pdf) | Socket for a verified 16-way ribbon if using an existing IDC assembly fixture. |
+| Synthrotek `CAB-16_Euro-key`   | [Keyed 16-to-16 rack ribbon](https://store.synthrotek.com/keyed_16_pin_eurorack_modular_power_cable) | Factory-terminated rack cable or bench breakout lead.                          |
+| Vishay `SUP70101EL-GE3`        | [P-channel MOSFET datasheet](https://www.vishay.com/docs/77632/sup70101el.pdf)                       | Through-hole Q85 reverse-polarity protection for the selected external +5 V.   |
+| Samtec `TSW-103-07-T-S`        | [TSW 1×3 through-hole header](https://www.samtec.com/products/tsw-103-07-t-s)                        | JP82 external source choice and JP83 control-rail source choice.               |
+
+Follow the [Dev v1 source selection](dev-v1-board-interface.md#dev-v1-bench-power-draft-14)
+and the optional [protected bus input](dev-v1-midi-select-bus.md#standalone-dev-v1).
+The bus receiver uses the existing LM2903P, 1N3595 and 2N7000 through-hole part families.
+
 ### Dev v1 Seed3 bench breakouts
 
 | Orderable part        | Datasheet or drawing                                              | Dev v1 use                                                       |

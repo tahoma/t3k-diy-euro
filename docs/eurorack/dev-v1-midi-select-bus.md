@@ -1,9 +1,9 @@
 # Dev v1 MIDI and Select Bus receiver
 
 The bench receiver tests how TRS MIDI Type A or Eurorack Select Bus reaches
-Seed3 USART1 RX. Standalone Dev v1 has the optional isolated TRS MIDI
-receiver and a conditioned Select Bus input onboard. Separate plug-in fixtures
-are available for receiver and raw Select Bus tests.
+Seed3 USART1 RX. Standalone Dev v1 has the optional isolated TRS MIDI receiver
+and a protected, receive-only Select Bus conditioner onboard. Separate plug-in
+fixtures are available for tests of the mated Processing board.
 The shared processor uses its #55 DNP JST SH J4. Fit it on a bench unit
 when needed, with power off. The production pin allocation, Mono/Stereo
 front panels, and J1/J2 interface follow the existing contract.
@@ -13,28 +13,48 @@ front panels, and J1/J2 interface follow the existing contract.
 
 ## Standalone Dev v1
 
-The receiver is an optional fit on Dev v1. JP1701 and JP1710 start open.
-Fit JP1701 at 1–2 for isolated TRS MIDI Type A or 2–3 for the conditioned
-Select Bus stimulus. JP1710 enables local 3.3 V for the MIDI receiver.
-D14/H15 sees the selected signal through R4.
+The receiver is an optional fit on Dev v1. JP1701, JP1710, JP1720 and
+JP1721 start open. Fit JP1701 at 1–2 for isolated TRS MIDI Type A or 2–3
+for conditioned Select Bus. Fit JP1710 to enable local 3.3 V for either receiver.
+D14/H15 sees the selected signal through R4. Keep both sources isolated
+during stock pedal bring-up.
 
-Use TP1701 with DGND at TP3 to apply a qualified open-drain stimulus. Check
-the idle HIGH and asserted LOW at H15. Raw INT.CV needs its own protected
-conditioning before it can drive this test node. The rack power inlet
-carries the power rails only.
+For a conditioned external stimulus, leave JP1721 open and use TP1701 with
+DGND at TP3. Check idle HIGH and asserted LOW at H15. For receive-only rack
+tests, pins 13–14 of 16-pin J5 bring `INT.CV` to JP1720. Fit JP1720 to
+enable the protected input, then JP1721 to connect the conditioner's
+open-drain output to the receiver. The rack `INT.GATE` pair is unused.
+Use a bus segment assigned to Select Bus traffic for this experiment.
+[Doepfer bus orientation](https://doepfer.de/a100_man/A100_bus_orientation.pdf) ·
+[Make Noise Select Bus](https://www.makenoisemusic.com/wp-content/uploads/2024/03/tempimanual.pdf#page=32)
+
+At 5 V, the prototype divider loads `INT.CV` by 290 kΩ, or about 17 µA.
+Its first two series resistors limit worst-case clamp current to 76 µA
+at ±15 V with 1% resistors. The ground-referenced 1N3595 and second divider
+limit negative pin voltage, and a +15 V input gives about 1.14 V at the
+LM2903P input. Calculated thresholds at nominal parts and 5 V are 2.13 V
+rising and 1.79 V falling. For a 4.75–5.25 V rail, 1% resistors and worst-case
+comparator and diode leakage allowances, the calculated thresholds are
+1.62–2.71 V rising and 1.29–2.36 V falling. The MOSFET output sinks the receiver's local
+pull-up. Verify clamp voltage and leakage over temperature, released idle,
+and 32 µs bit timing on the assembled receiver.
+[LM2903P datasheet](https://www.ti.com/product/LM2903/part-details/LM2903P) ·
+[1N3595 datasheet](https://www.onsemi.com/pdf/datasheet/1n3595-d.pdf)
 
 The optional H11L1M DIP-6 MIDI optocoupler has a local 4.7 kΩ receiver pull-up.
 Check turn-on and release timing at the actual 3.3 V supply and pull-up,
-and exercise both 3.3 V and 5 V MIDI transmitters. Qualify a through-hole
-raw Select Bus conditioner separately under #56.
+and exercise both 3.3 V and 5 V MIDI transmitters.
 [H11L1M datasheet](https://www.onsemi.com/pdf/datasheet/h11l3m-d.pdf)
 
 Confirm the TRS jack mapping, isolation, 31,250 bit/s timing and the
-10 mA supply allowance in #109. For Select Bus, measure loading, leakage,
-thresholds and both power orders before a rack connection.
-[MIDI sheet](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-midi.kicad_sch) ·
-[Current optional receiver drawing](figures/dev-v1-midi-select-bus-post-only.png) ·
-[Earlier raw conditioner drawing](figures/dev-v1-onboard-select-bus-draft.png)
+10 mA supply allowance in [#109](https://github.com/tahoma/t3k-diy-euro/issues/109).
+For Select Bus, measure loading, leakage, thresholds, and fault recovery with
+the board powered and unpowered. Exercise both attachment orders with a
+current-limited substitute source before connecting a shared rack bus. Capture
+the raw input, conditioned edge timing and H15 serial stream, then verify the
+receiver releases when the on-board source is disconnected.
+[MIDI and Select Bus sheet](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-midi.kicad_sch) ·
+[Raw Select Bus conditioner drawing](figures/dev-v1-raw-select-bus.png)
 
 ## Standalone plug-in fixtures
 
