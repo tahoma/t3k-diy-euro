@@ -35,15 +35,16 @@ when enabling that optional circuit.
 
 | Circuit                     | Initial state and stock compatibility                                                                                                                                                            |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Power                       | Start with JP80 and JP1 open. Disconnect J5 and J6 while changing either shunt.                                                                                                                  |
+| Power                       | Start with JP82, JP80 and JP1 open, and JP83 on 1–2 for local regulation. Disconnect J5, J6 and USB before changing any power shunt.                                                             |
 | Left audio                  | Start with JP3, JP4 and JP201 open. Fit JP3 and JP4 and select JP201 1–2 for the codec path after checking the isolated stages.                                                                  |
 | Right audio                 | JP8 and JP9 open at inspection. For the stock Mono run, use JP8 2–3 to terminate the right input stage at AGND once verified. Leave JP9 open.                                                    |
 | Bypass                      | JP6 and JP7 open for the stock run. Keep JP11 open, as stock drives D24/H31 as a preset LED output. JP202 and JP252 open during the stock run to isolate both gate-command supply sections.      |
 | Analog bypass experiment    | Leave the optional parts unpopulated where specified and JP610 and JP611 open. Keep JP201 in the verified codec-direct position for stock audio.                                                 |
 | Encoder and SEL.CV          | JP31–JP33, JP1101 and JP1102 open. Stock uses D3/D4 as rotary inputs and drives D26/H33 as a preset LED output.                                                                                  |
-| FX, display and expansion   | Leave JP1200, JP1210, JP1220–JP1223, JP1701 and JP1710 open. Check all drivers on the stock LED pins D24–D27/H31–H34 before installing shunts.                                                   |
+| FX, display and expansion   | Leave JP1200, JP1210, JP1220–JP1223, JP1701, JP1702, JP1710, JP1720 and JP1721 open. Check all drivers on the stock LED pins D24–D27/H31–H34 before installing shunts.                           |
 | Panel ID                    | JP10 open during inspection. The stock application reads six ADCs and ignores this ID. After the section is checked, fit one JP10 shunt at 1–2 for Dev code 0x0 if capturing the ID measurement. |
 | Parameter and SEL.CV splits | Leave JP2701–JP2707 open during inspection, first power and stock smoke. The ADC and presence shunts remain independent.                                                                         |
+| Plug detection              | Leave JP3000 and JP3001–JP3008 open for first power and stock smoke. Fit JP3000 after checking the detector rail, then exercise the eight outputs from their isolated shunt pins.                |
 | Parameter ADCs              | Leave all six links in the ADC table below open until the isolated source or stock-compatible harness has been checked. Leave external CV jacks empty for the first smoke.                       |
 
 Confirm references, pad numbers and shunt orientation against the assembled variant.
@@ -70,7 +71,7 @@ for analog-input tests. Use the ADC limit and its analog reference.
 | 5      | SPI_3V3           | H38 via JP2   |
 | 6      | DGND              | H40           |
 
-| J9 pin | Reserved use        | Seed3 contact |
+| J9 pin | Presence use        | Seed3 contact |
 | -----: | ------------------- | ------------- |
 | 1      | GAIN.CV presence    | H1 / D0       |
 | 2      | VOL.CV presence     | H8 / D7       |
@@ -88,6 +89,10 @@ unconnected for a separately powered accessory. Use a common DGND.
 Connect and disconnect with both circuits powered off. Configure only
 the pins the experiment owns and keep external drivers disabled when
 the Seed or accessory loses power.
+Keep JP1702 open when using SPI3. The optional MIDI plug detector uses D6/H7
+and J8.2 when that shunt is fitted. Exercise detection with D6 configured as
+a GPIO input and the SPI accessory disconnected.
+[MIDI plug presence](dev-v1-midi-select-bus.md#trs-midi-plug-presence)
 
 For #109, with power off and the Seed removed, verify all pin paths,
 DGND continuity, absence of shorts and isolation from Seed H38 to J8.5
@@ -102,19 +107,57 @@ at the chosen harness length and speed. The Seed3 datasheet identifies
 H38 as an output but does not specify an accessory current rating.
 [Seed3 datasheet, Tables 2–3](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Daisy_Seed3_datasheet.pdf#page=7)
 
+## Plug-insertion checks
+
+Check the six parameter CV jacks and both bypass gate jacks individually
+before enabling diagnostic firmware. Fit JP3000 with power off after checking
+the isolated detector rail. Keep JP3001–JP3008 open while checking the output
+at its detector-side pin. Once enabled and qualified, the eight flags reach
+J9 in the same order as those shunts and are active HIGH. Check SEL.CV
+independently at its existing receiver and JP1102, with JP1102 open for the
+stock pedal run. Keep the analog CV and bypass command connections isolated
+while checking presence. On the bypass controls, scope presence and the
+command separately so an edge on one does not stand in for an edge on the other.
+
+1. With power off, verify the unpatched tip-to-tip-normal and
+   ring-to-ring-normal continuity at each Same Sky jack. Use an unpowered
+   plug to verify both contacts open on full insertion. Check TS and TRS
+   seating, pad mapping and continuity to the intended sleeve return.
+2. Check, at each input, an empty jack, a TS lead at 0 V, a floating lead,
+   and an actively driven TS lead. Each fully inserted case should assert
+   the flag. At bypass, include a patched LOW gate and verify the normalled
+   toggle still controls the bypass when unplugged. Check that the 1 ms
+   gate timing survives on the separate command path.
+3. Scope the ring-normal node and the conditioned output during slow and
+   quick insertion and removal. Include a TRS lead with a driven ring to
+   capture switching order, leakage, bounce and recovery. Repeat the checks
+   through power-up, shutdown and partial power states. Record any injected
+   current or rail rise. Test #109 against the project fault envelope under
+   a separately reviewed limit because the jack is rated 12 VDC.
+4. Repeat patched 0 V and a floating cable at SEL.CV using its separate
+   qualification procedure. Connect a single qualified output to the Seed
+   with power off, then verify its state with a diagnostic image that leaves
+   the corresponding GPIO as input. Record test source, contacts, rail
+   states and measured thresholds with scope captures in #109.
+
+[Presence circuit and placement](dev-v1-control-sections.md#dev-v1-plug-insertion-sensing) ·
+[SEL.CV circuit and leakage checks](protected-cv-prototypes.md#bench-verification)
+
 ## First power and USB isolation
 
-1. With the Seed out and both VIN shunts open, connect a verified keyed,
-   current-limited bipolar bench supply to J5. Pins 1–2 carry −12 V, pins 3–8
-   are DGND, and pins 9–10 carry +12 V. Verify polarity at the cable and board.
+1. With the Seed out, JP80 and JP1 open, and JP83 on 1–2, connect a verified
+   keyed, current-limited bipolar bench fixture to 16-pin J5. Pins 1–2 carry
+   −12 V, pins 3–8 are DGND, and pins 9–10 carry +12 V. Leave JP82 open
+   and leave rack +5 V and the bus lines unused in the first-power harness.
+   Verify polarity at the cable and board.
    Ramp from zero with the reviewed current limits. Measure the protected analog
    rails at TP481 and TP482, local `CTRL_5V` at TP80 and the return at TP81.
    Record voltage, current, ripple and inrush. The protected analog and control
    rails can be live with both VIN links open.
-2. With power disconnected, verify JP80 independently. J5 feeds the local
-   converter and D83 through JP80 1–2. J6 is the optional +5 V Seed-only service input
-   through D84 and JP80 2–3. Use a current-limited supply for that check.
-   Verify J6 pin 1 positive and pin 2 return if that branch is stuffed. Apply
+2. With power disconnected, verify JP80 independently. `CTRL_5V` feeds D83
+   and JP80 1–2. J6 can feed Seed VIN separately through optional D84 and
+   JP80 2–3. Use a current-limited supply for that check and leave the
+   control-rail selectors open. Verify J6 pin 1 positive and pin 2 return. Apply
    one supply at a time. Measure `CORE_VIN` at TP1 relative to TP3/DGND.
    With JP1 open, TP2 verifies the isolated `SEED_VIN` side. With power removed,
    fit JP1 for the selected branch and repeat the voltage and load-step check
@@ -137,19 +180,24 @@ H38 as an output but does not specify an accessory current rating.
    steady-state limits separately. Repeat the cases with the intended stock
    stuffing and shunts before the audio run.
 
-| State                         | VIN selection        | Evidence to capture                                                                                                                             |
-| ----------------------------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| All off                       | Sources disconnected | Verify stored charge has decayed and note any rail residual.                                                                                    |
-| USB only                      | JP80 and JP1 open    | Verify Seed startup and USB enumeration with unpowered carrier analog blocks.                                                                   |
-| J6 service only, if populated | JP80 2–3, JP1 closed | Verify +5 V service and inactive J5/analog supply paths.                                                                                        |
-| J5 only                       | JP80 1–2, JP1 closed | Verify protected analog rails, VIN, and qualified load steps with no USB VBUS injection.                                                        |
-| J5 and USB, separate VIN      | JP80 and JP1 open    | J5 powers the carrier; USB powers the Seed. Verify isolation and current before using this state for audio and upload.                          |
-| J5 and USB, shared VIN        | JP80 1–2, JP1 closed | Repeat in both attachment orders and measure sharing and USB VBUS. Use only after qualifying this VIN/USB combination.                          |
-| J6 and USB, if applicable     | JP80 2–3, JP1 closed | Repeat in both attachment orders for the service branch, with J5 off.                                                                           |
+| Supply under test                  | JP82 external source | JP83 control rail | JP80 / JP1   | Evidence to capture                                                                                         |
+| ---------------------------------- | -------------------- | ----------------- | ------------ | ----------------------------------------------------------------------------------------------------------- |
+| All off                            | Open                 | Open              | Both open    | Verify stored charge has decayed and check rail residual.                                                   |
+| USB only                           | Open                 | Open              | Both open    | Verify Seed startup and USB enumeration with the carrier unpowered.                                         |
+| J5 ±12 V, local regulation         | Open                 | 1–2 LOCAL         | 1–2 / closed | Check protected analog rails, control rail, VIN and load steps.                                             |
+| J5 with optional rack +5 V         | 1–2 RACK             | 2–3 EXT           | 1–2 / closed | Check drop and load steps, current at J5.11–12, no drive into U80's output or J6.                           |
+| J6, full control rail              | 2–3 BENCH            | 2–3 EXT           | 1–2 / closed | Use J6 for +5 V, add isolated ±12 V at J5 as needed. Check no drive into the rack +5 V pin or U80's output. |
+| J6, Seed-only service (D84 fitted) | Open                 | Open              | 2–3 / closed | Keep J5 off. Verify Seed VIN and inactive carrier rails.                                                    |
+| J5 and USB, separated Seed VIN     | Open                 | 1–2 LOCAL         | Both open    | Verify local carrier power, USB-powered Seed, isolation and current.                                        |
+| Selected control rail plus USB     | Per selected source  | Per selected mode | 1–2 / closed | After individual tests pass, check sharing and VBUS in both attachment orders.                              |
+| J6 Seed-only service plus USB      | Open                 | Open              | 2–3 / closed | Repeat the sequence for the optional service branch, with J5 off.                                           |
 
 See the [standalone power design and targets](dev-v1-board-interface.md#dev-v1-bench-power-draft-14).
-J6 or USB alone can exercise Seed startup and transport. The left analog stages
-need qualified bipolar rails at J5 for the audio test.
+The left analog stages need qualified bipolar rails at J5 for the audio test.
+Meter the total ±12 V rails at the separate common leads of the J5 harness,
+upstream of both pins on each rail. With the power off, replace the selected
+JP83 shunt with a DMM for total control-rail draw, or replace JP1 for the
+Seed VIN branch. Observe TP80 and TP2 under load to check meter burden.
 
 ## Set known ADC inputs before enabling audio
 
@@ -243,7 +291,9 @@ has stopped driving the four stock preset LED outputs, including during
 DFU entry, before connecting the affected Eurorack paths. Keep SEL.CV
 JP1101/JP1102 isolated until its analog and insertion checks are complete.
 Then stage right audio, the six pot/CV cells, SEL.CV including a patched
-0 V source, bypass, FX and display individually. Report power/audio and
+0 V source, bypass, FX and display individually. Qualify [physical plug
+insertion](#plug-insertion-checks) before enabling the MIDI/Select Bus input
+arbitration tests. Report power/audio and
 control evidence to [#105](https://github.com/tahoma/t3k-diy-euro/issues/105)
 and [#106](https://github.com/tahoma/t3k-diy-euro/issues/106).
 

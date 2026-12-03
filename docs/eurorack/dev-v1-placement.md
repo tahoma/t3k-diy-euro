@@ -266,8 +266,8 @@ and writable serial field sit in the open lower-right corner of the front face.
 
 The bare board and both assemblies use the same native PCB. The two
 assemblies show the leaded or SMT choices at fitted resistor, capacitor
-and axial diode sites. Each populated view shows all 29 DIP sockets, with 27 ICs seated.
-U610 and U1701 are empty for later bypass and MIDI experiments. The
+and axial diode sites. Each populated view shows all 30 DIP sockets, with 27 ICs seated.
+U610, U1701 and U1720 are empty for later bypass, MIDI and Select Bus experiments. The
 socket leads use the corresponding DIP IC holes. The top legend marks
 the bench supplies, probes and lower-right serial field.
 
@@ -280,11 +280,11 @@ with the received parts on the first board.
 | --------------------------- | -----------: | ----------: | ---------------------------- |
 | DIP-4, 7.62 mm row spacing  |            2 |           0 |                              |
 | DIP-6, 7.62 mm row spacing  |            1 |           0 | U1701                        |
-| DIP-8, 7.62 mm row spacing  |           24 |           1 | U610                         |
+| DIP-8, 7.62 mm row spacing  |           25 |           1 | U610, U1720                   |
 | DIP-14, 7.62 mm row spacing |            1 |           0 |                              |
 | DIP-28, 7.62 mm row spacing |            1 |           0 |                              |
 
-[Dev v1 purchasing BOM](https://github.com/tahoma/t3k-diy-euro/pull/156) ·
+[Dev v1 purchasing BOM](dev-v1-purchasing-bom.md) ·
 [First-power assembly checks](dev-v1-bringup.md#unpowered-inspection-and-initial-link-state)
 
 ![Current Dev v1 bare board and both assemblies, including axial diode alternates](figures/dev-v1-current-assembly.png)
@@ -299,7 +299,7 @@ with the received parts on the first board.
 ### Four-layer routing and ground reference
 
 The active board uses the [agreed four-layer assignment](decisions/0010-dual-land-passives-and-four-layer-routing.md).
-The filled In1.Cu artwork covers 84.5% of the 250 × 190 mm outline. A broad AGND
+The filled In1.Cu artwork covers 84.0% of the 250 × 190 mm outline. A broad AGND
 pour serves audio and CV, with DGND regions under the power entry, the digital side
 of Seed3, and the display. The clearances at MIDI isolation and beneath the
 guarded SEL.CV summing node stay in place.
@@ -356,14 +356,48 @@ ADC settling and both codec noise measurements with the display and USB active
 in [bench qualification #109](https://github.com/tahoma/t3k-diy-euro/issues/109).
 [All four copper layers](figures/dev-v1-routing-layout.svg)
 
-The configured KiCad checks report zero unrouted connections, clearance errors
-and schematic parity differences. Four dangling-copper warnings remain on the
-VOL/HIGH bipolar return, display driver and display segment B. Their terminal
-connections were checked after trimming. The footprint, pad, drill, guard and
-isolation geometry matches the previous board. Loading the raw routed board
-in KiCad changes zero track or via net assignments.
+### Plug detector placement and routing
+
+The eight CV and bypass jack axes stay at their original locations. The
+detectors and their individual isolation links are all on the component
+face. New signal copper stays on F.Cu and B.Cu. The detector
+returns use DGND with the existing In1.Cu split and NT1 ground bond. The longer
+presence flag runs skirt the established audio and CV routing. Scope the flag
+at its shunt and J9 while switching neighboring controls during bench tests.
+[Probe locations and checks](dev-v1-bringup.md#plug-insertion-checks)
+
+The quote layout clears 21 dangling-copper reports from earlier routing.
+Twelve flagged track ends were on AGND and DGND. Five were on the right
+bypass command, parameter CV paths, and display driver. The other four
+reports were for vias with routed copper on just one outer layer.
+Trimmed branches now stop at their last live pad, via, or junction. The
+right bypass command retains its connection to JP11 at an explicit
+junction. The ground cleanup preserves the active taps, the AGND stitching
+via at (150.2, 169.8) mm, and the NT1 bond.
+
+With zones refilled, KiCad reports zero DRC findings, open connections,
+and schematic parity differences. The glyph audit found zero overlaps
+between 622 front reference labels and the fitted-part envelopes. The
+part and touch clearance, contact sequence, and powered behavior are
+[#109](https://github.com/tahoma/t3k-diy-euro/issues/109) checks.
+
+![Dev v1 with the eight top-entry jack models](figures/dev-v1-top-entry-jacks-installed.png)
 
 ### Bare-board quote and release review
+
+Dev v1 uses the through-hole 16-pin J5 and the front-mounted JP82/JP83 power
+selectors. Follow the [source selection and 16-pin mapping](dev-v1-board-interface.md#dev-v1-bench-power-draft-14)
+and the [optional Select Bus bring-up](dev-v1-midi-select-bus.md#standalone-dev-v1).
+The shifted inlet and source selectors use local outer-layer reroutes. The
+Select Bus sense node runs on F.Cu for about 12.1 mm, with the primary In1.Cu
+DGND reference beneath its comparator area. Select Bus fault response,
+powered-off loading and bit timing are bench checks in #109.
+J5's body projection clears an 8 mm H1 washer by about 1.0 mm, and the
+specified mated IDC socket stays inside the header's projected envelope.
+Check ribbon bend, screw-tool access and plug withdrawal on the first board.
+Generate the quote archive from the revised routed board.
+[Würth header drawing](https://www.we-online.com/components/products/datasheet/6120xx21621.pdf) ·
+[Mating socket drawing](https://www.we-online.com/components/products/datasheet/6120xx23021.pdf)
 
 Quote the 250 × 190 mm bench layout as four-layer 1.6 mm FR-4, with
 1 oz outer copper, 0.5 oz inner copper, lead-free HASL and white top
@@ -371,13 +405,30 @@ silkscreen as the starting profile. Confirm the shop's standard stack,
 finish and price at its actual minimum lot. These are quote inputs.
 [JLCPCB capabilities](https://jlcpcb.com/capabilities/Capabilities?type=1)
 
-The drill data includes 56 plated slots. Thirty have a length less than
-twice their width. Ask the fabricator to confirm those short slots in the
-CAM review, including the 0.8 × 1.5 mm slots on J1701, before changing
-footprints or ordering. JLCPCB publishes a 2:1 requirement for plated
-slots. PCBWay lists shorter slots as a separate process tier.
-[JLCPCB slot rules](https://jlcpcb.com/capabilities/Capabilities?type=1) ·
-[PCBWay slot rules](https://www.pcbway.com/capabilities.html)
+Use plated slots at least twice as long as they are wide for JLCPCB. Keep the
+250 × 190 mm outline and the pot, Qingpu jack and encoder centers. The eight
+Same Sky `SJ3-35053D` CV and bypass jacks already meet the ratio. The right-angle
+J1701 uses its own manufacturer's land pattern for the independent MIDI switch.
+
+| Plated slots                       | Count | Width × length | Layout detail                                                            |
+| ---------------------------------- | ----: | -------------- | ------------------------------------------------------------------------ |
+| Alpha RD901F parameter pot tabs    |    12 | 1.10 × 2.30 mm | Orient along the line joining the two tabs, as on the Alpha drawing.     |
+| Qingpu WQP518MA jack sleeve tabs   |     5 | 0.90 × 1.80 mm | Keep the slot axis and the existing copper land.                         |
+| ACZ11 SEL encoder mechanical tabs  |     2 | 2.20 × 4.40 mm | Retain tab width and enlarge the copper land. Route around the new land. |
+| Same Sky SJ3-35063BG MIDI contacts |     6 | 0.80 × 1.60 mm | Keep the slot axes in the manufacturer's mounting drawing.               |
+
+The separate Excellon export contains 75 plated slots, all at least twice
+as long as they are wide. The closest drill to any of the 25 changed slots
+is 0.557 mm away, edge to edge, at J1701's detect contact. Include the drill
+check with the matching quote package. In #109, seat actual Alpha and ACZ11
+tabs to verify the rounded slot ends, plating tolerance and soldered
+retention. Verify J1701 cable entry and withdrawal with the surrounding
+bench hardware installed.
+[Top-entry jack fit and presence circuit](dev-v1-control-sections.md#dev-v1-plug-insertion-sensing) ·
+[MIDI plug presence](dev-v1-midi-select-bus.md#trs-midi-plug-presence) ·
+[Alpha drawing](https://www.taydaelectronics.com/datasheets/files/A-4728-1.pdf#page=5) ·
+[ACZ11 drawing](https://www.sameskydevices.com/product/resource/acz11.pdf#page=4) ·
+[JLCPCB slot rules](https://jlcpcb.com/capabilities/Capabilities?type=1)
 
 Review the regulator and fault-current paths, long ADC routes and their
 returns, slot and hole fit, silk after mask subtraction, and the source
@@ -385,36 +436,36 @@ matched Gerber and separate PTH/NPTH drills. Use the staged purchasing
 BOM and first-power plan for the initial mono bench build. Assembly,
 powered checks and SEL.CV leakage measurements follow in #109.
 [Dev v1 design scope](https://github.com/tahoma/t3k-diy-euro/issues/108) ·
-[Purchasing BOM PR](https://github.com/tahoma/t3k-diy-euro/pull/156) ·
+[Purchasing BOM](dev-v1-purchasing-bom.md) ·
 [First-power plan](dev-v1-bringup.md)
 
 #### Passive package audit before fabrication
 
-The complete PCB has 304 dual-land sites: 241 fixed resistors and 63
+The complete PCB has 348 resistor and capacitor dual-land sites, including 283 fixed resistors and 65
 capacitors. That includes every DNP reference. Fit one component per
 populated reference. Each SMT pad pair connects to the same two nets
-as the leaded pads. All 304 SMT alternatives and all through-hole bodies
-assemble on the front. The through-hole drill sizes remain the same. The SMT
+as the leaded pads. All 348 SMT alternatives and all through-hole bodies
+assemble on the front. The SMT
 lands have solder-mask openings for hand soldering and no paste
 apertures. The purchasing BOM identifies each package and face.
 
-All 59 radial ceramic capacitors use centered perpendicular SMT pads.
+All 61 radial ceramic capacitors use centered perpendicular SMT pads.
 Separate openings leave a solder-mask web at the 2.5 mm lead pitch.
-The CV receiver banks use the 0603 cross, and seven sites retain a
+The CV receiver banks use the 0603 cross, and eight sites use a
 1206 cross. Route around the selected lands before settling the copper.
 C1109 moved 0.40 mm to keep the leaded and alternate bodies clear.
 The 16 Panel ID resistors use the same centered front-side 1206 footprint.
 Their 0.90 mm designators sit outside the bank outline. The vertical
 labels serve the left column and the horizontal labels serve the right
 column. R314 is printed above the adjacent R69 courtyard.
-Across the board, 234 resistors share the centered 1206 pattern.
+Across the board, 276 resistors share the centered 1206 pattern.
 
 ![Consistent through-hole and 1206 lands next to the Panel ID selector](figures/dev-v1-panel-id-lands.png)
 
 [Panel ID vector drawing](figures/dev-v1-panel-id-lands.svg)
 
-The [capacitor footprint review](figures/dev-v1-capacitor-lands.svg) shows
-all 63 native sites at one scale. It turns every lead-hole axis horizontal.
+The [capacitor footprint review](figures/dev-v1-capacitor-lands.svg) turns
+each lead-hole axis horizontal at the same scale.
 The 90° angle is measured between the two pad-center axes.
 
 Four polarized 10 µF positions, C80/C81/C82/C1220, have front SMT
@@ -435,9 +486,9 @@ Keep C0G for the 15 pF and 20 pF audio positions.
 
 KiCad 10.0.8 reported zero configured ERC, physical DRC, unconnected
 pads and schematic parity findings with both the saved and refilled
-copper. The 304-reference audit includes nine DNP resistors and seven
-DNP capacitors. Moving 38 rear alternatives to the front keeps the
-existing electrical netlist, drill sizes and 250 × 190 mm outline.
+copper during the earlier single-face update. The 345 resistor and capacitor
+sites include 17 DNP resistors and eight DNP capacitors. The board retains
+the 250 × 190 mm outline. Run those checks again on the presence-enabled route.
 
 The SEL.CV summing net remains on the top copper without a via. Verify
 leakage and the full 61-slot transfer with the actual footprint, assembly
@@ -449,31 +500,34 @@ the completed dual-land board.
 
 #### Axial diode assembly options
 
-All 24 axial diode sites keep their plated leads and have a front SMT
+All 50 axial diode sites keep their plated leads and have a front SMT
 option. Seat one package per reference. Pad 1 and the striped device end
 are the cathode for both choices. The Vishay SOD-123 drawings number that
 physical terminal 2. The PCB numbers follow the schematic's cathode and
 anode pins. The FX LEDs and numeric display retain their optical footprints.
 
-| Native parts and sites                  | SMT assembly candidate  | Package  | Bench comparison                                   |
-| --------------------------------------- | ----------------------- | -------- | -------------------------------------------------- |
-| 10 BAT46 audio and bypass diodes        | Vishay BAT46W-E3-18     | SOD-123  | Dry noise and distortion, bypass gate thresholds.  |
-| 3 BAT85S sense and Baker clamps         | Vishay BAT54W-E3-18     | SOD-123  | Rail trip and fault release.                       |
-| D1701 optional 1N4148                   | Vishay 1N4148W-E3-08    | SOD-123  | Optional MIDI receiver detection.                  |
-| D1101–D1104 1N3595 SEL.CV clamps        | onsemi FDLL3595         | MiniMELF | Settled leakage and all 61 slots, including 0 V.   |
-| D80–D84 and D1100 power Schottky diodes | Nexperia PMEG4010ER,115 | SOD-123W | Forward drop, heating, inrush and reverse leakage. |
+| Native parts and sites                  | SMT assembly candidate  | Package  | Bench comparison                                         |
+| --------------------------------------- | ----------------------- | -------- | -------------------------------------------------------- |
+| 10 BAT46 audio and bypass diodes        | Vishay BAT46W-E3-18     | SOD-123  | Dry noise and distortion, bypass gate thresholds.        |
+| 3 BAT85S sense and Baker clamps         | Vishay BAT54W-E3-18     | SOD-123  | Rail trip and fault release.                             |
+| D1701 optional 1N4148                   | Vishay 1N4148W-E3-08    | SOD-123  | Optional MIDI receiver detection.                        |
+| D1101–D1104 1N3595 SEL.CV clamps        | onsemi FDLL3595         | MiniMELF | Settled leakage and all 61 slots, including 0 V.         |
+| D1720 1N3595 Select Bus clamp           | onsemi FDLL3595         | MiniMELF | Unpowered bus loading and negative fault clamp.          |
+| D80–D84 and D1100 power Schottky diodes | Nexperia PMEG4010ER,115 | SOD-123W | Forward drop, heating, inrush and reverse leakage.       |
+| 16 1N4148 presence-detector diodes      | Vishay 1N4148W-E3-08    | SOD-123  | Ring bias isolation, reverse base clamp and leakage.     |
+| 9 BAT46 presence-detector diodes        | Vishay BAT46W-E3-18     | SOD-123  | Detector rail clamp, output LOW and powered-off leakage. |
 
 The existing axial parts remain the first-power build choices. Fit the
 SMT alternatives when comparing the two packages in #109. Check the
 warm 100 mV/1 kΩ backfeed limit at the inactive supply, and verify SEL.CV
-isolation with jack faults and partial power. Keep D84 and D1701 empty
+isolation with jack faults and partial power. Keep D84, D1701 and D1720 empty
 until their optional tests. The F.Cu guard and via-free SEL_SUM route
 remain the reference for comparing the low-leakage diodes.
 
 Four SOD-123 sites (D7, D51, D201 and D211) use a local offset or rotated
 land pair and short outer-layer ties to preserve the existing plated
-leads. KiCad's saved and refilled board checks report zero unconnected
-items, configured DRC violations or schematic differences.
+leads. See the [routing checks](#four-layer-routing-and-ground-reference)
+for the current board results.
 [BAT46W](https://www.vishay.com/docs/86406/bat46w.pdf) ·
 [BAT54W](https://www.vishay.com/docs/86408/bat54w.pdf) ·
 [1N4148W](https://www.vishay.com/docs/86356/1n4148w.pdf) ·

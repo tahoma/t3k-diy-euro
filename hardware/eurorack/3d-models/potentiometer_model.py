@@ -45,7 +45,8 @@ def build():
     model.add(box(6.675, AXIS[1], 9.20, 11.35, 9.50, .80),
               name="Front bracket", color=steel)
     for x, y in TABS:
-        model.add(box(x, y, -2.80, 1.50, .70, 5.0),
+        # The wide faces of both tabs run along the line joining their centers.
+        model.add(box(x, y, -2.80, .70, 1.50, 5.0),
                   name=f"Retention tab {y:g}", color=steel)
     bushing = round_at_axis(SHOULDER, 7.0, 5.0).cut(
         round_at_axis(SHOULDER, 6.05, 5.0)
@@ -77,7 +78,7 @@ def main():
     if abs(bounds.zmin + 3.5) > .001 or abs(bounds.zmax - TIP) > .001:
         raise ValueError("The exported part differs from the drawing's axial envelope")
     for x, y in (*TERMINALS, *TABS):
-        section = box(x, y, -.09, 2.0, 1.2, .08).intersect(part)
+        section = box(x, y, -.09, 2.0, 2.0, .08).intersect(part)
         actual = section.val().Center()
         if abs(actual.x - x) > .001 or abs(actual.y - y) > .001:
             raise ValueError(f"PCB anchor X={x:g}, Y={y:g} failed the STEP check")

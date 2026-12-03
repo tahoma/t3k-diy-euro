@@ -2,9 +2,11 @@
 
 ## Finalized parts
 
-| Part                     | Datasheet or drawing                                                                                                                                                                                         | Decision                                                                                                        |
-| ---                      | ---                                                                                                                                                                                                          | ---                                                                                                             |
-| Electrosmith Daisy Seed3 | [Datasheet v2.1.0](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Daisy_Seed3_datasheet.pdf), [official pinout](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Seed3-Pinout.pdf) | Shared processing platform for Mono, Stereo and Dev v1. [ADR 0005](decisions/0005-seed3-resource-allocation.md) |
+| Part                     | Datasheet or drawing                                                                                                                                                                                         | Decision                                                                                                                                                                                                                                |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Electrosmith Daisy Seed3 | [Datasheet v2.1.0](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Daisy_Seed3_datasheet.pdf), [official pinout](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Seed3-Pinout.pdf) | Shared processing platform for Mono, Stereo and Dev v1. [ADR 0005](decisions/0005-seed3-resource-allocation.md)                                                                                                                         |
+| Same Sky `SJ3-35053D`    | [Drawing](https://www.sameskydevices.com/product/resource/sj3-3505x.pdf#page=2) · [DigiKey](https://www.digikey.com/en/products/detail/same-sky-formerly-cui-devices/SJ3-35053D/24627973)                    | Dev v1 top-entry through-hole jack with tip normaling and a separate ring normal for presence. [Decision and fit](dev-v1-control-sections.md#dev-v1-plug-insertion-sensing) · [#108](https://github.com/tahoma/t3k-diy-euro/issues/108) |
+| Same Sky `SJ3-35063BG`   | [Drawing](https://jp.sameskydevices.com/product/resource/sj3-3506x.pdf#page=2) · [DigiKey](https://www.digikey.com/en/products/detail/same-sky-formerly-cui-devices/SJ3-35063BG/24627961)                    | Optional Dev v1 Type A TRS MIDI jack with a dedicated isolated plug-insertion switch. [Detector and bench checks](dev-v1-midi-select-bus.md#trs-midi-plug-presence) · [#108](https://github.com/tahoma/t3k-diy-euro/issues/108)         |
 
 ## Candidates
 
@@ -28,10 +30,10 @@ counts and distributor listings. The DIP ICs keep their native designators.
 | Part                      | Manufacturer data                                                                                                                                                                                       | Candidate use                                                                                             |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
 | Nexperia `PMEG4010ER,115` | [Datasheet and land drawing](https://assets.nexperia.com/documents/data-sheet/PMEG4010ER.pdf) · [Cut tape](https://www.digikey.com/en/products/detail/nexperia-usa-inc/PMEG4010ER-115/2119876)          | Power and SEL.CV supply Schottky alternative. Retain axial as the default pending rail and thermal tests. |
-| Vishay `BAT46W-E3-18`     | [Datasheet and land drawing](https://www.vishay.com/docs/86406/bat46w.pdf) · [Cut tape](https://www.digikey.com/en/products/detail/vishay-general-semiconductor-diodes-division/BAT46W-E3-18/6228425)   | Surface-mount BAT46 option in the audio summing and bypass circuits.                                      |
+| Vishay `BAT46W-E3-18`     | [Datasheet and land drawing](https://www.vishay.com/docs/86406/bat46w.pdf) · [Cut tape](https://www.digikey.com/en/products/detail/vishay-general-semiconductor-diodes-division/BAT46W-E3-18/6228425)   | Surface-mount BAT46 option in audio, bypass and Dev v1 plug detection.                                    |
 | Vishay `BAT54W-E3-18`     | [Datasheet and land drawing](https://www.vishay.com/docs/86408/bat54w.pdf) · [Cut tape](https://www.digikey.com/en/products/detail/vishay-general-semiconductor-diodes-division/BAT54W-E3-18/4826905)   | BAT85S alternative for the CV sense and two Baker clamps. Check fault release.                            |
 | onsemi `FDLL3595`         | [Datasheet and land drawing](https://www.onsemi.com/pdf/datasheet/fdll3595-d.pdf) · [Cut tape](https://www.digikey.com/en/products/detail/onsemi/FDLL3595/976507)                                       | Low-leakage SEL.CV guard diode option. Measure hot leakage.                                               |
-| Vishay `1N4148W-E3-08`    | [Datasheet and land drawing](https://www.vishay.com/docs/86356/1n4148w.pdf) · [Cut tape](https://www.digikey.com/en/products/detail/vishay-general-semiconductor-diodes-division/1N4148W-E3-08/3104405) | Optional MIDI input LED reverse clamp. D1701 stays empty in the basic build.                              |
+| Vishay `1N4148W-E3-08`    | [Datasheet and land drawing](https://www.vishay.com/docs/86356/1n4148w.pdf) · [Cut tape](https://www.digikey.com/en/products/detail/vishay-general-semiconductor-diodes-division/1N4148W-E3-08/3104405) | Optional MIDI LED reverse clamp and Dev v1 plug-detector bias and base clamps.                            |
 
 ### Standalone Dev v1 passive alternatives
 
@@ -61,6 +63,20 @@ counts and distributor listings. The DIP ICs keep their native designators.
 | RECOM `R-78E5.0-0.5` | [R-78E-0.5 datasheet](https://recom-power.com/pdf/Innoline/R-78E-0.5.pdf) | Through-hole 12 V-to-5 V converter for Dev v1 in #14.                            |
 | Vishay `1N5817`      | [1N5817 datasheet](https://www.vishay.com/docs/88525/1n5817.pdf)          | Series bench polarity and reverse-current protection in #14.                     |
 | Vishay `1N5819`      | [1N5817–1N5819 datasheet](https://www.vishay.com/docs/88525/1n5817.pdf)   | Candidate positive and negative rail polarity protection on both product drafts. |
+
+### Dev v1 rack inlet and external +5 V
+
+| Orderable part                 | Datasheet or drawing                                                                                 | Dev v1 use                                                                     |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Würth Elektronik `61201621621` | [WR-BHD box header drawing](https://www.we-online.com/components/products/datasheet/6120xx21621.pdf) | Keyed through-hole 2 × 8 J5 with rack +5 V and Select Bus receive access.      |
+| Würth Elektronik `61201623021` | [WR-BHD IDC socket drawing](https://www.we-online.com/components/products/datasheet/6120xx23021.pdf) | Socket for a verified 16-way ribbon if using an existing IDC assembly fixture. |
+| Synthrotek `CAB-16_Euro-key`   | [Keyed 16-to-16 rack ribbon](https://store.synthrotek.com/keyed_16_pin_eurorack_modular_power_cable) | Factory-terminated rack cable or bench breakout lead.                          |
+| Vishay `SUP70101EL-GE3`        | [P-channel MOSFET datasheet](https://www.vishay.com/docs/77632/sup70101el.pdf)                       | Through-hole Q85 reverse-polarity protection for the selected external +5 V.   |
+| Samtec `TSW-103-07-T-S`        | [TSW 1×3 through-hole header](https://www.samtec.com/products/tsw-103-07-t-s)                        | JP82 external source choice and JP83 control-rail source choice.               |
+
+Follow the [Dev v1 source selection](dev-v1-board-interface.md#dev-v1-bench-power-draft-14)
+and the optional [protected bus input](dev-v1-midi-select-bus.md#standalone-dev-v1).
+The bus receiver uses the existing LM2903P, 1N3595 and 2N7000 through-hole part families.
 
 ### Dev v1 Seed3 bench breakouts
 
@@ -230,6 +246,15 @@ for [#20](https://github.com/tahoma/t3k-diy-euro/issues/20).
 | Qingpu `WQP-WQP518MA`                                    | [Exact jack drawing](https://www.taydaelectronics.com/datasheets/files/w-qp-518ma_drawings.pdf)                                                                                                                                                       | Switched TS jack for both stack trials. [Tayda](https://www.taydaelectronics.com/wqp-wqp518ma-3-5mm-mono-phone-jack-without-nut.html)                                                                            |
 | `PJ398SM` and `PJ301M-12` Thonkiconn references          | [PJ398SM drawing](https://www.thonk.co.uk/wp-content/uploads/2018/07/Thonkiconn_Jack_Datasheet-new.jpg), [PJ301M-12 drawing and PCB relief](https://www.thonk.co.uk/wp-content/uploads/2014/02/Thonkiconn_Jack_Datasheet.pdf)                         | Switched jack comparisons. Check the footprint and plug-tip relief for the exact ordered variant.                                                                                                                |
 
+### Dev v1 insertion-detect jack candidates
+
+| Part                       | Datasheet and availability                                                                                                                                                                 | Intended use                                                                                              |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| Kycon `STX-353K7A-6N-KTTR` | [Drawing](https://www.mouser.com/datasheet/2/222/Kycon_03072018_STX-353K7A-6N-KTTR-1310118.pdf) · [Mouser](https://www.mouser.com/ProductDetail/Kycon/STX-353K7A-6N-KTTR)                  | Top-entry through-hole part with one switch. Drawing shows a switch terminal contacting the inserted tip. |
+| Amphenol `ACJS-MV35-5`     | [Drawing](https://www.amphenol-sine.com/pdf/datasheet/ACJS-MV35-5.pdf) · [DigiKey](https://www.digikey.com/en/products/detail/amphenol-audio/ACJS-MV35-5/10443422)                         | Vertical through-hole tip and ring normals. Larger 15.8 × 15.8 mm body, fit unchecked.                    |
+
+See the [Dev v1 fit study](dev-v1-control-sections.md#optional-plug-insertion-fit-study).
+
 ### Indicators, switches, and connectors
 
 | Part                                                              | Datasheet or drawing                                                                                                                                                                                                                                                       | Use or fit evidence                                                                                                                                                                                                                                                                      |
@@ -272,20 +297,19 @@ for [#20](https://github.com/tahoma/t3k-diy-euro/issues/20).
 
 | Part                         | Primary document                                                                                                                          | Dev v1 trial use                                                 |
 | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| onsemi `2N3904BU`            | [Datasheet](https://www.onsemi.com/pdf/datasheet/2n3904-d.pdf)                                                                            | Through-hole FX LED sink.                                        |
+| onsemi `2N3904BU`            | [Datasheet](https://www.onsemi.com/pdf/datasheet/2n3904-d.pdf)                                                                            | Through-hole FX LED sink and Dev v1 plug detector.               |
 | Kingbright `WP710A10LID`     | [Datasheet](https://www.kingbrightusa.com/images/catalog/spec/wp710a10lid.pdf)                                                            | Through-hole FX indicator.                                       |
 | Microchip `MCP1700-3302E/TO` | [Datasheet](https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MCP1700-Data-Sheet-20001826F.pdf) | Display-only 3.3 V TO-92 regulator.                              |
 | TI `TCA9800DGKR`             | [Datasheet](https://www.ti.com/lit/ds/symlink/tca9800.pdf)                                                                                | Provisional Dev-only, 0.65 mm pitch, partial-power I²C isolator. |
 | KEMET `C322C225K5R5TA`       | [Datasheet](https://search.kemet.com/component-documentation/download/specsheet/C322C225K5R5TA)                                           | Leaded LDO output capacitor candidate.                           |
-| JST PH `B4B-PH-K-S`          | [Series drawing](https://www.jst-mfg.com/product/pdf/eng/ePH.pdf)                                                                         | Through-hole bench I²C accessory port.                                 |
-| Adafruit `4440` and `4424`   | [OLED module](https://www.adafruit.com/product/4440) · [Cable](https://www.adafruit.com/product/4424)                                     | Earlier OLED trial and stock cable for Qwiic accessories.               |
+| JST PH `B4B-PH-K-S`          | [Series drawing](https://www.jst-mfg.com/product/pdf/eng/ePH.pdf)                                                                         | Through-hole bench I²C accessory port.                           |
+| Adafruit `4440` and `4424`   | [OLED module](https://www.adafruit.com/product/4440) · [Cable](https://www.adafruit.com/product/4424)                                     | Earlier OLED trial and stock cable for Qwiic accessories.        |
 
 ## Dev v1 bypass and serial control fit trial
 
 | Part                       | Primary document                                                                        | Dev v1 trial use                                                             |
 | -------------------------- | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
 | E-Switch `100SP1T1B1M2REH` | [Series drawing](https://configured-product-images.s3.amazonaws.com/Datasheets/100.pdf) | Maintained PCB-mounted bypass toggle, SW1 and SW2.                           |
-| Same Sky `SJ3-350103A`     | [Mechanical drawing](https://www.sameskydevices.com/product/resource/sj3-350103a.pdf)   | Optional PCB-mounted Type A TRS MIDI input, J1701.                           |
 | JST `B3B-PH-K-S` + `PHR-3` | [Series drawing](https://www.jst-mfg.com/product/pdf/eng/ePH.pdf)                       | Optional keyed through-hole conditioned RX connector and mating housing, J4. |
 
 ## Dev v1 larger-pitch alternatives

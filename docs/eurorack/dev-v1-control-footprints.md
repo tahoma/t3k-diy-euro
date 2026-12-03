@@ -22,14 +22,15 @@ phase order and push behavior on the exact longer-bushing variant.
 
 ## Remaining bench controls and connectors
 
-| Reference | Board-mount candidate                                      | Contact assignment                                                              |
-| --------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| SW1, SW2  | E-Switch `100SP1T1B1M2REH`, maintained ON–ON, through-hole | Terminal 2 is common. Terminals 1 and 3 are BYPASS and PROCESS, respectively.   |
-| J1701     | Same Sky `SJ3-350103A`, vertical TRS, through-hole, DNP    | S/R/T are the manufacturer's 1/2/3. Confirm Type A loop polarity at this jack.  |
+| Reference | Board-mount candidate                                      | Contact assignment                                                            |
+| --------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| SW1, SW2  | E-Switch `100SP1T1B1M2REH`, maintained ON–ON, through-hole | Terminal 2 is common. Terminals 1 and 3 are BYPASS and PROCESS, respectively. |
+| J1701     | Same Sky `SJ3-35063BG`, right-angle TRS, through-hole, DNP | R/T are pins 2/3 for Type A. Pins 5/6 are the isolated plug-insertion switch. |
 
 Verify the toggles' actuator direction and lug clearance on the bench.
 Check the optional onboard TRS receiver with a Type A lead. Use the probe posts for internal logic access.
 [Courtyard check and drill preview](figures/dev-v1-tht-fit.png) ·
 [Editable diagram](figures/dev-v1-tht-fit.svg)
 [E-Switch drawing](https://configured-product-images.s3.amazonaws.com/Datasheets/100.pdf) ·
-[Same Sky drawing](https://www.sameskydevices.com/product/resource/sj3-350103a.pdf)
+[Same Sky drawing](https://www.mouser.com/datasheet/2/1628/sj3_3506x-3510811.pdf#page=2) ·
+[MIDI plug presence](dev-v1-midi-select-bus.md#trs-midi-plug-presence)
