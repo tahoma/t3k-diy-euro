@@ -1,12 +1,10 @@
 # Standalone Dev v1 purchasing BOM
 
 Use the [one-board purchasing CSV](dev-v1-purchasing-bom.csv) for [#108](https://github.com/tahoma/t3k-diy-euro/issues/108).
-It reconciles all 535 component references against the standalone Dev v1
-[KiCad snapshot from PR #153](https://github.com/tahoma/t3k-diy-euro/tree/0ad2ba878231940a409ad811280f4771a860f3e7/hardware/eurorack/dev-v1).
-The [routed PR #157 snapshot](https://github.com/tahoma/t3k-diy-euro/tree/d09496c278e715ac31ae7f2cca037ae8d6241ea7/hardware/eurorack/dev-v1)
-has the same schematic inventory, footprints, alternate lands and placements. The
-worksheet uses that verified inventory dated 2026-12-02. Recheck later changes
-to references, values, DNP and package choices before release.
+It reconciles all 535 component references and both assembly choices for every
+resistor and capacitor in the standalone Dev v1 design.
+[Routed Dev v1 and complete passive footprints](https://github.com/tahoma/t3k-diy-euro/tree/1197f3b5eb6bbc5d7dcbb8a2414bb2d551e9efeb/hardware/eurorack/dev-v1)
+[Routing review](https://github.com/tahoma/t3k-diy-euro/pull/157)
 
 ## First power and stock left audio
 
@@ -62,7 +60,7 @@ shunt headers can be present with their removable links stored off-board.
 ## Review before buying the full fixture
 
 The CSV supplies exact through-hole catalog candidates, quantity-one links where
-checked, and an alternate part code at each of the 196 dual-land sites. A
+checked, and an alternate part code at all 304 resistor and capacitor sites. A
 **Verify exact listing** entry calls for confirmation of the exact suffix, package,
 stock and minimum at order. Family codes for commodity passives and SMT alternatives
 are starting points. Stock and price can change. **Hold selection** calls for review
@@ -74,9 +72,10 @@ the assembled hardware.
 - R1107 and R1108 need 2.20 MΩ and 1.10 MΩ respectively at ±0.1% in leaded footprints.
   The ordinary 1% parts exceed the specified tolerance. The checked 2.20 MΩ axial
   order code is nonstock with a 1,000-piece minimum. The checked 1.10 MΩ military
-  axial listing is discontinued. Keep both selections open until an orderable match
-  or a reviewed tolerance and footprint change is available. These sites affect later
-  SEL.CV tests. [Vishay 2.20 MΩ listing](https://www.mouser.com/ProductDetail/Vishay-Dale/CMF552M2000BHEB) ·
+  axial listing is discontinued. Keep the leaded selections open. The
+  Susumu RG2012P-225-B-T5 and RGV3216P-1104-B-T1 are exact-value thin-film candidates
+  in the fitted 0805 and 1206 lands. Verify the transfer error and leakage during
+  SEL.CV qualification. [Vishay 2.20 MΩ listing](https://www.mouser.com/ProductDetail/Vishay-Dale/CMF552M2000BHEB) ·
   [Vishay 1.10 MΩ listing](https://www.digikey.com/en/products/detail/vishay-dale/RNC55J1104BSRE8/10620608)
 - For DS1230, ask Houkem to quote HOUKEM-2521-BSR. That suffix is inferred from
   the manufacturer's 3021 red common-anode version. The 2521 family page offers
@@ -91,7 +90,7 @@ the assembled hardware.
   side. KiCad 10.0.8 found no courtyard, board-edge or connectivity issues.
   It reported three library-mismatch findings from the temporary outlines.
   Check actual seating and effective capacitance under bias on the bench.
-  C2601 also offers a 1206 land. C2900 and C2901 use leaded footprints.
+  The SMT choices use 1206 at C2601 and 0805 at C2900 and C2901.
   [TDK specifications](https://product.tdk.com/en/search/capacitor/ceramic/lead-mlcc/info?part_no=FG14X7R1H225KRT00) · [Quantity-one listing](https://www.digikey.com/en/products/detail/tdk/FG14X7R1H225KRT00/7326532)
 - Use the exact TO-92 supervisors and inspect the package drawing before orienting
   them. Order the open-drain MCP120-460DI/TO directly from Microchip if a distributor
@@ -103,13 +102,44 @@ the assembled hardware.
   by the first-power plan. [Samtec TSW drawings](https://suddendocs.samtec.com/catalog_english/tsw_th.pdf) ·
   [SparkFun breakaway strip](https://www.sparkfun.com/straight-header-male-pth-0-1in-40-pin.html)
 
-Fit one part per reference. Through-hole and SMT columns are alternatives for
-the same site. Read resistor tolerance, power and working-voltage ratings from
-the chosen datasheet. Confirm pulse behavior at jack/wiper current limiters
-before using a chip substitution. Use C0G in specified compensation, filter and
-guard paths. Verify effective X7R capacitance under operating bias and retain
-electrolytic polarity, ripple rating and dimensional constraints. The listed
-switches, jacks, sockets and headers are through-hole candidates.
+## Passive assembly choices
+
+Fit one part per reference. Every Dev v1 resistor and capacitor has two leaded
+pads and two same-net SMT pads. The 241 resistor sites and 63 capacitor sites
+include 16 DNP references. DNP and first-power quantities follow the population
+plan. Select the technology for each populated site and consult the KiCad front
+and back layers for the soldering face. The SMT lands omit paste apertures for
+hand assembly.
+
+The CSV identifies the exact new SMT order codes in **Alternate one-per-site**.
+**Electrical match, quantity one listed** indicates that the part meets the
+listed electrical grade and is offered individually. **Quantity one listed,
+bench checks pending** identifies substitutions such as polarized rail bulk or
+regulated-rail capacitors that still need measurements. **Catalog match,
+sourcing pending** identifies a part whose specification was checked and whose
+small-order source still needs confirmation.
+
+| SMT candidate                       | Sites                | Check before substituting                                                                                  |
+| ----------------------------------- | -------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Panasonic EEE-FK1H100UR, Ø5 mm can  | C80, C81, C82, C1220 | Mount on back. Pin 1 is positive, including AGND on C81. Check ripple against the 85 mA rating at 100 kHz. |
+| KEMET C0805C105K3RACTU, 1 µF X7R    | C1100, C1101         | Check effective C at 5 V and 3 V respectively, including the MCP1700 output's 1 µF stability target.       |
+| TDK C2012X7R1H225K125AC, 2.2 µF X7R | C2900, C2901         | Check effective C at 5 V and 2.8 V respectively. C2901 has a back-side SMT land.                           |
+
+The can stands 5.8 mm above the bottom of the PCB. Check the 10 mm bench standoff
+clearance with the actual can, solder and hardware. Rubycon 50YXJ10M5X11 remains
+the leaded bulk choice. Its 100 mA rated ripple and 1.50 Ω impedance differ from
+the Panasonic's 85 mA and 1.52 Ω, measured at 100 kHz under each manufacturer's
+rating conditions. Check startup and switching transients before using the
+compact SMT can for initial power.
+[Panasonic EEE-FK1H100UR](https://industrial.panasonic.com/ww/products/pt/aluminum-cap-smd/models/EEEFK1H100UR)
+[Rubycon 50YXJ10M5X11](https://www.digikey.com/en/products/detail/rubycon/50YXJ10M5X11/3562914)
+
+MCP1700 stability depends on actual installed capacitance. The exact 1 µF
+nominal candidate at C1101 needs bias, temperature and effective-capacitance
+checks. C1104 stays 100 pF C0G. Inspect cleanliness and leakage around the high
+impedance SEL.CV network after hand assembly.
+[Microchip MCP1700 datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/MCP1700-Data-Sheet-20001826F.pdf)
+[TDK 2.2 µF 0805 DC-bias chart](https://product.tdk.com/system/files/dam/doc/product/capacitor/ceramic/mlcc/charasheet/c2012x7r1h225k125ac.pdf)
 
 The bare-board line awaits a quote from the frozen four-layer configuration.
 Use the fabrication order minimum and shipping for the actual one-build cash
