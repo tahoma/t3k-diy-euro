@@ -13,12 +13,37 @@ const layers = new Map([
     ['In2.Cu', '#dcb795'],
     ['B.Cu', '#64b3ec'],
 ]);
+const layerRoles = new Map([
+    ['F.Cu', 'Components and signals'],
+    ['In1.Cu', 'Ground'],
+    ['In2.Cu', 'Power and ground fill'],
+    ['B.Cu', 'Signals'],
+]);
+const groundColors = new Map([['/AGND', '#86cc90'], ['/DGND', '#74c8c4']]);
 const airwire = '#ffce6d';
+
+function forms(source, tag) {
+    const pattern = new RegExp(`^[ \\t]*\\(${tag}\\b`, 'gm');
+    const tokens = /"(?:[^"\\]|\\.)*"|[()]/g;
+    return [...source.matchAll(pattern)].map(match => {
+        tokens.lastIndex = match.index;
+        let depth = 0;
+        for (let token = tokens.exec(source); token; token = tokens.exec(source)) {
+            if (token[0] === '(') depth += 1;
+            if (token[0] === ')' && --depth === 0) return source.slice(match.index, tokens.lastIndex);
+        }
+        throw Error(`Unbalanced ${tag} form`);
+    });
+}
 
 function coords(form, property) {
     const match = form.match(new RegExp(`\\(${property} ([^)]*)\\)`));
     if (!match) throw Error(`Missing ${property} in ${form.slice(0, 80)}`);
     return match[1].split(/\s+/).map(Number);
+}
+
+function layerName(form) {
+    return form.match(/\(layer "([^"]+)"\)/)?.[1];
 }
 
 function path(a, b, width) {
@@ -29,40 +54,42 @@ function circle([x, y], radius) {
     return `<circle cx="${x}" cy="${y}" r="${radius}"/>`;
 }
 
-const outline = [...board.matchAll(/^\t\(gr_rect[\s\S]+?^\t\)/gm)]
-    .map(([form]) => form).filter(form => form.includes('(layer "Edge.Cuts")'));
+const outline = forms(board, 'gr_rect').filter(form => layerName(form) === 'Edge.Cuts');
 if (outline.length !== 1) throw Error('Expected the single rectangular Dev v1 board edge.');
 const [left, top] = coords(outline[0], 'start');
 const [right, bottom] = coords(outline[0], 'end');
 
-const traces = [...board.matchAll(/^\t\(segment\b[^\n]*\)\)\s*$|^\t\(segment\n[\s\S]+?^\t\)/gm)]
-    .map(([form]) => {
-        const layer = form.match(/\(layer "([^"]+)"\)/)[1];
-        if (!layers.has(layer)) throw Error(`Unknown copper layer ${layer}`);
-        return [layer, path(coords(form, 'start'), coords(form, 'end'), coords(form, 'width')[0])];
-    });
-const vias = [...board.matchAll(/^\t\(via\b[^\n]*\)\)\s*$|^\t\(via\n[\s\S]+?^\t\)/gm)]
-    .map(([form]) => circle(coords(form, 'at'), coords(form, 'size')[0] / 2));
+const traces = forms(board, 'segment').map(form => {
+    const layer = layerName(form);
+    if (!layers.has(layer)) throw Error(`Unknown copper layer ${layer}`);
+    return [layer, path(coords(form, 'start'), coords(form, 'end'), coords(form, 'width')[0])];
+});
+const vias = forms(board, 'via').map(form => circle(coords(form, 'at'), coords(form, 'size')[0] / 2));
 if (traces.length < 100) throw Error('Missing Dev v1 routes.');
 
 const copperFills = new Map([...layers.keys()].map(layer => [layer, []]));
-for (const [, layer, points] of board.matchAll(
-    /^\t\t\(filled_polygon\s+\(layer "([^"]+)"\)\s+\(pts\s+(.*?)\s+\)\s+\)/gms,
-)) {
-    const vertices = [...points.matchAll(/\(xy (\S+) ([^\s)]+)\)/g)];
-    if (!copperFills.has(layer) || vertices.length < 3) {
-        throw Error(`Unexpected filled polygon on ${layer}.`);
+for (const zone of forms(board, 'zone')) {
+    const net = zone.match(/\(net "([^"]+)"\)/)?.[1];
+    for (const region of forms(zone, 'filled_polygon')) {
+        const layer = layerName(region);
+        const vertices = [...region.matchAll(/\(xy (\S+) ([^\s)]+)\)/g)];
+        if (!copperFills.has(layer) || vertices.length < 3) {
+            throw Error(`Unexpected filled polygon on ${layer}.`);
+        }
+        const outline = vertices.map(([, x, y]) => `${x},${y}`).join(' ');
+        const fill = groundColors.get(net) ?? layers.get(layer);
+        copperFills.get(layer).push(`<path d="M${outline}Z" fill="${fill}" fill-rule="evenodd"/>`);
     }
-    const outline = vertices.map(([, x, y]) => `${x},${y}`).join(' ');
-    copperFills.get(layer).push(`<path d="M${outline}Z" fill-rule="evenodd"/>`);
 }
 
 const holes = [];
 const centers = [];
-for (const [footprint] of board.matchAll(/^\t\(footprint .*?[\s\S]*?^\t\)/gm)) {
+for (const footprint of forms(board, 'footprint')) {
     const [x, y, angle = 0] = coords(footprint, 'at');
     const a = angle * Math.PI / 180;
-    for (const [pad, kind] of footprint.matchAll(/^\t\t\(pad "[^"]*" (thru_hole|np_thru_hole|smd)(?:[^\n]*\)\)$|[\s\S]*?^\t\t\))/gm)) {
+    for (const pad of forms(footprint, 'pad')) {
+        const kind = pad.match(/\(pad "[^"]*" (thru_hole|np_thru_hole|smd)\b/)?.[1];
+        if (!kind) continue;
         const [dx, dy] = coords(pad, 'at');
         const center = [
             Number((x + Math.cos(a) * dx + Math.sin(a) * dy).toFixed(5)),
@@ -81,7 +108,7 @@ const unrouted = report.unconnected_items.flatMap(({ items }) => {
 
 function panel(x, y, width, selected, open = false) {
     const fills = selected.map(layer => (
-        `<g fill="${layers.get(layer)}" opacity="${open ? '0.12' : '0.30'}">`
+        `<g opacity="${open ? '0.12' : selected.length === 1 ? '0.62' : '0.30'}">`
         + copperFills.get(layer).join('')
         + '</g>'
     )).join('');
@@ -110,24 +137,33 @@ const layerViewTop = layerTitleY + 16;
 const height = Math.ceil(layerViewTop + 458 * aspect + 28);
 const layerViews = allLayers.map((layer, index) => {
     const x = 34 + index * 486;
-    return `<text x="${x}" y="${layerTitleY}" fill="${layers.get(layer)}" font-size="25">${layer}</text>`
+    return `<text x="${x}" y="${layerTitleY}" fill="${layers.get(layer)}" font-size="25">${layer} · ${layerRoles.get(layer)}</text>`
         + panel(x, layerViewTop, 458, [layer]);
 }).join('\n');
 const layerKey = allLayers.map((layer, index) => (
     `<text x="${34 + 109 * index}" y="${legendY}" fill="${layers.get(layer)}">${layer}</text>`
 )).join('');
+const groundKey = [...groundColors].map(([net, color], index) => (
+    `<text x="${520 + 148 * index}" y="${legendY}" fill="${color}">${net.slice(1)} fill</text>`
+)).join('');
+const connectivityCaption = unrouted.length
+    ? 'Amber lines show the remaining KiCad airwires.'
+    : 'KiCad reports every connection routed.';
+const reviewCaption = unrouted.length ? `${unrouted.length} unrouted connections` : 'In1.Cu ground plane';
+const reviewLayers = unrouted.length ? allLayers : ['In1.Cu'];
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1984" height="${height}" viewBox="0 0 1984 ${height}">
 <rect width="1984" height="${height}" fill="#101a22"/>
 <g fill="#edf4fa" font-family="Arial, sans-serif">
 <text x="34" y="57" font-size="42" font-weight="bold">Dev v1 routing</text>
 <text x="1950" y="55" text-anchor="end" font-size="23" fill="#b0c5d6">${right - left} × ${bottom - top} mm · four copper layers</text>
 <text x="34" y="107" font-size="28">Routed copper</text>
-<text x="1008" y="107" font-size="28" fill="${airwire}">${report.unconnected_items.length} unrouted connections</text>
+<text x="1008" y="107" font-size="28" fill="${unrouted.length ? airwire : '#edf4fa'}">${reviewCaption}</text>
 ${panel(34, mainViewTop, 942, allLayers)}
-${panel(1008, mainViewTop, 942, allLayers, true)}
+${panel(1008, mainViewTop, 942, reviewLayers, Boolean(unrouted.length))}
 <g font-size="22">
 ${layerKey}
-<text x="1008" y="${legendY}" fill="#b0c5d6">Amber lines show the remaining KiCad airwires.</text>
+${groundKey}
+<text x="1008" y="${legendY}" fill="#b0c5d6">${connectivityCaption}</text>
 </g>
 ${layerViews}
 </g>

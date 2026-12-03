@@ -50,7 +50,13 @@ use provisional I/O envelopes and exaggerated spacing.
 
 ### Standalone Dev v1
 
-![Standalone Dev v1 KiCad PCB with the two-digit display and through-hole controls](figures/dev-v1-through-hole-bench.png)
+![Current standalone Dev v1 native KiCad bare board and both assemblies, including axial diode alternates](figures/dev-v1-current-assembly.png)
+
+[Full-size bare board](figures/dev-v1-current-bare.png) ·
+[Through-hole assembly](figures/dev-v1-current-through-hole.png) ·
+[SMT resistor, capacitor and diode assembly](figures/dev-v1-current-smt-passives.png) ·
+[Oblique socket detail](figures/dev-v1-dip-socket-detail.png) ·
+[Current assembly and routing views](dev-v1-placement.md#current-assembly-and-copper-views)
 
 [KiCad board](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_pcb) ·
 [Placement and routing notes](dev-v1-placement.md) ·

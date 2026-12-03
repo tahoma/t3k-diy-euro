@@ -40,9 +40,12 @@ where they guide assembly, and readable names by probes, shunts and
 external connectors used at the bench. Put the board name and a light,
 uninterrupted field for a fine-tip permanent-marker serial on an area
 accessible with Seed3, controls and shunts installed. Check the assembled
-view and a 1:1 print for readability. Review the solder-mask-subtracted
-silkscreen export for clipped characters and confirm the writable ink
-finish on the first bare board.
+view and a 1:1 print for readability. Keep the entire printed reference
+outside the assembly-face courtyards, including its own footprint and
+either stuffing option. Account for installed bodies that extend beyond
+the courtyard, such as the Seed3 over its socket rows. Review the
+solder-mask-subtracted silkscreen export for clipped characters and
+confirm the writable ink finish on the first bare board.
 
 For Processor v1, euT3K Mono v1 and euT3Ks Stereo v1, start with a
 single legend side. Keep the design free to use both sides when a

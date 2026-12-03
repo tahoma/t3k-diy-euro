@@ -12,25 +12,60 @@ sites. The four-layer and Dev-board decisions below still apply.
 
 ## Decision
 
+Dev v1 carries through-hole and hand-solderable SMT lands on every fixed
+resistor and capacitor, including optional and DNP positions. Verify that
+both pad pairs are routed. Place and check both footprint options before
+committing to routing. Set the land patterns to suit the components and
+leave the traces enough room to pass. Use centered 1206 pads for the
+Panel ID resistor bank and as the default on other axial resistors.
+Place each capacitor SMT pair perpendicular to the plated leads.
+Center radial ceramic pads. Keep the polarized cans on their own manufacturer-derived
+land pattern and offset it where needed for plated-hole clearance.
+Place all components and alternate lands on the front face of Dev v1.
+Adjust placement and routing to clear both assembly options. Apply this coverage to the native board,
+schematic, and purchasing BOM under
+[#108](https://github.com/tahoma/t3k-diy-euro/issues/108).
+
+Dev v1 also provides leaded and front SMT lands at all axial diode sites,
+including optional sites. Keep the plated holes and use separate mask openings.
+Connect both pad 1 lands to the schematic cathode and both pad 2 lands to the
+anode. Use the package’s cathode mark to map vendor terminal numbers. Select
+SMT alternatives by circuit function and fit one part per position. FX LEDs
+and the numeric display carry their own optical footprints.
+
 Default to through-hole or hand-solderable SMT resistor lands on every
-v1 circuit board, including Dev v1, Processor v1, Mono v1 and Stereo
-v1. Include fixed-value resistors and document sites with a fit,
+other v1 circuit board. Include fixed-value resistors and document sites with a fit,
 electrical or rework-access constraint. Continue broad resistor package
 choice on Dev v2. Prefer same-face SMT pads between the lead holes
 where possible. The kit carries one chosen part per reference.
 
-Limit dual-land capacitors to Dev v1 and Dev v2. The offset SMT
-pattern increases placement area on the current radial footprint.
-Give each capacitor on a product layout one footprint appropriate
-to that layout's package technology.
+Give each capacitor on a product layout one footprint appropriate to
+that layout's package technology. Dev v2 offers both packages where
+placement and electrical suitability allow.
 
 Use four copper layers as the routing baseline for Dev v1, Dev v2,
 shared Processor, Mono and Stereo circuit layouts. Keep the
-1.6 mm nominal board thickness in the fit models. Plan a continuous
-inner return reference under audio and control paths and use the
-other inner layer for power and additional routing as needed.
-Choose the fabrication stack and verify actual returns and trace
-escape during layout. Faceplate artwork uses its separate construction.
+1.6 mm nominal board thickness in the fit models. Assign the copper in
+order from the component face.
+
+| Layer  | Primary role                         |
+| ------ | ------------------------------------ |
+| F.Cu   | Components and signal                |
+| In1.Cu | Ground                               |
+| In2.Cu | Power with opportunistic ground fill |
+| B.Cu   | Signal                               |
+
+Reserve In1.Cu for the primary ground reference. Put almost all signal
+routing on the outer layers. Lay out the In2.Cu supply domains first,
+then fill useful spare copper with the appropriate ground. An AGND fill
+can provide a local reference under B.Cu analog routes. Give codec audio, ADC inputs and
+edge-sensitive signals a continuous reference. Review crossings of the
+boundaries between copper regions and provide a nearby return where a
+signal changes layers. Document the reason and the return path for any
+short signal escape on In2.Cu. Preserve each board's ground bonds
+and the deliberate isolation and high-impedance keepouts. Verify the
+fabricator's physical stackup before release. Faceplate artwork uses its
+separate construction.
 
 ## Applying the choice
 
@@ -40,7 +75,7 @@ escape during layout. Faceplate artwork uses its separate construction.
   for controllable soldering, and retain one installed part per reference.
 - Prioritize axial resistors with room for the SMT pads between leads.
   Check adjacent components, solder joints and iron/tweezer access.
-  Use a single resistor footprint where the alternate would crowd placement,
+  On boards other than Dev v1, use a single resistor footprint where the alternate would crowd placement,
   compromise a guarded node, or move a critical bypass or filter part.
   Check electrical equivalence in the two packages, including voltage,
   power and tolerance. For Dev capacitor alternates, check capacitance
@@ -85,14 +120,11 @@ still require a Dev test.
 [KiCad study board](../../../hardware/eurorack/cv-placement/dual-land-capacitor-study.kicad_pcb) ·
 [Assembly renderer](../../../hardware/eurorack/cv-placement/render-dual-land-capacitor.mjs)
 
-![Same dual-land board shown bare, with through-hole parts, and with SMT parts](../figures/dual-land-surface.png)
-
-This routed demonstration uses the actual Dev 7.62 mm axial and 2.50 mm
-radial dual-land footprints and a proposed compact 5.08 mm axial/0805
-footprint. The three KiCad renders change only the 3D model assignments.
-The board geometry, copper, drills and mask share one source. Use it to
-compare assembly access before assigning alternate footprints to the
-actual boards. [Editable mockup generator](../../../hardware/eurorack/cv-placement/dual-land-surface.mjs)
+Use the current Dev v1 PCB drawings to review the assembly options and
+every capacitor land pair at a common scale. The standalone experiment
+above records the geometry that led to the centered ceramic pattern.
+[Native assembly views](../dev-v1-placement.md#native-protected-cv-integration) ·
+[Capacitor footprint review](../figures/dev-v1-capacitor-lands.svg)
 
 The five KiCad circuit drafts declare four copper layers. KiCad
 exported all four copper layers on each draft and existing open

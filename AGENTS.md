@@ -144,16 +144,33 @@
   Verify exact parts can be purchased in small quantities before BOM selection. Keep all fitted
   connectors, jacks, knobs and other mechanically loaded parts through-hole. Keep a through-hole
   stuffing option for all Dev v1 circuitry, including optional and DNP sections, and keep its ICs
-  through-hole. Offer through-hole and hand-solderable SMT resistor and capacitor lands broadly
-  on both Dev boards. Fit one part per reference.
+  through-hole. Specify a socket at every Dev v1 DIP IC site in the purchasing BOM and assembly
+  views. Show empty sockets where the ICs are DNP. Put through-hole and hand-solderable SMT lands
+  on every fixed resistor and capacitor on Dev v1, including DNP positions. Place all assembled
+  components and alternate lands on the front face. Resolve both options during
+  placement, with room for the component bodies and separate solder-mask openings. Use centered 1206 lands
+  across the Dev v1 Panel ID resistor bank and as the default on the other axial resistors.
+  Orient capacitor SMT lands at 90 degrees to the plated leads. Center radial ceramics and
+  offset the polarized can pattern where needed to keep mask openings separate. Use the part drawing for
+  polarized SMT cans. Revisit placement or routing to clear the standard lands, and document
+  any remaining footprint exceptions. Offer alternate lands broadly on Dev v2. Fit one part
+  per reference.
+  Give Dev v1 axial diodes both leaded and front SMT lands. Keep the plated holes and independent
+  mask openings. Tie each cathode and anode to its matching schematic pin and mark polarity
+  for either assembly choice. Select the alternate by circuit function, including leakage for
+  SEL.CV and thermal and reverse-current behavior for power rectifiers.
   For the product candidate in [ADR 0011](docs/eurorack/decisions/0011-single-product-v1-layouts.md),
   use one hand-solderable SMT assembly face per PCB. Verify the placement and routing in native CAD.
   Use 0603 or larger passives. Evaluate IC packages individually for hand soldering and rework. Keep dual-land product
   resistors where verified to fit and use single-land SMT at constrained sites. Give each product
   capacitor one footprint. Record the actual assembly and rework trade-offs before BOM selection.
   Follow [ADR 0010](docs/eurorack/decisions/0010-dual-land-passives-and-four-layer-routing.md)
-  for four copper layers on the circuit boards. Keep ICs and mechanical parts under their
-  separate package rules. Run
+  for the preferred circuit-board stack. From top to bottom, use F.Cu for components and signals,
+  In1.Cu for ground, In2.Cu for power with opportunistic ground fill, and B.Cu for signals.
+  Lay out the In2.Cu supply domains first. Use spare copper for ground, including AGND under
+  rear-layer analog routes where useful. Review reference continuity at plane boundaries and
+  signal vias. Document any necessary inner-layer signal escape and its return path before
+  fabrication. Keep ICs and mechanical parts under their separate package rules. Run
   `tools/check_dev_v1_packages.py` with KiCad's Python alongside schematic parity before publishing
   a Dev v1 layout. Get project-owner approval for the product BOM and PCB freeze.
   Favor board-mounted connections and preterminated plug-in cables to minimize flying wires.
@@ -257,8 +274,15 @@
   common supply rails, and the occasional long connection that would otherwise obscure the circuit.
   Keep useful test-point and interface net names on the drawn network. For redraws, compare the
   project netlist and run ERC to verify the pin connections and named interfaces.
+- Place component reference designators on silkscreen outside the courtyards of parts on that
+  face, including their own part and either approved stuffing option. Check fitted bodies that
+  extend past their footprints, such as the Seed3 over its sockets. Verify the printed glyphs
+  against the assembly geometry as well as the solder-mask and silkscreen DRC checks.
 - Build Dev v1 as one bench PCB with the Seed3, two-digit display and the Mono/Stereo I/O
   superset. Use onboard circuits, jumper disconnects and probe posts for section tests.
+  Bring every otherwise unused Seed3 socket signal to a through-hole bench header.
+  Group the four SPI-capable spares with DGND and switchable Seed digital 3.3 V on J8.
+  Keep the eight reserved presence signals and grounds on J9. Leave JP2 open for first power.
   Keep keyed connectors for external power or the optional 3.3 V I²C accessory bus.
   Use the [dedicated KiCad project](hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_pro), retain the
   Seed-side signal names and domains, and provide all 16 panel-ID settings, default-open section

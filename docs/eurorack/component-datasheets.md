@@ -16,6 +16,15 @@
 | Vishay `1N5817`      | [1N5817 datasheet](https://www.vishay.com/docs/88525/1n5817.pdf)          | Series bench polarity and reverse-current protection in #14.                     |
 | Vishay `1N5819`      | [1N5817–1N5819 datasheet](https://www.vishay.com/docs/88525/1n5817.pdf)   | Candidate positive and negative rail polarity protection on both product drafts. |
 
+### Dev v1 Seed3 bench breakouts
+
+| Orderable part        | Datasheet or drawing                                              | Dev v1 use                                                       |
+| --------------------- | ----------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Samtec TSW-103-07-T-D | [TSW 2×3 drawing](https://www.samtec.com/products/tsw-103-07-t-d) | J8 through-hole male SPI breakout.                               |
+| Samtec TSW-105-07-T-D | [TSW 2×5 drawing](https://www.samtec.com/products/tsw-105-07-t-d) | J9 through-hole male reserved-presence breakout.                 |
+| Samtec TSW-102-07-T-S | [TSW 1×2 drawing](https://www.samtec.com/products/tsw-102-07-t-s) | JP2 normally open SPI accessory-power link.                      |
+| Samtec SNT-100-BK-G   | [SNT shunt drawing](https://www.samtec.com/products/snt-100-bk-g) | JP2 removable shunt. Fit during qualified accessory power tests. |
+
 ### Left audio prototype
 
 | Part                       | Datasheet                                                                                                 | Candidate use                                                                         |

@@ -1,0 +1,577 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1588" height="1575" viewBox="0 0 1588 1575" role="img" aria-labelledby="title">
+<title id="title">Dev v1 capacitor footprint review</title>
+<rect width="1588" height="1575" fill="#102025"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="26" y="49" fill="#eef2f4" font-size="36" font-weight="700">Dev v1 capacitor footprint review</text>
+<text x="26" y="82" fill="#a7bec2" font-size="19">63 native footprints at one scale · lead-hole axes turned horizontal for comparison</text>
+<g fill="#eef2f4" font-size="19"><circle cx="1075" cy="76" r="8" fill="#e1bc6f"/>
+<circle cx="1075" cy="76" r="3.5" fill="#101a21"/><text x="1093" y="82">Leaded holes</text><rect x="1248" y="69" width="16" height="13" rx="3" fill="#7cdddf"/>
+<text x="1273" y="82">Front SMT pads</text></g>
+
+<rect x="26" y="112" width="211" height="151" rx="5" fill="#163538"/>
+<text x="39" y="138" fill="#eef2f4" font-size="19" font-weight="700">C1</text>
+
+<svg x="42" y="146" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -1.9625 V1.9625" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 -0.8625) rotate(-90)"><rect x="-0.5375" y="-0.475" width="1.075" height="0.95" rx="0.2375" fill="#7cdddf" class="land"/></g><g transform="translate(0 0.8625) rotate(-90)"><rect x="-0.5375" y="-0.475" width="1.075" height="0.95" rx="0.2375" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="246" y="112" width="211" height="151" rx="5" fill="#163538"/>
+<text x="259" y="138" fill="#eef2f4" font-size="19" font-weight="700">C2</text>
+
+<svg x="262" y="146" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -1.9625 V1.9625" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 -0.8625) rotate(-90)"><rect x="-0.5375" y="-0.475" width="1.075" height="0.95" rx="0.2375" fill="#7cdddf" class="land"/></g><g transform="translate(0 0.8625) rotate(-90)"><rect x="-0.5375" y="-0.475" width="1.075" height="0.95" rx="0.2375" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="466" y="112" width="211" height="151" rx="5" fill="#163538"/>
+<text x="479" y="138" fill="#eef2f4" font-size="19" font-weight="700">C7</text>
+
+<svg x="482" y="146" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -2.6625 V2.6625" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 1.5625) rotate(90)"><rect x="-0.6625" y="-0.9" width="1.325" height="1.8" rx="0.25" fill="#7cdddf" class="land"/></g><g transform="translate(0 -1.5625) rotate(90)"><rect x="-0.6625" y="-0.9" width="1.325" height="1.8" rx="0.25" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="686" y="112" width="211" height="151" rx="5" fill="#163538"/>
+<text x="699" y="138" fill="#eef2f4" font-size="19" font-weight="700">C8</text>
+
+<svg x="702" y="146" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -2.6625 V2.6625" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 -1.5625) rotate(-90)"><rect x="-0.6625" y="-0.9" width="1.325" height="1.8" rx="0.25" fill="#7cdddf" class="land"/></g><g transform="translate(0 1.5625) rotate(-90)"><rect x="-0.6625" y="-0.9" width="1.325" height="1.8" rx="0.25" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="906" y="112" width="211" height="151" rx="5" fill="#163538"/>
+<text x="919" y="138" fill="#eef2f4" font-size="19" font-weight="700">C9</text>
+
+<svg x="922" y="146" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -2.095 V2.095" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g><g transform="translate(0 -0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="1126" y="112" width="211" height="151" rx="5" fill="#163538"/>
+<text x="1139" y="138" fill="#eef2f4" font-size="19" font-weight="700">C50</text>
+
+<svg x="1142" y="146" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -2.6625 V2.6625" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 1.5625) rotate(-270)"><rect x="-0.6625" y="-0.9" width="1.325" height="1.8" rx="0.25" fill="#7cdddf" class="land"/></g><g transform="translate(0 -1.5625) rotate(-270)"><rect x="-0.6625" y="-0.9" width="1.325" height="1.8" rx="0.25" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="1346" y="112" width="211" height="151" rx="5" fill="#163538"/>
+<text x="1359" y="138" fill="#eef2f4" font-size="19" font-weight="700">C51</text>
+
+<svg x="1362" y="146" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -2.6625 V2.6625" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 1.5625) rotate(-270)"><rect x="-0.6625" y="-0.9" width="1.325" height="1.8" rx="0.25" fill="#7cdddf" class="land"/></g><g transform="translate(0 -1.5625) rotate(-270)"><rect x="-0.6625" y="-0.9" width="1.325" height="1.8" rx="0.25" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="26" y="272" width="211" height="151" rx="5" fill="#163538"/>
+<text x="39" y="298" fill="#eef2f4" font-size="19" font-weight="700">C52</text>
+
+<svg x="42" y="306" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -1.9625 V1.9625" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 -0.8625) rotate(-90)"><rect x="-0.5375" y="-0.475" width="1.075" height="0.95" rx="0.2375" fill="#7cdddf" class="land"/></g><g transform="translate(0 0.8625) rotate(-90)"><rect x="-0.5375" y="-0.475" width="1.075" height="0.95" rx="0.2375" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="246" y="272" width="211" height="151" rx="5" fill="#163538"/>
+<text x="259" y="298" fill="#eef2f4" font-size="19" font-weight="700">C60</text>
+
+<svg x="262" y="306" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -1.9625 V1.9625" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 -0.8625) rotate(-90)"><rect x="-0.5375" y="-0.475" width="1.075" height="0.95" rx="0.2375" fill="#7cdddf" class="land"/></g><g transform="translate(0 0.8625) rotate(-90)"><rect x="-0.5375" y="-0.475" width="1.075" height="0.95" rx="0.2375" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="466" y="272" width="211" height="151" rx="5" fill="#163538"/>
+<text x="479" y="298" fill="#eef2f4" font-size="19" font-weight="700">C61</text>
+
+<svg x="482" y="306" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -1.9625 V1.9625" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 -0.8625) rotate(-90)"><rect x="-0.5375" y="-0.475" width="1.075" height="0.95" rx="0.2375" fill="#7cdddf" class="land"/></g><g transform="translate(0 0.8625) rotate(-90)"><rect x="-0.5375" y="-0.475" width="1.075" height="0.95" rx="0.2375" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="686" y="272" width="211" height="151" rx="5" fill="#163538"/>
+<text x="699" y="298" fill="#eef2f4" font-size="19" font-weight="700">C62</text>
+
+<svg x="702" y="306" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -1.9625 V1.9625" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 -0.8625) rotate(-90)"><rect x="-0.5375" y="-0.475" width="1.075" height="0.95" rx="0.2375" fill="#7cdddf" class="land"/></g><g transform="translate(0 0.8625) rotate(-90)"><rect x="-0.5375" y="-0.475" width="1.075" height="0.95" rx="0.2375" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="906" y="272" width="211" height="151" rx="5" fill="#163538"/>
+<text x="919" y="298" fill="#eef2f4" font-size="19" font-weight="700">C80</text>
+<text x="1106" y="298" text-anchor="end" fill="#a7bec2" font-size="15">Offset can lands</text>
+<svg x="922" y="306" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M3 -4 V2.5" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.25" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(3 -2.9) rotate(-270)"><rect x="-1.4" y="-0.8" width="2.8" height="1.6" rx="0.24" fill="#7cdddf" class="land"/></g><g transform="translate(3 1.4) rotate(-270)"><rect x="-1.4" y="-0.8" width="2.8" height="1.6" rx="0.24" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="1126" y="272" width="211" height="151" rx="5" fill="#163538"/>
+<text x="1139" y="298" fill="#eef2f4" font-size="19" font-weight="700">C81</text>
+<text x="1326" y="298" text-anchor="end" fill="#a7bec2" font-size="15">Offset can lands</text>
+<svg x="1142" y="306" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M3 -2.5 V4" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.25" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(3 2.9) rotate(-90)"><rect x="-1.4" y="-0.8" width="2.8" height="1.6" rx="0.24" fill="#7cdddf" class="land"/></g><g transform="translate(3 -1.4) rotate(-90)"><rect x="-1.4" y="-0.8" width="2.8" height="1.6" rx="0.24" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="1346" y="272" width="211" height="151" rx="5" fill="#163538"/>
+<text x="1359" y="298" fill="#eef2f4" font-size="19" font-weight="700">C82</text>
+<text x="1546" y="298" text-anchor="end" fill="#a7bec2" font-size="15">Offset can lands</text>
+<svg x="1362" y="306" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M4.5 1 V7.5" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.25" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(4.5 2.1) rotate(-270)"><rect x="-1.4" y="-0.8" width="2.8" height="1.6" rx="0.24" fill="#7cdddf" class="land"/></g><g transform="translate(4.5 6.4) rotate(-270)"><rect x="-1.4" y="-0.8" width="2.8" height="1.6" rx="0.24" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="26" y="432" width="211" height="151" rx="5" fill="#163538"/>
+<text x="39" y="458" fill="#eef2f4" font-size="19" font-weight="700">C83</text>
+
+<svg x="42" y="466" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -1.9625 V1.9625" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(-360)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(-360)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 -0.8625) rotate(-450)"><rect x="-0.5375" y="-0.475" width="1.075" height="0.95" rx="0.2375" fill="#7cdddf" class="land"/></g><g transform="translate(0 0.8625) rotate(-450)"><rect x="-0.5375" y="-0.475" width="1.075" height="0.95" rx="0.2375" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="246" y="432" width="211" height="151" rx="5" fill="#163538"/>
+<text x="259" y="458" fill="#eef2f4" font-size="19" font-weight="700">C201</text>
+
+<svg x="262" y="466" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -2.095 V2.095" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g><g transform="translate(0 -0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="466" y="432" width="211" height="151" rx="5" fill="#163538"/>
+<text x="479" y="458" fill="#eef2f4" font-size="19" font-weight="700">C202</text>
+
+<svg x="482" y="466" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -1.9625 V1.9625" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 -0.8625) rotate(-90)"><rect x="-0.5375" y="-0.475" width="1.075" height="0.95" rx="0.2375" fill="#7cdddf" class="land"/></g><g transform="translate(0 0.8625) rotate(-90)"><rect x="-0.5375" y="-0.475" width="1.075" height="0.95" rx="0.2375" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="686" y="432" width="211" height="151" rx="5" fill="#163538"/>
+<text x="699" y="458" fill="#eef2f4" font-size="19" font-weight="700">C203</text>
+
+<svg x="702" y="466" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -1.9625 V1.9625" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 -0.8625) rotate(-90)"><rect x="-0.5375" y="-0.475" width="1.075" height="0.95" rx="0.2375" fill="#7cdddf" class="land"/></g><g transform="translate(0 0.8625) rotate(-90)"><rect x="-0.5375" y="-0.475" width="1.075" height="0.95" rx="0.2375" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="906" y="432" width="211" height="151" rx="5" fill="#163538"/>
+<text x="919" y="458" fill="#eef2f4" font-size="19" font-weight="700">C204</text>
+
+<svg x="922" y="466" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -1.9625 V1.9625" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 -0.8625) rotate(-90)"><rect x="-0.5375" y="-0.475" width="1.075" height="0.95" rx="0.2375" fill="#7cdddf" class="land"/></g><g transform="translate(0 0.8625) rotate(-90)"><rect x="-0.5375" y="-0.475" width="1.075" height="0.95" rx="0.2375" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="1126" y="432" width="211" height="151" rx="5" fill="#163538"/>
+<text x="1139" y="458" fill="#eef2f4" font-size="19" font-weight="700">C211</text>
+
+<svg x="1142" y="466" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -2.095 V2.095" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g><g transform="translate(0 -0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="1346" y="432" width="211" height="151" rx="5" fill="#163538"/>
+<text x="1359" y="458" fill="#eef2f4" font-size="19" font-weight="700">C212</text>
+
+<svg x="1362" y="466" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -1.9625 V1.9625" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(-360)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(-360)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 -0.8625) rotate(-90)"><rect x="-0.5375" y="-0.475" width="1.075" height="0.95" rx="0.2375" fill="#7cdddf" class="land"/></g><g transform="translate(0 0.8625) rotate(-90)"><rect x="-0.5375" y="-0.475" width="1.075" height="0.95" rx="0.2375" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="26" y="592" width="211" height="151" rx="5" fill="#163538"/>
+<text x="39" y="618" fill="#eef2f4" font-size="19" font-weight="700">C213</text>
+
+<svg x="42" y="626" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -2.095 V2.095" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g><g transform="translate(0 -0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="246" y="592" width="211" height="151" rx="5" fill="#163538"/>
+<text x="259" y="618" fill="#eef2f4" font-size="19" font-weight="700">C214</text>
+
+<svg x="262" y="626" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -2.095 V2.095" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g><g transform="translate(0 -0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="466" y="592" width="211" height="151" rx="5" fill="#163538"/>
+<text x="479" y="618" fill="#eef2f4" font-size="19" font-weight="700">C610</text>
+
+<svg x="482" y="626" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -2.095 V2.095" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g><g transform="translate(0 -0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="686" y="592" width="211" height="151" rx="5" fill="#163538"/>
+<text x="699" y="618" fill="#eef2f4" font-size="19" font-weight="700">C611</text>
+
+<svg x="702" y="626" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -2.095 V2.095" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g><g transform="translate(0 -0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="906" y="592" width="211" height="151" rx="5" fill="#163538"/>
+<text x="919" y="618" fill="#eef2f4" font-size="19" font-weight="700">C900</text>
+
+<svg x="922" y="626" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -1.9625 V1.9625" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 -0.8625) rotate(-90)"><rect x="-0.5375" y="-0.475" width="1.075" height="0.95" rx="0.2375" fill="#7cdddf" class="land"/></g><g transform="translate(0 0.8625) rotate(-90)"><rect x="-0.5375" y="-0.475" width="1.075" height="0.95" rx="0.2375" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="1126" y="592" width="211" height="151" rx="5" fill="#163538"/>
+<text x="1139" y="618" fill="#eef2f4" font-size="19" font-weight="700">C901</text>
+
+<svg x="1142" y="626" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -1.955 V1.955" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 0.855) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g><g transform="translate(0 -0.855) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="1346" y="592" width="211" height="151" rx="5" fill="#163538"/>
+<text x="1359" y="618" fill="#eef2f4" font-size="19" font-weight="700">C930</text>
+
+<svg x="1362" y="626" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -1.9625 V1.9625" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 -0.8625) rotate(-90)"><rect x="-0.5375" y="-0.475" width="1.075" height="0.95" rx="0.2375" fill="#7cdddf" class="land"/></g><g transform="translate(0 0.8625) rotate(-90)"><rect x="-0.5375" y="-0.475" width="1.075" height="0.95" rx="0.2375" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="26" y="752" width="211" height="151" rx="5" fill="#163538"/>
+<text x="39" y="778" fill="#eef2f4" font-size="19" font-weight="700">C931</text>
+
+<svg x="42" y="786" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -1.955 V1.955" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 0.855) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g><g transform="translate(0 -0.855) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="246" y="752" width="211" height="151" rx="5" fill="#163538"/>
+<text x="259" y="778" fill="#eef2f4" font-size="19" font-weight="700">C960</text>
+
+<svg x="262" y="786" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -1.9625 V1.9625" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 -0.8625) rotate(-90)"><rect x="-0.5375" y="-0.475" width="1.075" height="0.95" rx="0.2375" fill="#7cdddf" class="land"/></g><g transform="translate(0 0.8625) rotate(-90)"><rect x="-0.5375" y="-0.475" width="1.075" height="0.95" rx="0.2375" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="466" y="752" width="211" height="151" rx="5" fill="#163538"/>
+<text x="479" y="778" fill="#eef2f4" font-size="19" font-weight="700">C961</text>
+
+<svg x="482" y="786" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -1.955 V1.955" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 0.855) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g><g transform="translate(0 -0.855) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="686" y="752" width="211" height="151" rx="5" fill="#163538"/>
+<text x="699" y="778" fill="#eef2f4" font-size="19" font-weight="700">C1100</text>
+
+<svg x="702" y="786" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -2.23 V2.23" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 1.13) rotate(-90)"><rect x="-0.475" y="-0.55" width="0.95" height="1.1" rx="0.228" fill="#7cdddf" class="land"/></g><g transform="translate(0 -1.13) rotate(-90)"><rect x="-0.475" y="-0.55" width="0.95" height="1.1" rx="0.228" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="906" y="752" width="211" height="151" rx="5" fill="#163538"/>
+<text x="919" y="778" fill="#eef2f4" font-size="19" font-weight="700">C1101</text>
+
+<svg x="922" y="786" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -2.23 V2.23" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 1.13) rotate(-90)"><rect x="-0.475" y="-0.55" width="0.95" height="1.1" rx="0.228" fill="#7cdddf" class="land"/></g><g transform="translate(0 -1.13) rotate(-90)"><rect x="-0.475" y="-0.55" width="0.95" height="1.1" rx="0.228" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="1126" y="752" width="211" height="151" rx="5" fill="#163538"/>
+<text x="1139" y="778" fill="#eef2f4" font-size="19" font-weight="700">C1102</text>
+
+<svg x="1142" y="786" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -1.955 V1.955" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 0.855) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g><g transform="translate(0 -0.855) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="1346" y="752" width="211" height="151" rx="5" fill="#163538"/>
+<text x="1359" y="778" fill="#eef2f4" font-size="19" font-weight="700">C1103</text>
+
+<svg x="1362" y="786" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -2.095 V2.095" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g><g transform="translate(0 -0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="26" y="912" width="211" height="151" rx="5" fill="#163538"/>
+<text x="39" y="938" fill="#eef2f4" font-size="19" font-weight="700">C1104</text>
+
+<svg x="42" y="946" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -2.095 V2.095" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 -0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g><g transform="translate(0 0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="246" y="912" width="211" height="151" rx="5" fill="#163538"/>
+<text x="259" y="938" fill="#eef2f4" font-size="19" font-weight="700">C1105</text>
+
+<svg x="262" y="946" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -2.095 V2.095" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(-360)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(-360)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g><g transform="translate(0 -0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="466" y="912" width="211" height="151" rx="5" fill="#163538"/>
+<text x="479" y="938" fill="#eef2f4" font-size="19" font-weight="700">C1106</text>
+
+<svg x="482" y="946" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -2.095 V2.095" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(-360)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(-360)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g><g transform="translate(0 -0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="686" y="912" width="211" height="151" rx="5" fill="#163538"/>
+<text x="699" y="938" fill="#eef2f4" font-size="19" font-weight="700">C1109</text>
+
+<svg x="702" y="946" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -2.6625 V2.6625" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 -1.5625) rotate(-90)"><rect x="-0.6625" y="-0.9" width="1.325" height="1.8" rx="0.25" fill="#7cdddf" class="land"/></g><g transform="translate(0 1.5625) rotate(-90)"><rect x="-0.6625" y="-0.9" width="1.325" height="1.8" rx="0.25" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="906" y="912" width="211" height="151" rx="5" fill="#163538"/>
+<text x="919" y="938" fill="#eef2f4" font-size="19" font-weight="700">C1220</text>
+<text x="1106" y="938" text-anchor="end" fill="#a7bec2" font-size="15">Offset can lands</text>
+<svg x="922" y="946" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M3.25 -0.5 V6" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1 0) rotate(-360)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.25" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1 0) rotate(-360)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(3.25 0.6) rotate(-90)"><rect x="-1.4" y="-0.8" width="2.8" height="1.6" rx="0.24" fill="#7cdddf" class="land"/></g><g transform="translate(3.25 4.9) rotate(-90)"><rect x="-1.4" y="-0.8" width="2.8" height="1.6" rx="0.24" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="1126" y="912" width="211" height="151" rx="5" fill="#163538"/>
+<text x="1139" y="938" fill="#eef2f4" font-size="19" font-weight="700">C1222</text>
+
+<svg x="1142" y="946" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -2.095 V2.095" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g><g transform="translate(0 -0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="1346" y="912" width="211" height="151" rx="5" fill="#163538"/>
+<text x="1359" y="938" fill="#eef2f4" font-size="19" font-weight="700">C1223</text>
+
+<svg x="1362" y="946" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -1.9625 V1.9625" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 -0.8625) rotate(-90)"><rect x="-0.5375" y="-0.475" width="1.075" height="0.95" rx="0.2375" fill="#7cdddf" class="land"/></g><g transform="translate(0 0.8625) rotate(-90)"><rect x="-0.5375" y="-0.475" width="1.075" height="0.95" rx="0.2375" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="26" y="1072" width="211" height="151" rx="5" fill="#163538"/>
+<text x="39" y="1098" fill="#eef2f4" font-size="19" font-weight="700">C1230</text>
+
+<svg x="42" y="1106" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -1.9625 V1.9625" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 -0.8625) rotate(-90)"><rect x="-0.5375" y="-0.475" width="1.075" height="0.95" rx="0.2375" fill="#7cdddf" class="land"/></g><g transform="translate(0 0.8625) rotate(-90)"><rect x="-0.5375" y="-0.475" width="1.075" height="0.95" rx="0.2375" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="246" y="1072" width="211" height="151" rx="5" fill="#163538"/>
+<text x="259" y="1098" fill="#eef2f4" font-size="19" font-weight="700">C1701</text>
+
+<svg x="262" y="1106" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -1.9625 V1.9625" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(-360)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(-360)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 -0.8625) rotate(-450)"><rect x="-0.5375" y="-0.475" width="1.075" height="0.95" rx="0.2375" fill="#7cdddf" class="land"/></g><g transform="translate(0 0.8625) rotate(-450)"><rect x="-0.5375" y="-0.475" width="1.075" height="0.95" rx="0.2375" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="466" y="1072" width="211" height="151" rx="5" fill="#163538"/>
+<text x="479" y="1098" fill="#eef2f4" font-size="19" font-weight="700">C2600</text>
+
+<svg x="482" y="1106" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -2.6625 V2.6625" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 -1.5625) rotate(-90)"><rect x="-0.6625" y="-0.9" width="1.325" height="1.8" rx="0.25" fill="#7cdddf" class="land"/></g><g transform="translate(0 1.5625) rotate(-90)"><rect x="-0.6625" y="-0.9" width="1.325" height="1.8" rx="0.25" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="686" y="1072" width="211" height="151" rx="5" fill="#163538"/>
+<text x="699" y="1098" fill="#eef2f4" font-size="19" font-weight="700">C2601</text>
+
+<svg x="702" y="1106" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -2.6625 V2.6625" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 1.5625) rotate(-270)"><rect x="-0.6625" y="-0.9" width="1.325" height="1.8" rx="0.25" fill="#7cdddf" class="land"/></g><g transform="translate(0 -1.5625) rotate(-270)"><rect x="-0.6625" y="-0.9" width="1.325" height="1.8" rx="0.25" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="906" y="1072" width="211" height="151" rx="5" fill="#163538"/>
+<text x="919" y="1098" fill="#eef2f4" font-size="19" font-weight="700">C2602</text>
+
+<svg x="922" y="1106" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -1.9625 V1.9625" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 -0.8625) rotate(-90)"><rect x="-0.5375" y="-0.475" width="1.075" height="0.95" rx="0.2375" fill="#7cdddf" class="land"/></g><g transform="translate(0 0.8625) rotate(-90)"><rect x="-0.5375" y="-0.475" width="1.075" height="0.95" rx="0.2375" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="1126" y="1072" width="211" height="151" rx="5" fill="#163538"/>
+<text x="1139" y="1098" fill="#eef2f4" font-size="19" font-weight="700">C2603</text>
+
+<svg x="1142" y="1106" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -1.9625 V1.9625" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(-360)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(-360)"><rect x="-0.7" y="-0.7" width="1.4" height="1.4" rx="0.7" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 -0.8625) rotate(-450)"><rect x="-0.5375" y="-0.475" width="1.075" height="0.95" rx="0.2375" fill="#7cdddf" class="land"/></g><g transform="translate(0 0.8625) rotate(-450)"><rect x="-0.5375" y="-0.475" width="1.075" height="0.95" rx="0.2375" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="1346" y="1072" width="211" height="151" rx="5" fill="#163538"/>
+<text x="1359" y="1098" fill="#eef2f4" font-size="19" font-weight="700">C2800</text>
+
+<svg x="1362" y="1106" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -2.095 V2.095" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g><g transform="translate(0 -0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="26" y="1232" width="211" height="151" rx="5" fill="#163538"/>
+<text x="39" y="1258" fill="#eef2f4" font-size="19" font-weight="700">C2801</text>
+
+<svg x="42" y="1266" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -2.095 V2.095" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g><g transform="translate(0 -0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="246" y="1232" width="211" height="151" rx="5" fill="#163538"/>
+<text x="259" y="1258" fill="#eef2f4" font-size="19" font-weight="700">C2802</text>
+
+<svg x="262" y="1266" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -2.095 V2.095" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g><g transform="translate(0 -0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="466" y="1232" width="211" height="151" rx="5" fill="#163538"/>
+<text x="479" y="1258" fill="#eef2f4" font-size="19" font-weight="700">C2803</text>
+
+<svg x="482" y="1266" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -2.095 V2.095" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g><g transform="translate(0 -0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="686" y="1232" width="211" height="151" rx="5" fill="#163538"/>
+<text x="699" y="1258" fill="#eef2f4" font-size="19" font-weight="700">C2804</text>
+
+<svg x="702" y="1266" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -2.095 V2.095" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g><g transform="translate(0 -0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="906" y="1232" width="211" height="151" rx="5" fill="#163538"/>
+<text x="919" y="1258" fill="#eef2f4" font-size="19" font-weight="700">C2805</text>
+
+<svg x="922" y="1266" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -2.095 V2.095" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g><g transform="translate(0 -0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="1126" y="1232" width="211" height="151" rx="5" fill="#163538"/>
+<text x="1139" y="1258" fill="#eef2f4" font-size="19" font-weight="700">C2806</text>
+
+<svg x="1142" y="1266" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -2.095 V2.095" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g><g transform="translate(0 -0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="1346" y="1232" width="211" height="151" rx="5" fill="#163538"/>
+<text x="1359" y="1258" fill="#eef2f4" font-size="19" font-weight="700">C2807</text>
+
+<svg x="1362" y="1266" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -2.095 V2.095" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g><g transform="translate(0 -0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="26" y="1392" width="211" height="151" rx="5" fill="#163538"/>
+<text x="39" y="1418" fill="#eef2f4" font-size="19" font-weight="700">C2808</text>
+
+<svg x="42" y="1426" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -2.095 V2.095" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g><g transform="translate(0 -0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="246" y="1392" width="211" height="151" rx="5" fill="#163538"/>
+<text x="259" y="1418" fill="#eef2f4" font-size="19" font-weight="700">C2809</text>
+
+<svg x="262" y="1426" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -2.095 V2.095" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g><g transform="translate(0 -0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="466" y="1392" width="211" height="151" rx="5" fill="#163538"/>
+<text x="479" y="1418" fill="#eef2f4" font-size="19" font-weight="700">C2810</text>
+
+<svg x="482" y="1426" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -2.095 V2.095" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g><g transform="translate(0 -0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="686" y="1392" width="211" height="151" rx="5" fill="#163538"/>
+<text x="699" y="1418" fill="#eef2f4" font-size="19" font-weight="700">C2811</text>
+
+<svg x="702" y="1426" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -2.095 V2.095" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g><g transform="translate(0 -0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="906" y="1392" width="211" height="151" rx="5" fill="#163538"/>
+<text x="919" y="1418" fill="#eef2f4" font-size="19" font-weight="700">C2900</text>
+
+<svg x="922" y="1426" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -2.23 V2.23" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 1.13) rotate(-90)"><rect x="-0.475" y="-0.55" width="0.95" height="1.1" rx="0.228" fill="#7cdddf" class="land"/></g><g transform="translate(0 -1.13) rotate(-90)"><rect x="-0.475" y="-0.55" width="0.95" height="1.1" rx="0.228" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="1126" y="1392" width="211" height="151" rx="5" fill="#163538"/>
+<text x="1139" y="1418" fill="#eef2f4" font-size="19" font-weight="700">C2901</text>
+
+<svg x="1142" y="1426" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -2.23 V2.23" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(-360)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(-360)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 1.13) rotate(-90)"><rect x="-0.475" y="-0.55" width="0.95" height="1.1" rx="0.228" fill="#7cdddf" class="land"/></g><g transform="translate(0 -1.13) rotate(-90)"><rect x="-0.475" y="-0.55" width="0.95" height="1.1" rx="0.228" fill="#7cdddf" class="land"/></g>
+</svg>
+
+<rect x="1346" y="1392" width="211" height="151" rx="5" fill="#163538"/>
+<text x="1359" y="1418" fill="#eef2f4" font-size="19" font-weight="700">C2902</text>
+
+<svg x="1362" y="1426" width="177" height="112" viewBox="-5 -6.3 14 15.7">
+<path d="M-3 0 H7" fill="none" stroke="#e1bc6f" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<path d="M0 -2.095 V2.095" fill="none" stroke="#7cdddf" stroke-width=".09" stroke-dasharray=".28 .20"/>
+<g transform="translate(-1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(1.25 0) rotate(0)"><rect x="-0.8" y="-0.8" width="1.6" height="1.6" rx="0.8" fill="#e1bc6f" class="annulus"/><rect x="-0.4" y="-0.4" width="0.8" height="0.8" rx="0.4" fill="#101a21" class="hole"/></g><g transform="translate(0 -0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g><g transform="translate(0 0.995) rotate(-90)"><rect x="-0.455" y="-0.46" width="0.91" height="0.92" rx="0.2184" fill="#7cdddf" class="land"/></g>
+</svg>
+</g></svg>

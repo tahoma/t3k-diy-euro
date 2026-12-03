@@ -83,6 +83,7 @@ for supply, target identification, and restoration before applying power or flas
 - Check continuity and GPIO direction with all power removed. The pedal firmware drives
   D24–D27 as preset LEDs. Disconnect any I/O drivers on D24 (right bypass), D25 (SPI spare),
   and D26 (PRESET CV presence). Leave D27 open or verify its right FX load is suitable.
+  Leave J8 and J9 unplugged and the SPI 3.3 V link JP2 open.
   Isolate the encoder phases on D3/D4 and leave the four pedal selector inputs D1–D4 open
   to boot preset 1. A temporary selector that grounds one input at a time can check all
   four positions.
@@ -96,6 +97,16 @@ for supply, target identification, and restoration before applying power or flas
   encoder with a Mono test build and the same four-slot app and bank format. Verify
   turn-to-browse and push-to-load on a bank with four populated slots. Test the display,
   preset CV, and maintained bypass once their firmware is available.
+
+### Standalone Seed3 GPIO access
+
+Dev v1 brings all 12 otherwise unused Seed3 socket contacts to
+through-hole bench headers. J8 groups the four generic SPI-capable
+spares, DGND, and digital 3.3 V from H38 through the normally open JP2.
+J9 provides eight reserved presence lines and two DGND posts. The
+headers expose the logic pins directly. Firmware assigns their roles
+as needed for each experiment. Pin 1 is marked on both board headers.
+[Pinout and first-power checks](dev-v1-bringup.md#seed3-bench-breakouts)
 
 ### Power, service and reference
 
