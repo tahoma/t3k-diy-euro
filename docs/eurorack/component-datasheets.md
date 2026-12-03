@@ -21,6 +21,18 @@ counts and distributor listings. The DIP ICs keep their native designators.
 | `1-2199298-3`          | TE Connectivity | [Part data and drawing](https://www.te.com/en/product-1-2199298-3.html)      | DIP-14 at U2901.                                                     |
 | `1-2199298-9`          | TE Connectivity | [Part data and drawing](https://www.te.com/en/product-1-2199298-9.html)      | Narrow DIP-28 at U1230.                                              |
 
+### Standalone Dev v1 diode alternatives
+
+[Purchasing guide and per-site choices](dev-v1-purchasing-bom.md#diode-assembly-choices) for [#108](https://github.com/tahoma/t3k-diy-euro/issues/108).
+
+| Part                      | Manufacturer data                                                                                                                                                                                       | Candidate use                                                                                             |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Nexperia `PMEG4010ER,115` | [Datasheet and land drawing](https://assets.nexperia.com/documents/data-sheet/PMEG4010ER.pdf) · [Cut tape](https://www.digikey.com/en/products/detail/nexperia-usa-inc/PMEG4010ER-115/2119876)          | Power and SEL.CV supply Schottky alternative. Retain axial as the default pending rail and thermal tests. |
+| Vishay `BAT46W-E3-18`     | [Datasheet and land drawing](https://www.vishay.com/docs/86406/bat46w.pdf) · [Cut tape](https://www.digikey.com/en/products/detail/vishay-general-semiconductor-diodes-division/BAT46W-E3-18/6228425)   | Surface-mount BAT46 option in the audio summing and bypass circuits.                                      |
+| Vishay `BAT54W-E3-18`     | [Datasheet and land drawing](https://www.vishay.com/docs/86408/bat54w.pdf) · [Cut tape](https://www.digikey.com/en/products/detail/vishay-general-semiconductor-diodes-division/BAT54W-E3-18/4826905)   | BAT85S alternative for the CV sense and two Baker clamps. Check fault release.                            |
+| onsemi `FDLL3595`         | [Datasheet and land drawing](https://www.onsemi.com/pdf/datasheet/fdll3595-d.pdf) · [Cut tape](https://www.digikey.com/en/products/detail/onsemi/FDLL3595/976507)                                       | Low-leakage SEL.CV guard diode option. Measure hot leakage.                                               |
+| Vishay `1N4148W-E3-08`    | [Datasheet and land drawing](https://www.vishay.com/docs/86356/1n4148w.pdf) · [Cut tape](https://www.digikey.com/en/products/detail/vishay-general-semiconductor-diodes-division/1N4148W-E3-08/3104405) | Optional MIDI input LED reverse clamp. D1701 stays empty in the basic build.                              |
+
 ### Standalone Dev v1 passive alternatives
 
 [Purchasing guide and exact per-site choices](dev-v1-purchasing-bom.md#passive-assembly-choices) for [#108](https://github.com/tahoma/t3k-diy-euro/issues/108).

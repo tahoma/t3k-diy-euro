@@ -1,9 +1,10 @@
 # Standalone Dev v1 purchasing BOM
 
 Use the [one-board purchasing CSV](dev-v1-purchasing-bom.csv) for [#108](https://github.com/tahoma/t3k-diy-euro/issues/108).
-It reconciles all 538 component references and both assembly choices for every
-resistor and capacitor in the standalone Dev v1 design.
-[Routed Dev v1 and complete passive footprints](https://github.com/tahoma/t3k-diy-euro/tree/82d6d94d5cede2a5fe8e0cc9beb6669030aeb51e/hardware/eurorack/dev-v1)
+It reconciles all 538 component references that can receive a purchased part
+and both assembly choices for every resistor, capacitor and axial diode. NT1
+is the copper ground bond and needs no purchased part.
+[Routed Dev v1 and assembly footprints](https://github.com/tahoma/t3k-diy-euro/tree/0a80de048dc3d1d7c852f6eaa61d185de9b3fcff/hardware/eurorack/dev-v1)
 [Routing review](https://github.com/tahoma/t3k-diy-euro/pull/157)
 
 ## First power and stock left audio
@@ -109,7 +110,8 @@ checkout. The two-row headers use 2.54 mm pitch and row spacing.
 ## Review before buying the full fixture
 
 The CSV supplies exact through-hole catalog candidates, quantity-one links where
-checked, and an alternate part code at all 304 resistor and capacitor sites. A
+checked, and alternate part codes at all 304 resistor and capacitor sites
+and 24 axial diode sites. A
 **Verify exact listing** entry calls for confirmation of the exact suffix, package,
 stock and minimum at order. Family codes for commodity passives and SMT alternatives
 are starting points. Stock and price can change. **Hold selection** calls for review
@@ -150,6 +152,29 @@ the assembled hardware.
   headers. Use one shunt per selector and store spares off-board. Set every link
   by the first-power plan. [Samtec TSW drawings](https://suddendocs.samtec.com/catalog_english/tsw_th.pdf) ·
   [SparkFun breakaway strip](https://www.sparkfun.com/straight-header-male-pth-0-1in-40-pin.html)
+
+## Diode assembly choices
+
+Fit one diode at each populated site. The axial parts remain the default.
+The 24 axial footprints also have separately masked SMT lands on the front.
+Pad 1 is the cathode and pad 2 is the anode for either package.
+For the Vishay SOD-123 choices, the manufacturer's cathode terminal is
+numbered 2. Align its cathode bar with the PCB's cathode mark.
+D84 and D1701 stay DNP until their respective optional tests. The LEDs and
+display have their own footprints.
+
+| Sites                                | SMT candidate and package      | Check before substituting                                                                               |
+| ------------------------------------ | ------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| D80–D84, D1100                       | `PMEG4010ER,115` (SOD-123W)    | Check rail drop and heating at load, start-up/reverse current, USB backfeed and SEL.CV supply headroom. |
+| D6–D8, D50–D52, D201/D202, D211/D212 | `BAT46W-E3-18` (SOD-123)       | Check audio noise/distortion, bypass threshold and protected input behavior both powered and unpowered. |
+| D2900–D2902                          | `BAT54W-E3-18` (SOD-123)       | Check rail-sense trip and Baker-clamp release timing. The SMD surge limit is 0.6 A at 10 ms.            |
+| D1101–D1104                          | `FDLL3595` (MiniMELF / SOD-80) | Check hot leakage and SEL.CV transfer, including patched 0 V. Follow the wide white cathode band.       |
+| D1701                                | `1N4148W-E3-08` (SOD-123)      | Keep DNP for the base fixture. Check the reverse clamp when qualifying optional MIDI.                   |
+
+The Nexperia SOD-123W land and the Vishay SOD-123 land follow different
+package drawings. Use the package and part number listed for the site.
+Qualify the alternatives during [Dev v1 bench bring-up](https://github.com/tahoma/t3k-diy-euro/issues/109).
+[Manufacturer drawings and limits](component-datasheets.md#standalone-dev-v1-diode-alternatives)
 
 ## Passive assembly choices
 
