@@ -44,6 +44,7 @@ when enabling that optional circuit.
 | FX, display and expansion   | Leave JP1200, JP1210, JP1220–JP1223, JP1701, JP1710, JP1720 and JP1721 open. Check all drivers on the stock LED pins D24–D27/H31–H34 before installing shunts.                                   |
 | Panel ID                    | JP10 open during inspection. The stock application reads six ADCs and ignores this ID. After the section is checked, fit one JP10 shunt at 1–2 for Dev code 0x0 if capturing the ID measurement. |
 | Parameter and SEL.CV splits | Leave JP2701–JP2707 open during inspection, first power and stock smoke. The ADC and presence shunts remain independent.                                                                         |
+| Plug detection              | Leave JP3000 and JP3001–JP3008 open for first power and stock smoke. Fit JP3000 after checking the detector rail, then exercise the eight outputs from their isolated shunt pins.                |
 | Parameter ADCs              | Leave all six links in the ADC table below open until the isolated source or stock-compatible harness has been checked. Leave external CV jacks empty for the first smoke.                       |
 
 Confirm references, pad numbers and shunt orientation against the assembled variant.
@@ -70,7 +71,7 @@ for analog-input tests. Use the ADC limit and its analog reference.
 | 5      | SPI_3V3           | H38 via JP2   |
 | 6      | DGND              | H40           |
 
-| J9 pin | Reserved use        | Seed3 contact |
+| J9 pin | Presence use        | Seed3 contact |
 | -----: | ------------------- | ------------- |
 | 1      | GAIN.CV presence    | H1 / D0       |
 | 2      | VOL.CV presence     | H8 / D7       |
@@ -101,6 +102,42 @@ before using a bus-powered accessory. Check SCLK, data and chip-select
 at the chosen harness length and speed. The Seed3 datasheet identifies
 H38 as an output but does not specify an accessory current rating.
 [Seed3 datasheet, Tables 2–3](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Daisy_Seed3_datasheet.pdf#page=7)
+
+## Plug-insertion checks
+
+Check the six parameter CV jacks and both bypass gate jacks individually
+before enabling diagnostic firmware. Fit JP3000 with power off after checking
+the isolated detector rail. Keep JP3001–JP3008 open while checking the output
+at its detector-side pin. Once enabled and qualified, the eight flags reach
+J9 in the same order as those shunts and are active HIGH. Check SEL.CV
+independently at its existing receiver and JP1102, with JP1102 open for the
+stock pedal run. Keep the analog CV and bypass command connections isolated
+while checking presence. On the bypass controls, scope presence and the
+command separately so an edge on one does not stand in for an edge on the other.
+
+1. With power off, verify the unpatched tip-to-tip-normal and
+   ring-to-ring-normal continuity at each Same Sky jack. Use an unpowered
+   plug to verify both contacts open on full insertion. Check TS and TRS
+   seating, pad mapping and continuity to the intended sleeve return.
+2. Check, at each input, an empty jack, a TS lead at 0 V, a floating lead,
+   and an actively driven TS lead. Each fully inserted case should assert
+   the flag. At bypass, include a patched LOW gate and verify the normalled
+   toggle still controls the bypass when unplugged. Check that the 1 ms
+   gate timing survives on the separate command path.
+3. Scope the ring-normal node and the conditioned output during slow and
+   quick insertion and removal. Include a TRS lead with a driven ring to
+   capture switching order, leakage, bounce and recovery. Repeat the checks
+   through power-up, shutdown and partial power states. Record any injected
+   current or rail rise. Test #109 against the project fault envelope under
+   a separately reviewed limit because the jack is rated 12 VDC.
+4. Repeat patched 0 V and a floating cable at SEL.CV using its separate
+   qualification procedure. Connect a single qualified output to the Seed
+   with power off, then verify its state with a diagnostic image that leaves
+   the corresponding GPIO as input. Record test source, contacts, rail
+   states and measured thresholds with scope captures in #109.
+
+[Presence circuit and placement](dev-v1-control-sections.md#dev-v1-plug-insertion-sensing) ·
+[SEL.CV circuit and leakage checks](protected-cv-prototypes.md#bench-verification)
 
 ## First power and USB isolation
 
@@ -250,7 +287,9 @@ has stopped driving the four stock preset LED outputs, including during
 DFU entry, before connecting the affected Eurorack paths. Keep SEL.CV
 JP1101/JP1102 isolated until its analog and insertion checks are complete.
 Then stage right audio, the six pot/CV cells, SEL.CV including a patched
-0 V source, bypass, FX and display individually. Report power/audio and
+0 V source, bypass, FX and display individually. Qualify [physical plug
+insertion](#plug-insertion-checks) before enabling the MIDI/Select Bus input
+arbitration tests. Report power/audio and
 control evidence to [#105](https://github.com/tahoma/t3k-diy-euro/issues/105)
 and [#106](https://github.com/tahoma/t3k-diy-euro/issues/106).
 

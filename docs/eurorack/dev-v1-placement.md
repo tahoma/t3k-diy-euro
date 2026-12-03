@@ -356,12 +356,30 @@ ADC settling and both codec noise measurements with the display and USB active
 in [bench qualification #109](https://github.com/tahoma/t3k-diy-euro/issues/109).
 [All four copper layers](figures/dev-v1-routing-layout.svg)
 
-KiCad 10.0.8 reports zero unrouted connections, clearance errors,
+The rack power and Select Bus layout at `84e7c4e` reports zero unrouted connections, clearance errors,
 silkscreen violations and schematic parity differences with both saved and
 refilled copper. The four existing dangling-copper warnings remain on the
 VOL/HIGH bipolar return, display driver and display segment B. Their terminal
 connections were checked after trimming. The reference-glyph audit found
 zero overlaps between 544 front labels and 598 assembled envelopes.
+
+### Plug detector placement and routing
+
+The eight jack axes and the other existing footprint anchors stay at their
+original locations. The detectors and their individual isolation links are all
+on the component face. New signal copper stays on F.Cu and B.Cu. The detector
+returns use DGND with the existing In1.Cu split and NT1 ground bond. The longer
+presence flag runs skirt the established audio and CV routing. Scope the flag
+at its shunt and J9 while switching neighboring controls during bench tests.
+[Probe locations and checks](dev-v1-bringup.md#plug-insertion-checks)
+
+KiCad reports no clearance errors, open connections, parity differences or
+silkscreen violations after refill. The glyph audit covers 618 front reference
+labels. The remaining 17 track-end and four via warnings are visible in the
+DRC report. Review those copper tails alongside the quote package. The part
+and touch clearance, contact sequence, and powered behavior are #109 checks.
+
+![Dev v1 with the eight top-entry jack models](figures/dev-v1-top-entry-jacks-installed.png)
 
 ### Bare-board quote and release review
 
@@ -385,11 +403,17 @@ silkscreen as the starting profile. Confirm the shop's standard stack,
 finish and price at its actual minimum lot. These are quote inputs.
 [JLCPCB capabilities](https://jlcpcb.com/capabilities/Capabilities?type=1)
 
-The drill data includes 56 plated slots. Thirty have a length less than
-twice their width. Ask the fabricator to confirm those short slots in the
-CAM review, including the 0.8 × 1.5 mm slots on J1701, before changing
-footprints or ordering. JLCPCB publishes a 2:1 requirement for plated
-slots. PCBWay lists shorter slots as a separate process tier.
+The eight Same Sky `SJ3-35053D` jacks preserve the previous socket centers
+and add a separate ring-normal contact at each CV and bypass input. Their
+five slots per footprint replace three slots per Qingpu footprint, for 72
+plated slots on the full board. Twenty-two are shorter than twice their
+width, including the 0.8 × 1.5 mm slots on J1701. Ask the fabricator to
+confirm the short slots during CAM review. JLCPCB publishes a 2:1 requirement
+for plated slots. PCBWay lists shorter slots as a separate process tier.
+The quote export from `84e7c4e` predates the plug detectors and is superseded.
+Run layout verification and export fresh Gerbers and drill data from the
+reviewed presence-enabled PCB before requesting a quote.
+[Top-entry jack fit and presence circuit](dev-v1-control-sections.md#dev-v1-plug-insertion-sensing) ·
 [JLCPCB slot rules](https://jlcpcb.com/capabilities/Capabilities?type=1) ·
 [PCBWay slot rules](https://www.pcbway.com/capabilities.html)
 
@@ -404,10 +428,10 @@ powered checks and SEL.CV leakage measurements follow in #109.
 
 #### Passive package audit before fabrication
 
-The complete PCB has 313 dual-land sites: 249 fixed resistors and 64
+The complete PCB has 345 resistor and capacitor dual-land sites: 281 fixed resistors and 64
 capacitors. That includes every DNP reference. Fit one component per
 populated reference. Each SMT pad pair connects to the same two nets
-as the leaded pads. All 313 SMT alternatives and all through-hole bodies
+as the leaded pads. All 345 SMT alternatives and all through-hole bodies
 assemble on the front. The SMT
 lands have solder-mask openings for hand soldering and no paste
 apertures. The purchasing BOM identifies each package and face.
@@ -421,7 +445,7 @@ The 16 Panel ID resistors use the same centered front-side 1206 footprint.
 Their 0.90 mm designators sit outside the bank outline. The vertical
 labels serve the left column and the horizontal labels serve the right
 column. R314 is printed above the adjacent R69 courtyard.
-Across the board, 242 resistors share the centered 1206 pattern.
+Across the board, 274 resistors share the centered 1206 pattern.
 
 ![Consistent through-hole and 1206 lands next to the Panel ID selector](figures/dev-v1-panel-id-lands.png)
 
@@ -449,8 +473,9 @@ Keep C0G for the 15 pF and 20 pF audio positions.
 
 KiCad 10.0.8 reported zero configured ERC, physical DRC, unconnected
 pads and schematic parity findings with both the saved and refilled
-copper during the single-face update. The current 313-reference audit includes
-17 DNP resistors and eight DNP capacitors. The board retains the 250 × 190 mm outline.
+copper during the earlier single-face update. The 345 resistor and capacitor
+sites include 17 DNP resistors and eight DNP capacitors. The board retains
+the 250 × 190 mm outline. Run those checks again on the presence-enabled route.
 
 The SEL.CV summing net remains on the top copper without a via. Verify
 leakage and the full 61-slot transfer with the actual footprint, assembly
@@ -462,20 +487,22 @@ the completed dual-land board.
 
 #### Axial diode assembly options
 
-All 25 axial diode sites keep their plated leads and have a front SMT
+All 50 axial diode sites keep their plated leads and have a front SMT
 option. Seat one package per reference. Pad 1 and the striped device end
 are the cathode for both choices. The Vishay SOD-123 drawings number that
 physical terminal 2. The PCB numbers follow the schematic's cathode and
 anode pins. The FX LEDs and numeric display retain their optical footprints.
 
-| Native parts and sites                  | SMT assembly candidate  | Package  | Bench comparison                                   |
-| --------------------------------------- | ----------------------- | -------- | -------------------------------------------------- |
-| 10 BAT46 audio and bypass diodes        | Vishay BAT46W-E3-18     | SOD-123  | Dry noise and distortion, bypass gate thresholds.  |
-| 3 BAT85S sense and Baker clamps         | Vishay BAT54W-E3-18     | SOD-123  | Rail trip and fault release.                       |
-| D1701 optional 1N4148                   | Vishay 1N4148W-E3-08    | SOD-123  | Optional MIDI receiver detection.                  |
-| D1101–D1104 1N3595 SEL.CV clamps        | onsemi FDLL3595         | MiniMELF | Settled leakage and all 61 slots, including 0 V.   |
-| D1720 1N3595 Select Bus clamp          | onsemi FDLL3595         | MiniMELF | Unpowered bus loading and negative fault clamp.    |
-| D80–D84 and D1100 power Schottky diodes | Nexperia PMEG4010ER,115 | SOD-123W | Forward drop, heating, inrush and reverse leakage. |
+| Native parts and sites                  | SMT assembly candidate  | Package  | Bench comparison                                         |
+| --------------------------------------- | ----------------------- | -------- | -------------------------------------------------------- |
+| 10 BAT46 audio and bypass diodes        | Vishay BAT46W-E3-18     | SOD-123  | Dry noise and distortion, bypass gate thresholds.        |
+| 3 BAT85S sense and Baker clamps         | Vishay BAT54W-E3-18     | SOD-123  | Rail trip and fault release.                             |
+| D1701 optional 1N4148                   | Vishay 1N4148W-E3-08    | SOD-123  | Optional MIDI receiver detection.                        |
+| D1101–D1104 1N3595 SEL.CV clamps        | onsemi FDLL3595         | MiniMELF | Settled leakage and all 61 slots, including 0 V.         |
+| D1720 1N3595 Select Bus clamp           | onsemi FDLL3595         | MiniMELF | Unpowered bus loading and negative fault clamp.          |
+| D80–D84 and D1100 power Schottky diodes | Nexperia PMEG4010ER,115 | SOD-123W | Forward drop, heating, inrush and reverse leakage.       |
+| 16 1N4148 presence-detector diodes      | Vishay 1N4148W-E3-08    | SOD-123  | Ring bias isolation, reverse base clamp and leakage.     |
+| 9 BAT46 presence-detector diodes        | Vishay BAT46W-E3-18     | SOD-123  | Detector rail clamp, output LOW and powered-off leakage. |
 
 The existing axial parts remain the first-power build choices. Fit the
 SMT alternatives when comparing the two packages in #109. Check the

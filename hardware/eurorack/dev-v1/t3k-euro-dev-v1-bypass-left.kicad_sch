@@ -1349,7 +1349,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector_Audio:AudioJack2_SwitchT"
+		(symbol "Connector_Audio:AudioJack3_SwitchTR"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -1365,7 +1365,7 @@
 					)
 				)
 			)
-			(property "Value" "AudioJack2_SwitchT"
+			(property "Value" "AudioJack3_SwitchTR"
 				(at 0 6.35 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1397,7 +1397,7 @@
 					)
 				)
 			)
-			(property "Description" "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)"
+			(property "Description" "Audio Jack, 3 Poles (Stereo / TRS), Switched TR Poles (Normalling)"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1408,7 +1408,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "audio jack receptacle mono headphones phone TS connector"
+			(property "ki_keywords" "audio jack receptacle stereo headphones phones TRS connector"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1430,10 +1430,10 @@
 					)
 				)
 			)
-			(symbol "AudioJack2_SwitchT_0_1"
+			(symbol "AudioJack3_SwitchTR_0_1"
 				(rectangle
-					(start -2.54 0)
-					(end -3.81 -2.54)
+					(start -5.08 -5.08)
+					(end -6.35 -7.62)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -1444,7 +1444,7 @@
 				)
 				(polyline
 					(pts
-						(xy 0 0) (xy 0.635 -0.635) (xy 1.27 0) (xy 2.54 0)
+						(xy -1.905 -5.08) (xy -1.27 -5.715) (xy -0.635 -5.08) (xy -0.635 0) (xy 2.54 0)
 					)
 					(stroke
 						(width 0.254)
@@ -1456,7 +1456,31 @@
 				)
 				(polyline
 					(pts
-						(xy 1.778 -0.254) (xy 2.032 -0.762)
+						(xy 0 -5.08) (xy 0.635 -5.715) (xy 1.27 -5.08) (xy 2.54 -5.08)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.508 -0.254) (xy 0.762 -0.762)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.778 -5.334) (xy 2.032 -5.842)
 					)
 					(stroke
 						(width 0)
@@ -1468,7 +1492,7 @@
 				)
 				(rectangle
 					(start 2.54 3.81)
-					(end -2.54 -5.08)
+					(end -5.08 -10.16)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -1479,7 +1503,7 @@
 				)
 				(polyline
 					(pts
-						(xy 2.54 2.54) (xy -0.635 2.54) (xy -0.635 0) (xy -1.27 -0.635) (xy -1.905 0)
+						(xy 2.54 2.54) (xy -2.54 2.54) (xy -2.54 -5.08) (xy -3.175 -5.715) (xy -3.81 -5.08)
 					)
 					(stroke
 						(width 0.254)
@@ -1491,7 +1515,19 @@
 				)
 				(polyline
 					(pts
-						(xy 2.54 -2.54) (xy 1.778 -2.54) (xy 1.778 -0.254) (xy 1.524 -0.762)
+						(xy 2.54 -2.54) (xy 0.508 -2.54) (xy 0.508 -0.254) (xy 0.254 -0.762)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 -7.62) (xy 1.778 -7.62) (xy 1.778 -5.334) (xy 1.524 -5.842)
 					)
 					(stroke
 						(width 0)
@@ -1502,7 +1538,43 @@
 					)
 				)
 			)
-			(symbol "AudioJack2_SwitchT_1_1"
+			(symbol "AudioJack3_SwitchTR_1_1"
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "R"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 -2.54 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "RN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
 				(pin passive line
 					(at 5.08 2.54 180)
 					(length 2.54)
@@ -1522,7 +1594,7 @@
 					)
 				)
 				(pin passive line
-					(at 5.08 0 180)
+					(at 5.08 -5.08 180)
 					(length 2.54)
 					(name ""
 						(effects
@@ -1540,7 +1612,7 @@
 					)
 				)
 				(pin passive line
-					(at 5.08 -2.54 180)
+					(at 5.08 -7.62 180)
 					(length 2.54)
 					(name ""
 						(effects
@@ -2492,20 +2564,26 @@
 	(label "GATE_NORMAL" (at 179.07 93.98 0) (effects (font (size 1.2 1.2)) (justify left bottom)) (uuid "9fb723c8-1005-5f53-bae6-64ba38dfb425"))
 	(text "D6 blocks positive injection into the control supply.\nR21 limits contact overlap current. Qualify both polarities.\nOnly the toggle is debounced." (at 101.6 28.7 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "9104ead5-0e26-5019-b486-2e69db6078a1"))
 	(text "Protected held-gate threshold" (at 13.97 119.38 0) (effects (font (size 1.75 1.75) (bold yes)) (justify left top)) (uuid "f9603811-c3d7-5788-8053-28c51bed24f3"))
-	(symbol (lib_id "Connector_Audio:AudioJack2_SwitchT") (at 41.91 135.89 0) (unit 1)
+	(symbol (lib_id "Connector_Audio:AudioJack3_SwitchTR") (at 41.91 130.81 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (uuid "70170b7a-3ffc-5947-a9a5-d3128bc72a7e")
-		(property "Reference" "J21" (at 41.91 124.46 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "BYP gate (TS)" (at 41.91 127 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "T3K_Dev_Controls:Jack_Qingpu_WQP518MA_Normalled" (at 41.91 135.89 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Datasheet" "" (at 41.91 135.89 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Description" "Tip normal connects to tip when unpatched. Verify the actual jack's contact sequence." (at 41.91 135.89 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Reference" "J21" (at 41.91 123.19 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "SJ3-35053D" (at 41.91 125.73 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "T3K_Dev_Controls:Jack_Same_Sky_SJ3-35053D_TRS_Normalled" (at 41.91 130.81 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "https://www.sameskydevices.com/product/resource/sj3-3505x.pdf" (at 41.91 130.81 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "Top-entry TRS. Tip normal carries the local control. Ring normal connects to the protected plug detector." (at 41.91 130.81 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "S" (uuid "1f24fb7d-1cfb-56ad-9bb6-d250d57aa9d7"))
 		(pin "T" (uuid "aabd88ef-25ed-5165-8bf8-52967b64c581"))
 		(pin "TN" (uuid "3cc6b9d5-eb03-5f2a-ab6c-3fd83de28344"))
+		(pin "R" (uuid "b83421a3-3980-55c4-8823-751ee67cfd58"))
+		(pin "RN" (uuid "1d499782-e7bf-5237-8ca8-cc333aea8959"))
 		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/24f8e232-3590-500c-8f8c-2bebec4b0490" (reference "J21") (unit 1))))
 	)
-	(wire (pts (xy 46.99 133.35) (xy 53.34 133.35)) (stroke (width 0) (type default)) (uuid "1e97517c-3783-577d-b870-41e465f5ace9"))
-	(label "DGND" (at 53.34 133.35 0) (effects (font (size 1.2 1.2)) (justify left bottom)) (uuid "198c973b-d8fd-5f8b-b462-118cee6d8526"))
+	(wire (pts (xy 46.99 128.27) (xy 53.34 128.27)) (stroke (width 0) (type default)) (uuid "1e97517c-3783-577d-b870-41e465f5ace9"))
+	(label "DGND" (at 53.34 128.27 0) (effects (font (size 1.2 1.2)) (justify left bottom)) (uuid "198c973b-d8fd-5f8b-b462-118cee6d8526"))
+	(wire (pts (xy 46.99 130.81) (xy 53.34 130.81)) (stroke (width 0) (type default)) (uuid "81b443d3-9db6-5a55-83a5-c1f5b382d211"))
+	(global_label "PRES_BYP_L_R" (shape passive) (at 53.34 130.81 0) (effects (font (size 1 1)) (justify left)) (uuid "2d54d698-e7e2-54c8-8433-abbdca73aabe"))
+	(wire (pts (xy 46.99 133.35) (xy 53.34 133.35)) (stroke (width 0) (type default)) (uuid "1eddcd8a-fbc9-5bc4-861d-301f0046b6b7"))
+	(global_label "PRES_BYP_L_RN" (shape passive) (at 53.34 133.35 0) (effects (font (size 1 1)) (justify left)) (uuid "a0c365c8-7116-5cda-9e6c-d7bf64127e38"))
 	(wire (pts (xy 46.99 135.89) (xy 53.34 135.89)) (stroke (width 0) (type default)) (uuid "4c298599-3779-5c5e-a4e2-34463eabb1b4"))
 	(label "GATE_TIP" (at 53.34 135.89 0) (effects (font (size 1.2 1.2)) (justify left bottom)) (uuid "f1d33f75-d78d-56e3-800f-470dcad3cb33"))
 	(wire (pts (xy 46.99 138.43) (xy 53.34 138.43)) (stroke (width 0) (type default)) (uuid "370ed5e9-9f02-5f27-940e-1a18ce4b9cb7"))

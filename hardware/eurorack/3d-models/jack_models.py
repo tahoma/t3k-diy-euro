@@ -12,6 +12,8 @@ Qingpu W-QP-NUT-H fit-coupon accessory dimensions, Tayda A-7899
 https://www.taydaelectronics.com/hex-nut-for-3-5mm-phone-jack.html
 Same Sky SJ3-350103A manufacturer drawing, page 2
 https://www.sameskydevices.com/product/resource/sj3-350103a.pdf#page=2
+Same Sky SJ3-35053D manufacturer drawing, page 2
+https://www.sameskydevices.com/product/resource/sj3-3505x.pdf#page=2
 """
 
 import argparse
@@ -106,10 +108,40 @@ def same_sky():
     return jack, (-3.0, 3.0, -4.0, 4.0, -3.0, 14.5), leads, (-2.4, 0, -0.5)
 
 
+def same_sky_normalled():
+    jack = cq.Assembly(name="Same_Sky_SJ3_35053D")
+    # The two molded corners are illustrated in the drawing but their bevel
+    # is not dimensioned. The shoulder and smooth thread major diameter give
+    # the drawing's seating and mating envelopes. No nut is modeled.
+    profile = [(-5.6, -4.5), (4.25, -4.5), (5, -3), (5, 3), (4.25, 4.5), (-5.6, 4.5)]
+    housing = cq.Workplane("XY").polyline(profile).close().extrude(13.0).val()
+    bore = cylinder(3.60, 14.1, 3.5)
+    housing = housing.cut(bore)
+    bushing = cylinder(8.0, 4.5, 13.0).cut(bore)
+
+    # Leads are simplified rectangular envelopes at the drawing's pad centers.
+    # The manufacturer specifies a 2.00 mm blade width and 4.5 mm projection.
+    sleeve = centered_box(2.0, 0.25, 4.5, -4.5, x=0.60, y=-3.50)
+    tip = centered_box(0.25, 2.0, 4.5, -4.5, x=-4.30)
+    ring = centered_box(0.30, 2.0, 4.5, -4.5, x=3.80)
+    tip_normal = centered_box(2.0, 0.40, 4.5, -4.5, x=-1.90, y=3.50)
+    ring_normal = centered_box(2.0, 0.30, 4.5, -4.5, x=1.75, y=3.50)
+    add(jack, [
+        ("PBT_housing", housing, BLACK), ("M8_thread_major_diameter_envelope", bushing, NICKEL),
+        ("S_1_sleeve_lead", sleeve, CONTACT), ("T_2_tip_lead", tip, CONTACT),
+        ("R_3_ring_lead", ring, CONTACT), ("TN_4_tip_normal_lead", tip_normal, CONTACT),
+        ("RN_5_ring_normal_lead", ring_normal, CONTACT),
+    ])
+    leads = [(0.60, -3.50, -2.25), (-4.30, 0, -2.25), (3.80, 0, -2.25),
+             (-1.90, 3.50, -2.25), (1.75, 3.50, -2.25)]
+    return jack, (-5.6, 5.0, -4.5, 4.5, -4.5, 17.5), leads, None
+
+
 def export_and_check(output_dir, filename, model):
     assembly, bounds, leads, locator = model
     path = output_dir / filename
     assembly.export(str(path))
+    path.write_text("\n".join(line.rstrip() for line in path.read_text().splitlines()) + "\n")
     result = cq.importers.importStep(str(path)).val()
     box = result.BoundingBox()
     exported_bounds = (box.xmin, box.xmax, box.ymin, box.ymax, box.zmin, box.zmax)
@@ -121,8 +153,8 @@ def export_and_check(output_dir, filename, model):
         raise ValueError(f"STEP did not preserve the named solids for {filename}")
     matched_leads = [next(index for index, solid in enumerate(solids) if solid.isInside(cq.Vector(*point)))
                      for point in leads]
-    if len(set(matched_leads)) != 3:
-        raise ValueError(f"STEP leads failed the three separate pad checks for {filename}")
+    if len(set(matched_leads)) != len(leads):
+        raise ValueError(f"STEP leads failed the separate pad checks for {filename}")
     if locator is not None and not any(solid.isInside(cq.Vector(*locator)) for solid in solids):
         raise ValueError(f"STEP missing the locating boss for {filename}")
     print(f"{filename} {len(solids)} solids, bounds {tuple(round(v, 3) for v in exported_bounds)}")
@@ -135,6 +167,7 @@ def main():
     args.output_dir.mkdir(parents=True, exist_ok=True)
     export_and_check(args.output_dir, "Qingpu_WQP518MA.step", qingpu())
     export_and_check(args.output_dir, "Same-Sky_SJ3-350103A.step", same_sky())
+    export_and_check(args.output_dir, "Same-Sky_SJ3-35053D.step", same_sky_normalled())
 
 
 if __name__ == "__main__":

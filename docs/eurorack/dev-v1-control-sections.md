@@ -36,9 +36,10 @@ provide separate parameter and SEL.CV circuit drafts for characterization.
 The [Dev v1 schematic](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_pro)
 uses one repeated sheet for GAIN/LOW, THRSH/MID and VOL/HIGH. Each section
 buffers an Alpha 10 kΩ linear pot with a through-hole AD823ANZ candidate.
-The Qingpu switched jack selects the buffered wiper with the jack empty and
-the external CV when patched. A 2.20 kΩ series resistor limits current during
-contact overlap. Use AGND for the references, pots and jack sleeves.
+The Same Sky jack's tip normal selects the buffered wiper with the jack empty
+and the external CV when patched. A 2.20 kΩ series resistor limits current
+during contact overlap. Use AGND for the references, pots and jack sleeves.
+The independent ring normal serves [plug insertion sensing](#dev-v1-plug-insertion-sensing).
 [Parameter bank overview](figures/dev-v1-parameter-controls-draft.png) ·
 [Unipolar and bipolar pair](figures/dev-v1-parameter-pair-draft.png)
 
@@ -195,8 +196,9 @@ shunts. On each circuit, the Seed ADC is downstream of the protected receiver.
 Group the six parameter ADC links together while retaining individual
 disconnects and bench-probe access on the conditioner side. CV overrides its
 pot when patched. Preserve the accepted signed EQ mapping and the shared
-control set for both channels. The six parameter-presence contacts are
-reserved independently of analog normaling. See the
+control set for both channels. Dev v1 senses insertion independently of analog
+normaling. The six parameter-presence contacts are reserved on the product
+interface. See the
 [electrical contract](decisions/0002-electrical-interface-contract.md).
 
 The [mated Dev selector sheet](figures/dev-v1-sel-encoder-draft.png) keeps all three
@@ -211,7 +213,7 @@ direction, detent tracking, switch bounce and startup behavior on the bench.
 | SEL.CV presence  | J1.12, D26/H33, with DGND                                | JP1102 isolates D26. Prove patched 0 V differs from unplugged. Leave open for stock.             |
 | BYP.L command    | J1.14, receiver → D23/H30, with DGND                     | Separate command group. Use JP6 open for default dry on the #18 draft.                           |
 | BYP.R command    | I/O receiver → J1.15 → D24/H31, with DGND                | JP11 open for default dry. Leave open with stock firmware.                                       |
-| BYP.L/R presence | Reserved J1.24 D29/H36 and J1.25 D30/H37, with DGND      | Preserve the routes for later sensing. Each channel already resolves its gate or toggle locally. |
+| BYP.L/R presence | Reserved J1.24 D29/H36 and J1.25 D30/H37, with DGND      | Dev v1 provides separate insertion flags. Each channel resolves its gate or toggle locally.      |
 | FX.L / FX.R      | J1.16 D28/H35 and J1.17 D27/H34, with DGND               | Keep separate driver paths and probe access. Qualify loading and power-off isolation.            |
 | PRESET display   | J1.6 SCL D11/H12 and J1.7 SDA D12/H13, with DGND         | Isolate both lines together for staged testing. Qualify one pull-up set and its power states.    |
 | PROG USB-C       | Direct Seed3 USB-C path, with no J1/J2 USB assignment    | Use the Seed3 port for device communications. Qualify cable and dual-source behavior in #21.     |
@@ -232,6 +234,91 @@ Use DGND for encoder, bypass logic, presence, FX and display. Keep the
 reviewed ground bond and a controlled bench return path. The reserved D1/D2/D6/D25
 expansion signals and D14 UART provision remain independent of these sections.
 Give the ID divider its own sense net and quiet AGND return.
+
+## Dev v1 plug-insertion sensing
+
+Dev v1 uses the threaded Same Sky `SJ3-35053D`. Its body is 9 × 10.6 mm,
+sits 17.5 mm above the PCB and has separate tip and ring normals. The tip
+normal (pins 2–4) carries the pot or toggle. The detector senses the ring
+normal (pins 3–5) independently of the tip voltage. Since the ring can carry
+plug voltage during mating, the detector uses a current-limited bias and
+input protection. The jack is rated 12 VDC. Sustained ±15 V remains a separate
+qualification.
+[Manufacturer drawing](https://www.sameskydevices.com/product/resource/sj3-3505x.pdf#page=2)
+
+The screen below holds each socket axis at its current location on PCB
+`84e7c4e` and adds 0.45 mm to each edge of the drawn body. At 0°, the
+10.6 mm side runs along board X with the longer extent west. At 90°, that
+extent points south. Clearances are projections to modeled neighboring
+courtyards or hardware on the pre-change layout. The minimum between the
+eight jack bodies is 25.30 mm with all eight in the listed orientations.
+The new footprint uses five plated slots per jack with each socket center
+held fixed.
+
+| Input    | Ref   | Best rotation | Clearance | Nearest obstacle |
+| -------- | ----- | ------------- | --------- | ---------------- |
+| GAIN.CV  | J900  | 90°           | 0.68 mm   | TP2711           |
+| THRSH.CV | J930  | 90°           | 1.52 mm   | TP255            |
+| VOL.CV   | J960  | 0°            | 6.69 mm   | RV960            |
+| LOW.CV   | J972  | 90°           | 1.28 mm   | R2734            |
+| MID.CV   | J1002 | 90°           | 1.52 mm   | TP252            |
+| HIGH.CV  | J1032 | 90°           | 1.08 mm   | TP2725           |
+| BYP.L    | J21   | 90°           | 1.02 mm   | Q701/C8          |
+| BYP.R    | J27   | 90°           | 1.02 mm   | C51/Q702         |
+
+![Top-entry jack fit at the existing VOL.CV and BYP.L centers](figures/dev-v1-top-entry-jack-fit.png)
+
+[Editable fit drawing](figures/dev-v1-top-entry-jack-fit.svg)
+
+The closed ring normal biases an NPN detector on when the jack is empty.
+Insertion opens that contact, releases the collector and reports an active-HIGH
+3.3 V flag. A series diode isolates the bias feed, a second diode clamps base
+reverse voltage and a BAT46 isolates the collector output. JP3000 connects
+the Seed digital 3.3 V rail to detector rail `PRES_3V3`. D3000 clamps negative
+excursion on `PRES_3V3`. Leave the individual JP3001–JP3008 output shunts
+open until the corresponding detector has been qualified. Their order matches
+J9.1–J9.8. Bypass command timing follows the separate tip path. Stock and
+product v1 firmware leave the eight flags unused.
+[Bring-up and pin assignments](dev-v1-bringup.md#plug-insertion-checks)
+
+SEL.CV retains its Qingpu jack and independent protected receiver on
+D26 through JP1102. The SEL encoder supplies the manual setting, so that
+jack can dedicate its tip-normal contact to insertion detection.
+[SEL.CV circuit and leakage checks](protected-cv-prototypes.md#bench-verification)
+
+### Optional plug-insertion fit study
+
+The through-hole Same Sky `SJ3-35063BG` has a normally closed tip normal on
+pins 3–4 and a mechanically operated, electrically isolated normally open
+switch on pins 5–6. The switch closes on insertion. Use sleeve pin 1 and leave
+ring pin 2 unused for the TS bench circuit. [Manufacturer drawing](https://www.sameskydevices.com/product/resource/sj3-3506x.pdf#page=2) ·
+[Quantity-one listing](https://www.digikey.com/en/products/detail/same-sky-formerly-cui-devices/SJ3-35063BG/24627961) ·
+[J9 bench breakout](dev-v1-bringup.md#seed3-bench-breakouts)
+
+| Dev v1 input | Placement on PCB 84e7c4e                                                    | Projected minimum clearance                         |
+| ------------ | --------------------------------------------------------------------------- | --------------------------------------------------- |
+| GAIN.CV J900 | West-facing mouth at (26.50, 163.50) mm                                     | 2.84 mm to H3 courtyard, 2.29 mm to an Ø8 mm washer |
+| BYP.L J21    | West-facing mouth at (26.50, 86.225) mm after moving Q1 and C9 7.50 mm east | 1.13 mm to the shifted Q1/C9 courtyards             |
+
+![Dev v1 west-edge fit for the GAIN.CV and BYP.L plug-detect jacks](figures/dev-v1-plug-detect-fit.png)
+
+[Editable fit drawing](figures/dev-v1-plug-detect-fit.svg)
+
+The body has a 14 × 9 mm plan including the nose. The mouth is 3.5 mm outside
+the west board edge so the 3 mm projecting nose clears the PCB. Its plug axis
+is about 2.25 mm above the body seating plane. Check the actual TS plug jacket,
+standoff and cable access at that height. The fit study used two west-facing
+positions with a six-slot footprint and local routing.
+The jack's published 12 VDC rating supports the normal bench signal range.
+The sustained ±15 V fault requirement needs separate qualification.
+
+The top-entry Kycon `STX-353K7A-6N-KTTR` has one switch. Its drawing shows
+pin 5 touching the inserted plug tip, so treat detection isolation as
+unverified even with an external signal selector.
+The Amphenol `ACJS-MV35-5` provides tip and ring normals in a larger
+15.8 × 15.8 mm vertical body. Its fit has not been checked.
+[Kycon drawing](https://www.mouser.com/datasheet/2/222/Kycon_03072018_STX-353K7A-6N-KTTR-1310118.pdf) ·
+[Amphenol drawing](https://www.amphenol-sine.com/pdf/datasheet/ACJS-MV35-5.pdf)
 
 ## Power-off and isolated checks
 

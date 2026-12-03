@@ -1,7 +1,7 @@
 # Standalone Dev v1 purchasing BOM
 
 Use the [one-board purchasing CSV](dev-v1-purchasing-bom.csv) for [#108](https://github.com/tahoma/t3k-diy-euro/issues/108).
-It reconciles all 555 component references that can receive a purchased part
+It lists all 629 component references that can receive a purchased part
 and both assembly choices for every resistor, capacitor and axial diode. NT1
 is the copper ground bond and needs no purchased part.
 [Routed Dev v1 and assembly footprints](../../hardware/eurorack/dev-v1/)
@@ -45,8 +45,14 @@ Four insulating 10 mm M3 standoffs are a stock candidate for the bare bench
 board. Use fasteners sized for the actual support and confirm clearance below the
 solder tails. An existing verified Seed3 and USB cable can be reused. The board
 uses the Seed3 USB-C directly. The jack nuts are optional for standalone bench use
-and separate from the Qingpu bodies. [Seed3 store](https://daisy.audio/products/seed3) ·
-[Qingpu jacks](https://www.taydaelectronics.com/hardware-tools/wqp-wqp518ma-3-5mm-mono-phone-jack-without-nut.html)
+for the Qingpu bodies. The four audio jacks and SEL.CV use Qingpu. The six
+parameter CV and two bypass jacks use top-entry Same Sky `SJ3-35053D`.
+At the quantity-one listings, the eight replacement jack bodies cost $8.64
+at $1.08 each, a $5.52 increase over eight $0.39 bare Qingpu jacks. This
+comparison covers jack bodies and excludes the detector parts, shipping and tax.
+[Seed3 store](https://daisy.audio/products/seed3) ·
+[Qingpu jacks](https://www.taydaelectronics.com/hardware-tools/wqp-wqp518ma-3-5mm-mono-phone-jack-without-nut.html) ·
+[Same Sky jacks](https://www.digikey.com/en/products/detail/same-sky-formerly-cui-devices/SJ3-35053D/24627973)
 
 ## Optional population
 
@@ -56,8 +62,10 @@ uses U610 and its local passives. TRS MIDI uses U1701/J1701 and its separately
 isolated parts. The protected Select Bus option uses U1720, its input divider and
 clamp, Q1720 and the two normally open links. The Qwiic branch takes the optional J1220 cable and any
 pull-ups selected after rail and bus measurements. Leave C2 and the encoder
-filter capacitors C60–C62 empty for the first stock run. Supply and signal
-shunt headers can be present with their removable links stored off-board.
+filter capacitors C60–C62 empty for the first stock run. The ring-normal
+detectors are fitted for the full fixture. Fit the JP3000–JP3008 headers
+and store their removable power and output shunts off-board for the stock run.
+[Detector connection and qualification](dev-v1-bringup.md#plug-insertion-checks)
 
 ### DIP IC sockets
 
@@ -65,7 +73,7 @@ The complete fixture uses 30 soldered sockets and 27 installed DIP ICs.
 Leave the U610 analog bypass, U1701 MIDI optocoupler and U1720 bus receiver sockets empty until
 their optional tests. Start with the U20 socket and AD823ANZ for first power
 and stock left audio. The CSV counts socket bodies as separate purchases.
-Their sites are listed under **Notes** and the 555 KiCad references count
+Their sites are listed under **Notes** and the 629 KiCad references count
 the IC positions once.
 Align the socket notch or pin-1 mark, then match the IC orientation when
 installing it. The five options share 2.54 mm pin pitch and 7.62 mm row spacing.
@@ -111,8 +119,8 @@ checkout. The two-row headers use 2.54 mm pitch and row spacing.
 ## Review before buying the full fixture
 
 The CSV supplies exact through-hole catalog candidates, quantity-one links where
-checked, and alternate part codes at all 313 resistor and capacitor sites
-and 25 axial diode sites. A
+checked, and alternate part codes at all 345 resistor and capacitor sites
+and 50 axial diode sites. A
 **Verify exact listing** entry calls for confirmation of the exact suffix, package,
 stock and minimum at order. Family codes for commodity passives and SMT alternatives
 are starting points. Stock and price can change. **Hold selection** calls for review
@@ -157,7 +165,7 @@ the assembled hardware.
 ## Diode assembly choices
 
 Fit one diode at each populated site. The axial parts remain the default.
-The 25 axial footprints also have separately masked SMT lands on the front.
+The 50 axial footprints also have separately masked SMT lands on the front.
 Pad 1 is the cathode and pad 2 is the anode for either package.
 For the Vishay SOD-123 choices, the manufacturer's cathode terminal is
 numbered 2. Align its cathode bar with the PCB's cathode mark.
@@ -172,6 +180,8 @@ display have their own footprints.
 | D1101–D1104                          | `FDLL3595` (MiniMELF / SOD-80) | Check hot leakage and SEL.CV transfer, including patched 0 V. Follow the wide white cathode band.       |
 | D1701                                | `1N4148W-E3-08` (SOD-123)      | Keep DNP for the base fixture. Check the reverse clamp when qualifying optional MIDI.                   |
 | D1720                                | `FDLL3595` (MiniMELF / SOD-80) | Check leakage and negative clamp behavior on the optional Select Bus input.                             |
+| D3000 and detector output diodes     | `BAT46W-E3-18` (SOD-123)       | Check powered and unpowered detector rail behavior and LOW margin at each output.                       |
+| Detector bias feed and B–E clamp     | `1N4148W-E3-08` (SOD-123)      | Check input injection, leakage and release timing. Exact sites are in the purchasing CSV.               |
 
 The Nexperia SOD-123W land and the Vishay SOD-123 land follow different
 package drawings. Use the package and part number listed for the site.
@@ -181,7 +191,7 @@ Qualify the alternatives during [Dev v1 bench bring-up](https://github.com/tahom
 ## Passive assembly choices
 
 Fit one part per reference. Every Dev v1 resistor and capacitor has two leaded
-pads and two same-net SMT pads. The 249 resistor sites and 64 capacitor sites
+pads and two same-net SMT pads. The 281 resistor sites and 64 capacitor sites
 include 25 DNP references. DNP and first-power quantities follow the population
 plan. Mount leaded and SMT bodies on the front face. The SMT lands omit paste
 apertures for hand assembly.

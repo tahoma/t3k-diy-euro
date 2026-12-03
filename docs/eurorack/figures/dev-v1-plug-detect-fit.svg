@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1112" height="500" viewBox="0 0 1112 500">
+<rect width="1112" height="500" fill="#f6f8f7"/>
+<style>text{font-family:"Helvetica Neue",sans-serif;fill:#23343c} .title{font-size:28px;font-weight:700}.sub{font-size:15px}.tag{font-size:11px;font-weight:600}.caption{font-size:13px}.paneltitle{font-size:19px;font-weight:700}.key{font-size:12px}</style>
+<text class="title" x="28" y="40">Dev v1 edge fit · Same Sky SJ3-35063BG</text>
+<text class="sub" x="28" y="64">Left-edge overlay of the right-angle through-hole candidate on the 84e7c4e PCB</text>
+<text class="paneltitle" x="25" y="103">GAIN.CV · J900</text>
+<defs><clipPath id="panel0"><rect x="25" y="120" width="522" height="260.0"/></clipPath></defs>
+<g clip-path="url(#panel0)">
+<rect x="25" y="120" width="522" height="260.0" fill="#edf2ef"/>
+<rect x="115" y="120" width="522" height="260.0" fill="#dcefdf"/>
+<line x1="115" x2="115" y1="120" y2="380.0" stroke="#3d6a4d" stroke-width="2"/>
+<polygon points="407.30,197.30 442.70,197.30 442.70,258.20 407.30,258.20" fill="#b2c6b6" fill-opacity=".62" stroke="#769383" stroke-width="1.05"/>
+<polygon points="249.50,193.46 354.50,193.46 354.50,332.96 249.50,332.96" fill="none" stroke="#aa6051" stroke-width="1.2" stroke-dasharray="4 3"/>
+<polygon points="387.30,112.30 422.70,112.30 422.70,147.70 387.30,147.70" fill="#b2c6b6" fill-opacity=".62" stroke="#769383" stroke-width="1.05"/>
+<polygon points="508.30,117.30 543.70,117.30 543.70,152.70 508.30,152.70" fill="#b2c6b6" fill-opacity=".62" stroke="#769383" stroke-width="1.05"/>
+<polygon points="289.30,156.80 386.50,156.80 386.50,189.20 289.30,189.20" fill="#b2c6b6" fill-opacity=".62" stroke="#769383" stroke-width="1.05"/>
+<polygon points="439.30,160.80 536.50,160.80 536.50,193.20 439.30,193.20" fill="#b2c6b6" fill-opacity=".62" stroke="#769383" stroke-width="1.05"/>
+<polygon points="456.30,222.70 491.70,222.70 491.70,258.10 456.30,258.10" fill="#b2c6b6" fill-opacity=".62" stroke="#769383" stroke-width="1.05"/>
+<polygon points="358.30,197.30 393.70,197.30 393.70,232.70 358.30,232.70" fill="#b2c6b6" fill-opacity=".62" stroke="#769383" stroke-width="1.05"/>
+<polygon points="202.30,331.86 202.26,333.55 202.13,335.24 201.93,336.92 201.64,338.59 201.27,340.24 200.81,341.87 200.28,343.48 199.67,345.06 198.99,346.61 198.23,348.12 197.39,349.59 196.49,351.02 195.51,352.41 194.47,353.74 193.36,355.03 192.20,356.25 190.97,357.42 189.69,358.53 188.35,359.57 186.97,360.54 185.54,361.45 184.06,362.28 182.55,363.04 181.00,363.73 179.42,364.34 177.81,364.87 176.18,365.32 174.53,365.69 172.86,365.98 171.18,366.19 169.49,366.32 167.80,366.36 166.11,366.32 164.42,366.19 162.74,365.98 161.07,365.69 159.42,365.32 157.79,364.87 156.18,364.34 154.60,363.73 153.05,363.04 151.54,362.28 150.06,361.45 148.63,360.54 147.25,359.57 145.91,358.53 144.63,357.42 143.40,356.25 142.24,355.03 141.13,353.74 140.09,352.41 139.11,351.02 138.21,349.59 137.37,348.12 136.61,346.61 135.93,345.06 135.32,343.48 134.79,341.87 134.33,340.24 133.96,338.59 133.67,336.92 133.47,335.24 133.34,333.55 133.30,331.86 133.34,330.16 133.47,328.48 133.67,326.79 133.96,325.13 134.33,323.47 134.79,321.84 135.32,320.23 135.93,318.65 136.61,317.11 137.37,315.59 138.21,314.12 139.11,312.69 140.09,311.31 141.13,309.97 142.24,308.69 143.40,307.46 144.63,306.29 145.91,305.19 147.25,304.15 148.63,303.17 150.06,302.27 151.54,301.43 153.05,300.67 154.60,299.98 156.18,299.37 157.79,298.84 159.42,298.39 161.07,298.02 162.74,297.73 164.42,297.52 166.11,297.40 167.80,297.36 169.49,297.40 171.18,297.52 172.86,297.73 174.53,298.02 176.18,298.39 177.81,298.84 179.42,299.37 181.00,299.98 182.55,300.67 184.06,301.43 185.54,302.27 186.97,303.17 188.35,304.15 189.69,305.19 190.97,306.29 192.20,307.46 193.36,308.69 194.47,309.97 195.51,311.31 196.49,312.69 197.39,314.12 198.23,315.59 198.99,317.11 199.67,318.65 200.28,320.23 200.81,321.84 201.27,323.47 201.64,325.13 201.93,326.79 202.13,328.48 202.26,330.16" fill="#b2c6b6" fill-opacity=".62" stroke="#769383" stroke-width="1.05"/>
+<polygon points="365.50,280.80 462.70,280.80 462.70,313.20 365.50,313.20" fill="#b2c6b6" fill-opacity=".62" stroke="#769383" stroke-width="1.05"/>
+<polygon points="370.75,139.10 370.75,10.90 233.25,10.90 233.25,139.10" fill="#b2c6b6" fill-opacity=".62" stroke="#769383" stroke-width="1.05"/>
+<polygon points="379.75,75.00 379.68,77.94 379.46,80.88 379.10,83.80 378.60,86.71 377.95,89.58 377.17,92.42 376.24,95.21 375.18,97.96 373.99,100.65 372.67,103.28 371.21,105.85 369.64,108.33 367.94,110.74 366.13,113.06 364.21,115.29 362.18,117.43 360.04,119.46 357.81,121.38 355.49,123.19 353.08,124.89 350.60,126.46 348.03,127.92 345.40,129.24 342.71,130.43 339.96,131.49 337.17,132.42 334.33,133.20 331.46,133.85 328.55,134.35 325.63,134.71 322.69,134.93 319.75,135.00 316.81,134.93 313.87,134.71 310.95,134.35 308.04,133.85 305.17,133.20 302.33,132.42 299.54,131.49 296.79,130.43 294.10,129.24 291.47,127.92 288.90,126.46 286.42,124.89 284.01,123.19 281.69,121.38 279.46,119.46 277.32,117.43 275.29,115.29 273.37,113.06 271.56,110.74 269.86,108.33 268.29,105.85 266.83,103.28 265.51,100.65 264.32,97.96 263.26,95.21 262.33,92.42 261.55,89.58 260.90,86.71 260.40,83.80 260.04,80.88 259.82,77.94 259.75,75.00 259.82,72.06 260.04,69.12 260.40,66.20 260.90,63.29 261.55,60.42 262.33,57.58 263.26,54.79 264.32,52.04 265.51,49.35 266.83,46.72 268.29,44.15 269.86,41.67 271.56,39.26 273.37,36.94 275.29,34.71 277.32,32.57 279.46,30.54 281.69,28.62 284.01,26.81 286.42,25.11 288.90,23.54 291.47,22.08 294.10,20.76 296.79,19.57 299.54,18.51 302.33,17.58 305.17,16.80 308.04,16.15 310.95,15.65 313.87,15.29 316.81,15.07 319.75,15.00 322.69,15.07 325.63,15.29 328.55,15.65 331.46,16.15 334.33,16.80 337.17,17.58 339.96,18.51 342.71,19.57 345.40,20.76 348.03,22.08 350.60,23.54 353.08,25.11 355.49,26.81 357.81,28.62 360.04,30.54 362.18,32.57 364.21,34.71 366.13,36.94 367.94,39.26 369.64,41.67 371.21,44.15 372.67,46.72 373.99,49.35 375.18,52.04 376.24,54.79 377.17,57.58 377.95,60.42 378.60,63.29 379.10,66.20 379.46,69.12 379.68,72.06" fill="#b2c6b6" fill-opacity=".62" stroke="#769383" stroke-width="1.05"/>
+<rect x="110.0" y="170.99999999999994" width="113.00" height="98.0" rx="1" fill="#bdd9ed" fill-opacity=".9" stroke="#3d7094" stroke-width="2"/>
+<line x1="80.0" x2="35" y1="220.0" y2="220.0" stroke="#345d7c" stroke-width="2"/>
+<rect x="80.0" y="190.0" width="30" height="60" fill="#9fcbe4" stroke="#3d7094" stroke-width="2"/>
+<path d="M35,220.0 l8,-5 v10 Z" fill="#345d7c"/>
+<text class="tag" text-anchor="middle" x="166.5" y="224.0">Jack body</text>
+<text class="tag" x="33.00000000000001" y="183.0">Plug</text>
+<circle cx="167.8" cy="331.8571399999999" r="40" fill="none" stroke="#668b6f" stroke-width="1" stroke-dasharray="3 3"/>
+<text class="tag" text-anchor="middle" x="405.0" y="134.0">TP2700</text>
+<text class="tag" text-anchor="middle" x="337.9" y="177.0000000000001">R2731</text>
+<text class="tag" text-anchor="middle" x="376.0" y="219.0">TP2711</text>
+<text class="tag" text-anchor="middle" x="167.8" y="335.8571399999999">H3</text>
+<text class="tag" text-anchor="middle" x="414.09999999999997" y="300.9999999999999">R2741</text>
+<text class="tag" text-anchor="middle" x="302.0" y="79.0">RV900</text>
+</g>
+<rect x="25" y="120" width="522" height="260.0" fill="none" stroke="#bdc8c1"/>
+<text class="caption" x="25" y="405">Replace J900. 2.8 mm to H3 courtyard, 2.3 mm to assumed Ø8 mm washer.</text>
+<text class="paneltitle" x="566" y="103">BYP.L · J21</text>
+<defs><clipPath id="panel1"><rect x="566" y="120" width="522" height="260"/></clipPath></defs>
+<g clip-path="url(#panel1)">
+<rect x="566" y="120" width="522" height="260" fill="#edf2ef"/>
+<rect x="656" y="120" width="522" height="260" fill="#dcefdf"/>
+<line x1="656" x2="656" y1="120" y2="380" stroke="#3d6a4d" stroke-width="2"/>
+<polygon points="885.70,274.41 921.10,274.41 921.10,309.81 885.70,309.81" fill="#b2c6b6" fill-opacity=".62" stroke="#769383" stroke-width="1.05"/>
+<polygon points="841.20,39.40 841.20,136.70 760.00,136.70 760.00,39.40" fill="#b2c6b6" fill-opacity=".62" stroke="#769383" stroke-width="1.05"/>
+<polygon points="839.95,36.05 839.95,140.15 761.25,140.15 761.25,36.05" fill="#b2c6b6" fill-opacity=".62" stroke="#769383" stroke-width="1.05"/>
+<polygon points="880.70,150.61 897.70,150.61 897.70,141.86 918.70,141.86 918.70,150.61 935.70,150.61 935.70,180.61 918.70,180.61 918.70,189.36 897.70,189.36 897.70,180.61 880.70,180.61" fill="#b2c6b6" fill-opacity=".62" stroke="#769383" stroke-width="1.05"/>
+<polygon points="754.85,262.21 754.85,214.81 700.25,214.81 700.25,262.21" fill="none" stroke="#aa6051" stroke-width="1.2" stroke-dasharray="4 3"/>
+<polygon points="829.85,262.21 829.85,214.81 775.25,214.81 775.25,262.21" fill="#8ccbc0" stroke="#397e76" stroke-width="1.3"/>
+<polygon points="985.10,321.95 1082.30,321.95 1082.30,354.35 985.10,354.35" fill="#b2c6b6" fill-opacity=".62" stroke="#769383" stroke-width="1.05"/>
+<polygon points="781.50,175.00 684.30,175.00 684.30,145.00 781.50,145.00" fill="#b2c6b6" fill-opacity=".62" stroke="#769383" stroke-width="1.05"/>
+<polygon points="836.50,176.50 790.50,176.50 790.50,143.50 836.50,143.50" fill="#b2c6b6" fill-opacity=".62" stroke="#769383" stroke-width="1.05"/>
+<polygon points="768.50,180.25 873.50,180.25 873.50,319.75 768.50,319.75" fill="none" stroke="#aa6051" stroke-width="1.2" stroke-dasharray="4 3"/>
+<polygon points="850.50,108.80 947.70,108.80 947.70,141.20 850.50,141.20" fill="#b2c6b6" fill-opacity=".62" stroke="#769383" stroke-width="1.05"/>
+<polygon points="804.65,360.35 901.85,360.35 901.85,392.75 804.65,392.75" fill="#b2c6b6" fill-opacity=".62" stroke="#769383" stroke-width="1.05"/>
+<polygon points="700.25,267.71 755.25,267.71 755.25,301.11 700.25,301.11" fill="none" stroke="#aa6051" stroke-width="1.2" stroke-dasharray="4 3"/>
+<polygon points="775.25,267.71 830.25,267.71 830.25,301.11 775.25,301.11" fill="#8ccbc0" stroke="#397e76" stroke-width="1.3"/>
+<polygon points="880.70,321.95 977.90,321.95 977.90,354.35 880.70,354.35" fill="#b2c6b6" fill-opacity=".62" stroke="#769383" stroke-width="1.05"/>
+<polygon points="981.50,316.50 981.50,183.50 1056.50,183.50 1056.50,316.50" fill="#b2c6b6" fill-opacity=".62" stroke="#769383" stroke-width="1.05"/>
+<polygon points="700.25,325.75 797.45,325.75 797.45,358.15 700.25,358.15" fill="#b2c6b6" fill-opacity=".62" stroke="#769383" stroke-width="1.05"/>
+<polygon points="935.30,262.21 935.30,214.81 880.70,214.81 880.70,262.21" fill="#b2c6b6" fill-opacity=".62" stroke="#769383" stroke-width="1.05"/>
+<polygon points="1013.45,360.35 1110.65,360.35 1110.65,392.75 1013.45,392.75" fill="#b2c6b6" fill-opacity=".62" stroke="#769383" stroke-width="1.05"/>
+<polygon points="908.50,53.00 963.50,53.00 963.50,85.00 1011.00,85.00 1011.00,161.00 951.00,161.00 951.00,108.00 908.50,108.00" fill="#b2c6b6" fill-opacity=".62" stroke="#769383" stroke-width="1.05"/>
+<polygon points="1018.30,72.30 1053.70,72.30 1053.70,158.50 1018.30,158.50" fill="#b2c6b6" fill-opacity=".62" stroke="#769383" stroke-width="1.05"/>
+<polygon points="700.25,362.95 797.45,362.95 797.45,395.35 700.25,395.35" fill="#b2c6b6" fill-opacity=".62" stroke="#769383" stroke-width="1.05"/>
+<polygon points="909.05,360.35 1006.25,360.35 1006.25,392.75 909.05,392.75" fill="#b2c6b6" fill-opacity=".62" stroke="#769383" stroke-width="1.05"/>
+<rect x="651.0" y="193.2499999999999" width="113.00" height="98.0" rx="1" fill="#bdd9ed" fill-opacity=".9" stroke="#3d7094" stroke-width="2"/>
+<line x1="621.0" x2="576" y1="242.24999999999994" y2="242.24999999999994" stroke="#345d7c" stroke-width="2"/>
+<rect x="621.0" y="212.24999999999994" width="30" height="60" fill="#9fcbe4" stroke="#3d7094" stroke-width="2"/>
+<path d="M576,242.24999999999994 l8,-5 v10 Z" fill="#345d7c"/>
+<text class="tag" text-anchor="middle" x="707.5" y="246.24999999999994">Jack body</text>
+<text class="tag" x="574.0" y="205.24999999999994">Plug</text>
+<text class="tag" text-anchor="middle" x="903.39999" y="296.10713999999996">TP204</text>
+<text class="tag" text-anchor="middle" x="802.55" y="242.50713999999996">Q1</text>
+<text class="tag" text-anchor="middle" x="732.9" y="164.0">R1703</text>
+<text class="tag" text-anchor="middle" x="813.5" y="164.0">C1701</text>
+<text class="tag" text-anchor="middle" x="802.75" y="288.40714">C9</text>
+<text class="tag" text-anchor="middle" x="929.29999" y="342.15">R26</text>
+<text class="tag" text-anchor="middle" x="748.85" y="345.94999999999993">R20</text>
+<text class="tag" text-anchor="middle" x="907.99999" y="242.50713999999996">Q701</text>
+</g>
+<rect x="566" y="120" width="522" height="260" fill="none" stroke="#bdc8c1"/>
+<text class="caption" x="566" y="405">Replace J21. Move Q1 and C9 7.5 mm right into the freed area.</text>
+<line x1="29" x2="47" y1="437" y2="437" stroke="#aa6051" stroke-dasharray="4 3" stroke-width="2"/><text class="key" x="53" y="441">Original location to vacate</text>
+<rect x="252" y="430" width="16" height="13" fill="#8ccbc0" stroke="#397e76"/><text class="key" x="275" y="441">Proposed component move</text>
+<rect x="464" y="430" width="16" height="13" fill="#bdd9ed" stroke="#3d7094"/><text class="key" x="487" y="441">Candidate tolerance envelope</text>
+<line x1="966" x2="1066" y1="438" y2="438" stroke="#23343c" stroke-width="2"/><text class="key" x="990" y="454">10 mm</text>
+<text class="caption" x="29" y="478">Planar body and access study. Footprint holes, copper routing, plug retention and voltage rating require separate checks.</text>
+</svg>
