@@ -479,7 +479,7 @@
 		(in_bom yes) (on_board yes) (dnp no) (uuid "09c210dd-2e9f-53da-817f-aeafbe113fed")
 		(property "Reference" "R703" (at 88.9 91.44 0) (effects (font (size 1.27 1.27))))
 		(property "Value" "100 kΩ" (at 88.9 93.98 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "T3K_Dev_Tuning:R_Axial_P7.62mm_or_0805_F_2p66_0p87_0" (at 82.55 92.71 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "T3K_Dev_Tuning:R_Axial_P7.62mm_or_1206" (at 82.55 92.71 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 82.55 92.71 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Description" "1%" (at 82.55 92.71 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "a8f4e9fe-7932-550a-bbe5-d4d3ef839143"))

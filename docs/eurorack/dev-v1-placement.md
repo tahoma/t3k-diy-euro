@@ -325,10 +325,10 @@ powered checks and SEL.CV leakage measurements follow in #109.
 The complete PCB has 304 dual-land sites: 241 fixed resistors and 63
 capacitors. That includes every DNP reference. Fit one component per
 populated reference. Each SMT pad pair connects to the same two nets
-as the leaded pads. The 27 resistor and seven capacitor positions with
-rear SMT pads retain their original through-hole drill centers and sizes. The hand-solder lands have exposed
-solder mask and no paste apertures. The procurement BOM identifies the
-SMT package and face for each site.
+as the leaded pads. Rear SMT options keep the plated leads accessible
+from the front. The through-hole drill sizes remain the same. The SMT
+lands have solder-mask openings for hand soldering and no paste
+apertures. The purchasing BOM identifies each package and face.
 
 All 59 radial ceramic capacitors use centered perpendicular SMT pads.
 Separate openings leave a solder-mask web at the 2.5 mm lead pitch.
@@ -337,6 +337,7 @@ The CV receiver banks use the 0603 cross, and seven sites retain a
 C1109 moved 0.40 mm to keep the leaded and alternate bodies clear.
 The 16 Panel ID resistors use the same centered front-side 1206 footprint.
 Their 0.90 mm top-side designators sit in the matching silk breaks.
+Across the board, 233 resistors share the centered 1206 pattern.
 
 ![Consistent through-hole and 1206 lands next to the Panel ID selector](figures/dev-v1-panel-id-lands.png)
 
@@ -354,9 +355,9 @@ Keep C0G for the 15 pF and 20 pF audio positions.
 KiCad 10.0.8 reported zero configured ERC, physical DRC, unconnected
 pads and schematic parity findings with both the saved and refilled
 copper. The 304-reference audit includes nine DNP resistors and seven
-DNP capacitors. All 341 named nets, including their schematic pin
-assignments, and all original plated drill centers and sizes match
-the pre-change design. The project rule settings are unchanged.
+DNP capacitors. All 341 named nets, their schematic pin assignments,
+and the plated drill sizes match the previous design. C1109, R6 and
+R1230 have local placement adjustments. The project rules are unchanged.
 
 The SEL.CV summing net remains on the top copper without a via. Verify
 leakage and the full 61-slot transfer with the actual footprint, assembly

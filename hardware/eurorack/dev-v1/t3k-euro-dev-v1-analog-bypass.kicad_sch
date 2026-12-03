@@ -650,7 +650,7 @@
 		(in_bom yes) (on_board yes) (dnp yes) (uuid "7459074a-0652-5f80-afd8-e9794c007c7b")
 		(property "Reference" "R610" (at 116.84 113.03 90) (effects (font (size 1.27 1.27))))
 		(property "Value" "2.2 kΩ" (at 116.84 115.57 90) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "T3K_Dev_Tuning:R_Axial_P7.62mm_or_0805_F_2p06_m1p5_0" (at 116.84 118.11 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "T3K_Dev_Tuning:R_Axial_P7.62mm_or_1206" (at 116.84 118.11 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 116.84 118.11 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Description" "" (at 116.84 118.11 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "d65befa2-afe3-550e-bbf9-07b8ac33a80d"))

@@ -672,7 +672,7 @@
 		(in_bom yes) (on_board yes) (dnp no) (uuid "cd1eae91-eed1-55ed-9aa3-3d346ea2a704")
 		(property "Reference" "R2604" (at 78.74 73.66 90) (effects (font (size 1.12 1.12))))
 		(property "Value" "1.00 Ω" (at 78.74 76.2 90) (effects (font (size 1.12 1.12))))
-		(property "Footprint" "T3K_Dev_Tuning:R_Axial_P7.62mm_or_1206_4p76_0_0" (at 78.74 78.74 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Footprint" "T3K_Dev_Tuning:R_Axial_P7.62mm_or_1206_B_3p81_0_0" (at 78.74 78.74 0) (effects (font (size 1.12 1.12)) (hide yes)))
 		(property "Datasheet" "" (at 78.74 78.74 0) (effects (font (size 1.12 1.12)) (hide yes)))
 		(property "Description" "" (at 78.74 78.74 0) (effects (font (size 1.12 1.12)) (hide yes)))
 		(pin "1" (uuid "70f01b1e-fabf-5417-bbf7-a31613c86cdc"))
