@@ -41,18 +41,20 @@ shared Processor, Mono and Stereo circuit layouts. Keep the
 1.6 mm nominal board thickness in the fit models. Assign the copper in
 order from the component face.
 
-| Layer  | Primary role                         |
-| ------ | ------------------------------------ |
-| F.Cu   | Signals with access to In1.Cu ground |
-| In1.Cu | Ground planes and return routing     |
-| In2.Cu | Supply planes and voltage routing    |
-| B.Cu   | Signals with reviewed return paths   |
+| Layer  | Primary role          |
+| ------ | --------------------- |
+| F.Cu   | Components and signal |
+| In1.Cu | Ground                |
+| In2.Cu | Power and ground      |
+| B.Cu   | Signal                |
 
 Reserve In1.Cu for ground. Put almost all signal routing on the outer
-layers. Document the reason and the return path for any short signal
-escape on In2.Cu. Give codec audio, ADC inputs and edge-sensitive signals
-a nearby, continuous return. Check the reference across supply regions
-under B.Cu and at layer transitions. Preserve each board's ground bonds
+layers. Distribute supplies on In2.Cu and use ground there to provide a
+nearby return under B.Cu where needed. Give codec audio, ADC inputs and
+edge-sensitive signals a continuous reference. Review crossings of the
+boundaries between copper regions and provide a nearby return where a
+signal changes layers. Document the reason and the return path for any
+short signal escape on In2.Cu. Preserve each board's ground bonds
 and the deliberate isolation and high-impedance keepouts. Verify the
 fabricator's physical stackup before release. Faceplate artwork uses its
 separate construction.

@@ -329,8 +329,9 @@ track remains on In1.Cu.
 In [#108](https://github.com/tahoma/t3k-diy-euro/issues/108), reserve In1.Cu
 for AGND and DGND. Plan the ground regions and the existing NT1 bond around
 actual return currents, keeping the MIDI isolation and SEL guard clearances.
-Move supply distribution to In2.Cu, then route codec, control and digital
-signals on F.Cu and B.Cu against those references. For any short signal
+Use In2.Cu for supply distribution and ground copper that gives B.Cu
+signals a nearby reference. Route codec, control and digital signals
+on F.Cu and B.Cu against those references. For any short signal
 escape on In2.Cu, document the path, the reason and its reference. Check
 the refilled ground continuity, B.Cu routes over rail boundaries, local
 return transitions and the converter and decoupling loops before releasing
