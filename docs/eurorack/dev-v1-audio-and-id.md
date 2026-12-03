@@ -2,11 +2,10 @@
 
 Single-board Dev v1 brings out separate left and right rack jacks and isolation shunts for
 [#17](https://github.com/tahoma/t3k-diy-euro/issues/17). Leave sections open
-for bench injection, configure a single codec channel to emulate T3K Mono,
-or connect both for euT3Ks Stereo. Dev v1 houses both stages on its own PCB. Reuse the
-audio cells and all 16 ID coding resistor values below when capturing local links and
-returns in #108. Measure the assembled board under #109.
-The [Dev v1 control-section plan](dev-v1-control-sections.md)
+for bench injection, configure a single codec channel to emulate euT3K Mono,
+or connect both for euT3Ks Stereo. Dev v1 houses both stages and the full
+16-position ID selector on its own PCB. Measure the assembled board under #109.
+The [Dev v1 control and isolation guide](dev-v1-control-sections.md)
 covers the rest of the Mono/Stereo front-panel inventory and isolation
 points.
 
@@ -15,8 +14,8 @@ From **Board overview**, open **Left audio jacks and isolation**, **Right audio 
 or **Panel ID selector**. Use the [mated interface guide](dev-v1-board-interface.md)
 for J2 on Dev v2 and the product I/O boards.
 
-- [Dev v1 board overview preview](figures/dev-v1-standalone-overview.png)
-- [Left audio and test points](left-audio-path.md)
+- [Dev v1 board overview](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_sch)
+- [Left jack schematic](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-audio-left-jacks.kicad_sch) · [Left audio and test points](left-audio-path.md)
 - [Right audio schematic](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-audio-right.kicad_sch)
 - [ID selector schematic](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-panel-id.kicad_sch)
 - [Shared processor project](../../hardware/eurorack/processor/t3k-euro-processor.kicad_pro) · [Audio stages and codec pins](left-audio-path.md#input-and-output)
@@ -27,10 +26,9 @@ Dev v1 has a through-hole AD823 stage per channel.
 Dev JP3/JP4 isolate the left rack jacks and JP8/JP9 isolate the right. TP108
 and TP118 probe the jack-side rack inputs. TP106 and TP116 probe the rack
 outputs with their respective links closed. TP107 and TP117 provide AGND.
-Use product TP201 for the left codec input and TP203 for the left codec output.
-On Dev v1, use TP211/TP212 for the corresponding right signals. Inject at a
-product output test point only with the Seed removed. On standalone Dev v1, open JP201
-before injecting at the left driver input TP202 with a Seed fitted.
+Use TP201/TP203 for the left codec input/output and TP211/TP212 for the right.
+On standalone Dev v1, open JP201 before injecting at the left driver input
+TP202 with a Seed fitted. Remove the Seed before injecting at a product output test pad.
 [Shared stage and test points](left-audio-path.md)
 
 | Bench setup                  | JP10 ID   | JP8 right input                 | JP9 right output |
@@ -54,7 +52,7 @@ H21 / 3V3A as its provisional reference. Dev v1 carries both divider legs onboar
 The mated interface carries the ID node and its return on J2.19 and J2.20.
 
 | Code  | JP10 pins | Refdes | Coding resistor | Nominal % FS | Initial tolerance % FS |
-| ---   | ---       | ---    | ---             | ---          | ---                    |
+| ----- | --------- | ------ | --------------- | ------------ | ---------------------- |
 | `0x0` | 1–2       | R40    | 330 Ω           | 3.195        | 3.160–3.229            |
 | `0x1` | 3–4       | R41    | 1 kΩ            | 9.091        | 9.000–9.182            |
 | `0x2` | 5–6       | R42    | 1.8 kΩ          | 15.254       | 15.111–15.397          |
@@ -83,7 +81,7 @@ The complete Dev coding set uses one of each listed value. The links are quantit
 listings. Check stock when ordering. [Yageo MFR body and lead dimensions](https://yageogroup.com/content/datasheet/asset/file/YAGEO-MFR_DATASHEET)
 
 | Value  | 1% axial source                                                                               | Value  | 1% axial source                                                                               |
-| ---    | ---                                                                                           | ---    | ---                                                                                           |
+| ------ | --------------------------------------------------------------------------------------------- | ------ | --------------------------------------------------------------------------------------------- |
 | 330 Ω  | [MFR-25FBF52-330R](https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-330R/9138136) | 12 kΩ  | [MFR-25FRF52-12K](https://www.digikey.com/en/products/detail/yageo/MFR-25FRF52-12K/9138865)   |
 | 1 kΩ   | [MFR-25FBF52-1K](https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-1K/13011)       | 15 kΩ  | [MFR-25FBF52-15K](https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-15K/13252)     |
 | 1.8 kΩ | [MFR-25FBF52-1K8](https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-1K8/9138063)   | 20 kΩ  | [MFR-25FBF52-20K](https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-20K/13276)     |
@@ -133,9 +131,10 @@ PRESET presence still determine which functions the fixture can exercise.
 
 ## Bring-up checks
 
-1. With the Seed removed and power off, verify J2 continuity, its
-   analog return and all open/closed audio jumpers. Check that one JP10
-   selection gives the expected resistance to AGND.
+1. With the Seed removed and power off, verify each local audio path,
+   its analog return and all open/closed audio jumpers. Check that one
+   JP10 selection gives the expected resistance to AGND. Verify J2
+   continuity separately on the mated assembly in #128.
 2. Qualify the left and right analog stages with the codec isolated.
    Check ±15 V fault behavior, 20 Vpp headroom, output load and offsets.
    With both channels connected, exercise L-only, R-only and both
@@ -148,6 +147,6 @@ PRESET presence still determine which functions the fixture can exercise.
    Test open/high, a deliberate short/low and power/USB
    sequencing. Repeat on the assembled carrier under [#81](https://github.com/tahoma/t3k-diy-euro/issues/81).
 
-The mated KiCad draft covers both analog channels and all sixteen ID settings. Single-board
-capture and bench measurements are tracked in #108 and #109. Product evidence remains open in
-#17, #24, #34 and #39.
+Dev v2 uses its fixed 0x3 ID. Use Dev v1's selector to exercise all
+16 bands. Capture bench measurements in #109. Product evidence remains
+open in #17, #24, #34 and #39.

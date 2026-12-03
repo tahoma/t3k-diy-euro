@@ -104,13 +104,11 @@ their through-hole cost basis.
 
 ### Standalone Dev v1 bare PCB
 
-The [current KiCad layout](dev-v1-placement.md#native-protected-cv-integration)
-uses a provisional 250 × 190 mm outline, four copper layers and 1.6 mm
-nominal thickness. The previous estimates used a two-layer reference
-board and smaller outlines. Use a fabricator quote for the actual four-layer
-board, including the minimum lot, shipping and any drill or finish premiums.
-Confirm the layer order and available standard stack before exporting the
-release package.
+The [routed KiCad layout](dev-v1-placement.md#bare-board-quote-and-release-review)
+uses a 250 × 190 mm outline and four copper layers. The quote specifies
+1.6 mm FR-4, 1 oz outer copper, 0.5 oz inner copper and lead-free HASL.
+Use the delivered five-board quote and confirm the shop's stack and
+drill review before authorizing fabrication.
 
 Populate power, left audio and the stock bench controls first. Include
 the full minimum bare-board lot in the one-build cash estimate. Keep the

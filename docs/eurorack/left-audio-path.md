@@ -7,7 +7,8 @@ All mated I/O boards carry the jacks and physical normaling. J2 carries left
 rack-level audio and right codec-level audio. Single-board Dev v1 runs the same two stages
 locally with independent bench isolation. The previous Dev-only OPA1652
 prototype is available in the [earlier review snapshot](https://github.com/tahoma/t3k-diy-euro/blob/562c9de/docs/eurorack/left-audio-path.md).
-[Dev left jack preview](figures/dev-v1-left-audio-draft.png) · [Shared left stage preview](figures/processor-left-audio-draft.png) · [Dev right stage preview](figures/dev-v1-right-audio-stage-draft.png)
+[Dev v1 audio and probes](dev-v1-audio-and-id.md) ·
+[Shared left stage schematic](../../hardware/eurorack/processor/t3k-euro-processor-audio-left.kicad_sch)
 
 ## Input and output
 

@@ -1,268 +1,25 @@
-# Standalone Dev v1 placement draft
+# Standalone Dev v1 layout and fabrication review
 
-Open the [standalone KiCad project](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_pro)
-or the [native placement](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_pcb).
-See [the integrated protection layout](#native-protected-cv-integration) below.
-The working integrated layout uses a provisional **250 × 190 mm** enclosure-free bench outline. The board has four M3 clearance
-holes, an approach at the top edge for the Seed's onboard USB cable, and
-six control columns that keep each CV jack with its pot and probes.
-[Annotated floorplan](figures/dev-v1-pcb-floorplan.png) ·
-[Editable diagram](figures/dev-v1-pcb-floorplan.svg) ·
-[KiCad 3D study](figures/dev-v1-pcb-iso.png)
+The routed Dev v1 is a **250 × 190 mm**, four-layer bench board. It carries
+the Seed3, 16-pin rack inlet, both audio and bypass paths, six protected
+pot/CV channels, buffered SEL.CV, the push encoder, the two-digit display
+and the experiment headers. The board has four M3 clearance holes.
+Use the Seed3's onboard USB-C port from the top edge.
 
-In the first size comparison, all 500 eligible electrical footprints fit
-at 220 × 155 mm. The 200 × 140 mm and 210 × 150 mm trials left 127 and 38
-of those candidates unplaced. This screen held packing style and access
-reservations constant, before mapping the new jack and encoder footprints.
-Recheck the envelope after parts and routing are settled. The area-only
-[pricing model](v1-design-bom.md#standalone-dev-v1-pcb-allowance) compares the
-three sizes on the same basis.
+[KiCad project](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_pro) ·
+[Native PCB](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_pcb) ·
+[KiCad Board overview](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_sch) ·
+[Circuit and test references](../../hardware/eurorack/README.md#dev-v1-bench-board) ·
+[Purchasing BOM](dev-v1-purchasing-bom.md) ·
+[First-power plan](dev-v1-bringup.md)
 
-After assigning the 14 control footprints and sharing the ordinary CV fault
-switches, the full-CV placement study contained 502 of 508 electrical footprints
-and all four M3 holes. Sharing the fault switches recovered 320 mm² of courtyard area with
-the surviving components kept in place.
+The quote package was exported from [`152e3a4`](https://github.com/tahoma/t3k-diy-euro/commit/152e3a407d98e01304502a2fc252404a88e389c7).
+KiCad reported zero ERC/DRC findings, open connections and schematic parity
+differences. Fabricator CAM review, physical assembly and powered testing
+are pending. [#108 design](https://github.com/tahoma/t3k-diy-euro/issues/108) ·
+[#109 hardware qualification](https://github.com/tahoma/t3k-diy-euro/issues/109)
 
-The initial placement keeps power and VIN service near the supply entry,
-leaves probe-post access around the signal groups, and keeps the optional
-raw Select Bus input and standalone 5 V feed away from the Seed receiver.
-USB handling, tall components, soldering access and clips need a physical fit
-check. The trial geometry does not establish a fabricated outline or a final
-layer count.
-
-## Layout checks
-
-- Keep the J5 supply entry, regulator loop and rail decoupling close.
-  Preserve the single AGND/DGND bond, clean codec returns and quiet H21
-  reference. Leave room for guarded SEL.CV routing and for the return paths
-  of the optional display and serial receiver.
-- Reserve access for ADC-source shunts and a temporary bounded test harness.
-  Verify USB cable reach, insert/remove stroke and hand clearance with the
-  received Seed and real controls. Route and verify in stages, beginning
-  with supply and left audio. Check stock pedal compatibility before enabling
-  optional sections.
-- Use the [first-power and stock smoke plan](dev-v1-bringup.md) for the
-  assembled board. Final BOM, DRC, polarity and netlist review belong to #108.
-  Record powered rail, backfeed and signal results in #109.
-
-## Initial placement verification
-
-KiCad physical DRC reported zero findings. Schematic parity reports six
-missing footprints only, for J4, J1701, SW1, SW2, U1103 and U1221. The XML
-comparison verified all 1,333 logical pad assignments on the placed parts.
-KiCad's DRC report lists 499 unrouted entries. The board connectivity API
-counts 1,133 open pairs in the placement baseline. It is a placement review
-source.
-
-## First routing pass
-
-The raw ±12 V input has seven 1.00 mm front-copper segments without vias.
-J5 pins 1 and 2 reach D81.1. J5 pins 9 and 10 reach D80.2 and D82.2.
-That reduces the connectivity count to 1,128 open pairs. Physical DRC still
-reports zero violations and the same six footprint omissions.
-[Raw input copper](figures/dev-v1-raw-power-routing.png)
-
-## Regulator and decoupling
-
-C82 and C83 sit below U80. Moving three resistors to their own signal blocks
-made room for the short capacitor paths while keeping J5, U80, D82, D83 and
-the seven existing raw-input traces in place. Seventeen new 1.00 mm traces
-connect D82 to the regulator input, the output to D83, and each capacitor to
-U80's supply and return pads. Through-hole pads connect layers at the
-component leads. The measured copper path including return is 13.37 mm for
-C82 and 10.08 mm for C83. Physical DRC still reports zero findings. The
-board connectivity API counts 1,122 open pairs.
-[Regulator copper](figures/dev-v1-converter-routing.png)
-
-## First-power branches
-
-The local power pass connects the converter and optional J6 feeds to their
-JP80 throws, TP1 and TP2 to their respective sides of JP1, and the first
-positive protection probe to D80/C80. J5 return pins 3–8 are tied together
-at the header. This adds 34 front- and back-copper segments with no new
-vias and reduces the board connectivity count to 1,110 open pairs.
-
-Complete the J5, U80 and J6 system returns, the AGND bond, negative
-protection and remaining rail probes, JP80 common to JP1, and JP1 to the
-Seed. Confirm copper thickness, thermal margin and switching behavior
-before first power.
-
-## Left audio jack isolation
-
-The input tip connects to JP3.1 and TP108. The output tip connects to JP4.2
-and TP106. Fifteen 0.80 mm front-copper segments make these two routes without
-vias and leave the existing power copper untouched. The board connectivity API
-counts 1,106 open pairs. The shunts still isolate the left audio stage.
-
-The jack sleeves, analog return and codec-side signal paths remain open.
-Group the left input amplifier and its feedback parts and the output driver
-and its feedback parts before routing those nodes. Check guard and reference
-current paths with the return layout.
-
-## Earlier full footprint trial
-
-The [control fit trial](dev-v1-control-footprints.md#remaining-bench-controls-and-connectors)
-adds the two through-hole toggles, optional TRS MIDI jack and through-hole
-J4. J4 and J1701 remain DNP. The trial adds both original active parts with
-KiCad's TI DGK footprint `Package_SO:Texas_S-PDSO-G8_3x3mm_P0.65mm`. Its
-0.45 mm lands at 0.65 mm pitch meet the 0.20 mm copper rule without a
-clearance exception. This footprint still calls for fine-pitch soldering.
-Check the chosen fab's copper and solder-mask limits and the bench soldering
-method. Confirm availability and review any alternative before changing
-the amplifier or translator.
-[TI OPA2391 datasheet and DGK drawing](https://www.ti.com/lit/ds/symlink/opa391.pdf) ·
-[TI TCA9800 datasheet and DGK drawing](https://www.ti.com/lit/ds/symlink/tca9800.pdf)
-
-TP80, TP81, TP201–TP203, TP481 and TP482 use 2.54 mm through-hole header
-posts in place of the seven inherited flat test pads. This gives the draft
-54 posts for hook probes. Check probe access and exposed conductive hardware
-with modules, cables and adjacent shunts installed.
-
-All 508 electrical footprints and four mounting holes now have trial
-positions. Regroup the SEL.CV summing-node parts and confirm cleaning and
-leakage controls before routing that high-impedance path. The physical and
-schematic-parity reports are clear. The 73 existing segments are unchanged.
-Including the six newly placed footprints, the board connectivity API counts
-1,133 open pairs. Copper routing and mechanical qualification remain in
-progress.
-
-## Left amplifier placement
-
-Move C204 next to the U20 output amplifier, put the source selector
-JP201 closer to the Seed, and move the R205 summing resistor and R204
-shunt toward their respective signal nodes. The two C204 pad-to-U20
-distances fall from 20.2 mm and 23.6 mm to 4.0 mm each. The H18-to-JP201
-input distance falls from 43.6 mm to 20.2 mm. JP201 output to R205 grows
-from 23.8 mm to 34.1 mm, so the combined wet-side selector path improves
-from 67.3 mm to 54.3 mm. These are straight-line distances between pad
-centers. The change preserves all 73 routed segments.
-
-Bring the input feedback and clamps nearer U20 before routing the
-active stage. Place the R203/R204 codec divider and local decoupling as
-a group and give the low-level signal nodes a quiet analog return.
-
-## Earlier through-hole amplifier trial
-
-This trial changed both bypass comparators to the product LM2903P circuit,
-the six parameter CV amplifiers to MCP6022-I/P DIP, and the shared pot
-reference to a TO-92 LM4040 and DIP AD823ANZ buffer. It placed 511 linked
-electrical footprints and four mounting holes, and kept the 220 × 155 mm
-outline, 73 routed segments and 151 control, connector, probe and fixture
-positions.
-
-The trial moved 19 unrouted passives. The HIGH amplifier moved 116 mm
-from its former location and the pot reference amplifier moved 58 mm.
-The HIGH amplifier, SEL.CV reference and right bypass comparator's
-unused-input resistor needed closer grouping. KiCad reported zero ERC,
-physical DRC or schematic-parity findings and 1,136 open connections.
-
-## Through-hole single-board layout
-
-Dev v1 uses the onboard display, isolated through-hole controls and probe
-posts. All accessory test paths are local except external power and the
-optional 3.3 V I²C port. The display driver and readout are placed in the
-SEL area. Four unrouted encoder resistors moved by 7–12 mm to make room
-for the DIP expander. The 73 existing routed segments and 220 × 155 mm
-outline were preserved.
-
-The current package check covers the 33 dual-land through-hole tuning
-sites. [ADR 0010](decisions/0010-dual-land-passives-and-four-layer-routing.md)
-extends the footprint choice to eligible fixed-value passives and moves
-routing to four copper layers. The board-level ground tie is copper. The ordinary CV
-and SEL.CV conditioners need a through-hole design that meets the existing
-transfer, fault and mixed-power specifications. Their existing probe
-posts and default-open Seed links stay accessible. The earlier circuits
-remain as separate design studies.
-[Current assembly and copper views](#current-assembly-and-copper-views) ·
-[Display and accessory circuit](dev-v1-indicators.md) ·
-[CV electrical targets](protected-cv-prototypes.md)
-
-This checkpoint has 325 electrical footprints and four mounting holes.
-KiCad 10.0.8 reports zero configured ERC, physical DRC or schematic
-parity findings. The existing project rule settings are unchanged.
-All 73 routed segments are retained, with 499 unrouted entries in the
-CLI report. Routing, the complete BOM, and fabrication outputs remain
-open under [#108](https://github.com/tahoma/t3k-diy-euro/issues/108).
-Use [#109](https://github.com/tahoma/t3k-diy-euro/issues/109) for the
-assembled board checks.
-
-### Power, audio and control routing
-
-The four-layer Dev v1 draft now routes the rack and service power return,
-JP80 through the open-by-default JP1 link to Seed VIN, the two rail probes,
-and the protected bipolar feeds to the left codec amplifier and the optional
-analog bypass. Move the VIN bypass capacitor to the corner of the Seed socket.
-The AGND and DGND paths meet at NT1 with a via on each side of the copper
-bond. Keep the rack/service isolation and shunt choices from the
-[first-power plan](dev-v1-bringup.md).
-
-Group the audio feedback and local decoupling around U20 and U21. The
-left jack, codec, gain and optional dry-switch routes use F.Cu and B.Cu.
-The right audio pass connects the corresponding right jack and codec
-paths, both protected analog supplies, and its AGND return. Route all
-sixteen panel ID shunt positions, the pull-up from H21,
-the filter, the ID probe and their analog return. The two inner layers
-carry the core power and much of the ID breakout. No schematic pin, option
-or footprint package changed.
-
-Complete the encoder contact, isolation and filter routes to Seed3.
-Route the SEL.CV tip and normal to their own raw probes, and the stimulus
-probes to the disconnected sides of their jumpers. Keep the raw jack
-separate from both ADC and D26. Connect the two gate/toggle bypass
-receivers, their isolated supply branches and the two FX indicator
-circuits. Short same-net traces connect the axial or radial leads with
-the matching SMT lands at all 33 previously captured alternate sites.
-
-![Dev v1 routing checkpoint with all four copper layers](figures/dev-v1-routing-checkpoint.png)
-
-KiCad 10.0.8 reports zero configured ERC, physical DRC and schematic parity
-findings. The draft keeps all 329 footprints and the original 73 tracks,
-and now has 2,282 track segments and 19 vias. The board ratsnest fell
-from 620 to 227 connections. The Dev v1 package checker passed with
-33 native passive alternate sites. The broader dual-land and CV overlays
-remain placement evidence. Trial ADC escapes reached five Seed pins only
-with 162–208 mm traces. The next placement pass should bring the ADC
-shunts and pulldowns closer to Seed3 for short local escapes. Finish the
-return geometry, pot/CV and display routing, and native capture of the
-isolated protection blocks before BOM and fabrication review. Check the
-long gate probe branches and codec return paths during #109.
-[Dev v1 design #108](https://github.com/tahoma/t3k-diy-euro/issues/108)
-
-### Native protected CV integration
-
-Dev v1 now has all six leaded parameter receivers, their regulator and
-rail supervisor, the buffered SEL.CV input, the independent normal-contact
-detector and both Seed isolation paths in native KiCad. This added 175
-electrical footprints and took the board to 540 footprints including the
-four mounting holes. [Schematic and bench interfaces](dev-v1-control-sections.md#protected-conditioning-at-the-bench)
-
-The 220 × 155 mm fit scattered critical analog parts into distant
-pockets. The 250 × 190 mm working outline keeps six receiver groups in the
-lower strip and SEL.CV to the right of its existing jack. The summing node
-stays on top copper, with no vias. Review guard geometry, connector reach,
-mounting, and fabrication pricing before settling the outline.
-
-The routing candidate closes the remaining 250 connections from PR #153.
-It routes the six parameter transfers from their pots and jacks through
-the protected receivers, probes and Seed-side shunts. It also completes
-the shared supplies, SEL.CV and D26 paths, display I²C and optional MIDI.
-The linked In1.Cu AGND fill serves the CV and SEL sections. NT1 is the
-AGND–DGND bond. The SEL.CV summing-node copper stays on
-F.Cu with a local VREF_A guard and no vias. A rule area clears the
-back and both inner copper pours beneath the guard.
-
-The native layout gives every fixed resistor, capacitor and axial diode
-a leaded and an SMT land on the front face, including DNP sites. The drawing shows
-the assembly lands and surrounding copper. Use the PCB designators on
-silkscreen or F.Fab to identify individual positions. The board name
-and writable serial field sit in the open lower-right corner of the front face.
-
-![Dev v1 front assembly lands and rear copper](figures/dev-v1-dual-land-faces.png)
-
-[Editable rendering source](../../hardware/eurorack/cv-placement/render-dev-v1-dual-land-faces.mjs) ·
-[Full-resolution vector](figures/dev-v1-dual-land-faces.svg)
-
-### Current assembly and copper views
+## Current assembly and copper views
 
 The bare board and both assemblies use the same native PCB. The two
 assemblies show the leaded or SMT choices at fitted resistor, capacitor
@@ -280,7 +37,7 @@ with the received parts on the first board.
 | --------------------------- | -----------: | ----------: | ---------------------------- |
 | DIP-4, 7.62 mm row spacing  |            2 |           0 |                              |
 | DIP-6, 7.62 mm row spacing  |            1 |           0 | U1701                        |
-| DIP-8, 7.62 mm row spacing  |           25 |           1 | U610, U1720                   |
+| DIP-8, 7.62 mm row spacing  |           25 |           1 | U610, U1720                  |
 | DIP-14, 7.62 mm row spacing |            1 |           0 |                              |
 | DIP-28, 7.62 mm row spacing |            1 |           0 |                              |
 
@@ -296,7 +53,7 @@ with the received parts on the first board.
 [All-layer copper vector](figures/dev-v1-routing-layout.svg) ·
 [Assembly rendering source](../../hardware/eurorack/cv-placement/dev-v1-dual-land-study.mjs)
 
-### Four-layer routing and ground reference
+## Four-layer routing and ground reference
 
 The active board uses the [agreed four-layer assignment](decisions/0010-dual-land-passives-and-four-layer-routing.md).
 The filled In1.Cu artwork covers 84.0% of the 250 × 190 mm outline. A broad AGND
@@ -329,7 +86,7 @@ and measure the actual noise on the assembled board. [Analog Devices grounding g
 
 In2.Cu distributes the rails on dedicated tracks and pours `CTRL_5V` and
 `CV_RX_2V8` in the receiver area. The codec region uses available In2.Cu copper
-for AGND, stitched to the main analog reference. The original front-side rack
+for AGND, stitched to the main analog reference. The front-side rack
 input and regulator capacitor loops retain their local geometry. The layer
 check found zero signal tracks on In1.Cu or In2.Cu and zero supply tracks on In1.Cu.
 
@@ -356,7 +113,9 @@ ADC settling and both codec noise measurements with the display and USB active
 in [bench qualification #109](https://github.com/tahoma/t3k-diy-euro/issues/109).
 [All four copper layers](figures/dev-v1-routing-layout.svg)
 
-### Plug detector placement and routing
+![Dev v1 routed copper on all four layers](figures/dev-v1-routing-layout.png)
+
+## Plug detector placement and routing
 
 The eight CV and bypass jack axes stay at their original locations. The
 detectors and their individual isolation links are all on the component
@@ -381,9 +140,7 @@ between 622 front reference labels and the fitted-part envelopes. The
 part and touch clearance, contact sequence, and powered behavior are
 [#109](https://github.com/tahoma/t3k-diy-euro/issues/109) checks.
 
-![Dev v1 with the eight top-entry jack models](figures/dev-v1-top-entry-jacks-installed.png)
-
-### Bare-board quote and release review
+## Bare-board quote and release review
 
 Dev v1 uses the through-hole 16-pin J5 and the front-mounted JP82/JP83 power
 selectors. Follow the [source selection and 16-pin mapping](dev-v1-board-interface.md#dev-v1-bench-power-draft-14)
@@ -395,14 +152,16 @@ powered-off loading and bit timing are bench checks in #109.
 J5's body projection clears an 8 mm H1 washer by about 1.0 mm, and the
 specified mated IDC socket stays inside the header's projected envelope.
 Check ribbon bend, screw-tool access and plug withdrawal on the first board.
-Generate the quote archive from the revised routed board.
 [Würth header drawing](https://www.we-online.com/components/products/datasheet/6120xx21621.pdf) ·
 [Mating socket drawing](https://www.we-online.com/components/products/datasheet/6120xx23021.pdf)
 
 Quote the 250 × 190 mm bench layout as four-layer 1.6 mm FR-4, with
 1 oz outer copper, 0.5 oz inner copper, lead-free HASL and white top
 silkscreen as the starting profile. Confirm the shop's standard stack,
-finish and price at its actual minimum lot. These are quote inputs.
+finish and delivered price for five boards. Ask CAM to verify the separate
+plated/nonplated drill files, the 0.60 mm nominal minimum slot width and its
+finished tolerance, and the 0.30 mm via drill on a 0.60 mm pad (0.150 mm
+nominal annular ring).
 [JLCPCB capabilities](https://jlcpcb.com/capabilities/Capabilities?type=1)
 
 Use plated slots at least twice as long as they are wide for JLCPCB. Keep the
@@ -418,9 +177,9 @@ J1701 uses its own manufacturer's land pattern for the independent MIDI switch.
 | Same Sky SJ3-35063BG MIDI contacts |     6 | 0.80 × 1.60 mm | Keep the slot axes in the manufacturer's mounting drawing.               |
 
 The separate Excellon export contains 75 plated slots, all at least twice
-as long as they are wide. The closest drill to any of the 25 changed slots
-is 0.557 mm away, edge to edge, at J1701's detect contact. Include the drill
-check with the matching quote package. In #109, seat actual Alpha and ACZ11
+as long as they are wide. The closest adjacent drill to a pot, Qingpu,
+encoder or MIDI slot in the table is 0.557 mm away, edge to edge, at J1701's
+detect contact. In #109, seat actual Alpha and ACZ11
 tabs to verify the rounded slot ends, plating tolerance and soldered
 retention. Verify J1701 cable entry and withdrawal with the surrounding
 bench hardware installed.
@@ -439,7 +198,7 @@ powered checks and SEL.CV leakage measurements follow in #109.
 [Purchasing BOM](dev-v1-purchasing-bom.md) ·
 [First-power plan](dev-v1-bringup.md)
 
-#### Passive package audit before fabrication
+### Passive package audit before fabrication
 
 The complete PCB has 348 resistor and capacitor dual-land sites, including 283 fixed resistors and 65
 capacitors. That includes every DNP reference. Fit one component per
@@ -451,9 +210,7 @@ apertures. The purchasing BOM identifies each package and face.
 
 All 61 radial ceramic capacitors use centered perpendicular SMT pads.
 Separate openings leave a solder-mask web at the 2.5 mm lead pitch.
-The CV receiver banks use the 0603 cross, and eight sites use a
-1206 cross. Route around the selected lands before settling the copper.
-C1109 moved 0.40 mm to keep the leaded and alternate bodies clear.
+The CV receiver banks use the 0603 cross. Eight sites use a 1206 cross.
 The 16 Panel ID resistors use the same centered front-side 1206 footprint.
 Their 0.90 mm designators sit outside the bank outline. The vertical
 labels serve the left column and the horizontal labels serve the right
@@ -474,9 +231,6 @@ plated leads. A centered pattern would overlap the copper of the 2 mm
 pitch lead pattern. Offset the pair to keep the specified can lands,
 separate solder-mask openings and the polarity mark. C81's positive
 terminal goes to AGND and its negative terminal to the negative rail.
-C82 moved 1.6 mm and C1220
-moved 14.6 mm and rotated for clearance with either package. These were
-the only changes to the through-hole placements in the single-face pass.
 Check standoff clearance and regulator behavior
 with the intended capacitors installed. The C901/C931/C961 and C1102
 leaded holes keep their specified drill size and use a nominal 0.30 mm
@@ -484,21 +238,13 @@ radial annulus to clear the new pad copper. Check voltage rating,
 dielectric and effective capacitance under bias when selecting parts.
 Keep C0G for the 15 pF and 20 pF audio positions.
 
-KiCad 10.0.8 reported zero configured ERC, physical DRC, unconnected
-pads and schematic parity findings with both the saved and refilled
-copper during the earlier single-face update. The 345 resistor and capacitor
-sites include 17 DNP resistors and eight DNP capacitors. The board retains
-the 250 × 190 mm outline. Run those checks again on the presence-enabled route.
-
 The SEL.CV summing net remains on the top copper without a via. Verify
 leakage and the full 61-slot transfer with the actual footprint, assembly
-cleaning and the 1 kΩ source under #109. Pull Gerbers and drill files from
-the reviewed source after the package audit. Earlier exports predate
-the completed dual-land board.
+cleaning and the 1 kΩ source under #109.
 [Resistor assembly guidance](dev-v1-resistor-footprints.md) ·
 [Dev v1 bench qualification](https://github.com/tahoma/t3k-diy-euro/issues/109)
 
-#### Axial diode assembly options
+### Axial diode assembly options
 
 All 50 axial diode sites keep their plated leads and have a front SMT
 option. Seat one package per reference. Pad 1 and the striped device end
@@ -534,7 +280,7 @@ for the current board results.
 [FDLL3595](https://www.onsemi.com/pdf/datasheet/fdll3595-d.pdf) ·
 [PMEG4010ER](https://assets.nexperia.com/documents/data-sheet/PMEG4010ER.pdf)
 
-### Assembly silkscreen
+## Assembly silkscreen
 
 Top-side marks outline the fitted Seed3 and the Panel ID resistor bank.
 Breaks keep the lettering, contact areas and USB approach clear. The
@@ -543,13 +289,12 @@ Seed3 marks show the module envelope across both socket rows.
 Run `python3 tools/check_dev_v1_silk_clearance.py` from the repository root.
 It tests KiCad's plotted reference strokes against same-face courtyards
 and the nominal fitted Seed3 and pot washer envelopes. The current
-layout has **527 printed references and zero overlaps**. The 16
-references without silkscreen remain identifiable on the assembly
-layers. Standard KiCad DRC separately checks silk against solder mask
+layout has **622 printed references and zero overlaps**. Use the assembly
+layers for references without silkscreen. Standard KiCad DRC separately checks silk against solder mask
 and nearby ink. Check an actual-size print with the intended parts at
 the first assembly.
 
-### Seed3 seating and probe access
+## Seed3 seating and probe access
 
 The SPI header J8, reserved-presence header J9 and SPI power jumper JP2
 sit beside the fitted module. Probe the posts from above. The nominal
@@ -566,8 +311,8 @@ lead housings and probe clips on the assembled board in #109.
 
 ![Annotated top view of the Seed3 and nearby probe posts](figures/dev-v1-seed3-probe-access.png)
 
-The mockup uses the Dev v1 PCB from [PR #134](https://github.com/tahoma/t3k-diy-euro/pull/134)
-and Electrosmith's Seed3 STEP. Its 2.0 mm nominal male-header shoulder
+The mockup uses the routed Dev v1 PCB and Electrosmith's Seed3 STEP.
+Its 2.0 mm nominal male-header shoulder
 rests on the generic 8.5 mm sockets, putting the Seed3 PCB underside
 about 10.5 mm above the carrier. The render shows the optional TP1–TP4
 power posts fitted. JP201 is shown without its removable shunt.

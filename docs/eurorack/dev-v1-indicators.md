@@ -1,13 +1,12 @@
 # Dev v1 FX, onboard display and I²C accessory bus
 
 Both FX LEDs and the two-digit preset display are on the standalone Dev v1
-PCB. The display trial uses a red common-anode Houkem 2521 and a
+PCB. The bench circuit uses a red common-anode Houkem 2521 and a
 through-hole MCP23017-E/SP I²C expander. Keep the display and FX links
 open for the stock pedal smoke test. #8 and #19 own the product display
 architecture and #30 owns the firmware behavior.
 [Indicator sheet](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-indicators.kicad_sch) ·
-[Indicator and accessory drawing](figures/dev-v1-indicators-onboard-display.png) ·
-[Display driver drawing](figures/dev-v1-houkem-display-schematic.png) ·
+[Display driver sheet](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-display.kicad_sch) ·
 [Houkem 2521 family](https://www.dghongke.com/product/red-green-yellow-white-025-inch-mini-7-segment-led-display-2-digits) ·
 [MCP23017 family](https://www.microchip.com/en-us/product/mcp23017)
 

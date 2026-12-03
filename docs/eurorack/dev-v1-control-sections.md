@@ -14,22 +14,23 @@ four-slot encoder milestone. [Dev v1 design](https://github.com/tahoma/t3k-diy-e
 
 ## Inventory and capture status
 
-| Section           | Bench superset                                                                  | Current scope and owner                                                                    |
-| ----------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| Audio             | IN.L, IN.R, OUT.L and OUT.R. Mono uses IN and OUT on the left path.             | Left/right drafts and shunts in #17. Product jack normaling remains open.                  |
-| Parameters        | GAIN, THRSH, VOL, LOW, MID and HIGH pots and their six matching CV jacks.       | #15 defines the protected cell. #16 replicates it. #24 qualifies acquisition.              |
-| Manual preset     | One preset encoder with phase A, phase B and a push, labeled SEL.               | Reuse the mated contact circuit. #95 owns the four-slot test. #28 owns final behavior.     |
-| Preset CV         | One SEL.CV jack and separate insertion detection.                               | #15/#16 own its conditioner and sensing. #24/#28 qualify patched 0 V.                      |
-| Bypass and FX     | BYP.L and BYP.R maintained toggles and held-gate jacks, plus two FX indicators. | #18 left/right command drafts. FX drivers remain follow-on.                                |
-| Preset indication | Shared two-digit PRESET display.                                                | #8/#19 select and build the electrical interface. #30 drives it.                           |
-| USB and recovery  | USB-C access labeled PROG, with service access to the Seed3 BOOT/RESET.         | Use Seed3 onboard USB-C at the bench. #21 owns the product inlet/harness.                  |
+| Section           | Bench superset                                                                  | Current scope and owner                                                                     |
+| ----------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Audio             | IN.L, IN.R, OUT.L and OUT.R. Mono uses IN and OUT on the left path.             | Both stages and rack-jack isolation are onboard. #17 owns product audio and normaling.      |
+| Parameters        | GAIN, THRSH, VOL, LOW, MID and HIGH pots and their six matching CV jacks.       | All six protected paths, split shunts and ADC links are onboard. #24 qualifies acquisition. |
+| Manual preset     | One preset encoder with phase A, phase B and a push, labeled SEL.               | Reuse the mated contact circuit. #95 owns the four-slot test. #28 owns final behavior.      |
+| Preset CV         | One SEL.CV jack and separate insertion detection.                               | The buffered CV path and D26 presence receiver are onboard. #24/#28 qualify patched 0 V.    |
+| Bypass and FX     | BYP.L and BYP.R maintained toggles and held-gate jacks, plus two FX LEDs.       | Both command and FX paths are onboard. #18 owns bypass and #29 owns FX behavior.            |
+| Preset indication | Shared two-digit PRESET display.                                                | The display and driver are onboard. #8/#19 own the product interface. #30 drives it.        |
+| USB and recovery  | Direct access to the Seed3 USB-C jack and BOOT/RESET.                           | #21 owns the product PROG inlet and its enclosure fit.                                      |
 
 These sections account for six parameter pots, one push encoder, thirteen signal
 jacks, two bypass toggles, two FX LEDs, one display and one USB-C access point.
-Keep the bench service headers and posts separate from panel controls. The
-[left audio draft](left-audio-path.md) and [left bypass draft](dev-v1-bypass-controls.md)
-describe captured circuits and their bench jumpers. The [#15 CV prototypes](protected-cv-prototypes.md)
-provide separate parameter and SEL.CV circuit drafts for characterization.
+The optional isolated TRS MIDI jack adds a fourteenth signal jack. Use the
+[audio and ID guide](dev-v1-audio-and-id.md), [bypass guide](dev-v1-bypass-controls.md),
+[indicator guide](dev-v1-indicators.md), and [first-power plan](dev-v1-bringup.md)
+for the installed circuits and their test order. The [#15 CV prototypes](protected-cv-prototypes.md)
+document separate characterization fixtures.
 
 ## Standalone parameter input draft
 
@@ -40,16 +41,15 @@ The Same Sky jack's tip normal selects the buffered wiper with the jack empty
 and the external CV when patched. A 2.20 kΩ series resistor limits current
 during contact overlap. Use AGND for the references, pots and jack sleeves.
 The independent ring normal serves [plug insertion sensing](#dev-v1-plug-insertion-sensing).
-[Parameter bank overview](figures/dev-v1-parameter-controls-draft.png) ·
-[Unipolar and bipolar pair](figures/dev-v1-parameter-pair-draft.png)
+[Parameter bank sheet](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-parameter-controls.kicad_sch) ·
+[Unipolar and bipolar pair sheet](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-parameter-pair.kicad_sch)
 
 JP2600 and JP2601 connect the onboard positive and negative pot references.
 Start with both links open. Measure the isolated sources and then fit both
 shunts, with power removed, to check loaded rails at TP2600 and TP2601.
 The three unipolar pots use AGND at their low end. The EQ pots use the
 negative reference at their low end. The buffers run from protected analog rails.
-[Onboard pot references](figures/dev-v1-pot-references-local.png) ·
-[Earlier pot reference study](figures/dev-v1-pot-references-draft.png)
+[Onboard pot reference sheet](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-pot-reference.kicad_sch)
 
 Each channel has separate probe posts for the raw jack/wiper signal and
 the return side of its ADC shunt. Keep the shunts open for first power.
@@ -92,9 +92,8 @@ are the ground resistors. Fit either one axial through-hole resistor or
 one 1206 resistor of the specified value and tolerance per reference.
 Both options use the same nets.
 
-After completing source and return routing, compare the raw jack tip
-and I/O probe with the split shunt open to verify pot normaling, jack
-CV selection and divider ratio. The
+Open the split shunt with power removed. Power the section and compare the raw
+jack tip and I/O probe to verify pot normaling, jack CV selection and divider ratio. The
 divider's nominal unloaded output is 0.1876 times the selected voltage
 with a 16.25 kΩ source impedance. A −5 V EQ input gives about −0.938 V
 at the split. The Processing posts are wired to the through-hole receiver
@@ -112,14 +111,6 @@ stimulus. Close each split shunt after both halves pass independently
 to check transfer under the real receiver load. Validate the connector
 and return path on the mated pair in [#128](https://github.com/tahoma/t3k-diy-euro/issues/128).
 
-### Routing checkpoint
-
-The integrated standalone schematic adds 175 footprints for the six
-parameter receivers, shared supply supervision, buffered SEL.CV and
-D26 normal-contact detection. The previous 22 airwires covered the earlier
-schematic. See the [integrated board](dev-v1-placement.md#native-protected-cv-integration)
-for the current placement and routing.
-
 ## Protected conditioning at the bench
 
 Each parameter uses the buffered pot, normalled jack and attenuator.
@@ -132,7 +123,10 @@ A separate open-drain supervisor checks +5 V and holds off at startup.
 The relay command sinks current only while qualified, and the clamp
 driver pulls the J111 gates negative during the same interval.
 [LM339](https://www.ti.com/lit/ds/symlink/lm339.pdf) ·
-[MCP120](https://www.microchip.com/en-us/product/MCP120)
+[MCP120](https://www.microchip.com/en-us/product/MCP120) ·
+[Unipolar receiver](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-protected-cv-unipolar.kicad_sch) ·
+[Bipolar receiver](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-protected-cv-bipolar.kicad_sch) ·
+[Shared supply guard](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-cv-receiver-supply.kicad_sch)
 
 SEL.CV uses a separate 3.0 V buffer, low-leakage input clamps and output
 isolation. D26 comes from a separate comparator on the switch contact
@@ -143,6 +137,9 @@ enabling any Seed connections. Qualify ±15 V inputs, mixed power, plug
 transitions, settling and patched 0 V separately in
 [#106](https://github.com/tahoma/t3k-diy-euro/issues/106) and
 [#109](https://github.com/tahoma/t3k-diy-euro/issues/109).
+[SEL.CV buffer](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-sel-cv-buffer.kicad_sch) ·
+[D26 presence receiver](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-sel-cv-normal.kicad_sch) ·
+[Routed board](dev-v1-placement.md)
 
 ## Passive assembly choices on the bench
 
@@ -201,9 +198,9 @@ normaling. The six parameter-presence contacts are reserved on the product
 interface. See the
 [electrical contract](decisions/0002-electrical-interface-contract.md).
 
-The [mated Dev selector sheet](figures/dev-v1-sel-encoder-draft.png) keeps all three
-contact links independent. Apply the processor reference bias and optional edge
-filtering locally on Dev v1. Verify the ACZ11 footprint from the drawing and measure
+The [standalone selector sheet](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-sel-encoder.kicad_sch)
+keeps all three contact links independent. The processor reference bias and optional edge
+filtering are local to Dev v1. Verify the ACZ11 footprint from the drawing and measure
 direction, detent tracking, switch bounce and startup behavior on the bench.
 
 | Group            | Existing assignment                                      | Bench use and disconnected behavior                                                              |
@@ -211,7 +208,7 @@ direction, detent tracking, switch bounce and startup behavior on the bench.
 | SEL encoder      | J1.9 A D3/H4, J1.10 B D4/H5, J1.11 push D5/H6, with DGND | JP31–JP33 isolate the contacts. Open for the stock rotary fixture. Qualify idle bias and events. |
 | SEL.CV analog    | J2.17 feeds the guard ahead of A6/D21/H28 (index 6).     | JP2707 splits buffer/guard. JP1101 isolates A6. Qualify voltage, loading and settling first.     |
 | SEL.CV presence  | J1.12, D26/H33, with DGND                                | JP1102 isolates D26. Prove patched 0 V differs from unplugged. Leave open for stock.             |
-| BYP.L command    | J1.14, receiver → D23/H30, with DGND                     | Separate command group. Use JP6 open for default dry on the #18 draft.                           |
+| BYP.L command    | J1.14, receiver → D23/H30, with DGND                     | Separate command group. JP6 open requests dry with Eurorack firmware.                            |
 | BYP.R command    | I/O receiver → J1.15 → D24/H31, with DGND                | JP11 open for default dry. Leave open with stock firmware.                                       |
 | BYP.L/R presence | Reserved J1.24 D29/H36 and J1.25 D30/H37, with DGND      | Dev v1 provides separate insertion flags. Each channel resolves its gate or toggle locally.      |
 | FX.L / FX.R      | J1.16 D28/H35 and J1.17 D27/H34, with DGND               | Keep separate driver paths and probe access. Qualify loading and power-off isolation.            |
@@ -286,39 +283,9 @@ D26 through JP1102. The SEL encoder supplies the manual setting, so that
 jack can dedicate its tip-normal contact to insertion detection.
 [SEL.CV circuit and leakage checks](protected-cv-prototypes.md#bench-verification)
 
-### Optional plug-insertion fit study
-
-The through-hole Same Sky `SJ3-35063BG` has a normally closed tip normal on
-pins 3–4 and a mechanically operated, electrically isolated normally open
-switch on pins 5–6. The switch closes on insertion. Use sleeve pin 1 and leave
-ring pin 2 unused for the TS bench circuit. [Manufacturer drawing](https://www.sameskydevices.com/product/resource/sj3-3506x.pdf#page=2) ·
-[Quantity-one listing](https://www.digikey.com/en/products/detail/same-sky-formerly-cui-devices/SJ3-35063BG/24627961) ·
-[J9 bench breakout](dev-v1-bringup.md#seed3-bench-breakouts)
-
-| Dev v1 input | Placement on PCB 84e7c4e                                                    | Projected minimum clearance                         |
-| ------------ | --------------------------------------------------------------------------- | --------------------------------------------------- |
-| GAIN.CV J900 | West-facing mouth at (26.50, 163.50) mm                                     | 2.84 mm to H3 courtyard, 2.29 mm to an Ø8 mm washer |
-| BYP.L J21    | West-facing mouth at (26.50, 86.225) mm after moving Q1 and C9 7.50 mm east | 1.13 mm to the shifted Q1/C9 courtyards             |
-
-![Dev v1 west-edge fit for the GAIN.CV and BYP.L plug-detect jacks](figures/dev-v1-plug-detect-fit.png)
-
-[Editable fit drawing](figures/dev-v1-plug-detect-fit.svg)
-
-The body has a 14 × 9 mm plan including the nose. The mouth is 3.5 mm outside
-the west board edge so the 3 mm projecting nose clears the PCB. Its plug axis
-is about 2.25 mm above the body seating plane. Check the actual TS plug jacket,
-standoff and cable access at that height. The fit study used two west-facing
-positions with a six-slot footprint and local routing.
-The jack's published 12 VDC rating supports the normal bench signal range.
-The sustained ±15 V fault requirement needs separate qualification.
-
-The top-entry Kycon `STX-353K7A-6N-KTTR` has one switch. Its drawing shows
-pin 5 touching the inserted plug tip, so treat detection isolation as
-unverified even with an external signal selector.
-The Amphenol `ACJS-MV35-5` provides tip and ring normals in a larger
-15.8 × 15.8 mm vertical body. Its fit has not been checked.
-[Kycon drawing](https://www.mouser.com/datasheet/2/222/Kycon_03072018_STX-353K7A-6N-KTTR-1310118.pdf) ·
-[Amphenol drawing](https://www.amphenol-sine.com/pdf/datasheet/ACJS-MV35-5.pdf)
+[GAIN, THRSH, VOL and LOW detectors](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-plug-detection-a.kicad_sch) ·
+[MID, HIGH and bypass detectors](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-plug-detection-b.kicad_sch) ·
+[Isolated TRS MIDI plug detect](dev-v1-midi-select-bus.md#trs-midi-plug-presence)
 
 ## Power-off and isolated checks
 

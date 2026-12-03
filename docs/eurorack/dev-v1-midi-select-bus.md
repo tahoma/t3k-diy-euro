@@ -53,8 +53,8 @@ the board powered and unpowered. Exercise both attachment orders with a
 current-limited substitute source before connecting a shared rack bus. Capture
 the raw input, conditioned edge timing and H15 serial stream, then verify the
 receiver releases when the on-board source is disconnected.
-[MIDI and Select Bus sheet](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-midi.kicad_sch) ·
-[Raw Select Bus conditioner drawing](figures/dev-v1-raw-select-bus.png)
+[MIDI receiver and source selection](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-midi.kicad_sch) ·
+[Rack Select Bus conditioner](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-select-bus.kicad_sch)
 
 ### TRS MIDI plug presence
 
@@ -98,9 +98,12 @@ development firmware build that reads D6.
 
 ## Standalone plug-in fixtures
 
-- [Receiver KiCad project](../../hardware/eurorack/dev-v1-io/optional-midi-receiver/t3k-euro-dev-v1-midi-receiver.kicad_pro) · [Preview](figures/dev-v1-midi-receiver-draft.png)
-- [Raw Select Bus conditioner KiCad project](../../hardware/eurorack/dev-v1-io/optional-midi-receiver/t3k-euro-dev-v1-select-bus-conditioner.kicad_pro) · [Preview](figures/dev-v1-select-bus-conditioner-draft.png)
-- [Shared processor project](../../hardware/eurorack/processor/t3k-euro-processor.kicad_pro), **Seed3 carrier and power** · [Draft preview](figures/processor-stereo-id-draft.png)
+Use these separate fixtures for the mated Processing board. The standalone Dev v1
+tests above use its onboard H11L1M and LM2903P circuits.
+
+- [Receiver KiCad project](../../hardware/eurorack/dev-v1-io/optional-midi-receiver/t3k-euro-dev-v1-midi-receiver.kicad_pro)
+- [Raw Select Bus conditioner KiCad project](../../hardware/eurorack/dev-v1-io/optional-midi-receiver/t3k-euro-dev-v1-select-bus-conditioner.kicad_pro)
+- [Shared processor Seed3 carrier](../../hardware/eurorack/processor/t3k-euro-processor-carrier.kicad_sch)
 
 Both bench fixtures use leaded 100 nF supply bypass capacitors. Before building, check
 through-hole or preassembled options for the active stages. Qualify MIDI input current

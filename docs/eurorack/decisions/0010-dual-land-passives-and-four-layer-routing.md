@@ -85,12 +85,10 @@ separate construction.
   SMT active devices and conventional through-hole panel mechanics.
   Retain actual package-and-process cost comparisons before fabrication.
 
-The [33 Dev v1 sites](../dev-v1-placement.md#through-hole-single-board-layout)
-are the starting point. Four copper layers add routing channels and
-return options. Through-hole pads still need drill and solder-tail
-clearance, so placement remains a per-site choice. The [fab budget](../v1-design-bom.md)
-retains earlier two-layer prices as a comparison until four-layer
-quotes are available.
+The [current Dev v1 passive audit](../dev-v1-placement.md#passive-package-audit-before-fabrication)
+records which footprints implement this decision. Four copper layers add
+routing channels and return options. Through-hole pads need drill and
+solder-tail clearance, so placement remains a per-site choice.
 
 On the existing 7.62 mm axial/1206 footprint, each SMT land is roughly
 0.81 mm from its plated pad. Against a typical 5.08 mm axial part with
@@ -123,7 +121,7 @@ still require a Dev test.
 Use the current Dev v1 PCB drawings to review the assembly options and
 every capacitor land pair at a common scale. The standalone experiment
 above records the geometry that led to the centered ceramic pattern.
-[Native assembly views](../dev-v1-placement.md#native-protected-cv-integration) ·
+[Native assembly views](../dev-v1-placement.md#current-assembly-and-copper-views) ·
 [Capacitor footprint review](../figures/dev-v1-capacitor-lands.svg)
 
 The five KiCad circuit drafts declare four copper layers. KiCad

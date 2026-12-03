@@ -13,11 +13,8 @@ from PIL import Image, ImageDraw, ImageFont
 FIGURES = Path(__file__).resolve().parent
 ROOT = FIGURES.parents[2]
 PCB = ROOT / "hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_pcb"
-SEED_STEP = ROOT / "hardware/pcb/3d-models/ES_Daisy_Seed3_Rev5.step"
-# The pad registration follows the pedal model's 180° transform. The mockup
-# seats the nominal 2.0 mm male insulator on the 8.5 mm generic socket model.
-SEED_OFFSET = (16.65, 1.45, 10.50)
-CARRIER = (30, 25, 250, 180)
+ASSEMBLY_RENDERER = ROOT / "hardware/eurorack/cv-placement/dev-v1-dual-land-study.mjs"
+KICAD_MODELS = Path("/Applications/KiCad/KiCad.app/Contents/SharedSupport/3dmodels")
 RENDER_REGION = (108, 22, 181, 103)
 POWER_PROBES = ("TP1", "TP2", "TP3", "TP4")
 
@@ -30,29 +27,17 @@ def footprint(board, reference):
     raise ValueError(f"Missing footprint {reference}")
 
 
-def render_pcb(source, out, work):
-    board = source.read_text()
-    needle = '\t(footprint "T3K_Processor:Seed3_Socket_2x20_P2.54x15.24mm_Trial"'
-    assert board.count(needle) == 1
-    start = board.index(needle)
-    end = board.index("\n\t)\n", start)
-    assert '(property "Reference" "J3"' in board[start:end]
-    offset = " ".join(str(n) for n in SEED_OFFSET)
-    model = (
-        f'\n\t\t(model "{SEED_STEP}"'
-        f"\n\t\t\t(offset (xyz {offset}))"
-        "\n\t\t\t(scale (xyz 1 1 1))"
-        "\n\t\t\t(rotate (xyz 0 0 -180))"
-        "\n\t\t)"
-    )
-    assembly = board[:end] + model + board[end:]
+def render_pcb(source, models, out, work):
+    subprocess.run([
+        "node", str(ASSEMBLY_RENDERER), str(source.resolve()), str(models.resolve()), str(work),
+        "--native", "--boards-only",
+    ], check=True)
+    render_board = work / "dev-v1-dual-land-through-hole.kicad_pcb"
+    assembly = render_board.read_text()
     for reference in POWER_PROBES:
         post = footprint(assembly, reference)
         assembly = assembly.replace(post, post.replace(" through_hole dnp)", " through_hole)"), 1)
-    render_board = work / source.name
-    render_board.write_text(assembly.replace(
-        "${KIPRJMOD}/", str(source.resolve().parent) + "/"
-    ))
+    render_board.write_text(assembly)
     render = ["kicad-cli", "pcb", "render", "--width", "2200", "--height", "1550"]
     subprocess.run(render + [
         "--rotate", "325,0,340", "--background", "opaque", "--floor",
@@ -63,7 +48,7 @@ def render_pcb(source, out, work):
         "--side", "top", "--background", "transparent",
         "-o", str(top_path), str(render_board),
     ], check=True)
-    return board, top_path
+    return source.read_text(), top_path
 
 
 def position(board, reference):
@@ -72,11 +57,26 @@ def position(board, reference):
     return tuple(map(float, match.groups()))
 
 
+def board_outline(board):
+    edges = [
+        rectangle for rectangle in re.findall(r"(?ms)^\t\(gr_rect\b.*?^\t\)", board)
+        if '(layer "Edge.Cuts")' in rectangle
+    ]
+    if len(edges) != 1:
+        raise ValueError("Expected one rectangular Dev v1 board outline")
+    return tuple(map(float, re.search(
+        r"\(start ([-\d.]+) ([-\d.]+)\)\s+\(end ([-\d.]+) ([-\d.]+)\)",
+        edges[0],
+    ).groups()))
+
+
 def annotate(board, top, out, font_file):
     art = Image.open(top).convert("RGBA")
     x0, y0, x1, y1 = art.getchannel("A").getbbox()
-    assert abs((x1 - x0) / (y1 - y0) - 220 / 155) < 0.02
-    left, top, right, bottom = CARRIER
+    left, top, right, bottom = board_outline(board)
+    expected_aspect = (right - left) / (bottom - top)
+    if abs((x1 - x0) / (y1 - y0) - expected_aspect) >= 0.02:
+        raise ValueError("Rendered bounds do not match the native board outline")
 
     def pixel(x, y):
         return (x0 + (x - left) * (x1 - x0) / (right - left),
@@ -133,13 +133,14 @@ def annotate(board, top, out, font_file):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--board", type=Path, default=PCB)
+    parser.add_argument("--models", type=Path, default=KICAD_MODELS)
     parser.add_argument("--output-dir", type=Path, default=FIGURES)
     parser.add_argument("--font", default="/System/Library/Fonts/Supplemental/Arial.ttf")
     args = parser.parse_args()
     out = args.output_dir.resolve()
     out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="t3k-dev-v1-seed3-") as temp:
-        board, top = render_pcb(args.board.resolve(), out, Path(temp))
+        board, top = render_pcb(args.board, args.models, out, Path(temp))
         annotate(board, top, out, args.font)
 
 

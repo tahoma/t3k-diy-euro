@@ -55,12 +55,12 @@ use provisional I/O envelopes and exaggerated spacing.
 [Full-size bare board](figures/dev-v1-current-bare.png) ·
 [Through-hole assembly](figures/dev-v1-current-through-hole.png) ·
 [SMT resistor, capacitor and diode assembly](figures/dev-v1-current-smt-passives.png) ·
+[Seed3 installed and bench probes](dev-v1-placement.md#seed3-seating-and-probe-access) ·
 [Oblique socket detail](figures/dev-v1-dip-socket-detail.png) ·
-[Current assembly and routing views](dev-v1-placement.md#current-assembly-and-copper-views)
+[Four-layer routing view](figures/dev-v1-routing-layout.png)
 
 [KiCad board](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_pcb) ·
-[Placement and routing notes](dev-v1-placement.md) ·
-[Earlier circuit and placement studies](../../hardware/eurorack/dev-v1/reference/README.md#earlier-previews)
+[Placement and routing notes](dev-v1-placement.md)
 
 ### Processor-mated Dev v2
 
