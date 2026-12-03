@@ -254,8 +254,8 @@ back and both inner copper pours beneath the guard.
 The native layout gives every fixed resistor, capacitor and axial diode
 a leaded and an SMT land on the front face, including DNP sites. The drawing shows
 the assembly lands and surrounding copper. Use the PCB designators on
-silkscreen or F.Fab to identify individual positions. The writable
-serial field remains on the top face.
+silkscreen or F.Fab to identify individual positions. The board name
+and writable serial field sit in the open lower-right corner of the front face.
 
 ![Dev v1 front assembly lands and rear copper](figures/dev-v1-dual-land-faces.png)
 
@@ -269,7 +269,7 @@ assemblies show the leaded or SMT choices at fitted resistor, capacitor
 and axial diode sites. Each populated view shows all 29 DIP sockets, with 27 ICs seated.
 U610 and U1701 are empty for later bypass and MIDI experiments. The
 socket leads use the corresponding DIP IC holes. The top legend marks
-the bench supplies, probes and serial field.
+the bench supplies, probes and lower-right serial field.
 
 The renders use generic KiCad socket bodies scaled to the specified
 4.2 mm and 5.1 mm seating heights. The oblique detail shows the empty
