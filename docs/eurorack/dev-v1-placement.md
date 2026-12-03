@@ -173,7 +173,7 @@ and SEL.CV conditioners need a through-hole design that meets the existing
 transfer, fault and mixed-power specifications. Their existing probe
 posts and default-open Seed links stay accessible. The earlier circuits
 remain as separate design studies.
-[Current native render](figures/dev-v1-through-hole-bench.png) ·
+[Current assembly and copper views](#current-assembly-and-copper-views) ·
 [Display and accessory circuit](dev-v1-indicators.md) ·
 [CV electrical targets](protected-cv-prototypes.md)
 
