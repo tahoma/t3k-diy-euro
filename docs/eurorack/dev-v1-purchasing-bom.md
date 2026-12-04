@@ -1,7 +1,7 @@
 # Standalone Dev v1 purchasing BOM
 
 Use the [one-board purchasing CSV](dev-v1-purchasing-bom.csv) for [#108](https://github.com/tahoma/t3k-diy-euro/issues/108).
-It lists all 633 component references that can receive a purchased part
+It lists all 632 component references that can receive a purchased part
 and both assembly choices for every resistor, capacitor and axial diode. NT1
 is the copper ground bond and needs no purchased part.
 [Routed Dev v1 and assembly footprints](../../hardware/eurorack/dev-v1/)
@@ -72,29 +72,35 @@ and store their removable power and output shunts off-board for the stock run.
 
 ### DIP IC sockets
 
-The complete fixture uses 30 soldered sockets and 27 installed DIP ICs.
+The default fixture uses 28 soldered sockets and 25 installed DIP ICs.
 Leave the U610 analog bypass, U1701 MIDI optocoupler and U1720 bus receiver sockets empty until
 their optional tests. Start with the U20 socket and AD823ANZ for first power
 and stock left audio. The CSV counts socket bodies as separate purchases.
-Their sites are listed under **Notes** and the 633 KiCad references count
+Their sites are listed under **Notes** and the 632 KiCad references count
 the IC positions once.
 Align the socket notch or pin-1 mark, then match the IC orientation when
-installing it. The five options share 2.54 mm pin pitch and 7.62 mm row spacing.
-Compare the socket tails to the specified 0.8 mm plated holes and review
-nominal fit before fabrication. Check seating and access on the first board in
+installing it. All sockets share 2.54 mm pin pitch and 7.62 mm row spacing.
+Compare their tails against the corresponding plated holes before fabrication.
+Check seating and access on the first board in
 [#109](https://github.com/tahoma/t3k-diy-euro/issues/109).
 
-| Size   | Order code             | Full board | First power | USD each for one board | Supplier                                                                                                 |
-| ------ | ---------------------- | ---------: | ----------: | ---------------------: | -------------------------------------------------------------------------------------------------------- |
-| DIP-4  | `110-87-304-41-001101` |          2 |           0 |                  $0.39 | [DigiKey](https://www.digikey.com/en/products/detail/preci-dip/110-87-304-41-001101/3757251)             |
-| DIP-6  | `1-2199298-1`          |          1 |           0 |                  $0.26 | [Mouser](https://www.mouser.com/ProductDetail/TE-Connectivity/1-2199298-1)                               |
-| DIP-8  | `1-2199298-2`          |         25 |           1 |                $0.2116 | [DigiKey](https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/1-2199298-2/5022039) |
-| DIP-14 | `1-2199298-3`          |          1 |           0 |                  $0.28 | [DigiKey](https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/1-2199298-3/5022040) |
-| DIP-28 | `1-2199298-9`          |          1 |           0 |                  $0.99 | [DigiKey](https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/1-2199298-9/5022045) |
+| Size                    | Order code             | Full board | First power | USD each for one board | Supplier                                                                                                 |
+| ----------------------- | ---------------------- | ---------: | ----------: | ---------------------: | -------------------------------------------------------------------------------------------------------- |
+| DIP-4                   | `110-87-304-41-001101` |          2 |           0 |                  $0.39 | [DigiKey](https://www.digikey.com/en/products/detail/preci-dip/110-87-304-41-001101/3757251)             |
+| DIP-6                   | `1-2199298-1`          |          1 |           0 |                  $0.26 | [Mouser](https://www.mouser.com/ProductDetail/TE-Connectivity/1-2199298-1)                               |
+| DIP-8                   | `1-2199298-2`          |         24 |           1 |                 $0.226 | [DigiKey](https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/1-2199298-2/5022039) |
+| DIP-14                  | `1-2199298-3`          |          1 |           0 |                  $0.28 | [Mouser](https://www.mouser.com/en/ProductDetail/TE-Connectivity/1-2199298-3)                            |
+| DIP-16 (optional U1230) | `110-87-316-41-001101` |          0 |           0 |          Check listing | [DigiKey](https://www.digikey.com/en/products/detail/preci-dip/110-87-316-41-001101/3757259)             |
 
-The 30 sockets add **$7.60** to the full board and **$0.27** to first power before
-shipping, tax and tariff. The full board uses the DIP-8 quantity break.
-[PRECI-DIP drawing](https://precidip.com/product/110-87-304-41-001101/) · [TE shared drawing](https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocFormat=pdf&DocLang=English&DocNm=2199298&DocType=Customer+Drawing&PartCntxt=1-2199298-9)
+The 28 sockets add **$6.74** to the default full board and **$0.27** to first
+power before shipping, tax and tariff. The full board uses the 24-piece price
+for DIP-8. U1230 defaults to the directly soldered PCA9531D SOIC-16. For the
+through-hole option, add one DIP-16 socket and one PA0005C carrier with the same
+PCA9531D. The carrier's 0.46 mm round pins are within the PRECI-DIP socket's
+0.40–0.56 mm range. Check actual seating and extractor access on the first board.
+[PRECI-DIP drawing](https://www.mouser.com/catalog/specsheets/preci-dip_pdsa-s-a0007382474-1.pdf#page=131) ·
+[TE shared drawing](https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocFormat=pdf&DocLang=English&DocNm=2199298&DocType=Customer+Drawing&PartCntxt=1-2199298-2) ·
+[PA0005C](https://www.proto-advantage.com/store/product_info.php?products_id=4600005)
 
 ### Seed3 bench breakouts
 
@@ -122,7 +128,7 @@ checkout. The two-row headers use 2.54 mm pitch and row spacing.
 ## Review before buying the full fixture
 
 The CSV supplies exact through-hole catalog candidates, quantity-one links where
-checked, and alternate part codes at all 348 resistor and capacitor sites
+checked, and alternate part codes at all 346 resistor and capacitor sites
 and 50 axial diode sites. A
 **Verify exact listing** entry calls for confirmation of the exact suffix, package,
 stock and minimum at order. Family codes for commodity passives and SMT alternatives

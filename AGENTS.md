@@ -143,9 +143,12 @@
 - Follow UX-27/UX-28 in [requirements](docs/eurorack/requirements.md) for hobbyist hardware.
   Verify exact parts can be purchased in small quantities before BOM selection. Keep all fitted
   connectors, jacks, knobs and other mechanically loaded parts through-hole. Keep a through-hole
-  stuffing option for all Dev v1 circuitry, including optional and DNP sections, and keep its ICs
-  through-hole. Specify a socket at every Dev v1 DIP IC site in the purchasing BOM and assembly
-  views. Show empty sockets where the ICs are DNP. Put through-hole and hand-solderable SMT lands
+  stuffing option for all Dev v1 circuitry, including optional and DNP sections. Use a directly
+  soldered SOIC-16 PCA9531D at Dev v1 U1230 by default so it shares the Dev v2 display circuit.
+  Keep a second set of same-pin, separately masked DIP-16 lands for a stock socketed adapter.
+  Fit one U1230 option. Keep other Dev v1 ICs through-hole. Specify a socket at each leaded DIP
+  site in the purchasing BOM and assembly views. Show empty sockets where the ICs are DNP.
+  Put through-hole and hand-solderable SMT lands
   on every fixed resistor and capacitor on Dev v1, including DNP positions. Place all assembled
   components and alternate lands on the front face. Resolve both options during
   placement, with room for the component bodies and separate solder-mask openings. Use centered 1206 lands

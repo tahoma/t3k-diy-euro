@@ -28,9 +28,10 @@ socket. The first-power audio build uses a socket at U20. In the full
 fixture, leave U610 and U1701 empty until their optional circuits are
 exercised. Check that the received parts seat fully and that there is
 room to lift each DIP before wiring the neighboring probes. Use the
-socketed circuit for the SEL.CV leakage and slot-selection checks. Clear
-JP33 of its shunt and probes before testing extractor access at U1230.
-Verify the U1701 socket assembly against the MIDI isolation boundary
+socketed circuit for the SEL.CV leakage and slot-selection checks. For
+U1230, inspect the SOIC joints if soldered directly, or check seating and
+extractor access if fitted with the optional DIP-16 adapter. Leave the
+other land set empty. Verify the U1701 socket assembly against the MIDI isolation boundary
 when enabling that optional circuit.
 
 | Circuit                     | Initial state and stock compatibility                                                                                                                                                            |

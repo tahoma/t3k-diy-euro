@@ -50,7 +50,10 @@ use provisional I/O envelopes and exaggerated spacing.
 
 ### Standalone Dev v1
 
-![Current standalone Dev v1 native KiCad bare board and both assemblies, including axial diode alternates](figures/dev-v1-current-assembly.png)
+![Standalone Dev v1 quote baseline bare board and both assemblies, including axial diode alternates](figures/dev-v1-current-assembly.png)
+
+These views show the [quote baseline](dev-v1-placement.md#assembly-and-copper-views).
+The active PCB uses the [shared PCA9531 display circuit](dev-v1-indicators.md#display-circuit-and-assembly).
 
 [Full-size bare board](figures/dev-v1-current-bare.png) ·
 [Through-hole assembly](figures/dev-v1-current-through-hole.png) ·

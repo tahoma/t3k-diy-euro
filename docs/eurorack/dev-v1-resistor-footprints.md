@@ -1,14 +1,14 @@
 # Dev v1 resistor assembly options
 
-All 283 fixed resistor references on the native Dev v1 PCB have both a
+All 282 fixed resistor references on the native Dev v1 PCB have both a
 leaded landing pattern and a 0603, 0805 or 1206 SMT option. This includes
 DNP positions. Fit the specified value at one land per populated
 reference. Potentiometers retain their own through-hole footprints.
 All options assemble on the front. The centered 1206 pattern is used at
-276 sites, including R65 and all 16 Panel ID resistors. The top-side
+275 sites, including R65 and all 16 Panel ID resistors. The top-side
 designators follow the bank's outer edges, outside the resistor
 courtyards. Three additional 1206 alternatives sit off center in the
-SEL.CV circuit. [Board assembly views](dev-v1-placement.md#current-assembly-and-copper-views) ·
+SEL.CV circuit. [Board assembly views](dev-v1-placement.md#assembly-and-copper-views) ·
 [Panel ID detail](figures/dev-v1-panel-id-lands.svg) ·
 [Purchasing BOM](dev-v1-purchasing-bom.md)
 
