@@ -58,10 +58,30 @@ existing expander and bus-translator area. It assigns seven outputs to
 segments and one to complementary digit select. The decimal points
 would be unused. Qualify the circuit, including startup blanking and
 partial-power behavior, before implementing the new display driver.
+Use the single SOIC-16 driver for the routing proof, with the decimal
+points unconnected. Both scratch product schematic hierarchies pass
+ERC with zero errors. Native netlist checks cover all seven segment sinks
+and the complementary digit select. The circuit runs the driver and
+both digit anodes from one local 3.3 V regulator fed by switched
+`CTRL_5V`. A common supply lets both sides of the display turn off
+together. All segment outputs release at reset, so the display starts dark.
+Two local 4.7 kΩ I²C pull-ups use the same 3.3 V rail. The Processor's
+Seed-rail pull-ups must be unpopulated for this circuit.
+The pinned libDaisy uses open-drain with internal pulls disabled.
+The STM32H750 ROM also configures PB9 as open-drain with no pull.
+Bench checks cover brightness, digit ghosting and behavior as rack,
+USB and optional bench accessories are powered in either order.
+[PCA9531 datasheet](https://www.nxp.com/docs/en/data-sheet/PCA9531.pdf) ·
+[STM32 bootloader pin table](https://www.st.com/resource/en/application_note/an2606-stm32microcontroller-system-memory-boot-mode-stmicroelectronics.pdf#page=343) ·
 [Display driver candidates](component-datasheets.md#mated-board-placement-and-routing-prototypes)
 
 All 150 same-number J1/J2 pad centers match across the three
-mated pairs in CAD. The lower connector still needs solder-side
+mated pairs in CAD. Run
+[`tools/check_dev_v2_mating.py`](../../tools/check_dev_v2_mating.py)
+with the two product board paths to check pad centers and logical net
+assignments. The script also checks the intentionally unused product
+contacts and Mono's grounding of the right codec input.
+The lower connector still needs solder-side
 clearance review. At the current jack rotations, 13 Mono and 10
 Stereo J2 contact centers project underneath the modeled F.Fab jack
 bodies on the opposite face. This is a solder-tail and tool-access

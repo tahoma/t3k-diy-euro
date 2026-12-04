@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check same-number KiCad pads in the Dev v2 and Processor assembly frame."""
+"""Check same-number KiCad pads in the shared Processor assembly frame."""
 
 import argparse
 from pathlib import Path
@@ -9,6 +9,13 @@ import pcbnew
 
 HARDWARE = Path(__file__).resolve().parents[1] / 'hardware' / 'eurorack'
 RAILS = {1: 'DGND', 2: 'AUDIO_+12V', 3: 'DGND', 4: 'AUDIO_-12V', 5: 'CTRL_5V'}
+PRODUCT_RESERVED = {
+    f'J1.{pin}': None for pin in (*range(18, 26), *range(27, 31))
+}
+MONO_CONTACTS = {
+    **PRODUCT_RESERVED, 'J1.15': None, 'J1.17': None,
+    'J2.3': 'AGND', 'J2.7': None,
+}
 
 
 def pads_for(board, reference, layer, count):
@@ -28,7 +35,8 @@ def signal_name(pad):
     return None if not name or name.startswith('unconnected-') else name.rsplit('/', 1)[-1]
 
 
-def check(processor, fixture):
+def check(processor, fixture, exceptions=None):
+    exceptions = exceptions or {}
     connected = 0
     for reference, count in (('J1', 30), ('J2', 20)):
         core = pads_for(processor, reference, pcbnew.F_Cu, count)
@@ -40,14 +48,15 @@ def check(processor, fixture):
             if a.GetPosition() != b.GetPosition():
                 raise ValueError(f'{contact} pad centers differ: {a.GetPosition()} vs {b.GetPosition()}')
             core_net, io_net = signal_name(a), signal_name(b)
-            if core_net != io_net:
-                raise ValueError(f'{contact} net mismatch: {core_net!r} vs {io_net!r}')
+            expected_io = exceptions.get(contact, core_net)
+            if io_net != expected_io:
+                raise ValueError(f'{contact} I/O net {io_net!r} should be {expected_io!r}')
             if reference == 'J1' and pin in RAILS and core_net != RAILS[pin]:
                 raise ValueError(f'{contact} expected {RAILS[pin]}, got {core_net!r}')
-            if core_net is not None:
+            if expected_io is not None:
                 connected += 1
     print(f'50 same-number pad centers and net assignments match '
-          f'({connected} wired, {50 - connected} open on both boards).')
+          f'({connected} wired, {50 - connected} open on the I/O board).')
 
 
 def main():
@@ -56,9 +65,19 @@ def main():
                         default=HARDWARE / 'processor' / 't3k-euro-processor.kicad_pcb')
     parser.add_argument('--fixture', type=Path,
                         default=HARDWARE / 'dev-v2' / 't3k-euro-dev-v2.kicad_pcb')
+    parser.add_argument('--mono', type=Path, help='Also check the Mono front end.')
+    parser.add_argument('--stereo', type=Path, help='Also check the Stereo front end.')
     args = parser.parse_args()
     try:
-        check(pcbnew.LoadBoard(str(args.processor)), pcbnew.LoadBoard(str(args.fixture)))
+        processor = pcbnew.LoadBoard(str(args.processor))
+        check(processor, pcbnew.LoadBoard(str(args.fixture)))
+        for name, layout, exceptions in (
+            ('Mono', args.mono, MONO_CONTACTS),
+            ('Stereo', args.stereo, PRODUCT_RESERVED),
+        ):
+            if layout is not None:
+                print(f'{name}: ', end='')
+                check(processor, pcbnew.LoadBoard(str(layout)), exceptions)
     except (OSError, RuntimeError, ValueError) as exc:
         parser.exit(1, f'Mating check failed: {exc}\n')
 
