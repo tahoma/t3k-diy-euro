@@ -138,10 +138,11 @@
   front-end code table intact. Qualify startup loading and partial-power behavior before using J1.30.
 - Follow UX-27/UX-28 in [requirements](docs/eurorack/requirements.md) for hobbyist hardware.
   Verify exact parts can be purchased in small quantities before BOM selection. Keep all fitted
-  connectors, jacks, knobs and other mechanically loaded parts through-hole. Keep a through-hole
-  stuffing option for all Dev v1 circuitry, including optional and DNP sections, and keep its ICs
-  through-hole. Specify a socket at every Dev v1 DIP IC site in the purchasing BOM and assembly
-  views. Show empty sockets where the ICs are DNP. Put through-hole and hand-solderable SMT lands
+  connectors, jacks, knobs and other mechanically loaded parts through-hole. Solder the shared
+  display driver U1230 in its front-face 1.27 mm SOIC-16 footprint on Dev v1. Keep the other
+  Dev v1 ICs through-hole, including optional and DNP sections. Specify a socket at each DIP
+  site in the purchasing BOM and assembly views. Show empty sockets where the ICs are DNP.
+  Put through-hole and hand-solderable SMT lands
   on every fixed resistor and capacitor on Dev v1, including DNP positions. Place all assembled
   components and alternate lands on the front face. Resolve both options during
   placement, with room for the component bodies and separate solder-mask openings. Use centered 1206 lands
@@ -274,6 +275,10 @@
   face, including their own part and either approved stuffing option. Check fitted bodies that
   extend past their footprints, such as the Seed3 over its sockets. Verify the printed glyphs
   against the assembly geometry as well as the solder-mask and silkscreen DRC checks.
+  Place a dot, triangle or bold asymmetric corner at the IC's actual pin-1 corner. Place a
+  silkscreen bar beyond the end of the land corresponding to the band or polarity mark on
+  the part. Give each stuffing option a clear cue. Verify the plotted marks against solder-mask
+  openings and the fitted package or socket body on its assembly face.
 - Build Dev v1 as one bench PCB with the Seed3, two-digit display and the Mono/Stereo I/O
   superset. Use onboard circuits, jumper disconnects and probe posts for section tests.
   Bring every otherwise unused Seed3 socket signal to a through-hole bench header.

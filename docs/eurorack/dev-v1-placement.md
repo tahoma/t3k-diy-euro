@@ -13,38 +13,40 @@ Use the Seed3's onboard USB-C port from the top edge.
 [Purchasing BOM](dev-v1-purchasing-bom.md) ·
 [First-power plan](dev-v1-bringup.md)
 
-The quote package was exported from [`152e3a4`](https://github.com/tahoma/t3k-diy-euro/commit/152e3a407d98e01304502a2fc252404a88e389c7).
-KiCad reported zero ERC/DRC findings, open connections and schematic parity
-differences. Fabricator CAM review, physical assembly and powered testing
-are pending. [#108 design](https://github.com/tahoma/t3k-diy-euro/issues/108) ·
+The first quote package was exported from [`152e3a4`](https://github.com/tahoma/t3k-diy-euro/commit/152e3a407d98e01304502a2fc252404a88e389c7).
+It passed the native checks and predates the PCA9531 display update.
+Use a fabrication export from the updated design for a new quote and CAM review.
+Physical assembly and powered testing remain in #109.
+[#108 design](https://github.com/tahoma/t3k-diy-euro/issues/108) ·
 [#109 hardware qualification](https://github.com/tahoma/t3k-diy-euro/issues/109)
 
-## Current assembly and copper views
+## Assembly and copper views
 
-The bare board and both assemblies use the same native PCB. The two
-assemblies show the leaded or SMT choices at fitted resistor, capacitor
-and axial diode sites. Each populated view shows all 30 DIP sockets, with 27 ICs seated.
-U610, U1701 and U1720 are empty for later bypass, MIDI and Select Bus experiments. The
-socket leads use the corresponding DIP IC holes. The top legend marks
-the bench supplies, probes and lower-right serial field.
+Solder the PCA9531D to its front SOIC-16 lands. The 28 DIP sites use
+sockets. Leave U610, U1701 and U1720 empty for
+later bypass, MIDI and Select Bus experiments.
+
+The board previews below show the quote baseline, including the leaded
+and SMT options for resistors, capacitors and axial diodes. Check the
+current PCB for the updated display block. The top legend marks the bench
+supplies, probes and lower-right serial field.
 
 The renders use generic KiCad socket bodies scaled to the specified
 4.2 mm and 5.1 mm seating heights. The oblique detail shows the empty
 U610 socket beside seated ICs. Confirm actual fit and extraction access
 with the received parts on the first board.
 
-| Socket                      | Full fixture | First power | Empty socket in full fixture |
-| --------------------------- | -----------: | ----------: | ---------------------------- |
-| DIP-4, 7.62 mm row spacing  |            2 |           0 |                              |
-| DIP-6, 7.62 mm row spacing  |            1 |           0 | U1701                        |
-| DIP-8, 7.62 mm row spacing  |           25 |           1 | U610, U1720                  |
-| DIP-14, 7.62 mm row spacing |            1 |           0 |                              |
-| DIP-28, 7.62 mm row spacing |            1 |           0 |                              |
+| Socket                            | Full fixture | First power | Empty socket in full fixture |
+| --------------------------------- | -----------: | ----------: | ---------------------------- |
+| DIP-4, 7.62 mm row spacing        |            2 |           0 |                              |
+| DIP-6, 7.62 mm row spacing        |            1 |           0 | U1701                        |
+| DIP-8, 7.62 mm row spacing        |           24 |           1 | U610, U1720                  |
+| DIP-14, 7.62 mm row spacing       |            1 |           0 |                              |
 
 [Dev v1 purchasing BOM](dev-v1-purchasing-bom.md) ·
 [First-power assembly checks](dev-v1-bringup.md#unpowered-inspection-and-initial-link-state)
 
-![Current Dev v1 bare board and both assemblies, including axial diode alternates](figures/dev-v1-current-assembly.png)
+![Dev v1 quote baseline bare board and both assemblies, including axial diode alternates](figures/dev-v1-current-assembly.png)
 
 [Full-size bare board](figures/dev-v1-current-bare.png) ·
 [Through-hole assembly](figures/dev-v1-current-through-hole.png) ·
@@ -103,9 +105,9 @@ alternate-land tie. Seed3's analog ground and NT1 retain their existing paths
 through the other layers. The D201 ground pad retains its local via and AGND
 reference. Removing the AGND diagonal near D201 also allowed removal of its
 unused branch on F.Cu and its unused via. All four codec return-path projections
-match the preceding layout. Keep the DGND crossings that connect R1120, the
-U1221 I²C translator, and the D8 bypass clamp. Isolated KiCad refill trials
-reported one open for each of those three branches when removed.
+match the preceding layout. The R1120 and D8 DGND branches serve the
+SEL.CV and bypass circuits. Keep the display returns on DGND through
+the local regulator, PCA9531 and digit switches.
 
 The guarded SEL.CV summing-node copper remains on F.Cu. The last 35.64 mm of the
 preset ADC route stays on the outer layers across the display fanout. Include
@@ -200,22 +202,22 @@ powered checks and SEL.CV leakage measurements follow in #109.
 
 ### Passive package audit before fabrication
 
-The complete PCB has 348 resistor and capacitor dual-land sites, including 283 fixed resistors and 65
+The complete PCB has 346 resistor and capacitor dual-land sites, with 282 fixed resistors and 64
 capacitors. That includes every DNP reference. Fit one component per
 populated reference. Each SMT pad pair connects to the same two nets
-as the leaded pads. All 348 SMT alternatives and all through-hole bodies
+as the leaded pads. All 346 SMT alternatives and all through-hole bodies
 assemble on the front. The SMT
 lands have solder-mask openings for hand soldering and no paste
 apertures. The purchasing BOM identifies each package and face.
 
-All 61 radial ceramic capacitors use centered perpendicular SMT pads.
+All 60 radial ceramic capacitors use centered perpendicular SMT pads.
 Separate openings leave a solder-mask web at the 2.5 mm lead pitch.
 The CV receiver banks use the 0603 cross. Eight sites use a 1206 cross.
 The 16 Panel ID resistors use the same centered front-side 1206 footprint.
 Their 0.90 mm designators sit outside the bank outline. The vertical
 labels serve the left column and the horizontal labels serve the right
 column. R314 is printed above the adjacent R69 courtyard.
-Across the board, 276 resistors share the centered 1206 pattern.
+Across the board, 275 resistors share the centered 1206 pattern.
 
 ![Consistent through-hole and 1206 lands next to the Panel ID selector](figures/dev-v1-panel-id-lands.png)
 
@@ -286,10 +288,18 @@ Top-side marks outline the fitted Seed3 and the Panel ID resistor bank.
 Breaks keep the lettering, contact areas and USB approach clear. The
 Seed3 marks show the module envelope across both socket rows.
 
+The 28 conventional DIP sites and all eight TO-92 IC sites have exterior
+pin-1 dots. A triangle identifies the PCA9531 pin-1 corner. The
+electrolytic leaded and SMT options have external bars at the negative
+end, matching the package stripe. Axial diode and FX LED bars identify
+the cathode. D201 and D51 have independent bars for their leaded and SMT
+options. D2900, D3006 and D3014 use the visible cathode `K` in their
+tight silkscreen areas.
+
 Run `python3 tools/check_dev_v1_silk_clearance.py` from the repository root.
 It tests KiCad's plotted reference strokes against same-face courtyards
 and the nominal fitted Seed3 and pot washer envelopes. The current
-layout has **622 printed references and zero overlaps**. Use the assembly
+layout has **621 printed references and zero overlaps**. Use the assembly
 layers for references without silkscreen. Standard KiCad DRC separately checks silk against solder mask
 and nearby ink. Check an actual-size print with the intended parts at
 the first assembly.
