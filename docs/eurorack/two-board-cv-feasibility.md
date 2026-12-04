@@ -25,17 +25,18 @@ and (97.25, 49.50) mm across the wide boards and Dev v2.
 | --------------- | ------------------------------: | -------------------: | ------------------------: |
 | Dev v1 baseline | All                             | 0                    | 0                         |
 | Dev v2          | 271 / 271                       | 0                    | 0                         |
-| Processing v1   | 197 / 197                       | 120                  | 0                         |
-| Mono v1         | 167 / 167                       | 57                   | 0                         |
-| Stereo v1       | 216 / 216                       | 146                  | 0                         |
+| Processing v1   | 197 / 197                       | 111                  | 0                         |
+| Mono v1         | 167 / 167                       | 27                   | 0                         |
+| Stereo v1       | 216 / 216                       | 144                  | 0                         |
 
 Counts come from the native KiCad 10.0.8 boards with refill and
 schematic parity. Board-only support holes are outside the schematic
 count. Dev v2 has no DRC findings. Processing has footprint and
-silkscreen warnings. Mono has 36 mechanical and three thermal findings.
+silkscreen warnings. Mono has 38 mechanical findings.
 Stereo has 42 mechanical and seven thermal findings. The routing counts
 include remaining display connections on both product I/O boards.
-Dev v1 uses its routed quote baseline.
+Dev v1 has zero DRC findings. Its Qingpu fabrication drawing correction
+produces identical Gerber and drill geometry to the quote baseline.
 
 The wide MCP23017 package did not have a legal position on Mono. The
 routing proof uses a single PCA9531D in a 1.27 mm SOIC-16 on each
@@ -75,10 +76,17 @@ with the two product board paths to check pad centers and logical net
 assignments. The script also checks the intentionally unused product
 contacts and Mono's grounding of the right codec input.
 Keep checking the difference between plated-hole, courtyard and
-physical body envelopes. The fixed-center jack rotation screen can
-remove nominal jack body overlap. The left bypass switch still comes
-within 0.15 mm of GAIN.CV. Review body tolerances, solder fillets and
-solder-tool access before qualifying either I/O layout.
+physical body envelopes. Horizontal bypass-toggle throw keeps the
+artwork centers and improves the room behind the face. The stock
+actuator travel projects to ±5.24 mm, giving 2.43 mm to a Ø10 mm
+gate plug on Mono and 1.76 mm on Stereo. Check the actual toggle
+pivot, larger plug barrels and assembly tolerances.
+The Qingpu fabrication outline now matches its off-center housing in
+the STEP model. Include the protruding sleeve contact in body checks.
+The tighter layouts still need rear-placement changes to use the
+fixed-center rotations that clear the STEP envelopes.
+[Qingpu drawing](https://www.taydaelectronics.com/datasheets/files/w-qp-518ma_drawings.pdf) ·
+[E-Switch 100 drawing](https://configured-product-images.s3.amazonaws.com/Datasheets/100.pdf)
 
 Check the physical shafts, jack axes, LED lenses and display centers
 against the artwork with
@@ -93,7 +101,10 @@ the approved artwork.
 Use each project's native `kicad-cli pcb drc --schematic-parity` to
 count the remaining pad connections and rule findings. Keep signals on
 the outer layers, the return planes on In1, and the power distribution
-and spare ground fill on In2. Review the actual audio feedback and
+and spare ground fill on In2. Processing's redrawn In1 boundary gives
+both CV receiver banks continuous AGND. The separate DGND region
+remains continuous to the digital circuits, with NT1 the single bond.
+Review the actual audio feedback and
 bypass loops, the via-free guarded SEL.CV summing node, and the return
 paths at plane transitions. A complete placement and routing proof
 requires every footprint on the board, zero unintended open nets, and
