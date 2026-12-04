@@ -1,5 +1,79 @@
 # T3K Eurorack board previews
 
+The images use the SOIC-only Dev v1 layout at `7061382` and the Dev v2
+and product KiCad boards at `a691677`. The product copper views show the
+routing drafts.
+[Dev v1 source PR #162](https://github.com/tahoma/t3k-diy-euro/pull/162) ·
+[Mated layout source PR #163](https://github.com/tahoma/t3k-diy-euro/pull/163)
+
+## Copper layers
+
+Each composite shows F.Cu, In1.Cu, In2.Cu, and B.Cu on the same scale and in the same physical front-view orientation. KiCad refills the zones for the plot. The SVGs preserve native copper, drill, and outline geometry, and the images record their PCB hashes.
+
+| Board                   | Four-layer view                                             | Editable plot                                               |
+| ----------------------- | ----------------------------------------------------------- | ----------------------------------------------------------- |
+| Dev v1                  | [PNG](figures/native-board-layers/dev-v1-copper.png)        | [SVG](figures/native-board-layers/dev-v1-copper.svg)        |
+| Dev v2                  | [PNG](figures/native-board-layers/dev-v2-copper.png)        | [SVG](figures/native-board-layers/dev-v2-copper.svg)        |
+| Shared Processing v1    | [PNG](figures/native-board-layers/processing-v1-copper.png) | [SVG](figures/native-board-layers/processing-v1-copper.svg) |
+| 8 HP euT3K Mono I/O     | [PNG](figures/native-board-layers/mono-v1-copper.png)       | [SVG](figures/native-board-layers/mono-v1-copper.svg)       |
+| 10 HP euT3Ks Stereo I/O | [PNG](figures/native-board-layers/stereo-v1-copper.png)     | [SVG](figures/native-board-layers/stereo-v1-copper.svg)     |
+
+```sh
+python3 docs/eurorack/figures/native-board-layers/render.py
+```
+
+## Bare and assembled board faces
+
+These orthographic views show soldermask, silkscreen, lands and holes in the bare views, then the fitted package models in the assembled views. Front and back follow KiCad’s F.Cu and B.Cu faces. The front of each I/O board faces the controls. The back of Processing faces the rack and carries the Seed3. Dev v1 uses leaded passives at eligible dual-land sites, with the front-mounted SOIC-16 display driver.
+
+| Board                   | Bare front                                                         | Bare back                                                        | Assembled front                                                              | Assembled back                                                             |
+| ----------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Dev v1                  | [Bare front](figures/native-board-faces/dev-v1-bare-front.webp)    | [Bare back](figures/native-board-faces/dev-v1-bare-back.webp)    | [Assembled front](figures/native-board-faces/dev-v1-assembled-front.webp)    | [Assembled back](figures/native-board-faces/dev-v1-assembled-back.webp)    |
+| Dev v2                  | [Bare front](figures/native-board-faces/dev-v2-bare-front.webp)    | [Bare back](figures/native-board-faces/dev-v2-bare-back.webp)    | [Assembled front](figures/native-board-faces/dev-v2-assembled-front.webp)    | [Assembled back](figures/native-board-faces/dev-v2-assembled-back.webp)    |
+| Shared Processing v1    | [Bare front](figures/native-board-faces/processor-bare-front.webp) | [Bare back](figures/native-board-faces/processor-bare-back.webp) | [Assembled front](figures/native-board-faces/processor-assembled-front.webp) | [Assembled back](figures/native-board-faces/processor-assembled-back.webp) |
+| 8 HP euT3K Mono I/O     | [Bare front](figures/native-board-faces/mono-io-bare-front.webp)   | [Bare back](figures/native-board-faces/mono-io-bare-back.webp)   | [Assembled front](figures/native-board-faces/mono-io-assembled-front.webp)   | [Assembled back](figures/native-board-faces/mono-io-assembled-back.webp)   |
+| 10 HP euT3Ks Stereo I/O | [Bare front](figures/native-board-faces/stereo-io-bare-front.webp) | [Bare back](figures/native-board-faces/stereo-io-bare-back.webp) | [Assembled front](figures/native-board-faces/stereo-io-assembled-front.webp) | [Assembled back](figures/native-board-faces/stereo-io-assembled-back.webp) |
+
+```sh
+node docs/eurorack/figures/render-native-board-faces.mjs docs/eurorack/figures/native-board-faces
+```
+
+## Assembled isometric boards
+
+![Dev v1 component and rear isometrics, with the Seed3 and SOIC display driver fitted](figures/native-assemblies/dev-v1-isometric-pair.webp)
+
+| Board                   | Front isometric                                          | Back isometric                                        |
+| ----------------------- | -------------------------------------------------------- | ----------------------------------------------------- |
+| Dev v1                  | [Front](figures/native-assemblies/dev-v1.webp)           | [Back](figures/native-assemblies/dev-v1-back.webp)    |
+| Dev v2                  | [Front](figures/native-assemblies/dev-v2.webp)           | [Back](figures/native-assemblies/dev-v2-back.webp)    |
+| Shared Processing v1    | [Front](figures/native-assemblies/processor-mating.webp) | [Back](figures/native-assemblies/processor-seed.webp) |
+| 8 HP euT3K Mono I/O     | [Front](figures/native-assemblies/mono-io.webp)          | [Back](figures/native-assemblies/mono-io-back.webp)   |
+| 10 HP euT3Ks Stereo I/O | [Front](figures/native-assemblies/stereo-io.webp)        | [Back](figures/native-assemblies/stereo-io-back.webp) |
+
+The modeled assemblies show stock package bodies and the modeled sockets. Processor PhotoMOS sites, U1105 on the three I/O boards, and a handful of Dev v2 passives and test pads appear as their lands in the absence of linked package models.
+
+## Multi-board stacks
+
+![Dev v2, euT3K Mono and euT3Ks Stereo in mated and exploded views](figures/native-assemblies/native-stack-overview.webp)
+
+| Stack                                   | Mated view                                                 | Opposite view                                                      | Exploded view                                                    |
+| --------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------- |
+| Dev v2 with Processing and Seed3        | [Above bench](figures/native-assemblies/dev-v2-mated.webp) | [Underside](figures/native-assemblies/dev-v2-mated-back.webp)      | [Exploded](figures/native-assemblies/dev-v2-mated-exploded.webp) |
+| euT3K Mono with Processing and Seed3    | [Rack side](figures/native-assemblies/mono-mated.webp)     | [Controls side](figures/native-assemblies/mono-mated-front.webp)   | [Exploded](figures/native-assemblies/mono-mated-exploded.webp)   |
+| euT3Ks Stereo with Processing and Seed3 | [Rack side](figures/native-assemblies/stereo-mated.webp)   | [Controls side](figures/native-assemblies/stereo-mated-front.webp) | [Exploded](figures/native-assemblies/stereo-mated-exploded.webp) |
+
+The mated models use the common J1/J2 datums and a nominal 10 mm board gap. Dev v2 turns Processing about PCB Y for upward mating on the bench. The exploded views add 20 mm of illustrative separation along the mating axis. The renders depict the PCBs, trial connectors and fitted Seed3, with faceplates, caps, fasteners and PROG extenders outside the pictured assembly. Connector heights, support hardware and seating remain hardware checks. [Stock board-to-board mounts](two-board-cv-feasibility.md#upper-j2-and-stack-support)
+
+Regenerate the native GLBs with KiCad, render the cameras with Blender and save the web previews with ImageMagick. Set `KICAD10_3DMODEL_DIR` if the STEP library is installed outside its standard macOS location.
+
+```sh
+node docs/eurorack/figures/export-native-board-models.mjs /path/to/models
+blender --background --factory-startup --python docs/eurorack/figures/render-native-board-assemblies.py \
+  -- /path/to/models /path/to/images
+python3 docs/eurorack/figures/publish-native-assembly-previews.py \
+  docs/eurorack/figures/native-assemblies /path/to/images
+```
+
 ## 8 HP Mono and 10 HP Stereo
 
 ![8 HP euT3K and 10 HP euT3Ks front panel mockups](../../hardware/panel/concept/wide-placement/wider-fronts.png)
@@ -50,7 +124,10 @@ use provisional I/O envelopes and exaggerated spacing.
 
 ### Standalone Dev v1
 
-![Current standalone Dev v1 native KiCad bare board and both assemblies, including axial diode alternates](figures/dev-v1-current-assembly.png)
+![Standalone Dev v1 quote baseline bare board and both assemblies, including axial diode alternates](figures/dev-v1-current-assembly.png)
+
+These views show the [quote baseline](dev-v1-placement.md#assembly-and-copper-views).
+The active PCB uses the [shared PCA9531 display circuit](dev-v1-indicators.md#display-circuit-and-assembly).
 
 [Full-size bare board](figures/dev-v1-current-bare.png) ·
 [Through-hole assembly](figures/dev-v1-current-through-hole.png) ·
@@ -64,11 +141,11 @@ use provisional I/O envelopes and exaggerated spacing.
 
 ### Processor-mated Dev v2
 
-![Dev v2 control side and Processor mating side with the J1 and J2 trial sockets](figures/dev-v2-with-control-models.png)
+![Dev v2 with the paired parameter bank, bypass groups, stereo audio row and serial-number field](figures/native-board-faces/dev-v2-assembled-front.webp)
 
 [KiCad board](../../hardware/eurorack/dev-v2/t3k-euro-dev-v2.kicad_pcb) ·
 [Fixture notes](dev-v2-mated-fixture.md) ·
-[Earlier render](figures/dev-v2-placement-isometric.png)
+[Mated upward fixture](figures/native-assemblies/dev-v2-mated.webp)
 
 ### Shared Processor v1
 
