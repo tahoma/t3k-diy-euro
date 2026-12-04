@@ -25,7 +25,7 @@ and (106.25, 121.50) mm across the wide boards and Dev v2.
 | --------------- | ------------------------------: | -------------------: | ------------------------: |
 | Dev v1 baseline | All                             | 0                    | 0                         |
 | Dev v2          | 270 / 270                       | 0                    | 0                         |
-| Processing v1   | 199 / 199                       | 128                  | 0                         |
+| Processing v1   | 199 / 199                       | 127                  | 0                         |
 | Mono v1         | 164 / 165                       | 46                   | 0                         |
 | Stereo v1       | 213 / 214                       | 63                   | 0                         |
 
@@ -88,6 +88,31 @@ requires every footprint on the board, zero unintended open nets, and
 mechanical clearance through the assembled stack. Check actual J1/J2
 bodies, plated tails, mating travel, and the 39.8 mm PROG envelope.
 
+### Alternate upper J2 location
+
+A scratch mate moves J2 to (97.25, 54.75) mm at −90° on the Processor
+front and I/O back. The lower placements screened with the stock tail
+all overlap a jack body. At the upper location Mono has 0.475 mm of
+nominal lateral clearance between the 0.51 mm SLM tail and the
+GAIN pot shell. Stereo has 3.13 mm to the nearest jack body. At the
+nearby (98.50, 54.75) alternative a row of tails enters the Mono
+GAIN pot shell, so use the farther-left center in follow-up trials.
+
+The repacked Processor scratch board places all 199 schematic
+footprints with zero placement-rule errors and zero schematic parity
+findings. Mono places all 164 previously on-board parts after
+locally repacking the rear components and trialing the same-value
+R23 in 1206. The Stereo origin conflicts with six rear circuit
+positions and the upper-left guide reserve. The old lower region
+fits a 5.5 mm rear spacer cylinder but leaves at most 0.589 mm for
+a front fastener head. Retain a separately accessible support.
+
+The revised location moves J2 upward by 66.75 mm. Check solder
+fillets, reroute the rack audio and CV links, and provide AGND
+to the upper J2 without cutting off the digital return. Keep the
+existing J2 in the active drafts pending those checks, the common
+stock support location, and the display placement decision.
+
 ## What fits
 
 The compact screen keeps the earlier panel controls, J1/J2 datums,
@@ -103,7 +128,7 @@ reserves 1 mm fan-out strips at J1/J2.
 
 | Layout                                         | CV sites placed | Finding                                                                                                                           |
 | ---------------------------------------------- | --------------: | --------------------------------------------------------------------------------------------------------------------------------- |
-| Dev v1 standalone                              |         247/247 | Bench envelope capacity screen. Dev v1 now has a natively placed and routed board.                                        |
+| Dev v1 standalone                              |         247/247 | Bench envelope capacity screen. Dev v1 now has a natively placed and routed board.                                                |
 | Dev v2 + Processor v2, earlier bench trial     |         247/247 | Fits on the roomy fixture. This uses its earlier 189/58 partition.                                                                |
 | 6 HP Mono, fixed through-hole baseline         |          No fit | 4,244 mm² usable across four faces versus 6,381 mm² of CV courtyards. Reclaiming the entire under-Seed reserve adds just 182 mm². |
 | 6 HP Mono, one SMT face per board              |         135/247 | Best run for the electrical cut below. All 112 missed sites are on the Processor.                                                 |
