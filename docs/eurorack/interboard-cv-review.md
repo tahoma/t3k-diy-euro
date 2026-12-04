@@ -17,8 +17,9 @@ Keep J1's three supplies, five DGND returns and 22 signal positions.
 J2 keeps eight AGND returns, four audio contacts, seven control contacts
 and panel ID. All 50 positions have assignments. Mono grounds J2.3 at
 its I/O board and leaves right audio out, right bypass and right FX open.
-Retain the reserved presence routes, four SPI-capable expansion
-contacts, and J1.30/D25 continuity for the Processor ID provision.
+Retain every CV and bypass presence route, J1.27 MIDI receive, J1.29 MIDI plug detect,
+and J1.30/D25 continuity for Processor ID. J1.28/D2 remains generic GPIO and J1.6/.7 I²C
+serve the display and future expansion. [MIDI reservation](decisions/0004-midi-expansion-reservation.md)
 
 | Contact | Trial net across the mate | Supply and receiver boundary                               | Seed endpoint           |
 | ------- | ------------------------- | ---------------------------------------------------------- | ----------------------- |
@@ -31,12 +32,12 @@ contacts, and J1.30/D25 continuity for the Processor ID provision.
 | J2.17   | `SEL_CV_BUFFERED`         | Low-impedance I/O buffer output to Processing ADC guard    | H28 / A6 / ADC 6        |
 | J1.12   | `SEL_CV_PRESENT_PANEL`    | Qualified active-HIGH logic to H38-powered core receiver   | H33 / D26, active HIGH  |
 
-Fresh KiCad 10.0.8 schematic netlists show all eight contacts in the table
-open on all four boards, with H22–H28 and H33 open on Processing. J1's
-display, FX, eight reserved presence and four SPI positions are also
-open. Capture the same signal and return assignments for all four
-mated boards. Keep each ADC pin's net name separate from the connector
-net. Dev v1 can exercise the same circuits with its local isolation links.
+The four mated schematics use the same signal and return assignments.
+The two product I/O boards leave the optional MIDI contacts locally open.
+Keep each ADC pin's net name separate from the connector net. Dev v1 can
+exercise the corresponding circuits with its local isolation links. See the
+[native routing proof](two-board-cv-feasibility.md#native-kicad-proof-of-concept)
+for the remaining layout connections.
 
 ## Six ordinary CV links
 

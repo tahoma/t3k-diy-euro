@@ -69,11 +69,8 @@ after the optional passive changes. It finds zero **10.7 × 10.7 mm**
 dual relay sites in either case. It includes the separate rack-facing
 areas to show effects of removed tails. The two faces cannot be added
 to budget a one-face build. Footprint windows also need room for
-connections, soldering and the mated board. The Processor's current
-J4 footprint reserves an unfitted expansion connector on the rack
-face. Select the through-hole option and check the service envelope
-in [#55](https://github.com/tahoma/t3k-diy-euro/issues/55) before
-populating that position.
+connections, soldering and the mated board. The counted J4 geometry belongs to this historical screen. The current shared Processor
+uses dedicated MIDI contacts on J1. [#55](https://github.com/tahoma/t3k-diy-euro/issues/55)
 
 ## Ordinary CV and SEL.CV load
 

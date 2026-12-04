@@ -4,7 +4,7 @@ Decision owner: [#52](https://github.com/tahoma/t3k-diy-euro/issues/52).
 Accepted result: [ADR 0004 — internal UART reservation](decisions/0004-midi-expansion-reservation.md).
 
 The user's intended use is future expansion; MIDI need not ship in v1. The selected outcome is to
-reserve a small internal RX-only UART connection, with the external receiver and control firmware
+reserve dedicated J1 signals for RX and plug detect, with the isolated receiver and control firmware
 deferred. This report compares alternatives without treating an example or a compile as physical
 compatibility evidence.
 
@@ -17,19 +17,12 @@ compatibility evidence.
 | Additional USB device port | DAW/host connection on another cable; does not host a USB-only controller.                                                | Second USB peripheral, PB14/PB15 (`D29`/`D30`, physical 36/37), routing and mode resources.                         | Another connector, ESD/data routing and VBUS/rack-power isolation decisions; extra panel/board/depth space. No host 5 V source is implied.                                                                                                                             | Separate FS/HS handles exist, but device descriptors still share the global CDC/MIDI selector. A second connector does not prove independent classes or updater coexistence. **No v1 reservation.**                                                               |
 | Additional USB host        | Potential direct connection to compatible USB-only controllers; the module supplies the host role.                        | Second peripheral/host path, host servicing and a qualified controller/device-class set.                            | Extra connector and protected/current-limited 5 V peripheral supply, switch/overcurrent/VBUS design and cable clearance. Extra regulator/current/inrush budget; rack +5 V remains unavailable by contract.                                                             | Host callback path does not select device MIDI mode, making onboard CDC plus separate host a plausible investigation. Requires continuous host servicing, stack/controller and power tests; VBUS control hooks remain TODO in pinned code. **No v1 reservation.** |
 
-No BOM prices or general controller-compatibility promise are inferred. The internal provision has
-one connector footprint and small conditioning components; the optocoupler, raw MIDI jack and
-external fault protection belong to a later add-on.
+No BOM prices or general controller-compatibility promise are inferred. The first shared
+carrier reserves J1.27 and J1.29 for MIDI. Small conditioning components remain on
+Processing. The optional optocoupler, jack and protection belong to a later I/O board.
+[ADR 0004](decisions/0004-midi-expansion-reservation.md)
 
-## Candidate envelopes and resource reconciliation
-
-The [JST SH catalogue](https://www.jst.fr/core/file.get?path=doc/jst/family/pdf/esh0125.pdf), pp. 1–3,
-gives the BM03B-SRSS-TB 3-pin top-entry body as **5.0 × 2.9 mm**, height **4.25 mm**, with SHR-03V-S
-mating housing. The installed KiCad footprint
-`Connector_JST:JST_SH_BM03B-SRSS-TB_1x03-1MP_P1.00mm_Vertical` has courtyard bounds of **6.8 × 5.2 mm**.
-ADR 0004 reserves a total **10 × 8 mm** connector/conditioning zone and provisional **10 mm free Z**.
-A selected harness, wire bend and extraction path must be modeled in #20; those catalog figures are
-not full-assembly clearance.
+## Resource reconciliation
 
 The [Seed3 datasheet](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Daisy_Seed3_datasheet.pdf)
 pinout and pinned `seed::D14` definition identify **PB7 / USART1 RX / physical header 15**.
@@ -49,10 +42,10 @@ explicit sleeve-isolation guarantee; leaving the sleeve pad unconnected alone do
 input isolation from the panel/receiver ground. Check manufacturer contacts 1/2/3 against footprint
 pads S/T/R explicitly. No such jack or footprint is reserved on the v1 panel/carrier.
 
-The **10 mA / 3.3 V / 33 mW** allowance is a project allocation, not measured spare Seed current.
-#14 supplies a digital rail with adequate headroom; `3V3A`, raw rack rails and USB-host power are
-excluded. The connection is internal 3.3 V logic and power-off mating only. #55 derives conditioning,
-unplugged bias and unpowered injection/backfeed behavior; #39 checks them on the actual carrier.
+The future panel receiver uses switched `CTRL_5V` and `DGND` already present on J1.
+Its two output signals use internal 3.3 V logic. Boards mate with power off. #14 budgets
+the actual load and #55 checks conditioning, unplugged bias and powered-off behavior.
+#39 checks continuity, idle and backfeed on the actual carrier.
 
 For later external-receiver scale, the Seed3 datasheet's UART MIDI example and the
 [MIDI electrical specification](https://midi.org/wp-content/uploads/wpforo/default_attachments/1709416667-ca33-MIDI-10-Electrical-Specification-Update.pdf)
@@ -102,9 +95,10 @@ raw rack voltage must not reach them, and an unequipped LOW cannot prove no cabl
 Known mono/stereo ID profiles require PRESET-only detection without yet claiming qualification;
 ID codes/windows remain fixed. #56 owns later receiver/MIDI control and additional sensing enablement,
 not the required v1 PRESET detector. Required encoder D3/D4/D5 plus PRESET D26 bring the budget to
-18 required/9 reserved/4 spare; eight ADC paths remain. D1/D2/D6/D25 retain generic internal exposure
-and preferred SPI3 roles without a peripheral/device/driver or power allocation. No expander,
-bus CV/Gate or Select Bus support is adopted by this selector decision.
+18 required/10 reserved/3 spare. Eight ADC paths remain. J1.27 sends MIDI RX to D14/H15.
+J1.29 sends independent active-HIGH MIDI plug detect to D6/H7. D2 and D25 remain generic
+on J1. CV and bypass presence keep their dedicated routes. The existing I²C bus carries
+future platform expansion.
 
 MIDI OUT/THRU, notes/clock sync, SysEx bank transfer, USB audio and MIDI 2.0 are outside this
 reservation. Later behavior and receiver requirements have a separate optional decision issue after

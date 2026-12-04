@@ -244,9 +244,9 @@ column counts Processor and I/O devices once per mated set.
 The 65 MB Seed3 is the budgeting configuration. Daisy also publishes 1 MB
 pricing at $5 less per module, including $26.99 at 500 and $24.99 at 1,000.
 Keep the memory variant subject to
-qualified firmware and DSP headroom. Core R4/R5/R6 and ordinary components are
-included in the passive group. The product uses bare VIN and ground probe pads.
-The optional ID filter and MIDI connector are DNP in the product baseline.
+qualified firmware and DSP headroom. Processing R4/R5/R6 for the two dedicated MIDI
+contacts on J1 are included in the passive group. The product uses bare VIN and ground
+probe pads. The ID filter is DNP. The optional isolated receiver and jack are future I/O parts.
 Price the standalone Dev v1 power inlet, probe posts and shunts in its own BOM
 when the design is ready to source.
 [Daisy direct prices and breaks](https://daisy.audio/products/seed3)

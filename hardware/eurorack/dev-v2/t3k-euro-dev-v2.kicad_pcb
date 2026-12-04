@@ -25437,7 +25437,7 @@
 				)
 			)
 		)
-		(property "Value" "SPI3 MISO"
+		(property "Value" "MIDI RX"
 			(at 0 1.75 0)
 			(layer "F.Fab")
 			(uuid "57c0b5d5-5ac6-5241-8aef-da0641d07e7f")
@@ -25516,7 +25516,7 @@
 			(at 0 0)
 			(size 1.5 1.5)
 			(layers "F.Cu" "F.Mask")
-			(net "/Processing board interface/EXP_GPIO_D1")
+			(net "/Processing board interface/MIDI_RX_EXP")
 			(uuid "ecc7d6d5-61b6-51d7-86c2-8da2710a57cd")
 		)
 		(embedded_fonts no)
@@ -28510,7 +28510,7 @@
 				)
 			)
 		)
-		(property "Value" "SPI3 MOSI"
+		(property "Value" "MIDI PRESENT"
 			(at 0 1.75 0)
 			(layer "F.Fab")
 			(uuid "7a26f701-2a6d-5c74-8af3-4f2f64e8f171")
@@ -28589,7 +28589,7 @@
 			(at 0 0)
 			(size 1.5 1.5)
 			(layers "F.Cu" "F.Mask")
-			(net "/Processing board interface/EXP_GPIO_D6")
+			(net "/Processing board interface/MIDI_PLUG_PRESENT")
 			(uuid "aebbd024-cfd6-5e9d-8acc-8d2c2ab3a1fc")
 		)
 		(embedded_fonts no)
@@ -34771,7 +34771,7 @@
 				)
 			)
 		)
-		(property "Value" "SPI3 CS"
+		(property "Value" "D25 / core ID"
 			(at 0 1.75 0)
 			(layer "F.Fab")
 			(uuid "7feb1b4d-359e-5aef-825c-168c9bb58d8b")
@@ -39173,7 +39173,7 @@
 				)
 			)
 		)
-		(property "Value" "SPI3 SCLK"
+		(property "Value" "D2 spare"
 			(at 0 1.75 0)
 			(layer "F.Fab")
 			(uuid "7496ad26-4392-518a-81af-89e80a7b2bbc")
@@ -52593,7 +52593,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Processing board interface/EXP_GPIO_D1")
+			(net "/Processing board interface/MIDI_RX_EXP")
 			(uuid "283debd4-7bb3-4e09-957d-9b3bc2058fd7")
 		)
 		(pad "28" thru_hole oval
@@ -52611,7 +52611,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Processing board interface/EXP_GPIO_D6")
+			(net "/Processing board interface/MIDI_PLUG_PRESENT")
 			(uuid "c2643617-28bf-48a7-b688-d541744a7ef6")
 		)
 		(pad "30" thru_hole oval
@@ -66303,7 +66303,7 @@
 		(end 108 32.0725)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Processing board interface/EXP_GPIO_D1")
+		(net "/Processing board interface/MIDI_RX_EXP")
 		(uuid "40b95278-cd0e-5b21-8871-acb46c28717e")
 	)
 	(segment
@@ -66311,7 +66311,7 @@
 		(end 109.228 33.3005)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Processing board interface/EXP_GPIO_D1")
+		(net "/Processing board interface/MIDI_RX_EXP")
 		(uuid "c0476978-3676-5ea7-996e-76e3d4558953")
 	)
 	(via
@@ -66319,7 +66319,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "/Processing board interface/EXP_GPIO_D1")
+		(net "/Processing board interface/MIDI_RX_EXP")
 		(uuid "5f0a3c52-c537-5353-b619-be58156b9a3d")
 	)
 	(segment
@@ -66327,7 +66327,7 @@
 		(end 113.3658 37.4383)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Processing board interface/EXP_GPIO_D1")
+		(net "/Processing board interface/MIDI_RX_EXP")
 		(uuid "23de0b4a-56db-5f75-ab7e-cbf2367e15f6")
 	)
 	(segment
@@ -66335,7 +66335,7 @@
 		(end 113.62 37.4383)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Processing board interface/EXP_GPIO_D1")
+		(net "/Processing board interface/MIDI_RX_EXP")
 		(uuid "a5fe8dbe-c520-5076-ae3a-b504d5b2c21f")
 	)
 	(segment
@@ -66343,7 +66343,7 @@
 		(end 113.62 37.4383)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Processing board interface/EXP_GPIO_D1")
+		(net "/Processing board interface/MIDI_RX_EXP")
 		(uuid "ea4a0829-239d-5216-8bdd-3fd0a7d116fb")
 	)
 	(segment
@@ -66807,7 +66807,7 @@
 		(end 114.89 38.38)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Processing board interface/EXP_GPIO_D6")
+		(net "/Processing board interface/MIDI_PLUG_PRESENT")
 		(uuid "6068a830-eb32-5448-9bb8-759b63e3d0c6")
 	)
 	(segment
@@ -66815,7 +66815,7 @@
 		(end 114.89 36.3075)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Processing board interface/EXP_GPIO_D6")
+		(net "/Processing board interface/MIDI_PLUG_PRESENT")
 		(uuid "a1aaec5b-0ac4-530a-98ee-0bfab64b5368")
 	)
 	(via
@@ -66823,7 +66823,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "/Processing board interface/EXP_GPIO_D6")
+		(net "/Processing board interface/MIDI_PLUG_PRESENT")
 		(uuid "8d514b36-3965-57a9-acdd-5f6221c49813")
 	)
 	(via
@@ -66831,7 +66831,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "/Processing board interface/EXP_GPIO_D6")
+		(net "/Processing board interface/MIDI_PLUG_PRESENT")
 		(uuid "cb9aee90-67a7-5e04-ae2a-a3fd2b53d052")
 	)
 	(segment
@@ -66839,7 +66839,7 @@
 		(end 115.1695 36.028)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Processing board interface/EXP_GPIO_D6")
+		(net "/Processing board interface/MIDI_PLUG_PRESENT")
 		(uuid "02eb8db1-5641-5d05-b25b-4e7d21cf67b8")
 	)
 	(segment
@@ -66847,7 +66847,7 @@
 		(end 116 35.1975)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Processing board interface/EXP_GPIO_D6")
+		(net "/Processing board interface/MIDI_PLUG_PRESENT")
 		(uuid "a7ab4911-4e18-5c88-9bc5-31d8edc509f1")
 	)
 	(segment

@@ -20,8 +20,9 @@ FIXED = {16: ('SEED_AUDIO_IN_L', 'analog_in'), 17: ('SEED_AUDIO_IN_R', 'analog_i
          38: ('SEED_3V3D', 'power_out'), 39: ('SEED_VIN', 'power_in'), 40: ('DGND', 'ground')}
 ROLES = {'adc_control': 7, 'cv_presence': 7, 'bypass_presence': 2,
          'bypass_effective': 2, 'fx_led': 2, 'display_i2c': 2,
-         'midi_rx': 1, 'adc_frontend_id': 1, 'encoder_phase': 2, 'encoder_push': 1, 'spare': 4}
-SPARES = {'D1', 'D2', 'D6', 'D25'}
+         'midi_rx': 1, 'midi_presence': 1, 'adc_frontend_id': 1,
+         'encoder_phase': 2, 'encoder_push': 1, 'spare': 3}
+SPARES = {'D1', 'D2', 'D25'}
 ENCODER = {'PRESET_ENCODER_A': ('D3', 'encoder_phase'),
            'PRESET_ENCODER_B': ('D4', 'encoder_phase'),
            'PRESET_ENCODER_PUSH': ('D5', 'encoder_push')}
@@ -53,16 +54,6 @@ def source_contract(pedal_revision):
     i2c = {(f'P{p}{n}', kind) for p, n, kind in re.findall(
         r'\{Pin\(PORT([A-Z]),\s*(\d+)\),\s*I2CHandle::Config::Peripheral::I2C_1,'
         r'\s*I2CPinType::(SCL|SDA),\s*GPIO_AF4_I2C1\}', (src / 'per/i2c.cpp').read_text())}
-    spi_source = (src / 'per/spi.cpp').read_text()
-    spi3 = {}
-    for signal in ['sclk', 'miso', 'mosi', 'nss']:
-        block = re.search(r'static pin_alt_spi spi3_pins_' + signal
-                          + r'\[\]\s*=\s*\{(.*?)\};', spi_source, re.S)
-        need(block is not None, f'Pinned SPI3 {signal} table is missing')
-        spi3[signal] = {f'P{p}{n}' for p, n in re.findall(
-            r'Pin\(PORT([A-Z]),\s*(\d+)\),\s*GPIO_AF\d+_SPI3', block.group(1))}
-    need(re.search(r'bool enable_ss\s*=\s*config_\.nss != Config::NSS::SOFT', spi_source),
-         'Pinned SPI driver no longer establishes software-NSS pin ownership')
     midi = (src / 'hid/midi.cpp').read_text()
     need('Peripheral::USART_1' in midi, 'Pinned MIDI default is no longer USART1')
     port, pin = re.search(r'rx\s*= Pin\(PORT([A-Z]), (\d+)\)', midi).groups()
@@ -89,11 +80,11 @@ def source_contract(pedal_revision):
     revision = subprocess.check_output(['git', '-C', str(ROOT / 'libDaisy'),
                                         'rev-parse', 'HEAD'], text=True).strip()
     need(len(sd) == 6 and sd == sd_impl, 'Pinned SD header/implementation map disagrees')
-    return pins, analog, adc, sd, i2c, f'P{port}{pin}', pedal, revision, controls, spi3
+    return pins, analog, adc, sd, i2c, f'P{port}{pin}', pedal, revision, controls
 
 
 def validate(data, source):
-    pins, analog, adc, _sd_reference, i2c, rx, pedal, revision, controls, spi3 = source
+    pins, analog, adc, _sd_reference, i2c, rx, pedal, revision, controls = source
     need(data['schema_version'] == 1, 'Unsupported resource schema')
     need(data['evidence']['libdaisy_commit'] == revision, 'Pinned SDK revision changed')
     need(isinstance(data['evidence']['module_native_schematic_available'], bool),
@@ -110,13 +101,13 @@ def validate(data, source):
     need(not any('TX' in (r['net'] or '') or r['role'] == 'midi_tx' for r in rows),
          'MIDI TX is not reserved by ADR0004')
     need(collections.Counter(r['role'] for r in rows) == ROLES, 'Unexpected role/count budget')
-    need(collections.Counter(r['status'] for r in rows) == {'required': 18, 'reserved': 9, 'spare': 4},
-         'Expected 18 required + 9 reserved GPIOs and four spares')
+    need(collections.Counter(r['status'] for r in rows) == {'required': 18, 'reserved': 10, 'spare': 3},
+         'Expected 18 required + 10 reserved GPIOs and three spares')
     net_rows = {r['net']: r for r in rows if r['net'] is not None}
-    need(len(net_rows) == 27, 'Duplicate or missing allocated net')
+    need(len(net_rows) == 28, 'Duplicate or missing allocated net')
     spares = [r for r in rows if r['role'] == 'spare']
     need({r['logical'] for r in spares} == SPARES and all(r['net'] is None for r in spares),
-         'D1/D2/D6/D25 remain unassigned spares; SPI is a preference, not an allocation')
+         'D1/D2/D25 remain unassigned spares')
     need(not any((r['net'] or '').startswith(('SDMMC_', 'SD_CARD_')) for r in rows),
          'No v1 SD bus or card-detect net is allocated')
     need({r['net']: r['logical'] for r in rows if r['role'] == 'display_i2c'}
@@ -162,7 +153,11 @@ def validate(data, source):
     need({r['adc_index'] for r in adc_rows + id_rows} == set(range(8)),
          'Expected eight ADC scan slots: seven controls then frontend ID')
     need(sorted(fast) == [1, 4], 'Fast gate EXTI lines must be distinct EXTI1 and EXTI4')
-    need(net_rows['MIDI_RX_EXP']['mcu'] == rx == 'PB7', 'USART1 RX must retain PB7/D14')
+    need(net_rows['MIDI_RX_EXP']['mcu'] == rx == 'PB7'
+         and net_rows['MIDI_RX_EXP']['role'] == 'midi_rx', 'USART1 RX must retain PB7/D14')
+    need(net_rows['MIDI_PLUG_PRESENT']['logical'] == 'D6'
+         and net_rows['MIDI_PLUG_PRESENT']['role'] == 'midi_presence',
+         'MIDI plug detection must retain the independent D6/H7 input')
     need(net_rows['BYPASS_EFFECTIVE_L']['logical'] == 'D23', 'Retain left pedal footswitch GPIO')
     need(net_rows['PROCESS_LED_L']['logical'] == 'D28', 'Retain left pedal status-LED GPIO')
     need(net_rows['PROCESS_LED_R']['logical'] == 'D27', 'Right FX must reuse retired preset LED4 GPIO')
@@ -197,49 +192,30 @@ def validate(data, source):
           if r['role'] in {'encoder_phase', 'encoder_push'}} == ENCODER,
          'Require encoder A/D3, B/D4 and PUSH/D5 without claiming other inputs')
     validate_preset_selector(arch['preset_selector'])
-    spi = arch['preferred_spi_expansion']
-    for signal in ['sclk', 'miso', 'mosi']:
-        logical = spi['signal_pins'][signal]
-        need(logical in SPARES and pins[logical] in spi3[signal],
-             f'Preferred SPI3 {signal} differs from the pinned alternate-function table')
-    need(spi['signal_pins']['software_cs'] in SPARES
-         and spi['signal_pins']['software_cs'] != 'D23',
-         'SPI software CS cannot appropriate the PA4/D23 bypass input')
-    need(spi == {
-        'status': 'preferred_only', 'peripheral': 'SPI_3',
-        'signal_pins': {'sclk': 'D2', 'miso': 'D1', 'mosi': 'D6', 'software_cs': 'D25'},
-        'direction': 'two_lines_full_duplex', 'nss_mode': 'software',
-        'reserved_gpio_pads': 0, 'reserved_interboard_contacts': 4,
-        'reserved_interboard_routes': 4, 'power_reserved': False, 'peripheral_reserved': False,
-        'driver_initialization': 'not_selected_for_v1',
-        'sd_over_spi': 'requires_later_backend_and_qualification',
-        'native_sdmmc_with_encoder_option': 'not_preserved', 'concurrent_sd_spi': 'not_promised',
-        'reservation_scope': 'generic_internal_gpio_exposure_only', 'device_reserved': False,
-        'interboard_interface': {
-            'scope': 'internal_processor_to_frontend_only',
-            'exposure_nets': {'EXP_GPIO_D1': 'D1', 'EXP_GPIO_D2': 'D2',
-                              'EXP_GPIO_D6': 'D6', 'EXP_GPIO_D25': 'D25'},
-            'dedicated_signal_contacts': True,
-            'ground_return': 'nearby_DGND_shared_connector_budget',
-            'connector_part_selected': False, 'contact_numbers_selected': False,
-            'parts_connector_issues': [20, 34], 'logic_voltage_v': 3.3,
-            'external_user_port': False, 'power_contacts': 0, 'power_budget_ma': 0,
-            'power_available': 'unpromised', 'mating': 'power_off_only',
-            'unpowered_behavior': 'must_be_reviewed_before_future_addon'},
-        'optional_local_access': {
-            'required': False, 'options': ['testpads', '2x3_DNP_header'],
-            'eligibility': 'only_if_space_is_free_in_issue_20',
-            'signal_contacts': 4, 'ground_contacts': 2, 'ground_net': 'DGND',
-            'power_contacts': 0, 'power_budget_ma': 0, 'footprint_selected': False,
-            'part_selected': False, 'pin_numbers_selected': False}},
-        'Expose four spare internal GPIOs with DGND; do not reserve SPI/SD function, power or a required local header')
+    need(arch['preferred_spi_expansion'] == {
+        'reserved': False, 'standalone_dev_v1_bench_access': 'unchanged'},
+        'Remove the platform SPI reservation and retain independent Dev v1 bench access')
+    need(arch['platform_expansion'] == {
+        'bus': 'I2C_1', 'contacts': {'J1.6': 'DISPLAY_SCL', 'J1.7': 'DISPLAY_SDA'},
+        'generic_gpio': {'J1.28': 'EXP_GPIO_D2', 'J1.30': 'EXP_GPIO_D25'},
+        'processor_local_spare': 'D1', 'mating': 'power_off_only',
+        'power_budget_qualified': False},
+        'Use the existing panel I2C bus and retain generic D2 and D25 without a new power claim')
+    need(arch['midi_interboard'] == {
+        'connector': 'J1',
+        'rx': {'contact': 27, 'net': 'MIDI_RX_EXP', 'logical': 'D14', 'idle_level': 'high'},
+        'plug_present': {'contact': 29, 'net': 'MIDI_PLUG_PRESENT', 'logical': 'D6',
+                         'active_level': 'high', 'default_level': 'low'},
+        'panel_supply': 'CTRL_5V', 'return': 'DGND', 'logic_voltage_v': 3.3,
+        'power_budget_qualified': False, 'external_receiver': 'future_optional'},
+        'Dedicate J1.27 to MIDI RX and J1.29 to active-high plug detect with default LOW')
     need(arch['processor_boot_identity'] == {
-        'status': 'first_board_provision', 'logical': spi['signal_pins']['software_cs'],
+        'status': 'first_board_provision', 'logical': 'D25',
         'analog': 'A10', 'expansion_net': 'EXP_GPIO_D25', 'interboard_contact': 'J1.30',
         'baseline_code': 0, 'baseline_stuffing': 'bias_fitted_code_resistor_unstuffed',
-        'runtime_role': 'preferred_software_cs', 'sampling': 'startup_only_when_enabled',
+        'runtime_role': 'generic_gpio', 'sampling': 'startup_only_when_enabled',
         'firmware_enabled': False},
-        'Provision Processor ID at boot on D25/A10 while retaining runtime software CS')
+        'Provision Processor ID at boot on D25/A10 and retain the generic J1.30 contact')
     need(arch['source_presence'] == 'required_preset_and_future_midi' and arch['presence_interface'] == {
         'required_interboard_contacts': 1, 'required_interboard_routes': 1,
         'reserved_interboard_contacts': 8, 'reserved_interboard_routes': 8,
@@ -475,7 +451,7 @@ def self_test(data, source):
         return cases[name]
     case('duplicate physical')['gpio'][0]['physical'] = data['gpio'][1]['physical']
     case('unavailable ADC')['gpio'][15]['analog'] = 'A12'
-    bad = case('unassigned SPI-preferred spare moves to another GPIO')
+    bad = case('unassigned spare moves to another GPIO')
     for field in ['net', 'function', 'role', 'direction', 'status']:
         bad['gpio'][0][field], bad['gpio'][1][field] = bad['gpio'][1][field], bad['gpio'][0][field]
     case('released SD bus net silently returns')['gpio'][1]['net'] = 'SDMMC_D3'
@@ -548,22 +524,14 @@ def self_test(data, source):
     case('mono profile omits required PRESET sensing')['architecture']['frontend_variant']['code_bands']['codes'][1]['preset_cv_presence_required'] = False
     case('stereo profile claims PRESET sensing qualified')['architecture']['frontend_variant']['code_bands']['codes'][2]['preset_cv_presence_qualified'] = True
     case('dev profile invents required PRESET sensing')['architecture']['frontend_variant']['code_bands']['codes'][0]['preset_cv_presence_required'] = True
-    case('preferred SPI clock steals encoder pin')['architecture']['preferred_spi_expansion']['signal_pins']['sclk'] = 'D3'
-    case('SPI CS steals bypass')['architecture']['preferred_spi_expansion']['signal_pins']['software_cs'] = 'D23'
-    case('preferred SPI claims peripheral reservation')['architecture']['preferred_spi_expansion']['peripheral_reserved'] = True
-    case('internal GPIO exposure loses interboard route')['architecture']['preferred_spi_expansion']['reserved_interboard_routes'] = 3
-    case('internal GPIO exposure loses dedicated contact')['architecture']['preferred_spi_expansion']['reserved_interboard_contacts'] = 3
-    case('internal GPIO exposure alias uses wrong pad')['architecture']['preferred_spi_expansion']['interboard_interface']['exposure_nets']['EXP_GPIO_D1'] = 'D2'
-    case('internal GPIO exposure becomes external user port')['architecture']['preferred_spi_expansion']['interboard_interface']['external_user_port'] = True
-    case('internal GPIO exposure promises power contact')['architecture']['preferred_spi_expansion']['interboard_interface']['power_contacts'] = 1
-    case('internal GPIO exposure promises power budget')['architecture']['preferred_spi_expansion']['interboard_interface']['power_budget_ma'] = 10
-    case('internal GPIO exposure loses ground return')['architecture']['preferred_spi_expansion']['interboard_interface']['ground_return'] = None
-    case('internal GPIO exposure assumes hot mating')['architecture']['preferred_spi_expansion']['interboard_interface']['mating'] = 'hot_swap'
-    case('optional local expansion header becomes required')['architecture']['preferred_spi_expansion']['optional_local_access']['required'] = True
-    case('optional local expansion header promises power')['architecture']['preferred_spi_expansion']['optional_local_access']['power_contacts'] = 1
-    case('optional local expansion header loses ground')['architecture']['preferred_spi_expansion']['optional_local_access']['ground_contacts'] = 1
-    case('optional local expansion header takes required space')['architecture']['preferred_spi_expansion']['optional_local_access']['eligibility'] = 'reserve_required_space'
-    case('preferred SPI claims a device')['architecture']['preferred_spi_expansion']['device_reserved'] = True
+    case('platform reserves SPI again')['architecture']['preferred_spi_expansion']['reserved'] = True
+    case('I2C claims a new contact')['architecture']['platform_expansion']['contacts']['J1.28'] = 'DISPLAY_SCL'
+    case('internal GPIO exposure assumes hot mating')['architecture']['platform_expansion']['mating'] = 'hot_swap'
+    case('generic GPIO exposure loses D2')['architecture']['platform_expansion']['generic_gpio'].pop('J1.28')
+    case('MIDI RX moves to another J1 pin')['architecture']['midi_interboard']['rx']['contact'] = 28
+    case('MIDI detect steals CV presence')['architecture']['midi_interboard']['plug_present']['logical'] = 'D10'
+    case('MIDI detect uses unpopulated HIGH bias')['architecture']['midi_interboard']['plug_present']['default_level'] = 'high'
+    case('MIDI requirements claim receiver power measured')['architecture']['midi_interboard']['power_budget_qualified'] = True
     case('claim MIDI TX')['gpio'][13]['net'] = 'MIDI_TX_EXP'
     case('wrong ground pin')['fixed'][-1]['net'] = 'PG3'
     case('presence PB4 steals EXTI4')['gpio'][9]['exti'] = 4
@@ -583,7 +551,7 @@ def self_test(data, source):
     bad['gpio'][11].update(role='cv_presence', net='CV_NOISE_GATE_PRESENT', direction='digital_in', status='reserved')
     bad['gpio'][13].update(role='display_i2c', net='DISPLAY_SCL', direction='bidirectional', status='required')
     case('frontend ID claims wrong ADC alias')['gpio'][22]['analog'] = 'A8'
-    case('processor ID steals runtime software CS')['architecture']['processor_boot_identity']['logical'] = 'D6'
+    case('processor ID steals MIDI plug detect')['architecture']['processor_boot_identity']['logical'] = 'D6'
     case('processor ID uses a continuous scan')['architecture']['processor_boot_identity']['sampling'] = 'continuous'
     case('frontend ID steals preset ADC slot')['gpio'][22]['adc_index'] = 6
     case('frontend ID switches profiles during live audio')['architecture']['frontend_variant']['adc_scan_after_latch'] = 'reselect_profile'
@@ -653,7 +621,7 @@ def main():
                 need(actual == expected, f'{name}: table differs; regenerate with {flag}')
         if args.table: print(rendered)
         elif args.frontend_id_table: print(frontend_id_table(data))
-        else: print('PASS: 31 GPIOs / 9 fixed pins; 8 ADC paths (6 parameters + PRESET CV + frontend ID); 18 required + 9 reserved + 4 spare; source contract checked')
+        else: print('PASS: 31 GPIOs / 9 fixed pins; 8 ADC paths (6 parameters + PRESET CV + frontend ID); 18 required + 10 reserved + 3 spare; source contract checked')
         return 0
     except (ValueError, KeyError, OSError, subprocess.CalledProcessError) as error:
         print(f'FAIL: {error}', file=sys.stderr)

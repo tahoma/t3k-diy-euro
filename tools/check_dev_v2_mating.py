@@ -8,9 +8,12 @@ import pcbnew
 
 
 HARDWARE = Path(__file__).resolve().parents[1] / 'hardware' / 'eurorack'
-RAILS = {1: 'DGND', 2: 'AUDIO_+12V', 3: 'DGND', 4: 'AUDIO_-12V', 5: 'CTRL_5V'}
+FIXED_J1_NETS = {
+    1: 'DGND', 2: 'AUDIO_+12V', 3: 'DGND', 4: 'AUDIO_-12V', 5: 'CTRL_5V',
+    27: 'MIDI_RX_EXP', 29: 'MIDI_PLUG_PRESENT',
+}
 PRODUCT_RESERVED = {
-    f'J1.{pin}': None for pin in (*range(18, 26), *range(27, 31))
+    f'J1.{pin}': None for pin in (*range(18, 26), 28, 30)
 }
 MONO_CONTACTS = {
     **PRODUCT_RESERVED, 'J1.15': None, 'J1.17': None,
@@ -51,8 +54,8 @@ def check(processor, fixture, exceptions=None):
             expected_io = exceptions.get(contact, core_net)
             if io_net != expected_io:
                 raise ValueError(f'{contact} I/O net {io_net!r} should be {expected_io!r}')
-            if reference == 'J1' and pin in RAILS and core_net != RAILS[pin]:
-                raise ValueError(f'{contact} expected {RAILS[pin]}, got {core_net!r}')
+            if reference == 'J1' and pin in FIXED_J1_NETS and core_net != FIXED_J1_NETS[pin]:
+                raise ValueError(f'{contact} expected {FIXED_J1_NETS[pin]}, got {core_net!r}')
             if expected_io is not None:
                 connected += 1
     print(f'50 same-number pad centers and net assignments match '

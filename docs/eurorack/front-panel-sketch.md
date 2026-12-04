@@ -301,17 +301,13 @@ removal to reach BOOT/RESET. The obsolete REC placeholder has now been removed f
 previews and diagnostics. PRESET push is for selection; no REC/update gesture or extra service
 switch is adopted. Any later optional service control needs a separate part/access review.
 
-[ADR 0004](decisions/0004-midi-expansion-reservation.md) reserves a future RX-only internal
-connection with a total 10 × 8 mm connector/conditioning zone and provisional 10 mm free outward Z.
-[#55](https://github.com/tahoma/t3k-diy-euro/issues/55) owns the carrier provision. It adds no front
-MIDI jack; the connector is DNP by default. #20 must place and validate its mated/extraction/wire
-volume with the Seed/header, power ribbon, display and USB cable. These front-interface studies
-do not place it or establish its 3D fit.
+[ADR 0004](decisions/0004-midi-expansion-reservation.md) routes future MIDI RX and plug detect
+through dedicated contacts on the existing J1. [#55](https://github.com/tahoma/t3k-diy-euro/issues/55)
+owns the carrier provision. V1 leaves the front jack and isolated receiver for a later panel.
 
-Retain the four internal EXP_GPIO contacts/routes plus nearby DGND, one analog-ID contact/return
-and nine presence contacts/routes under ADRs 0007/0008. PRESET detection is required; the other
-eight flags are reserved. Numeric contacts and the complete processing/front-PCB connector,
-returns and stack envelope remain #34/#20 work.
+Keep the analog-ID contact/return, J1.28/D2 and J1.30/D25 generic GPIO,
+and all nine CV/bypass presence contacts/routes. PRESET detection is required. The other eight
+flags are future reservations. The complete connector, returns and stack envelope remain #34/#20 work.
 
 ## Edit and regenerate
 

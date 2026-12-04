@@ -146,11 +146,13 @@ release order or unused-channel analog termination. See
 
 ## Future MIDI expansion boundary
 
-[ADR 0004](decisions/0004-midi-expansion-reservation.md) reserves an RX-only internal UART connection
-for a later add-on, not v1 MIDI operation. #55 provides the connector/conditioning/routing/keepouts
-before schematic integration, using the pin/power/space contract in [interfaces](interfaces.md).
-The future receiver owns external TRS/current-loop isolation and protection. No MIDI parser,
-control-source latch, extra front jack, TX or new USB class is enabled by this decision.
+[ADR 0004](decisions/0004-midi-expansion-reservation.md) reserves two dedicated internal
+signals on the shared J1. J1.27 carries conditioned MIDI RX to USART1/D14/H15. J1.29
+carries independent plug detect to D6/H7, so arbitration can react to actual unplugging
+without polling the display bus. The future I/O board owns the isolated TRS receiver,
+jack and external protection. It uses the existing switched CTRL_5V and DGND.
+#55 owns the routing and conditioning before schematic integration. MIDI operation,
+TX and new USB classes remain outside v1.
 
 [#56](https://github.com/tahoma/t3k-diy-euro/issues/56) defines the optional later control contract
 after v1 acceptance. Before implementation it must resolve ownership, manual return/indication,
@@ -173,42 +175,30 @@ and space in the first processing-board design. #56 must define both zero-safe d
 capability/enable mechanism through the qualified front-end profile table; a biased LOW cannot
 establish that no CV is patched. Required PRESET presence needs its own real detector and hardware
 qualification before firmware can arbitrate encoder/CV ownership. The current budget is 18 required,
-9 reserved and 4 spare GPIO: D1/D2/D6/D25, including ADC-capable A10/D25. MIDI and the other eight
-detectors remain future work.
+10 reserved and 3 spare GPIO: D1/D2/D25, including ADC-capable A10/D25. MIDI and the eight
+optional CV/bypass detectors remain future work.
 
 ## V1 storage boundary
 
 [ADR 0006](decisions/0006-defer-sd-expansion.md) defers SD beyond v1 and releases D1–D6/D25 plus all
 SD inter-board contacts/routes. V1 has no SD socket/pads, panel cutout/card keepouts, media supply
-allocation, driver or filesystem/backend. Front USB/QSPI remains the loading path. The released
-pads were released without a replacement assignment by that decision. ADR 0007 reserved the encoder
-option and exposed four generic internal spare connections; ADR 0008 now requires D3/D4/D5 for
-encoder A/B/PUSH while retaining those four spares.
-Later SD hardware/backend work follows #40 through #22/#33; SD-over-SPI needs a backend and native
-SDMMC would need pin reallocation alongside the required encoder.
+allocation, driver or filesystem/backend. Front USB/QSPI remains the loading path. The encoder and dedicated MIDI plug
+detect now use some of the released pads. Later SD hardware/backend work follows #40 through
+#22/#33 and needs a new resource review. No platform SPI or native SDMMC bus is reserved.
 Archive capacity and convenient offline bank exchange do not remove selector or activation limits.
 
 ## Accepted preset encoder and internal expansion access
 
 [ADR 0008](decisions/0008-61-preset-push-encoder.md) adopts required encoder A/B/PUSH on D3/D4/D5 and
-required PRESET CV presence on D26. [ADR 0007](decisions/0007-encoder-option-and-spi-pin-preference.md)
-preserves SPI3-capable spares D2=SCLK, D1=MISO, D6=MOSI and D25=software CS.
-The user favors general SPI flexibility over native SDMMC; the latter needs D4/D5/D6 and conflicts
-with this encoder placement. SD in SPI mode remains a later possibility, not an implemented backend.
+required PRESET CV presence on D26. Use the existing J1.6/J1.7 I²C bus for platform expansion.
+J1.28/D2 and J1.30/D25 remain generic 3.3 V GPIO with nearby DGND. D1 remains Processor-local.
+Review I²C address, pull-ups, loading, power sequencing and unpowered injection before adding
+a device. Exchange front ends only with power off.
 
-Expose the four spare pads as EXP_GPIO_D1/D2/D6/D25 through dedicated internal processing/front-PCB
-contacts and routes, with nearby DGND returns. #20/#34 assign actual contact numbers and validate
-connector/routing fit. These are internal 3.3 V logic connections; no external panel port, SPI
-peripheral/driver/device or add-on power is selected. Local test pads or a small DNP header with four
-signals/two grounds/no power are optional if they fit; later signal integrity and unpowered behavior
-still need review. Extra CS, IRQ, reset or power-enable needs may consume additional resources.
-
-[ADR 0009](decisions/0009-processor-id-on-spi-select.md) provides a
-Processor-local bias and coding resistor on D25/A10 from the first
-layout. The baseline is Processor ID `0x0` with the coding resistor
-unstuffed and the bias fitted. A later boot-only ADC acquisition can
-latch Processor identity before the pin takes its runtime CS role.
-Keep the A0–A7 continuous scan and separate A7 front-end identity.
+[ADR 0009](decisions/0009-processor-id-on-spi-select.md) provides
+Processor-local bias and coding on D25/A10 from the first layout. The default fitted bias and
+unstuffed coding site set Processor ID `0x0`. A later boot-only ADC acquisition can latch the
+ID before D25 becomes available for GPIO. Keep the continuous A0–A7 scan and separate A7 ID.
 
 Six parameter pot/CV pairs remain; PRESET uses the encoder plus A6/D21/index6 CV and required D26
 presence. Patched CV, including 0 V, owns preset selection. A real detector and measured qualification

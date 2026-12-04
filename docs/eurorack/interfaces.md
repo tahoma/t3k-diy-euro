@@ -323,7 +323,7 @@ optional/future feature without asserting a populated circuit. Status here is no
 | 4      | D3    | PC9  | —                       | ROTARY_3 (/ROTARY2)                | PRESET encoder phase A (`PRESET_ENCODER_A`)                     | required | —     |
 | 5      | D4    | PC8  | —                       | ROTARY_4 (/ROTARY1)                | PRESET encoder phase B (`PRESET_ENCODER_B`)                     | required | —     |
 | 6      | D5    | PD2  | —                       | Unassigned                         | PRESET encoder push (`PRESET_ENCODER_PUSH`)                     | required | —     |
-| 7      | D6    | PC12 | —                       | Unassigned                         | Spare GPIO (`unassigned`)                                       | spare    | —     |
+| 7      | D6    | PC12 | —                       | Unassigned                         | Future MIDI plug presence (`MIDI_PLUG_PRESENT`)                 | reserved | —     |
 | 8      | D7    | PG10 | —                       | Unassigned                         | OUTPUT CV presence (`CV_OUTPUT_PRESENT`)                        | reserved | —     |
 | 9      | D8    | PG11 | —                       | Unassigned                         | LOW CV presence (`CV_BASS_PRESENT`)                             | reserved | —     |
 | 10     | D9    | PB4  | —                       | Unassigned                         | MID CV presence (`CV_MID_PRESENT`)                              | reserved | —     |
@@ -368,10 +368,10 @@ A8/A9/A11 are assigned digitally; **A10/D25 is spare and ADC-capable**.
 [ADR 0006](decisions/0006-defer-sd-expansion.md) released D1–D6/D25 and all SD-specific reservations.
 [ADR 0007](decisions/0007-encoder-option-and-spi-pin-preference.md) subsequently reserves D3/D4/D5
 for the original encoder option. [ADR 0008](decisions/0008-61-preset-push-encoder.md) promotes
-D3/D4/D5 and D26 to required: **18 required + 9 reserved = 27 held GPIO pads, with four functionally spare**
-(D1/D2/D6/D25). Those four have internal connector/routes but no assigned peripheral function.
-The PRESET presence requirement, eight future presence reservations and RX-only UART reservation remain intact.
-A GPIO has one chosen role at a time; capability labels cannot all be enabled together.
+D3/D4/D5 and D26 to required. With the MIDI plug-detect reservation, the current budget is
+**18 required + 10 reserved = 28 held GPIO pads, with three functionally spare**. D1 is spare
+on Processing. D2 and D25 cross J1 as generic GPIO. MIDI RX uses D14 and MIDI jack plug
+detect uses D6, alongside the nine dedicated CV and bypass presence inputs.
 
 ### Hardware pot/CV selection
 
@@ -469,46 +469,31 @@ insertion detection, including patched 0 V. These are design requirements, not i
 | `PRESET_ENCODER_B`    | D4 / PC8 / 5                         | Required v1 |
 | `PRESET_ENCODER_PUSH` | D5 / PD2 / 6                         | Required v1 |
 
-The user requested **internal** processing-to-front-PCB access to the four remaining spare GPIOs.
-Provide four dedicated signal contacts/routes and nearby DGND return contact(s). #20/#34 choose the
-actual connector/contact numbers; these Seed header numbers are not inter-board contact numbers.
-The aliases below name the physical exposure nets without assigning a firmware/peripheral owner.
+Use the existing J1.6/J1.7 I²C1 bus for future platform expansion, with nearby DGND. J1.28
+and J1.30 remain generic internal 3.3 V GPIO contacts. D1 remains a Processor-local spare.
+Mate boards with power off. Review pull-up ownership, addressing, bus loading, panel power
+and unpowered pin injection for each future I²C device.
 
-| Exposure net   | Seed logical / MCU / physical header | Preferred later use                                                         |
-| ---            | ---                                  | ---                                                                         |
-| `EXP_GPIO_D1`  | D1 / PC11 / 2                        | SPI3 MISO                                                                   |
-| `EXP_GPIO_D2`  | D2 / PC10 / 3                        | SPI3 SCLK                                                                   |
-| `EXP_GPIO_D6`  | D6 / PC12 / 7                        | SPI3 MOSI                                                                   |
-| `EXP_GPIO_D25` | D25 / PA0 / 32                       | Startup Processor ID provision and runtime software-controlled CS           |
+| Exposure net   | J1 contact | Seed logical / MCU / physical header | Later use                    |
+| -------------- | ---------- | ------------------------------------ | ---------------------------- |
+| `EXP_GPIO_D2`  | 28         | D2 / PC10 / 3                        | Generic internal GPIO        |
+| `EXP_GPIO_D25` | 30         | D25 / PA0 / 32                       | Startup ID and optional GPIO |
 
-These pads remain functionally spare at runtime. Use software NSS if SPI3 is adopted because
-PA4/D23 is already the left bypass input. [ADR 0009](decisions/0009-processor-id-on-spi-select.md)
-keeps D25 on J1.30 and adds local footprints for future startup-only Processor ID on A10.
-The default coding site is unstuffed with a fitted pull-up for Processor ID `0x0`. Complete
-startup sampling before enabling CS output. Native SDMMC DAT0/CMD use the encoder's D4/D5
-pins. SD-over-SPI needs a later storage backend and qualification.
-
-This is internal 3.3 V logic access, with no external user port, raw rack/5 V tolerance, hot-plug or
-power contact/allowance promised. Mate boards with power off and review unpowered pin injection.
-Optional local test pads or a six-pin 2×3 DNP R&D header (four signals/two DGND/no power) may be added
-if #20 validates fit; no part, footprint or header numbering is selected. Keep clock branches and
-unused stubs short, and qualify actual bus speed/loading when a peripheral is adopted.
-
-Pinned SD teardown resets PC8–PC12 even in 1-bit mode, and SPI teardown resets all configured pins
-regardless of software NSS/direction. Any later backend must clean up only owned pins and preserve
-the encoder/bypass controls. SPI DMA2 streams 2/3 do not collide with the current DMA1 ledger, but
-future bus/IRQ scheduling and worst-case timing still need qualification. See ADR 0007 for evidence.
+[ADR 0009](decisions/0009-processor-id-on-spi-select.md) keeps D25 on J1.30 with local
+footprints for startup-only Processor ID on A10. A fitted bias with the coding site unstuffed
+defines ID `0x0`. Qualify acquisition and off-state loading before enabling any external
+J1.30 device.
 
 ## Peripheral and physical resource ledger
 
 | Interface               | Verified starting point                                                                                                                                     | Required decision / future assignment                                                                                                                                                                                                                                                                                                          |
 | ---                     | ---                                                                                                                                                         | ---                                                                                                                                                                                                                                                                                                                                            |
 | Shared analog control   | Six parameter ADC paths A0–A5 plus PRESET CV A6 and ID A7.                                                                                                  | Six parameter normals need no flags; PRESET encoder arbitration requires D26. Other eight presence contacts/routes remain future reservations. #15/#24 implement conditioning/calibration/filtering.                                                                                                                                           |
-| Deferred SDMMC          | Historical D1–D6 mapping; D3/D4/D5 now require the encoder and D1/D2/D6/D25 remain generic spares.                                                          | No v1 bus, detect signal or inter-board contact/route reservation. Later #22 requires fresh resource, power, connector and signal-integrity review under ADR 0006.                                                                                                                                                                             |
+| Deferred SDMMC          | Historical D1–D6 mapping. D3/D4/D5 serve the encoder and D6 serves MIDI plug detect.                                                                        | No v1 bus, detect signal or inter-board contact/route reservation. Later #22 requires fresh resource, power, connector and signal-integrity review under ADR 0006.                                                                                                                                                                             |
 | Preset display          | Current indicator is four LEDs.                                                                                                                             | Technology, digits, bus, addressing/chip-select, scan/refresh timing, GPIO and current budget: TBD.                                                                                                                                                                                                                                            |
 | Bypass L/R              | One current switch and LED.                                                                                                                                 | Two conditioned gate inputs and two toggles/LEDs. Accepted source priority, voltage bounds and response targets apply; #5/#18 allocate pins, conditioned polarity, exact trip points and source-detection/normaling resources; #29 verifies behavior.                                                                                          |
 | Front USB-C             | Extend the existing on-Seed device port; the running application can request Daisy DFU over USB serial.                                                     | Verify routine preset/firmware updates while mounted, cable/data/shield and VBUS coexistence. Forced BOOT/RESET recovery may use a removed module; front REC/PRESET push is optional under [ADR 0003](decisions/0003-front-usb-updates-and-service-recovery.md). Do not reserve unrelated GPIO/USB peripheral pins without a reason.           |
-| Internal MIDI expansion | [ADR 0004](decisions/0004-midi-expansion-reservation.md) reserves USART1 RX on PB7 / D14 / physical header 15, `MIDI_RX_EXP`, `+3V3_EXP` and `DGND`; no TX. | #55 provides/reviews a DNP keyed 3-pin connector, conditioning and keepouts before #34; #5 must preserve this peripheral/pin while allocating display/SD/controls. #14 budgets 10 mA at digital 3.3 V; #20 validates the 10 × 8 mm PCB zone and 10 mm free Z target. MIDI operation is deferred to #56 and later accepted implementation work. |
+| Internal MIDI expansion | Dedicated J1.27 RX to D14/PB7/H15 and J1.29 plug detect to D6/PC12/H7.                                                                                      | #55 routes both signals using existing panel power and DGND. #14 checks power and #56 owns the optional isolated receiver and MIDI behavior. See [ADR 0004](decisions/0004-midi-expansion-reservation.md).                                                                                                                                     |
 | Front SD                | Deferred beyond v1; Seed3 has no built-in card slot to extend.                                                                                              | No v1 socket/pads, cutout, card-access keepout, media-power allowance or backend. Later expansion may need board/connector revisions.                                                                                                                                                                                                          |
 | Rack power              | New carrier uses rack +/-12 V with a locally generated digital supply; rack +5 V is not required.                                                           | Connector/polarity, regulation/protection/current/inrush/heat and USB interaction: TBD.                                                                                                                                                                                                                                                        |
 | Panel                   | Six shared pots plus a push encoder, thirteen signal jacks, two toggles/LEDs, indication and USB; no v1 SD.                                                 | HP, depth, component/plug clearance, stack, mounting and cable paths: TBD. Forced recovery may require removal; a front recovery control is not part of the required inventory.                                                                                                                                                                |
@@ -526,33 +511,26 @@ signal-integrity qualification for any later SD revision. No bus is reserved in 
 
 ## Internal UART expansion connection
 
-Follow [ADR 0004](decisions/0004-midi-expansion-reservation.md) for the accepted future-only
-reservation. This is an internal 3.3 V logic/power connection; it is not a rack or MIDI current-loop
-input and has no ±15 V external-jack fault guarantee.
+[ADR 0004](decisions/0004-midi-expansion-reservation.md) defines the dedicated internal MIDI
+routes. A future I/O board isolates and protects the external TRS Type A MIDI input and
+generates the two 3.3 V logic signals below. The input current loop stays on that board.
 
-| Expansion contact | Net           | Direction / boundary                                                                                                                                           |
-| ---               | ---           | ---                                                                                                                                                            |
-| 1                 | `DGND`        | Digital return to the add-on's logic/output side; not a raw MIDI cable-shield connection.                                                                      |
-| 2                 | `MIDI_RX_EXP` | Into USART1 RX / PB7 / `seed::D14` / physical Seed header 15 through the #55 conditioning path. Future intent is idle HIGH, 31,250 baud, 8N1.                  |
-| 3                 | `+3V3_EXP`    | Nominal digital 3.3 V, 10 mA allocation target. #14 selects/qualifies the source and total current; do not use `3V3A` or assume spare Seed-regulator capacity. |
+| J1 contact | Net                 | Direction and boundary                                                |
+| ---------- | ------------------- | --------------------------------------------------------------------- |
+| 5          | `CTRL_5V`           | Existing switched panel power, subject to receiver-load qualification |
+| 26         | `DGND`              | Nearby digital return to the receiver's logic side                    |
+| 27         | `MIDI_RX_EXP`       | I/O to D14/PB7/H15 USART1 RX through Processing conditioning          |
+| 29         | `MIDI_PLUG_PRESENT` | I/O to D6/PC12/H7, active HIGH with a Processing pull-down            |
 
-Reserve USART1 for this protocol and PB7 from competing functions, including alternate I2C use.
-PB6/`D13` is reserved for noise-gate CV presence by the frozen resource map; no TX contact or
-signal is promised. The pinned MIDI helper defaults to TX_RX, so future firmware must explicitly
-use an RX-only adaptation.
+R4 is 1 kΩ in series with RX and R5 is a 100 kΩ idle-HIGH pull-up to digital 3.3 V.
+R6 is a 100 kΩ pull-down on MIDI plug detect. Use 31,250 baud, 8N1 for the future decoder.
+Reserve USART1 RX only. PB6/D13 stays assigned to THRSH.CV presence. Adapt libDaisy before
+initializing MIDI because its default is TX_RX.
 
-The first PCB retains the keyed connector footprint, routing, conditioning provision and keepouts;
-the connector is DNP by default. The JST SH BM03B-SRSS-TB / SHR-03V-S candidate sets an initial
-8 × 6 mm connector zone within a total 10 × 8 mm connector/conditioning zone. A minimum 10 mm
-free outward Z target covers mating/extraction/wiring only provisionally; #20 verifies the actual
-part, harness, adjacent bodies and access before freeze. Check contact numbering from both mating
-views. No front-panel MIDI hole is allocated, including in the mono studies.
-
-Connect only with power off and use no independently powered add-on. #55 defines idle bias,
-conditioning, power/injection limits and the prototype check plan; #39 tests continuity, unloaded
-idle and loaded rail/powered-off backfeed on the actual carrier. The future add-on must provide
-isolated/protected TRS MIDI circuitry; raw rack signals or 5 V logic must not reach this header.
-No MIDI event/control priority or shipping support is introduced by this reservation.
+V1 has no MIDI jack or receiver. Leave the corresponding I/O contacts undriven. #55 verifies
+the paths, #14 reviews load, and #39 verifies continuity, idle levels and powered-off backfeed.
+#56 owns receiver qualification, plug detection, control arbitration and software enablement.
+Mate only with power off.
 
 ## Signal and behavior implementation ledger
 
