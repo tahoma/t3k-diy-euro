@@ -32,24 +32,17 @@ the outputs release and the display starts dark. Also blank and
 initialize on firmware startup because a Seed-only reset can leave
 the display state latched.
 
-The default U1230 is one hand-soldered `PCA9531D,118` on the
-front 1.27 mm-pitch SOIC-16 lands. The separate solder-mask openings
-allow either package to be hand-soldered. The adjacent 7.62 mm DIP-16 lands are the
-through-hole option. Solder a narrow socket and insert a
-same-number PCA9531 carrier such as the compact `PA0005C`.
-Align pin 1 to the mark for the chosen package and populate
-one set of lands. The alternate socket and carrier are separate
-purchases only for builds using that option.
+Solder `PCA9531D,118` at U1230 on the front 1.27 mm-pitch SOIC-16
+lands. Align pin 1 with the triangular silkscreen mark.
 [#108](https://github.com/tahoma/t3k-diy-euro/issues/108) ·
 [Shared display topology](two-board-cv-feasibility.md#native-kicad-proof-of-concept) ·
-[Socket and carrier choices](dev-v1-purchasing-bom.md#dip-ic-sockets) ·
 [KiCad land pattern](figures/dev-v1-pca9531-lands.svg)
 
-The Dev v1 layout connects both sets of U1230 lands pin for pin on the
-outer copper layers. KiCad 10.0.8 reported zero ERC findings, DRC
-violations, open connections, or schematic-to-board mismatches. The
-assembly check confirmed single-sided stuffing and clear printed
-reference designators against both footprint envelopes.
+The assembly check verifies one front SOIC-16 land per driver pin and
+keeps the Dev v1 stuffing on the front face. KiCad 10.0.8 reports zero
+ERC findings, DRC violations, open connections, or schematic-to-board
+mismatches. The silkscreen check verifies that the reference designators
+stay clear of assembled part bodies.
 
 ## Optional I²C accessory port
 

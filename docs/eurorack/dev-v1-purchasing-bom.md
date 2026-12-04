@@ -90,17 +90,13 @@ Check seating and access on the first board in
 | DIP-6                   | `1-2199298-1`          |          1 |           0 |                  $0.26 | [Mouser](https://www.mouser.com/ProductDetail/TE-Connectivity/1-2199298-1)                               |
 | DIP-8                   | `1-2199298-2`          |         24 |           1 |                 $0.226 | [DigiKey](https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/1-2199298-2/5022039) |
 | DIP-14                  | `1-2199298-3`          |          1 |           0 |                  $0.28 | [Mouser](https://www.mouser.com/en/ProductDetail/TE-Connectivity/1-2199298-3)                            |
-| DIP-16 (optional U1230) | `110-87-316-41-001101` |          0 |           0 |          Check listing | [DigiKey](https://www.digikey.com/en/products/detail/preci-dip/110-87-316-41-001101/3757259)             |
 
-The 28 sockets add **$6.74** to the default full board and **$0.27** to first
-power before shipping, tax and tariff. The full board uses the 24-piece price
-for DIP-8. U1230 defaults to the directly soldered PCA9531D SOIC-16. For the
-through-hole option, add one DIP-16 socket and one PA0005C carrier with the same
-PCA9531D. The carrier's 0.46 mm round pins are within the PRECI-DIP socket's
-0.40–0.56 mm range. Check actual seating and extractor access on the first board.
+The 28 sockets add **$6.74** to the full fixture and **$0.27** to first
+power before shipping, tax and tariff. The full fixture uses the 24-piece price
+for DIP-8. Solder the PCA9531D SOIC-16 directly at U1230. Check socket
+seating and extractor access on the first board.
 [PRECI-DIP drawing](https://www.mouser.com/catalog/specsheets/preci-dip_pdsa-s-a0007382474-1.pdf#page=131) ·
-[TE shared drawing](https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocFormat=pdf&DocLang=English&DocNm=2199298&DocType=Customer+Drawing&PartCntxt=1-2199298-2) ·
-[PA0005C](https://www.proto-advantage.com/store/product_info.php?products_id=4600005)
+[TE shared drawing](https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocFormat=pdf&DocLang=English&DocNm=2199298&DocType=Customer+Drawing&PartCntxt=1-2199298-2)
 
 ### Seed3 bench breakouts
 

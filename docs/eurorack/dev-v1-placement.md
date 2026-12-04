@@ -22,9 +22,8 @@ Physical assembly and powered testing remain in #109.
 
 ## Assembly and copper views
 
-The default assembly solders the PCA9531D to the front SOIC-16 lands.
-The optional DIP-16 site takes the same device on a socketed carrier.
-The other DIP sites use sockets. Leave U610, U1701 and U1720 empty for
+Solder the PCA9531D to its front SOIC-16 lands. The 28 DIP sites use
+sockets. Leave U610, U1701 and U1720 empty for
 later bypass, MIDI and Select Bus experiments.
 
 The board previews below show the quote baseline, including the leaded
@@ -43,7 +42,6 @@ with the received parts on the first board.
 | DIP-6, 7.62 mm row spacing        |            1 |           0 | U1701                        |
 | DIP-8, 7.62 mm row spacing        |           24 |           1 | U610, U1720                  |
 | DIP-14, 7.62 mm row spacing       |            1 |           0 |                              |
-| DIP-16 for optional U1230 carrier | 0 by default |           0 |                              |
 
 [Dev v1 purchasing BOM](dev-v1-purchasing-bom.md) ·
 [First-power assembly checks](dev-v1-bringup.md#unpowered-inspection-and-initial-link-state)
@@ -291,7 +289,7 @@ Breaks keep the lettering, contact areas and USB approach clear. The
 Seed3 marks show the module envelope across both socket rows.
 
 The 28 conventional DIP sites and all eight TO-92 IC sites have exterior
-pin-1 dots. The PCA9531 has a triangle at each assembly option. The
+pin-1 dots. A triangle identifies the PCA9531 pin-1 corner. The
 electrolytic leaded and SMT options have external bars at the negative
 end, matching the package stripe. Axial diode and FX LED bars identify
 the cathode. D201 and D51 have independent bars for their leaded and SMT

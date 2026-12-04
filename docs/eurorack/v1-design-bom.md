@@ -50,9 +50,8 @@ tracks the staged one-board inventory from the protected-CV design.
 
 The standalone bench fixture uses 28 sockets. This includes U610, U1701
 and U1720, which start empty. U20 is the only DIP socket needed for first
-power. The table covers sockets for the default build with U1230
-soldered as an SOIC-16. Buy the DIP-16 socket and carrier separately
-if selecting the optional assembly. The DIP ICs and PCB are separate.
+power. Solder U1230 directly as an SOIC-16. The socket costs below
+cover the 28 DIP sites. The DIP ICs and PCB are separate.
 [Exact socket parts and distributor prices](dev-v1-purchasing-bom.md#dip-ic-sockets)
 
 | Socket cost in USD        |     1 |      5 |      25 |     100 |       300 |       500 |     1,000 |
@@ -143,7 +142,7 @@ The mated fixture totals below use a separate design.
 | LM2903P                       | DIP-8         |   2 | U3, U5                                              | Left and right bypass gate and toggle processing.                               |
 | LM4040BIZ-5.0/NOPB            | TO-92         |   1 | U2600                                               | Shared nominal 5 V shunt reference for the pot supply.                          |
 | MCP1700-3302E/TO              | TO-92         |   1 | U1221                                               | Switched 3.3 V rail for the display and its I²C pull-ups.                       |
-| PCA9531D,118                  | SOIC-16       |   1 | U1230                                               | Shared display driver. Fit directly or on the optional socketed DIP-16 carrier. |
+| PCA9531D,118                  | SOIC-16       |   1 | U1230                                               | Shared display driver. Solder directly to the front lands.                      |
 | Houkem 2521, red common anode | 9-lead THT    |   1 | DS1230                                              | Two-digit display. Confirm exact order suffix and lead fit.                     |
 | 2N3906BU                      | TO-92         |   2 | Q1230, Q1231                                        | Multiplexed display digit switches.                                             |
 | TN0702N3-G                    | TO-92         |   1 | Q1232                                               | Complements the digit-select switch drive.                                      |

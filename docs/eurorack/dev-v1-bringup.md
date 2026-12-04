@@ -29,8 +29,7 @@ fixture, leave U610 and U1701 empty until their optional circuits are
 exercised. Check that the received parts seat fully and that there is
 room to lift each DIP before wiring the neighboring probes. Use the
 socketed circuit for the SEL.CV leakage and slot-selection checks. For
-U1230, inspect the SOIC joints if soldered directly, or check seating and
-extractor access if fitted with the optional DIP-16 adapter. Leave the
+U1230, inspect the SOIC joints and the orientation of pin 1. Leave the
 other land set empty. Verify the U1701 socket assembly against the MIDI isolation boundary
 when enabling that optional circuit.
 

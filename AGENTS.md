@@ -142,11 +142,9 @@
   before enabling SPI with a populated Processor ID circuit.
 - Follow UX-27/UX-28 in [requirements](docs/eurorack/requirements.md) for hobbyist hardware.
   Verify exact parts can be purchased in small quantities before BOM selection. Keep all fitted
-  connectors, jacks, knobs and other mechanically loaded parts through-hole. Keep a through-hole
-  stuffing option for all Dev v1 circuitry, including optional and DNP sections. Use a directly
-  soldered SOIC-16 PCA9531D at Dev v1 U1230 by default so it shares the Dev v2 display circuit.
-  Keep a second set of same-pin, separately masked DIP-16 lands for a stock socketed adapter.
-  Fit one U1230 option. Keep other Dev v1 ICs through-hole. Specify a socket at each leaded DIP
+  connectors, jacks, knobs and other mechanically loaded parts through-hole. Solder the shared
+  display driver U1230 in its front-face 1.27 mm SOIC-16 footprint on Dev v1. Keep the other
+  Dev v1 ICs through-hole, including optional and DNP sections. Specify a socket at each DIP
   site in the purchasing BOM and assembly views. Show empty sockets where the ICs are DNP.
   Put through-hole and hand-solderable SMT lands
   on every fixed resistor and capacitor on Dev v1, including DNP positions. Place all assembled
