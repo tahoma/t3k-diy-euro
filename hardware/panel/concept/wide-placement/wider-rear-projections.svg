@@ -36,38 +36,38 @@
 <rect x="3.7000" y="7.1500" width="20.0000" height="10.0000" rx="0.6" data-component="display" fill="#4b6b79" fill-opacity="0.10" stroke="#4b6b79" stroke-width="0.26"/>
 <circle cx="13.7" cy="12.15" r="0.36" fill="#4b6b79"/>
 <text x="13.700" y="15.150" font-size="1.3" text-anchor="middle" fill-opacity="0.85">PRESET</text>
-<rect x="3.0000" y="88.1000" width="9.0000" height="10.5000" rx="0.6" data-component="cv_drive" fill="#6e5594" fill-opacity="0.10" stroke="#6e5594" stroke-width="0.26"/>
-<circle cx="7.5" cy="94.1" r="0.36" fill="#6e5594"/>
-<text x="7.500" y="97.100" font-size="1.3" text-anchor="middle" fill-opacity="0.85">GAIN.CV</text>
-<rect x="28.3400" y="88.1000" width="9.0000" height="10.5000" rx="0.6" data-component="cv_level" fill="#6e5594" fill-opacity="0.10" stroke="#6e5594" stroke-width="0.26"/>
-<circle cx="32.84" cy="94.1" r="0.36" fill="#6e5594"/>
-<text x="32.840" y="97.100" font-size="1.3" text-anchor="middle" fill-opacity="0.85">VOL.CV</text>
-<rect x="15.6700" y="88.1000" width="9.0000" height="10.5000" rx="0.6" data-component="cv_noise_gate" fill="#6e5594" fill-opacity="0.10" stroke="#6e5594" stroke-width="0.26"/>
-<circle cx="20.17" cy="94.1" r="0.36" fill="#6e5594"/>
-<text x="20.170" y="97.100" font-size="1.3" text-anchor="middle" fill-opacity="0.85">THRSH.CV</text>
-<rect x="3.0000" y="98.8500" width="9.0000" height="10.5000" rx="0.6" data-component="cv_bass" fill="#6e5594" fill-opacity="0.10" stroke="#6e5594" stroke-width="0.26"/>
-<circle cx="7.5" cy="104.85" r="0.36" fill="#6e5594"/>
-<text x="7.500" y="107.850" font-size="1.3" text-anchor="middle" fill-opacity="0.85">LOW.CV</text>
-<rect x="15.6700" y="98.8500" width="9.0000" height="10.5000" rx="0.6" data-component="cv_mid" fill="#6e5594" fill-opacity="0.10" stroke="#6e5594" stroke-width="0.26"/>
-<circle cx="20.17" cy="104.85" r="0.36" fill="#6e5594"/>
-<text x="20.170" y="107.850" font-size="1.3" text-anchor="middle" fill-opacity="0.85">MID.CV</text>
-<rect x="28.3400" y="98.8500" width="9.0000" height="10.5000" rx="0.6" data-component="cv_treble" fill="#6e5594" fill-opacity="0.10" stroke="#6e5594" stroke-width="0.26"/>
-<circle cx="32.84" cy="104.85" r="0.36" fill="#6e5594"/>
-<text x="32.840" y="107.850" font-size="1.3" text-anchor="middle" fill-opacity="0.85">HIGH.CV</text>
-<rect x="15.6700" y="109.6000" width="9.0000" height="10.5000" rx="0.6" data-component="cv_preset" fill="#6e5594" fill-opacity="0.10" stroke="#6e5594" stroke-width="0.26"/>
-<circle cx="20.17" cy="115.6" r="0.36" fill="#6e5594"/>
-<text x="20.170" y="118.600" font-size="1.3" text-anchor="middle" fill-opacity="0.85">SEL.CV</text>
-<rect x="3.0000" y="109.6000" width="9.0000" height="10.5000" rx="0.6" data-component="audio_in_l" fill="#137559" fill-opacity="0.10" stroke="#137559" stroke-width="0.26"/>
-<circle cx="7.5" cy="115.6" r="0.36" fill="#137559"/>
-<text x="7.500" y="118.600" font-size="1.3" text-anchor="middle" fill-opacity="0.85">IN</text>
-<rect x="28.3400" y="109.6000" width="9.0000" height="10.5000" rx="0.6" data-component="audio_out_l" fill="#137559" fill-opacity="0.10" stroke="#137559" stroke-width="0.26"/>
-<circle cx="32.84" cy="115.6" r="0.36" fill="#137559"/>
-<text x="32.840" y="118.600" font-size="1.3" text-anchor="middle" fill-opacity="0.85">OUT</text>
+<rect x="3.0000" y="87.1000" width="9.0000" height="10.5000" rx="0.6" data-component="cv_drive" fill="#6e5594" fill-opacity="0.10" stroke="#6e5594" stroke-width="0.26"/>
+<circle cx="7.5" cy="93.1" r="0.36" fill="#6e5594"/>
+<text x="7.500" y="96.100" font-size="1.3" text-anchor="middle" fill-opacity="0.85">GAIN.CV</text>
+<rect x="28.3400" y="87.1000" width="9.0000" height="10.5000" rx="0.6" data-component="cv_level" fill="#6e5594" fill-opacity="0.10" stroke="#6e5594" stroke-width="0.26"/>
+<circle cx="32.84" cy="93.1" r="0.36" fill="#6e5594"/>
+<text x="32.840" y="96.100" font-size="1.3" text-anchor="middle" fill-opacity="0.85">VOL.CV</text>
+<rect x="15.9200" y="87.1000" width="9.0000" height="10.5000" rx="0.6" data-component="cv_noise_gate" fill="#6e5594" fill-opacity="0.10" stroke="#6e5594" stroke-width="0.26"/>
+<circle cx="20.42" cy="93.1" r="0.36" fill="#6e5594"/>
+<text x="20.420" y="96.100" font-size="1.3" text-anchor="middle" fill-opacity="0.85">THRSH.CV</text>
+<rect x="3.0000" y="98.1000" width="9.0000" height="10.5000" rx="0.6" data-component="cv_bass" fill="#6e5594" fill-opacity="0.10" stroke="#6e5594" stroke-width="0.26"/>
+<circle cx="7.5" cy="104.1" r="0.36" fill="#6e5594"/>
+<text x="7.500" y="107.100" font-size="1.3" text-anchor="middle" fill-opacity="0.85">LOW.CV</text>
+<rect x="15.9200" y="98.1000" width="9.0000" height="10.5000" rx="0.6" data-component="cv_mid" fill="#6e5594" fill-opacity="0.10" stroke="#6e5594" stroke-width="0.26"/>
+<circle cx="20.42" cy="104.1" r="0.36" fill="#6e5594"/>
+<text x="20.420" y="107.100" font-size="1.3" text-anchor="middle" fill-opacity="0.85">MID.CV</text>
+<rect x="28.3400" y="98.1000" width="9.0000" height="10.5000" rx="0.6" data-component="cv_treble" fill="#6e5594" fill-opacity="0.10" stroke="#6e5594" stroke-width="0.26"/>
+<circle cx="32.84" cy="104.1" r="0.36" fill="#6e5594"/>
+<text x="32.840" y="107.100" font-size="1.3" text-anchor="middle" fill-opacity="0.85">HIGH.CV</text>
+<rect x="15.9200" y="109.8500" width="9.0000" height="10.5000" rx="0.6" data-component="cv_preset" fill="#6e5594" fill-opacity="0.10" stroke="#6e5594" stroke-width="0.26"/>
+<circle cx="20.42" cy="115.85" r="0.36" fill="#6e5594"/>
+<text x="20.420" y="118.850" font-size="1.3" text-anchor="middle" fill-opacity="0.85">SEL.CV</text>
+<rect x="3.0000" y="109.8500" width="9.0000" height="10.5000" rx="0.6" data-component="audio_in_l" fill="#137559" fill-opacity="0.10" stroke="#137559" stroke-width="0.26"/>
+<circle cx="7.5" cy="115.85" r="0.36" fill="#137559"/>
+<text x="7.500" y="118.850" font-size="1.3" text-anchor="middle" fill-opacity="0.85">IN</text>
+<rect x="28.3400" y="109.8500" width="9.0000" height="10.5000" rx="0.6" data-component="audio_out_l" fill="#137559" fill-opacity="0.10" stroke="#137559" stroke-width="0.26"/>
+<circle cx="32.84" cy="115.85" r="0.36" fill="#137559"/>
+<text x="32.840" y="118.850" font-size="1.3" text-anchor="middle" fill-opacity="0.85">OUT</text>
 <rect x="4.0000" y="77.8500" width="7.0000" height="10.0000" rx="0.6" data-component="toggle_l" fill="#4b6b79" fill-opacity="0.10" stroke="#4b6b79" stroke-width="0.26"/>
 <circle cx="7.5" cy="82.85" r="0.36" fill="#4b6b79"/>
 <text x="7.500" y="85.850" font-size="1.3" text-anchor="middle" fill-opacity="0.85">BYP</text>
-<rect x="15.6700" y="76.8500" width="9.0000" height="10.5000" rx="0.6" data-component="gate_l" fill="#a35322" fill-opacity="0.10" stroke="#a35322" stroke-width="0.26"/>
-<circle cx="20.17" cy="82.85" r="0.36" fill="#a35322"/>
+<rect x="15.9200" y="75.3500" width="9.0000" height="10.5000" rx="0.6" data-component="gate_l" fill="#a35322" fill-opacity="0.10" stroke="#a35322" stroke-width="0.26"/>
+<circle cx="20.42" cy="81.35" r="0.36" fill="#a35322"/>
 <rect x="31.3400" y="81.3500" width="3.0000" height="3.0000" rx="0.6" data-component="led_l" fill="#4b6b79" fill-opacity="0.10" stroke="#4b6b79" stroke-width="0.26"/>
 <circle cx="32.84" cy="82.85" r="0.36" fill="#4b6b79"/>
 <text x="32.840" y="85.850" font-size="1.3" text-anchor="middle" fill-opacity="0.85">FX</text>

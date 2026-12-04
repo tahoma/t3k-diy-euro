@@ -316,8 +316,11 @@ Open the [native Processing PCB](../../hardware/eurorack/processor/t3k-euro-proc
 alongside the [current product PCB and assembled-stack previews](board-mockups.md#8-hp-mono-and-10-hp-stereo).
 The current study keeps a nominal 10 mm gap between facing PCB surfaces and
 uses through-hole J1/J2 mates with the same shifted datums on both product
-panels. The connector bodies, plated tails, standoffs and screw-in PROG
-extender need a physical service-clearance check before #35 closes.
+panels. Dev v2 uses the same contacts on its upper face, reflected across
+the Processor centerline so the boards stack upward. The native projects
+include matching stock M2 support holes. Check the connector bodies, plated
+tails, seated support hardware and screw-in PROG extender before releasing
+the relevant assemblies.
 Keep the Processing cutout provisional until the actual extender bend
 and unplugging stroke are measured.
 [Current connector centers](two-board-cv-feasibility.md#upper-j2-and-stack-support) ·

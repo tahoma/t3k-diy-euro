@@ -302,14 +302,19 @@
   Report results by tested circuit and part revision.
 - Use the same [through-hole direct J1/J2 mating interface](docs/eurorack/dev-v1-board-interface.md)
   for Mono v1, Stereo v1 and processor-mated Dev v2. Carry the selected connector pair,
-  orientation, placement datums, spacing and logical pin mapping across those layouts.
+  spacing and logical pin mapping across those layouts. Mate Mono and Stereo on B.Cu.
+  Mate Dev v2 on F.Cu so the Processor sits above the bench fixture. Reflect both connector
+  locations and same-number pad positions across x = 114 mm in the native board frame.
+  Keep bench probes and the four insulating feet accessible with the Processor installed.
+  Provide matching board-to-board mounting holes and copper clearance for stock fasteners
+  away from J1/J2. Verify tool access, contact engagement and board deflection before release.
   Track the passive J1/J2 coupon design in #110 and physical mating, clearance and continuity
   checks in #111. Design Dev v2 in `hardware/eurorack/dev-v2/` under #112.
   Fit a single 2.7 kΩ coding resistor for front-end ID `0x3` on Dev v2.
   Use Dev v1's selector or Dev v2 resistor rework for alternate ID experiments.
   #128 owns powered exercise of that fixture and Processor v1.
   Run `tools/check_dev_v2_mating.py` in KiCad's Python environment after editing trial
-  connector footprints or locations.
+  connector footprints, locations or support holes.
 - Keep rack power, the left codec audio stage, encoder bias/filtering and Seed-side bypass
   pull-ups on the processor in the mated stack. Dev v2 and Stereo carry the right audio stage
   and its bypass receiver on their I/O boards.

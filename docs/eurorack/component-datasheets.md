@@ -10,6 +10,15 @@
 
 ## Candidates
 
+### Mated stack and Dev v2 bench hardware
+
+| Part                       | Manufacturer drawing                                                                                 | Use                                                                            |
+| -------------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Würth `960100010`          | [Ø4 × 10 mm polyamide spacer](https://www.we-online.com/components/products/datasheet/960100010.pdf) | One per mated stack. Check the length against the measured seated gap.         |
+| BelMetric `MSP2X16SS`      | [M2 × 16 pan-head screw](https://belmetric.com/content/A-PDF_Drawings/MSP2X16SS.pdf)                 | One Ø4 mm-head through screw per support, installed with the compact nut.      |
+| BelMetric `NR2SS`          | [M2 hex nut](https://belmetric.com/content/A-PDF_Drawings/NR2SS.pdf)                                 | One per support. Allow Ø4.62 mm over its nominal 4 mm across-flats corners.    |
+| Würth `970060365`          | [6 mm M3 polyamide standoff](https://www.we-online.com/components/products/datasheet/970060365.pdf)  | Four insulating feet in the Dev v2 corner holes, with short screws from above. |
+
 ### Standalone Dev v1 DIP IC sockets
 
 See the [staged purchases](dev-v1-purchasing-bom.md#dip-ic-sockets) for
