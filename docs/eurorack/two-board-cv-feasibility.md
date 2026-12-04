@@ -26,7 +26,7 @@ and (97.25, 49.50) mm across the wide boards and Dev v2.
 | Dev v1 baseline | All                             | 0                    | 0                         |
 | Dev v2          | 271 / 271                       | 0                    | 0                         |
 | Processing v1   | 197 / 197                       | 108                  | 0                         |
-| Mono v1         | 167 / 167                       | 44                   | 0                         |
+| Mono v1         | 167 / 167                       | 40                   | 0                         |
 | Stereo v1       | 216 / 216                       | 153                  | 0                         |
 
 Counts come from the native KiCad 10.0.8 boards with refill and
@@ -40,10 +40,18 @@ Dev v1 has zero DRC findings. Its Qingpu fabrication drawing correction
 produces identical Gerber and drill geometry to the quote baseline.
 
 The Mono route keeps both left audio links, buffered SEL.CV and
-panel ID continuous across J2. Stereo connects all four J2 audio links,
+panel ID continuous across J2 and closes three local CV op-amp
+feedback connections and the SCL bus. Stereo connects all four J2 audio links,
 both analog rails and the right-channel feedback network. The Stereo
 SEL.CV summing node stays on the rear copper without a via. The
 right codec-output route still needs length and transition review.
+
+The remaining Processing ground work includes getting the Seed VIN
+bypass capacitor C1 and regulator capacitor C82 back to DGND within
+their local power layouts. Stereo needs space for both I²C traces in
+the left-edge channel. In2 carries +12 V there, and In1 provides
+AGND in that part of the board. Keep a continuous digital return
+through the relocated bus corridor.
 
 The wide MCP23017 package did not have a legal position on Mono. The
 routing proof uses a single PCA9531D in a 1.27 mm SOIC-16 on each
