@@ -1,0 +1,911 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "37803c9e-ddfc-5a23-b371-cefb8985119c")
+	(paper "USLetter")
+	(title_block (title "Dev v1 - Unipolar receiver prototype") (rev "Draft"))
+	(lib_symbols
+		(symbol "Device:R"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "R"
+			(at 2.032 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R"
+			(at 0 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.778 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "R_0_1"
+			(rectangle
+				(start -1.016 -2.54)
+				(end 1.016 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "Device:C"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C"
+			(at 0.635 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0.9652 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "C_0_1"
+			(polyline
+				(pts
+					(xy -2.032 0.762) (xy 2.032 0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 -0.762) (xy 2.032 -0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "C_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "Amplifier_Operational:MCP6022"
+		(pin_names
+			(offset 0.127)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "U"
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MCP6022"
+			(at 0 -5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "http://ww1.microchip.com/downloads/en/devicedoc/20001685e.pdf"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Dual Operational Amplifiers, Rail-to-Rail Input/Output, DIP-8/SOIC-8/TSSOP-8"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_locked" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "dual opamp rail-to-rail"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "SOIC*3.9x4.9mm*P1.27mm* DIP*W7.62mm* TO*99* OnSemi*Micro8* TSSOP*3x3mm*P0.65mm* TSSOP*4.4x3mm*P0.65mm* MSOP*3x3mm*P0.65mm* SSOP*3.9x4.9mm*P0.635mm* LFCSP*2x2mm*P0.5mm* *SIP* SOIC*5.3x6.2mm*P1.27mm*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "MCP6022_1_1"
+			(polyline
+				(pts
+					(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(pin output line
+				(at 7.62 0 180)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -7.62 -2.54 0)
+				(length 2.54)
+				(name "-"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -7.62 2.54 0)
+				(length 2.54)
+				(name "+"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "MCP6022_2_1"
+			(polyline
+				(pts
+					(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(pin input line
+				(at -7.62 2.54 0)
+				(length 2.54)
+				(name "+"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -7.62 -2.54 0)
+				(length 2.54)
+				(name "-"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 7.62 0 180)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "MCP6022_3_1"
+			(pin power_in line
+				(at -2.54 -7.62 90)
+				(length 3.81)
+				(name "V-"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at -2.54 7.62 270)
+				(length 3.81)
+				(name "V+"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "T3K_Dev_v1_Receiver:AQW212EH" (pin_names (offset 0) (hide yes)) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no) (property "Reference" "U" (at 0 0 0) (effects (font (size 1.27 1.27)))) (property "Value" "AQW212EH" (at 0 0 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Package_DIP:DIP-8_W7.62mm" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "https://industry.panasonic.com/ap/en/products/control/relay/photomos/number/aqw212eh" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "Panasonic two independently controlled normally-open PhotoMOS contacts" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (symbol "AQW212EH_1_1" (polyline (pts (xy -5.08 0) (xy -3.81 0) (xy 2.54 2.54)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy 3.81 0) (xy 5.08 0)) (stroke (width 0.254) (type default)) (fill (type none))) (circle (center -3.81 0) (radius 0.45) (stroke (width 0.2) (type default)) (fill (type none))) (circle (center 3.81 0) (radius 0.45) (stroke (width 0.2) (type default)) (fill (type none))) (pin passive line (at -10.16 0 0) (length 5.08) (name "A_IN" (effects (font (size 1.12 1.12)))) (number "8" (effects (font (size 1.0 1.0))))) (pin passive line (at 10.16 0 180) (length 5.08) (name "A_OUT" (effects (font (size 1.12 1.12)))) (number "7" (effects (font (size 1.0 1.0)))))) (symbol "AQW212EH_2_1" (polyline (pts (xy -5.08 0) (xy -3.81 0) (xy 2.54 2.54)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy 3.81 0) (xy 5.08 0)) (stroke (width 0.254) (type default)) (fill (type none))) (circle (center -3.81 0) (radius 0.45) (stroke (width 0.2) (type default)) (fill (type none))) (circle (center 3.81 0) (radius 0.45) (stroke (width 0.2) (type default)) (fill (type none))) (pin passive line (at -10.16 0 0) (length 5.08) (name "B_IN" (effects (font (size 1.12 1.12)))) (number "6" (effects (font (size 1.0 1.0))))) (pin passive line (at 10.16 0 180) (length 5.08) (name "B_OUT" (effects (font (size 1.12 1.12)))) (number "5" (effects (font (size 1.0 1.0)))))) (symbol "AQW212EH_3_1" (polyline (pts (xy -12.7 0) (xy -10.41 0)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy -10.41 1.52) (xy -7.87 0) (xy -10.41 -1.52) (xy -10.41 1.52)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy -7.87 -1.52) (xy -7.87 1.52)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy -7.87 0) (xy -5.08 0)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy -8.13 2.03) (xy -6.35 3.81) (xy -6.35 2.79)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy 5.08 0) (xy 7.37 0)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy 7.37 1.52) (xy 9.91 0) (xy 7.37 -1.52) (xy 7.37 1.52)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy 9.91 -1.52) (xy 9.91 1.52)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy 9.91 0) (xy 12.7 0)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy 9.65 2.03) (xy 11.43 3.81) (xy 11.43 2.79)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy -5.08 0) (xy -2.54 0) (xy -2.54 -3.81)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy 2.54 -3.81) (xy 2.54 0) (xy 5.08 0)) (stroke (width 0.254) (type default)) (fill (type none))) (pin passive line (at -17.78 0 0) (length 5.08) (name "LED1+" (effects (font (size 1.12 1.12)))) (number "1" (effects (font (size 1.0 1.0))))) (pin passive line (at -2.54 -7.62 90) (length 3.81) (name "LED1-" (effects (font (size 1.12 1.12)))) (number "2" (effects (font (size 1.0 1.0))))) (pin passive line (at 2.54 -7.62 90) (length 3.81) (name "LED2+" (effects (font (size 1.12 1.12)))) (number "3" (effects (font (size 1.0 1.0))))) (pin passive line (at 17.78 0 180) (length 5.08) (name "LED2-" (effects (font (size 1.12 1.12)))) (number "4" (effects (font (size 1.0 1.0)))))))
+		(symbol "T3K_Dev_v1_Receiver:J111_Onsemi" (pin_names (offset 0) (hide yes)) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no) (property "Reference" "Q" (at 0 0 0) (effects (font (size 1.27 1.27)))) (property "Value" "J111_Onsemi" (at 0 0 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Package_TO_SOT_THT:TO-92_Inline" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "https://www.onsemi.com/download/data-sheet/pdf/j111-d.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "onsemi J111 normally-on N-channel JFET, D-S-G physical order" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (symbol "J111_Onsemi_1_1" (polyline (pts (xy 0 5.08) (xy 0 -5.08)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy -5.08 0) (xy -1.02 0) (xy 0 0)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy -1.78 1.02) (xy 0 0) (xy -1.78 -1.02)) (stroke (width 0.254) (type default)) (fill (type none))) (pin passive line (at 0 10.16 270) (length 5.08) (name "D" (effects (font (size 1.12 1.12)))) (number "1" (effects (font (size 1.0 1.0))))) (pin passive line (at 0 -10.16 90) (length 5.08) (name "S" (effects (font (size 1.12 1.12)))) (number "2" (effects (font (size 1.0 1.0))))) (pin passive line (at -10.16 0 0) (length 5.08) (name "G" (effects (font (size 1.12 1.12)))) (number "3" (effects (font (size 1.0 1.0)))))))
+
+		(symbol "T3K_Processor_Analog:MMBFJ111" (pin_names (offset 0) (hide yes)) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no) (property "Reference" "Q" (at 0 0 0) (effects (font (size 1.27 1.27)))) (property "Value" "MMBFJ111" (at 0 0 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "https://www.onsemi.com/pdf/datasheet/mmbfj113-d.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "onsemi J111 normally-on N-channel JFET, D-S-G physical order" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (symbol "MMBFJ111_1_1" (polyline (pts (xy 0 5.08) (xy 0 -5.08)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy -5.08 0) (xy -1.02 0) (xy 0 0)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy -1.78 1.02) (xy 0 0) (xy -1.78 -1.02)) (stroke (width 0.254) (type default)) (fill (type none))) (pin passive line (at 0 10.16 270) (length 5.08) (name "D" (effects (font (size 1.12 1.12)))) (number "1" (effects (font (size 1.0 1.0))))) (pin passive line (at 0 -10.16 90) (length 5.08) (name "S" (effects (font (size 1.12 1.12)))) (number "2" (effects (font (size 1.0 1.0))))) (pin passive line (at -10.16 0 0) (length 5.08) (name "G" (effects (font (size 1.12 1.12)))) (number "3" (effects (font (size 1.0 1.0))))))))
+	(text "THRSH protected unipolar receiver" (at 16.51 16.51 0) (effects (font (size 2.15 2.15) (bold yes)) (justify left top)) (uuid "3d1fb98c-88b5-57ff-bd8f-5efe7b0247cf"))
+	(text "Qualify relay turn-off, supply slew and shunt timing before connecting Seed3." (at 16.51 23.5 0) (effects (font (size 1.15 1.15)) (justify left top)) (uuid "68b7749e-a64c-5e45-9c7f-bde931289cb0"))
+	(text "Default state with qualification absent: both contacts open, ADC-return J111 on." (at 16.51 27.3 0) (effects (font (size 1.15 1.15)) (justify left top)) (uuid "344999a4-80d1-5193-a7c3-ec32bee26165"))
+	(hierarchical_label "CTRL_5V" (shape passive) (at 29.21 33.02 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "c15d2792-cd06-55c7-9874-775910a75ab5"))
+	(wire (pts (xy 29.21 33.02) (xy 64.77 33.02)) (stroke (width 0) (type default)) (uuid "16bc1887-efe8-5c08-8566-ef062bb9dcef"))
+	(label "CTRL_5V" (at 64.77 33.02 180) (effects (font (size 1.1 1.1)) (justify right bottom)) (uuid "6e00b5f7-f190-5a26-a6e5-25d68254ae0e"))
+	(hierarchical_label "CV_RX_2V8" (shape passive) (at 29.21 38.1 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "76a461d9-9b88-5a87-bce5-ec6941ee6d8d"))
+	(wire (pts (xy 29.21 38.1) (xy 64.77 38.1)) (stroke (width 0) (type default)) (uuid "7b557990-dad2-59d3-8399-58585dd44993"))
+	(label "CV_RX_2V8" (at 64.77 38.1 180) (effects (font (size 1.1 1.1)) (justify right bottom)) (uuid "eb013f1a-9da6-54d7-a4b3-7eff4b7b895a"))
+	(hierarchical_label "CV_RX_REF_2V5" (shape passive) (at 29.21 43.18 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "924e07de-fee1-5079-987b-8951839786d4"))
+	(wire (pts (xy 29.21 43.18) (xy 64.77 43.18)) (stroke (width 0) (type default)) (uuid "8a8341d9-cef7-5f38-868b-3b030e6258a1"))
+	(label "CV_RX_REF_2V5" (at 64.77 43.18 180) (effects (font (size 1.1 1.1)) (justify right bottom)) (uuid "ad0ac53e-e17f-51f7-a812-6ff40057d4bc"))
+	(hierarchical_label "CV_RX_RELAY_N" (shape passive) (at 143.51 33.02 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "fa174032-eb1a-5928-a4ee-77bb7d0623e6"))
+	(wire (pts (xy 143.51 33.02) (xy 179.07 33.02)) (stroke (width 0) (type default)) (uuid "3e2d05e6-cb0c-545b-b40e-1efca417bc8a"))
+	(label "CV_RX_RELAY_N" (at 179.07 33.02 180) (effects (font (size 1.1 1.1)) (justify right bottom)) (uuid "01fde8fb-af16-58f7-9969-26a61cb314a8"))
+	(hierarchical_label "CV_RX_SHUNT_N" (shape passive) (at 143.51 38.1 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "a15b4f3f-e127-54e3-a6fe-ce5efab0fb51"))
+	(wire (pts (xy 143.51 38.1) (xy 179.07 38.1)) (stroke (width 0) (type default)) (uuid "e88c3f67-31b2-59fb-8005-66a55c533357"))
+	(label "CV_RX_SHUNT_N" (at 179.07 38.1 180) (effects (font (size 1.1 1.1)) (justify right bottom)) (uuid "970e674e-c7b1-56c0-ba7c-01d320db154a"))
+	(hierarchical_label "AGND" (shape passive) (at 143.51 43.18 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "ae219d48-1810-5295-a4b6-8ad52cff5ebd"))
+	(wire (pts (xy 143.51 43.18) (xy 179.07 43.18)) (stroke (width 0) (type default)) (uuid "14d07c25-4197-5f04-8e6b-f11bf8c0b0b5"))
+	(label "AGND" (at 179.07 43.18 180) (effects (font (size 1.1 1.1)) (justify right bottom)) (uuid "6f5b2737-3ea6-5fbd-aa79-342f5056b25f"))
+	(symbol (lib_id "T3K_Dev_v1_Receiver:AQW212EH") (at 58.42 68.58 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "31e5fcd1-3675-5523-9940-1aefbb43931b")
+		(property "Reference" "U2802" (at 58.42 63.5 0) (effects (font (size 1.12 1.12))))
+		(property "Value" "AQW212EHAX" (at 58.42 66.04 0) (effects (font (size 1.12 1.12))))
+		(property "Footprint" "T3K_PhotoMOS:AQW212EHAX_SMD_P2.54mm" (at 58.42 68.58 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Datasheet" "https://industry.panasonic.com/ap/en/products/control/relay/photomos/number/aqw212eh" (at 58.42 68.58 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Description" "Two normally-open PhotoMOS contacts and their separate series-driven LEDs." (at 58.42 68.58 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(pin "8" (uuid "c996a4c6-7207-5a3d-a750-a3ae37b1d21b"))
+		(pin "7" (uuid "e3f88f44-464b-56d5-a24c-30425df858a9"))
+		(instances (project "t3k-euro-processor" (path "/63ebadd7-d169-41b8-bfc5-65c296eb725c/d7944948-af88-5f14-bb97-84cfbbfb5ad1/8634104a-3c06-5866-a861-2e9c78ad7d2c" (reference "U2802") (unit 1))))
+	)
+	(global_label "CONTROL_NOISE_GATE_ATT" (shape bidirectional) (at 27.94000 68.58000 0) (effects (font (size 1.02 1.02)) (justify right)) (uuid "fcbe0cc8-32ef-4be1-af17-cfac70988079"))
+	(wire (pts (xy 27.94 68.58) (xy 48.26 68.58)) (stroke (width 0) (type default)) (uuid "1d4fa4c2-010c-511a-8773-14dd2aa810ab"))
+	(wire (pts (xy 68.58 68.58) (xy 78.74 68.58)) (stroke (width 0) (type default)) (uuid "ce8d0a69-37c4-5841-8b29-5fcdff74ddae"))
+	(wire (pts (xy 78.74 68.58) (xy 96.52 68.58)) (stroke (width 0) (type default)) (uuid "3f51c099-7c81-579a-897b-1a07ff196f78"))
+	(junction (at 78.74 68.58) (diameter 0) (color 0 0 0 0) (uuid "4fdba8ef-4b3a-53c6-99c8-15cf9b9c92c5"))
+	(symbol (lib_id "Device:R") (at 78.74 77.47 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "cda307d6-8839-5a9a-b0a5-ffdbb0c72e7c")
+		(property "Reference" "R2813" (at 87.63 74.93 0) (effects (font (size 1.12 1.12))))
+		(property "Value" "47.0 kΩ" (at 87.63 77.47 0) (effects (font (size 1.12 1.12))))
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder" (at 78.74 77.47 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Datasheet" "" (at 78.74 77.47 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Description" "Discharges the amplifier-side input while the relay contact is open." (at 78.74 77.47 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(pin "1" (uuid "8a582b07-3528-5289-b8e3-9ee768debb0f"))
+		(pin "2" (uuid "fe2ef151-6854-5e30-be12-e7150539050c"))
+		(instances (project "t3k-euro-processor" (path "/63ebadd7-d169-41b8-bfc5-65c296eb725c/d7944948-af88-5f14-bb97-84cfbbfb5ad1/8634104a-3c06-5866-a861-2e9c78ad7d2c" (reference "R2813") (unit 1))))
+	)
+	(wire (pts (xy 78.74 68.58) (xy 78.74 73.66)) (stroke (width 0) (type default)) (uuid "5fad9cf7-cef6-53f2-be8e-eca237c608a4"))
+	(wire (pts (xy 78.74 81.28) (xy 78.74 85.09)) (stroke (width 0) (type default)) (uuid "0eef9ce8-40d2-525b-a71a-40b64bd3233a"))
+	(label "AGND" (at 78.74 85.09 0) (effects (font (size 1.1 1.1)) (justify left bottom)) (uuid "6061d9ce-5670-5f90-9a8b-b5ce67fe3af6"))
+	(symbol (lib_id "Device:R") (at 100.33 68.58 90) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "054b53e3-2f59-50eb-b225-7ed3cc4ad743")
+		(property "Reference" "R2814" (at 100.33 63.5 90) (effects (font (size 1.12 1.12))))
+		(property "Value" "100 kΩ" (at 100.33 66.04 90) (effects (font (size 1.12 1.12))))
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder" (at 100.33 68.58 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Datasheet" "" (at 100.33 68.58 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Description" "" (at 100.33 68.58 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(pin "1" (uuid "0bf5bbfc-fca8-5d8e-ac05-24d9632036a0"))
+		(pin "2" (uuid "00ac0593-f33d-5d1b-9220-300723411f7f"))
+		(instances (project "t3k-euro-processor" (path "/63ebadd7-d169-41b8-bfc5-65c296eb725c/d7944948-af88-5f14-bb97-84cfbbfb5ad1/8634104a-3c06-5866-a861-2e9c78ad7d2c" (reference "R2814") (unit 1))))
+	)
+	(symbol (lib_id "Device:R") (at 120.65 59.69 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "f9c9b05d-55e9-560c-b30c-0dfaa000b2b2")
+		(property "Reference" "R2815" (at 129.54 57.15 0) (effects (font (size 1.12 1.12))))
+		(property "Value" "93.1 kΩ" (at 129.54 59.69 0) (effects (font (size 1.12 1.12))))
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder" (at 120.65 59.69 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Datasheet" "" (at 120.65 59.69 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Description" "" (at 120.65 59.69 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(pin "1" (uuid "814aacda-c721-5903-a7cb-042b6b5a5ab8"))
+		(pin "2" (uuid "11cbe543-f4bf-5cc1-8da8-bd7eeba7cebd"))
+		(instances (project "t3k-euro-processor" (path "/63ebadd7-d169-41b8-bfc5-65c296eb725c/d7944948-af88-5f14-bb97-84cfbbfb5ad1/8634104a-3c06-5866-a861-2e9c78ad7d2c" (reference "R2815") (unit 1))))
+	)
+	(wire (pts (xy 120.65 55.88) (xy 113.03 55.88)) (stroke (width 0) (type default)) (uuid "b6d06636-ec08-51ec-ba4d-9456a9ca51bf"))
+	(label "CV_RX_REF_2V5" (at 113.03 55.88 0) (effects (font (size 1.1 1.1)) (justify left bottom)) (uuid "f37ddcea-7ff5-5944-ab2f-5ba40907753b"))
+	(wire (pts (xy 120.65 63.5) (xy 120.65 68.58)) (stroke (width 0) (type default)) (uuid "2d318b22-bc75-548a-8690-6224ab54daeb"))
+	(wire (pts (xy 104.14 68.58) (xy 120.65 68.58)) (stroke (width 0) (type default)) (uuid "561c7c2a-1df9-5a27-8a06-4a677fdaa452"))
+	(wire (pts (xy 120.65 68.58) (xy 139.7 68.58)) (stroke (width 0) (type default)) (uuid "b1364446-cf1b-58d1-9f93-1d16fb72f7ec"))
+	(junction (at 120.65 68.58) (diameter 0) (color 0 0 0 0) (uuid "ebc1c552-82bc-5a1c-ad6e-a26c0e35cc71"))
+	(symbol (lib_id "Amplifier_Operational:MCP6022") (at 147.32 71.12 0) (unit 2)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "3fff20b4-c068-594c-9550-6383eeecbeb7")
+		(property "Reference" "U2803" (at 147.32 66.04 0) (effects (font (size 1.12 1.12))))
+		(property "Value" "MCP6022-I/SN" (at 147.32 68.58 0) (effects (font (size 1.12 1.12))))
+		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm" (at 147.32 71.12 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Datasheet" "https://ww1.microchip.com/downloads/en/DeviceDoc/20001685E.pdf" (at 147.32 71.12 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Description" "Dual rail-to-rail amplifier. One half buffers the offset reference, the other scales the protected input." (at 147.32 71.12 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(pin "5" (uuid "5ed2a375-01d3-5ca2-975d-cc4912813123"))
+		(pin "6" (uuid "1cfac7e9-0995-5621-93c9-3ba304b66214"))
+		(pin "7" (uuid "957aadb8-4881-5394-96e6-5503ad2db261"))
+		(instances (project "t3k-euro-processor" (path "/63ebadd7-d169-41b8-bfc5-65c296eb725c/d7944948-af88-5f14-bb97-84cfbbfb5ad1/8634104a-3c06-5866-a861-2e9c78ad7d2c" (reference "U2803") (unit 2))))
+	)
+	(wire (pts (xy 139.7 73.66) (xy 134.62 73.66)) (stroke (width 0) (type default)) (uuid "4c7d2538-b89c-56d2-8b95-1e17280ada6d"))
+	(wire (pts (xy 134.62 73.66) (xy 134.62 92.71)) (stroke (width 0) (type default)) (uuid "53a33da5-48dc-5983-919a-9a0f7f4042fb"))
+	(symbol (lib_id "Device:R") (at 120.65 92.71 90) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "e14416ae-c7f1-56bf-87e8-dc45b695157e")
+		(property "Reference" "R2818" (at 120.65 87.63 90) (effects (font (size 1.12 1.12))))
+		(property "Value" "10.0 kΩ" (at 120.65 90.17 90) (effects (font (size 1.12 1.12))))
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder" (at 120.65 92.71 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Datasheet" "" (at 120.65 92.71 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Description" "" (at 120.65 92.71 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(pin "1" (uuid "dc20f80e-fe13-50fa-8195-d6f1d130feaf"))
+		(pin "2" (uuid "720c6b7a-ea69-5fda-ac0e-6eacf5d18a98"))
+		(instances (project "t3k-euro-processor" (path "/63ebadd7-d169-41b8-bfc5-65c296eb725c/d7944948-af88-5f14-bb97-84cfbbfb5ad1/8634104a-3c06-5866-a861-2e9c78ad7d2c" (reference "R2818") (unit 1))))
+	)
+	(symbol (lib_id "Device:R") (at 146.05 92.71 90) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "a0c5c7e9-945f-5074-b78b-41c331476de4")
+		(property "Reference" "R2819" (at 146.05 87.63 90) (effects (font (size 1.12 1.12))))
+		(property "Value" "66.5 kΩ" (at 146.05 90.17 90) (effects (font (size 1.12 1.12))))
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder" (at 146.05 92.71 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Datasheet" "" (at 146.05 92.71 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Description" "" (at 146.05 92.71 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(pin "1" (uuid "1b72e2a1-a890-57f9-acef-e1e4c61cbaef"))
+		(pin "2" (uuid "817e1f91-f359-5922-a6c6-e491f195c8d7"))
+		(instances (project "t3k-euro-processor" (path "/63ebadd7-d169-41b8-bfc5-65c296eb725c/d7944948-af88-5f14-bb97-84cfbbfb5ad1/8634104a-3c06-5866-a861-2e9c78ad7d2c" (reference "R2819") (unit 1))))
+	)
+	(wire (pts (xy 124.46 92.71) (xy 134.62 92.71)) (stroke (width 0) (type default)) (uuid "c4377ef1-814c-5f91-9fae-faaa98c5f223"))
+	(wire (pts (xy 134.62 92.71) (xy 142.24 92.71)) (stroke (width 0) (type default)) (uuid "56d386fc-2e6e-5b61-8fa3-5d3053e071e7"))
+	(junction (at 134.62 92.71) (diameter 0) (color 0 0 0 0) (uuid "5a141c00-6e1f-5ce2-bb5b-09bfacb4ff20"))
+	(wire (pts (xy 149.86 92.71) (xy 158.75 92.71)) (stroke (width 0) (type default)) (uuid "81874b17-e725-5954-86e6-27ac8f3668c7"))
+	(wire (pts (xy 158.75 92.71) (xy 158.75 71.12)) (stroke (width 0) (type default)) (uuid "7feee506-54a9-53cc-baa9-4f8f858cbe57"))
+	(symbol (lib_id "Device:R") (at 171.45 71.12 90) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "f6d08f3c-c1e4-5b9b-a904-4ef5d1df7809")
+		(property "Reference" "R2820" (at 171.45 66.04 90) (effects (font (size 1.12 1.12))))
+		(property "Value" "470 Ω" (at 171.45 68.58 90) (effects (font (size 1.12 1.12))))
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder" (at 171.45 71.12 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Datasheet" "" (at 171.45 71.12 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Description" "" (at 171.45 71.12 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(pin "1" (uuid "8bb7b0c4-1361-51af-b6e3-f90bdb188824"))
+		(pin "2" (uuid "28e5b24f-fb34-5f4e-8a76-0231e2bf84ad"))
+		(instances (project "t3k-euro-processor" (path "/63ebadd7-d169-41b8-bfc5-65c296eb725c/d7944948-af88-5f14-bb97-84cfbbfb5ad1/8634104a-3c06-5866-a861-2e9c78ad7d2c" (reference "R2820") (unit 1))))
+	)
+	(wire (pts (xy 154.94 71.12) (xy 158.75 71.12)) (stroke (width 0) (type default)) (uuid "ed9e3612-d2d5-56e0-a670-f9bb3bf91a96"))
+	(wire (pts (xy 158.75 71.12) (xy 167.64 71.12)) (stroke (width 0) (type default)) (uuid "6c18f2cd-52bf-57db-99e3-54ae05d03bc5"))
+	(junction (at 158.75 71.12) (diameter 0) (color 0 0 0 0) (uuid "99081dbc-cfae-57dd-9758-5c2791bf3639"))
+	(symbol (lib_id "Device:C") (at 185.42 82.55 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "61ba397e-9641-5321-9a85-12308cc784ae")
+		(property "Reference" "C2802" (at 194.31 80.01 0) (effects (font (size 1.12 1.12))))
+		(property "Value" "100 nF" (at 194.31 82.55 0) (effects (font (size 1.12 1.12))))
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 185.42 82.55 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Datasheet" "" (at 185.42 82.55 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Description" "Post-gain filter. Choose the alternate only after checking value under bias." (at 185.42 82.55 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(pin "1" (uuid "a58c875e-857c-5748-8c65-c97a50d3df4b"))
+		(pin "2" (uuid "0335ae97-ac67-5734-a99f-a8de4fe08799"))
+		(instances (project "t3k-euro-processor" (path "/63ebadd7-d169-41b8-bfc5-65c296eb725c/d7944948-af88-5f14-bb97-84cfbbfb5ad1/8634104a-3c06-5866-a861-2e9c78ad7d2c" (reference "C2802") (unit 1))))
+	)
+	(wire (pts (xy 175.26 71.12) (xy 185.42 71.12)) (stroke (width 0) (type default)) (uuid "6b5062ba-6f05-5daf-ab25-f69470a02651"))
+	(wire (pts (xy 185.42 71.12) (xy 194.31 71.12)) (stroke (width 0) (type default)) (uuid "9bc0fc49-b0b3-597a-ba01-a9e42603ae7b"))
+	(junction (at 185.42 71.12) (diameter 0) (color 0 0 0 0) (uuid "759bb63c-9da8-5a2d-99c3-ec9da168a11b"))
+	(wire (pts (xy 185.42 71.12) (xy 185.42 78.74)) (stroke (width 0) (type default)) (uuid "ad5fdf48-5770-572b-98f5-0c55bd8b26e2"))
+	(wire (pts (xy 185.42 86.36) (xy 185.42 90.17)) (stroke (width 0) (type default)) (uuid "0410c757-b222-52da-98ae-e5da3e725ebc"))
+	(label "AGND" (at 185.42 90.17 0) (effects (font (size 1.1 1.1)) (justify left bottom)) (uuid "85cf2d01-1621-5350-bc8a-294cac9072f8"))
+	(symbol (lib_id "T3K_Dev_v1_Receiver:AQW212EH") (at 204.47 71.12 0) (unit 2)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "68b1eec8-bc0e-53c9-b408-c39cf717e1c4")
+		(property "Reference" "U2802" (at 204.47 66.04 0) (effects (font (size 1.12 1.12))))
+		(property "Value" "AQW212EHAX" (at 204.47 68.58 0) (effects (font (size 1.12 1.12))))
+		(property "Footprint" "T3K_PhotoMOS:AQW212EHAX_SMD_P2.54mm" (at 204.47 71.12 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Datasheet" "https://industry.panasonic.com/ap/en/products/control/relay/photomos/number/aqw212eh" (at 204.47 71.12 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Description" "Two normally-open PhotoMOS contacts and their separate series-driven LEDs." (at 204.47 71.12 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(pin "6" (uuid "4ca0e97d-0716-5f9d-8b1c-b19e50324d8d"))
+		(pin "5" (uuid "04c52a7a-aef9-54dc-be7e-56f68e179562"))
+		(instances (project "t3k-euro-processor" (path "/63ebadd7-d169-41b8-bfc5-65c296eb725c/d7944948-af88-5f14-bb97-84cfbbfb5ad1/8634104a-3c06-5866-a861-2e9c78ad7d2c" (reference "U2802") (unit 2))))
+	)
+	(symbol (lib_id "Device:R") (at 226.06 71.12 90) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "3a55ec17-2c91-5bc1-adeb-611dc7711d09")
+		(property "Reference" "R2821" (at 226.06 66.04 90) (effects (font (size 1.12 1.12))))
+		(property "Value" "1.50 kΩ" (at 226.06 68.58 90) (effects (font (size 1.12 1.12))))
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder" (at 226.06 71.12 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Datasheet" "" (at 226.06 71.12 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Description" "Filters discharge current after the contact and before the shunt." (at 226.06 71.12 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(pin "1" (uuid "720baeaa-f819-5b67-80bb-b204b5a932d3"))
+		(pin "2" (uuid "979210c2-8eb8-53cf-b739-f0a0f16174fd"))
+		(instances (project "t3k-euro-processor" (path "/63ebadd7-d169-41b8-bfc5-65c296eb725c/d7944948-af88-5f14-bb97-84cfbbfb5ad1/8634104a-3c06-5866-a861-2e9c78ad7d2c" (reference "R2821") (unit 1))))
+	)
+	(wire (pts (xy 214.63 71.12) (xy 222.25 71.12)) (stroke (width 0) (type default)) (uuid "dad24877-bad4-5c94-847e-192151f3dae2"))
+	(wire (pts (xy 229.87 71.12) (xy 237.49 71.12)) (stroke (width 0) (type default)) (uuid "988ad457-5b8c-5429-88e8-b4811a1eef1c"))
+	(wire (pts (xy 237.49 71.12) (xy 241.3 71.12)) (stroke (width 0) (type default)) (uuid "7cca04d2-ae35-5869-8400-302c467a7892"))
+	(junction (at 237.49 71.12) (diameter 0) (color 0 0 0 0) (uuid "a6454c89-6b0d-509b-add2-9b3e41b7349e"))
+	(global_label "CONTROL_NOISE_GATE_ADC" (shape bidirectional) (at 241.30000 71.12000 180) (effects (font (size 1.02 1.02)) (justify left)) (uuid "da8fdebb-208b-4c4d-b875-bf0c91578a96"))
+	(symbol (lib_id "T3K_Processor_Analog:MMBFJ111") (at 237.49 111.76 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "52d354da-6dcb-57ae-b3a6-fcb4e217366f")
+		(property "Reference" "Q2801" (at 237.49 106.68 0) (effects (font (size 1.12 1.12))))
+		(property "Value" "MMBFJ111" (at 237.49 109.22 0) (effects (font (size 1.12 1.12))))
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 237.49 111.76 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/mmbfj113-d.pdf" (at 237.49 111.76 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Description" "Normally conducting N-JFET shunts the output with zero or missing gate drive." (at 237.49 111.76 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(pin "1" (uuid "40d99b81-f0eb-5eb1-a794-b1d9eb247d42"))
+		(pin "2" (uuid "d5fd54aa-a587-519d-b7a5-b6cc8e66eb22"))
+		(pin "3" (uuid "faba3ea3-1a4b-5227-b053-8e54dd088432"))
+		(instances (project "t3k-euro-processor" (path "/63ebadd7-d169-41b8-bfc5-65c296eb725c/d7944948-af88-5f14-bb97-84cfbbfb5ad1/8634104a-3c06-5866-a861-2e9c78ad7d2c" (reference "Q2801") (unit 1))))
+	)
+	(wire (pts (xy 237.49 71.12) (xy 237.49 101.6)) (stroke (width 0) (type default)) (uuid "4914df04-f4fc-5b24-99c7-69bba7e66f56"))
+	(wire (pts (xy 237.49 121.92) (xy 237.49 128.27)) (stroke (width 0) (type default)) (uuid "a09f0fde-4c93-5e49-bb76-e973a39782dc"))
+	(label "AGND" (at 237.49 128.27 0) (effects (font (size 1.1 1.1)) (justify left bottom)) (uuid "386f11c8-6ac2-55cb-b9a7-529f809709f7"))
+	(symbol (lib_id "Device:R") (at 218.44 123.19 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "222b6d4b-c5a1-5275-9cb3-112fd6b5f280")
+		(property "Reference" "R2822" (at 227.33 120.65 0) (effects (font (size 1.12 1.12))))
+		(property "Value" "22.0 kΩ" (at 227.33 123.19 0) (effects (font (size 1.12 1.12))))
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder" (at 218.44 123.19 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Datasheet" "" (at 218.44 123.19 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Description" "Returns gate to ground quickly when negative qualification is removed." (at 218.44 123.19 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(pin "1" (uuid "4e80a3ae-e2a4-52b9-b8f5-437a803334c7"))
+		(pin "2" (uuid "e7c2941b-e7c4-5c47-8824-b3edaef335bf"))
+		(instances (project "t3k-euro-processor" (path "/63ebadd7-d169-41b8-bfc5-65c296eb725c/d7944948-af88-5f14-bb97-84cfbbfb5ad1/8634104a-3c06-5866-a861-2e9c78ad7d2c" (reference "R2822") (unit 1))))
+	)
+	(wire (pts (xy 218.44 119.38) (xy 218.44 111.76)) (stroke (width 0) (type default)) (uuid "f29c38f2-a047-501f-b608-7281237ca402"))
+	(wire (pts (xy 218.44 111.76) (xy 227.33 111.76)) (stroke (width 0) (type default)) (uuid "4208a83c-037b-5914-bb38-51f9194cc965"))
+	(junction (at 218.44 111.76) (diameter 0) (color 0 0 0 0) (uuid "beb3a240-2d2c-5714-9a7a-5b1ca773ab4b"))
+	(wire (pts (xy 218.44 111.76) (xy 200.66 111.76)) (stroke (width 0) (type default)) (uuid "72f9221a-1454-571b-ab97-ff5dbef82d3e"))
+	(label "CV_RX_SHUNT_N" (at 200.66 111.76 0) (effects (font (size 1.1 1.1)) (justify left bottom)) (uuid "66bf242b-4993-5f91-a756-d6c1b1561c12"))
+	(wire (pts (xy 218.44 127) (xy 218.44 132.08)) (stroke (width 0) (type default)) (uuid "04cf49b4-3c27-580c-8007-624d9305fbd9"))
+	(label "AGND" (at 218.44 132.08 0) (effects (font (size 1.1 1.1)) (justify left bottom)) (uuid "04860cef-6940-5d0b-9540-73934ef68b9e"))
+	(symbol (lib_id "Device:R") (at 33.02 115.57 90) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "f72044ba-3abb-5c6c-860e-09c172048a97")
+		(property "Reference" "R2816" (at 33.02 110.49 90) (effects (font (size 1.12 1.12))))
+		(property "Value" "10.5 kΩ" (at 33.02 113.03 90) (effects (font (size 1.12 1.12))))
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder" (at 33.02 115.57 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Datasheet" "" (at 33.02 115.57 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Description" "" (at 33.02 115.57 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(pin "1" (uuid "e6c9f20e-2dec-56e4-9cea-b58ca6815c7e"))
+		(pin "2" (uuid "238962aa-e55d-55de-b92e-c18f87f87c71"))
+		(instances (project "t3k-euro-processor" (path "/63ebadd7-d169-41b8-bfc5-65c296eb725c/d7944948-af88-5f14-bb97-84cfbbfb5ad1/8634104a-3c06-5866-a861-2e9c78ad7d2c" (reference "R2816") (unit 1))))
+	)
+	(symbol (lib_id "Device:R") (at 50.8 125.73 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "c356b63c-da17-5149-a8b1-772d7bf4e406")
+		(property "Reference" "R2817" (at 59.69 123.19 0) (effects (font (size 1.12 1.12))))
+		(property "Value" "16.9 kΩ" (at 59.69 125.73 0) (effects (font (size 1.12 1.12))))
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder" (at 50.8 125.73 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Datasheet" "" (at 50.8 125.73 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Description" "" (at 50.8 125.73 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(pin "1" (uuid "b1fb850f-2602-5963-aa45-c82e81969025"))
+		(pin "2" (uuid "e6bc17e2-8346-5857-abe7-5c4f3dd87819"))
+		(instances (project "t3k-euro-processor" (path "/63ebadd7-d169-41b8-bfc5-65c296eb725c/d7944948-af88-5f14-bb97-84cfbbfb5ad1/8634104a-3c06-5866-a861-2e9c78ad7d2c" (reference "R2817") (unit 1))))
+	)
+	(wire (pts (xy 29.21 115.57) (xy 20.32 115.57)) (stroke (width 0) (type default)) (uuid "23335321-1347-5ae1-beff-0711f69bc716"))
+	(label "CV_RX_REF_2V5" (at 20.32 115.57 0) (effects (font (size 1.1 1.1)) (justify left bottom)) (uuid "ac0ea423-adf2-5b10-9d15-761881cef1ab"))
+	(wire (pts (xy 36.83 115.57) (xy 50.8 115.57)) (stroke (width 0) (type default)) (uuid "d2eebdde-710b-5841-b7de-6d27372ac589"))
+	(wire (pts (xy 50.8 115.57) (xy 68.58 115.57)) (stroke (width 0) (type default)) (uuid "1bb3027a-6c17-5310-8f34-a4176373ac60"))
+	(junction (at 50.8 115.57) (diameter 0) (color 0 0 0 0) (uuid "cba1bdc8-9b9a-5cfd-95e0-1a85c50e16e0"))
+	(wire (pts (xy 50.8 115.57) (xy 50.8 121.92)) (stroke (width 0) (type default)) (uuid "100b930a-2fb9-51a2-85dc-8eaa398754df"))
+	(wire (pts (xy 50.8 129.54) (xy 50.8 134.62)) (stroke (width 0) (type default)) (uuid "d2fa6778-aecd-58b4-964f-ee7ff98cd26d"))
+	(label "AGND" (at 50.8 134.62 0) (effects (font (size 1.1 1.1)) (justify left bottom)) (uuid "1d4cce55-1784-5eac-9b22-ffaf3f3729b0"))
+	(symbol (lib_id "Amplifier_Operational:MCP6022") (at 76.2 118.11 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "8531bb38-7302-5d66-8082-760c386858a7")
+		(property "Reference" "U2803" (at 76.2 113.03 0) (effects (font (size 1.12 1.12))))
+		(property "Value" "MCP6022-I/SN" (at 76.2 115.57 0) (effects (font (size 1.12 1.12))))
+		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm" (at 76.2 118.11 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Datasheet" "https://ww1.microchip.com/downloads/en/DeviceDoc/20001685E.pdf" (at 76.2 118.11 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Description" "Dual rail-to-rail amplifier. One half buffers the offset reference, the other scales the protected input." (at 76.2 118.11 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(pin "1" (uuid "1767fd97-527f-50d2-b111-889b1efc8dbe"))
+		(pin "2" (uuid "d88a6201-eb49-5eb2-8bec-e2522c338edc"))
+		(pin "3" (uuid "b7ce07b2-e5ba-5b5b-be07-abd2c464fd0c"))
+		(instances (project "t3k-euro-processor" (path "/63ebadd7-d169-41b8-bfc5-65c296eb725c/d7944948-af88-5f14-bb97-84cfbbfb5ad1/8634104a-3c06-5866-a861-2e9c78ad7d2c" (reference "U2803") (unit 1))))
+	)
+	(wire (pts (xy 68.58 120.65) (xy 60.96 120.65)) (stroke (width 0) (type default)) (uuid "35def1a0-0c5e-5b23-95af-c0b1dc47b909"))
+	(wire (pts (xy 60.96 120.65) (xy 60.96 139.7)) (stroke (width 0) (type default)) (uuid "06eb2826-221d-5ff1-834d-1a4c67626d9a"))
+	(wire (pts (xy 60.96 139.7) (xy 88.9 139.7)) (stroke (width 0) (type default)) (uuid "f2d0d0d6-220f-571a-bd21-5bd38e81efc0"))
+	(wire (pts (xy 88.9 139.7) (xy 88.9 118.11)) (stroke (width 0) (type default)) (uuid "279464dd-d842-5c29-afe1-91fd09e891c2"))
+	(wire (pts (xy 83.82 118.11) (xy 88.9 118.11)) (stroke (width 0) (type default)) (uuid "3117526d-fdaf-5407-91e1-b0b0c4d5a9d7"))
+	(wire (pts (xy 88.9 118.11) (xy 99.06 118.11)) (stroke (width 0) (type default)) (uuid "5eb7e61d-6810-5ac6-b70a-bc6082c6afa9"))
+	(wire (pts (xy 99.06 118.11) (xy 99.06 92.71)) (stroke (width 0) (type default)) (uuid "f2e20d7d-7e75-59c6-a51c-3c815ab2881b"))
+	(wire (pts (xy 99.06 92.71) (xy 116.84 92.71)) (stroke (width 0) (type default)) (uuid "405ff616-1623-51bd-a514-b2ef2961ae3a"))
+	(junction (at 88.9 118.11) (diameter 0) (color 0 0 0 0) (uuid "b2775d72-d5e4-52d0-ac11-6ce16f27d44f"))
+	(text "Relay LED drive" (at 17.78 147.32 0) (effects (font (size 1.38 1.38) (bold yes)) (justify left top)) (uuid "f1f181c6-1baa-52ff-b87c-47007b1f30ef"))
+	(text "Amplifier supply / local bypass" (at 115.57 141 0) (effects (font (size 1.38 1.38) (bold yes)) (justify left top)) (uuid "38e08727-3b22-5762-a00c-d60cec19aff1"))
+	(symbol (lib_id "Device:R") (at 30.48 158.75 90) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "aca9f5a6-fc0d-5e81-beb4-cd25169e62ca")
+		(property "Reference" "R2812" (at 30.48 153.67 90) (effects (font (size 1.12 1.12))))
+		(property "Value" "300 Ω" (at 30.48 156.21 90) (effects (font (size 1.12 1.12))))
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder" (at 30.48 158.75 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Datasheet" "" (at 30.48 158.75 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Description" "Trial limits current through the paired PhotoMOS LEDs." (at 30.48 158.75 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(pin "1" (uuid "081833e1-fefa-50ab-8ea3-3c3456198c48"))
+		(pin "2" (uuid "86857b51-dfcb-5357-8a5a-e2d359a89c92"))
+		(instances (project "t3k-euro-processor" (path "/63ebadd7-d169-41b8-bfc5-65c296eb725c/d7944948-af88-5f14-bb97-84cfbbfb5ad1/8634104a-3c06-5866-a861-2e9c78ad7d2c" (reference "R2812") (unit 1))))
+	)
+	(wire (pts (xy 26.67 158.75) (xy 17.78 158.75)) (stroke (width 0) (type default)) (uuid "5e8bd55c-f242-5aab-9d8b-1871e652c51a"))
+	(label "CTRL_5V" (at 17.78 158.75 0) (effects (font (size 1.1 1.1)) (justify left bottom)) (uuid "5516ba56-7df3-5b67-b7cb-8e6489817e57"))
+	(wire (pts (xy 34.29 158.75) (xy 44.45 158.75)) (stroke (width 0) (type default)) (uuid "7ea83ac5-7579-5e40-a0b1-2c87f4c5e33f"))
+	(symbol (lib_id "T3K_Dev_v1_Receiver:AQW212EH") (at 62.23 158.75 0) (unit 3)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "8518b401-6c56-585c-b9ad-da27607c343e")
+		(property "Reference" "U2802" (at 62.23 153.67 0) (effects (font (size 1.12 1.12))))
+		(property "Value" "AQW212EHAX" (at 62.23 156.21 0) (effects (font (size 1.12 1.12))))
+		(property "Footprint" "T3K_PhotoMOS:AQW212EHAX_SMD_P2.54mm" (at 62.23 158.75 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Datasheet" "https://industry.panasonic.com/ap/en/products/control/relay/photomos/number/aqw212eh" (at 62.23 158.75 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Description" "Two normally-open PhotoMOS contacts and their separate series-driven LEDs." (at 62.23 158.75 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(pin "1" (uuid "bce141e7-5281-57dc-92a7-48cfe02df205"))
+		(pin "2" (uuid "05aa25fd-fdd4-52fd-9a14-03caab10b47f"))
+		(pin "3" (uuid "68a19842-4b8a-5910-8a9a-743a9c77cb67"))
+		(pin "4" (uuid "ba95a5a0-b5c8-5025-b41f-f67ffd53c8a0"))
+		(instances (project "t3k-euro-processor" (path "/63ebadd7-d169-41b8-bfc5-65c296eb725c/d7944948-af88-5f14-bb97-84cfbbfb5ad1/8634104a-3c06-5866-a861-2e9c78ad7d2c" (reference "U2802") (unit 3))))
+	)
+	(wire (pts (xy 59.69 166.37) (xy 59.69 172.72)) (stroke (width 0) (type default)) (uuid "0e3ebfab-51c3-5f4b-a2b0-b72a3549b901"))
+	(wire (pts (xy 59.69 172.72) (xy 64.77 172.72)) (stroke (width 0) (type default)) (uuid "cae851ad-912f-5592-baee-674ec8fdc6d8"))
+	(wire (pts (xy 64.77 172.72) (xy 64.77 166.37)) (stroke (width 0) (type default)) (uuid "8ee4a12c-a4e2-5b60-ae19-de75187e59db"))
+	(wire (pts (xy 80.01 158.75) (xy 100.33 158.75)) (stroke (width 0) (type default)) (uuid "3f18b90c-1ad8-5441-bb6a-b220b2268bec"))
+	(label "CV_RX_RELAY_N" (at 100.33 158.75 0) (effects (font (size 1.1 1.1)) (justify right bottom)) (uuid "2d50d177-4001-5b82-8d04-335583697ad9"))
+	(symbol (lib_id "Amplifier_Operational:MCP6022") (at 124.46 158.75 0) (unit 3)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "6a07203e-e240-5fd3-bea8-7904e117de11")
+		(property "Reference" "U2803" (at 124.46 153.67 0) (effects (font (size 1.12 1.12))))
+		(property "Value" "MCP6022-I/SN" (at 124.46 156.21 0) (effects (font (size 1.12 1.12))))
+		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm" (at 124.46 158.75 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Datasheet" "https://ww1.microchip.com/downloads/en/DeviceDoc/20001685E.pdf" (at 124.46 158.75 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Description" "Dual rail-to-rail amplifier. One half buffers the offset reference, the other scales the protected input." (at 124.46 158.75 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(pin "4" (uuid "d698bfc7-54e8-54f1-9bc9-1cbc08853cdd"))
+		(pin "8" (uuid "532a73b1-c397-55ed-b174-88cb7fd18bdf"))
+		(instances (project "t3k-euro-processor" (path "/63ebadd7-d169-41b8-bfc5-65c296eb725c/d7944948-af88-5f14-bb97-84cfbbfb5ad1/8634104a-3c06-5866-a861-2e9c78ad7d2c" (reference "U2803") (unit 3))))
+	)
+	(symbol (lib_id "Device:C") (at 146.05 158.75 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "b20baa51-79c9-53eb-824a-f5d2064103d7")
+		(property "Reference" "C2803" (at 154.94 156.21 0) (effects (font (size 1.12 1.12))))
+		(property "Value" "100 nF" (at 154.94 158.75 0) (effects (font (size 1.12 1.12))))
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 146.05 158.75 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Datasheet" "" (at 146.05 158.75 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Description" "Place at MCP6022 pins 8/4." (at 146.05 158.75 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(pin "1" (uuid "c62d57a8-94e3-5f5d-b6a3-c8faa92f7b12"))
+		(pin "2" (uuid "89027a71-cc92-5b3d-ac47-40fd2033db67"))
+		(instances (project "t3k-euro-processor" (path "/63ebadd7-d169-41b8-bfc5-65c296eb725c/d7944948-af88-5f14-bb97-84cfbbfb5ad1/8634104a-3c06-5866-a861-2e9c78ad7d2c" (reference "C2803") (unit 1))))
+	)
+	(wire (pts (xy 121.92 151.13) (xy 146.05 151.13)) (stroke (width 0) (type default)) (uuid "6a92e3c6-a262-5ef8-bbe3-045375af6fb3"))
+	(wire (pts (xy 146.05 151.13) (xy 146.05 154.94)) (stroke (width 0) (type default)) (uuid "202241c3-c75b-5a87-bd6d-8d6211170c7f"))
+	(wire (pts (xy 146.05 151.13) (xy 157.48 151.13)) (stroke (width 0) (type default)) (uuid "613ceb30-2527-57a2-9109-3f4bf75e30de"))
+	(label "CV_RX_2V8" (at 157.48 151.13 0) (effects (font (size 1.1 1.1)) (justify right bottom)) (uuid "4239c6de-fdb8-52af-b373-d1b0c4846e48"))
+	(junction (at 146.05 151.13) (diameter 0) (color 0 0 0 0) (uuid "677a8f4c-04cf-5163-a265-d54e0f5c2a16"))
+	(wire (pts (xy 121.92 166.37) (xy 146.05 166.37)) (stroke (width 0) (type default)) (uuid "e0caeb14-d985-5ad4-9e16-0acbb0697023"))
+	(wire (pts (xy 146.05 166.37) (xy 146.05 162.56)) (stroke (width 0) (type default)) (uuid "ef69b25e-f2fd-54c6-ab96-5ac90b7c9ea3"))
+	(wire (pts (xy 146.05 166.37) (xy 157.48 166.37)) (stroke (width 0) (type default)) (uuid "36ad5124-5d31-5ec2-a19e-531664d4594f"))
+	(label "AGND" (at 157.48 166.37 0) (effects (font (size 1.1 1.1)) (justify right bottom)) (uuid "97f19a76-be82-51e5-84e5-7fc7a161fcdc"))
+	(junction (at 146.05 166.37) (diameter 0) (color 0 0 0 0) (uuid "8f9f76b6-71ea-507d-b24c-f6e3fdd7c2a0"))
+	(text "Exercise ±15 V faults and both rail orders with ADC LINK open." (at 16.51 179.07 0) (effects (font (size 1.12 1.12)) (justify left top)) (uuid "ea805c6e-628e-5052-9759-2566677258d4"))
+	(text "Existing 47 kΩ ADC-side pulldown remains downstream of ADC LINK." (at 16.51 183 0) (effects (font (size 1.12 1.12)) (justify left top)) (uuid "d45390d9-a43c-526a-9621-6a9223f6c30e"))
+	(embedded_fonts no)
+)

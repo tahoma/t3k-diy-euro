@@ -1,0 +1,389 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "ed7c604e-b976-5af4-b20a-49572430e697")
+	(paper "USLetter")
+	(title_block (title "SEL.CV panel input and presence"))
+	(lib_symbols
+		(symbol "T3K_Selector_CV:Qingpu_TS_normalled"
+			(pin_names
+				(offset 0.62)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.08 1.08)
+					)
+				)
+			)
+			(property "Value" "Qingpu_TS_normalled"
+				(at 0 7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.08 1.08)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Qingpu_TS_normalled_0_1"
+				(rectangle
+					(start -8.89 5.08)
+					(end 8.89 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "Qingpu_TS_normalled_1_1"
+				(pin passive line
+					(at 11.43 -2.54 180)
+					(length 2.54)
+					(name "Sleeve"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "S"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 11.43 2.54 180)
+					(length 2.54)
+					(name "Tip"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "T"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 11.43 0 180)
+					(length 2.54)
+					(name "Normal"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "TN"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Connector:TestPoint"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.762)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "TP"
+				(at 0 6.858 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TestPoint"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "test point"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "test point tp"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Pin* Test*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TestPoint_0_1"
+				(circle
+					(center 0 3.302)
+					(radius 0.762)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TestPoint_1_1"
+				(pin passive line
+					(at 0 0 90)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(text "SEL.CV input board" (at 19.05 16.51 0) (effects (font (size 1.4 1.4)) (justify left top)) (uuid "4cce5cc8-9b17-5836-adaf-65c35e388d1d"))
+	(text "The tip feeds the 2.2 MΩ buffer. The normal feeds independent plug detection." (at 19.05 23.81 0) (effects (font (size 1.15 1.15)) (justify left top)) (uuid "e34a392f-76bf-5e41-8c9e-adb58b6dd7b6"))
+	(text "The external contacts carry the buffered analog output and the panel presence flag." (at 19.05 30.16 0) (effects (font (size 1.15 1.15)) (justify left top)) (uuid "9a72d248-7745-5bb9-a04c-ad8f949d723a"))
+	(symbol (lib_id "T3K_Selector_CV:Qingpu_TS_normalled") (at 53.34 58.42 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "c6edddb1-7040-5657-bdfc-4443ceaea2fc")
+		(property "Reference" "J1101" (at 53.34 48.26 0) (effects (font (size 1.1 1.1))))
+		(property "Value" "WQP-WQP518MA" (at 53.34 50.8 0) (effects (font (size 1.1 1.1))))
+		(property "Footprint" "T3K_Dev_Controls:Jack_Qingpu_WQP518MA_Normalled" (at 53.34 58.42 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(property "Datasheet" "https://www.taydaelectronics.com/datasheets/files/w-qp-518ma_drawings.pdf" (at 53.34 58.42 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(property "Description" "" (at 53.34 58.42 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(pin "T" (uuid "0c2a7a02-4d41-59a1-9531-e4bfa18e40c9"))
+		(pin "TN" (uuid "6eee150c-4483-5721-a555-a1fc0fcbc5e9"))
+		(pin "S" (uuid "ed608d31-a4ff-57f9-b483-ffdfcfe45f7c"))
+		(instances
+			(project "t3k-euro-dev-v2" (path "/13042eb3-eb45-587c-b320-c80b4bfafb77/d193ffa9-64df-418a-9b34-0006172a5127" (reference "J1101") (unit 1)))
+			(project "t3k-euro-mono-v1-io" (path "/0ec62006-6ea7-422e-a961-b54f741078bd/d193ffa9-64df-418a-9b34-0006172a5127" (reference "J1101") (unit 1)))
+			(project "t3k-euro-stereo-v1-io" (path "/7216be87-4c7e-4f09-b7c2-2ad3c0e1da91/d193ffa9-64df-418a-9b34-0006172a5127" (reference "J1101") (unit 1)))
+		)
+	)
+	(wire (pts (xy 64.77 55.88) (xy 93.98 55.88)) (stroke (width 0) (type default)) (uuid "a5a47b3f-abd7-5dc4-8e78-1e080e72d362"))
+	(label "SEL_TIP_RAW" (at 93.98 55.88 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "85e55b5c-d20b-561d-a7ad-aa7981d72cbe"))
+	(wire (pts (xy 64.77 58.42) (xy 101.6 58.42)) (stroke (width 0) (type default)) (uuid "cfab76f6-f502-5b29-8b6c-74ec64a83c3e"))
+	(label "SEL_NORMAL_RAW" (at 101.6 58.42 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "262358a1-0fec-543a-a9e6-64d0587ed8db"))
+	(wire (pts (xy 64.77 60.96) (xy 85.09 60.96)) (stroke (width 0) (type default)) (uuid "4725e3cc-8090-54b4-80f6-1302b57bca32"))
+	(label "AGND" (at 85.09 60.96 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "ffa99183-2b42-512e-9229-0c89d1087dd9"))
+	(sheet (at 50.8 88.9) (size 53.34 35.56) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (stroke (width 0) (type default)) (fill (color 0 0 0 0)) (uuid "e585bdd9-f39e-5635-8974-ee181f66f843")
+		(property "Sheetname" "Local supply and references" (at 50.8 87.63 0) (effects (font (size 1 1)) (justify left bottom)))
+		(property "Sheetfile" "sel-cv-power.kicad_sch" (at 50.8 125.73 0) (effects (font (size 1 1)) (justify left top)))
+		(pin "CTRL_5V" input (at 50.8 93.98 180) (effects (font (size 0.95 0.95)) (justify left)) (uuid "0211cc65-fd15-5503-a3a2-2761b5497313"))
+		(pin "AGND" passive (at 50.8 99.06 180) (effects (font (size 0.95 0.95)) (justify left)) (uuid "fabfc1a5-fa1f-5d4c-b97e-36daeab73dcc"))
+		(pin "SEL_QUAL_5V" output (at 104.14 93.98 0) (effects (font (size 0.95 0.95)) (justify right)) (uuid "5d704fec-a354-5d53-87f1-d5ac7a7ac340"))
+		(pin "SEL_ANALOG_3V" output (at 104.14 99.06 0) (effects (font (size 0.95 0.95)) (justify right)) (uuid "216a84fe-7d97-5240-8d64-8871e6cbfbad"))
+		(pin "SEL_VREF_A" output (at 104.14 104.14 0) (effects (font (size 0.95 0.95)) (justify right)) (uuid "bee15c03-f5cb-582f-84dc-bee395513c76"))
+		(pin "SEL_VREF_B" output (at 104.14 109.22 0) (effects (font (size 0.95 0.95)) (justify right)) (uuid "6629eada-17e5-5510-841a-5abc7686adeb"))
+		(instances
+			(project "t3k-euro-dev-v2" (path "/13042eb3-eb45-587c-b320-c80b4bfafb77/d193ffa9-64df-418a-9b34-0006172a5127" (page "15")))
+			(project "t3k-euro-mono-v1-io" (path "/0ec62006-6ea7-422e-a961-b54f741078bd/d193ffa9-64df-418a-9b34-0006172a5127" (page "15")))
+			(project "t3k-euro-stereo-v1-io" (path "/7216be87-4c7e-4f09-b7c2-2ad3c0e1da91/d193ffa9-64df-418a-9b34-0006172a5127" (page "15")))
+		)
+	)
+	(wire (pts (xy 50.8 93.98) (xy 26.67 93.98)) (stroke (width 0) (type default)) (uuid "95e760e7-cef4-5fa4-a134-eb47b718947b"))
+	(label "CTRL_5V" (at 26.67 93.98 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "da2ad9f0-ef55-5175-bc33-81497b47af72"))
+	(wire (pts (xy 50.8 99.06) (xy 26.67 99.06)) (stroke (width 0) (type default)) (uuid "4e7ed96c-c50b-54ed-ad4d-1a6c3e604c65"))
+	(label "AGND" (at 26.67 99.06 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "883008ce-dbca-5088-a833-329fc9435f2b"))
+	(wire (pts (xy 104.14 93.98) (xy 114.3 93.98)) (stroke (width 0) (type default)) (uuid "af730855-fd32-57ed-a46b-2c6af297ea22"))
+	(label "SEL_QUAL_5V" (at 114.3 93.98 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "47c2f953-4a24-58f2-bb3f-3d54fe296b0d"))
+	(wire (pts (xy 104.14 99.06) (xy 114.3 99.06)) (stroke (width 0) (type default)) (uuid "cab7b2f0-0f01-5afb-9cbc-bbf35bd159d6"))
+	(label "SEL_ANALOG_3V" (at 114.3 99.06 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "58fc29e7-24b8-5cda-916b-baca6b5bda29"))
+	(wire (pts (xy 104.14 104.14) (xy 114.3 104.14)) (stroke (width 0) (type default)) (uuid "46949ad9-bc92-585b-aad1-0c4f8e02a8e5"))
+	(label "SEL_VREF_A" (at 114.3 104.14 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "af110f38-238f-50e2-8a70-745f803331eb"))
+	(wire (pts (xy 104.14 109.22) (xy 114.3 109.22)) (stroke (width 0) (type default)) (uuid "4ceaa044-522c-5c57-be46-e52b74b33571"))
+	(label "SEL_VREF_B" (at 114.3 109.22 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "b2853050-477e-5dc3-b97d-f3928fdcf8b1"))
+	(sheet (at 177.8 88.9) (size 53.34 40.64) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (stroke (width 0) (type default)) (fill (color 0 0 0 0)) (uuid "dbb0e9db-d684-5a99-918f-1dc4b2b5828a")
+		(property "Sheetname" "Guarded input and buffer" (at 177.8 87.63 0) (effects (font (size 1 1)) (justify left bottom)))
+		(property "Sheetfile" "sel-cv-input.kicad_sch" (at 177.8 130.81 0) (effects (font (size 1 1)) (justify left top)))
+		(pin "SEL_TIP_RAW" input (at 177.8 93.98 180) (effects (font (size 0.95 0.95)) (justify left)) (uuid "47b05d22-5939-5b2a-8148-e521fc6e6394"))
+		(pin "AGND" passive (at 177.8 99.06 180) (effects (font (size 0.95 0.95)) (justify left)) (uuid "72552654-29c0-5439-9d11-3d51c7728d69"))
+		(pin "SEL_ANALOG_3V" input (at 177.8 104.14 180) (effects (font (size 0.95 0.95)) (justify left)) (uuid "74a02435-fa88-567c-93e4-b275a807b83d"))
+		(pin "SEL_VREF_A" input (at 177.8 109.22 180) (effects (font (size 0.95 0.95)) (justify left)) (uuid "36314325-f427-5d5e-bf71-b5a84bb7d720"))
+		(pin "SEL_VREF_B" input (at 177.8 114.3 180) (effects (font (size 0.95 0.95)) (justify left)) (uuid "b813865d-fb14-517d-9727-57e5e5ebd0fd"))
+		(pin "SEL_CV_BUFFERED" output (at 231.14 93.98 0) (effects (font (size 0.95 0.95)) (justify right)) (uuid "ceec1c64-0f77-5095-8780-5ed5ef1dffe8"))
+		(instances
+			(project "t3k-euro-dev-v2" (path "/13042eb3-eb45-587c-b320-c80b4bfafb77/d193ffa9-64df-418a-9b34-0006172a5127" (page "16")))
+			(project "t3k-euro-mono-v1-io" (path "/0ec62006-6ea7-422e-a961-b54f741078bd/d193ffa9-64df-418a-9b34-0006172a5127" (page "16")))
+			(project "t3k-euro-stereo-v1-io" (path "/7216be87-4c7e-4f09-b7c2-2ad3c0e1da91/d193ffa9-64df-418a-9b34-0006172a5127" (page "16")))
+		)
+	)
+	(wire (pts (xy 177.8 93.98) (xy 153.67 93.98)) (stroke (width 0) (type default)) (uuid "ce9ee5fc-902c-5c72-a577-9943c973bdf7"))
+	(label "SEL_TIP_RAW" (at 153.67 93.98 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "55b5e7ed-41a7-5780-8733-34b6d24a3d60"))
+	(wire (pts (xy 177.8 99.06) (xy 153.67 99.06)) (stroke (width 0) (type default)) (uuid "ef8e844b-d642-5aeb-8504-959e52ac6817"))
+	(label "AGND" (at 153.67 99.06 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "d099759b-cd8f-56f5-9bc2-012a648be7fb"))
+	(wire (pts (xy 177.8 104.14) (xy 153.67 104.14)) (stroke (width 0) (type default)) (uuid "4784725b-a884-557f-8748-027454e0c6a7"))
+	(label "SEL_ANALOG_3V" (at 153.67 104.14 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "ea547545-b61f-5716-a0eb-b4198116fd37"))
+	(wire (pts (xy 177.8 109.22) (xy 153.67 109.22)) (stroke (width 0) (type default)) (uuid "51b1c4ce-9a03-5a55-89e1-9b3fee727a57"))
+	(label "SEL_VREF_A" (at 153.67 109.22 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "a2137a99-4d5c-528f-88fd-179702dbbd8e"))
+	(wire (pts (xy 177.8 114.3) (xy 153.67 114.3)) (stroke (width 0) (type default)) (uuid "3f288059-2f9c-5e7e-a6c5-d7a3269d9c9a"))
+	(label "SEL_VREF_B" (at 153.67 114.3 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "2ecd27ba-1d98-5138-b73c-4636e778b08f"))
+	(wire (pts (xy 231.14 93.98) (xy 241.3 93.98)) (stroke (width 0) (type default)) (uuid "c0121487-048b-584f-9ee3-078dd6446040"))
+	(label "SEL_CV_BUFFERED" (at 241.3 93.98 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "ff3f0944-d9c9-5b31-b317-746b00d55f26"))
+	(sheet (at 177.8 140.97) (size 53.34 35.56) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (stroke (width 0) (type default)) (fill (color 0 0 0 0)) (uuid "83eb6bc8-55bb-5bc7-abcf-def2c6f12f19")
+		(property "Sheetname" "Plug detection and panel flag" (at 177.8 139.70 0) (effects (font (size 1 1)) (justify left bottom)))
+		(property "Sheetfile" "sel-cv-presence.kicad_sch" (at 177.8 177.80 0) (effects (font (size 1 1)) (justify left top)))
+		(pin "SEL_NORMAL_RAW" input (at 177.8 146.05 180) (effects (font (size 0.95 0.95)) (justify left)) (uuid "bb7c3f56-2d1a-5f98-9133-983b91174b77"))
+		(pin "AGND" passive (at 177.8 151.13 180) (effects (font (size 0.95 0.95)) (justify left)) (uuid "f90256b7-751f-5eb7-99d4-8c28175b8d2f"))
+		(pin "DGND" passive (at 177.8 156.21 180) (effects (font (size 0.95 0.95)) (justify left)) (uuid "7ccc6714-94d2-5687-b516-b6dbf77be0b5"))
+		(pin "SEL_QUAL_5V" input (at 177.8 161.29 180) (effects (font (size 0.95 0.95)) (justify left)) (uuid "7fed52c4-b2f7-5921-a881-41914976c467"))
+		(pin "SEL_ANALOG_3V" input (at 177.8 166.37 180) (effects (font (size 0.95 0.95)) (justify left)) (uuid "fc0a56a8-45e5-5504-a808-b352c12b8060"))
+		(pin "SEL_CV_PRESENT_PANEL" output (at 231.14 146.05 0) (effects (font (size 0.95 0.95)) (justify right)) (uuid "1945b845-dee5-5b81-9d3a-b45441587790"))
+		(instances
+			(project "t3k-euro-dev-v2" (path "/13042eb3-eb45-587c-b320-c80b4bfafb77/d193ffa9-64df-418a-9b34-0006172a5127" (page "17")))
+			(project "t3k-euro-mono-v1-io" (path "/0ec62006-6ea7-422e-a961-b54f741078bd/d193ffa9-64df-418a-9b34-0006172a5127" (page "17")))
+			(project "t3k-euro-stereo-v1-io" (path "/7216be87-4c7e-4f09-b7c2-2ad3c0e1da91/d193ffa9-64df-418a-9b34-0006172a5127" (page "17")))
+		)
+	)
+	(wire (pts (xy 177.8 146.05) (xy 153.67 146.05)) (stroke (width 0) (type default)) (uuid "5a808bfb-53d3-54bd-8d44-04f5b90b936f"))
+	(label "SEL_NORMAL_RAW" (at 153.67 146.05 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "5a79e3b8-1796-580d-907e-e901609631c5"))
+	(wire (pts (xy 177.8 151.13) (xy 153.67 151.13)) (stroke (width 0) (type default)) (uuid "06928e70-b687-548b-986c-e4536c628732"))
+	(label "AGND" (at 153.67 151.13 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "4cd023ff-6f14-56a1-8c52-fd9ff15bb3d2"))
+	(wire (pts (xy 177.8 156.21) (xy 153.67 156.21)) (stroke (width 0) (type default)) (uuid "3f8852ff-e8d7-50a4-b1c4-b7fffe9780e0"))
+	(label "DGND" (at 153.67 156.21 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "02b237e6-b5e8-519e-9c1e-db7d85cec3eb"))
+	(wire (pts (xy 177.8 161.29) (xy 153.67 161.29)) (stroke (width 0) (type default)) (uuid "7f6ba952-a31e-5623-b171-91785bdad65e"))
+	(label "SEL_QUAL_5V" (at 153.67 161.29 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "606a9d1b-8e22-5541-b5fd-78a521bbb449"))
+	(wire (pts (xy 177.8 166.37) (xy 153.67 166.37)) (stroke (width 0) (type default)) (uuid "be2ea38c-5246-54e3-a139-16cd25388c0d"))
+	(label "SEL_ANALOG_3V" (at 153.67 166.37 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "b93c3d8e-eeee-58ac-930c-d591ac5fa309"))
+	(wire (pts (xy 231.14 146.05) (xy 241.3 146.05)) (stroke (width 0) (type default)) (uuid "e3ae9b58-98c7-5195-9b18-c21362e3a709"))
+	(label "SEL_CV_PRESENT_PANEL" (at 241.3 146.05 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "d68a4b81-6ca7-5daf-83c3-87344de20313"))
+	(wire (pts (xy 53.34 144.78) (xy 81.28 144.78)) (stroke (width 0) (type default)) (uuid "a129575c-fb26-5f9f-9fac-b1a2f93716fd"))
+	(hierarchical_label "CTRL_5V" (shape input) (at 53.34 144.78 180) (effects (font (size 1 1)) (justify right)) (uuid "89911026-f947-52ff-a1e5-513b17399a67"))
+	(label "CTRL_5V" (at 81.28 144.78 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "dc8f857b-2bc3-5cdb-8fb2-5663beb80b4a"))
+	(wire (pts (xy 53.34 149.86) (xy 81.28 149.86)) (stroke (width 0) (type default)) (uuid "40a9f765-c68b-58ca-99e8-8708f4b2802c"))
+	(hierarchical_label "DGND" (shape passive) (at 53.34 149.86 180) (effects (font (size 1 1)) (justify right)) (uuid "bcb2ab89-dd26-547d-a0a6-55f69fe6fbdd"))
+	(label "DGND" (at 81.28 149.86 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "d1d44a9b-50f2-54c3-b5a4-55958aa8290c"))
+	(wire (pts (xy 53.34 154.94) (xy 81.28 154.94)) (stroke (width 0) (type default)) (uuid "979099fa-8c37-5fb8-a5a9-f49819759eee"))
+	(hierarchical_label "AGND" (shape passive) (at 53.34 154.94 180) (effects (font (size 1 1)) (justify right)) (uuid "dffe98f8-cc33-5e4e-9525-675495e552ee"))
+	(label "AGND" (at 81.28 154.94 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "a5e0f178-ad7b-5831-8454-ecd54e4c318b"))
+	(wire (pts (xy 53.34 165.1) (xy 81.28 165.1)) (stroke (width 0) (type default)) (uuid "426798f4-61e9-5b59-b654-889759cea6da"))
+	(label "SEL_CV_BUFFERED" (at 53.34 165.1 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "9c3650fe-4746-59e5-9585-4b151c77e902"))
+	(hierarchical_label "SEL_CV_BUFFERED" (shape output) (at 81.28 165.1 0) (effects (font (size 1 1)) (justify left)) (uuid "e726475b-330b-507c-8e27-f03bd3b00c16"))
+	(wire (pts (xy 53.34 170.18) (xy 81.28 170.18)) (stroke (width 0) (type default)) (uuid "f7d4e4cb-042b-59f0-a8b8-dbb034cb748f"))
+	(label "SEL_CV_PRESENT_PANEL" (at 53.34 170.18 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "40483e0b-d03b-55c1-9a63-979eadf80215"))
+	(hierarchical_label "SEL_CV_PRESENT_PANEL" (shape output) (at 81.28 170.18 0) (effects (font (size 1 1)) (justify left)) (uuid "f72f5d40-9d08-5962-ade1-665389fd7714"))
+	(text "AGND and DGND remain separate. The local detector relay does not connect an external jack voltage to J1." (at 19.05 189.23 0) (effects (font (size 1.15 1.15)) (justify left top)) (uuid "ca9e149e-8d92-5b73-ae4f-f4e68b8e2e00"))
+	(embedded_fonts no)
+)

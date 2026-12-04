@@ -1,0 +1,6 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "T3K_Dev_v1_Receiver")(type "KiCad")(uri "${KIPRJMOD}/../dev-v1/T3K_Dev_v1_Receiver.kicad_sym")(options "")(descr "Shared CV circuit symbols"))
+	(lib (name "T3K_Dev_v1_Selector")(type "KiCad")(uri "${KIPRJMOD}/../dev-v1/T3K_Dev_v1_Selector.kicad_sym")(options "")(descr "SEL.CV circuit symbols"))
+	(lib (name "T3K_Processor_Analog")(type "KiCad")(uri "${KIPRJMOD}/T3K_Processor_Analog.kicad_sym")(options "")(descr "Processor surface-mount pin maps"))
+)

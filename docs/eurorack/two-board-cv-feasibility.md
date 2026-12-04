@@ -1,7 +1,7 @@
 # Two-board CV placement feasibility
 
 The product targets in [ADR 0011](decisions/0011-single-product-v1-layouts.md)
-are 8 HP T3K Mono and 10 HP euT3Ks Stereo with one SMT assembly face per PCB.
+are 8 HP euT3K Mono and 10 HP euT3Ks Stereo with one SMT assembly face per PCB.
 The wider screen supplies placement geometry for the native KiCad pass.
 Verify routing, tolerances, the assembled 39.8 mm PROG clearance, and the
 product BOM. The compact screens below record the two-face Processor
@@ -9,6 +9,147 @@ comparison and the sites displaced by the PROG service reserve.
 [#35 placement](https://github.com/tahoma/t3k-diy-euro/issues/35) ·
 [#20 packaging](https://github.com/tahoma/t3k-diy-euro/issues/20) ·
 [#21 PROG](https://github.com/tahoma/t3k-diy-euro/issues/21)
+
+## Native KiCad proof of concept
+
+The wide product layouts now use the real schematic footprints and nets
+for power, audio, bypass, the six pot/CV links, SEL.CV and its presence
+signal, encoder, display, FX, and panel ID. The ordinary CV links land
+on J2.9/.10/.12/.13/.14/.16 and pass through the Processor receiver
+circuits before reaching Seed header H22–H27. The buffered SEL.CV link
+uses J2.17 and the receiver on H28. The separate qualified presence
+receiver drives H33/D26. Physical J1/J2 datums are (106.00, 39.65) mm
+and (97.25, 49.50) mm across the wide boards and Dev v2.
+
+| Board           | Schematic footprints on outline | Open pad connections | Schematic parity findings |
+| --------------- | ------------------------------: | -------------------: | ------------------------: |
+| Dev v1 baseline | All                             | 0                    | 0                         |
+| Dev v2          | 271 / 271                       | 0                    | 0                         |
+| Processing v1   | 197 / 197                       | 108                  | 0                         |
+| Mono v1         | 167 / 167                       | 40                   | 0                         |
+| Stereo v1       | 216 / 216                       | 153                  | 0                         |
+
+Counts come from the native KiCad 10.0.8 boards with refill and
+schematic parity. Board-only support holes are outside the schematic
+count. Dev v2 has no DRC findings. Processing has footprint and
+silkscreen warnings. Mono has 40 mechanical and two thermal findings.
+Stereo has 39 mechanical and seven thermal findings. The jack rotations
+reopened traces on both panels. The counts include remaining display
+connections on both product I/O boards.
+Dev v1 has zero DRC findings. Its Qingpu fabrication drawing correction
+produces identical Gerber and drill geometry to the quote baseline.
+
+The Mono route keeps both left audio links, buffered SEL.CV and
+panel ID continuous across J2 and closes three local CV op-amp
+feedback connections and the SCL bus. Stereo connects all four J2 audio links,
+both analog rails and the right-channel feedback network. The Stereo
+SEL.CV summing node stays on the rear copper without a via. The
+right codec-output route still needs length and transition review.
+
+The remaining Processing ground work includes getting the Seed VIN
+bypass capacitor C1 and regulator capacitor C82 back to DGND within
+their local power layouts. Stereo needs space for both I²C traces in
+the left-edge channel. In2 carries +12 V there, and In1 provides
+AGND in that part of the board. Keep a continuous digital return
+through the relocated bus corridor.
+
+The wide MCP23017 package did not have a legal position on Mono. The
+routing proof uses a single PCA9531D in a 1.27 mm SOIC-16 on each
+product PCB. Its companion packages fit on the same rear face.
+Mono locates it at (120.00, 38.00) mm at 0°, with 0.360 mm to the
+nearest rear courtyard and 0.432 mm to the nearest front plated pad
+in the driver placement screen.
+Stereo locates it at (106.00, 121.25) mm at 90°, with 0.311 mm
+minimum modeled body-to-land clearance after relocating the support
+and five rear components. No new native clearance, drill or courtyard
+findings involve the Stereo test packages. The trial releases the
+existing expander and bus-translator area. It assigns seven outputs to
+segments and one to complementary digit select. The decimal points
+would be unused. Qualify the circuit, including startup blanking and
+partial-power behavior, before implementing the new display driver.
+The decimal points are unconnected. The product schematic hierarchies
+pass ERC with zero errors. Native netlist checks cover all seven segment sinks
+and the complementary digit select. The circuit runs the driver and
+both digit anodes from one local 3.3 V regulator fed by switched
+`CTRL_5V`. A common supply lets both sides of the display turn off
+together. All segment outputs release at reset, so the display starts dark.
+Two local 4.7 kΩ I²C pull-ups use the same 3.3 V rail. The shared
+Processor has no unswitched display-bus pull-ups. Dev v2 implements
+the same circuit with bench shunts for display power, SCL and SDA.
+The pinned libDaisy uses open-drain with internal pulls disabled.
+The STM32H750 ROM also configures PB9 as open-drain with no pull.
+Bench checks cover brightness, digit ghosting and behavior as rack,
+USB and optional bench accessories are powered in either order.
+[PCA9531 datasheet](https://www.nxp.com/docs/en/data-sheet/PCA9531.pdf) ·
+[STM32 bootloader pin table](https://www.st.com/resource/en/application_note/an2606-stm32microcontroller-system-memory-boot-mode-stmicroelectronics.pdf#page=343) ·
+[Display driver candidates](component-datasheets.md#mated-board-placement-and-routing-prototypes)
+
+All 150 same-number J1/J2 pad centers match across the three
+mated pairs in CAD. Run
+[`tools/check_dev_v2_mating.py`](../../tools/check_dev_v2_mating.py)
+with the two product board paths to check pad centers and logical net
+assignments. The script also checks the intentionally unused product
+contacts and Mono's grounding of the right codec input.
+Keep checking the difference between plated-hole, courtyard and
+physical body envelopes. Horizontal bypass-toggle throw keeps the
+artwork centers and improves the room behind the face. The stock
+actuator travel projects to ±5.24 mm, giving 2.43 mm to a Ø10 mm
+gate plug on Mono and 1.76 mm on Stereo. Check the actual toggle
+pivot, larger plug barrels and assembly tolerances.
+The Qingpu fabrication outline now matches its off-center housing in
+the STEP model. Include the protruding sleeve contact in body checks.
+The fixed-center rotation study clears the STEP envelope by 0.517 mm
+on Mono and 0.504 mm on Stereo. The Mono reflow moves the SEL.CV rail
+relay and keeps the input amplifier in place. The Stereo reflow moves
+the right audio amplifier and keeps its two input clamps in the same
+local region. These are nominal modeled margins. Check the stock jack
+lot, panel-hole registration and assembly yaw on fitted hardware.
+[Qingpu drawing](https://www.taydaelectronics.com/datasheets/files/w-qp-518ma_drawings.pdf) ·
+[E-Switch 100 drawing](https://configured-product-images.s3.amazonaws.com/Datasheets/100.pdf)
+
+Check the physical shafts, jack axes, LED lenses and display centers
+against the artwork with
+[`tools/check_eurorack_panel_registration.py`](../../tools/check_eurorack_panel_registration.py)
+using the KiCad Python environment. The Alpha pot origin is pin 1.
+For the −90° installation, the origin is 2.50 mm right and 7.50 mm up
+from the required shaft center. The initial native Stereo pass used the
+shaft coordinates as the footprint origins. The corrected placement and
+partial reroute register all 25 Stereo centers and 20 Mono centers to
+the approved artwork.
+
+Use each project's native `kicad-cli pcb drc --schematic-parity` to
+count the remaining pad connections and rule findings. Keep signals on
+the outer layers, the return planes on In1, and the power distribution
+and spare ground fill on In2. Processing's redrawn In1 boundary gives
+both CV receiver banks continuous AGND. The separate DGND region
+remains continuous to the digital circuits, with NT1 the single bond.
+Review the actual audio feedback and
+bypass loops, the via-free guarded SEL.CV summing node, and the return
+paths at plane transitions. A complete placement and routing proof
+requires every footprint on the board, zero unintended open nets, and
+mechanical clearance through the assembled stack. Check actual J1/J2
+bodies, plated tails, mating travel, and the 39.8 mm PROG envelope.
+
+### Upper J2 and stack support
+
+J2 is at (97.25, 49.50) mm at −90° on the Processor front and I/O
+back. A lower location would put the untrimmed 1.32 mm SLM tails into
+the modeled 1 mm gap behind several jacks. J1 and J2 courtyards come within 0.345 mm on both
+panel layouts. The projected SLM tail has at least 0.477 mm to the
+Mono GAIN pot body and 2.710 mm to the Stereo GAIN pot body. Those
+figures use the corrected Stereo shaft positions. Verify actual solder
+fillets, mating travel and access before finalizing the connector.
+[Samtec SLM mechanical drawing](https://suddendocs.samtec.com/prints/slm-1xx-01-x-x-mkt.pdf)
+
+The shared Processor can carry two screened M2 holes and use one
+per panel. The Mono candidate at (97.50, 84.375) mm clears the nearest
+pot by 0.321 mm. The Stereo candidate at (105.75, 92.625) mm clears the
+nearest fixed part by 0.341 mm and leaves the lower display-driver
+pocket available. The Processor places both 2.2 mm non-plated holes.
+Use only the stock mount for the fitted front panel. Check tool access
+and board stiffness before selecting this assembly geometry. Dev v2
+connects all 50 mating contacts, with an In2 feed for J2's analog
+return and outer-layer signal routes.
 
 ## What fits
 
@@ -25,7 +166,7 @@ reserves 1 mm fan-out strips at J1/J2.
 
 | Layout                                         | CV sites placed | Finding                                                                                                                           |
 | ---------------------------------------------- | --------------: | --------------------------------------------------------------------------------------------------------------------------------- |
-| Dev v1 standalone                              |         247/247 | Through-hole on the bench outline. Candidate pads still need native schematic integration.                                        |
+| Dev v1 standalone                              |         247/247 | Bench envelope capacity screen. Dev v1 now has a natively placed and routed board.                                                |
 | Dev v2 + Processor v2, earlier bench trial     |         247/247 | Fits on the roomy fixture. This uses its earlier 189/58 partition.                                                                |
 | 6 HP Mono, fixed through-hole baseline         |          No fit | 4,244 mm² usable across four faces versus 6,381 mm² of CV courtyards. Reclaiming the entire under-Seed reserve adds just 182 mm². |
 | 6 HP Mono, one SMT face per board              |         135/247 | Best run for the electrical cut below. All 112 missed sites are on the Processor.                                                 |
@@ -109,12 +250,12 @@ from the top of the faceplate.
 | J2        |          −7.75 mm |         99.50 mm | (106.25, 121.50) mm  |
 
 The projected J1 body has about 1.04 mm or more to the display solder
-tails before stack allowances. J2 clears the lower I/O solder-tail
-envelopes by about 1.01 mm with the selected jack rotations. The flow
-into native KiCad placement starts with these datums, then the Seed3
-socket, rotated jack land patterns, power and audio blocks, and finally
-the protected CV groups. Verify connector guidance and solder-tool
-access together with that pass. [Current panel sketches](front-panel-sketch.md#single-sided-assembly-study)
+tails before stack allowances. The early screen gave the lower J2
+about 1.01 mm to the simplified jack-tail envelopes. The native part
+geometry exposes the front-side solder clearance in the
+[native proof](#native-kicad-proof-of-concept). Verify connector guidance
+and solder-tool access before selecting the final mate.
+[Current panel sketches](front-panel-sketch.md#single-sided-assembly-study)
 
 Routing, fabrication tolerances, the narrow Processing shoulder beside
 the PROG cutout, the bend at the extender and the full **39.8 mm**
@@ -153,9 +294,9 @@ pins, then route those loops and the converter supply/return loops
 before packing the remaining passives. Check the J2 pad escape, the
 route to each Seed ADC and a continuous analog return. Inspect the
 critical routes individually and use schematic parity and DRC to
-review the completed placement. The 174 provisional sites still need
-their complete native pad assignments before this can qualify the
-single-sided assembly.
+review the completed placement. The [native proof](#native-kicad-proof-of-concept)
+now includes the assigned pad nets. Finish the routes and verify
+the implemented loop lengths before qualifying single-sided assembly.
 [#34 schematic integration](https://github.com/tahoma/t3k-diy-euro/issues/34) ·
 [#35 placement review](https://github.com/tahoma/t3k-diy-euro/issues/35)
 

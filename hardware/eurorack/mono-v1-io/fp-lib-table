@@ -2,4 +2,6 @@
     (version 7)
     (lib (name "T3K_Dev_Controls")(type "KiCad")(uri "${KIPRJMOD}/../dev-v1/T3K_Dev_Controls.pretty")(options "")(descr "Draft common through-hole controls"))
     (lib (name "T3K_Dev_v2_Mate")(type "KiCad")(uri "${KIPRJMOD}/../dev-v2/T3K_Dev_v2_Mate.pretty")(options "")(descr "Trial opposing J1/J2 mates"))
+	(lib (name "T3K_Dev_Tuning")(type "KiCad")(uri "${KIPRJMOD}/../dev-v1-io/T3K_Dev_Tuning.pretty")(options "")(descr "Shared control circuit library"))
+	(lib (name "T3K_PhotoMOS")(type "KiCad")(uri "${KIPRJMOD}/../T3K_PhotoMOS.pretty")(options "")(descr "Panasonic PhotoMOS surface-mount land patterns"))
 )

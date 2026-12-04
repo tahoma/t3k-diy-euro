@@ -417,7 +417,7 @@
 		(in_bom yes) (on_board yes) (dnp no) (uuid "25a2af84-87d9-5538-ae74-2a01573ba09d")
 		(property "Reference" "SW31" (at 139.7 74.93 0) (effects (font (size 1.27 1.27))))
 		(property "Value" "SEL" (at 139.7 77.47 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "" (at 139.7 87.63 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "T3K_Dev_Controls:Encoder_Same_Sky_ACZ11BR2E-20FD1-20CZ-0546" (at 139.7 87.63 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 139.7 87.63 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Description" "The provisional ACZ11 must be verified on the fit coupon before footprint assignment." (at 139.7 87.63 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "A" (uuid "fffafc9c-feea-5ac9-8bfb-1755ba6a8dc5"))

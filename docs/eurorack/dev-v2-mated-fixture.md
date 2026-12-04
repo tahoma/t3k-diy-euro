@@ -2,7 +2,7 @@
 
 Open the [Dev v2 KiCad project](../../hardware/eurorack/dev-v2/t3k-euro-dev-v2.kicad_pro).
 The 180 × 145 mm placement keeps bench controls and probe access
-outside the 28 × 113 mm Processor projection. The four outer holes are
+outside the 39 × 113 mm Processor projection. The four outer holes are
 for holding the bench fixture. Product standoff locations and connector
 height still need the fit and mating review.
 [Current dual-land placement views](full-cv-placement.md#dev-v2) ·
@@ -32,7 +32,7 @@ selector or replace R305 for alternate-ID experiments.
 The two trial mating footprints use 1.27 mm pitch within a row, 2.54 mm
 between rows and 0.80 mm drills. They use the same projected centers as
 the current Processor copper. In that PCB's coordinate frame J1 is
-(110.15, 39.64) mm at 0° and J2 is (114.75, 121.50) mm at 180°.
+(106.00, 39.65) mm at 0° and J2 is (97.25, 49.50) mm at −90°.
 The trial socket footprint reverses its local rows so that placing it on
 Dev v2 B.Cu puts each numbered pad directly over its matching Processor
 F.Cu pad. A standard back-side flip of the Processor pattern would pair
@@ -41,8 +41,7 @@ adjacent odd and even contacts, including rack rails with ground.
 Run the [mating checker](../../tools/check_dev_v2_mating.py) using KiCad's
 `pcbnew` Python environment whenever either footprint or its placement changes.
 It compares the 50 same-number pad centers, mating sides, paired net names
-and the J1 power assignments. The draft has 26 connected contacts and 24
-contacts open on both boards. Check the real connector pin-1 marks,
+and the J1 power assignments. Check the real connector pin-1 marks,
 standoffs and seating height with the coupon before selecting a pair.
 [Coupon design #110](https://github.com/tahoma/t3k-diy-euro/issues/110) ·
 [Physical checks #111](https://github.com/tahoma/t3k-diy-euro/issues/111)
@@ -66,20 +65,26 @@ the assembly BOM. Recheck clearances after placing the remaining CV and indicato
 
 ## Staged scope
 
-The ten-sheet draft places all 110 electrical footprints and
-four mounting holes. KiCad 10.0.8 reports zero configured ERC, physical
-DRC errors and schematic parity findings. The 44 dual-land sites have 88
-short same-net copper ties on the front, with 190 inter-component connections
-still unrouted. Both bypass inputs use the product LM2903 circuit in the
-LM2903DR SOIC-8 package with fixture isolation preserved.
-The right audio stage uses AD823ARZ-R7 SOIC-8. All three ICs are on F.Cu at
-their prior body centers. Dev v2 mates to the shared Processing v1 board,
-which uses the matching AD823ARZ-R7 candidate for left audio.
-The [full CV study](full-cv-placement.md) records the earlier split
-between the fixture and Processor. Qualify hand soldering
-and the actual mated package and layout in [#128](https://github.com/tahoma/t3k-diy-euro/issues/128).
-The 3D previews use the
-[datasheet-derived controls and trial sockets](../../hardware/eurorack/3d-models/README.md).
+The fixture includes the six pot/CV inputs and their local references,
+the buffered SEL.CV input and presence detector, the two-digit display
+and both FX indicators. The Processor supplies the ordinary CV
+receivers, the SEL.CV ADC guard, and the Seed I²C pull-ups.
+Four SPI-capable signals, DGND, and all eight reserved presence lines
+end at front-face test pads. The reserves let the fixture probe those
+connector contacts without fitting experimental presence receivers.
+
+All 270 schematic footprints and four mounting holes are placed.
+KiCad 10.0.8 reports zero unconnected items, zero schematic parity
+findings and zero DRC violations on the refilled board. All 50 J1/J2
+same-number lands match the Processor's centers and net names.
+ERC reports zero errors and eight local/global same-name label warnings
+for the connected CV nets.
+
+The right audio stage uses the AD823ARZ-R7 SOIC-8. The Processor uses
+the same amplifier candidate for left audio. The two LM2903DR SOIC-8
+bypass receivers preserve the fixture isolation shunts.
+[Native placement and routing proof](two-board-cv-feasibility.md#native-kicad-proof-of-concept) ·
+[Physical qualification #128](https://github.com/tahoma/t3k-diy-euro/issues/128)
 
 Keep the codec-side shunts open on first power. Probe each return separately
 and preserve the Processor's AGND/DGND bond. With all sources removed, check
@@ -88,10 +93,6 @@ Use the Processor rack inlet. The two local bypass supply selectors can be
 opened or configured to use the qualified bench supply, following the
 [inter-board power and shunt notes](dev-v1-board-interface.md).
 
-Ordinary pot/CV, SEL.CV and its presence detector, FX, display and reserved
-presence/expansion wiring remain open on the two mated schematics. Resolve
-where the CV conditioning lives before assigning drive and reference nets
-to those contacts. J1/J2 carry no Seed 3.3 V reference rail in this draft.
-Record supply and power-off behavior before reusing any standalone circuit
-that needs one. Evaluate remaining layout and circuit choices against the
-[fabrication waves](fabrication-waves.md).
+Test the routed supplies and power-off behavior with the assembled pair.
+Use the current [inter-board pinout](dev-v1-board-interface.md) and
+[fabrication waves](fabrication-waves.md) when staging bench checks.

@@ -4,13 +4,18 @@ Build the standalone Dev v1 first, then the processor-mated Dev v2 and shared Pr
 
 Keep schematics, layout, mechanical checks, and fabrication-package preparation moving in parallel. Complete design tasks when their drawings, analyses, checks, and test plans are reviewable. Keep powered and assembled-hardware checks in their own issues. The sequence applies to fabrication and assembly decisions. Each purchase requires separate authorization. [Roadmap](roadmap.md) · [Architecture](architecture.md)
 
+Finish native placement and routing on all five circuit boards as the next
+proof of concept. Route each complete schematic and check the mated stack.
+Feed Dev v1 measurements into those layouts as they arrive. [Routing #36](https://github.com/tahoma/t3k-diy-euro/issues/36) ·
+[Native placement and routing proof](two-board-cv-feasibility.md#native-kicad-proof-of-concept)
+
 ## 1. Standalone Dev v1
 
 Review the single-board design, BOM, DRC/ERC dispositions, fabrication outputs, and first-power plan in [#108](https://github.com/tahoma/t3k-diy-euro/issues/108). In [#109](https://github.com/tahoma/t3k-diy-euro/issues/109), check current-limited rails, VIN isolation and USB backfeed, then demonstrate stock left audio and onboard USB with the existing four-slot bank and updater. Hand that baseline to [#95](https://github.com/tahoma/t3k-diy-euro/issues/95) for the first encoder firmware iteration. Exercise CV, bypass, and right audio in isolated stages, and carry the measurements and any resulting circuit changes into Dev v2, Processor v1, Mono v1, and Stereo v1. [First-power plan](dev-v1-bringup.md)
 
 ## 2. Dev v2 and shared Processor v1
 
-Before ordering the pair, incorporate Dev v1 findings that affect the build and review the common J1/J2 mapping, orientation, spacing, and assembly plan. Design the fixture in [#112](https://github.com/tahoma/t3k-diy-euro/issues/112). The passive J1/J2 coupon can proceed independently of Dev v1. Bring its continuity, engagement, and clearance evidence into the mated-stack review. On the powered pair, measure connector drop, reference shift, crosstalk, ADC behavior, and power/USB coexistence before committing the relevant product circuits. [Coupon design #110](https://github.com/tahoma/t3k-diy-euro/issues/110) · [Coupon measurements #111](https://github.com/tahoma/t3k-diy-euro/issues/111) · [Physical build #128](https://github.com/tahoma/t3k-diy-euro/issues/128) · [Dev v2 fixture](dev-v2-mated-fixture.md)
+Before ordering the pair, incorporate Dev v1 findings that affect the build and review the common J1/J2 mapping, orientation, spacing, and assembly plan. Design the fixture in [#112](https://github.com/tahoma/t3k-diy-euro/issues/112). The passive J1/J2 coupon can proceed independently of Dev v1. Bring its continuity, engagement, and clearance evidence into the mated-stack review. Use the powered pair to qualify connector drop, reference shift, crosstalk, ADC behavior, and power/USB coexistence for the later product builds. [Coupon design #110](https://github.com/tahoma/t3k-diy-euro/issues/110) · [Coupon measurements #111](https://github.com/tahoma/t3k-diy-euro/issues/111) · [Physical build #128](https://github.com/tahoma/t3k-diy-euro/issues/128) · [Dev v2 fixture](dev-v2-mated-fixture.md)
 
 Mate Dev v2 to the shared Processing v1 design under
 [ADR 0011](decisions/0011-single-product-v1-layouts.md). The product layout targets one

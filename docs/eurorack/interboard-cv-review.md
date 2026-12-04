@@ -155,10 +155,9 @@ overlap-resistor sizing, and the PROG service envelope. [Placement screen](two-b
 
 ## Mating and qualification
 
-The 50 same-number pad centers match between the native Processing,
-Mono and Dev v2 boards and the generated Stereo placement base. The
-native Stereo PCB still needs its footprints. In the common frame J1
-is at (110.15, 39.64) mm and J2 at (114.75, 121.50) mm rotated 180°.
+The 50 same-number pad centers match across each native Processor
+mate: Dev v2, Mono and Stereo. In the common frame J1 is at
+(106.00, 39.65) mm at 0° and J2 is at (97.25, 49.50) mm at −90°.
 An offset can connect +12 V to −12 V or DGND. A 180° J2 reversal can
 put rack audio on the ID contact. The through-hole strips and silk
 marks offer no positive key by themselves. Check stock asymmetric
