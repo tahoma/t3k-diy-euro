@@ -36,8 +36,10 @@
   inputs and filled squares for audio outputs. Keep the lower audio positions and accept partial
   coverage of the outer audio legends by some rack hardware. Place legends below their hardware
   and draw a white, upright 180° arc with flat ends on the faceplate outside the SEL washer. Follow the [working sketch](docs/eurorack/front-panel-sketch.md) for the
-  current bypass pair and audio legends. #20 verifies front USB fit, packaging, and patched
-  access. See [requirements](docs/eurorack/requirements.md).
+  current bypass pair and audio legends. Square the jack housings to the PCB edges and use a
+  common orientation for the six parameter pots on each board. Keep the product jack angles
+  and shaft centers in sync with the panel art using `tools/check_eurorack_panel_registration.py`.
+  #20 verifies front USB fit, packaging, and patched access. See [requirements](docs/eurorack/requirements.md).
 - Name the 8 HP Mono panel **euT3K** and the 10 HP Stereo panel **euT3Ks**. Use a
   [shared lowercase cursive `eu` outline](hardware/panel/concept/artwork/eu-prefix.svg) at its
   native size on both faces. Join it to the solid T3K letters. Join a cursive `s` to the lower

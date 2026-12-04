@@ -29,12 +29,15 @@ screws start freely on a fixed-strip rack before releasing the panel.
 | Center from top-left | 8 HP euT3K Mono    | 10 HP euT3Ks Stereo |
 | -------------------- | ------------------ | ------------------- |
 | SEL                  | (20.17, 27.40) mm  | (32.25, 27.40) mm   |
-| SEL.CV               | (20.17, 115.60) mm | (18.25, 26.90) mm   |
+| SEL.CV               | (20.42, 115.85) mm | (18.25, 26.90) mm   |
 | PROG                 | (35.50, 20.25) mm  | (45.66, 20.25) mm   |
 
-Check the front and rear against the same centers before moving native
-footprints. Both I/O trials use an 8.59 × 14.50 mm edge notch behind
-PROG. The placement study sets the shared connector datums and the
+The native jack housings sit square to the PCB edges. The three upper
+Stereo CV jacks sit at y = 93.85 mm from the panel top and align with
+the matching pot columns. The rear projection uses native through-hole
+pad bounds and J1/J2 body locations. Check registration when moving
+component shafts or rotating housings. Both I/O trials use an
+8.59 × 14.50 mm edge notch behind PROG. The placement study sets the shared connector datums and the
 39.00 mm Processing outline. Routing, actual extender dimensions,
 assembled fit and manufacturing costs still need verification.
 [Editable front view](../../hardware/panel/concept/wide-placement/wider-fronts.svg) ·

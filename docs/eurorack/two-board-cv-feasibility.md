@@ -29,18 +29,35 @@ J1.6/.7 carry the single I²C bus for the display and future expansion.
 | --------------- | ------------------------------: | -------------------: | ------------------------: |
 | Dev v1 baseline |                             All |                    0 |                         0 |
 | Dev v2          |                       271 / 271 |                    0 |                         0 |
-| Processing v1   |                       196 / 196 |                   91 |                         0 |
-| Mono v1         |                       167 / 167 |                   23 |                         0 |
-| Stereo v1       |                       216 / 216 |                  153 |                         0 |
+| Processing v1   |                       196 / 196 |                   79 |                         0 |
+| Mono v1         |                       167 / 167 |                   22 |                         0 |
+| Stereo v1       |                       216 / 216 |                  159 |                         0 |
 
 Counts come from the native KiCad 10.0.8 boards with refill and
 schematic parity. Board-only support holes are outside the schematic
 count. Dev v1 and Dev v2 have no DRC findings. Processing and Mono
 have zero error-level findings apart from the opens listed above.
 Processing retains nine footprint-library warnings. Mono still needs
-display and control connections and copper-stub cleanup. The Stereo
-placement still has 39 mechanical and seven thermal findings and its
-display routes remain incomplete.
+display and control connections and has ten dangling-track warnings. The Stereo
+placement pass preserves schematic parity and clears the disturbed
+copper. KiCad reports 16 courtyard overlaps, 17 plated-hole proximity
+findings and seven starved thermals. Nine connections disturbed by
+the jack moves remain open. Stereo routing follows Processing and Mono.
+
+The Processor routing pass closed seven ground links, two 2.5 V CV
+bias links, the MID receiver buffer branch, and the GAIN and BASS ADC
+links. In1.Cu remains the ground reference. The two bias ties use In2.Cu for part of their path;
+each crosses multiple layers and needs return and noise review.
+The MID buffer uses about 34.8 mm of B.Cu, with about 32.5 mm over
+the refilled In1.Cu AGND plane. GAIN ADC uses the outer layers. The
+refilled In1.Cu AGND plane covers about 31.8 mm of its 34.0 mm trace.
+The added 35.7 mm BASS route stays on the outer layers. Its nearest
+inner layer is AGND for 27.3 mm. Review the remaining return
+transitions, including the two via antipads. The BASS clearance fix
+moves the nearby 2.5 V bias and DGND routes.
+
+Mono closes the display driver's LED0 series link with a 29.4 mm
+route on F.Cu and B.Cu. Other display, FX and parameter links remain open.
 
 The Mono route keeps both left audio links, buffered SEL.CV and
 panel ID continuous across J2 and closes local CV op-amp feedback,
@@ -66,8 +83,20 @@ had 135 opens. The main constraint is getting the long runs out of
 J1/J2 and around the lower edge of the PROG cutout. The active
 layout retains the round Seed socket lands and the shorter checked
 audio paths.
-[Active rear copper](figures/processor-routing-proof-back.png) ·
+[Prior rear copper checkpoint](figures/processor-routing-proof-back.png) ·
 [Copper vector](figures/processor-routing-proof-back.svg)
+
+A near-J2 left audio placement trial connected both rack leads in native
+KiCad, with 15.55 mm of input copper and 36.27 mm of output copper.
+The two inverting summing networks ran entirely on F.Cu without vias.
+About 11.4 mm of the rack output crossed above DGND, so its analog
+return needs another placement or plane pass.
+The trial moved 45 footprints, lengthened the codec-side and rail-sense
+connections, and displaced local SEL.CV and 5 V routes. The active board
+retains the existing audio placement while the full-path trade-off is
+evaluated.
+[Trial placement](figures/processor-near-j2-audio-placement.png) ·
+[Trial placement vectors](figures/processor-near-j2-audio-placement.svg)
 
 Processing routes both MIDI signals around the provisional PROG cutout.
 J1.27 reaches H15/D14 through R4, with R5 holding RX high when the front
@@ -244,9 +273,11 @@ X is right and positive Y is down. Angles use KiCad's PCB convention.
 The housing and sleeve projections leave 0.50 mm minimum nominal clearance between
 jacks in both candidates. The minimum modeled copper gap between jack lands is
 0.28 mm for the smallest shifts and 2.73 mm for the aligned grid. The active
-PCB and panel use the aligned grid. All 20 registered centers and the J1/J2
-and H101 datums agree in native CAD. Check the assembled stack, cable access,
-and rack hardware against the fitted production parts before release.
+PCB and panel use the aligned grid. All six parameter pots are at 270° in
+KiCad. A 6° rotation of the SEL encoder around its shaft clears the squared
+GAIN pot. The nominal body-to-lead and body-to-housing margins in that
+area are about 0.36 mm. Check them with actual parts in the fit coupon.
+All 20 registered centers and the J1/J2 and H101 datums agree in native CAD.
 
 [Panel comparison](figures/mono-cardinal-jacks-panel.png) ·
 [Panel vectors](figures/mono-cardinal-jacks-panel.svg) ·
@@ -290,10 +321,16 @@ down. Angles use KiCad's PCB convention.
 | Closest copper gap between jack lands  |         2.37 mm |              2.98 mm |
 | Closest jack-to-jack center pitch      |        11.00 mm |             10.75 mm |
 
-Both candidates need rear component moves, including the audio amplifier U21,
-and rerouting with native KiCad clearance and stack checks. The current PCB
-and faceplate centers are still in use. These candidates use the Qingpu jack
-bodies and footprints.
+The native Stereo PCB and faceplate use the square-housings candidate.
+All thirteen jack bodies are axis-aligned and the six pots share the
+270° native orientation. The three upper CV shafts moved 0.25 mm up,
+and the registration check matches all 25 control centers. The mechanical
+pass shifted rear components including U21 to clear the jack lands.
+Stereo still needs courtyard, plated-hole proximity and thermal-relief
+review, as well as the remaining route work. Check the actual jack bodies,
+leads and washers in the assembled stack.
+
+![Native Mono and Stereo boards with square jacks and aligned parameter pots](figures/mono-stereo-control-alignment.png)
 
 [Panel comparison](figures/stereo-cardinal-jacks-panel.png) ·
 [Panel vectors](figures/stereo-cardinal-jacks-panel.svg) ·

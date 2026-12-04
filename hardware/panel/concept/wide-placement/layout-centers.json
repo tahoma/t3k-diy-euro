@@ -33,6 +33,11 @@
       "cv_bass": [7.50, 104.10], "cv_mid": [20.42, 104.10], "cv_treble": [32.84, 104.10],
       "audio_in_l": [7.50, 115.85], "cv_preset": [20.42, 115.85], "audio_out_l": [32.84, 115.85]
     },
+    "jack_angles_deg": {
+      "gate_l": 90, "cv_drive": 90, "cv_noise_gate": 180, "cv_level": 270,
+      "cv_bass": 0, "cv_mid": 90, "cv_treble": 0,
+      "audio_in_l": 90, "cv_preset": 180, "audio_out_l": 270
+    },
     "label_centers": {"toggle_l": 13.960}
   },
   "stereo": {
@@ -53,9 +58,15 @@
       "pot_bass": [10.00, 62.60], "pot_mid": [25.25, 62.60], "pot_treble": [40.50, 62.60],
       "toggle_l": [7.25, 82.85], "gate_l": [19.25, 82.85], "toggle_r": [31.25, 82.85], "gate_r": [43.25, 82.85],
       "led_l": [13.25, 73.75], "led_r": [37.25, 73.75],
-      "cv_drive": [10.00, 94.10], "cv_noise_gate": [25.25, 94.10], "cv_level": [40.50, 94.10],
+      "cv_drive": [10.00, 93.85], "cv_noise_gate": [25.25, 93.85], "cv_level": [40.50, 93.85],
       "cv_bass": [10.00, 104.85], "cv_mid": [25.25, 104.85], "cv_treble": [40.50, 104.85],
       "audio_in_l": [7.25, 115.60], "audio_in_r": [19.25, 115.60], "audio_out_l": [31.25, 115.60], "audio_out_r": [43.25, 115.60]
+    },
+    "jack_angles_deg": {
+      "cv_preset": 0, "gate_l": 0, "gate_r": 180,
+      "cv_drive": 270, "cv_noise_gate": 270, "cv_level": 90,
+      "cv_bass": 90, "cv_mid": 0, "cv_treble": 90,
+      "audio_in_l": 90, "audio_in_r": 180, "audio_out_l": 180, "audio_out_r": 270
     },
     "label_centers": {"toggle_l": 13.25, "toggle_r": 37.25}
   }
