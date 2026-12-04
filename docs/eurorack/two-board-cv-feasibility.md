@@ -38,33 +38,26 @@ The routing counts include the unresolved display pins.
 Dev v1 uses its routed quote baseline.
 
 The existing MCP23017-E/SO display expander U1230 remains in both
-product schematics. Its 7.5 mm-wide SOIC-28 body and lead courtyard
-have no clear rear-face seat at the fixed panel and connector centers.
-It is parked outside the outline in the placement proof. The scratch
-layouts put the same device in SSOP-28 on both backs, with 0.270 mm
-nearest component courtyard clearance on Mono and 0.35 mm on Stereo.
-The Mono trial also changed two bypass resistors to same-value 1206
-parts. The SSOP has 0.65 mm lead pitch. A split-driver Mono scratch
-layout places all 167 sites using the 1.27 mm SOIC-16 PCA9531D for
-segments and SOIC-8 PCA9536DR for digit selection. It leaves 0.270 mm
-between each IC and its closest rear courtyard, and 0.100 mm around
-the extra bypass capacitor near PROG. Stereo has room for two narrow
-SOIC-16 envelopes at its fixed centers. The split-driver option changes
-the circuit and register writes. Check startup blanking, the two I²C
-addresses, digit-sink drive, and the additional decoupling. Neither
-package alternative is in the active product schematics.
+product schematics and is parked outside both outlines. The vertical J2
+Mono screen finds no legal site for the wide package, including 5°
+steps over 0–175° with movable rear parts removed. The same expander
+comes in SSOP-28 with 0.65 mm lead pitch and retains the display
+circuit. It still needs local reflow. A split PCA9531D and PCA9536DR
+design preserves 1.27 mm lead pitch and the decimal point control.
+It needs two I²C addresses and a different driver.
 
-The vertical J2 Mono screen still finds no legal site for the wide SOIC
-expander, including 5° steps over 0–175° with movable rear parts removed.
-A separate geometry trial fits a single PCA9531D SOIC-16 at
-(120.00, 38.00) mm, after releasing the 5 V display expander and bus
-translator area. It includes seven nearby sites for the proposed
-3.3 V supply and complementary digit-select circuitry. The driver has
-0.360 mm to the nearest rear courtyard and 0.432 mm to the nearest
-front plated pad. This option assigns seven outputs to segments and one
-to digit select. It would leave the decimal points unused. Verify the
-circuit, startup blanking, USB-only partial power, and both native
-layouts before choosing it.
+A single-PCA9531D SOIC-16 geometry trial places the driver and seven
+companion packages on the same rear face of each product PCB.
+Mono locates it at (120.00, 38.00) mm at 0°, with 0.360 mm to the
+nearest rear courtyard and 0.432 mm to the nearest front plated pad.
+Stereo locates it at (106.00, 121.25) mm at 90°, with 0.311 mm
+minimum modeled body-to-land clearance after relocating the support
+and five rear components. No new native clearance, drill or courtyard
+findings involve the Stereo test packages. The trial releases the
+existing expander and bus-translator area. It assigns seven outputs to
+segments and one to complementary digit select. The decimal points
+would be unused. Qualify the circuit, including startup blanking and
+partial-power behavior, before implementing the new display driver.
 [Display driver candidates](component-datasheets.md#mated-board-placement-and-routing-prototypes)
 
 All 150 same-number J1/J2 pad centers match across the three
@@ -112,35 +105,30 @@ bodies, plated tails, mating travel, and the 39.8 mm PROG envelope.
 
 ### Alternate upper J2 location
 
-A scratch mate moves J2 to (97.25, 54.75) mm at −90° on the Processor
-front and I/O back. The lower placements screened with the stock tail
-all overlap a jack body. At the upper location Mono has 0.475 mm of
-nominal lateral clearance between the 0.51 mm SLM tail and the
-GAIN pot shell. Stereo has 3.13 mm to the nearest jack body. At the
-nearby (98.50, 54.75) alternative a row of tails enters the Mono
-GAIN pot shell, so use the farther-left center in follow-up trials.
+A scratch mate moves J2 to (97.25, 49.50) mm at −90° on the Processor
+front and I/O back. J1 and J2 courtyards come within 0.345 mm on both
+panel layouts. The projected SLM tail has at least 0.477 mm to the
+Mono GAIN pot body and 2.710 mm to the Stereo GAIN pot body. Those
+figures use the corrected Stereo shaft positions. The new connector
+body intersects the early J1 fanout reserve and displaces the old
+Stereo guide reserve. Verify the real J1 fanout in native routing.
 
-The repacked Processor scratch board places all 199 schematic
-footprints with zero placement-rule errors and zero schematic parity
-findings. Mono places all 164 previously on-board parts after
-locally repacking the rear components and trialing the same-value
-R23 in 1206. The Stereo origin conflicts with six rear circuit
-positions in the original screen and the upper-left guide reserve.
-A common lower support location failed front fastener access in the
-two-panel screen. The shared Processor can carry two screened M2
-holes and use one per panel. The Mono candidate at (97.50, 84.375) mm
-clears the nearest pot by 0.321 mm. The Stereo candidate at
-(106.25, 121.50) mm clears the nearest jack by 0.329 mm. The Processor
-scratch repack places all 199 schematic footprints plus both 2.2 mm
-non-plated holes with zero parity findings or placement-rule errors.
-Check fit with the stock spacer and screw, including access and stiffness.
+The shared Processor can carry two screened M2 holes and use one
+per panel. The Mono candidate at (97.50, 84.375) mm clears the nearest
+pot by 0.321 mm. The Stereo candidate at (105.75, 92.625) mm clears the
+nearest fixed part by 0.341 mm and leaves the lower display-driver
+pocket available. The Processor scratch repack places all 199 schematic
+footprints plus both 2.2 mm non-plated holes with zero parity findings
+or placement-rule errors. Check solder fillets, stock fastener access,
+and board stiffness before selecting this assembly geometry.
 
-The revised location moves J2 upward by 66.75 mm. In the Dev v2 scratch
-layout, KiCad reports zero opens, DRC or parity findings with all
-50 mated connector contacts matched. Its upper J2 has an In2 analog
-return to the main AGND region and signals on the outer copper.
-Check solder fillets, the product audio and CV routes, the return
-path and the display clearance before changing the active J2 datum.
+The new position moves J2 up by 72 mm. The Dev v2 scratch route
+connects all 50 mating contacts with zero opens, zero schematic parity
+findings and zero DRC violations. It reroutes the two affected J1 signals
+on the outer layers and feeds the upper J2 analog return from In2.
+The Mono and Processor scratch routes are partial. Finish the
+mated audio and CV routes, the return continuity and the Stereo
+fanout before changing the active J2 datum.
 
 ## What fits
 
