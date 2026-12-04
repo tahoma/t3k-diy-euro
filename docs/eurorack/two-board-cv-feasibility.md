@@ -27,14 +27,14 @@ and (106.25, 121.50) mm across the wide boards and Dev v2.
 | Dev v2          | 270 / 270                       | 0                    | 0                         |
 | Processing v1   | 199 / 199                       | 127                  | 0                         |
 | Mono v1         | 164 / 165                       | 46                   | 0                         |
-| Stereo v1       | 213 / 214                       | 63                   | 0                         |
+| Stereo v1       | 213 / 214                       | 131                  | 0                         |
 
 Counts come from the native KiCad 10.0.8 boards with refill and
 schematic parity. The fixture's four mounting holes are outside the
 schematic count. Dev v2 has no DRC findings. The Processing draft still
 has library and silk warnings. The product I/O drafts still have
-mechanical DRC findings, and the Stereo J1 negative supply has one
-thermal spoke. The routing counts include the unresolved display pins.
+mechanical DRC findings. Stereo also has two thermal findings.
+The routing counts include the unresolved display pins.
 Dev v1 uses its routed quote baseline.
 
 The existing MCP23017-E/SO display expander U1230 remains in both
@@ -53,6 +53,18 @@ SOIC-16 envelopes at its fixed centers. The split-driver option changes
 the circuit and register writes. Check startup blanking, the two I²C
 addresses, digit-sink drive, and the additional decoupling. Neither
 package alternative is in the active product schematics.
+
+The vertical J2 Mono screen still finds no legal site for the wide SOIC
+expander, including 5° steps over 0–175° with movable rear parts removed.
+A separate geometry trial fits a single PCA9531D SOIC-16 at
+(120.00, 38.00) mm, after releasing the 5 V display expander and bus
+translator area. It includes seven nearby sites for the proposed
+3.3 V supply and complementary digit-select circuitry. The driver has
+0.360 mm to the nearest rear courtyard and 0.432 mm to the nearest
+front plated pad. This option assigns seven outputs to segments and one
+to digit select. It would leave the decimal points unused. Verify the
+circuit, startup blanking, USB-only partial power, and both native
+layouts before choosing it.
 [Display driver candidates](component-datasheets.md#mated-board-placement-and-routing-prototypes)
 
 All 150 same-number J1/J2 pad centers match across the three
@@ -77,6 +89,16 @@ common J2 left by 1.00 mm improves its worst tail overlap but still
 leaves about 1.3 mm of projected intrusion under a jack on each board.
 The scratch rotations also move the jack tails into several rear SMT
 sites. Repack those sites and reroute them after settling the geometry.
+
+Check the physical shafts, jack axes, LED lenses and display centers
+against the artwork with
+[`tools/check_eurorack_panel_registration.py`](../../tools/check_eurorack_panel_registration.py)
+using the KiCad Python environment. The Alpha pot origin is pin 1.
+For the −90° installation, the origin is 2.50 mm right and 7.50 mm up
+from the required shaft center. The initial native Stereo pass used the
+shaft coordinates as the footprint origins. The corrected placement and
+partial reroute register all 25 Stereo centers and 20 Mono centers to
+the approved artwork.
 
 Use each project's native `kicad-cli pcb drc --schematic-parity` to
 count the remaining pad connections and rule findings. Keep signals on
@@ -103,15 +125,22 @@ footprints with zero placement-rule errors and zero schematic parity
 findings. Mono places all 164 previously on-board parts after
 locally repacking the rear components and trialing the same-value
 R23 in 1206. The Stereo origin conflicts with six rear circuit
-positions and the upper-left guide reserve. The old lower region
-fits a 5.5 mm rear spacer cylinder but leaves at most 0.589 mm for
-a front fastener head. Retain a separately accessible support.
+positions in the original screen and the upper-left guide reserve.
+A common lower support location failed front fastener access in the
+two-panel screen. The shared Processor can carry two screened M2
+holes and use one per panel. The Mono candidate at (97.50, 84.375) mm
+clears the nearest pot by 0.321 mm. The Stereo candidate at
+(106.25, 121.50) mm clears the nearest jack by 0.329 mm. The Processor
+scratch repack places all 199 schematic footprints plus both 2.2 mm
+non-plated holes with zero parity findings or placement-rule errors.
+Check fit with the stock spacer and screw, including access and stiffness.
 
-The revised location moves J2 upward by 66.75 mm. Check solder
-fillets, reroute the rack audio and CV links, and provide AGND
-to the upper J2 without cutting off the digital return. Keep the
-existing J2 in the active drafts pending those checks, the common
-stock support location, and the display placement decision.
+The revised location moves J2 upward by 66.75 mm. In the Dev v2 scratch
+layout, KiCad reports zero opens, DRC or parity findings with all
+50 mated connector contacts matched. Its upper J2 has an In2 analog
+return to the main AGND region and signals on the outer copper.
+Check solder fillets, the product audio and CV routes, the return
+path and the display clearance before changing the active J2 datum.
 
 ## What fits
 
@@ -212,12 +241,12 @@ from the top of the faceplate.
 | J2        |          −7.75 mm |         99.50 mm | (106.25, 121.50) mm  |
 
 The projected J1 body has about 1.04 mm or more to the display solder
-tails before stack allowances. J2 clears the lower I/O solder-tail
-envelopes by about 1.01 mm with the selected jack rotations. The flow
-into native KiCad placement starts with these datums, then the Seed3
-socket, rotated jack land patterns, power and audio blocks, and finally
-the protected CV groups. Verify connector guidance and solder-tool
-access together with that pass. [Current panel sketches](front-panel-sketch.md#single-sided-assembly-study)
+tails before stack allowances. The early screen gave the lower J2
+about 1.01 mm to the simplified jack-tail envelopes. The native part
+geometry exposes the front-side solder clearance in the
+[native proof](#native-kicad-proof-of-concept). Verify connector guidance
+and solder-tool access before selecting the final mate.
+[Current panel sketches](front-panel-sketch.md#single-sided-assembly-study)
 
 Routing, fabrication tolerances, the narrow Processing shoulder beside
 the PROG cutout, the bend at the extender and the full **39.8 mm**
@@ -256,9 +285,9 @@ pins, then route those loops and the converter supply/return loops
 before packing the remaining passives. Check the J2 pad escape, the
 route to each Seed ADC and a continuous analog return. Inspect the
 critical routes individually and use schematic parity and DRC to
-review the completed placement. The 174 provisional sites still need
-their complete native pad assignments before this can qualify the
-single-sided assembly.
+review the completed placement. The [native proof](#native-kicad-proof-of-concept)
+now includes the assigned pad nets. Finish the routes and verify
+the implemented loop lengths before qualifying single-sided assembly.
 [#34 schematic integration](https://github.com/tahoma/t3k-diy-euro/issues/34) ·
 [#35 placement review](https://github.com/tahoma/t3k-diy-euro/issues/35)
 
