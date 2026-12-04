@@ -290,6 +290,14 @@ Top-side marks outline the fitted Seed3 and the Panel ID resistor bank.
 Breaks keep the lettering, contact areas and USB approach clear. The
 Seed3 marks show the module envelope across both socket rows.
 
+The 28 conventional DIP sites and all eight TO-92 IC sites have exterior
+pin-1 dots. The PCA9531 has a triangle at each assembly option. The
+electrolytic leaded and SMT options have external bars at the negative
+end, matching the package stripe. Axial diode and FX LED bars identify
+the cathode. D201 and D51 have independent bars for their leaded and SMT
+options. D2900, D3006 and D3014 use the visible cathode `K` in their
+tight silkscreen areas.
+
 Run `python3 tools/check_dev_v1_silk_clearance.py` from the repository root.
 It tests KiCad's plotted reference strokes against same-face courtyards
 and the nominal fitted Seed3 and pot washer envelopes. The current
