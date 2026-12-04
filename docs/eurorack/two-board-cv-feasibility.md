@@ -25,18 +25,25 @@ and (97.25, 49.50) mm across the wide boards and Dev v2.
 | --------------- | ------------------------------: | -------------------: | ------------------------: |
 | Dev v1 baseline | All                             | 0                    | 0                         |
 | Dev v2          | 271 / 271                       | 0                    | 0                         |
-| Processing v1   | 197 / 197                       | 111                  | 0                         |
-| Mono v1         | 167 / 167                       | 27                   | 0                         |
-| Stereo v1       | 216 / 216                       | 144                  | 0                         |
+| Processing v1   | 197 / 197                       | 108                  | 0                         |
+| Mono v1         | 167 / 167                       | 44                   | 0                         |
+| Stereo v1       | 216 / 216                       | 153                  | 0                         |
 
 Counts come from the native KiCad 10.0.8 boards with refill and
 schematic parity. Board-only support holes are outside the schematic
 count. Dev v2 has no DRC findings. Processing has footprint and
-silkscreen warnings. Mono has 38 mechanical findings.
-Stereo has 42 mechanical and seven thermal findings. The routing counts
-include remaining display connections on both product I/O boards.
+silkscreen warnings. Mono has 40 mechanical and two thermal findings.
+Stereo has 39 mechanical and seven thermal findings. The jack rotations
+reopened traces on both panels. The counts include remaining display
+connections on both product I/O boards.
 Dev v1 has zero DRC findings. Its Qingpu fabrication drawing correction
 produces identical Gerber and drill geometry to the quote baseline.
+
+The Mono route keeps both left audio links, buffered SEL.CV and
+panel ID continuous across J2. Stereo connects all four J2 audio links,
+both analog rails and the right-channel feedback network. The Stereo
+SEL.CV summing node stays on the rear copper without a via. The
+right codec-output route still needs length and transition review.
 
 The wide MCP23017 package did not have a legal position on Mono. The
 routing proof uses a single PCA9531D in a 1.27 mm SOIC-16 on each
@@ -83,8 +90,12 @@ gate plug on Mono and 1.76 mm on Stereo. Check the actual toggle
 pivot, larger plug barrels and assembly tolerances.
 The Qingpu fabrication outline now matches its off-center housing in
 the STEP model. Include the protruding sleeve contact in body checks.
-The tighter layouts still need rear-placement changes to use the
-fixed-center rotations that clear the STEP envelopes.
+The fixed-center rotation study clears the STEP envelope by 0.517 mm
+on Mono and 0.504 mm on Stereo. The Mono reflow moves the SEL.CV rail
+relay and keeps the input amplifier in place. The Stereo reflow moves
+the right audio amplifier and keeps its two input clamps in the same
+local region. These are nominal modeled margins. Check the stock jack
+lot, panel-hole registration and assembly yaw on fitted hardware.
 [Qingpu drawing](https://www.taydaelectronics.com/datasheets/files/w-qp-518ma_drawings.pdf) ·
 [E-Switch 100 drawing](https://configured-product-images.s3.amazonaws.com/Datasheets/100.pdf)
 
