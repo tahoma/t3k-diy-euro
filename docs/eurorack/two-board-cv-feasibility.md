@@ -1,7 +1,7 @@
 # Two-board CV placement feasibility
 
 The product targets in [ADR 0011](decisions/0011-single-product-v1-layouts.md)
-are 8 HP T3K Mono and 10 HP euT3Ks Stereo with one SMT assembly face per PCB.
+are 8 HP euT3K Mono and 10 HP euT3Ks Stereo with one SMT assembly face per PCB.
 The wider screen supplies placement geometry for the native KiCad pass.
 Verify routing, tolerances, the assembled 39.8 mm PROG clearance, and the
 product BOM. The compact screens below record the two-face Processor
@@ -9,6 +9,84 @@ comparison and the sites displaced by the PROG service reserve.
 [#35 placement](https://github.com/tahoma/t3k-diy-euro/issues/35) ·
 [#20 packaging](https://github.com/tahoma/t3k-diy-euro/issues/20) ·
 [#21 PROG](https://github.com/tahoma/t3k-diy-euro/issues/21)
+
+## Native KiCad proof of concept
+
+The wide product layouts now use the real schematic footprints and nets
+for power, audio, bypass, the six pot/CV links, SEL.CV and its presence
+signal, encoder, display, FX, and panel ID. The ordinary CV links land
+on J2.9/.10/.12/.13/.14/.16 and pass through the Processor receiver
+circuits before reaching Seed header H22–H27. The buffered SEL.CV link
+uses J2.17 and the receiver on H28. The separate qualified presence
+receiver drives H33/D26. Physical J1/J2 datums are (106.00, 39.65) mm
+and (106.25, 121.50) mm across the wide boards and Dev v2.
+
+| Board           | Schematic footprints on outline | Open pad connections | Schematic parity findings |
+| --------------- | ------------------------------: | -------------------: | ------------------------: |
+| Dev v1 baseline | All                             | 0                    | 0                         |
+| Dev v2          | 270 / 270                       | 0                    | 0                         |
+| Processing v1   | 199 / 199                       | 128                  | 0                         |
+| Mono v1         | 164 / 165                       | 46                   | 0                         |
+| Stereo v1       | 213 / 214                       | 63                   | 0                         |
+
+Counts come from the native KiCad 10.0.8 boards with refill and
+schematic parity. The fixture's four mounting holes are outside the
+schematic count. Dev v2 has no DRC findings. The Processing draft still
+has library and silk warnings. The product I/O drafts still have
+mechanical DRC findings, and the Stereo J1 negative supply has one
+thermal spoke. The routing counts include the unresolved display pins.
+Dev v1 uses its routed quote baseline.
+
+The existing MCP23017-E/SO display expander U1230 remains in both
+product schematics. Its 7.5 mm-wide SOIC-28 body and lead courtyard
+have no clear rear-face seat at the fixed panel and connector centers.
+It is parked outside the outline in the placement proof. The scratch
+layouts put the same device in SSOP-28 on both backs, with 0.270 mm
+nearest component courtyard clearance on Mono and 0.35 mm on Stereo.
+The Mono trial also changed two bypass resistors to same-value 1206
+parts. The SSOP has 0.65 mm lead pitch. A split-driver Mono scratch
+layout places all 167 sites using the 1.27 mm SOIC-16 PCA9531D for
+segments and SOIC-8 PCA9536DR for digit selection. It leaves 0.270 mm
+between each IC and its closest rear courtyard, and 0.100 mm around
+the extra bypass capacitor near PROG. Stereo has room for two narrow
+SOIC-16 envelopes at its fixed centers. The split-driver option changes
+the circuit and register writes. Check startup blanking, the two I²C
+addresses, digit-sink drive, and the additional decoupling. Neither
+package alternative is in the active product schematics.
+[Display driver candidates](component-datasheets.md#mated-board-placement-and-routing-prototypes)
+
+All 150 same-number J1/J2 pad centers match across the three
+mated pairs in CAD. The lower connector still needs solder-side
+clearance review. At the current jack rotations, 13 Mono and 10
+Stereo J2 contact centers project underneath the modeled F.Fab jack
+bodies on the opposite face. This is a solder-tail and tool-access
+check against the actual body-to-board gap. The Samtec SLM trial
+socket has a 2.92 mm nominal tail. In a 1.60 mm board the untrimmed
+tail protrudes about 1.32 mm before solder, which exceeds the modeled
+1 mm jack body gap. Verify the selected connector, solder height and
+assembly order or clear the tails in the layout.
+[Samtec SLM mechanical drawing](https://suddendocs.samtec.com/prints/slm-1xx-01-x-x-mkt.pdf)
+
+The same body projection finds six overlapping jack pairs on Mono and
+eight on Stereo. Scratch rotations at unchanged centers remove the
+nominal face-body collisions, but the best possible left bypass switch
+to GAIN.CV gap is 0.15 mm on either panel. Moving the switch away by
+0.10 mm would reach a provisional 0.25 mm for that pair; check the
+other neighbors and lead lands before adopting the move. Shifting the
+common J2 left by 1.00 mm improves its worst tail overlap but still
+leaves about 1.3 mm of projected intrusion under a jack on each board.
+The scratch rotations also move the jack tails into several rear SMT
+sites. Repack those sites and reroute them after settling the geometry.
+
+Use each project's native `kicad-cli pcb drc --schematic-parity` to
+count the remaining pad connections and rule findings. Keep signals on
+the outer layers, the return planes on In1, and the power distribution
+and spare ground fill on In2. Review the actual audio feedback and
+bypass loops, the via-free guarded SEL.CV summing node, and the return
+paths at plane transitions. A complete placement and routing proof
+requires every footprint on the board, zero unintended open nets, and
+mechanical clearance through the assembled stack. Check actual J1/J2
+bodies, plated tails, mating travel, and the 39.8 mm PROG envelope.
 
 ## What fits
 
@@ -25,7 +103,7 @@ reserves 1 mm fan-out strips at J1/J2.
 
 | Layout                                         | CV sites placed | Finding                                                                                                                           |
 | ---------------------------------------------- | --------------: | --------------------------------------------------------------------------------------------------------------------------------- |
-| Dev v1 standalone                              |         247/247 | Through-hole on the bench outline. Candidate pads still need native schematic integration.                                        |
+| Dev v1 standalone                              |         247/247 | Bench envelope capacity screen. Dev v1 now has a natively placed and routed board.                                        |
 | Dev v2 + Processor v2, earlier bench trial     |         247/247 | Fits on the roomy fixture. This uses its earlier 189/58 partition.                                                                |
 | 6 HP Mono, fixed through-hole baseline         |          No fit | 4,244 mm² usable across four faces versus 6,381 mm² of CV courtyards. Reclaiming the entire under-Seed reserve adds just 182 mm². |
 | 6 HP Mono, one SMT face per board              |         135/247 | Best run for the electrical cut below. All 112 missed sites are on the Processor.                                                 |

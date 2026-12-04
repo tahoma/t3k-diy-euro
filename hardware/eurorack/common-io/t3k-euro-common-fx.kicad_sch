@@ -1,0 +1,668 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "94c903c1-3b4e-4eff-a235-0b9e47a51be6")
+	(paper "USLetter")
+	(title_block (title "Product front end - FX processing indicator"))
+	(lib_symbols
+		(symbol "Device:R"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "R"
+			(at 2.032 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R"
+			(at 0 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.778 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "R_0_1"
+			(rectangle
+				(start -1.016 -2.54)
+				(end 1.016 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "Device:LED"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "D"
+			(at 0 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LED"
+			(at 0 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "LED diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "LED* LED_SMD:* LED_THT:*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "LED_0_1"
+			(polyline
+				(pts
+					(xy -3.048 -0.762) (xy -4.572 -2.286) (xy -3.81 -2.286) (xy -4.572 -2.286) (xy -4.572 -1.524)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.778 -0.762) (xy -3.302 -2.286) (xy -2.54 -2.286) (xy -3.302 -2.286) (xy -3.302 -1.524)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 0) (xy 1.27 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 -1.27) (xy -1.27 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 -1.27) (xy 1.27 1.27) (xy -1.27 0) (xy 1.27 -1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "LED_1_1"
+			(pin passive line
+				(at -3.81 0 0)
+				(length 2.54)
+				(name "K"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 3.81 0 180)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "Transistor_BJT:MMBT3904"
+			(pin_names
+			(offset 0)
+			(hide yes)
+		)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "Q"
+			(at 5.08 1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+			(property "Value" "MMBT3904"
+			(at 5.08 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 5.08 -1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(justify left)
+			)
+		)
+			(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/pzt3904-d.pdf"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+			(property "Description" "0.2A Ic, 40V Vce, Small Signal NPN Transistor, SOT-23"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+			(property "Sim.Device" "NPN"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+			(property "Sim.Pins" "1=B 2=E 3=C"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+			(property "ki_keywords" "NPN Transistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+			(symbol "MMBT3904_0_1"
+			(polyline
+				(pts
+					(xy -2.54 0) (xy 0.635 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.635 1.905) (xy 0.635 -1.905)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 1.27 0)
+				(radius 2.8194)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+			(symbol "MMBT3904_1_1"
+			(polyline
+				(pts
+					(xy 0.635 0.635) (xy 2.54 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.635 -0.635) (xy 2.54 -2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 -1.778) (xy 1.778 -1.27) (xy 2.286 -2.286) (xy 1.27 -1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(pin input line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "B"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 -5.08 90)
+				(length 2.54)
+				(name "E"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 5.08 270)
+				(length 2.54)
+				(name "C"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+			(embedded_fonts no)
+			(property "ki_fp_filters" "SOT?23*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		)
+	)
+	(text "FX processing indicator" (at 25.4 33.02 0) (effects (font (size 1.4 1.4) (bold yes)) (justify left top)) (uuid "0e9e4e95-4c35-5871-8297-7e4ba051acb5"))
+	(text "GPIO HIGH lights the processing indicator." (at 25.4 38.1 0) (effects (font (size 1.12 1.12)) (justify left top)) (uuid "a2725c26-381a-5a7c-8ec0-f980ecf108c6"))
+	(symbol (lib_id "Transistor_BJT:MMBT3904") (at 96.52 64.77 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "eafe4518-adcc-53c6-826c-8750da3a4371")
+		(property "Reference" "Q1200" (at 102.87 63.5 0) (effects (font (size 1.1 1.1)) (justify left)))
+		(property "Value" "MMBT3904LT1G" (at 102.87 66.04 0) (effects (font (size 1.1 1.1)) (justify left)))
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 96.52 64.77 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/mmbt3904lt1-d.pdf" (at 96.52 64.77 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(property "Description" "40 V NPN FX indicator switch, SOT-23." (at 96.52 64.77 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(pin "2" (uuid "0e17b5e1-39cb-5c59-8ac9-bd0987de62eb"))
+		(pin "1" (uuid "ab95cbf0-681d-591b-8540-0ec9374ffd5e"))
+		(pin "3" (uuid "9bdbdc2f-8a5d-5a49-87a1-0cef24cb56a7"))
+		(instances (project "t3k-euro-mono-v1-io" (path "/0ec62006-6ea7-422e-a961-b54f741078bd/94c903c1-3b4e-4eff-a235-0b9e47a51be6" (reference "Q1200") (unit 1))) (project "t3k-euro-stereo-v1-io" (path "/7216be87-4c7e-4f09-b7c2-2ad3c0e1da91/94c903c1-3b4e-4eff-a235-0b9e47a51be6" (reference "Q1200") (unit 1)) (path "/7216be87-4c7e-4f09-b7c2-2ad3c0e1da91/79bb4d64-7c17-456c-b8da-e47f4885c460" (reference "Q1210") (unit 1))))
+	)
+	(symbol (lib_id "Device:R") (at 73.66 64.77 90) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "88614c5a-77cb-5f93-83a4-b091cfbc892b")
+		(property "Reference" "R1200" (at 73.66 55.88 90) (effects (font (size 1.1 1.1))))
+		(property "Value" "8.2 kΩ" (at 73.66 59.69 90) (effects (font (size 1.1 1.1))))
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder" (at 73.66 64.77 90) (effects (font (size 1.1 1.1)) (hide yes)))
+		(property "Datasheet" "" (at 73.66 64.77 90) (effects (font (size 1.1 1.1)) (hide yes)))
+		(property "Description" "Resistor" (at 73.66 64.77 90) (effects (font (size 1.1 1.1)) (hide yes)))
+		(pin "1" (uuid "9464d010-b381-5803-87b7-fc3cef2afdf0"))
+		(pin "2" (uuid "ddf7e00e-9bb6-5107-874c-130b791832d8"))
+		(instances (project "t3k-euro-mono-v1-io" (path "/0ec62006-6ea7-422e-a961-b54f741078bd/94c903c1-3b4e-4eff-a235-0b9e47a51be6" (reference "R1200") (unit 1))) (project "t3k-euro-stereo-v1-io" (path "/7216be87-4c7e-4f09-b7c2-2ad3c0e1da91/94c903c1-3b4e-4eff-a235-0b9e47a51be6" (reference "R1200") (unit 1)) (path "/7216be87-4c7e-4f09-b7c2-2ad3c0e1da91/79bb4d64-7c17-456c-b8da-e47f4885c460" (reference "R1210") (unit 1))))
+	)
+	(symbol (lib_id "Device:R") (at 86.36 74.93 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "9879aaa6-7376-59c6-8f4d-c88e76d4ae53")
+		(property "Reference" "R1201" (at 90.17 73.66 0) (effects (font (size 1.1 1.1)) (justify left)))
+		(property "Value" "100 kΩ" (at 90.17 76.2 0) (effects (font (size 1.1 1.1)) (justify left)))
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder" (at 86.36 74.93 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(property "Datasheet" "" (at 86.36 74.93 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(property "Description" "Resistor" (at 86.36 74.93 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(pin "1" (uuid "b9381808-8966-584e-83b8-05a0975c352c"))
+		(pin "2" (uuid "37b4c572-706e-576c-85db-09887ff04c4c"))
+		(instances (project "t3k-euro-mono-v1-io" (path "/0ec62006-6ea7-422e-a961-b54f741078bd/94c903c1-3b4e-4eff-a235-0b9e47a51be6" (reference "R1201") (unit 1))) (project "t3k-euro-stereo-v1-io" (path "/7216be87-4c7e-4f09-b7c2-2ad3c0e1da91/94c903c1-3b4e-4eff-a235-0b9e47a51be6" (reference "R1201") (unit 1)) (path "/7216be87-4c7e-4f09-b7c2-2ad3c0e1da91/79bb4d64-7c17-456c-b8da-e47f4885c460" (reference "R1211") (unit 1))))
+	)
+	(symbol (lib_id "Device:R") (at 99.06 39.37 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "c56f24a5-1984-534c-8112-f83c692ac118")
+		(property "Reference" "R1202" (at 102.87 38.1 0) (effects (font (size 1.1 1.1)) (justify left)))
+		(property "Value" "1.5 kΩ" (at 102.87 40.64 0) (effects (font (size 1.1 1.1)) (justify left)))
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder" (at 99.06 39.37 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(property "Datasheet" "" (at 99.06 39.37 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(property "Description" "FX current tuning. Populate one through-hole or 1206 resistor." (at 99.06 39.37 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(pin "1" (uuid "e74cdb0b-b328-5e8a-86a2-ce97dc433e90"))
+		(pin "2" (uuid "74cb0059-ec84-55b4-8a77-07ec0bb2c658"))
+		(instances (project "t3k-euro-mono-v1-io" (path "/0ec62006-6ea7-422e-a961-b54f741078bd/94c903c1-3b4e-4eff-a235-0b9e47a51be6" (reference "R1202") (unit 1))) (project "t3k-euro-stereo-v1-io" (path "/7216be87-4c7e-4f09-b7c2-2ad3c0e1da91/94c903c1-3b4e-4eff-a235-0b9e47a51be6" (reference "R1202") (unit 1)) (path "/7216be87-4c7e-4f09-b7c2-2ad3c0e1da91/79bb4d64-7c17-456c-b8da-e47f4885c460" (reference "R1212") (unit 1))))
+	)
+	(symbol (lib_id "Device:LED") (at 99.06 52.07 90) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (uuid "4f1eb1ed-902f-544f-8f34-11f9541de4b4")
+		(property "Reference" "D1200" (at 113.03 49.53 90) (effects (font (size 1.1 1.1))))
+		(property "Value" "WP710A10LID" (at 113.03 52.07 90) (effects (font (size 1.1 1.1))))
+		(property "Footprint" "LED_THT:LED_D3.0mm" (at 99.06 52.07 90) (effects (font (size 1.1 1.1)) (hide yes)))
+		(property "Datasheet" "https://www.kingbrightusa.com/images/catalog/spec/wp710a10lid.pdf" (at 99.06 52.07 90) (effects (font (size 1.1 1.1)) (hide yes)))
+		(property "Description" "Light emitting diode" (at 99.06 52.07 90) (effects (font (size 1.1 1.1)) (hide yes)))
+		(pin "1" (uuid "1f3deb38-40b5-5fc6-8dbe-5b5ed63d6cdb"))
+		(pin "2" (uuid "b3988d07-0b1c-574a-8772-5c162b37e712"))
+		(instances (project "t3k-euro-mono-v1-io" (path "/0ec62006-6ea7-422e-a961-b54f741078bd/94c903c1-3b4e-4eff-a235-0b9e47a51be6" (reference "D1200") (unit 1))) (project "t3k-euro-stereo-v1-io" (path "/7216be87-4c7e-4f09-b7c2-2ad3c0e1da91/94c903c1-3b4e-4eff-a235-0b9e47a51be6" (reference "D1200") (unit 1)) (path "/7216be87-4c7e-4f09-b7c2-2ad3c0e1da91/79bb4d64-7c17-456c-b8da-e47f4885c460" (reference "D1210") (unit 1))))
+	)
+	(hierarchical_label "PROCESS_LED" (shape input) (at 26.67 64.77 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "94f30d7c-e48a-5279-83d2-400647120b97"))
+	(wire (pts (xy 77.47 64.77) (xy 86.36 64.77)) (stroke (width 0) (type default)) (uuid "64d7c131-fa67-5ec3-8fc2-386a153a3123"))
+	(wire (pts (xy 86.36 64.77) (xy 91.44 64.77)) (stroke (width 0) (type default)) (uuid "5064c37d-0e9c-591c-856f-b5ce97f3146f"))
+	(wire (pts (xy 86.36 64.77) (xy 86.36 71.12)) (stroke (width 0) (type default)) (uuid "1b3963d5-20df-5347-825b-01861032f9e6"))
+	(junction (at 86.36 64.77) (diameter 0) (color 0 0 0 0) (uuid "efb2dcc6-38b2-5e21-84cd-a1c58f40ecbb"))
+	(wire (pts (xy 99.06 43.18) (xy 99.06 48.26)) (stroke (width 0) (type default)) (uuid "8d6bbdeb-d452-5c2f-8b36-ac299889316d"))
+	(wire (pts (xy 99.06 55.88) (xy 99.06 59.69)) (stroke (width 0) (type default)) (uuid "405af6f2-0746-5c71-873e-b3ae0b0bfc76"))
+	(wire (pts (xy 99.06 35.56) (xy 99.06 30.48)) (stroke (width 0) (type default)) (uuid "0fab19b1-7018-52a5-86f6-e240f4213de8"))
+	(hierarchical_label "CTRL_5V" (shape input) (at 99.06 30.48 0) (effects (font (size 1.05 1.05)) (justify left)) (uuid "f11d27b2-7659-5651-8e2a-58cbb28f7417"))
+	(wire (pts (xy 86.36 78.74) (xy 86.36 83.82)) (stroke (width 0) (type default)) (uuid "0a7dc64b-39b2-5d0c-8385-c9626d4311f5"))
+	(wire (pts (xy 86.36 83.82) (xy 99.06 83.82)) (stroke (width 0) (type default)) (uuid "2b930743-332a-5f47-8b5c-3c4c3f2c78f2"))
+	(wire (pts (xy 99.06 69.85) (xy 99.06 83.82)) (stroke (width 0) (type default)) (uuid "02ffb750-aa87-5311-820d-bee6ab6398c7"))
+	(hierarchical_label "DGND" (shape passive) (at 99.06 83.82 180) (effects (font (size 1.05 1.05)) (justify right)) (uuid "5f00cd07-aa3b-508c-877c-a8b99f676d59"))
+	(wire (pts (xy 26.67 64.77) (xy 69.85 64.77)) (stroke (width 0) (type default)) (uuid "d6129a12-9534-5c40-832d-a8b3b90e4200"))
+	(text "Active-high Seed GPIO enables the low-side transistor and lights FX from CTRL_5V." (at 15.24 94.7 0) (effects (font (size 1.15 1.15)) (justify left top)) (uuid "2a1b5005-0d1b-58d9-8aed-14ed3c60fbd9"))
+	(embedded_fonts no)
+)

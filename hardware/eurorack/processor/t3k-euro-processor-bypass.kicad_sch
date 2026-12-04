@@ -460,20 +460,334 @@
 			)
 			(embedded_fonts no)
 		)
-	)
+
+		(symbol "T3K_Processor_Analog:2N7002"
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "Q"
+				(at 5.08 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "2N7002"
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+				(at 5.08 -1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+					(justify left)
+				)
+			)
+			(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/2n7002l-d.pdf"
+				(at 5.08 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Description" "0.2A Id, 200V Vds, N-Channel MOSFET, 2.6V Logic Level, TO-92"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "N-Channel MOSFET Logic-Level"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "TO?92*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "2N7002_0_1"
+				(polyline
+					(pts
+						(xy 0.254 1.905) (xy 0.254 -1.905)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.254 0) (xy -2.54 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 2.286) (xy 0.762 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 0.508) (xy 0.762 -0.508)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 -1.27) (xy 0.762 -2.286)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 -1.778) (xy 3.302 -1.778) (xy 3.302 1.778) (xy 0.762 1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.016 0) (xy 2.032 0.381) (xy 2.032 -0.381) (xy 1.016 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(circle
+					(center 1.651 0)
+					(radius 2.794)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 2.54) (xy 2.54 1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.54 1.778)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(circle
+					(center 2.54 -1.778)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 -2.54) (xy 2.54 0) (xy 0.762 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.794 0.508) (xy 2.921 0.381) (xy 3.683 0.381) (xy 3.81 0.254)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.302 0.381) (xy 2.921 -0.254) (xy 3.683 -0.254) (xy 3.302 0.381)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "2N7002_1_1"
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(name "S"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "G"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 5.08 270)
+					(length 2.54)
+					(name "D"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		))
 	(text "Shared processor  /  Left bypass receiver" (at 25.4 19.05 0) (effects (font (size 1.75 1.75) (bold yes)) (justify left top)) (uuid "31d65410-ab97-55a4-9875-cbf452e89f24"))
 	(text "The front-end selects and protects the left gate or toggle signal." (at 25.4 26.67 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "eb2e66f3-5f79-5edb-b4a7-80e4f29902f6"))
 	(text "J1 command HIGH enables the sink. LOW or an open Dev shunt releases it.\nSeed3 H38 supplies the 10 kΩ pull-up on the carrier sheet.\nD23 HIGH requests dry. LOW requests processing." (at 25.4 123.19 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "66afa16c-4963-54cb-a1bb-79c6874db874"))
 	(text "Left channel" (at 25.4 45.72 0) (effects (font (size 1.75 1.75) (bold yes)) (justify left top)) (uuid "a72710d7-9d95-55ff-9179-c58992db3cf5"))
-	(symbol (lib_id "Transistor_FET:2N7000") (at 78.74 81.28 0) (unit 1)
+	(symbol (lib_id "T3K_Processor_Analog:2N7002") (at 78.74 81.28 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (uuid "3fcb6fa7-c72c-599e-a475-9e1932857368")
 		(property "Reference" "Q701" (at 86.36 80.01 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "2N7000" (at 88.27 82.55 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Package_TO_SOT_THT:TO-92_Inline" (at 78.74 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Datasheet" "" (at 78.74 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "2N7002" (at 88.27 82.55 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 78.74 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/2n7002l-d.pdf" (at 78.74 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Description" "" (at 78.74 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(pin "1" (uuid "1b933ae9-ef73-53aa-affe-8cea9d21941b"))
-		(pin "2" (uuid "b58651fc-95cf-5524-9aae-9016e4d9aeda"))
+		(pin "2" (uuid "1b933ae9-ef73-53aa-affe-8cea9d21941b"))
+		(pin "1" (uuid "b58651fc-95cf-5524-9aae-9016e4d9aeda"))
 		(pin "3" (uuid "699b7f61-dd0c-5398-b8f4-48827fcdc776"))
 		(instances (project "t3k-euro-processor" (path "/63ebadd7-d169-41b8-bfc5-65c296eb725c/bd8bb5d6-ac9b-5e5a-a55f-b31a0aca276d" (reference "Q701") (unit 1))))
 	)
@@ -481,7 +795,7 @@
 		(in_bom yes) (on_board yes) (dnp no) (uuid "6d1cd0ed-e582-52bd-b4e9-0b2c6a99af38")
 		(property "Reference" "R701" (at 62.23 91.44 0) (effects (font (size 1.27 1.27))))
 		(property "Value" "100 kΩ" (at 62.23 93.98 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal" (at 55.88 92.71 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder" (at 55.88 92.71 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 55.88 92.71 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Description" "1%" (at 55.88 92.71 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "e3fdfefb-d70d-5157-b86c-f7d4b9eed2fe"))
@@ -492,7 +806,7 @@
 		(in_bom yes) (on_board yes) (dnp no) (uuid "a694a2ff-f212-565a-974c-e18e043985b4")
 		(property "Reference" "R702" (at 97.79 71.12 90) (effects (font (size 1.27 1.27))))
 		(property "Value" "2.2 kΩ" (at 97.79 73.66 90) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal" (at 97.79 66.04 90) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder" (at 97.79 66.04 90) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 97.79 66.04 90) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Description" "1%. Limits contention current and preserves LOW with the processor pull-up." (at 97.79 66.04 90) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "d5c42dec-ec31-551a-8edb-38c327350ce5"))

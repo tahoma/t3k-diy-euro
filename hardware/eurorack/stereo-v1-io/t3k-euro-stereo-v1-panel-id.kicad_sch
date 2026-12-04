@@ -293,7 +293,7 @@
 		(uuid "e7745009-6fa7-59ff-a8f6-a54e2043b1b9")
 		(property "Reference" "R42" (at 140.97 82.55 0) (effects (font (size 1.27 1.27))))
 		(property "Value" "1.8 kΩ / 1%" (at 140.97 85.09 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal" (at 129.54 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder" (at 129.54 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 129.54 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Description" "Fixed 0x2 Panel ID lower resistor." (at 129.54 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "aaf5eb5e-3e34-575d-a64e-4859caba1fde"))
