@@ -30,7 +30,7 @@ measures the first populated pair.
 
 | PCB                | Owns                                                                                                                                                                                                                                                    |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Shared processor   | Rack power and protected rails, +5 V regulator, hardwired Seed3 VIN and left audio stage, left bypass receiver, both bypass pull-ups, encoder bias and filters, ID reference, MIDI RX provision and USB service.                                        |
+| Shared processor   | Rack power and protected rails, +5 V regulator, hardwired Seed3 VIN and left audio stage, left bypass receiver, both bypass pull-ups, encoder bias and filters, ID reference, MIDI RX/plug-detect provision and USB service.                            |
 | Mated I/O boards   | Audio jacks and physical normaling, pots and CV jacks, bypass jack/toggle conditioning, encoder contacts, local display and FX, and the ID coding resistor.                                                                                             |
 | Dev v2 fixture     | Right audio stage and bypass receiver, stereo jack/control inventory, I/O section shunts and probe posts, and fixed ID 0x3 (2.7 kΩ).                                                                                                                    |
 | Mono v1 (ID 0x1)   | Left panel audio, bypass and FX. Grounds the unused right codec input at J2.3 and leaves J2.7, right bypass and right FX open.                                                                                                                          |
@@ -126,12 +126,11 @@ Pin 1 is marked on both board headers.
   [#80](https://github.com/tahoma/t3k-diy-euro/issues/80) can qualify the received Seed3 standalone
   before attaching Dev v1. Verify the connected USB-only, rack-only, both-supplied and off states
   before treating the assembled circuit as qualified.
-- Keep the separate processor-local DNP MIDI logic header with pin 1 `DGND`, pin 2
-  `MIDI_RX_EXP` (D14/H15) and pin 3 `+3V3_EXP` (10 mA allocation subject to #14).
-  [#55](https://github.com/tahoma/t3k-diy-euro/issues/55) owns its part, conditioning and keepout.
-  The four generic SPI-capable spares cross
-  J1 with nearby DGND and no add-on supply assignment. SD, Select Bus and rack bus CV/gate have no
-  allocated contacts.
+- Reserve conditioned MIDI RX at J1.27 to D14/H15 and independent plug detect at J1.29
+  to D6/H7. A later isolated panel receiver uses switched CTRL_5V and DGND on J1.
+  [#55](https://github.com/tahoma/t3k-diy-euro/issues/55) owns Processing conditioning and
+  routing. Keep the existing panel I²C bus for expansion and J1.28/.30 as generic GPIO.
+  SD, Select Bus and rack bus CV/gate have no allocated contacts.
 
 ### Dev v1 bench power draft (#14)
 
@@ -237,10 +236,10 @@ connector. `PROCESS_CMD_L` is a bounded 0–5 V input to the processor receiver.
 |  24 | BYPASS_GATE_PRESENT_L | I/O → core, reserved                     | H36 / D29            |
 |  25 | BYPASS_GATE_PRESENT_R | I/O → core, reserved                     | H37 / D30            |
 |  26 | DGND                  | Expansion return                         | H40                  |
-|  27 | EXP_GPIO_D1           | Spare, preferred SPI3 MISO               | H2 / D1              |
-|  28 | EXP_GPIO_D2           | Spare, preferred SPI3 SCLK               | H3 / D2              |
-|  29 | EXP_GPIO_D6           | Spare, preferred SPI3 MOSI               | H7 / D6              |
-|  30 | EXP_GPIO_D25          | Spare, preferred SPI3 software CS        | H32 / D25            |
+|  27 | MIDI_RX_EXP           | Reserved conditioned MIDI RX             | Receiver → H15 / D14 |
+|  28 | EXP_GPIO_D2           | Generic internal GPIO                    | H3 / D2              |
+|  29 | MIDI_PLUG_PRESENT     | Reserved MIDI plug detect, active HIGH   | H7 / D6              |
+|  30 | EXP_GPIO_D25          | Startup Processor ID and generic GPIO    | H32 / D25            |
 
 ### J2, vertical connector, 20 logical contacts
 
@@ -349,7 +348,7 @@ error across travel. This estimate excludes part tolerances and transients.
 A candidate generates the pot references on each I/O board from the
 protected ±12 V feeds that also supply the right audio stages on Dev v2 and
 Stereo. On single-board Dev v1, these rail feeds and analog paths are local. Preserve the
-Seed ADC indices, SEL.CV sensing, the nine presence contacts and SPI spares.
+Seed ADC indices, SEL.CV sensing, the nine CV/bypass presence contacts and two dedicated MIDI contacts.
 
 The right in/out halves share U21, separate from the left channel's U20.
 The whole right audio stage and the bypass receiver sit on Dev v2 and

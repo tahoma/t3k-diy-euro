@@ -116,30 +116,26 @@
   Follow [ADR 0003](docs/eurorack/decisions/0003-front-usb-updates-and-service-recovery.md).
   Use a factory-terminated, direct faceplate-mounted PROG extender with stock hardware from a
   small-quantity supplier. Validate the selected assembly in #20/#21.
-- Follow [ADR 0004](docs/eurorack/decisions/0004-midi-expansion-reservation.md) for the future MIDI
-  provision: v1 retains an RX-only internal connector/conditioning/routing/keepout reservation on
-  USART1 RX / PB7 / logical D14 / physical Seed header 15, with digital 3.3 V/10 mA allocation.
-  No PB6/D13 TX, front MIDI jack or extra USB port is reserved. #55 gates #34; #20 validates the
-  provisional 10 x 8 mm PCB zone / 10 mm free Z target, #14 validates power, and #39 checks the
-  actual carrier. The connector is DNP by default. This internal logic header is not a raw MIDI
-  or rack input; future isolation/protection and control behavior are separate work in #56.
-  Do not initialize the pinned TX_RX MIDI default or replace USB CDC as an incidental change.
+- Follow [ADR 0004](docs/eurorack/decisions/0004-midi-expansion-reservation.md) for future MIDI.
+  Route the conditioned receive signal on J1.27 to USART1 RX / PB7 / D14 / Seed H15.
+  Route independent active-HIGH plug detect on J1.29 to PC12 / D6 / Seed H7, with core default LOW.
+  Keep all existing CV and bypass presence routes. V1 reserves these two internal signals. A future
+  I/O board supplies the isolated TRS receiver and external protection using switched CTRL_5V and
+  DGND. #55 gates #34, #14 reviews future receiver power, #39 measures the actual carrier,
+  and #56 owns MIDI firmware/control behavior. Keep USART1 RX-only and the USB CDC updater intact.
 - Follow [ADR 0006](docs/eurorack/decisions/0006-defer-sd-expansion.md): SD is deferred beyond v1.
   Release D1–D6 and D25 plus SD inter-board contacts/routes; omit the socket, panel opening, card
   keepouts, media-power allowance and backend. Later SD work follows #40 through #22/#33 and may
-  require a processor-board/connector revision. The later ADR 0007 pin plan below uses released pads.
+  require a processor-board/connector revision. The encoder and MIDI reservations use released pads.
 - Follow [ADR 0008](docs/eurorack/decisions/0008-61-preset-push-encoder.md): require D3/D4/D5
   for encoder A/B/push and D26 for PRESET CV presence; #20 still selects/qualifies the actual part.
-  Keep D1/D2/D6/D25 functionally spare, with internal EXP_GPIO_D* contacts/routes to the front PCB
-  and nearby DGND. Their preferred SPI3 roles are MISO/SCLK/MOSI/software-CS respectively; no SPI
-  peripheral/device or power is selected. Local test pads or a 4-signal/2-ground DNP header are
-  optional if they fit. The four-pad SPI preference/exposure from ADR 0007 remains unchanged.
+  Use existing J1.6/J1.7 I²C for platform expansion and keep DGND returns. Keep J1.28/D2 and
+  J1.30/D25 as generic GPIO; D1 remains spare on Processing. Retain standalone Dev v1 bench access.
 - Follow [ADR 0009](docs/eurorack/decisions/0009-processor-id-on-spi-select.md) for Processor ID.
   Provide local D25/A10 bias and coding-resistor footprints in the first Processor layout and
-  carry `EXP_GPIO_D25` to J1.30 for runtime SPI CS. A fitted bias with the coding resistor DNP
+  carry `EXP_GPIO_D25` to J1.30 for optional GPIO use. A fitted bias with the coding resistor DNP
   defines Processor ID `0x0`. Future decoding is startup-only and leaves the A0–A7 scan and
-  front-end code table intact. Qualify the actual CS inactive level and partial-power loading
-  before enabling SPI with a populated Processor ID circuit.
+  front-end code table intact. Qualify startup loading and partial-power behavior before using J1.30.
 - Follow UX-27/UX-28 in [requirements](docs/eurorack/requirements.md) for hobbyist hardware.
   Verify exact parts can be purchased in small quantities before BOM selection. Keep all fitted
   connectors, jacks, knobs and other mechanically loaded parts through-hole. Keep a through-hole

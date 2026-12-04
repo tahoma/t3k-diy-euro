@@ -56,14 +56,10 @@ and J2.7 open.
 
 ## Processor v1 fit
 
-The 28 × 113 mm Processor now places J4 and R4–R6 alongside the core
-circuits. J4 remains DNP. The trial leaves a local 6 × 8 mm J4 envelope.
-The trial uses the DNP 1 mm JST-SH footprint captured in the schematic.
-Compare the through-hole JST-PH option in the [parts index](component-datasheets.md#dev-v1-bypass-and-serial-control-fit-trial)
-and verify the 10 × 8 mm service zone, mated plug, cable and withdrawal path
-before selecting J4 under [#55](https://github.com/tahoma/t3k-diy-euro/issues/55). KiCad reports zero physical errors,
-28 inherited silkscreen warnings, zero schematic-parity findings and
-123 open connection pairs.
+The 28 × 113 mm Processor trial used a provisional J4 placement. The current shared
+interface carries dedicated MIDI through J1 under [#55](https://github.com/tahoma/t3k-diy-euro/issues/55);
+the placement data below records the earlier layout. The trial reported zero physical errors,
+28 inherited silkscreen warnings, zero schematic-parity findings and 123 open connection pairs.
 
 ![Through-hole baseline showing both Processor faces and proposed DIP-8 amplifiers](figures/processor-courtyard-screen.png)
 

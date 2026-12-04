@@ -69,9 +69,9 @@ The fixture includes the six pot/CV inputs and their local references,
 the buffered SEL.CV input and presence detector, the two-digit display
 and both FX indicators. The Processor supplies the ordinary CV
 receivers, the SEL.CV ADC guard, and the Seed I²C pull-ups.
-Four SPI-capable signals, DGND, and all eight reserved presence lines
-end at front-face test pads. The reserves let the fixture probe those
-connector contacts without fitting experimental presence receivers.
+Dedicated MIDI RX and MIDI plug detect, two generic GPIO, DGND, and the eight reserved
+CV/bypass presence lines end at front-face test pads. The fixture can probe these contacts
+independently of a future isolated receiver or additional presence detectors.
 
 All 270 schematic footprints and four mounting holes are placed.
 KiCad 10.0.8 reports zero unconnected items, zero schematic parity

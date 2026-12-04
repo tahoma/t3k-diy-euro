@@ -167,16 +167,13 @@ numerical tolerance/qualification policy, rather than unsettled manual UX.
 
 [#5](https://github.com/tahoma/t3k-diy-euro/issues/5) promotes encoder D3/D4/D5 and PRESET presence D26
 to required. PRESET CV keeps A6/D21/index6; ID keeps A7/D22/index7. There are still eight active ADC
-paths, 27 held GPIOs (**18 required + 9 reserved**) and four spares. #15/#16/#24 qualify PRESET cable
+paths, 28 held GPIOs (**18 required + 10 reserved**) and three spares. #15/#16/#24 qualify PRESET cable
 detection including patched 0 V; the other eight presence flags remain reserved for future MIDI.
 #20 selects a real encoder and validates fit in 8 HP Mono and 10 HP Stereo; earlier pot artwork is a study.
 
-[ADR 0007](decisions/0007-encoder-option-and-spi-pin-preference.md)'s four generic internal contacts/routes
-D1/D2/D6/D25 plus nearby DGND remain required, while their GPIO functions remain spare. Preferred
-SPI3 MISO/SCLK/MOSI/software-CS selects no peripheral/device/driver or power. Local test pads or a
-4-signal/2-ground/no-power DNP header remain optional if they fit. #20/#34 assign the full connector;
-#39 verifies the carrier. No bus CV/Gate, Select Bus, GPIO expander or SD provision is adopted.
-
+Use the existing J1.6/J1.7 I²C bus for platform expansion. J1.28/D2 and J1.30/D25
+remain generic GPIO. D1 is spare on Processing. No bus CV/Gate, Select Bus, GPIO
+expander, SPI bus or SD provision is adopted.
 
 ## Manual-preset persistence and later encoder studies
 
@@ -193,9 +190,15 @@ one-slot-per-detent, clamped/no-acceleration contract.
 
 ## MIDI hardware decision before freeze
 
-[#52](https://github.com/tahoma/t3k-diy-euro/issues/52) records the accepted [ADR 0004](decisions/0004-midi-expansion-reservation.md) reservation for future input-only MIDI: USART1 RX on PB7/D14/physical header 15, digital ground and a 10 mA digital-3.3 V budget requiring qualification in #14 through a default-DNP internal connector. No TX, extra USB port or front TRS jack is reserved, and MIDI need not ship in v1.
+[#52](https://github.com/tahoma/t3k-diy-euro/issues/52) records the accepted
+[ADR 0004](decisions/0004-midi-expansion-reservation.md) reservation for future MIDI.
+J1.27 carries conditioned RX to D14/H15 and J1.29 carries plug detect to D6/H7. All nine
+CV/bypass presence contacts stay dedicated. A future panel supplies the isolated receiver
+using existing switched CTRL_5V and DGND. MIDI need not ship in v1.
 
-The mandatory first-PCB provision/review [#55](https://github.com/tahoma/t3k-diy-euro/issues/55) follows resource, power and mechanical allocation in #5/#14/#20 and is a native blocker of schematic integration #34. It preserves the footprint/routing/keepouts and hands actual carrier continuity, rail, unplugged and backfeed measurements to #39; completing #52 is not a physical-validation claim.
+The first-PCB provision [#55](https://github.com/tahoma/t3k-diy-euro/issues/55)
+follows #5/#14/#20 and blocks schematic integration #34. It verifies routing and
+conditioning and hands continuity, rail, idle and backfeed measurements to #39.
 
 The optional control/receiver requirements decision [#56](https://github.com/tahoma/t3k-diy-euro/issues/56) follows v1 acceptance #40 and #55, with no outgoing v1 gate. If deliberately promoted into v1, remove its incoming #40 edge before adding a MIDI implementation/test chain as a blocker of #40. Any accepted later MIDI feature requires its own bounded implementation/test follow-ups.
 
@@ -243,7 +246,7 @@ the product BOM remain open. SD stays deferred.
 | [#19](https://github.com/tahoma/t3k-diy-euro/issues/19) | [Backlog](https://github.com/tahoma/t3k-diy-euro/issues/19)     | Implement the selected preset display hardware interface                                                               | [#8](https://github.com/tahoma/t3k-diy-euro/issues/8), [#14](https://github.com/tahoma/t3k-diy-euro/issues/14)                                                                                                                                                                                                                                                                                            |
 | [#20](https://github.com/tahoma/t3k-diy-euro/issues/20) | [In progress](https://github.com/tahoma/t3k-diy-euro/issues/20) | Design the Eurorack front panel and board packaging                                                                    | [#8](https://github.com/tahoma/t3k-diy-euro/issues/8), [#9](https://github.com/tahoma/t3k-diy-euro/issues/9), [#15](https://github.com/tahoma/t3k-diy-euro/issues/15), [#17](https://github.com/tahoma/t3k-diy-euro/issues/17), [#18](https://github.com/tahoma/t3k-diy-euro/issues/18), [#19](https://github.com/tahoma/t3k-diy-euro/issues/19), [#44](https://github.com/tahoma/t3k-diy-euro/issues/44) |
 | [#21](https://github.com/tahoma/t3k-diy-euro/issues/21) | [In progress](https://github.com/tahoma/t3k-diy-euro/issues/21) | Expose front USB-C for routine updates and document service recovery                                                   | [#14](https://github.com/tahoma/t3k-diy-euro/issues/14), [#5](https://github.com/tahoma/t3k-diy-euro/issues/5), [#20](https://github.com/tahoma/t3k-diy-euro/issues/20)                                                                                                                                                                                                                                   |
-| [#55](https://github.com/tahoma/t3k-diy-euro/issues/55) | [In progress](https://github.com/tahoma/t3k-diy-euro/issues/55) | Provide and review the RX-only internal MIDI expansion connection; first-PCB footprint/routing/keepouts, DNP connector | [#5](https://github.com/tahoma/t3k-diy-euro/issues/5), [#14](https://github.com/tahoma/t3k-diy-euro/issues/14), [#20](https://github.com/tahoma/t3k-diy-euro/issues/20)                                                                                                                                                                                                                                   |
+| [#55](https://github.com/tahoma/t3k-diy-euro/issues/55) | [In progress](https://github.com/tahoma/t3k-diy-euro/issues/55) | Route dedicated MIDI receive and plug detect through J1                                                                | [#5](https://github.com/tahoma/t3k-diy-euro/issues/5), [#14](https://github.com/tahoma/t3k-diy-euro/issues/14), [#20](https://github.com/tahoma/t3k-diy-euro/issues/20)                                                                                                                                                                                                                                   |
 
 ## Stereo firmware and preset tooling
 

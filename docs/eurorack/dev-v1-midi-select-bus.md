@@ -2,11 +2,9 @@
 
 The bench receiver tests how TRS MIDI Type A or Eurorack Select Bus reaches
 Seed3 USART1 RX. Standalone Dev v1 has the optional isolated TRS MIDI receiver
-and a protected, receive-only Select Bus conditioner onboard. Separate plug-in
-fixtures are available for tests of the mated Processing board.
-The shared processor uses its #55 DNP JST SH J4. Fit it on a bench unit
-when needed, with power off. The production pin allocation, Mono/Stereo
-front panels, and J1/J2 interface follow the existing contract.
+and a protected, receive-only Select Bus conditioner onboard. The shared Processor exposes
+dedicated RX and plug detect on J1 for a future mated I/O board. Standalone Dev v1 remains
+the direct bench path for receiver and plug-detection experiments.
 [ADR 0004](decisions/0004-midi-expansion-reservation.md) ·
 [#55](https://github.com/tahoma/t3k-diy-euro/issues/55) ·
 [#56](https://github.com/tahoma/t3k-diy-euro/issues/56)
@@ -98,8 +96,9 @@ development firmware build that reads D6.
 
 ## Standalone plug-in fixtures
 
-Use these separate fixtures for the mated Processing board. The standalone Dev v1
-tests above use its onboard H11L1M and LM2903P circuits.
+The separate fixtures below were designed for an earlier bench connector. For testing
+with the current shared Processor, use a reviewed Dev v2 breakout to J1.27 and J1.29.
+The standalone Dev v1 tests above use its onboard H11L1M and LM2903P circuits.
 
 - [Receiver KiCad project](../../hardware/eurorack/dev-v1-io/optional-midi-receiver/t3k-euro-dev-v1-midi-receiver.kicad_pro)
 - [Raw Select Bus conditioner KiCad project](../../hardware/eurorack/dev-v1-io/optional-midi-receiver/t3k-euro-dev-v1-select-bus-conditioner.kicad_pro)
@@ -108,7 +107,7 @@ tests above use its onboard H11L1M and LM2903P circuits.
 Both bench fixtures use leaded 100 nF supply bypass capacitors. Before building, check
 through-hole or preassembled options for the active stages. Qualify MIDI input current
 and timing, Select Bus leakage, and powered-off isolation before substituting parts.
-Review J3 and processor J4 as a mating pair if changing connector families.
+Resolve fixture connector pinout, compatible logic supply, ground and injection limits before adapting it.
 [Dev v1 assembly requirements](requirements.md)
 
 | Receiver JP1 | Selected input         | What reaches Seed3                                                               |
@@ -117,13 +116,11 @@ Review J3 and processor J4 as a mating pair if changing connector families.
 | 1–2          | Isolated TRS MIDI      | TLP2361 output, idle high                                                        |
 | 2–3          | Conditioned Select Bus | Local 3.3 V Schmitt-buffer output, idle high when conditioned source is released |
 
-Use one shunt, with all sources off. J4.1 is DGND, J4.2 is 3.3 V
-MIDI_RX_EXP and J4.3 is +3V3_EXP. The processor uses a 1 kΩ input series
-resistor, 100 kΩ idle pull-up to Seed3 digital 3.3 V, and a link in the
-expansion supply for bench measurement. The receiver uses another series
-resistor from each source to the selector. Budget the receiver against
-the reserved 10 mA digital rail and measure the fitted load and transients.
-Keep raw MIDI current-loop or rack signals outside the 3.3 V RX header.
+Use one receiver selector shunt with all sources off. J1.27 carries 3.3 V RX to
+the Processor's R4/R5 conditioning. J1.29 carries independent active-HIGH plug detection
+to D6/H7. Use J1.26 DGND as the nearby logic return. Review the fixture's local
+supply or regulation against switched CTRL_5V before using it on a mated board.
+Keep the raw MIDI current loop and rack voltages on the receiver input side.
 
 TRS MIDI uses the Type A pin assignment. The ring sources current through
 220 Ω into the optocoupler LED, the tip sinks it, and the sleeve stays

@@ -86,12 +86,10 @@ retains A6/D21 at index 6; the startup-latched front-end ID retains A7/D22 at in
 still eight ADC scan channels: six parameters, PRESET CV and front-end ID. This decision does not
 alter the fixed ID voltage bands or claim that an identity/profile has passed hardware qualification.
 
-The updated GPIO budget is **18 required + 9 reserved + 4 functionally spare = 31**. The other
-**eight** presence inputs (six parameter CV and two bypass) and USART1 RX remain reserved for future
-arbitration/MIDI. They do not become v1 sensing implementations through this decision. ADR 0007's
-four generic internal exposures `EXP_GPIO_D1/D2/D6/D25` and nearby DGND remain required, while those
-GPIOs remain functionally spare with the same preferred SPI3 roles. No SPI peripheral, target,
-add-on power, expander, bus CV/gate, Select Bus or SD feature is adopted.
+The current GPIO budget is **18 required + 10 reserved + 3 functionally spare = 31**.
+The other eight CV/bypass presence flags, UART receive and independent MIDI plug detect
+stay reserved for future MIDI. [ADR 0004](0004-midi-expansion-reservation.md) owns MIDI routing
+and keeps existing source detection. The six parameter pot/CV paths remain independent.
 
 ## Accepted manual browsing and confirmation
 

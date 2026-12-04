@@ -7,235 +7,9 @@
 	(title_block
 		(title "T3K Eurorack - Seed3 carrier and power")
 		(rev "Draft")
-		(comment 1 "Rack-derived VIN, Seed3 socket, bypass and ID bias, MIDI RX")
+		(comment 1 "Rack-derived VIN, Seed3 socket, bypass and ID bias, panel MIDI")
 	)
 	(lib_symbols
-		(symbol "Connector_Generic_MountingPin:Conn_01x03_MountingPin"
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "J"
-				(at 0 5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "Conn_01x03_MountingPin"
-				(at 1.27 -5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Generic connectable mounting pin connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "connector"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Connector*:*_1x??-1MP*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Conn_01x03_MountingPin_1_1"
-				(rectangle
-					(start -1.27 3.81)
-					(end 1.27 -3.81)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(rectangle
-					(start -1.27 2.667)
-					(end 0 2.413)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 0.127)
-					(end 0 -0.127)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -2.413)
-					(end 0 -2.667)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.016 -4.572) (xy 1.016 -4.572)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(text "Mounting"
-					(at 0 -4.191 0)
-					(effects
-						(font
-							(size 0.381 0.381)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 2.54 0)
-					(length 3.81)
-					(name "Pin_1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 0 0)
-					(length 3.81)
-					(name "Pin_2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -2.54 0)
-					(length 3.81)
-					(name "Pin_3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -7.62 90)
-					(length 3.048)
-					(name "MountPin"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "MP"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Device:R"
 			(pin_numbers
 				(hide yes)
@@ -2417,30 +2191,9 @@
 	(wire (pts (xy 81.28 160.02) (xy 81.28 163.83)) (stroke (width 0) (type default)) (uuid "4fa06017-9659-55ba-9c7e-92bbaf939c3f"))
 	(hierarchical_label "AGND" (shape passive) (at 81.28 163.83 0) (effects (font (size 1.13 1.13)) (justify left)) (uuid "108cbf0c-cada-57a4-bb9b-048a6e5425eb"))
 	(text "Open selector should read invalid high.\nC2 is an optional bench filter (~1 ms open-selector RC).\nCheck H21 reference tracking and startup settling in #24." (at 33.02 170.18 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "51a06b53-8cd3-5e20-b64f-9a790d79b1d0"))
-	(text "Internal MIDI RX provision" (at 12.7 180.34 0) (effects (font (size 1.65 1.65) (bold yes)) (justify left top)) (uuid "66155345-05c2-51fd-9b81-e9da4ce22409"))
-	(symbol (lib_id "Connector_Generic_MountingPin:Conn_01x03_MountingPin") (at 68.58 187.96 0) (unit 1)
-		(in_bom yes) (on_board yes) (dnp yes)
-		(uuid "d16c4109-41da-5970-877d-35d221a21b82")
-		(property "Reference" "J4" (at 68.58 180.34 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "BM03B-SRSS-TB" (at 81.28 182.88 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Connector_JST:JST_SH_BM03B-SRSS-TB_1x03-1MP_P1.00mm_Vertical" (at 68.58 187.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Datasheet" "https://jst.de/file/download/961/sh-connector" (at 68.58 187.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Description" "DNP keyed 1.00 mm JST SH top-entry. Mates SHR-03V-S. Conditioned 3.3 V RX only." (at 68.58 187.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(pin "1" (uuid "7b43bedc-95ec-5aa6-aba1-fd041a04671f"))
-		(pin "2" (uuid "099c997e-325d-52bf-a1ae-2a6b0ab17ce0"))
-		(pin "3" (uuid "deca03eb-8169-5ed8-8750-e134bc466722"))
-		(pin "MP" (uuid "21850deb-11fe-550c-baf1-ae799be1ab4f"))
-		(instances (project "t3k-euro-processor" (path "/63ebadd7-d169-41b8-bfc5-65c296eb725c/f6b9da1f-4d20-51da-be18-4c1eb983cf41" (reference "J4") (unit 1))))
-	)
-	(wire (pts (xy 41.91 185.42) (xy 63.5 185.42)) (stroke (width 0) (type default)) (uuid "600489b0-c485-57fe-847c-3a94bc9908a0"))
-	(label "DGND" (at 41.91 185.42 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "bc3a5252-72ae-5aa2-9421-4ee06db1f243"))
-	(wire (pts (xy 41.91 187.96) (xy 63.5 187.96)) (stroke (width 0) (type default)) (uuid "1fbd5213-dcfb-5bd8-9b67-70946e033177"))
-	(label "MIDI_RX_EXP" (at 41.91 187.96 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "3d099836-1858-5220-9f86-a32f2f23c247"))
-	(wire (pts (xy 41.91 190.5) (xy 63.5 190.5)) (stroke (width 0) (type default)) (uuid "e5964edf-c289-5f75-abab-746c1fcfedeb"))
-	(label "+3V3_EXP" (at 41.91 190.5 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "ec8d10a1-a92a-5d12-a328-04d8068997e7"))
-	(no_connect (at 68.58 195.58) (uuid "7962a142-e21d-5e2a-86e7-4115dcb4bc74"))
+	(text "Panel MIDI inputs" (at 12.7 180.34 0) (effects (font (size 1.65 1.65) (bold yes)) (justify left top)) (uuid "66155345-05c2-51fd-9b81-e9da4ce22409"))
 	(wire (pts (xy 91.44 185.42) (xy 110.49 185.42)) (stroke (width 0) (type default)) (uuid "5dc5552a-aee8-5035-8b93-11169c734629"))
-	(label "MIDI_RX_EXP" (at 91.44 185.42 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c7adbaa7-ead3-53ca-a120-cfa9096141a4"))
+	(global_label "MIDI_RX_EXP" (shape input) (at 91.44 185.42 0) (effects (font (size 1.02 1.02)) (justify right)) (uuid "c7adbaa7-ead3-53ca-a120-cfa9096141a4"))
 	(symbol (lib_id "Device:R") (at 114.3 185.42 90) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no)
 		(uuid "5f97f414-f350-58e8-9f88-038bbca7b9da")
@@ -2471,22 +2224,22 @@
 	(wire (pts (xy 143.51 185.42) (xy 147.32 185.42)) (stroke (width 0) (type default)) (uuid "34fed441-61ab-5e21-878f-43c3c6f67f0b"))
 	(label "SEED_3V3D" (at 147.32 185.42 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "662b6aa8-c699-54e0-89fb-e64955d04fac"))
 	(wire (pts (xy 91.44 193.04) (xy 110.49 193.04)) (stroke (width 0) (type default)) (uuid "4243fb96-42df-5199-a565-2b5b798ab7c3"))
-	(label "SEED_3V3D" (at 91.44 193.04 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a6f2563b-4de2-5584-bf6d-99125c72bffd"))
+	(global_label "MIDI_PLUG_PRESENT" (shape input) (at 91.44 193.04 0) (effects (font (size 1.02 1.02)) (justify right)) (uuid "a6f2563b-4de2-5584-bf6d-99125c72bffd"))
 	(symbol (lib_id "Device:R") (at 114.3 193.04 90) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no)
 		(uuid "c38c6697-3d61-52b8-981a-96712042f3ec")
 		(property "Reference" "R6" (at 114.3 188 90) (effects (font (size 1.27 1.27))))
-		(property "Value" "0 Ω" (at 114.3 190.5 90) (effects (font (size 1.27 1.27))))
+		(property "Value" "100 kΩ" (at 114.3 190.5 90) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder" (at 114.3 193.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 114.3 193.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Description" "Bench link to Seed digital supply. Qualified expansion budget is pending #14." (at 114.3 193.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "Core pulldown keeps MIDI plug detect LOW with an absent panel or receiver." (at 114.3 193.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "58ca6f46-876c-5d7b-83b8-f2bcb35c547b"))
 		(pin "2" (uuid "2443604c-8947-588c-a777-694537ef1787"))
 		(instances (project "t3k-euro-processor" (path "/63ebadd7-d169-41b8-bfc5-65c296eb725c/f6b9da1f-4d20-51da-be18-4c1eb983cf41" (reference "R6") (unit 1))))
 	)
 	(wire (pts (xy 118.11 193.04) (xy 120.65 193.04)) (stroke (width 0) (type default)) (uuid "22a0b751-8476-5d58-83e1-b05649067fa3"))
-	(label "+3V3_EXP" (at 120.65 193.04 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "80f24aca-1f42-5322-85f2-e1aa8ed64492"))
-	(text "Conditioned 3.3 V only.\nMate powered off.\nCheck H38 at 10 mA (#14).\nCheck idle and injection (#39)." (at 12.7 184.15 0) (effects (font (size 1.0 1.0)) (justify left top)) (uuid "da2b23b8-eef6-59d0-8346-5bca06313876"))
+	(label "DGND" (at 120.65 193.04 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "80f24aca-1f42-5322-85f2-e1aa8ed64492"))
+	(text "J1.27: conditioned 3.3 V UART RX.\nJ1.29: active-HIGH 3.3 V plug detect.\nQualify idle and partial-power injection (#55, #39)." (at 12.7 184.15 0) (effects (font (size 1.0 1.0)) (justify left top)) (uuid "da2b23b8-eef6-59d0-8346-5bca06313876"))
 	(text "Processor ID / SPI chip select" (at 180.34 175.26 0) (effects (font (size 1.65 1.65) (bold yes)) (justify left top)) (uuid "c5595dc6-9499-4ed2-acc9-696a6c7da2c5"))
 	(wire (pts (xy 180.34 190.5) (xy 190.5 190.5)) (stroke (width 0) (type default)) (uuid "bcbc4cd0-846f-4350-9fea-57f7373aab45"))
 	(global_label "SEED_3V3A" (shape bidirectional) (at 180.34000 190.50000 180) (effects (font (size 1.02 1.02)) (justify left)) (uuid "5815572e-59eb-4200-b46b-18e4d216e822"))
@@ -2580,10 +2333,9 @@
 	(global_label "BYPASS_GATE_PRESENT_L" (shape bidirectional) (at 220.98000 72.39000 180) (effects (font (size 1.02 1.02)) (justify left)) (uuid "7138de3a-2550-475c-92e0-d2e0996e2d69"))
 	(wire (pts (xy 204.47000 69.85000) (xy 220.98000 69.85000)) (stroke (width 0) (type default)) (uuid "3b22b72e-30db-4c68-a32d-fe4fc7469356"))
 	(global_label "BYPASS_GATE_PRESENT_R" (shape bidirectional) (at 220.98000 69.85000 180) (effects (font (size 1.02 1.02)) (justify left)) (uuid "b200c1f5-bccc-4f56-9c9d-95e8b882e244"))
-	(wire (pts (xy 191.77000 64.77000) (xy 175.26000 64.77000)) (stroke (width 0) (type default)) (uuid "facda667-fd74-4249-9276-b832964a6ee2"))
-	(global_label "EXP_GPIO_D1" (shape bidirectional) (at 175.26000 64.77000 0) (effects (font (size 1.02 1.02)) (justify right)) (uuid "0191cd98-d76f-4c9c-98a6-b332d55f98f0"))
+	(no_connect (at 191.77 64.77) (uuid "facda667-fd74-4249-9276-b832964a6ee2"))
 	(wire (pts (xy 191.77000 67.31000) (xy 175.26000 67.31000)) (stroke (width 0) (type default)) (uuid "e39b131f-9f76-4dc4-ba13-8bdc77685a17"))
 	(global_label "EXP_GPIO_D2" (shape bidirectional) (at 175.26000 67.31000 0) (effects (font (size 1.02 1.02)) (justify right)) (uuid "623664bb-63a2-46ce-8a20-dedee71c38d7"))
 	(wire (pts (xy 191.77000 77.47000) (xy 175.26000 77.47000)) (stroke (width 0) (type default)) (uuid "e8a928e7-f161-45a4-b249-e3b17a844cf4"))
-	(global_label "EXP_GPIO_D6" (shape bidirectional) (at 175.26000 77.47000 0) (effects (font (size 1.02 1.02)) (justify right)) (uuid "e325e6c4-03de-49c5-a107-c5b632e35973"))
+	(global_label "MIDI_PLUG_PRESENT" (shape input) (at 175.26000 77.47000 0) (effects (font (size 1.02 1.02)) (justify right)) (uuid "e325e6c4-03de-49c5-a107-c5b632e35973"))
 )

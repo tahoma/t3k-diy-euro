@@ -19,13 +19,15 @@ on J2.9/.10/.12/.13/.14/.16 and pass through the Processor receiver
 circuits before reaching Seed header H22–H27. The buffered SEL.CV link
 uses J2.17 and the receiver on H28. The separate qualified presence
 receiver drives H33/D26. Physical J1/J2 datums are (106.00, 39.65) mm
-and (97.25, 49.50) mm across the wide boards and Dev v2.
+and (97.25, 49.50) mm across the wide boards and Dev v2. J1.27 and J1.29
+are reserved physically and electrically for MIDI RX and plug detect.
+J1.6/.7 carry the single I²C bus for the display and future expansion.
 
 | Board           | Schematic footprints on outline | Open pad connections | Schematic parity findings |
 | --------------- | ------------------------------: | -------------------: | ------------------------: |
 | Dev v1 baseline | All                             | 0                    | 0                         |
 | Dev v2          | 271 / 271                       | 0                    | 0                         |
-| Processing v1   | 197 / 197                       | 108                  | 0                         |
+| Processing v1   | 196 / 196                       | 100                  | 0                         |
 | Mono v1         | 167 / 167                       | 40                   | 0                         |
 | Stereo v1       | 216 / 216                       | 153                  | 0                         |
 
@@ -45,6 +47,24 @@ feedback connections and the SCL bus. Stereo connects all four J2 audio links,
 both analog rails and the right-channel feedback network. The Stereo
 SEL.CV summing node stays on the rear copper without a via. The
 right codec-output route still needs length and transition review.
+
+Processing routes both MIDI signals around the provisional PROG cutout.
+J1.27 reaches H15/D14 through R4, with R5 holding RX high when the front
+end leaves the contact open. J1.29 reaches H7/D6, with R6 holding detect
+low. Dev v2 exposes the signals on TP1801 and TP1803. Mono and Stereo
+name the contacts and leave them open on the v1 front ends.
+
+After refill, KiCad closes both connections with zero schematic parity
+findings, copper-rule errors, or new opens elsewhere. The cutout, parts,
+and existing routes retain their positions. The new RX path is 175 mm
+with 12 vias and the new plug-detect path is 84 mm with seven vias.
+The cuts and existing CV routes constrain the two outer layers. The
+draft uses In2 for 73 mm of RX and 53 mm of plug detect, with In1 kept
+for ground. The In2 and rear-layer routes change reference domains.
+Review the RX detour and its return before layout acceptance in
+[#55](https://github.com/tahoma/t3k-diy-euro/issues/55). On fabricated
+hardware, check UART edges and idle, detect transitions, and injection
+into audio and SEL.CV with the display and I²C active.
 
 The remaining Processing ground work includes getting the Seed VIN
 bypass capacitor C1 and regulator capacitor C82 back to DGND within
@@ -314,8 +334,9 @@ signal. The six contacts feed protected Processing receivers before they
 reach the Seed ADC. Capture the local supplies, quiet returns and
 power-loss behavior on all four mated boards together. Keep the SEL.CV
 summing-node guard and reference on I/O and its ADC-side protection on
-Processing. Preserve D26, SPI expansion and the other reserved presence
-contacts. The envelopes assign no signal pad nets.
+Processing. Preserve D26 and every reserved CV and bypass presence
+contact. Keep dedicated MIDI on J1.27/.29 and expansion on the panel
+I²C bus. The envelopes assign no signal pad nets.
 [J1/J2 contract](dev-v1-board-interface.md#j2-lower-connector-20-logical-contacts) ·
 [CV circuit trials](through-hole-cv-study.md) ·
 [Inter-board electrical and mating review](interboard-cv-review.md)

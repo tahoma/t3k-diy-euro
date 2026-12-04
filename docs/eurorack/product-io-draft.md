@@ -58,7 +58,7 @@ passives and check routing and hand-solder access under #35. Review the CV
 circuits and packages under #15/#16/#34 before integrating them.
 [Assembly requirements](requirements.md) · [Component drawings](component-datasheets.md)
 
-The optional MIDI header is DNP.
+J1 carries dedicated future MIDI RX and plug-detect logic. V1 leaves the panel receiver unpopulated.
 J1/J2 use the [common through-hole mating plan](dev-v1-board-interface.md#numbering-and-mating).
 Their footprints remain open pending part selection and stack verification.
 

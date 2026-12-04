@@ -116,10 +116,9 @@ pull-up and coding-resistor footprint on the Processor from the first
 layout. A fitted pull-up and unstuffed coding resistor define
 **Processor ID `0x0`**. Later fitted values may define other windows.
 Read and latch A10/D25/PA0/Seed header 32 only at startup when decoding
-is enabled, then release it for its preferred runtime software CS role
-on `EXP_GPIO_D25` at J1.30. Keep the continuous A0–A7 scan and the
+is enabled, then leave `EXP_GPIO_D25` at J1.30 available as generic GPIO. Keep the continuous A0–A7 scan and the
 independent front-end ID table above. The exact bias, coding windows,
-boot implementation and future SPI peripheral remain open.
+boot implementation and future loading limits remain open.
 [Internal expansion](interfaces.md#required-encoder-and-internal-spare-gpio-connector)
 
 ## Assignment and qualification rules

@@ -22,8 +22,8 @@ parameter ADCs and front-end ID A7/D22/index7: eight ADC inputs, with none freed
 Required encoder A/B/PUSH use D3/D4/D5. Required PRESET presence uses D26; patched CV owns selection
 even at 0 V, so voltage-only inference is insufficient. The actual detector and hardware validation
 remain pending. The other eight source-presence inputs and MIDI remain reserved. The GPIO budget
-is 18 required, 9 reserved and 4 spare. Generic D1/D2/D6/D25 expansion exposure and SPI3 preference
-remain unchanged, without adopting a bus, device, expander or SD backend.
+is 18 required, 10 reserved and 3 spare. The two dedicated J1 MIDI contacts and existing
+I²C expansion bus retain the encoder, PRESET CV and all other presence assignments.
 
 Unpatched encoder turns only browse; a short push requests loading the candidate. Unpatched startup
 requests the last successfully activated or explicitly confirmed manual selection, using display 1

@@ -1,6 +1,7 @@
-# Reserve an internal UART input for future MIDI
+# Reserve dedicated J1 signals for future MIDI
 
-- Status: Accepted reservation; MIDI operation is deferred
+- Status: Accepted J1 reservation. MIDI operation remains deferred.
+- Update: 2026-12-03, dedicated plug detect and existing J1 adopted under [#55](https://github.com/tahoma/t3k-diy-euro/issues/55).
 - Owning issue: [#52](https://github.com/tahoma/t3k-diy-euro/issues/52)
 - Date: 2026-11-28
 - Decision owner: Tahoma
@@ -20,26 +21,25 @@ T3K/Daisy path in ADR 0003.
 
 ## Decision and rationale
 
-Reserve an **input-only internal logic connection** on the first carrier PCB. Defer the external
-MIDI receiver and all MIDI control firmware. This provides a defined expansion route without a
-front TRS jack, second USB connector, MIDI OUT, or a promise that MIDI is already supported.
+Reserve two independent logic paths on the existing 30-position J1. This gives future front
+ends conditioned MIDI receive and plug detection while retaining dedicated CV and bypass sensing
+for control arbitration. The shared board can support later MIDI-capable panels with the common
+board-to-board mate. No SPI target is identified for that interface. Use the existing panel I²C
+bus for platform expansion and keep J1.28/D2 and J1.30/D25 as generic GPIO.
 
-| Reservation           | Contract for downstream owners                                                                                                                                                                                                                                                                                                                                                                    |
-| ---                   | ---                                                                                                                                                                                                                                                                                                                                                                                               |
-| Peripheral and signal | Reserve **USART1 RX, PB7, logical `seed::D14`, physical Seed header position 15**, as `MIDI_RX_EXP` into the MCU. Reserve USART1's configuration for that future receive protocol. PB7 cannot simultaneously serve an I2C/display/control function.                                                                                                                                               |
-| TX                    | No UART TX signal/contact or PB6/`D13` TX reservation. ADR 0005 now reserves D13 for noise-gate CV presence. USART1 cannot be shared with an unrelated baud/protocol.                                                                                                                                                                                                                             |
-| Connector contacts    | Pin 1 `DGND`; pin 2 `MIDI_RX_EXP`; pin 3 `+3V3_EXP`. Check symbol/footprint/mating-view numbering explicitly; wire colors are not a pinout.                                                                                                                                                                                                                                                       |
-| Connector reference   | Keyed 3-pin, 1.00 mm JST SH **BM03B-SRSS-TB**, mating **SHR-03V-S**, is the layout candidate. Use the reviewed footprint and actual mating assembly before freezing parts.                                                                                                                                                                                                                        |
-| Population            | Connector **DNP by default for v1**. First-PCB pads, net routing, conditioning provision and keepouts are required. Later fitting requires module removal and assembly work; it is not an externally accessible plug-in feature.                                                                                                                                                                  |
-| Space                 | Allocate a **10 × 8 mm carrier PCB zone** for connector and conditioning, containing at least an **8 × 6 mm connector zone**. Target at least **10 mm free outward Z** for the mated connector, extraction and wire route. These are provisional allocation minima; #20 must verify the actual assembly and enlarge/reorient the allocation if needed. No final position or depth fit is claimed. |
-| Power                 | Allocate **10 mA at nominal 3.3 V (33 mW)** on `+3V3_EXP`, from the digital supply, not `3V3A`. #14 must choose the source and validate total headroom, sequencing, injection and thermal budgets; spare Seed-regulator capacity is not assumed. No 5 V, rack rail or USB-host power allocation.                                                                                                  |
-| Logic and use         | Internal 3.3 V UART, idle HIGH, intended future protocol 31,250 baud / 8 data bits / no parity / 1 stop bit. Connection/disconnection only with power off; no hot-plug or independently powered add-on support. Raw MIDI current-loop, 5 V or rack CV/gate signals must not reach this header.                                                                                                    |
-| Idle/protection       | #55 designs the idle pull-up, series/conditioning components and powered/unpowered behavior. A resistor alone is not verified fault protection. The unpopulated connection must not disturb v1 controls or audio.                                                                                                                                                                                 |
+| Reservation | Contract for downstream owners                                                                        |
+| ----------- | ----------------------------------------------------------------------------------------------------- |
+| RX          | J1.27 `MIDI_RX_EXP` to USART1 RX / PB7 / D14 / Seed H15. Internal 3.3 V, idle HIGH, 31,250 baud, 8N1. |
+| Plug detect | J1.29 `MIDI_PLUG_PRESENT` to PC12 / D6 / Seed H7. Internal 3.3 V, active HIGH, core default LOW.      |
+| Power       | Use existing switched `CTRL_5V` at J1.5 and `DGND`. #14 qualifies future load and sequencing.         |
+| Population  | V1 routes both contacts. Receiver, front jack and MIDI firmware come with a future front end.         |
 
-The future add-on owns the isolated MIDI current-loop receiver, TRS Type-A connector and external
-mispatch protection. Its isolated input side must not acquire a DC ground path through the cable
-shield/jack/mounting. The internal header is on the receiver's logic/output side and does **not**
-inherit the external rack-jack ±15 V fault specification.
+Processing R4 is 1 kΩ in series on RX, R5 is its 100 kΩ idle pull-up to digital 3.3 V, and
+R6 is a 100 kΩ pull-down on MIDI plug detect. This keeps the same D6 detect assignment used by
+standalone Dev v1. The future I/O board owns the isolated MIDI current-loop receiver, TRS Type A
+jack, and external protection. Keep the isolated input side free of a DC path to panel logic
+ground through the cable shield, jack or mounting. Mate the boards with power off. Qualify
+both connected and undriven states, logic levels, load, and injection with the actual receiver.
 
 ## Evidence and alternatives
 
@@ -60,18 +60,15 @@ Neither using the existing port nor adding a second device port demonstrates CDC
 A separate USB host would additionally require protected 5 V power and host servicing. None is
 selected. Existing USB remains a possible later investigation, not a guaranteed software upgrade.
 
-The JST catalogue gives a 5.0 × 2.9 mm connector body and 4.25 mm height; the installed KiCad
-candidate footprint has a 6.8 × 5.2 mm courtyard. These bound a reservation, not complete mated-wire
-clearance or physical acceptance. No Seed, MIDI receiver, USB device/host coexistence or electrical
-prototype was tested for this decision. Static inspection and document/resource checks are the
-useful evidence for this hardware-reservation outcome; a parser host test would not prove those
-physical behaviors.
+The adopted J1 assignment reuses the two previously proposed SPI positions. It avoids a
+separate internal connector and cable. The Processing routes and safe defaults require
+continuity, routing and power-state verification. The pin assignment does not reserve an
+additional Seed rail or rely on spare Seed regulator capacity.
 
 ## Consequences and handoff
 
 - [#55](https://github.com/tahoma/t3k-diy-euro/issues/55) implements/reviews the first-carrier provision
-  after #5/#14/#20. It is a native prerequisite of #34, so the reservation cannot disappear at
-  schematic integration. #39 owns actual prototype continuity, rail, idle and backfeed checks.
+  after #5/#14/#20 and blocks #34. #39 owns prototype continuity, rail, idle and backfeed checks.
 - #5 must account for USART1/PB7 alongside seven analog controls, bypass resources, display and
   optional SD. PB7 is outside the direct ADC and D1–D6 SDMMC sets, but its alternate I2C use still
   constrains allocation. #14/#20/#21/#34 receive the explicit power/space/USB boundary.
@@ -82,9 +79,8 @@ physical behaviors.
   addressing and resolution, queue/overflow policy and measured timing, then file bounded receiver,
   firmware and acceptance work for that release. Receiving a MIDI message must not silently adopt
   an unreviewed priority or make bank maintenance a live preset-change operation.
-- Reconsider this reservation before freeze if #5/#14/#20 cannot meet it. Record an explicit change
-  to this decision and its native gates; do not silently drop the header, move RX, borrow TX or
-  claim the provision as a shipping MIDI feature.
+- Preserve the existing CV and bypass detector contacts and CPU assignments. Firmware must know
+  the front end supports and has qualified those detectors before interpreting their states.
 
 ## Source-sensing reservation addendum — 2026-11-28
 

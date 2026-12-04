@@ -232,7 +232,7 @@ Preserve through-hole connectors, pots, encoder, switches and jacks.
 | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | Toshiba `TLP2361`           | [TLP2361 official device page](https://toshiba.semicon-storage.com/us/semiconductor/product/isolators-solid-state-relays/detail.TLP2361.html) | Isolated TRS Type A input, powered from the 3.3 V expansion budget.                    |
 | TI `SN74LVC1G17DBVR`        | [SN74LVC1G17 datasheet](https://www.ti.com/lit/ds/symlink/sn74lvc1g17.pdf)                                                                    | 3.3 V Schmitt receiver for a conditioned Select Bus signal.                            |
-| JST `BM03B-SRSS-TB`         | [JST SH series drawing](https://jst.de/file/download/961/sh-connector)                                                                        | #55 DNP keyed three-pin expansion connector, mating receiver cable.                    |
+| JST `BM03B-SRSS-TB`         | [JST SH series drawing](https://jst.de/file/download/961/sh-connector)                                                                        | Earlier receiver fixture connector candidate.                                          |
 | JST `B2B-PH-K-S`            | [JST PH series datasheet](https://www.jst-mfg.com/product/pdf/eng/ePH.pdf)                                                                    | Keyed two-pin bench logic connector for conditioned Select Bus and DGND.               |
 | `1N4148`                    | [Vishay 1N4148 datasheet](https://www.vishay.com/docs/81857/1n4148.pdf)                                                                       | Reverse clamp at the TLP2361 input LED.                                                |
 | Nexperia `BAS116H`          | [BAS116H datasheet](https://assets.nexperia.com/documents/data-sheet/BAS116H.pdf)                                                             | Low-leakage clamp for the raw Select Bus test conditioner.                             |
@@ -329,7 +329,7 @@ See the [Dev v1 plug-insertion circuit and fit](dev-v1-control-sections.md#dev-v
 | Part                       | Primary document                                                                        | Dev v1 trial use                                                             |
 | -------------------------- | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
 | E-Switch `100SP1T1B1M2REH` | [Series drawing](https://configured-product-images.s3.amazonaws.com/Datasheets/100.pdf) | Maintained PCB-mounted bypass toggle, SW1 and SW2.                           |
-| JST `B3B-PH-K-S` + `PHR-3` | [Series drawing](https://www.jst-mfg.com/product/pdf/eng/ePH.pdf)                       | Optional keyed through-hole conditioned RX connector and mating housing, J4. |
+| JST `B3B-PH-K-S` + `PHR-3` | [Series drawing](https://www.jst-mfg.com/product/pdf/eng/ePH.pdf)                       | Earlier conditioned RX fixture connector candidate.                          |
 
 ## Dev v1 larger-pitch alternatives
 
