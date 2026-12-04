@@ -1,10 +1,11 @@
 # T3K Eurorack board previews
 
-The images use the SOIC-only Dev v1 layout at `7061382` and the Dev v2
-and product KiCad boards at `a691677`. The product copper views show the
-routing drafts.
+The Dev v1 and Dev v2 images use the PCB sources from merged PRs #162
+and #163. The product boards and stacks use `633429e` from #165. The
+product copper views show the routing drafts.
 [Dev v1 source PR #162](https://github.com/tahoma/t3k-diy-euro/pull/162) ·
-[Mated layout source PR #163](https://github.com/tahoma/t3k-diy-euro/pull/163)
+[Dev v2 source PR #163](https://github.com/tahoma/t3k-diy-euro/pull/163) ·
+[Product CAD source PR #165](https://github.com/tahoma/t3k-diy-euro/pull/165)
 
 ## Copper layers
 
@@ -37,6 +38,12 @@ These orthographic views show soldermask, silkscreen, lands and holes in the bar
 ```sh
 node docs/eurorack/figures/render-native-board-faces.mjs docs/eurorack/figures/native-board-faces
 ```
+
+The product views show the square jack bodies and matching pot angles.
+All fitted SMT lands are on Processing F.Cu or on Mono and Stereo B.Cu.
+The current J1/J2 parts and several I/O semiconductors still require
+outer-face solder access.
+[Product assembly faces and remaining joints](https://github.com/tahoma/t3k-diy-euro/blob/633429e51a0ec54c8699b8d6c7869851a3b78b64/docs/eurorack/two-board-cv-feasibility.md#product-assembly-faces)
 
 ## Assembled isometric boards
 
