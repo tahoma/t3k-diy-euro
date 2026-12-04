@@ -46,6 +46,11 @@ The standalone Dev v1 draft uses one PCB, direct Seed3 USB-C and no J1/J2
 mating hardware. The [standalone purchasing BOM](dev-v1-purchasing-bom.md)
 tracks the staged one-board inventory from the protected-CV design.
 
+Budget one Ø4 mm insulating spacer, one M2 × 16 screw and one M2 nut
+for each Processor-mated assembly. Include four 6 mm insulating M3 feet
+and four M3 × 5 mm screws for Dev v2. Select the spacer length against the
+fully seated connector gap from the coupon. [Hardware drawings](component-datasheets.md#mated-stack-and-dev-v2-bench-hardware)
+
 ### Standalone Dev v1 DIP socket purchases
 
 The standalone bench fixture uses 28 sockets. This includes U610, U1701
