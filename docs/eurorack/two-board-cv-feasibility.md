@@ -40,8 +40,8 @@ have zero error-level findings apart from the opens listed above.
 Processing retains nine footprint-library warnings. Mono still needs
 display and control connections and has ten dangling-track warnings. The Stereo
 placement pass preserves schematic parity and clears the disturbed
-copper. KiCad reports 16 courtyard overlaps, 17 plated-hole proximity
-findings and seven starved thermals. Nine connections disturbed by
+copper. After the package pass, KiCad reports 15 courtyard overlaps,
+15 plated-hole proximity findings and seven starved thermals. Nine connections disturbed by
 the jack moves remain open. Stereo routing follows Processing and Mono.
 
 The Processor routing pass closed seven ground links, two 2.5 V CV
@@ -336,6 +336,25 @@ leads and washers in the assembled stack.
 [Panel vectors](figures/stereo-cardinal-jacks-panel.svg) ·
 [Housing comparison](figures/stereo-cardinal-jacks-housings.png) ·
 [Housing vectors](figures/stereo-cardinal-jacks-housings.svg)
+
+### Product assembly faces
+
+The package pass keeps each board's populated SMT on one face. Panels
+insert their controls from the panel side. Processing inserts its rack
+connectors and retained leaded power components from the rack side.
+These remaining parts still have solder joints on the outer face.
+
+| Board      | SMT and target solder face | Outer-face solder joints                      |
+| ---------- | -------------------------- | --------------------------------------------- |
+| Processing | F.Cu                       | `J1`, `J2`                                    |
+| Mono       | B.Cu                       | `J1`, `J2`, `Q1`, `U1101`, `U1106`            |
+| Stereo     | B.Cu                       | `J1`, `J2`, `Q1100`, `Q1101`, `U1100`, `U703` |
+
+The J1/J2 mating bodies mount on the inside of the stack. The other
+exceptions need package or local placement changes. Check the current
+assembly instructions against the native PCB before preparing a kit.
+[Assembly decision](decisions/0011-single-product-v1-layouts.md) ·
+[Population candidates](v1-design-bom.md#current-product-assembly-substitutions)
 
 ### Upper J2 and stack support
 

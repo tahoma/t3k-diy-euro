@@ -159,10 +159,14 @@
   for either assembly choice. Select the alternate by circuit function, including leakage for
   SEL.CV and thermal and reverse-current behavior for power rectifiers.
   For the product candidate in [ADR 0011](docs/eurorack/decisions/0011-single-product-v1-layouts.md),
-  use one hand-solderable SMT assembly face per PCB. Verify the placement and routing in native CAD.
-  Use 0603 or larger passives. Evaluate IC packages individually for hand soldering and rework. Keep dual-land product
-  resistors where verified to fit and use single-land SMT at constrained sites. Give each product
-  capacitor one footprint. Record the actual assembly and rework trade-offs before BOM selection.
+  default electrically suitable nonmechanical parts to hand-solderable SMT on F.Cu for Processing
+  and B.Cu for Mono and Stereo. Insert retained through-hole parts from the opposite face where
+  the footprint and mechanical envelope allow it so the solder joints are accessible from the SMT
+  face. Keep connectors and mechanically loaded parts through-hole. Track J1/J2 solder access
+  against the mated stack and document remaining placement, electrical or assembly exceptions.
+  Use 0603 or larger passives and verify IC package and rework access individually. Use SMT
+  population at verified dual-land product resistor sites and give each product capacitor one
+  footprint. Verify actual parts, placement and routing in native CAD before BOM selection.
   Follow [ADR 0010](docs/eurorack/decisions/0010-dual-land-passives-and-four-layer-routing.md)
   for the preferred circuit-board stack. From top to bottom, use F.Cu for components and signals,
   In1.Cu for ground, In2.Cu for power with opportunistic ground fill, and B.Cu for signals.

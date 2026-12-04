@@ -7,19 +7,30 @@
 
 ## Decision
 
-Develop one shared **Processing v1** PCB, one **8 HP T3K Mono v1** I/O
+Develop one shared **Processing v1** PCB, one **8 HP euT3K Mono v1** I/O
 PCB and one **10 HP euT3Ks Stereo v1** I/O PCB in the existing KiCad
-projects. Mono remains the first product build. Target one SMT assembly
-face per PCB. The wider panel pair makes room for the shared
-39 × 113 mm Processing placement with SMT on its I/O-facing side and
-SMT on the Processing-facing side of each I/O board. Keep fitted
-connectors, pots, switches, jacks and other mechanically loaded parts
-through-hole. Use 0603 or larger passives and review active packages
+projects. Mono remains the first product build. Default nonmechanical
+parts to hand-solderable SMT on **Processing F.Cu** and **I/O B.Cu**.
+These are the two faces inside the product stack. Keep connectors,
+pots, switches, jacks and other mechanically loaded parts through-hole.
+Insert retained through-hole parts from the opposite face wherever
+the mechanical fit permits so their solder joints share the SMT
+assembly face. Use 0603 or larger passives and review active packages
 for hand soldering and rework access.
 
+The current J1/J2 through-hole bodies must face their mates. Their
+solder tails emerge on the opposite face from SMT. Resolve connector
+solder access and any other remaining assembly exceptions before
+claiming one-sided soldering in the released board instructions.
+Verify fitting, contact engagement, solder access and continuity with
+the passive mating coupon.
+[Placement #35](https://github.com/tahoma/t3k-diy-euro/issues/35) ·
+[Mating coupon #110](https://github.com/tahoma/t3k-diy-euro/issues/110) ·
+[Physical checks #111](https://github.com/tahoma/t3k-diy-euro/issues/111)
+
 Retain [ADR 0010](0010-dual-land-passives-and-four-layer-routing.md)'s
-four copper layers. Keep dual-land resistor sites where the actual
-product layout can support both packages. Use single-land SMT where
+four copper layers. Populate SMT at verified dual-land resistor sites
+in the normal product build. Use single-land SMT where
 required for fit, routing or rework and one package per product
 capacitor. Keep the leaded comparison and separate SMT experiments as
 placement evidence. Their package styles do not define another set of
