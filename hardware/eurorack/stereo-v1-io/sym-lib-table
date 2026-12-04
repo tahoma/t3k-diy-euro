@@ -5,4 +5,5 @@
 	(lib (name "T3K_Selector_CV")(type "KiCad")(uri "${KIPRJMOD}/../dev-v1-io/cv-input-prototype/selector/T3K_Selector_CV.kicad_sym")(options "")(descr "Shared control circuit library"))
 	(lib (name "T3K_Dev_v1_Bench")(type "KiCad")(uri "${KIPRJMOD}/../dev-v1/T3K_Dev_v1_Bench.kicad_sym")(options "")(descr "Shared P82B96 display bus buffer"))
 	(lib (name "T3K_Dev_v1_Display")(type "KiCad")(uri "${KIPRJMOD}/../dev-v1/T3K_Dev_v1_Display.kicad_sym")(options "")(descr "Shared Houkem two-digit display"))
+  (lib (name "T3K_Display")(type "KiCad")(uri "${KIPRJMOD}/../common-io/T3K_Display.kicad_sym")(options "")(descr "Single-driver trial"))
 )

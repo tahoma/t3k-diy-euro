@@ -19,37 +19,30 @@ on J2.9/.10/.12/.13/.14/.16 and pass through the Processor receiver
 circuits before reaching Seed header H22–H27. The buffered SEL.CV link
 uses J2.17 and the receiver on H28. The separate qualified presence
 receiver drives H33/D26. Physical J1/J2 datums are (106.00, 39.65) mm
-and (106.25, 121.50) mm across the wide boards and Dev v2.
+and (97.25, 49.50) mm across the wide boards and Dev v2.
 
 | Board           | Schematic footprints on outline | Open pad connections | Schematic parity findings |
 | --------------- | ------------------------------: | -------------------: | ------------------------: |
 | Dev v1 baseline | All                             | 0                    | 0                         |
-| Dev v2          | 270 / 270                       | 0                    | 0                         |
-| Processing v1   | 199 / 199                       | 127                  | 0                         |
-| Mono v1         | 164 / 165                       | 46                   | 0                         |
-| Stereo v1       | 213 / 214                       | 131                  | 0                         |
+| Dev v2          | 271 / 271                       | 0                    | 0                         |
+| Processing v1   | 197 / 197                       | 120                  | 0                         |
+| Mono v1         | 167 / 167                       | 57                   | 0                         |
+| Stereo v1       | 216 / 216                       | 146                  | 0                         |
 
 Counts come from the native KiCad 10.0.8 boards with refill and
-schematic parity. The fixture's four mounting holes are outside the
-schematic count. Dev v2 has no DRC findings. The Processing draft still
-has library and silk warnings. The product I/O drafts still have
-mechanical DRC findings. Stereo also has two thermal findings.
-The routing counts include the unresolved display pins.
+schematic parity. Board-only support holes are outside the schematic
+count. Dev v2 has no DRC findings. Processing has footprint and
+silkscreen warnings. Mono has 36 mechanical and three thermal findings.
+Stereo has 42 mechanical and seven thermal findings. The routing counts
+include remaining display connections on both product I/O boards.
 Dev v1 uses its routed quote baseline.
 
-The existing MCP23017-E/SO display expander U1230 remains in both
-product schematics and is parked outside both outlines. The vertical J2
-Mono screen finds no legal site for the wide package, including 5°
-steps over 0–175° with movable rear parts removed. The same expander
-comes in SSOP-28 with 0.65 mm lead pitch and retains the display
-circuit. It still needs local reflow. A split PCA9531D and PCA9536DR
-design preserves 1.27 mm lead pitch and the decimal point control.
-It needs two I²C addresses and a different driver.
-
-A single-PCA9531D SOIC-16 geometry trial places the driver and seven
-companion packages on the same rear face of each product PCB.
+The wide MCP23017 package did not have a legal position on Mono. The
+routing proof uses a single PCA9531D in a 1.27 mm SOIC-16 on each
+product PCB. Its companion packages fit on the same rear face.
 Mono locates it at (120.00, 38.00) mm at 0°, with 0.360 mm to the
-nearest rear courtyard and 0.432 mm to the nearest front plated pad.
+nearest rear courtyard and 0.432 mm to the nearest front plated pad
+in the driver placement screen.
 Stereo locates it at (106.00, 121.25) mm at 90°, with 0.311 mm
 minimum modeled body-to-land clearance after relocating the support
 and five rear components. No new native clearance, drill or courtyard
@@ -58,15 +51,15 @@ existing expander and bus-translator area. It assigns seven outputs to
 segments and one to complementary digit select. The decimal points
 would be unused. Qualify the circuit, including startup blanking and
 partial-power behavior, before implementing the new display driver.
-Use the single SOIC-16 driver for the routing proof, with the decimal
-points unconnected. Both scratch product schematic hierarchies pass
-ERC with zero errors. Native netlist checks cover all seven segment sinks
+The decimal points are unconnected. The product schematic hierarchies
+pass ERC with zero errors. Native netlist checks cover all seven segment sinks
 and the complementary digit select. The circuit runs the driver and
 both digit anodes from one local 3.3 V regulator fed by switched
 `CTRL_5V`. A common supply lets both sides of the display turn off
 together. All segment outputs release at reset, so the display starts dark.
-Two local 4.7 kΩ I²C pull-ups use the same 3.3 V rail. The Processor's
-Seed-rail pull-ups must be unpopulated for this circuit.
+Two local 4.7 kΩ I²C pull-ups use the same 3.3 V rail. The shared
+Processor has no unswitched display-bus pull-ups. Dev v2 implements
+the same circuit with bench shunts for display power, SCL and SDA.
 The pinned libDaisy uses open-drain with internal pulls disabled.
 The STM32H750 ROM also configures PB9 as open-drain with no pull.
 Bench checks cover brightness, digit ghosting and behavior as rack,
@@ -81,27 +74,11 @@ mated pairs in CAD. Run
 with the two product board paths to check pad centers and logical net
 assignments. The script also checks the intentionally unused product
 contacts and Mono's grounding of the right codec input.
-The lower connector still needs solder-side
-clearance review. At the current jack rotations, 13 Mono and 10
-Stereo J2 contact centers project underneath the modeled F.Fab jack
-bodies on the opposite face. This is a solder-tail and tool-access
-check against the actual body-to-board gap. The Samtec SLM trial
-socket has a 2.92 mm nominal tail. In a 1.60 mm board the untrimmed
-tail protrudes about 1.32 mm before solder, which exceeds the modeled
-1 mm jack body gap. Verify the selected connector, solder height and
-assembly order or clear the tails in the layout.
-[Samtec SLM mechanical drawing](https://suddendocs.samtec.com/prints/slm-1xx-01-x-x-mkt.pdf)
-
-The same body projection finds six overlapping jack pairs on Mono and
-eight on Stereo. Scratch rotations at unchanged centers remove the
-nominal face-body collisions, but the best possible left bypass switch
-to GAIN.CV gap is 0.15 mm on either panel. Moving the switch away by
-0.10 mm would reach a provisional 0.25 mm for that pair; check the
-other neighbors and lead lands before adopting the move. Shifting the
-common J2 left by 1.00 mm improves its worst tail overlap but still
-leaves about 1.3 mm of projected intrusion under a jack on each board.
-The scratch rotations also move the jack tails into several rear SMT
-sites. Repack those sites and reroute them after settling the geometry.
+Keep checking the difference between plated-hole, courtyard and
+physical body envelopes. The fixed-center jack rotation screen can
+remove nominal jack body overlap. The left bypass switch still comes
+within 0.15 mm of GAIN.CV. Review body tolerances, solder fillets and
+solder-tool access before qualifying either I/O layout.
 
 Check the physical shafts, jack axes, LED lenses and display centers
 against the artwork with
@@ -123,32 +100,26 @@ requires every footprint on the board, zero unintended open nets, and
 mechanical clearance through the assembled stack. Check actual J1/J2
 bodies, plated tails, mating travel, and the 39.8 mm PROG envelope.
 
-### Alternate upper J2 location
+### Upper J2 and stack support
 
-A scratch mate moves J2 to (97.25, 49.50) mm at −90° on the Processor
-front and I/O back. J1 and J2 courtyards come within 0.345 mm on both
+J2 is at (97.25, 49.50) mm at −90° on the Processor front and I/O
+back. A lower location would put the untrimmed 1.32 mm SLM tails into
+the modeled 1 mm gap behind several jacks. J1 and J2 courtyards come within 0.345 mm on both
 panel layouts. The projected SLM tail has at least 0.477 mm to the
 Mono GAIN pot body and 2.710 mm to the Stereo GAIN pot body. Those
-figures use the corrected Stereo shaft positions. The new connector
-body intersects the early J1 fanout reserve and displaces the old
-Stereo guide reserve. Verify the real J1 fanout in native routing.
+figures use the corrected Stereo shaft positions. Verify actual solder
+fillets, mating travel and access before finalizing the connector.
+[Samtec SLM mechanical drawing](https://suddendocs.samtec.com/prints/slm-1xx-01-x-x-mkt.pdf)
 
 The shared Processor can carry two screened M2 holes and use one
 per panel. The Mono candidate at (97.50, 84.375) mm clears the nearest
 pot by 0.321 mm. The Stereo candidate at (105.75, 92.625) mm clears the
 nearest fixed part by 0.341 mm and leaves the lower display-driver
-pocket available. The Processor scratch repack places all 199 schematic
-footprints plus both 2.2 mm non-plated holes with zero parity findings
-or placement-rule errors. Check solder fillets, stock fastener access,
-and board stiffness before selecting this assembly geometry.
-
-The new position moves J2 up by 72 mm. The Dev v2 scratch route
-connects all 50 mating contacts with zero opens, zero schematic parity
-findings and zero DRC violations. It reroutes the two affected J1 signals
-on the outer layers and feeds the upper J2 analog return from In2.
-The Mono and Processor scratch routes are partial. Finish the
-mated audio and CV routes, the return continuity and the Stereo
-fanout before changing the active J2 datum.
+pocket available. The Processor places both 2.2 mm non-plated holes.
+Use only the stock mount for the fitted front panel. Check tool access
+and board stiffness before selecting this assembly geometry. Dev v2
+connects all 50 mating contacts, with an In2 feed for J2's analog
+return and outer-layer signal routes.
 
 ## What fits
 

@@ -5,4 +5,6 @@
 	(lib (name "T3K_Dev_v1_CV")(type "KiCad")(uri "${KIPRJMOD}/../dev-v1/T3K_Dev_v1_CV.kicad_sym")(options "")(descr "I/O CV symbols"))
 	(lib (name "T3K_Dev_v1_Selector")(type "KiCad")(uri "${KIPRJMOD}/../dev-v1/T3K_Dev_v1_Selector.kicad_sym")(options "")(descr "Shared control circuit library"))
 	(lib (name "T3K_Selector_CV")(type "KiCad")(uri "${KIPRJMOD}/../dev-v1-io/cv-input-prototype/selector/T3K_Selector_CV.kicad_sym")(options "")(descr "Shared control circuit library"))
+
+(lib (name "T3K_Display")(type "KiCad")(uri "${KIPRJMOD}/../common-io/T3K_Display.kicad_sym")(options "")(descr "Shared single-PCA9531 trial"))
 )

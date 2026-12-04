@@ -242,7 +242,7 @@ connector. `PROCESS_CMD_L` is a bounded 0–5 V input to the processor receiver.
 |  29 | EXP_GPIO_D6           | Spare, preferred SPI3 MOSI               | H7 / D6              |
 |  30 | EXP_GPIO_D25          | Spare, preferred SPI3 software CS        | H32 / D25            |
 
-### J2, lower connector, 20 logical contacts
+### J2, vertical connector, 20 logical contacts
 
 Audio contacts carry left rack levels and right codec levels. The six ordinary CV contacts
 carry the selected attenuated signals into protected Processing receivers. The buffered SEL.CV
@@ -279,25 +279,29 @@ channel isolation, connector faults, preset CV acquisition and ID margins with t
 
 ### Numbering and mating
 
-In the panel-aligned projection as viewed from the **processor-side mating face**, the odd row
-is nearest its respective panel edge. J1 has pin 1 at upper left. J2 is rotated 180° relative
-to J1 and has pin 1 at lower right. Derive pad mapping from the exact footprint drawings before
-capture. The view below runs from panel left to right on both connectors.
+In the panel-aligned projection as viewed from the **processor-side mating face**, J1 has
+pin 1 at the upper left. J2 is vertical below J1 with pin 1 at the upper right.
+The routing proof uses (106.00, 39.65) mm at 0° for J1 and (97.25, 49.50) mm
+at −90° for J2, in the shared KiCad frame.
 
 ~~~text
              TOP EDGE
 J1 odd     1   3   5  …  29
 J1 even    2   4   6  …  30
 
-J2 even   20  18  …   4   2
-J2 odd    19  17  …   3   1
+J2       even odd
+           2   1
+           4   3
+            …
+          20  19
             BOTTOM EDGE
 ~~~
 
 Map `J1.n → J1.n` and `J2.n → J2.n`. Mirror the opposite face as required by the exact
 mating drawings. Mark pin 1 and verify continuity and resistance to reversed, offset and
-wrong-header mating before applying power. Use common standoff datums to support the stack
-and verify insertion access independently of connector contacts. Connector selection is open.
+wrong-header mating before applying power. The Processor has a stock M2 support location for
+each front end. Verify insertion access and mechanical support independently of the mating
+contacts. Connector and standoff qualification remain open.
 
 An optional extension or breakout can lay the boards side by side for probing pads that the
 stack covers or for isolating whole connector groups. It must mate with the common J1/J2
@@ -317,7 +321,7 @@ panels. The connector bodies, plated tails, standoffs and screw-in PROG
 extender need a physical service-clearance check before #35 closes.
 Keep the Processing cutout provisional until the actual extender bend
 and unplugging stroke are measured.
-[Current connector centers](two-board-cv-feasibility.md#8-hp-mono-and-10-hp-stereo-one-smt-face-per-pcb) ·
+[Current connector centers](two-board-cv-feasibility.md#upper-j2-and-stack-support) ·
 [PROG fit and installation](usb-c-adapter.md)
 
 ### Common control circuitry on the processor

@@ -35,9 +35,10 @@ Per set, the update replaces two OPA1652 and two LM393B with two AD823ANZ and
 two LM2903P, and adds two 4.02 kΩ reference resistors. With the dated price
 breaks and other allowances held constant, one modeled set rises from
 **$163.83 to $188.41**. The five-build order rises from **$628.25 to $723.28**.
-These estimates still budget the planned full fixture inventory. The KiCad
-draft has open circuit, routing and procurement items, including ordinary
-CV conditioning, SEL.CV, FX indicators and the display.
+These estimates budget the full fixture inventory. The Dev v2 I/O board's
+native routing proof includes ordinary CV conditioning, SEL.CV, FX and
+the two-digit display. Update the price model from the final BOM after
+the mated stack and component choices are reviewed.
 [Dev v2 draft scope](dev-v2-mated-fixture.md#staged-scope) ·
 [Earlier estimate](https://github.com/tahoma/t3k-diy-euro/blob/96eaa65b183b3c80ce7d92f8ea94eb988c61e49d/docs/eurorack/v1-design-bom.md#hardware-budget-per-build-before-prog)
 
@@ -305,6 +306,8 @@ Board-mounted potentiometers, jack normaling, the bypass toggle package, the com
 the stack connector dimensions remain subject to fit and electrical validation.
 Keep the display and its driver on the I/O PCB in the baseline estimate.
 The display allowance covers the part, driver and ordinary mounting hardware.
+The routing proof uses the Houkem two-digit display and a single
+PCA9531D SOIC-16 with a local 3.3 V regulator. The decimal points are unused.
 For the first fit trial, two `SL-105-TT-11` sockets cost
 $1.96 for one set or $8.29 for five sets before freight and tax. Cost the exact
 selected parts once the lead fit and J1 clearance are verified. [I/O mount study](front-panel-z-stackup.md#preset-display-on-the-io-pcb) ·

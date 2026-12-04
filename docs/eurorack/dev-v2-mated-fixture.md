@@ -32,7 +32,7 @@ selector or replace R305 for alternate-ID experiments.
 The two trial mating footprints use 1.27 mm pitch within a row, 2.54 mm
 between rows and 0.80 mm drills. They use the same projected centers as
 the current Processor copper. In that PCB's coordinate frame J1 is
-(106.00, 39.65) mm at 0° and J2 is (106.25, 121.50) mm at 180°.
+(106.00, 39.65) mm at 0° and J2 is (97.25, 49.50) mm at −90°.
 The trial socket footprint reverses its local rows so that placing it on
 Dev v2 B.Cu puts each numbered pad directly over its matching Processor
 F.Cu pad. A standard back-side flip of the Processor pattern would pair
