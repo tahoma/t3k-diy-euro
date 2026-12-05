@@ -13,7 +13,7 @@ from merged PR #166. The product copper views show the routing drafts.
 
 The centered bottom-PROG layout routes the ribbon under Seed3 and uses
 the same J1/J2/J3 mates (22/14/14 contacts) on Mono and Stereo. Both use an
-inboard M2 standoff at X+1.00 / Y42.25 mm.
+inboard M2 standoff at X+6.35 / Y40.90 mm.
 The drawing shows the plugged-in Seed3 seating motion with the PROG
 flange loose, ready to fasten once the controls are through the faceplate.
 The native board views

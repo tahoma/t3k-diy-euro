@@ -9,17 +9,31 @@ Both panels put horizontal PROG at the bottom, PRESET and SEL together
 at the top, and GAIN / THRSH / VOL above LOW / MID / HIGH. Mono keeps
 SEL.CV between IN and OUT. Stereo puts SEL.CV in the top row.
 
-The six pots share row centers at **Y34.70 and Y54.30 mm**. Mono uses
+The six pots share row centers at **Y34.00 and Y50.00 mm**. Mono uses
 columns at **X7.35 / 20.17 / 32.99 mm**, measured from the left edge.
 The 12.82 mm pitch leaves **4.32 mm** between nominal Ø8.5 mm knobs and
 **0.82 mm** between Ø12 mm washers. Check finger access with adjacent
 modules and the intended knobs. Each pot sits over its corresponding
-CV column. The nearest Mono pot leaves **0.95 mm** to the M2 screw head
-and **5.34 mm** to the upper mate in the nominal model.
+CV column. The shared M2 support clears the nearest pot terminal by
+**0.80 mm** and the front screw head by **0.85 mm** in the nominal model.
 
-The bypass/CV/audio bank moves up 10.50 mm from the wide routing proof.
-The Mono toggle and gate move to the gaps between the jack
-columns at X13.96 and X26.63 mm. All bypass hardware is on Y72.35 mm.
+Both faces use the same row centers and legend baselines. Keep the
+vertical spacing in the shared source so changes to fit or balance
+apply to both widths.
+
+| Row                  | Center Y (mm) | Legend baseline Y (mm) |
+| -------------------- | ------------: | ---------------------: |
+| Bypass               |         63.00 |                  69.20 |
+| GAIN/THRSH/VOL CV    |         77.00 |                  83.50 |
+| LOW/MID/HIGH CV      |         91.00 |                  97.25 |
+| Audio / Mono SEL.CV  |        105.00 |                 111.55 |
+
+Use **14.00 mm row pitch** and orient every Qingpu jack at **180° in
+KiCad, sleeve toward the top**. This includes gate and SEL.CV jacks.
+The modeled coincident-column gaps are **1.37 mm** at the closest
+housing/terminal, **1.10 mm** between copper lands and **0.05 mm**
+between the existing nominal rectangular courtyards. The Mono toggle
+and gate sit between jack columns at X13.96 and X26.63 mm.
 Each direct-mount LED moves 0.60 mm toward its toggle from the nominal indicator
 center, to X19.82 mm on Mono and X12.65/X36.65 mm on Stereo. The group
 legends are BYP, BYP.L and BYP.R. The LEDs light while processing.
@@ -27,8 +41,7 @@ legends are BYP, BYP.L and BYP.R. The LEDs light while processing.
 A threaded E-Switch 200M toggle with a stock 0.80 mm shim and a raised
 SunLED 2 mm through-hole indicator fit the modeled bypass row on both
 faces. Keep up/down toggle travel in the sketch. The LED nose sits just
-behind the face in a plain round drill. The Mono gate jack uses the
-square 0° orientation.
+behind the face in a plain round drill.
 See the [compact bypass stack check](front-panel-z-stackup.md#compact-bypass-fit-on-both-bottom-prog-stacks)
 for the actual part drawings, pin reach and optical checks before
 changing the native PCBs.
@@ -39,7 +52,7 @@ changing the native PCBs.
 | -------------------- | ------------------ | ------------------- |
 | PRESET display       | (11.35, 13.05) mm  | (11.70, 13.05) mm   |
 | SEL                  | (30.00, 14.45) mm  | (40.30, 14.45) mm   |
-| SEL.CV               | (20.42, 105.35) mm | (26.85, 14.45) mm   |
+| SEL.CV               | (20.42, 105.00) mm | (26.85, 14.45) mm   |
 | Horizontal PROG      | (20.17, 118.00) mm | (25.25, 118.00) mm  |
 
 The panel generator checks the visible hardware and mounting envelopes,

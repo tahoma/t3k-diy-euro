@@ -57,8 +57,8 @@ turn at the inward limit. Check the installed screw head, washer or other
 hardware by its largest actual envelope.
 [EIS screw-head envelope](https://lzxindustries.net/eis/spec/part-core.html#mounting-screws)
 
-The bottom-PROG layout raises the audio bank 10.50 mm above the
-wide routing proof while retaining the lower rack slots. Check the
+The bottom-PROG layout puts the audio row at Y105.00 mm on both faces
+and retains the lower rack slots. Check the
 new PROG fasteners and its legend against the swept lower rack screw
 envelopes. The panel generator checks the mounting hardware in plan.
 The 1:1 proof still needs the actual screw heads, washers and plug boots.

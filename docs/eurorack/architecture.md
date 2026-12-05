@@ -71,7 +71,7 @@ variant ID. The v1 logical contact groups retain panel power, bypass, left rack-
 right codec-level audio, CV and panel ID. The
 [working product stack](usb-c-adapter.md#shared-mechanical-placement-and-seating)
 distributes those 50 contacts over physical J1/J2/J3 (22/14/14) with one M2 standoff at panel-relative
-X+1.00/Y42.25 mm. The bottom PROG ribbon runs between the Seed3 sockets. Mate and retain the
+X+6.35/Y40.90 mm. The bottom PROG ribbon runs between the Seed3 sockets. Mate and retain the
 I/O and Processing boards, seat the connected Seed3 with the PROG flange loose, then fit the
 faceplate and secure the flange.
 The [v1 inter-board draft](dev-v1-board-interface.md) defines the electrical grouping and

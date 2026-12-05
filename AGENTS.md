@@ -29,13 +29,16 @@
   The top row puts SEL beside the display on Mono and SEL.CV/SEL beside the display on Stereo.
   Use the sketch for exact centers. Mono keeps SEL.CV between IN and OUT in the bottom jack row.
   Both panels use two rows of three pots, with GAIN/THRSH/VOL above LOW/MID/HIGH.
+  Use the shared vertical row centers and legend baselines in
+  [bottom-prog.json](hardware/panel/concept/wide-placement/bottom-prog.json) on both widths.
+  Apply vertical balancing or fit adjustments to both panels and check the two stacks together.
   SEL and SEL.CV are panel labels for the preset controls.
 - Below the pots, place the bypass and FX area above the parameter CV jacks, EQ CV jacks, and audio
   jacks, in that order. Octagons identify bypass gate jacks. Keep each FX status LED in the
   row between its vertical toggle and gate jack. Throw up for processing and down for bypass.
   Mount the LED directly to the I/O board with the lens slightly recessed in a plain panel drill.
   Use outlined squares for audio
-  inputs and filled squares for audio outputs. Keep the lower audio positions and accept partial
+  inputs and filled squares for audio outputs. Accept partial
   coverage of the outer audio legends by some rack hardware. Place legends below their hardware
   and draw a white, upright 180° arc with flat ends on the faceplate outside the SEL washer. Follow the [working sketch](docs/eurorack/front-panel-sketch.md) for the
   current bypass pair and audio legends. Square the jack housings to the PCB edges and use a
@@ -344,7 +347,7 @@
 - Use the same [through-hole direct mating interface](docs/eurorack/dev-v1-board-interface.md)
   for Mono v1, Stereo v1 and processor-mated Dev v2. The working floorplan assigns all 50
   logical J1/J2 contacts to physical J1/J2/J3 (22/14/14). Preserve the signal identities and
-  returns when assigning pads. Place the M2 retainer at panel-relative X+1.00/Y42.25 mm.
+  returns when assigning pads. Place the M2 retainer at panel-relative X+6.35/Y40.90 mm.
   Mate Mono and Stereo on B.Cu. Mate Dev v2 on F.Cu so the Processor sits above the bench
   fixture. Reflect the connector, same-number pad and support positions across x = 114 mm in
   the native board frame.

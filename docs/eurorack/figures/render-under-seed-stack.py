@@ -73,7 +73,7 @@ def path(points, color, width=1, extra=""):
             f'stroke-width="{width}" stroke-linecap="round" stroke-linejoin="round" {extra}/>')
 
 
-def panel_view(start, title, width, placements, study):
+def panel_view(start, title, width, placements, jack_ids, study):
     stack = study["under_seed_stack"]
     seed = stack["seed"]
     prog_y = study["prog_y_mm"]
@@ -104,6 +104,12 @@ def panel_view(start, title, width, placements, study):
         px, py = control["x_mm"] - width / 2, control["y_mm"]
         if name == "usb":
             continue
+        if name in jack_ids:
+            # All WQP518MA jacks use 180° in KiCad, with the sleeve toward the top.
+            view.append(
+                f'<rect x="{x(px - 5.25):.2f}" y="{y(py - 7.75):.2f}" '
+                f'width="{10.50 * scale:.2f}" height="{13.95 * scale:.2f}" '
+                'fill="none" stroke="#607b91" stroke-dasharray="2.5 2" opacity=".55"/>')
         if name == "display":
             view.append(part(px, py, 16, 8.5, "#a3b2c1", 0.37))
         else:
@@ -149,6 +155,7 @@ def panel_view(start, title, width, placements, study):
         label(text_x, line_y + 25, f"X{mx:+.2f} · Y{my:.2f} mm", 14),
         label(text_x, y(69), "Seed3 · USB facing up", 15, True),
         label(text_x, y(69) + 22, "Ribbon between the socket rows", 14),
+        label(text_x, y(69) + 49, "Dashed · I/O jack courtyards", 14),
         label(text_x, y(107), "Lower mates", 15, True),
         label(text_x, y(107) + 22, "J2 left · 14 contacts", 14),
         label(text_x, y(107) + 45, "J3 right · 14 contacts", 14),
@@ -190,7 +197,7 @@ def seat_view(study):
              SUPPORT),
         body(standoff_y - head_half_width, 24.8, standoff_y + head_half_width, 24.8 + head_height,
              SUPPORT),
-        label(x(standoff_y) + 20, 903, "M2 standoff", 14, True),
+        label(x(standoff_y) + 20, 903, "M2 standoff (projected)", 14, True),
     ]
     port_y = seed["port_y_mm"]
     for rise, opacity in ((approach, 0.38), (0, 1)):
@@ -216,7 +223,7 @@ def seat_view(study):
         label(1008, 862, "Solid · fully seated"),
         label(1008, 901, "0.95 mm beneath Seed3", 15, True),
         label(1008, 924, "through the modeled stroke."),
-        label(1008, 953, "1.27 mm above M2 screw head", 14, True),
+        label(1008, 953, "M2 is to the side of the ribbon.", 14, True),
         label(82, 1015, "Panel top", 14),
         label(899, 1015, "Panel bottom", 14),
     ]
@@ -274,9 +281,12 @@ def render():
     ]
     for start, variant in ((30, "mono"), (650, "stereo")):
         details = baseline[variant]
-        (layout,) = front(variant, baseline, study)["layouts"]
+        model = front(variant, baseline, study)
+        (layout,) = model["layouts"]
+        jack_ids = {item["id"] for item in model["inventory"]
+                    if item["kind"] in ("audio", "cv", "gate")}
         title = f'{details["panel_mark"]["name"]} · {details["hp"]} HP {variant.title()}'
-        drawing += panel_view(start, title, details["width_mm"], layout["placements"], study)
+        drawing += panel_view(start, title, details["width_mm"], layout["placements"], jack_ids, study)
     drawing += seat_view(study)
     return "\n".join([*drawing, "</g>", "</svg>", ""])
 

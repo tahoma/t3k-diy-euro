@@ -34,64 +34,77 @@ def panel_model(variant, baseline, study):
     indicator = model["envelopes"]["led"]
     indicator["front"].update(width_mm=2.00, height_mm=2.00)
     indicator["mounting"] = {"shape": "circle", "width_mm": 2.70, "height_mm": 2.70}
-    lift = study["control_bank_lift_mm"]
     parameters = (
         ("pot_drive", "pot_noise_gate", "pot_level"),
         ("pot_bass", "pot_mid", "pot_treble"),
     )
-    mono_pots = {
-        name: (x, y)
-        for row, y in zip(parameters, study["mono_parameter_rows_mm"], strict=True)
+    pot_y = {
+        name: y
+        for row, y in zip(parameters, study["parameter_rows_mm"], strict=True)
+        for name in row
+    }
+    jack_rows = study["signal_jack_rows_mm"]
+    cv_y = {
+        "cv_" + name.removeprefix("pot_"): (jack_rows[row], legend_offset)
+        for names, (row, legend_offset) in zip(
+            parameters, (("parameter_cv", 6.50), ("eq_cv", 6.25)), strict=True)
+        for name in names
+    }
+    mono_pot_x = {
+        name: x
+        for row in parameters
         for name, x in zip(row, study["mono_parameter_columns_mm"], strict=True)
     }
+    preset_columns = study["preset_columns_mm"][variant]
+    jack_ids = {item["id"] for item in model["inventory"] if item["kind"] in panel.JACK_KINDS}
+
     for part in layout["placements"]:
         name = part["id"]
         x, y = wide["centers"][name]
+        if "label_x_mm" in part:
+            part["label_x_mm"] = wide["label_centers"].get(name, x)
+        if name in jack_ids:
+            part["rotation_deg"] = -study["signal_jack_angle_deg"]
+
         if name == "usb":
             x, y = wide["width_mm"] / 2, study["prog_y_mm"]
             part.update(rotation_deg=0, label_x_mm=x, label_y_mm=study["prog_label_y_mm"])
-        elif name in study[variant]:
-            x, y = study[variant][name]
+        elif name in preset_columns:
+            x = preset_columns[name]
+            y = study["preset_display_y_mm"] if name == "display" else study["preset_control_y_mm"]
             part.update(label_x_mm=x, label_y_mm=study["preset_label_y_mm"])
-        else:
-            y -= lift
-            if "label_y_mm" in part:
-                part["label_y_mm"] -= lift
-            if "label_x_mm" in part:
-                part["label_x_mm"] = wide["label_centers"].get(name, x)
-        if name in wide["jack_angles_deg"]:
-            part["rotation_deg"] = -wide["jack_angles_deg"][name]
-        if name in ("led_l", "led_r"):
-            part["label"] = ""
-            if variant == "stereo":
-                side = name[-1]
-                switch_x, switch_y = wide["centers"][f"toggle_{side}"]
-                jack_x, jack_y = wide["centers"][f"gate_{side}"]
-                x = (switch_x + jack_x) / 2
-                y = (switch_y + jack_y) / 2 - lift
-        if variant == "mono" and name in ("toggle_l", "gate_l", "led_l"):
-            bypass = study["mono_bypass"]
-            center_column = wide["centers"]["cv_noise_gate"][0]
-            y = bypass["row_y_mm"]
-            if name == "gate_l":
-                x = (center_column + wide["centers"]["cv_level"][0]) / 2
-                part["rotation_deg"] = -bypass["gate_jack_angle_deg"]
-            elif name == "led_l":
-                x = center_column
-            else:
-                x = (wide["centers"]["cv_drive"][0] + center_column) / 2
-                part.update(label_x_mm=center_column, label_y_mm=bypass["legend_y_mm"])
-        if variant == "mono" and name in mono_pots:
-            x, y = mono_pots[name]
+        elif name in pot_y:
+            y = pot_y[name]
+            if variant == "mono":
+                x = mono_pot_x[name]
             part.update(label_x_mm=x, label_y_mm=y + 8.40)
-        if name in ("led_l", "led_r"):
-            x -= study["bypass_led_toward_toggle_mm"]
-        if name in ("toggle_l", "toggle_r"):
-            part["rotation_deg"] = study["bypass_toggle_angle_deg"]
-        if variant == "stereo" and name.startswith("pot_") and name != "pot_preset":
-            pot_drop = study["stereo_pot_drop_mm"]
-            y += pot_drop
-            part["label_y_mm"] += pot_drop
+        elif name in cv_y:
+            y, legend_offset = cv_y[name]
+            part["label_y_mm"] = y + legend_offset
+        elif name.startswith("audio_") or name == "cv_preset":
+            y = jack_rows["audio"]
+            part["label_y_mm"] = y + 6.55
+        elif name.startswith(("toggle_", "gate_", "led_")):
+            side = name[-1]
+            toggle_x = wide["centers"][f"toggle_{side}"][0]
+            gate_x = wide["centers"][f"gate_{side}"][0]
+            if variant == "mono":
+                center_x = wide["centers"]["cv_noise_gate"][0]
+                toggle_x = (wide["centers"]["cv_drive"][0] + center_x) / 2
+                gate_x = (center_x + wide["centers"]["cv_level"][0]) / 2
+            else:
+                center_x = (toggle_x + gate_x) / 2
+            y = study["bypass_row_y_mm"]
+            if name.startswith("gate_"):
+                x = gate_x
+            elif name.startswith("led_"):
+                x = center_x - study["bypass_led_toward_toggle_mm"]
+                part["label"] = ""
+            else:
+                x = toggle_x
+                part.update(rotation_deg=study["bypass_toggle_angle_deg"],
+                            label_x_mm=center_x, label_y_mm=study["bypass_legend_y_mm"])
+
         part.update(x_mm=x, y_mm=y)
     return model
 

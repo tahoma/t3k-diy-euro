@@ -8,26 +8,36 @@
 <text x="50.00" y="103.00" font-size="23" font-weight="700" fill="#182c43">euT3K · 8 HP Mono</text>
 <rect x="152.35" y="123.00" width="155.31" height="494.73" rx="2" fill="#f1f5f8" stroke="#8498aa" opacity="1"/>
 <polygon points="154.93,153.80 305.07,153.80 305.07,588.85 245.40,588.85 245.40,572.06 214.60,572.06 214.60,588.85 154.93,588.85 154.93,153.80" fill="#e0eee8" stroke="#4f8576" stroke-width="1.4"/>
-<circle cx="180.64" cy="256.60" r="9.82" fill="#a3b2c1" opacity="0.39"/>
-<circle cx="279.36" cy="256.60" r="9.82" fill="#a3b2c1" opacity="0.39"/>
-<circle cx="180.64" cy="332.06" r="9.82" fill="#a3b2c1" opacity="0.39"/>
-<circle cx="230.00" cy="332.06" r="9.82" fill="#a3b2c1" opacity="0.39"/>
-<circle cx="279.36" cy="332.06" r="9.82" fill="#a3b2c1" opacity="0.39"/>
-<circle cx="230.00" cy="256.60" r="9.82" fill="#a3b2c1" opacity="0.39"/>
+<circle cx="180.64" cy="253.90" r="9.82" fill="#a3b2c1" opacity="0.39"/>
+<circle cx="279.36" cy="253.90" r="9.82" fill="#a3b2c1" opacity="0.39"/>
+<circle cx="180.64" cy="315.50" r="9.82" fill="#a3b2c1" opacity="0.39"/>
+<circle cx="230.00" cy="315.50" r="9.82" fill="#a3b2c1" opacity="0.39"/>
+<circle cx="279.36" cy="315.50" r="9.82" fill="#a3b2c1" opacity="0.39"/>
+<circle cx="230.00" cy="253.90" r="9.82" fill="#a3b2c1" opacity="0.39"/>
 <circle cx="267.85" cy="178.63" r="9.82" fill="#a3b2c1" opacity="0.39"/>
 <rect x="165.24" y="156.88" width="61.60" height="32.73" rx="2" fill="#a3b2c1" stroke="none" opacity="0.37"/>
-<circle cx="181.22" cy="441.01" r="9.82" fill="#a3b2c1" opacity="0.39"/>
-<circle cx="278.78" cy="441.01" r="9.82" fill="#a3b2c1" opacity="0.39"/>
-<circle cx="230.96" cy="441.01" r="9.82" fill="#a3b2c1" opacity="0.39"/>
-<circle cx="181.22" cy="483.36" r="9.82" fill="#a3b2c1" opacity="0.39"/>
-<circle cx="230.96" cy="483.36" r="9.82" fill="#a3b2c1" opacity="0.39"/>
-<circle cx="278.78" cy="483.36" r="9.82" fill="#a3b2c1" opacity="0.39"/>
-<circle cx="230.96" cy="528.60" r="9.82" fill="#a3b2c1" opacity="0.39"/>
-<circle cx="181.22" cy="528.60" r="9.82" fill="#a3b2c1" opacity="0.39"/>
-<circle cx="278.78" cy="528.60" r="9.82" fill="#a3b2c1" opacity="0.39"/>
-<circle cx="206.09" cy="401.55" r="9.82" fill="#a3b2c1" opacity="0.39"/>
-<circle cx="254.87" cy="401.55" r="9.82" fill="#a3b2c1" opacity="0.39"/>
-<circle cx="228.65" cy="401.55" r="4.62" fill="#a3b2c1" opacity="0.39"/>
+<rect x="161.01" y="389.61" width="40.43" height="53.71" fill="none" stroke="#607b91" stroke-dasharray="2.5 2" opacity=".55"/>
+<circle cx="181.22" cy="419.45" r="9.82" fill="#a3b2c1" opacity="0.39"/>
+<rect x="258.57" y="389.61" width="40.43" height="53.71" fill="none" stroke="#607b91" stroke-dasharray="2.5 2" opacity=".55"/>
+<circle cx="278.78" cy="419.45" r="9.82" fill="#a3b2c1" opacity="0.39"/>
+<rect x="210.75" y="389.61" width="40.43" height="53.71" fill="none" stroke="#607b91" stroke-dasharray="2.5 2" opacity=".55"/>
+<circle cx="230.96" cy="419.45" r="9.82" fill="#a3b2c1" opacity="0.39"/>
+<rect x="161.01" y="443.51" width="40.43" height="53.71" fill="none" stroke="#607b91" stroke-dasharray="2.5 2" opacity=".55"/>
+<circle cx="181.22" cy="473.35" r="9.82" fill="#a3b2c1" opacity="0.39"/>
+<rect x="210.75" y="443.51" width="40.43" height="53.71" fill="none" stroke="#607b91" stroke-dasharray="2.5 2" opacity=".55"/>
+<circle cx="230.96" cy="473.35" r="9.82" fill="#a3b2c1" opacity="0.39"/>
+<rect x="258.57" y="443.51" width="40.43" height="53.71" fill="none" stroke="#607b91" stroke-dasharray="2.5 2" opacity=".55"/>
+<circle cx="278.78" cy="473.35" r="9.82" fill="#a3b2c1" opacity="0.39"/>
+<rect x="210.75" y="497.41" width="40.43" height="53.71" fill="none" stroke="#607b91" stroke-dasharray="2.5 2" opacity=".55"/>
+<circle cx="230.96" cy="527.25" r="9.82" fill="#a3b2c1" opacity="0.39"/>
+<rect x="161.01" y="497.41" width="40.43" height="53.71" fill="none" stroke="#607b91" stroke-dasharray="2.5 2" opacity=".55"/>
+<circle cx="181.22" cy="527.25" r="9.82" fill="#a3b2c1" opacity="0.39"/>
+<rect x="258.57" y="497.41" width="40.43" height="53.71" fill="none" stroke="#607b91" stroke-dasharray="2.5 2" opacity=".55"/>
+<circle cx="278.78" cy="527.25" r="9.82" fill="#a3b2c1" opacity="0.39"/>
+<circle cx="206.09" cy="365.55" r="9.82" fill="#a3b2c1" opacity="0.39"/>
+<rect x="234.66" y="335.71" width="40.43" height="53.71" fill="none" stroke="#607b91" stroke-dasharray="2.5 2" opacity=".55"/>
+<circle cx="254.87" cy="365.55" r="9.82" fill="#a3b2c1" opacity="0.39"/>
+<circle cx="228.65" cy="365.55" r="4.62" fill="#a3b2c1" opacity="0.39"/>
 <rect x="195.35" y="366.69" width="69.30" height="196.93" rx="2" fill="#6b9c8e" stroke="none" opacity="0.55"/>
 <rect x="185.76" y="366.34" width="20.02" height="197.50" rx="2" fill="#4f8576" stroke="none" opacity="0.54"/>
 <rect x="254.22" y="366.34" width="20.02" height="197.50" rx="2" fill="#4f8576" stroke="none" opacity="0.54"/>
@@ -45,13 +55,14 @@
 <rect x="283.84" y="551.47" width="19.17" height="35.11" rx="2" fill="#425e83" stroke="none" opacity="1"/>
 <text x="286.84" y="566.02" font-size="11" font-weight="700" fill="white">J3</text>
 <text x="286.84" y="580.02" font-size="11" font-weight="700" fill="white">14</text>
-<circle cx="233.85" cy="285.66" r="11.36" fill="#79588c" opacity="1"/>
-<circle cx="233.85" cy="285.66" r="4.24" fill="white" opacity="1"/>
-<polyline points="245.21,285.66 342.00,275.66 354.00,275.66" fill="none" stroke="#79588c" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-<text x="359.00" y="280.66" font-size="15" font-weight="700" fill="#182c43">M2 standoff</text>
-<text x="359.00" y="300.66" font-size="14" font-weight="400" fill="#182c43">X+1.00 · Y42.25 mm</text>
+<circle cx="254.45" cy="280.47" r="11.36" fill="#79588c" opacity="1"/>
+<circle cx="254.45" cy="280.47" r="4.24" fill="white" opacity="1"/>
+<polyline points="265.81,280.47 342.00,270.47 354.00,270.47" fill="none" stroke="#79588c" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="359.00" y="275.47" font-size="15" font-weight="700" fill="#182c43">M2 standoff</text>
+<text x="359.00" y="295.47" font-size="14" font-weight="400" fill="#182c43">X+6.35 · Y40.90 mm</text>
 <text x="359.00" y="388.65" font-size="15" font-weight="700" fill="#182c43">Seed3 · USB facing up</text>
 <text x="359.00" y="410.65" font-size="14" font-weight="400" fill="#182c43">Ribbon between the socket rows</text>
+<text x="359.00" y="437.65" font-size="14" font-weight="400" fill="#182c43">Dashed · I/O jack courtyards</text>
 <text x="359.00" y="534.95" font-size="15" font-weight="700" fill="#182c43">Lower mates</text>
 <text x="359.00" y="556.95" font-size="14" font-weight="400" fill="#182c43">J2 left · 14 contacts</text>
 <text x="359.00" y="579.95" font-size="14" font-weight="400" fill="#182c43">J3 right · 14 contacts</text>
@@ -59,31 +70,44 @@
 <text x="670.00" y="103.00" font-size="23" font-weight="700" fill="#182c43">euT3Ks · 10 HP Stereo</text>
 <rect x="752.79" y="123.00" width="194.43" height="494.73" rx="2" fill="#f1f5f8" stroke="#8498aa" opacity="1"/>
 <polygon points="774.92,153.80 925.08,153.80 925.08,588.85 865.40,588.85 865.40,572.06 834.60,572.06 834.60,588.85 774.92,588.85 774.92,153.80" fill="#e0eee8" stroke="#4f8576" stroke-width="1.4"/>
-<circle cx="791.29" cy="256.60" r="9.82" fill="#a3b2c1" opacity="0.39"/>
-<circle cx="908.71" cy="256.60" r="9.82" fill="#a3b2c1" opacity="0.39"/>
-<circle cx="850.00" cy="256.60" r="9.82" fill="#a3b2c1" opacity="0.39"/>
-<circle cx="791.29" cy="332.06" r="9.82" fill="#a3b2c1" opacity="0.39"/>
-<circle cx="850.00" cy="332.06" r="9.82" fill="#a3b2c1" opacity="0.39"/>
-<circle cx="908.71" cy="332.06" r="9.82" fill="#a3b2c1" opacity="0.39"/>
+<circle cx="791.29" cy="253.90" r="9.82" fill="#a3b2c1" opacity="0.39"/>
+<circle cx="908.71" cy="253.90" r="9.82" fill="#a3b2c1" opacity="0.39"/>
+<circle cx="850.00" cy="253.90" r="9.82" fill="#a3b2c1" opacity="0.39"/>
+<circle cx="791.29" cy="315.50" r="9.82" fill="#a3b2c1" opacity="0.39"/>
+<circle cx="850.00" cy="315.50" r="9.82" fill="#a3b2c1" opacity="0.39"/>
+<circle cx="908.71" cy="315.50" r="9.82" fill="#a3b2c1" opacity="0.39"/>
 <circle cx="907.94" cy="178.63" r="9.82" fill="#a3b2c1" opacity="0.39"/>
+<rect x="835.95" y="148.79" width="40.43" height="53.71" fill="none" stroke="#607b91" stroke-dasharray="2.5 2" opacity=".55"/>
 <circle cx="856.16" cy="178.63" r="9.82" fill="#a3b2c1" opacity="0.39"/>
 <rect x="767.03" y="156.88" width="61.60" height="32.73" rx="2" fill="#a3b2c1" stroke="none" opacity="0.37"/>
-<circle cx="791.29" cy="443.90" r="9.82" fill="#a3b2c1" opacity="0.39"/>
-<circle cx="908.71" cy="443.90" r="9.82" fill="#a3b2c1" opacity="0.39"/>
-<circle cx="850.00" cy="443.90" r="9.82" fill="#a3b2c1" opacity="0.39"/>
-<circle cx="791.29" cy="486.25" r="9.82" fill="#a3b2c1" opacity="0.39"/>
-<circle cx="850.00" cy="486.25" r="9.82" fill="#a3b2c1" opacity="0.39"/>
-<circle cx="908.71" cy="486.25" r="9.82" fill="#a3b2c1" opacity="0.39"/>
-<circle cx="780.70" cy="527.63" r="9.82" fill="#a3b2c1" opacity="0.39"/>
-<circle cx="826.90" cy="527.63" r="9.82" fill="#a3b2c1" opacity="0.39"/>
-<circle cx="873.10" cy="527.63" r="9.82" fill="#a3b2c1" opacity="0.39"/>
-<circle cx="919.30" cy="527.63" r="9.82" fill="#a3b2c1" opacity="0.39"/>
-<circle cx="780.70" cy="401.55" r="9.82" fill="#a3b2c1" opacity="0.39"/>
-<circle cx="826.90" cy="401.55" r="9.82" fill="#a3b2c1" opacity="0.39"/>
-<circle cx="801.49" cy="401.55" r="4.62" fill="#a3b2c1" opacity="0.39"/>
-<circle cx="873.10" cy="401.55" r="9.82" fill="#a3b2c1" opacity="0.39"/>
-<circle cx="919.30" cy="401.55" r="9.82" fill="#a3b2c1" opacity="0.39"/>
-<circle cx="893.89" cy="401.55" r="4.62" fill="#a3b2c1" opacity="0.39"/>
+<rect x="771.08" y="389.61" width="40.43" height="53.71" fill="none" stroke="#607b91" stroke-dasharray="2.5 2" opacity=".55"/>
+<circle cx="791.29" cy="419.45" r="9.82" fill="#a3b2c1" opacity="0.39"/>
+<rect x="888.50" y="389.61" width="40.43" height="53.71" fill="none" stroke="#607b91" stroke-dasharray="2.5 2" opacity=".55"/>
+<circle cx="908.71" cy="419.45" r="9.82" fill="#a3b2c1" opacity="0.39"/>
+<rect x="829.79" y="389.61" width="40.43" height="53.71" fill="none" stroke="#607b91" stroke-dasharray="2.5 2" opacity=".55"/>
+<circle cx="850.00" cy="419.45" r="9.82" fill="#a3b2c1" opacity="0.39"/>
+<rect x="771.08" y="443.51" width="40.43" height="53.71" fill="none" stroke="#607b91" stroke-dasharray="2.5 2" opacity=".55"/>
+<circle cx="791.29" cy="473.35" r="9.82" fill="#a3b2c1" opacity="0.39"/>
+<rect x="829.79" y="443.51" width="40.43" height="53.71" fill="none" stroke="#607b91" stroke-dasharray="2.5 2" opacity=".55"/>
+<circle cx="850.00" cy="473.35" r="9.82" fill="#a3b2c1" opacity="0.39"/>
+<rect x="888.50" y="443.51" width="40.43" height="53.71" fill="none" stroke="#607b91" stroke-dasharray="2.5 2" opacity=".55"/>
+<circle cx="908.71" cy="473.35" r="9.82" fill="#a3b2c1" opacity="0.39"/>
+<rect x="760.49" y="497.41" width="40.43" height="53.71" fill="none" stroke="#607b91" stroke-dasharray="2.5 2" opacity=".55"/>
+<circle cx="780.70" cy="527.25" r="9.82" fill="#a3b2c1" opacity="0.39"/>
+<rect x="806.69" y="497.41" width="40.43" height="53.71" fill="none" stroke="#607b91" stroke-dasharray="2.5 2" opacity=".55"/>
+<circle cx="826.90" cy="527.25" r="9.82" fill="#a3b2c1" opacity="0.39"/>
+<rect x="852.89" y="497.41" width="40.43" height="53.71" fill="none" stroke="#607b91" stroke-dasharray="2.5 2" opacity=".55"/>
+<circle cx="873.10" cy="527.25" r="9.82" fill="#a3b2c1" opacity="0.39"/>
+<rect x="899.09" y="497.41" width="40.43" height="53.71" fill="none" stroke="#607b91" stroke-dasharray="2.5 2" opacity=".55"/>
+<circle cx="919.30" cy="527.25" r="9.82" fill="#a3b2c1" opacity="0.39"/>
+<circle cx="780.70" cy="365.55" r="9.82" fill="#a3b2c1" opacity="0.39"/>
+<rect x="806.69" y="335.71" width="40.43" height="53.71" fill="none" stroke="#607b91" stroke-dasharray="2.5 2" opacity=".55"/>
+<circle cx="826.90" cy="365.55" r="9.82" fill="#a3b2c1" opacity="0.39"/>
+<circle cx="801.49" cy="365.55" r="4.62" fill="#a3b2c1" opacity="0.39"/>
+<circle cx="873.10" cy="365.55" r="9.82" fill="#a3b2c1" opacity="0.39"/>
+<rect x="899.09" y="335.71" width="40.43" height="53.71" fill="none" stroke="#607b91" stroke-dasharray="2.5 2" opacity=".55"/>
+<circle cx="919.30" cy="365.55" r="9.82" fill="#a3b2c1" opacity="0.39"/>
+<circle cx="893.89" cy="365.55" r="4.62" fill="#a3b2c1" opacity="0.39"/>
 <rect x="815.35" y="366.69" width="69.30" height="196.93" rx="2" fill="#6b9c8e" stroke="none" opacity="0.55"/>
 <rect x="805.76" y="366.34" width="20.02" height="197.50" rx="2" fill="#4f8576" stroke="none" opacity="0.54"/>
 <rect x="874.22" y="366.34" width="20.02" height="197.50" rx="2" fill="#4f8576" stroke="none" opacity="0.54"/>
@@ -101,13 +125,14 @@
 <rect x="903.84" y="551.47" width="19.17" height="35.11" rx="2" fill="#425e83" stroke="none" opacity="1"/>
 <text x="906.84" y="566.02" font-size="11" font-weight="700" fill="white">J3</text>
 <text x="906.84" y="580.02" font-size="11" font-weight="700" fill="white">14</text>
-<circle cx="853.85" cy="285.66" r="11.36" fill="#79588c" opacity="1"/>
-<circle cx="853.85" cy="285.66" r="4.24" fill="white" opacity="1"/>
-<polyline points="865.21,285.66 962.00,275.66 974.00,275.66" fill="none" stroke="#79588c" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-<text x="979.00" y="280.66" font-size="15" font-weight="700" fill="#182c43">M2 standoff</text>
-<text x="979.00" y="300.66" font-size="14" font-weight="400" fill="#182c43">X+1.00 · Y42.25 mm</text>
+<circle cx="874.45" cy="280.47" r="11.36" fill="#79588c" opacity="1"/>
+<circle cx="874.45" cy="280.47" r="4.24" fill="white" opacity="1"/>
+<polyline points="885.81,280.47 962.00,270.47 974.00,270.47" fill="none" stroke="#79588c" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="979.00" y="275.47" font-size="15" font-weight="700" fill="#182c43">M2 standoff</text>
+<text x="979.00" y="295.47" font-size="14" font-weight="400" fill="#182c43">X+6.35 · Y40.90 mm</text>
 <text x="979.00" y="388.65" font-size="15" font-weight="700" fill="#182c43">Seed3 · USB facing up</text>
 <text x="979.00" y="410.65" font-size="14" font-weight="400" fill="#182c43">Ribbon between the socket rows</text>
+<text x="979.00" y="437.65" font-size="14" font-weight="400" fill="#182c43">Dashed · I/O jack courtyards</text>
 <text x="979.00" y="534.95" font-size="15" font-weight="700" fill="#182c43">Lower mates</text>
 <text x="979.00" y="556.95" font-size="14" font-weight="400" fill="#182c43">J2 left · 14 contacts</text>
 <text x="979.00" y="579.95" font-size="14" font-weight="400" fill="#182c43">J3 right · 14 contacts</text>
@@ -118,10 +143,10 @@
 <rect x="123.85" y="923.38" width="738.30" height="8.56" rx="1" fill="#4f8576" stroke="none" opacity="1"/>
 <rect x="865.60" y="878.44" width="55.20" height="107.00" rx="1" fill="#8b99a8" stroke="none" opacity="1"/>
 <rect x="79.00" y="985.44" width="886.65" height="8.56" rx="1" fill="#44586d" stroke="none" opacity="1"/>
-<rect x="353.28" y="869.88" width="34.50" height="53.50" rx="1" fill="#79588c" stroke="none" opacity="1"/>
-<rect x="358.45" y="931.94" width="24.15" height="6.95" rx="1" fill="#79588c" stroke="none" opacity="1"/>
-<rect x="358.45" y="854.37" width="24.15" height="6.95" rx="1" fill="#79588c" stroke="none" opacity="1"/>
-<text x="390.53" y="903.00" font-size="14" font-weight="700" fill="#182c43">M2 standoff</text>
+<rect x="343.96" y="869.88" width="34.50" height="53.50" rx="1" fill="#79588c" stroke="none" opacity="1"/>
+<rect x="349.13" y="931.94" width="24.15" height="6.95" rx="1" fill="#79588c" stroke="none" opacity="1"/>
+<rect x="349.13" y="854.37" width="24.15" height="6.95" rx="1" fill="#79588c" stroke="none" opacity="1"/>
+<text x="381.21" y="903.00" font-size="14" font-weight="700" fill="#182c43">M2 standoff (projected)</text>
 <rect x="515.74" y="777.57" width="352.93" height="8.56" rx="1" fill="#427e70" stroke="none" opacity="0.38"/>
 <rect x="594.40" y="786.13" width="36.78" height="10.86" rx="1" fill="#427e70" stroke="none" opacity="0.38"/>
 <rect x="355.11" y="749.92" width="151.80" height="37.45" rx="1" fill="#687e94" stroke="none" opacity="0.38"/>
@@ -138,7 +163,7 @@
 <text x="1008.00" y="862.00" font-size="15" font-weight="400" fill="#182c43">Solid · fully seated</text>
 <text x="1008.00" y="901.00" font-size="15" font-weight="700" fill="#182c43">0.95 mm beneath Seed3</text>
 <text x="1008.00" y="924.00" font-size="15" font-weight="400" fill="#182c43">through the modeled stroke.</text>
-<text x="1008.00" y="953.00" font-size="14" font-weight="700" fill="#182c43">1.27 mm above M2 screw head</text>
+<text x="1008.00" y="953.00" font-size="14" font-weight="700" fill="#182c43">M2 is to the side of the ribbon.</text>
 <text x="82.00" y="1015.00" font-size="14" font-weight="400" fill="#182c43">Panel top</text>
 <text x="899.00" y="1015.00" font-size="14" font-weight="400" fill="#182c43">Panel bottom</text>
 </g>

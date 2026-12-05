@@ -97,14 +97,14 @@ socket rows.
 | J1 upper, 22       | X−11.60/Y19.00             | 102.40/41.00          | Horizontal  | 0.90 mm to Mono GAIN, 0.93 mm to Stereo display             |
 | J2 lower left, 14  | X−16.475/Y115.85           | 97.525/137.85         | Vertical    | 0.535 mm to Harwin solder envelope and Processing side edge |
 | J3 lower right, 14 | X+16.475/Y115.85           | 130.475/137.85        | Vertical    | 0.535 mm to Harwin solder envelope and Processing side edge |
-| M2 standoff        | X+1.00/Y42.25              | 115.00/64.25          | Through Z   | 0.95 mm to Stereo THRSH body and 1.27 mm beneath the ribbon |
+| M2 standoff        | X+6.35/Y40.90              | 120.35/62.90          | Through Z   | 0.80 mm at the nylon body and 1.10 mm beside the ribbon |
 
 The lower clearance assumes **1.50 mm pad width across each outer
 Harwin tail row** and a hand-soldered joint contained within that width.
-Use the extra pad length along each row. The lower mates clear the jack
-assemblies by **1.68 mm on Mono** and **1.69 mm on Stereo**. This screen
-keeps the PCB outline and the front-panel centers. Check the solder
-profile and simultaneous engagement on the mated coupon.
+Use the extra pad length along each row. The lower audio housings
+clear the nearest mating tail by **0.83 mm** and the nominal projected
+land edge by about **0.52 mm**. Check the selected solder profile and
+simultaneous engagement on the mated coupon.
 
 | Physical mate      | Contacts from the current logical pinout |
 | ------------------ | ---------------------------------------- |
@@ -119,17 +119,15 @@ placement and routing. J1/J2/J3 here identify the three physical bodies.
 Give the Seed3 socket a distinct reference when annotating the new
 Processing layout. Its existing native reference is J3.
 
-The inboard support at **X+1.00/Y42.25 mm** gives the screw head room
-on both panels. In the upper-right corner the SEL encoder and adjacent
-pot leave at best **0.21 mm** around the head.
+The inboard support is at **X+6.35/Y40.90 mm**. It sits beside the
+ribbon and clears both mirrored two-row pot layouts.
 
 Use a **10 mm Essentra `302110059935` M2 female/female nylon standoff** with
 two **Bossard `1726552` M2 × 5 button-head screws**. The screws give
 **3.40 mm** of nominal thread engagement per end through 1.60 mm PCBs.
-The rear head is at most 1.30 mm high and leaves **1.27 mm** to the
-underside of the seated ribbon in the section. The front head has
-**0.95 mm** nominal clearance on Stereo and takes a straight 1.3 mm
-hex key. Keep **Ø5.90 mm all-layer copper clearances** around both
+The rear head is at most 1.30 mm high and sits **1.10 mm** laterally
+from the ribbon. The front head has **0.85 mm** nominal clearance
+on both stacks and takes a straight 1.3 mm hex key. Keep **Ø5.90 mm all-layer copper clearances** around both
 Ø2.20 mm unplated holes.
 [Standoff drawing](https://www.mouser.com/datasheet/2/990/Essentra_462051-3517075.pdf#page=21) ·
 [Button-head screw drawing](https://www.tme.com/Document/39047ca762e4aa9000ec95ec5cd2c564/BN_8699.pdf#page=1)
@@ -167,7 +165,7 @@ the mated coupon.
 | Front panels               | Nominal front and mounting envelopes pass on both. Mono and Stereo share the two-row pot layout.                                 | [#107](https://github.com/tahoma/t3k-diy-euro/issues/107) checks 1:1 artwork, knobs, display sightlines, fasteners, adjacent modules and patched access.                                                                                                                  |
 | Stock PROG cable           | No dimensioned stock match has been confirmed. The straight ChenYang 10 cm is a candidate if it has about 100 mm exposed ribbon. | [#21](https://github.com/tahoma/t3k-diy-euro/issues/21) resolves part, first flex, free span, bend limit, rear mold, retention and routing around the power ribbon.                                                                                                       |
 | Three mates                | 22 / 14 / 14 fits nominally, with all 50 electrical contacts preserved. Lower body margins are 0.535 mm nominal.                 | [#110](https://github.com/tahoma/t3k-diy-euro/issues/110) selects exact mates, pad order, pin-1 orientation and tolerance envelope. [#111](https://github.com/tahoma/t3k-diy-euro/issues/111) checks insertion, anti-offset fit, solder tails, continuity and board flex. |
-| Seed3 and standoff         | The Harwin landing and loose-flange seating fit nominally. Rear screw to ribbon is 1.27 mm nominal.                              | Measure stock header pin projection, add plated-tail and clearance-hole geometry, check lead seating and repeat assembly on the coupon and product stacks.                                                                                                                |
+| Seed3 and standoff         | The Harwin landing and loose-flange seating fit nominally. Rear screw sits 1.10 mm beside the ribbon.                              | Measure stock header pin projection, add plated-tail and clearance-hole geometry, check lead seating and repeat assembly on the coupon and product stacks.                                                                                                                |
 | Native CAD and fabrication | This review establishes mechanical datums.                                                                                       | [#35](https://github.com/tahoma/t3k-diy-euro/issues/35) transfers them into KiCad after review. Keep the unsampled envelope and pocket clear of irreversible fabrication commitments.                                                                                     |
 
 ### Retail cable screening

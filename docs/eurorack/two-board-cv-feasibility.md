@@ -4,7 +4,7 @@ The product targets in [ADR 0011](decisions/0011-single-product-v1-layouts.md)
 are 8 HP euT3K Mono and 10 HP euT3Ks Stereo with one SMT assembly face per PCB.
 Use the [working bottom-PROG mechanical layout](usb-c-adapter.md#shared-mechanical-placement-and-seating)
 for the next KiCad pass. It moves the controls together, shares three
-physical mates (22/14/14), puts the M2 retainer at panel-relative X+1.00/Y42.25 mm
+physical mates (22/14/14), puts the M2 retainer at panel-relative X+6.35/Y40.90 mm
 and routes the ribbon between the Seed3 sockets. Establish that geometry
 before placing the remaining circuit groups. The screens below describe
 earlier packing and the native routing proof. Their component counts,

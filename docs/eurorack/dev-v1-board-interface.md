@@ -21,7 +21,7 @@ apply across the projects. Work through [#20](https://github.com/tahoma/t3k-diy-
 The current KiCad symbols capture the logical contacts. The
 [working product floorplan](usb-c-adapter.md#shared-mechanical-placement-and-seating)
 locates physical J1/J2/J3 (22/14/14 contacts) and one M2 standoff at panel-relative
-X+1.00/Y42.25 mm. The proposal retains the existing logical groups and all returns. In this document,
+X+6.35/Y40.90 mm. The proposal retains the existing logical groups and all returns. In this document,
 numbered J1/J2 contacts refer to those logical groups unless stated otherwise.
 Select and verify exact connector parts and pad assignments in #20/#34/#35.
 [#110](https://github.com/tahoma/t3k-diy-euro/issues/110) designs the passive connector coupon and

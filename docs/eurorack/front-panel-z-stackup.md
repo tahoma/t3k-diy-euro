@@ -22,7 +22,7 @@ I/O rear, Processing front and Processing rear are respectively 11.60, 13.20, 23
 back-to-board datums. Check hardware clamping and depth with the fitted parts and rack.
 
 Physical J1/J2/J3 carry 22/14/14 contacts, and the threaded M2 standoff sits at panel-relative
-X+1.00/Y42.25 mm. Fit and retain both boards first. Plug into the loose Seed3,
+X+6.35/Y40.90 mm. Fit and retain both boards first. Plug into the loose Seed3,
 seat it with the PROG flange free, then fit the faceplate and fasten the flange.
 Keep the reliefs at the lower edge and verify the ribbon between the socket rows
 with a measured stock extender. Check the fastener heads, board deflection and
@@ -37,10 +37,9 @@ the exact catalog parts at those centers with a 10.00 mm faceplate-back to
 I/O-front gap, a 1.60 mm I/O PCB and a 10.00 mm gap behind it to Processing.
 The rear envelope check uses the square jack housings, two rows of three pots,
 and the [working connector and standoff locations](usb-c-adapter.md#shared-mechanical-placement-and-seating).
-The native I/O PCBs use these switch and LED footprints and their
-relative positions on the existing bypass row, 10.50 mm lower than
-the bottom-PROG study. The full bank, inter-board connectors and
-outlines move together once the cable and mating geometry are settled.
+Transfer the compact switch and LED footprints, the shared control
+rows and the new mating positions into the native PCBs together
+after the mechanical review.
 
 ![Nominal sections through the bypass toggle and direct-mount LED in both stacks](figures/compact-bypass-stack.png)
 
