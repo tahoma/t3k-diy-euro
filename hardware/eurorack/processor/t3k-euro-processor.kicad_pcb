@@ -74216,4 +74216,51 @@
 		)
 	)
 	(embedded_fonts no)
+	(gr_text "PROCESSING"
+		(at 105.7 64.55 0)
+		(layer "B.SilkS")
+		(uuid "881f5788-c670-544f-ba61-6ea9845982f7")
+		(effects
+			(font
+				(size 2.2 2.2)
+				(thickness 0.3)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "V1"
+		(at 105.7 67.7 0)
+		(layer "B.SilkS")
+		(uuid "f87e8495-6e0d-51b0-8657-1523358c60cb")
+		(effects
+			(font
+				(size 2.35 2.35)
+				(thickness 0.3)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "S/N"
+		(at 105.7 70.95 0)
+		(layer "B.SilkS")
+		(uuid "23d71b62-2650-5800-a24a-4f41ee6f7bd3")
+		(effects
+			(font
+				(size 1.1 1.1)
+				(thickness 0.18)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_rect
+		(start 96.55 72.35)
+		(end 112.4 76.8)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "B.SilkS")
+		(uuid "5ab7f423-29ac-59e5-91c6-9d820a8f09fb")
+	)
 )

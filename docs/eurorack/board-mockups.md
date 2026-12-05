@@ -1,9 +1,9 @@
 # T3K Eurorack board previews
 
 The Dev v1 and Dev v2 images use the PCB sources from merged PRs #162
-and #163. The native Processing and Stereo boards use the sources from
-merged PR #165. The Mono board and its mated views use the squared encoder
-from merged PR #166. The product copper views show the routing drafts.
+and #163. The product layouts use the routing drafts from #165 and the
+squared Mono encoder from #166. The product face views also show the
+board name, version, and writable serial field.
 [Dev v1 source PR #162](https://github.com/tahoma/t3k-diy-euro/pull/162) ·
 [Dev v2 source PR #163](https://github.com/tahoma/t3k-diy-euro/pull/163) ·
 [Product CAD source PR #165](https://github.com/tahoma/t3k-diy-euro/pull/165) ·
@@ -46,6 +46,10 @@ All fitted SMT lands are on Processing F.Cu or on Mono and Stereo B.Cu.
 The current J1/J2 parts and several I/O semiconductors still require
 outer-face solder access.
 [Product assembly faces and remaining joints](https://github.com/tahoma/t3k-diy-euro/blob/633429e51a0ec54c8699b8d6c7869851a3b78b64/docs/eurorack/two-board-cv-feasibility.md#product-assembly-faces)
+
+Read the board names and versions on the Processing back and the Mono and
+Stereo fronts. Use a fine-tip permanent marker on the light-filled S/N
+fields. Mark the I/O boards before installing the faceplates.
 
 The Mono SEL encoder is square at its existing shaft center. The assembled
 model shows 0.47 mm nominal clearance to the neighboring pot terminal

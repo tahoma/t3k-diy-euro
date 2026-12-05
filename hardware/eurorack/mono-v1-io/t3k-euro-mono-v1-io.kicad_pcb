@@ -81137,4 +81137,37 @@
 		)
 	)
 	(embedded_fonts no)
+	(gr_text "MONO V1"
+		(at 123.55 30.45 0)
+		(layer "F.SilkS")
+		(uuid "c6ccb6d2-daed-57b3-83f6-73013f5cc0a0")
+		(effects
+			(font
+				(size 2.35 2.35)
+				(thickness 0.3)
+			)
+		)
+	)
+	(gr_text "S/N"
+		(at 127.45 33.2 0)
+		(layer "F.SilkS")
+		(uuid "60674798-e78b-5dfb-8bdd-18f15335f528")
+		(effects
+			(font
+				(size 1.1 1.1)
+				(thickness 0.18)
+			)
+		)
+	)
+	(gr_rect
+		(start 114.45 32.3)
+		(end 124.45 37.5)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "4e5c549c-6109-5bf5-a358-c81b5f32bbe3")
+	)
 )
