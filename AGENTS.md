@@ -116,8 +116,9 @@
   PRESET encoder push under ADR 0008 is not assigned a REC function. Prefer the existing T3K/Daisy software-triggered DFU workflow;
   brainstorming physical conveniences does not adopt a custom bootloader or update protocol.
   Follow [ADR 0003](docs/eurorack/decisions/0003-front-usb-updates-and-service-recovery.md).
-  Use a factory-terminated, direct faceplate-mounted PROG extender with stock hardware from a
-  small-quantity supplier. Validate the selected assembly in #20/#21.
+  Use a stock, factory-terminated PROG extender available as a complete retail assembly in
+  single quantities. Mount it directly to the faceplate with stock fasteners and validate
+  the selected assembly in #20/#21.
 - Follow [ADR 0004](docs/eurorack/decisions/0004-midi-expansion-reservation.md) for future MIDI.
   Route the conditioned receive signal on J1.27 to USART1 RX / PB7 / D14 / Seed H15.
   Route independent active-HIGH plug detect on J1.29 to PC12 / D6 / Seed H7, with core default LOW.
@@ -177,6 +178,8 @@
   `tools/check_dev_v1_packages.py` with KiCad's Python alongside schematic parity before publishing
   a Dev v1 layout. Get project-owner approval for the product BOM and PCB freeze.
   Favor board-mounted connections and preterminated plug-in cables to minimize flying wires.
+  Use complete off-the-shelf cable assemblies for prototypes and kits. Do not specify custom
+  cable lengths or terminations, even when a vendor can make them using existing tooling.
 - Check with the project owner before adopting or budgeting any extra custom-fabricated part,
   tooling, or paid fabrication step beyond the planned PCBs and faceplates, including for prototypes.
   Show the stock-hardware option, one-off setup and tooling costs, minimum order and actual cash

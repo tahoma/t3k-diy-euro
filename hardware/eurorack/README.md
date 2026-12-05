@@ -102,7 +102,7 @@ open as separate KiCad projects. The parameter and SEL.CV prototypes use landsca
 US Tabloid (11 × 17 in) to keep their circuits and annotations legible. The bypass,
 MIDI and Select Bus prototypes use landscape US Letter.
 
-The [PROG assembly](../../docs/eurorack/usb-c-adapter.md) uses a
+The [PROG assembly](../../docs/eurorack/usb-c-adapter.md) uses a stock
 factory-terminated extender with a direct faceplate mount. Selection and
 physical fit remain open. The [V1 design BOM](../../docs/eurorack/v1-design-bom.md)
 budgets the circuit boards and front art. The PROG extender and screws are

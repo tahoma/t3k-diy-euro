@@ -42,9 +42,11 @@ For UX-27/UX-28, get the project owner's approval before adopting or budgeting
 extra custom fabrication, tooling, or paid fabrication steps beyond the planned
 PCBs and faceplates. This applies to prototypes and kits. Compare stock hardware,
 quote actual cash outlay for one and five builds including setup and minimum
-orders, and identify any special equipment or assembly work. PROG uses a stock
-factory-terminated extender mounted directly to the faceplate. Its exact part
-and fit remain open under [#20](https://github.com/tahoma/t3k-diy-euro/issues/20)
+orders, and identify any special equipment or assembly work. Cable assemblies
+for prototypes and kits must be available off the shelf in single quantities,
+with the length and connectors supplied as part of the catalog assembly.
+PROG uses a stock factory-terminated extender mounted directly to the
+faceplate. Its exact part and fit remain open under [#20](https://github.com/tahoma/t3k-diy-euro/issues/20)
 and [#21](https://github.com/tahoma/t3k-diy-euro/issues/21).
 
 Keep the shared upper FX/bypass zone nearest the knobs in both variants. Mono FX sits to the right

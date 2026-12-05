@@ -757,8 +757,7 @@ edge by **0.66 mm** at any height. A typical 14 mm retaining nut extends
 **2.16 mm** past the edge and needs at least **2.66 mm** of inward shift with
 a 0.50 mm edge allowance. The [Adafruit 6153](https://www.adafruit.com/product/6153)
 provides those fit dimensions. Its local CC pull-downs make it a mechanical
-stand-in. The [Jinbeili M11](https://www.jbl-ec.com/usb-20c-f-02hl02-m11-panel-mount-usb-type-c-connector-bulkhead-product/)
-offers a custom cable and termination. The [Adafruit 6069](https://www.adafruit.com/product/6069)
+stand-in. The [Adafruit 6069](https://www.adafruit.com/product/6069)
 preterminated extension needs a 12 mm hole at minimum.
 
 On Mono, even at the furthest-out legal center of a bare 11 mm hole

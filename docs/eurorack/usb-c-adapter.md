@@ -2,9 +2,11 @@
 
 ## Kit assembly
 
-Use a stock, factory-terminated female-to-male USB-C extender that mounts
-directly to the faceplate with catalog fasteners. The faceplate carries the
-insertion and extraction loads. Part selection is open. The printed-retainer
+Use a complete factory-terminated female-to-male USB-C extender available
+off the shelf in single quantities. Qualify the catalog length and molded
+ends as supplied. The extender mounts directly to the faceplate with
+catalog fasteners, and the faceplate carries the insertion and extraction
+loads. Part selection is open. The printed-retainer
 study is archived below as a cable-routing reference. J1 and J2 carry no USB
 signals.
 
@@ -216,37 +218,19 @@ length between rigid strain reliefs when comparing to a sales listing.
   CAB122 show the same UT8T female board. The retail listing leaves the
   exact wiring unspecified. [ADT-Link product and STEP archive](https://www.adt.link/product/UTT3-MF-20P.html) ·
   [MODDIY CAB122](https://www.moddiy.com/products/6025/USB-3.2-Gen-2x2-20G-Type-C-Male-to-Female-Data-Power-Panel-Mount-Cable.html)
+- **ADT-Link `UT6L-UT8T-NC`, coplanar side exit.** Manufacturer CAD puts
+  the Seed plug within **37.17 mm**, but the female sleeve overlaps the
+  Mono display and both SEL encoder housings. Recessing the receptacle
+  1 mm still leaves those conflicts. Reversing the ribbon exit places it
+  outside both panel widths. [ADT-Link STEP archive](https://www.adt.link/download/UTT3-MF-20P.ZIP)
 - **USBFever `UF006382-SS`, side exit.** The supplier offers a left-angle
   plug and lists about 17 mm pitch. Its length specification starts at
   0.3 m. Request the exact free length and molded-end drawing before
   treating the short plug as a short assembly. [USBFever listing](https://www.usbfever.com/short-right-angle-usb-c-male-to-panel-mount-usb-c-female-cable)
 
-### Existing-tooling sample inquiry
-
-Witacon lists a configurable side-exit USB 2.0 assembly with a dual-screw
-female inlet. Goochain lists a panel-mount flex assembly with configurable
-ends. Neither publishes a matching stocked SKU or small-quantity price.
-Check whether either supplier can meet the fit with existing connector
-molds and a shorter factory-terminated lead.
-[Witacon part 191](https://www.witacon.com/Over-molding-Cable/Left-Right-Angled-USB-20-CM-TO-USB-20-CF-panel-mount-cable/) ·
-[Goochain panel-mount flex](https://www.cngoochain.com/product/usb-c-panel-mount-fpc-extension-cable.html)
-
-Request a drawing and pin map, including the following.
-
-- Female mating-face and mounting datums for 1.6 mm FR-4, a
-  4.00 × 9.55 mm vertical aperture, and 17.00 mm screw pitch.
-  Show the body across the PCB passage and the location of first flex.
-- Male plug side-exit orientation, outer shape, and rear projection
-  from the Seed3 mating axis. Include the rigid strain-relief envelope.
-- Actual flexible span and bend radius with installed motion. For the
-  Ø4.4 mm round-cable trial, target 72 mm of free jacket. Quote a
-  flat lead using its drawing and rated bending plane.
-- Passive USB 2.0 data, VBUS, ground, shield, and both CC paths.
-  The assembled extender needs ordinary C-to-C insertion in either
-  orientation and USB 2.0 for CDC/DFU.
-- Delivered cost for one and five assemblies, sample lead time, minimum
-  order, and any setup or tooling charge itemized separately. Keep the
-  quote outside the baseline BOM until approved.
+A fit at the current openings remains unverified. If a stock assembly
+requires a different mount, review its envelope on both panels before
+changing the front openings or the active Processing outline.
 
 ### Processing routing fit with the local pocket
 

@@ -408,8 +408,9 @@ At 500 and 1,000 builds, these are the other component pricing assumptions.
 
 ### Stock PROG extender and screws
 
-One factory-terminated extender mounts directly to the product faceplate using
-stock fasteners. Price the exact assembly after the [direct faceplate fit study](usb-c-adapter.md#direct-faceplate-fit-study)
+One stock factory-terminated extender available in single quantities mounts
+directly to the product faceplate using catalog fasteners. Price the exact assembly
+after the [direct faceplate fit study](usb-c-adapter.md#direct-faceplate-fit-study)
 and cable qualification. The earlier retainer, ribbon cable and mount allowances
 have been removed. No additional PCB or fabricated retainer is included.
 
