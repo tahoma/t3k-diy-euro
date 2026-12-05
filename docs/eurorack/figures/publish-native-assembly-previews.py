@@ -69,9 +69,9 @@ def main():
           (("mono-mated", "euT3K Mono · mated"), ("stereo-mated", "euT3Ks Stereo · mated")))
     if all(view in images for view in PROG_VIEWS):
         sheet(images, args.output, "product-prog-stacks", 4,
-              zip(PROG_VIEWS, ("Mono · seated", "Mono · interference", "Stereo · seated", "Stereo · withdrawn")),
+              zip(PROG_VIEWS, ("Mono · seated", "Mono · 10 mm pull", "Stereo · seated", "Stereo · 10 mm pull")),
               height=780, width=440, trim=True,
-              heading="Prescribed cable poses · retention and plug loads unverified")
+              heading="Short side-exit clearance study · 72 mm free span")
     sheet(images, args.output, "native-stack-overview", 3,
           (("dev-v2-mated", "Dev v2 · mated"), ("mono-mated", "euT3K Mono · mated"),
            ("stereo-mated", "euT3Ks Stereo · mated"), ("dev-v2-mated-exploded", "Dev v2 · exploded"),

@@ -162,14 +162,27 @@ both parts against the 4 × 9.55 mm faceplate opening, the two screws, the
 Mono display and J1, and front USB in both orientations. These are
 candidates for #20/#21, pending the actual sample dimensions.
 
+The 152 mm My Cable Mart `FE-USB2CC-PM-6IN` is a shorter straight-lead
+candidate. The supplier specifies a 4.5 mm cable. The screw spacing,
+free jacket length and front boot length need measurement.
+[Supplier listing](https://www.mycablemart.com/store/cart.php?m=product_detail&p=11336) ·
+[Supplier datasheet](https://www.mycablemart.com/products/datasheets/USB2CC-PM_spec.pdf)
+
 ## Cable retention and service slack
 
-The gallery's [perimeter loop](board-mockups.md#mated-stacks-with-the-prog-extender)
-places the jacket on two prescribed bows to screen clearances. It needs a
-mechanical retention design before it can serve as an installation route.
-The cable can spring away from the poses, bear against the rack ribbon,
-or put side load on the Seed3 receptacle. The modeled 0.90 mm rear margin
-applies to the prescribed shape.
+The gallery's [compact cable study](board-mockups.md#mated-stacks-with-the-prog-extender)
+uses a 72 mm free jacket and one broad service bend. It specifies a left-exit
+male and a first-flex depth of 26.59 mm at the fixed front opening. The
+shallow plug lets the shared processor use an illustrative 8.52 × 12.00 mm
+edge pocket and recover 414.2 mm² of laminate. Verify the full molded
+assembly and cable free length before changing the Processing outline.
+
+The 200 mm MODDIY CO1083 uses the correct bolt pitch. Its front mold is
+estimated by photo to reach about 30.6–34.6 mm from the face before it can
+bend. The 39.8 mm envelope leaves 28.5 mm for that first-flex point with
+an 8.6 mm radius, 4.4 mm jacket and 0.5 mm margin. This screen needs an
+actual sample to establish mold depth and usable free span.
+[Editable stock-cable section](figures/prog-stock-co1083.svg)
 
 Test the shortest stock straight or side-exit lead that can reach both
 ends with an accessible service bend. Assemble with the actual rack

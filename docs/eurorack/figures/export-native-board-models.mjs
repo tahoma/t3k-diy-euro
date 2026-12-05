@@ -78,9 +78,11 @@ function exportBoard(board, destination, env) {
 }
 
 function main() {
-    const [output, models] = process.argv.slice(2);
-    if (!output || process.argv.length > 4) {
-        throw Error('Usage: node export-native-board-models.mjs OUTPUT_DIRECTORY [KICAD_3D_MODEL_DIRECTORY]');
+    const args = process.argv.slice(2);
+    const shortProgStudy = args.includes('--short-prog-study');
+    const [output, models, ...extra] = args.filter(arg => arg !== '--short-prog-study');
+    if (!output || extra.length) {
+        throw Error('Usage: node export-native-board-models.mjs OUTPUT_DIRECTORY [KICAD_3D_MODEL_DIRECTORY] [--short-prog-study]');
     }
     const modelDirectory = kicadModelDirectory(models);
     const env = { ...process.env, KICAD10_3DMODEL_DIR: modelDirectory };
@@ -88,6 +90,10 @@ function main() {
     try {
         for (const { id, project } of nativeBoards) {
             const board = prepareNativeBoard(project, join(work, id), modelDirectory);
+            if (shortProgStudy && project === 'processor') {
+                execFileSync('python3', [join(figures, 'prog_cable_route.py'), '--processor-outline', board],
+                    { stdio: 'inherit' });
+            }
             exportBoard(board, join(work, `${id}.glb`), env);
         }
         execFileSync(process.execPath, [join(figures, 'assemble-native-kicad-glb.mjs'), work],

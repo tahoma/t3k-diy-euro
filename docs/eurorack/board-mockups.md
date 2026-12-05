@@ -1,11 +1,13 @@
 # T3K Eurorack board previews
 
 The Dev v1 and Dev v2 images use the PCB sources from merged PRs #162
-and #163. The product boards and stacks use `633429e` from #165. The
-product copper views show the routing drafts.
+and #163. The native Processing and Stereo boards use the sources from
+merged PR #165. The Mono board and its mated views use the squared encoder
+from merged PR #166. The product copper views show the routing drafts.
 [Dev v1 source PR #162](https://github.com/tahoma/t3k-diy-euro/pull/162) ·
 [Dev v2 source PR #163](https://github.com/tahoma/t3k-diy-euro/pull/163) ·
-[Product CAD source PR #165](https://github.com/tahoma/t3k-diy-euro/pull/165)
+[Product CAD source PR #165](https://github.com/tahoma/t3k-diy-euro/pull/165) ·
+[Mono source PR #166](https://github.com/tahoma/t3k-diy-euro/pull/166)
 
 ## Copper layers
 
@@ -45,16 +47,10 @@ The current J1/J2 parts and several I/O semiconductors still require
 outer-face solder access.
 [Product assembly faces and remaining joints](https://github.com/tahoma/t3k-diy-euro/blob/633429e51a0ec54c8699b8d6c7869851a3b78b64/docs/eurorack/two-board-cv-feasibility.md#product-assembly-faces)
 
-### Mono encoder review
-
-![Native Mono front crop showing the squared SEL encoder and parameter pots](figures/native-board-faces/mono-encoder-square.webp)
-
-The Mono review candidate squares SEL to 90° at its existing shaft center.
-The stock spacer lifts its body 1.12 mm. KiCad's projected courtyard still
-intersects an adjacent Alpha pot terminal. The assembled STEP solids show
-0.47 mm nominal clearance at that corner. Check that clearance with the
-actual spacer, controls and faceplate before accepting the overlap in
-layout. [Mono encoder draft #166](https://github.com/tahoma/t3k-diy-euro/pull/166)
+The Mono SEL encoder is square at its existing shaft center. The assembled
+model shows 0.47 mm nominal clearance to the neighboring pot terminal
+with the stock spacer. Confirm that clearance on the fitted board.
+[Mono encoder fit in #166](https://github.com/tahoma/t3k-diy-euro/pull/166)
 
 ## Assembled isometric boards
 
@@ -73,7 +69,7 @@ The modeled assemblies show stock package bodies and the modeled sockets. Proces
 ## Multi-board stacks
 
 See the [mated stacks with the PROG extender](#mated-stacks-with-the-prog-extender) for the
-product cable bends and Processing cutout section.
+short cable study and proposed Processing pocket.
 
 ![Dev v2, euT3K Mono and euT3Ks Stereo in mated and exploded views](figures/native-assemblies/native-stack-overview.webp)
 
@@ -97,170 +93,62 @@ python3 docs/eurorack/figures/publish-native-assembly-previews.py \
 
 ### Mated stacks with the PROG extender
 
-**Clearance study.** The orange jacket follows prescribed curves. The
-model solves for equal cable length at each test position. Cable stiffness,
-springback, friction, retention and plug loads are outside that calculation.
-The perimeter layout remains an illustrative clearance case. An installed
-perimeter route would need defined capture points and a free service loop
-so the plug can move without pulling on the Seed3 receptacle.
-[Installation and sample checks](usb-c-adapter.md#cable-retention-and-service-slack)
+![Short side-exit PROG cable study on Mono and Stereo, seated and pulled 10 mm](figures/native-assemblies/product-prog-stacks.webp)
 
-![Prescribed PROG cable poses on Mono and Stereo, with Mono plug interference shown in red](figures/native-assemblies/product-prog-stacks.webp)
+The compact mockup uses a **72 mm free jacket**, a left-exit male and one
+broad service bend above the Processing PCB. The fixed front end turns up
+and left. When the Seed3 plug moves 10 mm toward the top, the modeled bend
+shifts 5 mm sideways at constant cable length. The 4.4 mm jacket reaches
+**37.39 mm** depth with an assumed 8.6 mm centerline bend radius. The
+geometric cable screen gives **1.04 mm minimum on Mono** and **2.01 mm on
+Stereo** across the sampled withdrawal. The plug molds, cable springback
+and hand access need a fitted sample. No matching 72 mm stock lead with
+verified 17 mm panel mounts has been found.
 
-The posed path crosses the upper edge, places two bows along the panel's
-left side, then wraps below the rack-power header and returns beneath the
-Seed3. The views use the 7.11 mm trial header and socket stack. The front
-receptacle stays fixed. Moving the Seed plug and first bend 10 mm toward
-the top in the model adds 10 mm to the straight run beneath the Seed3.
-The solver removes 5 mm from each bow to show one equal-length pose.
+The stock 200 mm **MODDIY CO1083** has the 17 mm pattern and a straight
+Seed3 plug. Its photo suggests **30.6–34.6 mm** from the face to first flex,
+against **28.5 mm** for the assumed front turn and a 0.5 mm rear allowance.
+That is a photo-based screen. The stock lead's free length needs
+measurement. The 72 mm mockup specifies a parts target rather than
+using CO1083's shape. [Stock section and dimensional checks](figures/native-assemblies/prog-stock-co1083.webp) ·
+[MODDIY CO1083](https://www.moddiy.com/products/5836/USB-3.1-Type-C-Male-to-Female-Extension-Cable-with-Panel-Mount-20cm.html)
 
-![Prescribed PROG cable shapes at two test positions, with the Mono plug interference marked red](figures/native-assemblies/prog-cable-motion.webp)
+![Native Processing outline plan showing 414 mm² of proposed reclaimed laminate](figures/native-assemblies/prog-short-cutout.webp)
 
-**Mono service interference.** The estimated upper end of the male
-U-turn meets the fixed front receptacle mold at about **5.7 mm** of axial
-travel. The red 10 mm view shows the interference test position. The
-receptacle on Stereo sits 5.08 mm farther outboard and clears the same
-modeled plug sweep. Verify the stock mold, grip access and, if the Mono
-conflict is confirmed, a disassembly sequence that preserves the cable.
-
-The geometry uses **300 mm of flexible jacket**, a 4.4 mm outside diameter,
-and an assumed 8.6 mm centerline bend radius. The vendor lists 30 cm and
-17 mm mounting pitch without dimensioning the free jacket between the
-boots. The straightened perimeter route requires about **287 mm Mono**
-and **292 mm Stereo** of free jacket for the full 10 mm study. Measure that
-span on the stock part. [USBFever UF006446](https://www.usbfever.com/right-angle-usb-c-male-to-panel-mount-female-cable)
-
-For the prescribed poses, the jacket reaches **38.90 mm depth** with
-first flex assumed 26.5 mm behind the back of the 1.6 mm faceplate. Native
-board geometry yields 0.54 mm minimum nominal jacket clearance over the
-sampled positions. The lower wrap leaves about 0.49 mm to a projected
-rack-power mate. Those gaps can disappear with small cable movement.
-Evaluate a shorter straight or side-exit lead with the fitted ribbon
-and rack rails, then decide whether any restraint is needed.
-
-![Section through the Seed3 plug and plan of the shared Processing relief](figures/native-assemblies/prog-clearance-section.webp)
-
-The molded toe reaches about **20.19 mm** behind the front face at the
-trial seat. The Processing PCB occupies **23.20–24.80 mm**. A 0.5 mm toe
-clearance behind an uninterrupted PCB would move the estimated rear
-heel to **43.8 mm** at the upper photo bound. The shallow first bend
-shifts the jacket sideways and rises toward the Seed3 underside. The
-jacket clears the rear surface of Processing by panel **Y ≈ 56.5 mm**,
-or **Y ≈ 58.0 mm** with 0.5 mm allowance. The existing cut runs to
-**Y = 58.2 mm**. That lower extension is for the jacket, and the rigid mold
-ends around Y = 49.5 mm when seated. The top of the cut reserves plug
-travel. The square front receptacle still needs its own edge pocket.
-Check the measured jacket sweep before narrowing the lower part of the
-11.18 mm channel. [Straight and side-exit candidates](usb-c-adapter.md#stock-extensions-with-straight-and-side-exit-plugs)
+The short side-exit mold and withdrawal sweep stay behind the Processing
+PCB. Keep an **8.52 × 12.00 mm** local edge pocket for the panel receptacle,
+with both panel openings and screw patterns fixed. This recovers **414.2 mm²
+of 516.4 mm²** removed in the current PCB, about **80%**. The screen reserves
+a 7.7 × 11.0 mm receptacle body and 0.5 mm clearance. The candidate
+outline appears only in the PROG renders. Check the sample's front boot,
+male mold and free span before changing the native board or routing.
+[PROG fit and retention checks](usb-c-adapter.md#cable-retention-and-service-slack) ·
 [Packaging #20](https://github.com/tahoma/t3k-diy-euro/issues/20) ·
 [PROG #21](https://github.com/tahoma/t3k-diy-euro/issues/21) ·
 [Assembled fit #107](https://github.com/tahoma/t3k-diy-euro/issues/107)
 
-[Editable motion drawing](figures/prog-cable-motion.svg) ·
-[Editable section drawing](figures/prog-clearance-section.svg) ·
-[Centerline and service geometry](figures/prog_cable_route.py) ·
-[3D overlay and render source](figures/render-native-prog-stackups.py)
+[Editable cutout drawing](figures/prog-short-cutout.svg) ·
+[Editable stock-cable section](figures/prog-stock-co1083.svg) ·
+[Centerline and outline source](figures/prog_cable_route.py) ·
+[3D render source](figures/render-native-prog-stackups.py)
 
 ```sh
+node docs/eurorack/figures/export-native-board-models.mjs /path/to/study-models --short-prog-study
 blender --background --factory-startup --python docs/eurorack/figures/render-native-prog-stackups.py \
-  -- /path/to/models hardware/panel/concept/wide-placement/layout-centers.json /path/to/prog-images
+  -- /path/to/study-models hardware/panel/concept/wide-placement/layout-centers.json /path/to/prog-images
 python3 docs/eurorack/figures/publish-native-assembly-previews.py \
   docs/eurorack/figures/native-assemblies /path/to/images /path/to/prog-images
 ```
 
-## 8 HP Mono and 10 HP Stereo
+## Faceplates and KiCad projects
 
-![8 HP euT3K and 10 HP euT3Ks front panel mockups](../../hardware/panel/concept/wide-placement/wider-fronts.png)
+The [current front-panel sketches](front-panel-sketch.md) show the 8 HP euT3K,
+10 HP euT3Ks, and their PROG and SEL positions. Use the native board images
+above to inspect control orientation, package placement and the mated stack.
+[Mechanical model sources](../../hardware/eurorack/3d-models/README.md)
 
-Both panels use centered wordmarks, four rack slots, the right-edge
-screw-mounted PROG position and the centered selector layout. [Panel drawing and control centers](front-panel-sketch.md#single-sided-assembly-study)
-
-![Both PCB faces for Mono I/O, shared Processing, and Stereo I/O](figures/wide-product-pcb-faces.png)
-
-Each I/O PCB puts SMT on the Processing-facing side. The shared
-39 × 113 mm Processing PCB puts its SMT on the I/O-facing side. The
-rack-facing side carries the Seed3 sockets and rack power connector.
-The Processing preview groups the left-audio feedback and bypass
-passives with their IC and uses the CV circuit blocks as placement guides.
-The board images illustrate provisional placement.
-[Circuit-local placement measurements](two-board-cv-feasibility.md#processing-circuit-locality) ·
-[Editable PCB face drawing](figures/wide-product-pcb-faces.svg)
-
-![Assembled and exploded 3D views of euT3K and euT3Ks](figures/wide-product-stacks.png)
-
-The assembled views use the nominal 10 mm faceplate-to-I/O gap, 10 mm
-I/O-to-Processing gap and 7.11 mm Seed3 seating height. The exploded
-views add space between layers for inspection. Both stacks use the
-same shifted J1/J2 datums and Seed3 position. Both I/O boards have
-the same right-edge PROG socket notch. The shared Processing PCB has
-a separate cable withdrawal cutout. The board faces and stacks use
-the same cutout outlines. On euT3Ks, C50 and C212 mount on the
-Processing-facing side and their plated tails are visible on the
-panel side. Component bodies illustrate the placement footprints. Routing, hardware
-tolerances and the installed PROG bend and withdrawal at 39.8 mm remain
-open. [Editable stack drawing](figures/wide-product-stacks.svg) ·
-[Placement results](two-board-cv-feasibility.md#8-hp-mono-and-10-hp-stereo-one-smt-face-per-pcb)
-
-The PCB and stack renderers use the same [placement geometry](../../hardware/eurorack/cv-placement/two-board/wide-placement.json).
-Regenerate both figures from the repository root with Node and `rsvg-convert`.
-
-```sh
-node docs/eurorack/figures/render-wide-product-pcb-faces.mjs
-node docs/eurorack/figures/render-wide-product-stacks.mjs
-```
-
-## Native KiCad references
-
-The native KiCad views retain the compact placement references and include
-datasheet-derived STEP models for the bench controls and trial mating connectors. The exploded Mono and Stereo studies
-use provisional I/O envelopes and exaggerated spacing.
-[Mechanical models and sources](../../hardware/eurorack/3d-models/README.md)
-
-### Standalone Dev v1
-
-![Standalone Dev v1 quote baseline bare board and both assemblies, including axial diode alternates](figures/dev-v1-current-assembly.png)
-
-These views show the [quote baseline](dev-v1-placement.md#assembly-and-copper-views).
-The active PCB uses the [shared PCA9531 display circuit](dev-v1-indicators.md#display-circuit-and-assembly).
-
-[Full-size bare board](figures/dev-v1-current-bare.png) ·
-[Through-hole assembly](figures/dev-v1-current-through-hole.png) ·
-[SMT resistor, capacitor and diode assembly](figures/dev-v1-current-smt-passives.png) ·
-[Seed3 installed and bench probes](dev-v1-placement.md#seed3-seating-and-probe-access) ·
-[Oblique socket detail](figures/dev-v1-dip-socket-detail.png) ·
-[Four-layer routing view](figures/dev-v1-routing-layout.png)
-
-[KiCad board](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_pcb) ·
-[Placement and routing notes](dev-v1-placement.md)
-
-### Processor-mated Dev v2
-
-![Dev v2 with the paired parameter bank, bypass groups, stereo audio row and serial-number field](figures/native-board-faces/dev-v2-assembled-front.webp)
-
-[KiCad board](../../hardware/eurorack/dev-v2/t3k-euro-dev-v2.kicad_pcb) ·
-[Fixture notes](dev-v2-mated-fixture.md) ·
-[Mated upward fixture](figures/native-assemblies/dev-v2-mated.webp)
-
-### Shared Processor v1
-
-![Processor I/O-facing side with J1 and J2 trial stackers and rack-facing side with Seed3 sockets](figures/processor-with-trial-mates.png)
-
-[KiCad board](../../hardware/eurorack/processor/t3k-euro-processor.kicad_pcb) ·
-[Stack placement study](dev-v1-board-interface.md#placement-and-spacing-study) ·
-[Current courtyard screen](mono-processor-placement-trial.md#processor-v1-fit) ·
-[Earlier render](figures/processor-v1-placement-isometric.png)
-
-### Native T3K Mono placement
-
-![Native KiCad Mono I/O trial with Alpha pots, jacks and J1/J2 sockets](figures/mono-v1-native-placement.png)
-
-[Fit findings and editable drawing](mono-processor-placement-trial.md#mono-io-fit)
-
-### T3K Mono and ST3K Stereo
-
-![Exploded Mono and Stereo stacks showing the panel, I/O board envelope, and shared Processor](figures/t3k-mono-st3k-stereo-early-3d.png)
-
-[Large T3K Mono view](figures/mono-v1-early-3d.png) ·
-[Large ST3K Stereo view](figures/stereo-v1-early-3d.png) ·
-[Panel design](front-panel-sketch.md) ·
-[Mesh and rendering source](figures/render-early-panel-stacks.py)
+- [Standalone Dev v1 KiCad board](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_pcb)
+- [Processor-mated Dev v2 KiCad board](../../hardware/eurorack/dev-v2/t3k-euro-dev-v2.kicad_pcb)
+- [Shared Processing v1 KiCad board](../../hardware/eurorack/processor/t3k-euro-processor.kicad_pcb)
+- [euT3K Mono v1 KiCad board](../../hardware/eurorack/mono-v1-io/t3k-euro-mono-v1-io.kicad_pcb)
+- [euT3Ks Stereo v1 KiCad board](../../hardware/eurorack/stereo-v1-io/t3k-euro-stereo-v1-io.kicad_pcb)

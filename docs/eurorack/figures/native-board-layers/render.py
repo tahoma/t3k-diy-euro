@@ -152,7 +152,8 @@ def render(board, pcb, pro, revision, work, output, version):
         graphic.append(plot)
     label(graphic, margin, height - 21, f"{source_label}  /  PCB SHA-256 {digest[:12]}", 15, SECONDARY)
     vector = output / f"{board.name}-copper.svg"
-    ET.ElementTree(graphic).write(vector, encoding="utf-8", xml_declaration=True)
+    svg = ET.tostring(graphic, encoding="unicode", xml_declaration=True)
+    vector.write_text("\n".join(line.rstrip() for line in svg.splitlines()) + "\n", encoding="utf-8")
     png = output / f"{board.name}-copper.png"
     run("rsvg-convert", "--zoom", "2", "-o", png, vector)
     print(f"{board.title}: {digest}", vector, png, sep="\n", flush=True)

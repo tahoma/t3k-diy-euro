@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Show the UF006446 connector envelopes in the native mated board GLBs."""
+"""Render the compact side-exit PROG envelope on the mated KiCad boards."""
 
 from argparse import ArgumentParser
 from importlib.util import module_from_spec, spec_from_file_location
@@ -14,18 +14,13 @@ from mathutils import Vector
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from prog_cable_route import (FIRST_FLEX_DEPTH, JACKET_RADIUS, PORT_DEPTH,
-                              PORT_X, PORT_Y, route)
+from prog_cable_route import (FIRST_FLEX, JACKET_RADIUS, PORT_DEPTH, PORT_X,
+                              PORT_Y, SIDE_EXIT_X, SIDE_EXIT_Y, route)
 
 # Input datums are in millimetres. Panel X=0 is the center, Y=0 the top,
 # and depth=0 the front art. Blender's +Z faces out of the rack.
 IO_REAR = 13.2
 PROC_BACK = 24.8
-HEEL_RISE = 3.5
-TOE_REACH = 15.0
-ELBOW_LENGTH = 15.0
-CABLE_DROP = 10.1
-BELOW_MOUTH = 3.0
 
 
 def point(x, y, depth):
@@ -160,47 +155,34 @@ def art_plate(config, common, height, metal):
 
 
 def extender(x_front, y_front, x_seed, y_seed, stroke):
-    housing = material('PROG · color-coded connector molds', (0.76, 0.20, 0.025))
-    cable = material('PROG · modeled continuous jacket', (0.91, 0.32, 0.035))
-    steel = material('PROG · fixing hardware and USB shell', (0.51, 0.57, 0.63), 0.68)
+    housing = material('PROG · target connector envelopes', (0.76, 0.20, 0.025))
+    jacket = material('PROG · 72 mm target free jacket', (0.91, 0.32, 0.035))
+    steel = material('PROG · screws and USB shell', (0.51, 0.57, 0.63), 0.68)
     mouth = material('PROG · port opening', (0.012, 0.017, 0.021))
     box('Panel receptacle flange', (x_front, y_front, 2.8), (8.0, 25.3, 2.4), housing, 0.65)
     box('Panel receptacle shell', (x_front, y_front, 0.7), (3.8, 9.1, 2.1), steel, 0.45)
     box('Panel receptacle opening', (x_front, y_front, -0.37), (2.6, 7.7, 0.15), mouth, 0.15)
-    first_flex = FIRST_FLEX_DEPTH
-    box('Panel receptacle overmold · estimated', (x_front, y_front, (4 + 22) / 2),
-        (7.7, 11.0, 22 - 4), housing, 1.2)
-    box('Panel receptacle strain relief · estimated', (x_front, y_front, (22 + first_flex) / 2),
-        (5.8, 6.4, first_flex - 22), housing, 1.3)
+    box('Panel receptacle · target envelope', (x_front, y_front, (4 + 23.5) / 2),
+        (7.7, 11.0, 23.5 - 4), housing, 1.1)
+    box('Panel strain relief · target envelope', (x_front, y_front, (23.5 + FIRST_FLEX) / 2),
+        (5.8, 6.4, FIRST_FLEX - 23.5), housing, 1.0)
     for offset in (-8.5, 8.5):
         disk('PROG screw head', (x_front, y_front + offset, -0.55), 5.6, 1.1, steel)
-    centerline, bow, unbowed = route(x_front, stroke)
-    tube('PROG cable jacket · 300 mm free-length study', centerline.points, JACKET_RADIUS, cable)
-    if abs(x_seed - PORT_X) > 0.02 or abs(y_seed - PORT_Y) > 0.02:
-        raise ValueError('Native Seed3 mouth differs from the route model')
-    y_seed -= stroke
-    plug = housing
-    if x_front < 18 and stroke > 5.73:
-        plug = material('Mono · front receptacle interference at test stroke', (0.64, 0.035, 0.026))
-    print(f'PROG stroke={stroke:g} bow={bow:.3f} path={centerline.length:.3f} '
-          f'unbowed={unbowed:.3f} mm', flush=True)
 
-    # A U-shaped male model shows the forward leg and a thin blade at the
-    # native mouth. Its envelope follows the independently documented photo bounds.
-    toe = PORT_DEPTH - TOE_REACH
-    exit_depth = PORT_DEPTH - CABLE_DROP
-    low_y = y_seed - ELBOW_LENGTH
-    high_y = y_seed + BELOW_MOUTH
-    box('Seed plug top leg · estimated', (x_seed, (low_y + y_seed) / 2, PORT_DEPTH + 1.0),
-        (10.18, ELBOW_LENGTH, 2 * (HEEL_RISE - 1.0)), plug, 1.1)
-    box('Seed plug U-turn · estimated', (x_seed, low_y + 2.6, (toe + PORT_DEPTH) / 2),
-        (10.18, 5.2, PORT_DEPTH - toe + 0.1), plug, 1.3)
-    box('Seed plug forward leg · estimated', (x_seed, (low_y + high_y) / 2, (toe + exit_depth + 2.4) / 2),
-        (8.8, high_y - low_y, exit_depth + 2.4 - toe), plug, 1.1)
-    blade = box('USB-C male blade · mating reference', (x_seed, y_seed + 3.1, PORT_DEPTH),
-                (8.35, 6.2, 2.35), steel, 0.30)
-    if stroke == 0:
-        blade.hide_render = True
+    if abs(x_seed - PORT_X) > 0.02 or abs(y_seed - PORT_Y) > 0.02:
+        raise ValueError('Native Seed3 mouth differs from the cable route datum')
+    path, turn_x = route(x_front, stroke)
+    tube('Single local PROG service bend', path, JACKET_RADIUS, jacket)
+    print(f'PROG {stroke:g} mm stroke, bend tangent X={turn_x:.3f}', flush=True)
+    y_seed -= stroke
+    exit_y = SIDE_EXIT_Y - stroke
+    mold = material('PROG · left exit male target', (0.76, 0.20, 0.025))
+    box('Shallow Seed3 male plug', (x_seed, y_seed - 4.65, PORT_DEPTH), (9.0, 9.3, 6.8), mold, 1.0)
+    box('Male side-exit strain relief', ((SIDE_EXIT_X + x_seed) / 2, exit_y, PORT_DEPTH),
+        (x_seed - SIDE_EXIT_X, 5.2, 4.9), mold, 0.85)
+    if stroke:
+        box('USB-C male blade during withdrawal', (x_seed, y_seed + 3.1, PORT_DEPTH),
+            (8.35, 6.2, 2.35), steel, 0.30)
 
 
 def main():
@@ -233,7 +215,7 @@ def main():
             state = f'{variant}-prog-{int(stroke):02d}'
             if args.save_blend:
                 bpy.ops.wm.save_as_mainfile(filepath=str(args.output / f'{state}.blend'))
-            native.render(source, args.output / f'{state}.png', (0.52, 0.62, -1.85), exploded=False)
+            native.render(source, args.output / f'{state}.png', (0.66, 0.89, -1.85), exploded=False)
 
 
 
