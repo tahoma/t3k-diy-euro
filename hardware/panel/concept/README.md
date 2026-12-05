@@ -5,30 +5,27 @@ following the initial [#44](https://github.com/tahoma/t3k-diy-euro/issues/44) sk
 wide designs are **euT3K (8 HP Mono)** and **euT3Ks (10 HP Stereo)**, each with six parameter
 pots and one SEL encoder. The sketches illustrate provisional fit.
 
-The [single-sided assembly study](../../../docs/eurorack/front-panel-sketch.md#single-sided-assembly-study)
-shows the centered control positions in the 8 HP Mono and 10 HP Stereo
-placement trial. Use its [center coordinates](wide-placement/layout-centers.json)
-and [rear projections](wide-placement/wider-rear-projections.svg) for the
-wider inter-board placement work.
+The [working bottom-PROG layout](../../../docs/eurorack/front-panel-sketch.md#working-bottom-prog-layout)
+shows the panel and connector reflow. The
+[design datums](wide-placement/bottom-prog.json) define the current
+mechanical layout. The [reference centers](wide-placement/layout-centers.json)
+describe the older native routing proof.
 
-![euT3K and euT3Ks front panels](wide-placement/wider-fronts.png)
+![euT3K and euT3Ks bottom-PROG front panels](wide-placement/bottom-prog-fronts.png)
 
-Use KiCad's Python environment to refresh the rear-projection source from the
-registered I/O boards, then render both wider views.
+Use KiCad's Python environment to verify the native jack, toggle and
+LED registration.
 
 ```sh
-python3 tools/check_eurorack_panel_registration.py \
-  --rear-geometry hardware/panel/concept/wide-placement/wide-mates.json
+python3 tools/check_eurorack_panel_registration.py
 ```
 
-Render the artwork with the panel generator:
+Render the bottom-PROG artwork with the panel generator.
 
 ```sh
 wide=hardware/panel/concept/wide-placement
-python3 "$wide/generate.py"
-for drawing in wider-fronts wider-rear-projections; do
-  rsvg-convert --zoom 2.5 "$wide/$drawing.svg" -o "$wide/$drawing.png"
-done
+python3 "$wide/generate-bottom-prog.py"
+rsvg-convert -z 2 "$wide/bottom-prog-fronts.svg" -o "$wide/bottom-prog-fronts.png"
 ```
 
 ## Compact fit references

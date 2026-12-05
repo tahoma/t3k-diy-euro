@@ -3,15 +3,124 @@
 This is the working design depth check for [#20](https://github.com/tahoma/t3k-diy-euro/issues/20).
 Measure the fabricated stack and mounted PROG route in
 [#107](https://github.com/tahoma/t3k-diy-euro/issues/107).
-The compact 6 HP Mono and 8 HP Stereo CAD models below
-provide the prior fit dimensions for the [current 8 HP euT3K and 10 HP euT3Ks layouts](front-panel-sketch.md).
-Repeat the fit checks with the widened native placements. The faceplate carries the artwork and supports
-panel hardware. Controls solder directly to the I/O PCB where practical. The product review
-needs the faceplate, fasteners, actual parts and PCB modeled together, including what the
-parts do when a user presses, turns, plugs or removes something.
+Review the [8 HP euT3K and 10 HP euT3Ks working panels](front-panel-sketch.md#working-bottom-prog-layout)
+with the [shared bottom-PROG stack](usb-c-adapter.md#shared-mechanical-placement-and-seating).
+The faceplate carries the artwork and supports panel hardware. Controls solder directly to the
+I/O PCB where practical. The compact 6 HP Mono and 8 HP Stereo models and upper-PROG trials below
+provide component reference dimensions. Repeat their mating, access and motion checks with the
+working coordinates before package release.
 
 The [10 mm fit coupon](../../hardware/eurorack/fit-coupon/README.md) applies this worksheet
 with the long-bushing ACZ11, Alpha pot and Qingpu switched jack. Use it for the first bench check.
+
+## Working bottom-PROG stack
+
+Use a nominal 10 mm faceplate-back to I/O-front gap and a nominal 10 mm gap between
+facing circuit boards. With 1.60 mm boards throughout the FR-4 screen, the I/O front,
+I/O rear, Processing front and Processing rear are respectively 11.60, 13.20, 23.20 and
+24.80 mm from the user-facing panel surface. The 1.50 mm aluminum panel uses the same
+back-to-board datums. Check hardware clamping and depth with the fitted parts and rack.
+
+Physical J1/J2/J3 carry 22/14/14 contacts, and the threaded M2 standoff sits at panel-relative
+X+1.00/Y42.25 mm. Fit and retain both boards first. Plug into the loose Seed3,
+seat it with the PROG flange free, then fit the faceplate and fasten the flange.
+Keep the reliefs at the lower edge and verify the ribbon between the socket rows
+with a measured stock extender. Check the fastener heads, board deflection and
+relaxed bend with the real rack power cable fitted.
+[Connector and standoff datums, seating diagram and fit checks](usb-c-adapter.md#shared-mechanical-placement-and-seating)
+
+## Compact bypass fit on both bottom-PROG stacks
+
+The [8 HP Mono and 10 HP Stereo sketches](front-panel-sketch.md#working-bottom-prog-layout)
+keep the bypass toggles, indicators and gate jacks on the same row. Check
+the exact catalog parts at those centers with a 10.00 mm faceplate-back to
+I/O-front gap, a 1.60 mm I/O PCB and a 10.00 mm gap behind it to Processing.
+The rear envelope check uses the square jack housings, two rows of three pots,
+and the [working connector and standoff locations](usb-c-adapter.md#shared-mechanical-placement-and-seating).
+The native I/O PCBs use these switch and LED footprints and their
+relative positions on the existing bypass row, 10.50 mm lower than
+the bottom-PROG study. The full bank, inter-board connectors and
+outlines move together once the cable and mating geometry are settled.
+
+![Nominal sections through the bypass toggle and direct-mount LED in both stacks](figures/compact-bypass-stack.png)
+
+[Editable section drawing](figures/compact-bypass-stack.svg)
+
+The **E-Switch `200MSP1T1B1M2RE`** is a maintained SPDT with straight
+through-hole pins. Orient the three pins along panel Y. On the drawing
+the 8.13 × 5.08 mm body extends 8.64 ± 0.25 mm behind the shoulder.
+The pins add 3.30 ± 0.25 mm. Mounting the shoulder directly against the
+faceplate leaves 0.34 mm nominal pin projection and allows the shortest
+pins to stop inside the board. A **stock 5 mm ID × 8 mm OD × 0.80 mm
+steel shim** between the shoulder and faceplate puts the shoulder closer
+to the I/O PCB. The matching #10-48 hex nut clamps the assembly from
+the front. For the keyed bushing, the drawing gives a Ø4.95 mm hole with
+4.55 mm from the flat to the opposite edge. The flat faces down with the
+chosen up-for-FX installation. Check that the panel supplier
+can hold that profile and that a stock nut driver fits around the gate jack.
+[E-Switch drawing](https://configured-product-images.s3.amazonaws.com/2D/specs/200MSP1T1B1M2RE.pdf) ·
+[Matching nut](https://www.digikey.com/en/products/detail/e-switch/HDW211048UNSHEXNUT/7203863) ·
+[Stock steel shim](https://supergdrift.com/collections/chassis-parts-everything-needed/products/5x8x0-8mm-steel-spacer-silver-8-pack-yokomo-zc-s580)
+
+| Toggle fit with rear shim        | Nominal | Calculated minimum |
+| -------------------------------- | ------- | ------------------ |
+| Body to front of I/O PCB         | 0.56 mm | 0.16 mm            |
+| Pin out of solder side of I/O    | 1.14 mm | 0.33 mm            |
+| Thread outside FR-4 before nut   | 3.19 mm | 2.73 mm            |
+
+The switch screen assumes a measured 0.75–0.85 mm shim, a 10.00 ±
+0.10 mm gap and 1.60 ± 0.16 mm PCBs and FR-4 faceplate. The 1.32 mm nut
+fits in the available thread, with room for a thin stock lockwasher if
+needed. The 1.5 mm aluminum faceplate gains 0.10 mm of thread at the same
+tolerance. Clamp the switch to the faceplate before soldering. Verify
+that all three pins project far enough to form a fillet and that the
+body is free of the I/O PCB. The panel hardware takes toggle forces.
+
+For the indicator, use a **SunLED `XLVG13D`** green through-hole LED.
+Its Ø2 mm nominal lens has a 4.50 mm cylindrical nose, which reaches
+through either faceplate while keeping the wider molded body behind it.
+Use a **plain Ø2.70 mm through-hole** for the lens. Shift the hole and
+LED center 0.60 mm toward the toggle so the flange clears the gate jack.
+Place the leads on the 2.54 mm pitch along panel Y to keep the narrow side
+of the LED body facing the gate. Use the actual panel and a removable
+0.25 mm feeler gauge to set the lens slightly behind the front face
+while tack-soldering, then finish both joints and trim the leads.
+The opening guides the lens without clamping it. The faceplate protects
+the recessed lens from incidental contact.
+[SunLED drawing](https://www.sunledusa.com/products/spec/XLVG13D.pdf)
+
+The LED body stands **3.35 mm** above the I/O PCB with 1.60 mm FR-4
+and **3.25 mm** with 1.50 mm aluminum. With the stack tolerances above,
+the 8.00 ± 0.25 mm package height and a 0.25 ± 0.10 mm recess, it still
+has more than 4 mm from its molded base to the solder side. The leads
+are at least 27 mm long. The LED is $0.27 at quantity one. The evaluated
+Bivar pipe alone is $1.54 and needs a countersink, so the FR-4 build uses
+the direct LED. [LED listing](https://www.digikey.com/en/products/detail/sunled/XLVG13D/13559298) ·
+[Light pipe comparison](https://www.digikey.com/en/products/detail/bivar-inc/PLPC1-4MM/5721850)
+
+| Minimum modeled lateral clearance                | Mono    | Stereo, worst side |
+| ------------------------------------------------ | ------- | ------------------ |
+| Max-size LED flange to gate jack body            | 0.94 mm | 0.73 mm            |
+| Vertical toggle body to max-size LED flange      | 1.82 mm | 1.36 mm            |
+| Sideways toggle shifted left 1 mm to LED flange  | 1.30 mm | 0.84 mm            |
+
+These modeled gaps include package-size allowances and use nominal XY
+registration. Check the drill size and actual lens alignment, patched
+access, brightness and viewing angle on a fitted coupon.
+
+Keep the up/down toggle in the current sketch, with the lever shown in
+the proposed FX-on position. To make throwing toward
+the LED request FX, rotate the candidate switch and its terminal row
+90° and shift its center 1.00 mm left on either panel. Turning the switch
+at its current center causes interference on Stereo and gives 0.30 mm
+to the LED on Mono. In the shifted sideways layout the switch retains
+the clearances in the table and the gate jack grid stays in place. At the
+closest neighboring Stereo gate, the lever sweep leaves about 0.4 mm to
+an assumed Ø12 mm straight plug in the drawing tolerance screen.
+Connect PROCESS to the end terminal opposite the direction of the
+desired lever throw, with pin 2 as common. Check the lever direction with
+a continuity meter before routing. The patched gate still overrides
+the manual switch.
 
 ## Reference planes and checks
 
@@ -37,7 +146,7 @@ faceplate and the part shoulder.
   or back stop. Check the cable/plug reach, recess, lens clearance or viewing angle as
   appropriate. Model the insertion/removal path and assembly sequence.
 - Behind the I/O PCB, include terminal protrusion after trimming and soldering, retainers
-  and the physical J1/J2 mates. The [10 mm PCB-to-PCB trial](dev-v1-board-interface.md#placement-and-spacing-study)
+  and the physical J1/J2/J3 mates. The [10 mm PCB-to-PCB trial](dev-v1-board-interface.md#placement-and-spacing-study)
   is measured from the two facing PCB surfaces. Set the faceplate-to-I/O distance separately.
 
 Set the mechanical support height with the actual parts before tightening. Load-bearing
@@ -58,10 +167,10 @@ candidates.
 | `SEL` push encoder and knob                      |         1 / 1 | Provisional Same Sky ACZ11BR1E-15FD1-20C. 6.5 mm shoulder to PCB, 5.0 mm threaded bushing, 15 mm shaft and 0.5 mm nominal push stroke. The [Stereo check](stereo-preset-stackup.md) gives the J1 pad, knob insertion and stroke arithmetic.                                                                                                   | Reset knob insertion if the faceplate or mounting plane changes. Confirm full push and return with clearance above the nut, the grip on the D-flat, and strain at the board when pressing.                                                                                                  |
 | GAIN, THRSH, VOL, LOW, MID, HIGH pots and knobs  |         6 / 6 | [Alpha RD901F-40-15K-B50K-0057 drawing, p. 2](https://www.thonk.co.uk/wp-content/uploads/2017/12/Alpha-9mm-Vertical-T18-RD901F-40-15K-B50K-0057.pdf#page=2). Shoulder to PCB 10.0 ±0.5 mm, M7 × 0.75 bushing 5.0 mm, 2.0 mm nut and 12 mm washer OD.                                                                                          | Confirm selected electrical value has the same mechanical drawing. Measure washer thickness, terminal reach, shoulder/tab clearance, full knob rotation, skirt-to-nut clearance and shaft grip.                                                                                             |
 | CV, audio and bypass-gate jacks                  |       10 / 13 | [PJ398SM reference drawing](https://www.thonk.co.uk/wp-content/uploads/2018/07/Thonkiconn_Jack_Datasheet-new.jpg) shows a 9.0 mm molded housing in the axial view, 5.5 mm bushing projection with 4.5 mm threaded, and ~3.5 mm tails. [Current Thonkiconn variants](https://www.thonk.co.uk/shop/thonkiconn/) use different shoulder details. | Measure the exact mounting shoulder and relaxed PCB seat, plus nut, washer and effective thread. Check full-depth plug seating/switch actuation, boot access, and insertion loads. Reserve the drawing's under-barrel keepout or relief for the relevant jack. Check trimmed tails near J2. |
-| Maintained bypass toggles                        |         1 / 2 | Exact switch, bushing and PCB orientation open in #18/#20.                                                                                                                                                                                                                                                                                    | Use a supported PCB-mount part, record bushing-to-board height and anti-rotation/washer stack. Check thread grip, travel and lever height in both states, and the fully patched clearance around the switch.                                                                                |
-| FX LEDs, aperture or light pipe                  |         1 / 2 | Exact LED package and aperture mounting open in #18/#20.                                                                                                                                                                                                                                                                                      | Record PCB-to-emitter height, stop or retention, lens recess/protrusion and light isolation. Set a repeatable assembly depth for through-hole leads or a mechanical seat for a light pipe.                                                                                                  |
-| Preset display and window                        |         1 / 1 | Package and any display PCB, header, window or filter remain open in #8/#19.                                                                                                                                                                                                                                                                  | Set emitting-face recess, lens/retainer depth and viewing angle. Check component, header and solder projection on the I/O board. Check display tails, any carrier hardware and the mated upper inter-board connector J1 where their projections intersect.                                  |
-| Front USB-C inlet and extender                   |         1 / 1 | Panel mount and preterminated extender remain open in #21.                                                                                                                                                                                                                                                                                    | Locate the receptacle mouth relative to the finished panel. Check full plug insertion with representative housings, bracket/screw clearance, connector extraction, bend and free space to the PCB, adjacent controls and Seed3. Transfer plug loads through the bracket or supported board. |
+| Maintained bypass toggles                        |         1 / 2 | Working E-Switch 200MSP1T1B1M2RE with vertical throw and a stock 0.80 mm shim. [Fit screen](#compact-bypass-fit-on-both-bottom-prog-stacks).                                                                                                                                                                                                  | Check body float, stock fastener stack, all pin projections, full up/down travel and patched access on the coupon.                                                                                                                                                                          |
+| Direct-mounted FX LEDs                           |         1 / 2 | Working SunLED XLVG13D through a plain Ø2.70 mm panel drill. [Fit screen](#compact-bypass-fit-on-both-bottom-prog-stacks).                                                                                                                                                                                                                    | Check the recess, lens alignment, light leakage, viewing angle and solder joint access at the set lead height.                                                                                                                                                                              |
+| Preset display and window                        |         1 / 1 | Working 16 × 8.50 mm window and a two-digit display. The exact display seat, leads and optical setback remain open in #19/#20.                                                                                                                                                                                                                | Check the emitting-face recess, viewing angle, display tails and solder projection at the upper inter-board mate.                                                                                                                                                                           |
+| Front USB-C inlet and extender                   |         1 / 1 | Working horizontal PROG below the jack bank with a stock panel-mount extender. The [stock cable and mounted dimensions](usb-c-adapter.md#shared-mechanical-placement-and-seating) remain open in #21.                                                                                                                                         | Check plug shell, rear boot, flange fasteners, formed ribbon, and PCB edge clearance during bench assembly and in the rack.                                                                                                                                                                 |
 
 Rack screws, supports, faceplate artwork/finish and board connectors go in the same assembly
 model. Check washer and screw-head reach, the rail lip behind the faceplate, and a straight
@@ -97,11 +206,10 @@ The display, FX emitters, toggles and USB inlet currently have plan-view envelop
 the chosen depth, use the display sample to establish how far to raise the emitting face
 and how much viewing angle the window gives. The USB sample must seat through the
 finished opening with its actual plug overmold, then clear the I/O PCB and Seed3 with
-the cable in its installed bend. The current vertical USB-C inlet sits 4.84 mm from
-the right edge on both panels. The provisional rear body extends 3.16 mm past that edge
-on both panels and overlaps the Mono display rear body by 3.16 × 10.00 mm. Check a
-compact or asymmetric right-angle receptacle, actual display housing, inward cable exit
-and bend alongside the standoffs and mated J1/J2 in #20/#21.
+the cable in its installed bend. The [working stack](#working-bottom-prog-stack) puts the
+horizontal port below the jack bank and separates it from the display. Verify the
+actual display seat and viewing window, installed PROG boot and ribbon, and support
+hardware in #20/#21.
 
 ## Preset display on the I/O PCB
 
@@ -757,8 +865,7 @@ edge by **0.66 mm** at any height. A typical 14 mm retaining nut extends
 **2.16 mm** past the edge and needs at least **2.66 mm** of inward shift with
 a 0.50 mm edge allowance. The [Adafruit 6153](https://www.adafruit.com/product/6153)
 provides those fit dimensions. Its local CC pull-downs make it a mechanical
-stand-in. The [Jinbeili M11](https://www.jbl-ec.com/usb-20c-f-02hl02-m11-panel-mount-usb-type-c-connector-bulkhead-product/)
-offers a custom cable and termination. The [Adafruit 6069](https://www.adafruit.com/product/6069)
+stand-in. The [Adafruit 6069](https://www.adafruit.com/product/6069)
 preterminated extension needs a 12 mm hole at minimum.
 
 On Mono, even at the furthest-out legal center of a bare 11 mm hole

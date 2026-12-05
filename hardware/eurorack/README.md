@@ -22,7 +22,7 @@ for control positions and provisional envelopes.
 ## Placement alongside schematic capture
 
 Open the [processor placement draft](processor/t3k-euro-processor.kicad_pcb) in KiCad.
-The compact 28 × 113 mm native outline has a rough-in of the Seed3 sockets, J1/J2,
+The earlier compact 28 × 113 mm native outline has a rough-in of the Seed3 sockets, J1/J2,
 power, left audio and the encoder support. The board has no routing. Reconcile edits with the schematic
 using **Update PCB from Schematic**. Review additions and removals before applying
 them so existing footprints keep their placement and schematic identity.
@@ -102,7 +102,12 @@ open as separate KiCad projects. The parameter and SEL.CV prototypes use landsca
 US Tabloid (11 × 17 in) to keep their circuits and annotations legible. The bypass,
 MIDI and Select Bus prototypes use landscape US Letter.
 
-The [PROG assembly](../../docs/eurorack/usb-c-adapter.md) uses a
+The [working panel and stack](../../docs/eurorack/usb-c-adapter.md#shared-mechanical-placement-and-seating)
+use a 39 × 113 mm Processing outline, three physical mates and the
+bottom-PROG route. Transfer those datums into the existing KiCad
+projects after the mechanical review.
+
+The [PROG assembly](../../docs/eurorack/usb-c-adapter.md) uses a stock
 factory-terminated extender with a direct faceplate mount. Selection and
 physical fit remain open. The [V1 design BOM](../../docs/eurorack/v1-design-bom.md)
 budgets the circuit boards and front art. The PROG extender and screws are

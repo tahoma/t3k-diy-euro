@@ -2,15 +2,24 @@
 
 The product targets in [ADR 0011](decisions/0011-single-product-v1-layouts.md)
 are 8 HP euT3K Mono and 10 HP euT3Ks Stereo with one SMT assembly face per PCB.
-The wider screen supplies placement geometry for the native KiCad pass.
-Verify routing, tolerances, the assembled 39.8 mm PROG clearance, and the
-product BOM. The compact screens below record the two-face Processor
-comparison and the sites displaced by the PROG service reserve.
+Use the [working bottom-PROG mechanical layout](usb-c-adapter.md#shared-mechanical-placement-and-seating)
+for the next KiCad pass. It moves the controls together, shares three
+physical mates (22/14/14), puts the M2 retainer at panel-relative X+1.00/Y42.25 mm
+and routes the ribbon between the Seed3 sockets. Establish that geometry
+before placing the remaining circuit groups. The screens below describe
+earlier packing and the native routing proof. Their component counts,
+upper-PROG reserves and two-body escape checks apply to those layouts.
+Recheck routing, tolerances, assembled clearance and the product BOM in
+the new layout.
 [#35 placement](https://github.com/tahoma/t3k-diy-euro/issues/35) ·
 [#20 packaging](https://github.com/tahoma/t3k-diy-euro/issues/20) ·
 [#21 PROG](https://github.com/tahoma/t3k-diy-euro/issues/21)
 
 ## Native KiCad proof of concept
+
+The connector names, centers and support holes in this section describe
+the two-body routing proof. Use the [three-body mapping](usb-c-adapter.md#shared-mechanical-placement-and-seating)
+for subsequent layout work.
 
 The wide product layouts now use the real schematic footprints and nets
 for power, audio, bypass, the six pot/CV links, SEL.CV and its presence
@@ -339,7 +348,7 @@ leads and washers in the assembled stack.
 
 ### Product assembly faces
 
-The package pass keeps each board's populated SMT on one face. Panels
+The native package proof keeps each board's populated SMT on one face. Panels
 insert their controls from the panel side. Processing inserts its rack
 connectors and retained leaded power components from the rack side.
 These remaining parts still have solder joints on the outer face.
@@ -350,13 +359,17 @@ These remaining parts still have solder joints on the outer face.
 | Mono       | B.Cu                       | `J1`, `J2`, `Q1`, `U1101`, `U1106`            |
 | Stereo     | B.Cu                       | `J1`, `J2`, `Q1100`, `Q1101`, `U1100`, `U703` |
 
-The J1/J2 mating bodies mount on the inside of the stack. The other
+In the routing proof, J1/J2 mount on the inside of the stack. The other
 exceptions need package or local placement changes. Check the current
 assembly instructions against the native PCB before preparing a kit.
 [Assembly decision](decisions/0011-single-product-v1-layouts.md) ·
 [Population candidates](v1-design-bom.md#current-product-assembly-substitutions)
 
 ### Upper J2 and stack support
+
+These are the connector and support measurements for the native two-body
+proof. Use the [working three-body floorplan](usb-c-adapter.md#shared-mechanical-placement-and-seating)
+for the next placement pass.
 
 J2 is at (97.25, 49.50) mm at −90° on the Processor front and I/O
 back. A lower location would put the untrimmed 1.32 mm SLM tails into
@@ -453,6 +466,10 @@ require review.
 
 ## 8 HP Mono and 10 HP Stereo, one SMT face per PCB
 
+This is the placement screen with the upper-right PROG reserve. See the
+[working bottom-PROG panel sketches](front-panel-sketch.md#working-bottom-prog-layout)
+and shared stack for the current geometry.
+
 The wider panel pair gives each PCB one SMT assembly face in the placement screen. A
 **39.00 × 113 mm** common Processing PCB places **208/208** movable
 footprint envelopes on its I/O-facing side. The count includes 34 existing sites
@@ -509,7 +526,7 @@ about 1.01 mm to the simplified jack-tail envelopes. The native part
 geometry exposes the front-side solder clearance in the
 [native proof](#native-kicad-proof-of-concept). Verify connector guidance
 and solder-tool access before selecting the final mate.
-[Current panel sketches](front-panel-sketch.md#single-sided-assembly-study)
+[Current panel sketches](front-panel-sketch.md#working-bottom-prog-layout)
 
 Routing, fabrication tolerances, the narrow Processing shoulder beside
 the PROG cutout, the bend at the extender and the full **39.8 mm**

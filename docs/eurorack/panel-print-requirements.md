@@ -57,34 +57,12 @@ turn at the inward limit. Check the installed screw head, washer or other
 hardware by its largest actual envelope.
 [EIS screw-head envelope](https://lzxindustries.net/eis/spec/part-core.html#mounting-screws)
 
-Use the current lower jack and slot centers. Partial coverage of the
-outer audio legends by some heads or washers is an accepted artwork
-trade-off. At full travel a nominal Ø7.0 mm head covers up to 0.18 mm of
-`IN`/`OUT` on Mono and `IN.L`/`OUT.R` on Stereo.
-The output squares are filled inside their existing 8.24 mm outside
-edges, with a circular relief at the modeled Ø7.8 mm nut. The narrowest
-bridge of ink is 0.22 mm. The filled squares clear the nominal lower
-head envelope by at least 2.18 mm and the envelope with the 0.65 mm
-allowance by at least 1.53 mm. The input outlines and output fills
-distinguish the jacks even if a screw covers part of a label. In the
-[#107](https://github.com/tahoma/t3k-diy-euro/issues/107) fit check, seat
-the installed rack hardware, including the intended thumbscrews, and
-record any legend coverage and whether the jack markings remain visible.
-
-### Vertical placement screen
-
-The outer bottom audio legends need about 0.83 mm of rise to clear a
-Ø7 mm head under the prototype allowance, or 0.93 mm to leave another
-0.10 mm of clearance. A uniform upward shift hits two constraints.
-The PRESET opening starts at (y=7.90) mm on both panels, with 1.30 mm
-to the nominal head sweep and only 0.65 mm after the allowance. The
-modeled PROG mold can move up only 0.25 mm before it reaches the current
-PCB notch. [Current panel and notch placement](front-panel-sketch.md#single-sided-assembly-study)
-
-A stepped lower-row move would buy about 0.07 mm of legend clearance
-after the allowance and reduce the modeled J2-to-EQ through-hole gap to
-0.25 mm. Keep the current positions to preserve that connector margin
-and avoid moving the PCB footprints to recapture the label clearance.
+The bottom-PROG layout raises the audio bank 10.50 mm above the
+wide routing proof while retaining the lower rack slots. Check the
+new PROG fasteners and its legend against the swept lower rack screw
+envelopes. The panel generator checks the mounting hardware in plan.
+The 1:1 proof still needs the actual screw heads, washers and plug boots.
+[Current panel drawing](front-panel-sketch.md#working-bottom-prog-layout)
 
 The solid donor's 3/K gap is 0.329 mm at the flat tip. Its K tip flats
 measure 0.249 and 0.264 mm. Check the artwork at 1:1 in #20 and inspect
@@ -98,8 +76,8 @@ height and a small 0.05 mm outline stroke. The additional print spacing is based
 edges of the individual expanded glyphs. The representative straight stem is 0.26 mm
 and the slash is approximately 0.20 mm.
 
-Both panels place legends below their associated hardware. Mono centers the parameter-pot
-legends below the shafts, using a 14.82 mm row pitch to clear the modeled 12 mm washers.
+Both panels place legends below their associated hardware. Both variants center the parameter-pot legends below their shafts. Mono
+uses 12.82 mm column pitch with nominal Ø12 mm washers.
 The parameter jacks read `GAIN.CV`, `THRSH.CV` and `VOL.CV`. Periods join two-part labels,
 including `SEL.CV` and the Stereo channel suffixes.
 
@@ -117,14 +95,13 @@ outside edge. In the current layouts, the tightest label-to-hardware clearance i
 The check includes the modeled 12 mm washers, 7.8 mm trial jack nuts, audio and gate
 outlines, and a swept 6.3 mm rack washer. Validate the installed washer, nut and LED dimensions, the internal
 spaces in letters, and the final logo on a printed proof. Larger nuts require another
-artwork check. See the [current panel previews](../../hardware/panel/concept/current-layouts.png).
+artwork check. See the [compact source-fit reference](../../hardware/panel/concept/current-layouts.png).
 
 The active previews draw 7.8 mm trial jack nuts. Light-ink squares mark audio jacks and
 regular octagons mark bypass gate jacks. Both use a 0.22 mm stroke whose inside edge is tangent
 to the nut circle. Confirm the printed fit with the selected nuts. The upright SEL semicircle
-uses a 0.85 mm solid band with 0.31 mm to the drawn washer. Its nearest top-row legend is
-`PRESET` at 0.44 mm on Mono and `PROG` at 2.04 mm on Stereo. The `PROG` legend clears
-the USB-C opening by 0.26 mm on both panels.
+uses a 0.85 mm solid band with 0.31 mm to the drawn washer. The 1:1 proof should check the arc around the installed washer and the
+now-horizontal PROG opening with the selected extender.
 
 ## Finished panel thickness
 

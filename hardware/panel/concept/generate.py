@@ -267,9 +267,10 @@ def panel_svg(model, layout, diag, x=0, y=0):
         pitch = mount['screw_pitch_mm']
         head_radius = mount['illustrative_head_diameter_mm'] / 2
         out.append(f'<g class="prog-screw-heads" aria-label="Screw heads at {pitch:g} mm pitch">')
-        for sy in (py - pitch / 2, py + pitch / 2):
-            out.append(f'<circle cx="{px}" cy="{sy}" r="{head_radius}" fill="#9b9896"/>'
-                       f'<path d="M {px-0.85} {sy} h1.7 M {px} {sy-0.85} v1.7" '
+        for offset in (-pitch / 2, pitch / 2):
+            sx, sy = (px + offset, py) if mount.get('horizontal') else (px, py + offset)
+            out.append(f'<circle cx="{sx}" cy="{sy}" r="{head_radius}" fill="#9b9896"/>'
+                       f'<path d="M {sx-0.85} {sy} h1.7 M {sx} {sy-0.85} v1.7" '
                        'fill="none" stroke="#3d3a39" stroke-width="0.25"/>')
         out.append('</g>')
     mark = layout.get('panel_mark')
@@ -394,7 +395,10 @@ def panel_svg(model, layout, diag, x=0, y=0):
             else:
                 out.append(text(px,py+1.2,'- - -',2.8,extra='style="fill:#a4d0c2" font-family="monospace" letter-spacing="0.5"'))
         elif kind == 'toggle':
-            out.append(f'<circle cx="{px}" cy="{py}" r="1.7" fill="#a8b5bf" stroke="#506571" stroke-width="0.2"/><path d="M {px} {py} l 0 -2.7" stroke="#324650" stroke-width="1.1" stroke-linecap="round"/>')
+            angle = p.get('rotation_deg', 0)
+            out.append(f'<circle cx="{px}" cy="{py}" r="1.7" fill="#a8b5bf" stroke="#506571" stroke-width="0.2"/>'
+                       f'<path d="M {px} {py} l 0 -2.7" transform="rotate({angle} {px} {py})" '
+                       'stroke="#324650" stroke-width="1.1" stroke-linecap="round"/>')
         label = p.get('label', '')
         if label:
             ly = p.get('label_y_mm', py-6.2)
