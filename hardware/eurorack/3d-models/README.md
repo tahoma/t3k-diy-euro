@@ -49,6 +49,13 @@ drawn for the current pad patterns. Final connector order codes, mechanical
 keying, standoffs and measured seating still belong to the
 [mating coupon](https://github.com/tahoma/t3k-diy-euro/issues/111).
 
+The four-lead AQY212EHAX and eight-lead AQW212EHAX PhotoMOS models use the
+Panasonic molded-body and gull-wing terminal dimensions. The model includes
+a pin-1 recess for visual orientation. The board silkscreen dot is visible
+beside pin 1 after placement.
+[Four-lead dimension drawing](https://mediap.industry.panasonic.eu/assets/download-files/import/semi_eng_ge1a_aqy21_e_dip4.pdf#page=6) ·
+[Eight-lead dimension drawing](https://industry.panasonic.com/ac/cdn/e/control/relay/photomos/catalog/semi_eng_ge2a_aqw21_e.pdf#page=5)
+
 The STEP files can be re-imported for dimensional and seating checks. To
 rebuild them without replacing the checked files,
 run these commands from the repository root with CadQuery installed.
@@ -60,4 +67,5 @@ python hardware/eurorack/3d-models/jack_models.py --output-dir "$step_dir"
 python hardware/eurorack/3d-models/potentiometer_model.py --output-dir "$step_dir"
 python hardware/eurorack/3d-models/houkem_2521_model.py --output-dir "$step_dir"
 python hardware/eurorack/3d-models/interboard_models.py --output-dir "$step_dir"
+python hardware/eurorack/3d-models/photomos_models.py --output-dir "$step_dir"
 ```

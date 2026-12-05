@@ -1494,8 +1494,8 @@
 			(uuid "0e293782-0459-5c90-94d8-d6c94c03e694")
 		)
 		(fp_circle
-			(center -2 -4.34)
-			(end -1.84 -4.34)
+			(center -3.72 -5.16)
+			(end -3.56 -5.16)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -1607,6 +1607,11 @@
 			(uuid "4ad37d06-0472-52bc-9f22-33dd3309e756")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../3d-models/Panasonic_AQW212EHAX.step"
+			(offset (xyz 0 0 0))
+			(scale (xyz 1 1 1))
+			(rotate (xyz 0 0 0))
+		)
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 		(layer "F.Cu")
@@ -8190,8 +8195,8 @@
 			(uuid "84ca495a-3283-5667-8a7f-a5e543f26465")
 		)
 		(fp_circle
-			(center -2 -4.34)
-			(end -1.84 -4.34)
+			(center -3.72 -5.16)
+			(end -3.56 -5.16)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -8303,6 +8308,11 @@
 			(uuid "6411423d-9429-5b08-995a-670bdcb4ef4e")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../3d-models/Panasonic_AQW212EHAX.step"
+			(offset (xyz 0 0 0))
+			(scale (xyz 1 1 1))
+			(rotate (xyz 0 0 0))
+		)
 	)
 	(footprint "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 		(layer "F.Cu")
@@ -21119,8 +21129,8 @@
 			(uuid "06e9b946-6ca6-5e30-9260-f75299d19013")
 		)
 		(fp_circle
-			(center -2 -1.84)
-			(end -1.84 -1.84)
+			(center -2 -3)
+			(end -1.84 -3)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -21192,6 +21202,11 @@
 			(uuid "c1d458f2-288d-5ae2-9acb-b9bc94df3ab3")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../3d-models/Panasonic_AQY212EHAX.step"
+			(offset (xyz 0 0 0))
+			(scale (xyz 1 1 1))
+			(rotate (xyz 0 0 0))
+		)
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 		(layer "F.Cu")
@@ -21577,8 +21592,8 @@
 			(uuid "3e221b32-1be1-590c-8831-371ea9e2877f")
 		)
 		(fp_circle
-			(center -2 -4.34)
-			(end -1.84 -4.34)
+			(center -4.68 -4.05)
+			(end -4.52 -4.05)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -21690,6 +21705,11 @@
 			(uuid "5f07c08e-bc7f-5086-a385-bf4eac204a75")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../3d-models/Panasonic_AQW212EHAX.step"
+			(offset (xyz 0 0 0))
+			(scale (xyz 1 1 1))
+			(rotate (xyz 0 0 0))
+		)
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 		(layer "F.Cu")
@@ -23946,8 +23966,8 @@
 			(uuid "04e23757-52e5-5dd4-86e3-e90d79e8f2f4")
 		)
 		(fp_circle
-			(center -2 -4.34)
-			(end -1.84 -4.34)
+			(center -3.72 -5.16)
+			(end -3.56 -5.16)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -24059,6 +24079,11 @@
 			(uuid "574ebf42-d9e9-5a2b-8591-0c1892af3aa4")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../3d-models/Panasonic_AQW212EHAX.step"
+			(offset (xyz 0 0 0))
+			(scale (xyz 1 1 1))
+			(rotate (xyz 0 0 0))
+		)
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 		(layer "F.Cu")
@@ -25729,8 +25754,8 @@
 			(uuid "12984ad2-8d5a-504f-8280-06b9f010ca23")
 		)
 		(fp_circle
-			(center -2 -4.34)
-			(end -1.84 -4.34)
+			(center -3.72 -5.16)
+			(end -3.56 -5.16)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -25842,6 +25867,11 @@
 			(uuid "db7c0812-91f3-577d-8158-49726f9d1793")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../3d-models/Panasonic_AQW212EHAX.step"
+			(offset (xyz 0 0 0))
+			(scale (xyz 1 1 1))
+			(rotate (xyz 0 0 0))
+		)
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 		(layer "F.Cu")
@@ -31306,8 +31336,8 @@
 			(uuid "859e5c08-5e36-5968-baa2-3ea098adc84d")
 		)
 		(fp_circle
-			(center -2 -4.34)
-			(end -1.84 -4.34)
+			(center -3.72 -5.16)
+			(end -3.56 -5.16)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -31419,6 +31449,11 @@
 			(uuid "262349e4-628b-5ab6-a297-6e0febff86a3")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../3d-models/Panasonic_AQW212EHAX.step"
+			(offset (xyz 0 0 0))
+			(scale (xyz 1 1 1))
+			(rotate (xyz 0 0 0))
+		)
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 		(layer "F.Cu")

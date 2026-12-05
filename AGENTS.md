@@ -315,10 +315,11 @@
   face, including their own part and either approved stuffing option. Check fitted bodies that
   extend past their footprints, such as the Seed3 over its sockets. Verify the printed glyphs
   against the assembly geometry as well as the solder-mask and silkscreen DRC checks.
-  Place a dot, triangle or bold asymmetric corner at the IC's actual pin-1 corner. Place a
-  silkscreen bar beyond the end of the land corresponding to the band or polarity mark on
-  the part. Give each stuffing option a clear cue. Verify the plotted marks against solder-mask
-  openings and the fitted package or socket body on its assembly face.
+  Place a dot, triangle or bold asymmetric corner beside the IC's actual pin-1 corner where it
+  remains visible with the part installed. Place a silkscreen bar beyond the end of the land
+  corresponding to the band or polarity mark on the part. Give each stuffing option a clear cue.
+  Compare the plotted marks with solder-mask openings and neighboring fitted bodies or sockets
+  on the assembly face.
 - Print the board name and version prominently and add a light-filled, labeled S/N field
   for a fine-tip permanent marker. On product PCBs use the face opposite the SMT assembly
   face: Processing B.SilkS, Mono and Stereo F.SilkS. Keep the marks clear of the fitted
