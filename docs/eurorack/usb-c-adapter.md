@@ -134,16 +134,32 @@ The faceplate receptacle still needs its own rear passage.
   flange aperture and first-flex position remain to be measured.
   [Stock listing](https://www.usbfever.com/Panel-Mount-USB-C-Female-to-USB-C-male-Extender-Cable)
 - USBFever `UF006382` offers a 30 cm **Left-Angled** variant in the same
-  approximate 17 mm mounting family. Check the physical exit direction
-  in the Seed3 and how far the strain relief projects toward the rear.
-  [Stock listing](https://www.usbfever.com/panel-mount-usb-cables/right-angle-usb-c-male-to-panel-mount-usb-c-female-cable)
+  approximate 17 mm mounting family. Its dimensioned seller image shows
+  a 25 × 8 mm flange and a 12.5 × 8 mm rear body. The 18.5 mm dimension
+  omits the strain-relief tail. Check the physical exit direction in the
+  Seed3 and the first-flex point on a sample. [Stock listing](https://www.usbfever.com/panel-mount-usb-cables/right-angle-usb-c-male-to-panel-mount-usb-c-female-cable) ·
+  [Dimensioned vendor image](https://www.usbfever.com/image/cache/catalog/USB%20Cables/006382-4-500x500.jpg)
+- MODDIY `CO1083` (`USB31-C-PM`) is a shorter straight-male trial at
+  20 cm with 17 mm screw spacing. The listing gives no depths for the
+  front boot or the Seed plug. [Stock listing](https://www.moddiy.com/products/5836/USB-3.1-Type-C-Male-to-Female-Extension-Cable-with-Panel-Mount-20cm.html)
+
+- MODDIY `CO1086` (`USB31C-FPC-A`) is a 30 cm side-exit alternative.
+  The dimensioned product images show the 17 mm M3 panel pattern and a
+  20 × 16 mm side-exit male mold in plan. The depth dimension and
+  first-flex position remain open. [Stock listing](https://www.moddiy.com/products/5932/USB-3.1-Type-C-10Gbps-90-Degree-Angle-Panel-Mount-Extension-Cable-30cm.html)
+
+The previously screened [win-hezhu Left Right variant](https://www.ebay.com/itm/176000574956)
+has the shorter estimated front mold among these round-cable leads.
+Use the [seller drawing](https://i.ebayimg.com/images/g/DAoAAOSwzgJiCax0/s-l1600.jpg)
+to identify the matching 25.3 × 8 mm flange. Its 21–23 mm first-flex
+estimate still depends on the strain relief in the shipped sample.
 
 For the trial Seed3 seat, the USB mouth is 35.19 mm behind the face. A
 0.5 mm allowance to the 39.8 mm limit gives either mold **4.11 mm** of
 usable projection toward the rear from the port axis. Check the entire
 straight pull and first bend before restoring Processing material. Verify
 both parts against the 4 × 9.55 mm faceplate opening, the two screws, the
-Mono display and J1, and front USB in both orientations. Both are
+Mono display and J1, and front USB in both orientations. These are
 candidates for #20/#21, pending the actual sample dimensions.
 
 ## Bench qualification

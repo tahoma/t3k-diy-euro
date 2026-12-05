@@ -45,6 +45,17 @@ The current J1/J2 parts and several I/O semiconductors still require
 outer-face solder access.
 [Product assembly faces and remaining joints](https://github.com/tahoma/t3k-diy-euro/blob/633429e51a0ec54c8699b8d6c7869851a3b78b64/docs/eurorack/two-board-cv-feasibility.md#product-assembly-faces)
 
+### Mono encoder review
+
+![Native Mono front crop showing the squared SEL encoder and parameter pots](figures/native-board-faces/mono-encoder-square.webp)
+
+The Mono review candidate squares SEL to 90° at its existing shaft center.
+The stock spacer lifts its body 1.12 mm. KiCad's projected courtyard still
+intersects an adjacent Alpha pot terminal. The assembled STEP solids show
+0.47 mm nominal clearance at that corner. Check that clearance with the
+actual spacer, controls and faceplate before accepting the overlap in
+layout. [Mono encoder draft #166](https://github.com/tahoma/t3k-diy-euro/pull/166)
+
 ## Assembled isometric boards
 
 ![Dev v1 component and rear isometrics, with the Seed3 and SOIC display driver fitted](figures/native-assemblies/dev-v1-isometric-pair.webp)
