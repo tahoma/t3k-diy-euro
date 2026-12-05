@@ -1,0 +1,166 @@
+{
+  "draft": "placement review",
+  "geometry": "Native KiCad 10.0.8 paste, profile, solder mask and Excellon drills in original board coordinates, compared against the candidate production Gerbers.",
+  "area_ratio": "Aperture area divided by perimeter times hypothetical foil thickness. No stencil thickness is committed.",
+  "boards": [
+    {
+      "board": "processor",
+      "paste_layer": "F.Paste",
+      "paste_file": "t3k-euro-processor-F_Paste.gtp",
+      "profile_file": "t3k-euro-processor-Edge_Cuts.gm1",
+      "gerber_coordinates": "original PCB coordinate frame, no mirror",
+      "paste_apertures": 460,
+      "excluded_dnp_apertures": 10,
+      "plated_drills_and_slots": 111,
+      "nonplated_drills_and_slots": 1,
+      "minimum_gaps": {
+        "paste_aperture_to_aperture": {
+          "gap_mm": 0.35,
+          "features": [
+            "U1106@(128.65,-90.2375)",
+            "U1106@(129.6,-90.2375)"
+          ]
+        },
+        "paste_aperture_to_plated_drill": {
+          "gap_mm": 0.74684,
+          "features": [
+            "R2815@(120.8875,-136.7)",
+            "PTH.drl@[(121.62, -135.006)]"
+          ]
+        },
+        "paste_aperture_to_unplated_drill": {
+          "gap_mm": 2.65,
+          "features": [
+            "U2900@(120.2625,-58.85)",
+            "NPTH.drl@[(120.35, -62.9)]"
+          ]
+        },
+        "paste_aperture_to_board_profile": {
+          "gap_mm": 0.525,
+          "features": [
+            "R2839@(119.0,-138.8125)",
+            "Profile@(118.0, -143.0)\u2013(118.0, -138.64)"
+          ]
+        },
+        "paste_aperture_to_through_hole_mask_opening": {
+          "gap_mm": 0.44684,
+          "features": [
+            "R2815@(120.8875,-136.7)",
+            "J30@(121.62,-135.006)"
+          ]
+        }
+      },
+      "minimum_aperture_width_mm": 0.6,
+      "narrowest_aperture": "Q701@(102.8625,-60.75)",
+      "minimum_aperture_area_over_perimeter_mm": 0.215919,
+      "minimum_area_ratio_at_0_12_mm": 1.7993,
+      "aperture_with_minimum_area_over_perimeter": "U1106@(128.65,-90.2375)"
+    },
+    {
+      "board": "mono-v1-io",
+      "paste_layer": "B.Paste",
+      "paste_file": "t3k-euro-mono-v1-io-B_Paste.gbp",
+      "profile_file": "t3k-euro-mono-v1-io-Edge_Cuts.gm1",
+      "gerber_coordinates": "original PCB coordinate frame, no mirror",
+      "paste_apertures": 293,
+      "excluded_dnp_apertures": 0,
+      "plated_drills_and_slots": 162,
+      "nonplated_drills_and_slots": 11,
+      "minimum_gaps": {
+        "paste_aperture_to_aperture": {
+          "gap_mm": 0.55,
+          "features": [
+            "D1102@(111.03,-106.45)",
+            "U1102@(111.435,-109.625)"
+          ]
+        },
+        "paste_aperture_to_plated_drill": {
+          "gap_mm": 0.6,
+          "features": [
+            "D1100@(99.23,-104.3)",
+            "PTH.drl@[(101.78, -103.92), (100.88, -103.92)]"
+          ]
+        },
+        "paste_aperture_to_unplated_drill": {
+          "gap_mm": 0.375,
+          "features": [
+            "C1100@(101.5925,-101.9)",
+            "NPTH.drl@[(101.33, -99.0)]"
+          ]
+        },
+        "paste_aperture_to_board_profile": {
+          "gap_mm": 0.505,
+          "features": [
+            "R41@(122.13,-139.45)",
+            "Profile@(120.75, -144.0)\u2013(120.75, -135.5)"
+          ]
+        },
+        "paste_aperture_to_through_hole_mask_opening": {
+          "gap_mm": 0.3,
+          "features": [
+            "D1100@(99.23,-104.3)",
+            "J704@(101.33,-103.92)"
+          ]
+        }
+      },
+      "minimum_aperture_width_mm": 0.6,
+      "narrowest_aperture": "Q1231@(109.7925,-36.5)",
+      "minimum_aperture_area_over_perimeter_mm": 0.2224,
+      "minimum_area_ratio_at_0_12_mm": 1.8533,
+      "aperture_with_minimum_area_over_perimeter": "Q1200@(111.03,-125.8625)"
+    },
+    {
+      "board": "stereo-v1-io",
+      "paste_layer": "B.Paste",
+      "paste_file": "t3k-euro-stereo-v1-io-B_Paste.gbp",
+      "profile_file": "t3k-euro-stereo-v1-io-Edge_Cuts.gm1",
+      "gerber_coordinates": "original PCB coordinate frame, no mirror",
+      "paste_apertures": 392,
+      "excluded_dnp_apertures": 0,
+      "plated_drills_and_slots": 174,
+      "nonplated_drills_and_slots": 14,
+      "minimum_gaps": {
+        "paste_aperture_to_aperture": {
+          "gap_mm": 0.545,
+          "features": [
+            "C1223@(110.5875,-29.8)",
+            "U1102@(110.415,-32.045)"
+          ]
+        },
+        "paste_aperture_to_plated_drill": {
+          "gap_mm": 0.485,
+          "features": [
+            "R1222@(92.45,-46.3875)",
+            "PTH.drl@[(92.45, -45.04)]"
+          ]
+        },
+        "paste_aperture_to_unplated_drill": {
+          "gap_mm": 0.391041,
+          "features": [
+            "R3716@(126.65,-99.8125)",
+            "NPTH.drl@[(129.25, -99.0)]"
+          ]
+        },
+        "paste_aperture_to_board_profile": {
+          "gap_mm": 0.525,
+          "features": [
+            "R703@(137.75,-131.6125)",
+            "Profile@(138.75, -28.5)\u2013(138.75, -144.0)"
+          ]
+        },
+        "paste_aperture_to_through_hole_mask_opening": {
+          "gap_mm": 0.3,
+          "features": [
+            "U1104@(114.015,-49.925)",
+            "RV702@(114.0,-47.75)"
+          ]
+        }
+      },
+      "minimum_aperture_width_mm": 0.6,
+      "narrowest_aperture": "Q1230@(105.0125,-36.5)",
+      "minimum_aperture_area_over_perimeter_mm": 0.2224,
+      "minimum_area_ratio_at_0_12_mm": 1.8533,
+      "aperture_with_minimum_area_over_perimeter": "Q1200@(98.75,-125.8625)"
+    }
+  ]
+}
