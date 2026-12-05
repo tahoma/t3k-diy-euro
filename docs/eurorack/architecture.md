@@ -36,19 +36,17 @@ live CV preset selection remains the separate transaction path below.
 
 The Eurorack legends follow the pedal's control order with **GAIN, THRSH, VOL** and **LOW, MID, HIGH**.
 THRSH controls the noise-gate threshold. LOW and HIGH map to the internal BASS and TREBLE
-parameters. Both variants place the `PRESET` display on the left and a vertical USB-C
-inlet labeled `PROG` near the right edge. Mono centers the `SEL` encoder below them. Stereo
-centers the `SEL.CV` jack and `SEL` encoder as a pair.
-
-| Active sketch | Control arrangement                                                                                                             |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| 8 HP Mono     | Centered `SEL` above GAIN/THRSH/VOL down the left and LOW/MID/HIGH down the right. `IN`, `SEL.CV`, and `OUT` across the bottom. |
-| 10 HP Stereo  | Centered `SEL.CV` and `SEL` above GAIN/THRSH/VOL, then LOW/MID/HIGH. `IN.L`, `IN.R`, `OUT.L`, and `OUT.R` across the bottom.    |
+parameters. Both variants place the `PRESET` display at the upper left and place the horizontal
+USB-C inlet labeled `PROG` below the jack bank. Mono puts `SEL` beside the display and has
+`IN`, `SEL.CV`, `OUT` in its bottom jack row. Stereo puts `SEL.CV` and `SEL` beside the
+display and has `IN.L`, `IN.R`, `OUT.L`, `OUT.R` in its bottom jack row. Both panels
+use two rows of three pots, with GAIN/THRSH/VOL above LOW/MID/HIGH.
 
 Below the pots, both variants put bypass and FX first, followed by parameter CV, EQ CV, and audio.
-Mono labels the switch-and-gate pair BYP and puts FX to its right. Stereo labels the pairs BYP.L
-and BYP.R, with each FX indicator centered above its pair. Octagons mark bypass gate jacks.
-#20 verifies the components, access, cable routing, and processing-board fit.
+Each FX indicator sits in the row between its vertical toggle and its octagonal gate jack.
+The group legends are `BYP` on Mono and `BYP.L` and `BYP.R` on Stereo.
+[#20](https://github.com/tahoma/t3k-diy-euro/issues/20) owns the
+[working panel and stack geometry](front-panel-sketch.md#working-bottom-prog-layout).
 
 This physical order does not reorder the ADC scan, GPIO allocation or firmware enums. Retain the
 original ADC indices 0–5 for INPUT, OUTPUT, BASS, MID, TREBLE and GATE respectively, preserving pedal
@@ -69,13 +67,16 @@ The product processor hardwires the protected rack-derived supply to Seed3 VIN a
 left codec output to its driver stage. Standalone Dev v1 carries the bench source selector, VIN
 isolation and left codec output bridge so those experiments do not add parts to the product.
 Mated I/O boards carry the jacks, normaling, gate qualification, controls and their
-variant ID. J1 carries panel power, the left PROCESS command and the right open-drain
-bypass signal. J2 carries left rack-level audio, right codec-level audio, the six attenuated CV links
-and buffered SEL.CV into their Processing receivers, and panel ID. Seed3
-pin assignments are unchanged.
-The [v1 inter-board draft](dev-v1-board-interface.md) defines board ownership, common
-mating geometry and optional bench breakout use. A separate passive coupon checks mating,
-orientation, continuity and access before committing to the mated Dev v2 fixture.
+variant ID. The v1 logical contact groups retain panel power, bypass, left rack-level audio,
+right codec-level audio, CV and panel ID. The
+[working product stack](usb-c-adapter.md#shared-mechanical-placement-and-seating)
+distributes those 50 contacts over physical J1/J2/J3 (22/14/14) with one M2 standoff at panel-relative
+X+1.00/Y42.25 mm. The bottom PROG ribbon runs between the Seed3 sockets. Mate and retain the
+I/O and Processing boards, seat the connected Seed3 with the PROG flange loose, then fit the
+faceplate and secure the flange.
+The [v1 inter-board draft](dev-v1-board-interface.md) defines the electrical grouping and
+the earlier native routing proof. A [passive coupon](https://github.com/tahoma/t3k-diy-euro/issues/110)
+checks the shared mated interface geometry, orientation, continuity, and access.
 The [control placement screen](dev-v1-board-interface.md#common-control-circuitry-on-the-processor)
 records the #16 trial for common CV conditioning and the area recovered by moving
 right-channel circuitry to the mated Stereo I/O board.

@@ -68,10 +68,9 @@ Then test the push encoder with the same four presets in
 profiles and any required DSP changes are complete.
 Panel widths, parts, board stack, connector clearances and ergonomics still need
 physical validation. [Current front-panel sketches with screw-mounted PROG](docs/eurorack/front-panel-sketch.md)
-Both sketches put the vertical `PROG` USB-C port below the upper rail near the right edge.
-Mono puts `SEL` below the `PRESET` display. Stereo puts `SEL.CV` and `SEL` in that row.
-The Mono pots form three rows with GAIN/THRSH/VOL down the left and LOW/MID/HIGH
-down the right. Stereo puts GAIN/THRSH/VOL above LOW/MID/HIGH.
+Both sketches put horizontal `PROG` at the bottom. The top row holds the
+`PRESET` display and `SEL` encoder, plus `SEL.CV` on Stereo. Both layouts
+put GAIN/THRSH/VOL above LOW/MID/HIGH.
 
 Below the pots, both variants place bypass and FX first, then the parameter CV and EQ CV rows,
 and finally audio. `BYP` labels the Mono switch-and-gate pair. `BYP.L` and `BYP.R` label the

@@ -24,15 +24,17 @@
   pedal's control order. Matching jacks append `.CV`. `THRSH` controls the noise-gate threshold. `LOW` and
   `HIGH` are UI aliases of BASS and TREBLE. Preserve the inherited ADC order, GPIO allocation,
   firmware mappings, and gain laws.
-- Label the USB-C port `PROG` and mount it vertically below the upper rail near the right edge.
-  Put the SEL encoder alone on Mono and the SEL.CV jack/SEL encoder pair on Stereo in the row
-  below the display. Use the current sketch for their exact centers. Mono keeps SEL.CV between
-  IN and OUT in the bottom row.
-  Mono aligns GAIN/THRSH/VOL down the left and LOW/MID/HIGH down the right. Stereo puts GAIN/THRSH/VOL
-  above LOW/MID/HIGH. SEL and SEL.CV are panel labels for the preset controls.
+- Label the USB-C port `PROG`. Review the horizontal placement below the jack bank in the
+  [working bottom-PROG sketch](docs/eurorack/front-panel-sketch.md#working-bottom-prog-layout).
+  The top row puts SEL beside the display on Mono and SEL.CV/SEL beside the display on Stereo.
+  Use the sketch for exact centers. Mono keeps SEL.CV between IN and OUT in the bottom jack row.
+  Both panels use two rows of three pots, with GAIN/THRSH/VOL above LOW/MID/HIGH.
+  SEL and SEL.CV are panel labels for the preset controls.
 - Below the pots, place the bypass and FX area above the parameter CV jacks, EQ CV jacks, and audio
-  jacks, in that order. Octagons identify bypass gate jacks. Place Mono FX to the right of its
-  bypass pair. Center each Stereo FX indicator over its pair. Use outlined squares for audio
+  jacks, in that order. Octagons identify bypass gate jacks. Keep each FX status LED in the
+  row between its vertical toggle and gate jack. Throw up for processing and down for bypass.
+  Mount the LED directly to the I/O board with the lens slightly recessed in a plain panel drill.
+  Use outlined squares for audio
   inputs and filled squares for audio outputs. Keep the lower audio positions and accept partial
   coverage of the outer audio legends by some rack hardware. Place legends below their hardware
   and draw a white, upright 180° arc with flat ends on the faceplate outside the SEL washer. Follow the [working sketch](docs/eurorack/front-panel-sketch.md) for the
@@ -118,8 +120,33 @@
   Follow [ADR 0003](docs/eurorack/decisions/0003-front-usb-updates-and-service-recovery.md).
   Use a stock, factory-terminated PROG extender available as a complete retail assembly in
   single quantities. Mount it directly to the faceplate with stock fasteners and validate
-  the selected assembly in #20/#21.
+  the selected assembly in #20/#21. Mate and retain the circuit boards first. Plug into the loose
+  Seed3 and seat it with the PROG flange free, then fit the faceplate and fasten PROG at the end.
+  Verify assembly order, installed cable clearance, and strain relief. In-stack access to
+  unplug the internal end is optional.
+  After a clean front-panel layout, minimize PCB area lost to PROG before optimizing internal
+  placement, connector placement or cable shape. Let the PROG center, Seed3 landing,
+  inter-board mates and standoff positions move to achieve that. Route outside the usable
+  board area, with a local edge relief sized to the actual stock assembly and mating sweep.
+  Keep the rest of each PCB free of USB routing corridors. Compare removed laminate and
+  cable keepouts on Processing and each I/O PCB, including any board area lost by moving
+  an entire edge. Keep the working ribbon run between the Seed3 socket rows.
+  Use 39.8 mm to screen rigid geometry. Check the flexible ribbon's relaxed fit in the rack
+  with the real cable and power ribbon fitted. Use the modeled bend to guide assembly
+  and check for pinch, abrasion and socket load.
+  When the PROG location, Seed3 socket orientation or board mating changes substantially,
+  replan the movable circuit groups around the new pin destinations, escape and return paths.
+  Treat existing internal placement and copper as drafts. Preserve the clean panel layout
+  while adjusting individual centers where that improves usable PCB area.
+  Review the interboard mates, positive retention and standoff access with the faceplate
+  layout and full seated cable path. Resolve that geometry before final circuit placement.
+  Establish the inter-board connections, support and assembly motion before detailed circuit
+  placement and routing. Then group parts by circuit and provide escape space and return paths.
+  Use the [shared under-Seed placement and seating study](docs/eurorack/usb-c-adapter.md#shared-mechanical-placement-and-seating)
+  for the working Mono and Stereo floorplan.
 - Follow [ADR 0004](docs/eurorack/decisions/0004-midi-expansion-reservation.md) for future MIDI.
+  Numbered J1/J2 contacts in these signal allocations refer to the logical pinout in
+  [the inter-board draft](docs/eurorack/dev-v1-board-interface.md#draft-numbered-pinout).
   Route the conditioned receive signal on J1.27 to USART1 RX / PB7 / D14 / Seed H15.
   Route independent active-HIGH plug detect on J1.29 to PC12 / D6 / Seed H7, with core default LOW.
   Keep all existing CV and bypass presence routes. V1 reserves these two internal signals. A future
@@ -314,15 +341,20 @@
   to validate a product circuit. Keep bench shunts, probes and alternate sources outside the
   matching block. Record the exact shared candidate and any unresolved product placement.
   Report results by tested circuit and part revision.
-- Use the same [through-hole direct J1/J2 mating interface](docs/eurorack/dev-v1-board-interface.md)
-  for Mono v1, Stereo v1 and processor-mated Dev v2. Carry the selected connector pair,
-  spacing and logical pin mapping across those layouts. Mate Mono and Stereo on B.Cu.
-  Mate Dev v2 on F.Cu so the Processor sits above the bench fixture. Reflect both connector
-  locations and same-number pad positions across x = 114 mm in the native board frame.
+- Use the same [through-hole direct mating interface](docs/eurorack/dev-v1-board-interface.md)
+  for Mono v1, Stereo v1 and processor-mated Dev v2. The working floorplan assigns all 50
+  logical J1/J2 contacts to physical J1/J2/J3 (22/14/14). Preserve the signal identities and
+  returns when assigning pads. Place the M2 retainer at panel-relative X+1.00/Y42.25 mm.
+  Mate Mono and Stereo on B.Cu. Mate Dev v2 on F.Cu so the Processor sits above the bench
+  fixture. Reflect the connector, same-number pad and support positions across x = 114 mm in
+  the native board frame.
   Keep bench probes and the four insulating feet accessible with the Processor installed.
   Provide matching board-to-board mounting holes and copper clearance for stock fasteners
-  away from J1/J2. Verify tool access, contact engagement and board deflection before release.
-  Track the passive J1/J2 coupon design in #110 and physical mating, clearance and continuity
+  away from the mating bodies. Use at least one fastened standoff per stack for positive retention.
+  Spread support across the stack. When mates support three corners, use a single
+  fastened standoff, preferably at the fourth corner if it fits. Verify tool access,
+  contact engagement and board deflection before release.
+  Track the passive inter-board coupon design in #110 and physical mating, clearance and continuity
   checks in #111. Design Dev v2 in `hardware/eurorack/dev-v2/` under #112.
   Fit a single 2.7 kΩ coding resistor for front-end ID `0x3` on Dev v2.
   Use Dev v1's selector or Dev v2 resistor rework for alternate ID experiments.
@@ -335,10 +367,10 @@
   Hardwire the regulated rack supply through its protection diode to Seed3 VIN and connect
   Seed3 H18 directly to the left output stage. Keep the VIN source selector JP80, Seed VIN
   isolation JP1, and left output source selector JP201 on standalone Dev v1 only.
-  Keep jack normaling, gate qualification, physical controls and ID coding on the I/O boards. J1
-  supplies panel power. J2 carries left rack-level and right codec-level audio. Follow the interface
-  pinout. Verify processor-side CV conditioning in the shared single-sided SMT layout and
-  check safe analog signal and supply domains before freezing J1/J2.
+  Keep jack normaling, gate qualification, physical controls and ID coding on the I/O boards.
+  Follow the inter-board pinout for panel power, left rack-level audio and right codec-level
+  audio. Verify processor-side CV conditioning in the shared single-sided SMT layout and
+  check safe analog signal and supply domains before freezing the interface.
 - Use the current v1 [resource map](docs/eurorack/interfaces.md#seed3-resource-allocation) and
   [ADR 0005](docs/eurorack/decisions/0005-seed3-resource-allocation.md) for schematic and firmware
   design. Track received-module checks in #80 before fabrication-package approval in #37 and

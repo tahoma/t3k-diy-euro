@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="465" viewBox="0 0 1000 465">
+  <title>Compact bypass switch and direct LED assembly sections</title>
+  <desc>Nominal depth sections through the candidate parts in the 8 HP Mono and 10 HP Stereo board stacks.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 6 6" refX="5.2" refY="3"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 6,3 0,6Z" fill="#425f74"/>
+    </marker>
+    <g id="boards">
+      <path d="M200,-35 h27.2 v140 H200Z" fill="#313e53"/>
+      <path d="M397.2,-35 h27.2 v140 H397.2Z M594.4,-35 h27.2 v140 H594.4Z"
+            fill="#cce5d8" stroke="#568378"/>
+    </g>
+  </defs>
+  <rect width="1000" height="465" fill="#f3f6fa"/>
+  <g font-family="sans-serif" fill="#183047">
+    <text x="32" y="41" font-size="27" font-weight="700">Compact bypass parts in the assembled stack</text>
+    <text x="32" y="68" font-size="15">euT3K Mono and euT3Ks Stereo · nominal 1.6 mm FR-4 section · rear of module to the right</text>
+    <g font-size="15" text-anchor="middle">
+      <text x="214" y="107">Faceplate</text>
+      <text x="411" y="107">I/O PCB</text>
+      <text x="608" y="107">Processing PCB</text>
+      <text x="312" y="131">10.0 mm</text>
+      <text x="510" y="131">10.0 mm</text>
+    </g>
+    <g stroke="#425f74" fill="none" marker-start="url(#arrow)" marker-end="url(#arrow)">
+      <path d="M228,137 H396"/>
+      <path d="M425,137 H593"/>
+    </g>
+    <use href="#boards" x="0" y="177"/>
+    <use href="#boards" x="0" y="323"/>
+    <path d="M176,171 h65 v17 h-65Z" fill="#a69b8d" stroke="#61534a"/>
+    <path d="M178,172 153,151 148,158 175,181Z" fill="#c7cdd4" stroke="#61534a"/>
+    <rect x="177.5" y="158" width="22.5" height="43" rx="3" fill="#a69b8d" stroke="#61534a"/>
+    <rect x="227.2" y="155" width="13.6" height="49" fill="#d6b65d" stroke="#715816"/>
+    <rect x="240.8" y="151" width="146.9" height="57" rx="5" fill="#8fb6d5" stroke="#3b668c"/>
+    <path d="M387.7,163 h56.1 m-56.1,17 h56.1 m-56.1,17 h56.1"
+          stroke="#a06b33" stroke-width="3" stroke-linecap="round"/>
+    <g font-size="15">
+      <text x="32" y="175" font-weight="700">BYP toggle</text>
+      <text x="32" y="197">Section along pins</text>
+      <text x="248" y="174" font-weight="700">E-Switch 200M</text>
+      <text x="248" y="194">8.64 mm body depth</text>
+      <text x="655" y="161" font-weight="700">Switch with rear steel shim</text>
+      <text x="655" y="185">0.80 mm stock shim</text>
+      <text x="655" y="207">0.56 mm body-to-board gap</text>
+      <text x="655" y="229">1.14 mm of pin beyond the PCB</text>
+      <text x="655" y="251">0.33 mm minimum in tolerance check</text>
+    </g>
+    <path d="M234,205 v29 h38 M441,198 v36 h58" fill="none" stroke="#425f74"/>
+    <text x="279" y="239" font-size="14">Shim</text>
+    <text x="505" y="239" font-size="14">Solder side</text>
+    <rect x="200" y="328.55" width="27.2" height="45.9" fill="#f3f6fa"/>
+    <path d="M204.25,334.5 H280.75 V330 H340.25 V373 H280.75 V368.5 H204.25Z"
+          fill="#51a988" stroke="#276a53"/>
+    <path d="M340.25,345 H444.45 M340.25,358 H444.45" stroke="#a06b33" stroke-width="2.7"
+          stroke-linecap="round"/>
+    <path d="M341,383 H396" fill="none" stroke="#425f74"
+          marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <path d="M202,374 v21 h30" fill="none" stroke="#425f74"/>
+    <g font-size="15">
+      <text x="32" y="341" font-weight="700">Indicator</text>
+      <text x="32" y="363">Section along lens</text>
+      <text x="238" y="400">0.25 mm recess</text>
+      <text x="432" y="400">3.35 mm to I/O</text>
+      <text x="655" y="309" font-weight="700">Direct-mounted SunLED XLVG13D</text>
+      <text x="655" y="333">2 mm lens · plain 2.70 mm drill</text>
+      <text x="655" y="355">Solder through-hole leads at set height</text>
+      <text x="655" y="377">LED sits 0.60 mm toward toggle in plan</text>
+      <text x="655" y="399">Gate body clearance · 0.94 / 0.73 mm</text>
+      <text x="32" y="445" fill="#425f74">Nominal depths shown. Gate clearance uses maximum LED flange width. Verify the physical fit and brightness on a coupon.</text>
+    </g>
+  </g>
+</svg>

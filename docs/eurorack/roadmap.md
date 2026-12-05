@@ -231,9 +231,11 @@ The optional control/receiver requirements decision [#56](https://github.com/tah
 
 [#44](https://github.com/tahoma/t3k-diy-euro/issues/44) creates an evolving front-panel sketch now,
 using the completed UX/electrical contracts. The product targets are 8 HP euT3K Mono and
-10 HP euT3Ks Stereo with one SMT assembly face per board. Use the wider placement screen
-to update the compact native drafts. Routing, the assembled 39.8 mm PROG clearance, and
-the product BOM remain open. SD stays deferred.
+10 HP euT3Ks Stereo with one SMT assembly face per board. Review the
+[working bottom-PROG panels](front-panel-sketch.md#working-bottom-prog-layout) and
+[shared stack](usb-c-adapter.md#shared-mechanical-placement-and-seating) before
+transferring the mechanical datums to #35. Exact cable and connector fit, routing,
+the 39.8 mm installed depth and the product BOM remain open. SD stays deferred.
 
 | Issue                                                   | Status                                                          | Outcome                                                                                                                | Blocked by                                                                                                                                                                                                                                                                                                                                                                                                |
 | ------------------------------------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

@@ -9,6 +9,21 @@ from merged PR #166. The product copper views show the routing drafts.
 [Product CAD source PR #165](https://github.com/tahoma/t3k-diy-euro/pull/165) ·
 [Mono source PR #166](https://github.com/tahoma/t3k-diy-euro/pull/166)
 
+## Working product stack
+
+The centered bottom-PROG layout routes the ribbon under Seed3 and uses
+the same J1/J2/J3 mates (22/14/14 contacts) on Mono and Stereo. Both use an
+inboard M2 standoff at X+1.00 / Y42.25 mm.
+The drawing shows the plugged-in Seed3 seating motion with the PROG
+flange loose, ready to fasten once the controls are through the faceplate.
+The native board views
+below show the routed hardware drafts preceding this floorplan.
+[Working stack and fit checks](usb-c-adapter.md#shared-mechanical-placement-and-seating)
+
+![Working Mono and Stereo stack placement and Seed3 seating motion](figures/under-seed-stack.png)
+
+![Current 8 HP and 10 HP panels with matching parameter rows](../../hardware/panel/concept/wide-placement/bottom-prog-fronts.png)
+
 ## Copper layers
 
 Each composite shows F.Cu, In1.Cu, In2.Cu, and B.Cu on the same scale and in the same physical front-view orientation. KiCad refills the zones for the plot. The SVGs preserve native copper, drill, and outline geometry, and the images record their PCB hashes.
@@ -43,7 +58,7 @@ node docs/eurorack/figures/render-native-board-faces.mjs docs/eurorack/figures/n
 
 The product views show the square jack bodies and matching pot angles.
 All fitted SMT lands are on Processing F.Cu or on Mono and Stereo B.Cu.
-The current J1/J2 parts and several I/O semiconductors still require
+The native proof's connector parts and several I/O semiconductors still require
 outer-face solder access.
 [Product assembly faces and remaining joints](https://github.com/tahoma/t3k-diy-euro/blob/633429e51a0ec54c8699b8d6c7869851a3b78b64/docs/eurorack/two-board-cv-feasibility.md#product-assembly-faces)
 
@@ -68,8 +83,9 @@ The modeled assemblies show stock package bodies and the modeled sockets. Proces
 
 ## Multi-board stacks
 
-See the [mated stacks with the PROG extender](#mated-stacks-with-the-prog-extender) for the
-short cable study and proposed Processing pocket.
+The [working product stack](#working-product-stack) shows the proposed
+three-body layout and under-Seed path. The renderings below show the
+native routing proof with two connector bodies and the earlier PCB outline.
 
 ![Dev v2, euT3K Mono and euT3Ks Stereo in mated and exploded views](figures/native-assemblies/native-stack-overview.webp)
 
@@ -91,7 +107,7 @@ python3 docs/eurorack/figures/publish-native-assembly-previews.py \
   docs/eurorack/figures/native-assemblies /path/to/images
 ```
 
-### Mated stacks with the PROG extender
+### Upper-PROG routing proof
 
 ![Short side-exit PROG cable study on Mono and Stereo, seated and pulled 10 mm](figures/native-assemblies/product-prog-stacks.webp)
 
@@ -101,9 +117,11 @@ and left. When the Seed3 plug moves 10 mm toward the top, the modeled bend
 shifts 5 mm sideways at constant cable length. The 4.4 mm jacket reaches
 **37.39 mm** depth with an assumed 8.6 mm centerline bend radius. The
 geometric cable screen gives **1.04 mm minimum on Mono** and **2.01 mm on
-Stereo** across the sampled withdrawal. The plug molds, cable springback
-and hand access need a fitted sample. No matching 72 mm stock lead with
-verified 17 mm panel mounts has been found.
+Stereo** across that optional withdrawal study. With the plug seated, side
+clearance is **2.64 mm** on either panel. Check the actual molds, cable
+springback and [bench assembly order](usb-c-adapter.md#bench-assembly-order)
+with a fitted sample. No matching 72 mm stock lead with verified 17 mm
+panel mounts has been found.
 
 The stock 200 mm **MODDIY CO1083** has the 17 mm pattern and a straight
 Seed3 plug. Its photo suggests **30.6–34.6 mm** from the face to first flex,
