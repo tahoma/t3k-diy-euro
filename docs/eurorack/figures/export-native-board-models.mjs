@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Export native board GLBs and the three J1/J2 trial assemblies.
+// Export native board GLBs and the two product stack assemblies.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -17,7 +17,7 @@ export const nativeBoards = [
     { id: 'mono-io', project: 'mono-v1-io' },
     { id: 'stereo-io', project: 'stereo-v1-io' },
 ];
-const assemblies = ['dev-v2-mated.glb', 'mono-mated.glb', 'stereo-mated.glb'];
+const assemblies = ['mono-mated.glb', 'stereo-mated.glb'];
 
 export function kicadModelDirectory(requested) {
     const directory = resolve(requested || process.env.KICAD10_3DMODEL_DIR ||
@@ -26,26 +26,27 @@ export function kicadModelDirectory(requested) {
     return directory;
 }
 
+
 function withSeed(board) {
     const seed = join(root, 'hardware/pcb/3d-models/ES_Daisy_Seed3_Rev5.step');
     assert(statSync(seed).isFile(), `Missing Seed3 model: ${seed}`);
     let sockets = 0;
     const fitted = board.replace(/^\t\(footprint [\s\S]*?^\t\)$/gm, footprint => {
-        if (!footprint.startsWith('\t(footprint "T3K_Processor:Seed3_Socket_') ||
-            !footprint.includes('(property "Reference" "J3"')) return footprint;
+        if (!footprint.startsWith('\t(footprint "T3K_Processor:Seed3_Harwin_M20-7852042_Pair"') ||
+            !footprint.includes('(property "Reference" "J30"')) return footprint;
         sockets++;
-        // Match the established nominal seat used by the Dev v1 assembly helper.
+        // The STEP datum is relative to H1; the nominal seat is 7.055 mm above Processing.
         return footprint.replace(/\n\t\)$/, [
             '',
             `\t\t(model ${JSON.stringify(seed)}`,
-            '\t\t\t(offset (xyz 16.65 1.45 10.50))',
+            '\t\t\t(offset (xyz 16.65 1.45 7.055))',
             '\t\t\t(scale (xyz 1 1 1))',
             '\t\t\t(rotate (xyz 0 0 -180))',
             '\t\t)',
             '\t)',
         ].join('\n'));
     });
-    assert.equal(sockets, 1, 'Expected one native Processing Seed3 socket');
+    assert.equal(sockets, 1, 'Expected one native Processing Harwin J30 landing');
     return fitted;
 }
 
@@ -79,21 +80,18 @@ function exportBoard(board, destination, env) {
 
 function main() {
     const args = process.argv.slice(2);
-    const shortProgStudy = args.includes('--short-prog-study');
-    const [output, models, ...extra] = args.filter(arg => arg !== '--short-prog-study');
+    const productsOnly = args.includes('--products');
+    const [output, models, ...extra] = args.filter(arg => arg !== '--products');
+    const boards = productsOnly ? nativeBoards.filter(({ id }) => !id.startsWith('dev-')) : nativeBoards;
     if (!output || extra.length) {
-        throw Error('Usage: node export-native-board-models.mjs OUTPUT_DIRECTORY [KICAD_3D_MODEL_DIRECTORY] [--short-prog-study]');
+        throw Error('Usage: node export-native-board-models.mjs OUTPUT_DIRECTORY [KICAD_3D_MODEL_DIRECTORY] [--products] [--short-prog-study]');
     }
     const modelDirectory = kicadModelDirectory(models);
     const env = { ...process.env, KICAD10_3DMODEL_DIR: modelDirectory };
     const work = mkdtempSync(join(tmpdir(), 't3k-native-board-models-'));
     try {
-        for (const { id, project } of nativeBoards) {
+        for (const { id, project } of boards) {
             const board = prepareNativeBoard(project, join(work, id), modelDirectory);
-            if (shortProgStudy && project === 'processor') {
-                execFileSync('python3', [join(figures, 'prog_cable_route.py'), '--processor-outline', board],
-                    { stdio: 'inherit' });
-            }
             exportBoard(board, join(work, `${id}.glb`), env);
         }
         execFileSync(process.execPath, [join(figures, 'assemble-native-kicad-glb.mjs'), work],
@@ -101,7 +99,7 @@ function main() {
 
         const destination = resolve(output);
         mkdirSync(destination, { recursive: true });
-        for (const file of [...nativeBoards.map(({ id }) => `${id}.glb`), ...assemblies]) {
+        for (const file of [...boards.map(({ id }) => `${id}.glb`), ...assemblies]) {
             copyFileSync(join(work, file), join(destination, file));
         }
     } finally {

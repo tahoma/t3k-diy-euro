@@ -271,7 +271,7 @@
 		)
 	)
 	(text "Stereo v1 fixed front-end ID • 0x2" (at 25.4 24.13 0) (effects (font (size 2.29 2.29) (bold yes)) (justify left top)) (uuid "100e2f8b-ef74-5dc2-a3d7-c3a123425e8d"))
-	(text "J2.19 sense to Seed A7 / D22 / H29, J2.20 analog return" (at 25.4 31.75 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "b163b648-80ac-58fe-8a2e-72299796c004"))
+	(text "J1.19 sense to Seed A7 / D22 / H29, J1.20 analog return" (at 25.4 31.75 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "b163b648-80ac-58fe-8a2e-72299796c004"))
 	(hierarchical_label "FRONTEND_ID_ADC" (shape passive) (at 83.82 73.66 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "a55e1d97-3c70-5c7e-9b3f-0a1299228592"))
 	(wire (pts (xy 83.82 73.66) (xy 129.54 73.66)) (stroke (width 0) (type default)) (uuid "21b0fc33-2e58-504a-b44e-ddd4d46c8fe9"))
 	(junction (at 129.54 73.66) (diameter 0) (color 0 0 0 0) (uuid "9971166e-7dc3-5512-adfd-f2ad7053d4e1"))

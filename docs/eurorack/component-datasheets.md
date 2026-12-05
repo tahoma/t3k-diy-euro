@@ -170,6 +170,15 @@ Preserve through-hole connectors, pots, encoder, switches and jacks.
 
 [Under-Seed placement and seating study](usb-c-adapter.md#under-seed-ribbon-return)
 
+### Product mating candidates
+
+| Candidate                                        | Datasheet or drawing                                                                                                                                                                           | Use in the review                                                               |
+| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Samtec `DWM-11-01-G-D-210` / `DWM-07-01-G-D-210` | [DWM body and shoulder](https://suddendocs.samtec.com/catalog_english/dwm.pdf) · [Land pattern](https://suddendocs.samtec.com/prints/dwm-th.pdf)                                               | Processing J1 and J2/J3. Check exact order-code availability in kit quantities. |
+| Samtec `SLM-111-01-G-D` / `SLM-107-01-G-D`       | [22 contacts](https://www.samtec.com/products/slm-111-01-g-d) · [14 contacts](https://www.samtec.com/products/slm-107-01-g-d) · [Land pattern](https://suddendocs.samtec.com/prints/slm-d.pdf) | Mono/Stereo J1 and J2/J3. Check retention and mating on the #110 coupon.        |
+
+[Native connector review](product-placement.md)
+
 ### Compact J1/J2 review
 
 | Candidate                        | Datasheet or drawing                                                                                                                                                                                                                | Use in the review                                                                                                                                             |

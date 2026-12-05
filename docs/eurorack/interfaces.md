@@ -9,7 +9,7 @@ The [v1 inter-board draft](dev-v1-board-interface.md) assigns PCB ownership and 
 contact identifiers for the shared processor and three I/O boards. References to logical
 `J1.n` and `J2.n` in this document use that pinout. The
 [working product stack](usb-c-adapter.md#shared-mechanical-placement-and-seating)
-redistributes the 50 contacts across three physical mates.
+includes the pin-by-pin numbering rule for the native 22/14/14 product mates.
 
 ## Panel names and parameter order
 

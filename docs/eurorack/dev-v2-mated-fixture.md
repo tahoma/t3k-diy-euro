@@ -21,7 +21,7 @@ by channel. PRESET, SEL and SEL.CV are on the left. The bottom row
 reads IN.L → OUT.L, then IN.R → OUT.R, with a stacked channel heading
 between each jack pair. The white S/N box near the
 lower edge is 26 × 4.3 mm and accepts a fine-tip permanent marker.
-[Board previews](board-mockups.md#multi-board-stacks)
+[Dev v2 board previews](board-mockups.md#assembled-isometric-boards)
 
 | Area                  | Current capture                                                                   |
 | --------------------- | --------------------------------------------------------------------------------- |

@@ -5,29 +5,30 @@ import argparse
 import json
 from math import dist, isclose
 from pathlib import Path
+from runpy import run_path
 
 import pcbnew
 
 
 ROOT = Path(__file__).resolve().parents[1]
 HARDWARE = ROOT / "hardware" / "eurorack"
-PANEL = ROOT / "hardware/panel/concept/wide-placement/layout-centers.json"
+PANEL = ROOT / "hardware/panel/concept/wide-placement"
 PLACEMENT = HARDWARE / "cv-placement/two-board/wide-placement.json"
 
 COMMON = {
     "display": ("DS1230", None),
     "pot_preset": ("SW31", 3.0),
     "cv_preset": ("J1101", 3.2),
-    "toggle_l": ("SW1", 3.175),
+    "toggle_l": ("SW1", 3.0),
     "gate_l": ("J21", 3.2),
-    "led_l": ("D1200", 1.5),
+    "led_l": ("D1200", 1.0),
     "audio_in_l": ("J201", 3.2),
     "audio_out_l": ("J202", 3.2),
 }
 STEREO = {
-    "toggle_r": ("SW2", 3.175),
+    "toggle_r": ("SW2", 3.0),
     "gate_r": ("J27", 3.2),
-    "led_r": ("D1210", 1.5),
+    "led_r": ("D1210", 1.0),
     "audio_in_r": ("J211", 3.2),
     "audio_out_r": ("J212", 3.2),
 }
@@ -51,8 +52,23 @@ def mechanical_center(footprint, radius):
     return pcbnew.ToMM(markers[0].GetCenter())
 
 
+def panel_specs():
+    layout_source = run_path(str(PANEL / "generate-bottom-prog.py"))
+    baseline = layout_source["read"]("layout-centers.json")
+    study = layout_source["read"]("bottom-prog.json")
+    panels = {}
+    for variant in ("mono", "stereo"):
+        layout, = layout_source["panel_model"](variant, baseline, study)["layouts"]
+        panels[variant] = (
+            baseline[variant]["width_mm"],
+            {part["id"]: part for part in layout["placements"]},
+        )
+    return panels
+
+
 def check(board, panel, datum, controls):
-    x_origin = datum[0] - panel["width_mm"] / 2
+    width, placements = panel
+    x_origin = datum[0] - width / 2
     y_origin = datum[1]
     errors = []
     pot_angles = {}
@@ -62,17 +78,20 @@ def check(board, panel, datum, controls):
             errors.append(f"{name} is missing footprint {reference}")
             continue
         angle = round(footprint.GetOrientationDegrees(), 3) % 360
+        part = placements[name]
         if reference.startswith("J"):
             if angle % 90:
                 errors.append(f"{reference} {name} has a non-cardinal jack angle of {angle:g}°")
-            elif angle != panel["jack_angles_deg"][name]:
-                drawn_angle = panel["jack_angles_deg"][name]
+            elif angle != (drawn_angle := -part["rotation_deg"] % 360):
                 errors.append(f"{reference} {name} angle {angle:g}° should match the drawing at {drawn_angle:g}°")
+        if name.startswith(("toggle_", "led_")):
+            expected_angle = -part.get("rotation_deg", 0) % 360
+            if angle != expected_angle:
+                errors.append(f"{reference} {name} angle {angle:g}° should be {expected_angle:g}°")
         if reference.startswith("RV"):
             pot_angles[reference] = angle
 
-        x, y = panel["centers"][name]
-        expected = (x_origin + x, y_origin + y)
+        expected = (x_origin + part["x_mm"], y_origin + part["y_mm"])
         actual = mechanical_center(footprint, radius)
         if dist(actual, expected) > 0.01:
             errors.append(
@@ -105,7 +124,7 @@ def rear_geometry(board, datum, controls):
         )
 
     bodies = {}
-    for reference in ("J1", "J2"):
+    for reference in ("J1", "J2", "J3"):
         footprint = board.FindFootprintByReference(reference)
         body, = [
             shape for shape in footprint.GraphicalItems()
@@ -124,7 +143,7 @@ def main():
         parser.add_argument(f"--{variant}", type=Path, default=HARDWARE / stem / f"t3k-euro-{stem}.kicad_pcb")
     parser.add_argument("--rear-geometry", type=Path, help="Write the registered rear-projection source")
     args = parser.parse_args()
-    panel = json.loads(PANEL.read_text())
+    panel = panel_specs()
     datum = json.loads(PLACEMENT.read_text())["panelDatum"]
     failed = False
     projections = {}

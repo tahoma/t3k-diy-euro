@@ -1,0 +1,650 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="1038" viewBox="0 0 190 173">
+<rect width="190" height="173" fill="#15262a"/>
+<style>text{font-family:Arial,sans-serif}.board{font-size:3.35px;fill:#edf4f7;font-weight:700}.mate{font-size:1.85px;fill:#15262a;font-weight:700}.seed{font-size:2.3px}.meta{font-size:2.7px;fill:#cedde1}</style>
+<text x="8" y="9" fill="#edf4f7" font-size="5" font-weight="700">Product PCB floorplan</text>
+<text x="34" y="19" text-anchor="middle" class="board">euT3K Mono I/O</text>
+<polygon points="14.330,30.500 53.670,30.500 53.670,146.000 40.750,146.000 40.750,137.500 27.250,137.500 27.250,146.000 14.330,146.000 14.330,30.500" fill="#22373c" stroke="#789398" stroke-width=".26"/>
+<circle cx="40.349999999999994" cy="64.9" r="2.95" fill="none" stroke="#e0e7ec" stroke-width=".34" stroke-dasharray=".7 .5"/>
+<rect x="-7.1" y="-2.49" width="14.2" height="4.98" rx=".65" fill="#e0e7ec" transform="translate(22.400000000000006 43.0) rotate(-0.0)"/>
+<rect x="-4.56" y="-2.49" width="9.12" height="4.98" rx=".65" fill="#e0e7ec" transform="translate(17.525000000000006 139.85) rotate(90.0)"/>
+<rect x="-4.56" y="-2.49" width="9.12" height="4.98" rx=".65" fill="#e0e7ec" transform="translate(50.474999999999994 139.85) rotate(-90.0)"/>
+<g fill="#4fb5a1">
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(34.250 101.000) rotate(-180)"><title>J705 · THRSH and MID</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(36.500 65.750) rotate(90)"><title>RV705 · THRSH and MID</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(46.670 101.000) rotate(-180)"><title>J706 · VOL and HIGH</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(21.330 87.000) rotate(-180)"><title>J701 · GAIN and LOW</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(34.250 87.000) rotate(-180)"><title>J702 · THRSH and MID</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(21.330 101.000) rotate(-180)"><title>J704 · GAIN and LOW</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(36.500 49.750) rotate(90)"><title>RV702 · THRSH and MID</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(23.680 65.750) rotate(90)"><title>RV704 · GAIN and LOW</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(49.320 65.750) rotate(90)"><title>RV706 · VOL and HIGH</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(46.670 87.000) rotate(-180)"><title>J703 · VOL and HIGH</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(49.320 49.750) rotate(90)"><title>RV703 · VOL and HIGH</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(23.680 49.750) rotate(90)"><title>RV701 · GAIN and LOW</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(49.330 98.500) rotate(-90)"><title>R3716 · VOL and HIGH</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(31.330 84.400) rotate(-180)"><title>R3705 · THRSH and MID</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(49.330 104.200) rotate(-0)"><title>TP711 · VOL and HIGH</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(43.930 100.900) rotate(-90)"><title>R3717 · VOL and HIGH</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(49.330 90.100) rotate(-0)"><title>TP705 · VOL and HIGH</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(42.730 76.900) rotate(-270)"><title>C705 · VOL and HIGH</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(31.630 87.100) rotate(-90)"><title>R3706 · THRSH and MID</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(37.030 90.100) rotate(-0)"><title>TP704 · THRSH and MID</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(18.730 90.100) rotate(-0)"><title>TP702 · GAIN and LOW</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(24.130 97.900) rotate(-90)"><title>R3711 · GAIN and LOW</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(18.130 101.500) rotate(-0)"><title>TP707 · GAIN and LOW</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(18.130 98.800) rotate(-0)"><title>TP708 · GAIN and LOW</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(43.930 90.100) rotate(-0)"><title>TP706 · VOL and HIGH</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(34.930 76.000) rotate(-180)"><title>C702 · THRSH and MID</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(44.530 83.200) rotate(-90)"><title>R3708 · VOL and HIGH</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(50.530 83.200) rotate(-90)"><title>R3709 · VOL and HIGH</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(31.630 90.100) rotate(-0)"><title>TP703 · THRSH and MID</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(18.430 84.400) rotate(-180)"><title>R3701 · GAIN and LOW</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(24.130 87.100) rotate(-90)"><title>R3703 · GAIN and LOW</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(23.830 90.100) rotate(-0)"><title>TP701 · GAIN and LOW</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(37.330 96.400) rotate(-180)"><title>R3714 · THRSH and MID</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(31.330 96.400) rotate(-180)"><title>R3713 · THRSH and MID</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(20.530 76.000) rotate(-180)"><title>C700 · GAIN and LOW</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(21.430 71.200) rotate(-90)"><title>U700 · GAIN and LOW</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(41.530 100.600) rotate(-0)"><title>TP710 · THRSH and MID</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(34.030 71.200) rotate(-90)"><title>U701 · THRSH and MID</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(28.630 97.900) rotate(-90)"><title>R3715 · THRSH and MID</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(50.530 76.900) rotate(-90)"><title>C704 · VOL and HIGH</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(37.030 87.100) rotate(-270)"><title>R3704 · THRSH and MID</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(42.430 143.800) rotate(-0)"><title>TP1 · Processing board interface</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(37.630 98.500) rotate(-0)"><title>TP709 · THRSH and MID</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(43.630 98.200) rotate(-180)"><title>R3718 · VOL and HIGH</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(48.730 83.200) rotate(90)"><title>R3707 · VOL and HIGH</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(16.030 100.900) rotate(-270)"><title>R3710 · GAIN and LOW</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(34.930 78.100) rotate(-180)"><title>C703 · THRSH and MID</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(18.430 96.700) rotate(-180)"><title>R3712 · GAIN and LOW</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(20.530 78.100) rotate(-180)"><title>C701 · GAIN and LOW</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(44.830 138.100) rotate(-0)"><title>TP2 · Processing board interface</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(49.930 101.500) rotate(-0)"><title>TP712 · VOL and HIGH</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(46.630 75.400) rotate(-90)"><title>U702 · VOL and HIGH</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(18.730 87.100) rotate(90)"><title>R3702 · GAIN and LOW</title></rect>
+</g>
+<g fill="#ef9297">
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(16.930 131.800) rotate(-90)"><title>D21 · Left bypass controls</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(33.650 129.000) rotate(-0)"><title>D1200 · FX left</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(25.330 141.100) rotate(-180)"><title>C22 · Left bypass controls</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(19.930 133.300) rotate(-90)"><title>R26 · Left bypass controls</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(40.460 129.000) rotate(-180)"><title>J21 · Left bypass controls</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(29.830 122.800) rotate(-180)"><title>R25 · Left bypass controls</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(27.790 129.000) rotate(-0)"><title>SW1 · Left bypass controls</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(31.030 135.100) rotate(-180)"><title>C21 · Left bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(39.730 136.000) rotate(-180)"><title>R33 · Left bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(43.030 115.000) rotate(-90)"><title>R1200 · FX left</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(22.630 136.900) rotate(-90)"><title>R24 · Left bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(24.430 143.200) rotate(-180)"><title>R30 · Left bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(16.930 133.600) rotate(-180)"><title>R20 · Left bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(16.330 120.700) rotate(-270)"><title>R29 · Left bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(24.130 133.000) rotate(-0)"><title>R28 · Left bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(46.330 133.900) rotate(-0)"><title>TP201 · Left bypass controls</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(32.830 125.200) rotate(-90)"><title>Q1 · Left bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(43.630 134.200) rotate(-90)"><title>D20 · Left bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(17.530 127.900) rotate(-90)"><title>R23 · Left bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(16.330 109.900) rotate(-90)"><title>D22 · Left bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(46.630 127.300) rotate(-0)"><title>R1201 · FX left</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(28.330 124.600) rotate(-0)"><title>C20 · Left bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(31.030 128.800) rotate(-90)"><title>Q1200 · FX left</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(31.330 132.400) rotate(-180)"><title>R22 · Left bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(19.930 129.100) rotate(-270)"><title>R21 · Left bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(19.630 123.400) rotate(-0)"><title>R1202 · FX left</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(34.630 134.800) rotate(-180)"><title>R27 · Left bypass controls</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(23.830 127.900) rotate(-90)"><title>U3 · Left bypass controls</title></rect>
+</g>
+<g fill="#e8bc66">
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(21.330 115.000) rotate(-180)"><title>J201 · Left audio jacks</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(46.670 115.000) rotate(-180)"><title>J202 · Left audio jacks</title></rect>
+</g>
+<g fill="#b9aaf4">
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(25.180 37.050) rotate(-0)"><title>DS1230 · Preset display and driver</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(50.530 125.500) rotate(-90)"><title>Q1100 · Plug detection and panel flag</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(34.250 115.000) rotate(-180)"><title>J1101 · SEL.CV input</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(49.330 129.100) rotate(-180)"><title>Q1101 · Plug detection and panel flag</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(43.830 38.450) rotate(-90)"><title>SW31 · SEL encoder</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(51.780 109.350) rotate(-90)"><title>R1113 · Plug detection and panel flag</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(28.030 48.400) rotate(-180)"><title>R1231 · Preset display and driver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(27.130 100.900) rotate(-180)"><title>R1109 · Guarded input and buffer</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(34.330 103.900) rotate(-0)"><title>C1105 · Guarded input and buffer</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(31.030 105.700) rotate(-90)"><title>D1102 · Guarded input and buffer</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(36.130 42.700) rotate(-0)"><title>R1221 · Display</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(43.630 129.100) rotate(-90)"><title>R1116 · Plug detection and panel flag</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(34.330 118.000) rotate(-0)"><title>C1106 · Plug detection and panel flag</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(38.830 103.300) rotate(-180)"><title>R1110 · Guarded input and buffer</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(47.530 131.200) rotate(-180)"><title>R1123 · Plug detection and panel flag</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(30.730 38.500) rotate(-180)"><title>Q1231 · Preset display and driver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(39.130 45.100) rotate(-180)"><title>C1223 · Display</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(39.730 39.100) rotate(-0)"><title>C1220 · Display</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(35.530 33.100) rotate(-270)"><title>R1237 · Preset display and driver</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(29.530 114.100) rotate(-90)"><title>U1102 · Guarded input and buffer</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(33.730 34.900) rotate(-90)"><title>R1238 · Preset display and driver</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(27.730 78.700) rotate(-90)"><title>U1230 · Preset display and driver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(24.430 46.600) rotate(-0)"><title>R1240 · Preset display and driver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(33.730 38.500) rotate(-90)"><title>C1222 · Preset display and driver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(25.630 115.000) rotate(-90)"><title>D1101 · Guarded input and buffer</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(49.330 109.300) rotate(-90)"><title>R1119 · Plug detection and panel flag</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(31.630 45.400) rotate(-0)"><title>R1235 · Preset display and driver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(36.730 132.400) rotate(-180)"><title>R1122 · Plug detection and panel flag</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(44.230 105.400) rotate(-90)"><title>R1121 · Plug detection and panel flag</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(28.030 46.600) rotate(-0)"><title>R1236 · Preset display and driver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(36.730 110.200) rotate(90)"><title>R1108 · Guarded input and buffer</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(31.930 34.900) rotate(-90)"><title>R1233 · Preset display and driver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(42.430 40.000) rotate(-90)"><title>R1222 · Display</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(28.030 33.100) rotate(-0)"><title>Q1232 · Preset display and driver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(44.830 140.800) rotate(-0)"><title>TP401 · Panel ID</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(31.630 42.400) rotate(-90)"><title>Q1230 · Preset display and driver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(35.230 44.500) rotate(-180)"><title>R1230 · Preset display and driver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(37.330 126.400) rotate(-90)"><title>D1104 · Plug detection and panel flag</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(38.230 100.900) rotate(-180)"><title>C1104 · Guarded input and buffer</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(42.130 139.900) rotate(-90)"><title>R41 · Panel ID</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(24.130 32.200) rotate(-0)"><title>R1241 · Preset display and driver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(44.230 110.500) rotate(-90)"><title>R1114 · Plug detection and panel flag</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(45.730 123.700) rotate(-180)"><title>U1104 · Plug detection and panel flag</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(31.930 32.200) rotate(-0)"><title>R1242 · Preset display and driver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(49.930 114.400) rotate(-90)"><title>R1115 · Plug detection and panel flag</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(24.130 34.000) rotate(-0)"><title>R1234 · Preset display and driver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(18.430 38.500) rotate(-90)"><title>R1239 · Preset display and driver</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(39.730 42.100) rotate(-90)"><title>U1221 · Display</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(21.430 33.100) rotate(-90)"><title>R1232 · Preset display and driver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(46.930 118.000) rotate(-180)"><title>D1103 · Plug detection and panel flag</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(40.030 111.100) rotate(-90)"><title>U1106 · Plug detection and panel flag</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(39.130 117.100) rotate(-90)"><title>U1105 · Plug detection and panel flag</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(39.130 105.700) rotate(-0)"><title>R1117 · Plug detection and panel flag</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(27.130 103.300) rotate(-180)"><title>R1107 · Guarded input and buffer</title></rect>
+</g>
+<g fill="#6ba9ed">
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(24.730 137.800) rotate(-90)"><title>U1100 · Local supply and references</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(39.030 48.450) rotate(-0)"><title>U703 · Pot references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(30.730 99.100) rotate(-90)"><title>C1103 · Local supply and references</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(27.130 108.700) rotate(-90)"><title>U1101 · Local supply and references</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(47.230 61.900) rotate(-180)"><title>U704 · Pot references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(29.530 119.200) rotate(-0)"><title>R1103 · Local supply and references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(39.430 69.100) rotate(-180)"><title>C707 · Pot references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(18.130 115.000) rotate(-90)"><title>R1105 · Local supply and references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(51.730 64.600) rotate(-90)"><title>R3723 · Pot references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(22.330 118.000) rotate(-0)"><title>C1101 · Local supply and references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(34.030 60.400) rotate(-270)"><title>R3720 · Pot references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(43.630 69.700) rotate(-90)"><title>R3724 · Pot references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(17.830 106.300) rotate(-0)"><title>D1100 · Local supply and references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(18.730 109.900) rotate(-90)"><title>R1101 · Local supply and references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(36.130 62.200) rotate(-90)"><title>C706 · Pot references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(22.630 103.900) rotate(-180)"><title>C1100 · Local supply and references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(18.730 103.900) rotate(-180)"><title>C1102 · Local supply and references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(50.230 67.900) rotate(-180)"><title>C709 · Pot references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(46.330 58.300) rotate(-180)"><title>R3721 · Pot references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(46.030 70.300) rotate(-0)"><title>TP714 · Pot references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(15.730 115.000) rotate(-270)"><title>R1106 · Local supply and references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(23.830 107.800) rotate(-90)"><title>R1104 · Local supply and references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(49.030 69.700) rotate(-180)"><title>R3722 · Pot references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(26.230 121.600) rotate(-0)"><title>R1102 · Local supply and references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(18.730 120.100) rotate(-270)"><title>R1100 · Local supply and references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(33.430 63.400) rotate(-0)"><title>TP713 · Pot references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(46.330 67.900) rotate(-180)"><title>C708 · Pot references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(39.130 61.000) rotate(-180)"><title>R3719 · Pot references</title></rect>
+</g>
+<text x="22.400000000000006" y="43.72" class="mate" text-anchor="middle">J1</text>
+<text x="17.525000000000006" y="140.57" class="mate" text-anchor="middle">J2</text>
+<text x="50.474999999999994" y="140.57" class="mate" text-anchor="middle">J3</text>
+<text x="94" y="19" text-anchor="middle" class="board">Shared Processing</text>
+<polygon points="74.500,32.000 113.500,32.000 113.500,145.000 98.000,145.000 98.000,140.640 90.000,140.640 90.000,145.000 74.500,145.000 74.500,32.000" fill="#22373c" stroke="#789398" stroke-width=".26"/>
+<circle cx="100.35" cy="64.9" r="2.95" fill="none" stroke="#e0e7ec" stroke-width=".34" stroke-dasharray=".7 .5"/>
+<rect x="81.24000000000001" y="86.20599999999999" width="5.2" height="53.34" rx=".5" fill="none" stroke="#d2dde2" stroke-width=".3" stroke-dasharray=".8 .55"/>
+<rect x="101.56" y="86.20599999999999" width="5.2" height="53.34" rx=".5" fill="none" stroke="#d2dde2" stroke-width=".3" stroke-dasharray=".8 .55"/>
+<rect x="-7.1" y="-2.49" width="14.2" height="4.98" rx=".65" fill="#e0e7ec" transform="translate(82.4 43.0) rotate(-0.0)"/>
+<rect x="-4.56" y="-2.49" width="9.12" height="4.98" rx=".65" fill="#e0e7ec" transform="translate(77.525 139.85) rotate(90.0)"/>
+<rect x="-4.56" y="-2.49" width="9.12" height="4.98" rx=".65" fill="#e0e7ec" transform="translate(110.475 139.85) rotate(-90.0)"/>
+<g fill="#6ba9ed">
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(110.800 56.100) rotate(-90)"><title>D82 · Rack power</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(110.000 51.300) rotate(-90)"><title>D80 · Rack power</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(99.000 42.100) rotate(-0)"><title>R2906 · Reference and rail qualification</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(88.000 52.100) rotate(-90)"><title>D2900 · Reference and rail qualification</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(91.000 77.500) rotate(-0)"><title>R2903 · Reference and rail qualification</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(107.400 37.500) rotate(-90)"><title>R2900 · Reference and rail qualification</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(105.600 68.300) rotate(-0)"><title>Q2900 · Reference and rail qualification</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(103.200 74.100) rotate(-0)"><title>D2902 · Reference and rail qualification</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(95.400 43.100) rotate(-0)"><title>R2907 · Reference and rail qualification</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(108.600 112.300) rotate(-90)"><title>R2 · Seed3 carrier and power</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(101.200 59.900) rotate(-0)"><title>U2900 · Reference and rail qualification</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(96.800 72.900) rotate(-0)"><title>U2901 · Reference and rail qualification</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(110.000 46.500) rotate(-90)"><title>D81 · Rack power</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(94.200 45.900) rotate(-90)"><title>R2904 · Reference and rail qualification</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(107.600 86.300) rotate(-0)"><title>C2 · Seed3 carrier and power</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(103.000 43.500) rotate(-90)"><title>D83 · Rack power</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(110.400 112.300) rotate(-90)"><title>R7 · Seed3 carrier and power</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(111.400 133.900) rotate(-0)"><title>R8 · Seed3 carrier and power</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(111.600 41.100) rotate(-90)"><title>R2913 · Reference and rail qualification</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(100.200 44.500) rotate(-0)"><title>TP81 · Rack power</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(109.800 69.500) rotate(-0)"><title>Q2902 · Reference and rail qualification</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(94.600 35.900) rotate(-0)"><title>R4 · Seed3 carrier and power</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(84.400 35.500) rotate(-0)"><title>R1 · Seed3 carrier and power</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(112.200 51.900) rotate(-90)"><title>R2915 · Reference and rail qualification</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(112.200 44.700) rotate(-90)"><title>R2912 · Reference and rail qualification</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(99.200 40.300) rotate(-0)"><title>R2905 · Reference and rail qualification</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(109.600 65.500) rotate(-90)"><title>U2902 · Reference and rail qualification</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(112.200 48.300) rotate(-90)"><title>R2916 · Reference and rail qualification</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(91.000 39.100) rotate(-0)"><title>R2909 · Reference and rail qualification</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(109.000 75.100) rotate(-0)"><title>Q2901 · Reference and rail qualification</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(93.800 49.900) rotate(-90)"><title>C2902 · Reference and rail qualification</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(109.400 61.500) rotate(-0)"><title>U2903 · Reference and rail qualification</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(103.800 37.500) rotate(-90)"><title>R2902 · Reference and rail qualification</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(94.000 34.100) rotate(-0)"><title>R5 · Seed3 carrier and power</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(108.200 56.900) rotate(-90)"><title>D2901 · Reference and rail qualification</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(95.000 66.900) rotate(-0)"><title>C2900 · Reference and rail qualification</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(97.000 60.700) rotate(-0)"><title>C2901 · Reference and rail qualification</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(92.600 42.300) rotate(-90)"><title>R2910 · Reference and rail qualification</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(106.600 139.900) rotate(-90)"><title>R6 · Seed3 carrier and power</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(109.800 38.700) rotate(-90)"><title>R2914 · Reference and rail qualification</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(105.600 37.500) rotate(-90)"><title>R2901 · Reference and rail qualification</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(102.200 86.300) rotate(-0)"><title>C1 · Seed3 carrier and power</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(109.800 42.300) rotate(-90)"><title>R2911 · Reference and rail qualification</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(82.400 142.700) rotate(-0)"><title>R3 · Seed3 carrier and power</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(95.400 41.300) rotate(-0)"><title>R2908 · Reference and rail qualification</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(104.200 71.100) rotate(-180)"><title>C83 · Rack power</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(102.000 58.300) rotate(-0)"><title>TP80 · Rack power</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(105.230 50.500) rotate(-0)"><title>J5 · Rack power</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(108.000 78.300) rotate(-0)"><title>C82 · Rack power</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(98.200 58.100) rotate(-180)"><title>C80 · Rack power</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(93.800 62.500) rotate(-0)"><title>NT1 · Seed3 carrier and power</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(108.000 72.300) rotate(-0)"><title>C81 · Rack power</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(111.400 82.900) rotate(-0)"><title>TP3 · Seed3 carrier and power</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(106.000 65.500) rotate(-90)"><title>U80 · Rack power</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(104.400 79.100) rotate(-0)"><title>TP2 · Seed3 carrier and power</title></rect>
+</g>
+<g fill="#4fb5a1">
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(92.800 130.100) rotate(-90)"><title>U2807 · LOW receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(76.800 94.900) rotate(-90)"><title>C2804 · VOL receiver</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(90.400 60.100) rotate(-0)"><title>U2810 · HIGH receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(84.600 140.500) rotate(-0)"><title>R2841 · LOW receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(77.600 118.300) rotate(-90)"><title>R2829 · VOL receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(79.400 132.100) rotate(-90)"><title>R2843 · LOW receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(108.200 34.700) rotate(-0)"><title>R60 · Front-end connectors</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(96.600 128.100) rotate(-90)"><title>R2837 · LOW receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(78.400 89.700) rotate(-90)"><title>Q2800 · GAIN receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(91.200 124.100) rotate(-90)"><title>C2807 · LOW receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(101.000 34.100) rotate(-0)"><title>R64 · Front-end connectors</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(99.000 139.900) rotate(-90)"><title>R2839 · LOW receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(87.600 80.300) rotate(-90)"><title>R2812 · THRSH receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(94.800 37.700) rotate(-0)"><title>R2851 · MID receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(76.200 82.900) rotate(-90)"><title>C2800 · GAIN receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(90.800 114.900) rotate(-90)"><title>R2813 · THRSH receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(112.200 127.500) rotate(-90)"><title>R2863 · HIGH receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(84.600 138.700) rotate(-0)"><title>R2842 · LOW receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(110.000 120.100) rotate(-0)"><title>Q2805 · HIGH receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(77.600 130.700) rotate(-90)"><title>R2844 · LOW receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(75.600 90.500) rotate(-90)"><title>R2809 · GAIN receiver</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(95.200 122.300) rotate(-90)"><title>U2811 · HIGH receiver</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(82.000 82.100) rotate(-0)"><title>U2800 · GAIN receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(91.200 101.500) rotate(-90)"><title>C2811 · HIGH receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(78.000 125.100) rotate(-0)"><title>Q2803 · LOW receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(79.400 118.500) rotate(-90)"><title>R2828 · VOL receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(102.600 142.500) rotate(-0)"><title>R2817 · THRSH receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(99.800 35.900) rotate(-0)"><title>R2858 · MID receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(75.800 128.900) rotate(-90)"><title>R2836 · LOW receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(75.800 109.700) rotate(-90)"><title>R2810 · GAIN receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(112.200 109.300) rotate(-90)"><title>R2852 · MID receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(110.000 117.100) rotate(-0)"><title>C2810 · HIGH receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(104.600 34.700) rotate(-0)"><title>R65 · Front-end connectors</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(75.800 63.700) rotate(-90)"><title>R2833 · VOL receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(77.200 98.900) rotate(-90)"><title>R2801 · GAIN receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(91.200 34.500) rotate(-90)"><title>R62 · Front-end connectors</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(108.600 132.300) rotate(-90)"><title>R2865 · HIGH receiver</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(94.000 137.100) rotate(-0)"><title>U2803 · THRSH receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(96.600 110.700) rotate(-90)"><title>R2855 · MID receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(101.800 140.500) rotate(-0)"><title>R2816 · THRSH receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(108.600 125.100) rotate(-90)"><title>R2867 · HIGH receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(91.200 97.300) rotate(-90)"><title>R2807 · GAIN receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(110.400 131.100) rotate(-90)"><title>R2864 · HIGH receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(110.000 99.100) rotate(-0)"><title>C2808 · MID receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(81.800 139.900) rotate(-90)"><title>R2840 · LOW receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(92.400 45.900) rotate(-90)"><title>R2860 · HIGH receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(79.200 98.900) rotate(-90)"><title>C2809 · MID receiver</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(92.800 91.500) rotate(-90)"><title>U2801 · GAIN receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(109.400 115.100) rotate(-0)"><title>R2834 · VOL receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(96.200 63.900) rotate(-90)"><title>C62 · CV / control</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(75.800 132.500) rotate(-90)"><title>R2846 · LOW receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(96.600 107.100) rotate(-90)"><title>R2854 · MID receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(92.400 53.300) rotate(-0)"><title>C61 · Front-end connectors</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(97.000 93.900) rotate(-90)"><title>C2802 · THRSH receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(78.600 107.900) rotate(-0)"><title>R2805 · GAIN receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(91.000 118.500) rotate(-90)"><title>R2814 · THRSH receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(95.600 39.500) rotate(-0)"><title>R2850 · MID receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(88.200 139.100) rotate(-0)"><title>R2820 · THRSH receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(78.600 115.500) rotate(-0)"><title>R2830 · VOL receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(94.000 116.500) rotate(-0)"><title>Q2801 · THRSH receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(86.000 142.300) rotate(-0)"><title>R2819 · THRSH receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(96.600 131.700) rotate(-90)"><title>R2838 · LOW receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(78.600 127.900) rotate(-0)"><title>R2845 · LOW receiver</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(94.000 83.100) rotate(-90)"><title>U2802 · THRSH receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(88.800 141.900) rotate(-90)"><title>R2818 · THRSH receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(97.000 89.700) rotate(-90)"><title>C2803 · THRSH receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(108.600 106.500) rotate(-90)"><title>R2856 · MID receiver</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(92.800 109.100) rotate(-90)"><title>U2805 · VOL receiver</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(79.200 71.100) rotate(-0)"><title>U2804 · VOL receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(97.000 114.300) rotate(-90)"><title>R2821 · THRSH receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(112.200 131.100) rotate(-90)"><title>R2870 · HIGH receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(104.600 139.700) rotate(-90)"><title>R2822 · THRSH receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(78.400 103.100) rotate(-90)"><title>Q2802 · VOL receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(78.600 106.100) rotate(-0)"><title>R2804 · GAIN receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(75.600 106.100) rotate(-90)"><title>R2803 · GAIN receiver</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(99.600 51.500) rotate(-0)"><title>U2808 · MID receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(78.600 113.700) rotate(-0)"><title>R2831 · VOL receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(112.200 123.900) rotate(-90)"><title>R2861 · HIGH receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(98.400 37.700) rotate(-0)"><title>R2849 · MID receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(79.400 110.900) rotate(-90)"><title>R2832 · VOL receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(75.600 102.500) rotate(-90)"><title>R2802 · GAIN receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(78.000 122.100) rotate(-0)"><title>C2806 · LOW receiver</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(95.200 101.300) rotate(-90)"><title>U2809 · MID receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(77.600 110.700) rotate(-90)"><title>R2825 · VOL receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(112.200 112.900) rotate(-90)"><title>R2869 · HIGH receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(105.600 55.100) rotate(-90)"><title>C60 · Front-end connectors</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(101.800 138.700) rotate(-0)"><title>R2815 · THRSH receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(110.400 127.500) rotate(-90)"><title>R2862 · HIGH receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(76.200 78.700) rotate(-90)"><title>C2805 · VOL receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(94.000 96.300) rotate(-0)"><title>R2806 · GAIN receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(75.600 86.900) rotate(-90)"><title>R2800 · GAIN receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(97.000 45.100) rotate(-0)"><title>R2857 · MID receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(91.000 37.300) rotate(-0)"><title>R63 · Front-end connectors</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(79.200 93.900) rotate(-90)"><title>C2801 · GAIN receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(77.800 61.100) rotate(-90)"><title>R2824 · VOL receiver</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(88.400 71.100) rotate(-0)"><title>U2806 · LOW receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(75.800 116.900) rotate(-90)"><title>R2827 · VOL receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(87.600 85.700) rotate(-90)"><title>R2808 · GAIN receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(102.000 39.300) rotate(-90)"><title>R2848 · MID receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(110.000 96.100) rotate(-0)"><title>Q2804 · MID receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(75.800 113.300) rotate(-90)"><title>R2826 · VOL receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(109.400 109.500) rotate(-0)"><title>R2853 · MID receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(110.400 123.900) rotate(-90)"><title>R2868 · HIGH receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(111.600 37.500) rotate(-90)"><title>R61 · Front-end connectors</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(108.600 128.700) rotate(-90)"><title>R2866 · HIGH receiver</title></rect>
+</g>
+<g fill="#ef9297">
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(83.800 63.700) rotate(-0)"><title>Q701 · Left bypass receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(84.800 56.500) rotate(-90)"><title>R702 · Left bypass receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(91.400 50.100) rotate(-90)"><title>R701 · Left bypass receiver</title></rect>
+</g>
+<g fill="#e8bc66">
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(88.200 38.100) rotate(-90)"><title>R207 · Left audio stage</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(81.400 51.900) rotate(-0)"><title>C202 · Left audio stage</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(80.000 56.100) rotate(-0)"><title>U20 · Left audio stage</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(88.600 46.900) rotate(-0)"><title>R205 · Left audio stage</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(81.400 60.300) rotate(-0)"><title>C201 · Left audio stage</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(88.600 48.700) rotate(-0)"><title>R206 · Left audio stage</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(84.000 39.100) rotate(-0)"><title>R203 · Left audio stage</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(84.400 37.300) rotate(-0)"><title>R204 · Left audio stage</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(77.400 50.700) rotate(-90)"><title>D201 · Left audio stage</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(78.600 47.100) rotate(-0)"><title>R201 · Left audio stage</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(81.400 49.300) rotate(-0)"><title>C203 · Left audio stage</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(82.200 47.100) rotate(-0)"><title>R202 · Left audio stage</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(85.400 51.900) rotate(-90)"><title>C204 · Left audio stage</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(79.200 64.300) rotate(-0)"><title>D202 · Left audio stage</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(85.400 47.700) rotate(-0)"><title>TP203 · Left audio stage</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(83.000 54.100) rotate(-0)"><title>TP201 · Left audio stage</title></rect>
+</g>
+<g fill="#b9aaf4">
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(112.400 89.900) rotate(-90)"><title>R1112 · SEL.CV receiver and display bus</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(111.600 85.500) rotate(-90)"><title>D1130 · SEL.CV receiver and display bus</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(109.400 102.900) rotate(-0)"><title>R1111 · SEL.CV receiver and display bus</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(112.400 65.700) rotate(-90)"><title>R1125 · SEL.CV receiver and display bus</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(112.400 62.100) rotate(-90)"><title>R1126 · SEL.CV receiver and display bus</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(112.200 73.500) rotate(-90)"><title>C1111 · SEL.CV receiver and display bus</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(112.200 102.100) rotate(-90)"><title>R1132 · SEL.CV receiver and display bus</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(103.800 80.100) rotate(-90)"><title>U1103 · SEL.CV receiver and display bus</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(112.200 80.700) rotate(-90)"><title>C1109 · SEL.CV receiver and display bus</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(109.600 91.100) rotate(-90)"><title>U1106 · SEL.CV receiver and display bus</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(110.400 105.900) rotate(-90)"><title>R1130 · SEL.CV receiver and display bus</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(109.400 101.100) rotate(-0)"><title>R1131 · SEL.CV receiver and display bus</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(112.200 105.700) rotate(-90)"><title>R1118 · SEL.CV receiver and display bus</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(109.000 81.100) rotate(-0)"><title>Q1103 · SEL.CV receiver and display bus</title></rect>
+</g>
+<text x="94" y="112.746" fill="#e0e7ec" class="seed" text-anchor="middle">Seed3</text>
+<text x="82.4" y="43.72" class="mate" text-anchor="middle">J1</text>
+<text x="77.525" y="140.57" class="mate" text-anchor="middle">J2</text>
+<text x="110.475" y="140.57" class="mate" text-anchor="middle">J3</text>
+<text x="154" y="19" text-anchor="middle" class="board">euT3Ks Stereo I/O</text>
+<polygon points="129.250,30.500 178.750,30.500 178.750,146.000 160.750,146.000 160.750,137.500 147.250,137.500 147.250,146.000 129.250,146.000 129.250,30.500" fill="#22373c" stroke="#789398" stroke-width=".26"/>
+<circle cx="160.35" cy="64.9" r="2.95" fill="none" stroke="#e0e7ec" stroke-width=".34" stroke-dasharray=".7 .5"/>
+<rect x="-7.1" y="-2.49" width="14.2" height="4.98" rx=".65" fill="#e0e7ec" transform="translate(142.4 43.0) rotate(-0.0)"/>
+<rect x="-4.56" y="-2.49" width="9.12" height="4.98" rx=".65" fill="#e0e7ec" transform="translate(137.525 139.85) rotate(90.0)"/>
+<rect x="-4.56" y="-2.49" width="9.12" height="4.98" rx=".65" fill="#e0e7ec" transform="translate(170.475 139.85) rotate(-90.0)"/>
+<g fill="#ef9297">
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(176.550 137.500) rotate(-180)"><title>Q702 · BYP.R output</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(136.000 129.000) rotate(-0)"><title>SW1 · Left bypass controls</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(162.450 136.300) rotate(-0)"><title>Q3 · Right bypass controls</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(160.000 129.000) rotate(-0)"><title>SW2 · Right bypass controls</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(172.000 129.000) rotate(-180)"><title>J27 · Right bypass controls</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(141.400 129.000) rotate(-0)"><title>D1200 · FX left</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(131.250 122.800) rotate(-270)"><title>D22 · Left bypass controls</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(143.550 137.500) rotate(-180)"><title>Q1 · Left bypass controls</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(148.000 129.000) rotate(-180)"><title>J21 · Left bypass controls</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(165.400 129.000) rotate(-0)"><title>D1210 · FX right</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(177.750 132.700) rotate(-90)"><title>R703 · BYP.R output</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(145.650 125.200) rotate(-90)"><title>R1200 · FX left</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(168.150 120.100) rotate(-0)"><title>D50 · Right bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(164.250 133.900) rotate(-180)"><title>R52 · Right bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(141.750 135.400) rotate(-0)"><title>TP201 · Left bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(175.350 128.500) rotate(-0)"><title>TP251 · Right bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(158.250 129.700) rotate(-270)"><title>R1211 · FX right</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(158.250 126.100) rotate(-90)"><title>R1212 · FX right</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(132.150 126.700) rotate(-90)"><title>R25 · Left bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(136.350 123.400) rotate(-90)"><title>D20 · Left bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(146.550 118.300) rotate(-180)"><title>R30 · Left bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(171.750 132.100) rotate(-180)"><title>C51 · Right bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(148.050 131.800) rotate(-180)"><title>R24 · Left bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(150.150 125.200) rotate(-90)"><title>R26 · Left bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(162.750 128.800) rotate(-90)"><title>Q1210 · FX right</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(134.550 123.100) rotate(-90)"><title>R22 · Left bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(176.550 121.900) rotate(-90)"><title>R53 · Right bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(166.950 135.700) rotate(-90)"><title>R58 · Right bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(138.450 119.500) rotate(-90)"><title>R20 · Left bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(141.150 118.300) rotate(-180)"><title>R23 · Left bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(164.250 132.100) rotate(-0)"><title>C50 · Right bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(141.150 120.100) rotate(-0)"><title>C21 · Left bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(168.450 129.400) rotate(-90)"><title>R57 · Right bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(139.950 132.400) rotate(-0)"><title>D21 · Left bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(138.750 128.800) rotate(-90)"><title>Q1200 · FX left</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(174.150 120.400) rotate(-90)"><title>R55 · Right bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(177.450 129.100) rotate(-90)"><title>R56 · Right bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(143.850 119.500) rotate(-90)"><title>R1202 · FX left</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(176.550 125.500) rotate(-90)"><title>R50 · Right bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(172.950 117.700) rotate(-180)"><title>R54 · Right bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(135.750 118.300) rotate(-180)"><title>R28 · Left bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(175.050 134.200) rotate(-180)"><title>R60 · Right bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(145.650 121.600) rotate(-90)"><title>R1201 · FX left</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(160.650 133.300) rotate(-180)"><title>R59 · Right bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(134.250 130.300) rotate(-90)"><title>R21 · Left bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(133.050 120.400) rotate(-180)"><title>R33 · Left bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(150.750 128.800) rotate(-90)"><title>R29 · Left bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(167.850 133.000) rotate(-180)"><title>C52 · Right bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(144.450 133.000) rotate(-180)"><title>C20 · Left bypass controls</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(166.950 124.000) rotate(-180)"><title>U5 · Right bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(162.150 124.600) rotate(90)"><title>D52 · Right bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(160.350 123.700) rotate(-90)"><title>R1210 · FX right</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(143.550 129.400) rotate(-90)"><title>R27 · Left bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(133.950 126.700) rotate(-90)"><title>C22 · Left bypass controls</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(141.150 124.000) rotate(-180)"><title>U3 · Left bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(175.950 118.300) rotate(-270)"><title>R51 · Right bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(157.650 123.400) rotate(-180)"><title>R63 · Right bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(174.450 124.600) rotate(90)"><title>D51 · Right bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(174.750 131.500) rotate(-90)"><title>R704 · BYP.R output</title></rect>
+</g>
+<g fill="#e8bc66">
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(136.000 115.000) rotate(-180)"><title>J201 · Left audio jacks</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(148.000 115.000) rotate(-180)"><title>J211 · Right audio jacks</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(172.000 115.000) rotate(-180)"><title>J212 · Right audio jacks</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(160.000 115.000) rotate(-180)"><title>J202 · Left audio jacks</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(169.350 117.700) rotate(-0)"><title>R212 · Right audio stage</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(164.850 115.000) rotate(-90)"><title>U21 · Right audio stage</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(157.350 111.100) rotate(-0)"><title>TP212 · Right audio stage</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(167.550 109.900) rotate(-0)"><title>TP211 · Right audio stage</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(160.050 118.000) rotate(-0)"><title>C213 · Right audio stage</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(157.350 119.200) rotate(-90)"><title>R211 · Right audio stage</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(167.250 107.800) rotate(-180)"><title>C212 · Right audio stage</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(163.650 107.800) rotate(-0)"><title>R217 · Right audio stage</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(157.050 109.000) rotate(-180)"><title>R215 · Right audio stage</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(163.650 120.100) rotate(-0)"><title>C214 · Right audio stage</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(154.650 115.000) rotate(-270)"><title>R213 · Right audio stage</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(160.050 106.900) rotate(-180)"><title>R214 · Right audio stage</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(168.750 115.000) rotate(-90)"><title>C211 · Right audio stage</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(169.650 111.400) rotate(90)"><title>R216 · Right audio stage</title></rect>
+</g>
+<g fill="#4fb5a1">
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(154.000 87.000) rotate(-180)"><title>J702 · THRSH and MID</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(154.000 101.000) rotate(-180)"><title>J705 · THRSH and MID</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(169.250 87.000) rotate(-180)"><title>J703 · VOL and HIGH</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(171.750 49.750) rotate(90)"><title>RV703 · VOL and HIGH</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(169.250 101.000) rotate(-180)"><title>J706 · VOL and HIGH</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(141.250 49.750) rotate(90)"><title>RV701 · GAIN and LOW</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(171.750 65.750) rotate(90)"><title>RV706 · VOL and HIGH</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(156.500 65.750) rotate(90)"><title>RV705 · THRSH and MID</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(138.750 87.000) rotate(-180)"><title>J701 · GAIN and LOW</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(141.250 65.750) rotate(90)"><title>RV704 · GAIN and LOW</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(138.750 101.000) rotate(-180)"><title>J704 · GAIN and LOW</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(156.500 49.750) rotate(90)"><title>RV702 · THRSH and MID</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(165.450 83.200) rotate(-90)"><title>R3709 · VOL and HIGH</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(149.550 31.800) rotate(-0)"><title>C1223 · CV / control</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(156.750 104.200) rotate(-0)"><title>TP710 · THRSH and MID</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(136.050 90.100) rotate(-0)"><title>TP702 · GAIN and LOW</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(151.350 104.200) rotate(-0)"><title>TP709 · THRSH and MID</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(152.250 70.300) rotate(-180)"><title>C703 · THRSH and MID</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(133.050 42.700) rotate(-0)"><title>C1222 · CV / control</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(156.150 83.200) rotate(-90)"><title>R3705 · THRSH and MID</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(172.350 98.200) rotate(-180)"><title>R3718 · VOL and HIGH</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(151.350 100.900) rotate(-90)"><title>R3713 · THRSH and MID</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(141.750 32.800) rotate(-90)"><title>U1221 · CV / control</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(134.850 76.900) rotate(-90)"><title>C701 · GAIN and LOW</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(132.450 49.300) rotate(-90)"><title>R1222 · CV / control</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(141.750 98.200) rotate(-180)"><title>R3711 · GAIN and LOW</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(142.650 76.900) rotate(-90)"><title>C700 · GAIN and LOW</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(138.750 75.400) rotate(-90)"><title>U700 · GAIN and LOW</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(156.750 90.100) rotate(-0)"><title>TP704 · THRSH and MID</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(131.850 53.800) rotate(-180)"><title>R1242 · CV / control</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(163.650 109.900) rotate(-180)"><title>D211 · CV / control</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(151.050 98.200) rotate(-180)"><title>R3714 · THRSH and MID</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(166.650 100.900) rotate(-90)"><title>R3716 · VOL and HIGH</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(141.450 104.200) rotate(-0)"><title>TP707 · GAIN and LOW</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(136.650 83.200) rotate(-270)"><title>R3701 · GAIN and LOW</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(166.650 104.200) rotate(-0)"><title>TP711 · VOL and HIGH</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(138.150 31.600) rotate(-0)"><title>R1230 · CV / control</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(151.350 90.100) rotate(-0)"><title>TP703 · THRSH and MID</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(172.050 90.100) rotate(-0)"><title>TP706 · VOL and HIGH</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(130.650 46.300) rotate(-90)"><title>R1221 · CV / control</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(133.650 32.800) rotate(-90)"><title>C1220 · CV / control</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(133.350 138.400) rotate(-0)"><title>TP2 · Processing board interface</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(165.450 76.900) rotate(-90)"><title>C704 · VOL and HIGH</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(146.550 64.300) rotate(-180)"><title>U1230 · CV / control</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(151.950 83.200) rotate(-90)"><title>R3704 · THRSH and MID</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(169.350 75.400) rotate(-90)"><title>U702 · VOL and HIGH</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(142.650 83.200) rotate(-270)"><title>R3703 · GAIN and LOW</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(173.250 76.900) rotate(-90)"><title>C705 · VOL and HIGH</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(156.750 100.900) rotate(-90)"><title>R3715 · THRSH and MID</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(172.050 100.900) rotate(-90)"><title>R3717 · VOL and HIGH</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(136.050 104.200) rotate(-0)"><title>TP708 · GAIN and LOW</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(141.450 90.100) rotate(-0)"><title>TP701 · GAIN and LOW</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(166.650 90.100) rotate(-0)"><title>TP705 · VOL and HIGH</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(136.050 100.900) rotate(-90)"><title>R3710 · GAIN and LOW</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(150.150 83.200) rotate(-90)"><title>R3706 · THRSH and MID</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(141.450 100.900) rotate(-90)"><title>R3712 · GAIN and LOW</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(150.150 76.900) rotate(-90)"><title>C702 · THRSH and MID</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(140.850 83.200) rotate(-90)"><title>R3702 · GAIN and LOW</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(172.050 104.200) rotate(-0)"><title>TP712 · VOL and HIGH</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(156.750 115.000) rotate(-90)"><title>D212 · CV / control</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(133.650 133.600) rotate(-0)"><title>TP1 · Processing board interface</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(167.250 83.200) rotate(-90)"><title>R3707 · VOL and HIGH</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(151.650 42.200) rotate(-90)"><title>Q1232 · CV / control</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(154.050 75.400) rotate(-90)"><title>U701 · THRSH and MID</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(171.450 83.200) rotate(-90)"><title>R3708 · VOL and HIGH</title></rect>
+</g>
+<g fill="#b9aaf4">
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(131.250 136.300) rotate(-0)"><title>U1106 · Plug detection and panel flag</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(169.050 38.450) rotate(-90)"><title>SW31 · SEL encoder</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(140.450 37.050) rotate(-0)"><title>DS1230 · Preset display and driver</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(155.600 38.450) rotate(-180)"><title>J1101 · SEL.CV input</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(156.450 59.800) rotate(-270)"><title>R1239 · Preset display and driver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(136.350 56.800) rotate(-90)"><title>R1241 · Preset display and driver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(131.850 33.100) rotate(-90)"><title>R1235 · Preset display and driver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(131.550 56.500) rotate(-270)"><title>R1237 · Preset display and driver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(137.250 59.500) rotate(-180)"><title>R1232 · Preset display and driver</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(175.050 46.600) rotate(-180)"><title>Q1101 · Plug detection and panel flag</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(133.050 52.000) rotate(-180)"><title>R1231 · Preset display and driver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(155.550 41.500) rotate(-0)"><title>C1105 · Guarded input and buffer</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(154.650 54.400) rotate(-90)"><title>U1104 · Plug detection and panel flag</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(168.150 53.200) rotate(-90)"><title>R1116 · Plug detection and panel flag</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(135.450 54.100) rotate(-180)"><title>R1238 · Preset display and driver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(132.750 35.800) rotate(-0)"><title>R1233 · Preset display and driver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(167.250 39.100) rotate(-90)"><title>R1117 · Plug detection and panel flag</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(160.650 47.500) rotate(-90)"><title>U1105 · Plug detection and panel flag</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(164.550 32.800) rotate(-180)"><title>R1107 · Guarded input and buffer</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(167.250 46.900) rotate(-90)"><title>C1106 · Plug detection and panel flag</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(131.250 39.100) rotate(-90)"><title>R1234 · Preset display and driver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(161.550 56.800) rotate(-90)"><title>R1115 · Plug detection and panel flag</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(162.150 53.200) rotate(-0)"><title>D1104 · Plug detection and panel flag</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(164.250 36.700) rotate(-90)"><title>R1121 · Plug detection and panel flag</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(159.450 32.200) rotate(-0)"><title>R1110 · Guarded input and buffer</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(130.350 49.900) rotate(-90)"><title>R1240 · Preset display and driver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(145.950 38.500) rotate(-180)"><title>Q1230 · Preset display and driver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(142.050 139.300) rotate(-180)"><title>R42 · Panel ID</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(164.850 43.900) rotate(-90)"><title>D1103 · Plug detection and panel flag</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(168.450 57.100) rotate(-180)"><title>R1119 · Plug detection and panel flag</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(169.650 39.100) rotate(-270)"><title>R1114 · Plug detection and panel flag</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(174.450 63.400) rotate(-0)"><title>Q1100 · Plug detection and panel flag</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(134.250 47.800) rotate(-90)"><title>C1104 · Guarded input and buffer</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(151.350 46.900) rotate(-0)"><title>D1102 · Guarded input and buffer</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(130.350 42.700) rotate(-90)"><title>R1236 · Preset display and driver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(170.550 53.200) rotate(-270)"><title>R1113 · Plug detection and panel flag</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(158.850 38.200) rotate(-90)"><title>D1101 · Guarded input and buffer</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(151.050 36.520) rotate(-270)"><title>U1102 · Guarded input and buffer</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(172.350 41.200) rotate(-90)"><title>R1123 · Plug detection and panel flag</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(160.650 60.700) rotate(-180)"><title>R1122 · Plug detection and panel flag</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(133.350 39.100) rotate(-90)"><title>R1109 · Guarded input and buffer</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(145.650 33.100) rotate(-0)"><title>Q1231 · Preset display and driver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(144.450 135.400) rotate(-0)"><title>TP402 · Panel ID</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(137.250 33.700) rotate(-180)"><title>R1108 · Guarded input and buffer</title></rect>
+</g>
+<g fill="#6ba9ed">
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(132.450 44.500) rotate(90)"><title>U1101 · Local supply and references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(171.750 63.100) rotate(-90)"><title>R3721 · Pot references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(172.050 68.500) rotate(-90)"><title>R3723 · Pot references</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(146.550 51.100) rotate(-270)"><title>U1100 · Local supply and references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(152.850 61.900) rotate(-180)"><title>R1106 · Local supply and references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(166.050 70.300) rotate(-0)"><title>TP714 · Pot references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(160.650 69.400) rotate(-0)"><title>TP713 · Pot references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(160.950 72.400) rotate(-90)"><title>R3719 · Pot references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(153.150 59.500) rotate(-180)"><title>R1103 · Local supply and references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(162.750 69.700) rotate(-90)"><title>R3720 · Pot references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(167.550 67.900) rotate(-180)"><title>C709 · Pot references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(141.150 52.300) rotate(-180)"><title>R1100 · Local supply and references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(138.450 56.200) rotate(-90)"><title>R1105 · Local supply and references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(139.050 47.500) rotate(-180)"><title>R1104 · Local supply and references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(156.750 70.300) rotate(-180)"><title>C706 · Pot references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(154.650 67.900) rotate(-180)"><title>C707 · Pot references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(140.850 56.200) rotate(-90)"><title>R1101 · Local supply and references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(146.550 57.100) rotate(-90)"><title>C1102 · Local supply and references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(149.850 53.200) rotate(-90)"><title>D1100 · Local supply and references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(144.150 47.500) rotate(-0)"><title>R1102 · Local supply and references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(170.250 68.500) rotate(-90)"><title>R3722 · Pot references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(164.550 66.700) rotate(-90)"><title>C708 · Pot references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(136.650 52.300) rotate(-180)"><title>C1100 · Local supply and references</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(161.550 76.600) rotate(90)"><title>U703 · Pot references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(140.850 62.200) rotate(-180)"><title>C1101 · Local supply and references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(171.750 59.500) rotate(-90)"><title>R3724 · Pot references</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(140.850 60.100) rotate(-0)"><title>C1103 · Local supply and references</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(167.250 61.900) rotate(-180)"><title>U704 · Pot references</title></rect>
+</g>
+<text x="142.4" y="43.72" class="mate" text-anchor="middle">J1</text>
+<text x="137.525" y="140.57" class="mate" text-anchor="middle">J2</text>
+<text x="170.475" y="140.57" class="mate" text-anchor="middle">J3</text>
+<circle cx="9" cy="155.5" r=".85" fill="#4fb5a1"/>
+<text x="11.5" y="156.5" class="meta">CV / control</text>
+<circle cx="71" cy="155.5" r=".85" fill="#e8bc66"/>
+<text x="73.5" y="156.5" class="meta">Audio</text>
+<circle cx="133" cy="155.5" r=".85" fill="#b9aaf4"/>
+<text x="135.5" y="156.5" class="meta">Preset / display</text>
+<circle cx="9" cy="160.5" r=".85" fill="#6ba9ed"/>
+<text x="11.5" y="161.5" class="meta">Power / reference</text>
+<circle cx="71" cy="160.5" r=".85" fill="#ef9297"/>
+<text x="73.5" y="161.5" class="meta">Bypass / FX</text>
+<circle cx="133" cy="160.5" r=".85" fill="#e0e7ec"/>
+<text x="135.5" y="161.5" class="meta">Mates / support</text>
+<text x="8" y="169" class="meta">Front projection of both faces. Footprint markers show placement centers. J1–J3 and the PCB edges are to scale.</text>
+</svg>

@@ -46,8 +46,7 @@ SunLED 2 mm through-hole indicator fit the modeled bypass row on both
 faces. Keep up/down toggle travel in the sketch. The LED nose sits just
 behind the face in a plain round drill.
 See the [compact bypass stack check](front-panel-z-stackup.md#compact-bypass-fit-on-both-bottom-prog-stacks)
-for the actual part drawings, pin reach and optical checks before
-changing the native PCBs.
+for the actual part drawings, pin reach and optical checks.
 
 ![Wide Mono and Stereo panels with horizontal PROG at the bottom](../../hardware/panel/concept/wide-placement/bottom-prog-fronts.png)
 
@@ -64,9 +63,7 @@ Both PRESET displays move up 1.20 mm for the 22-contact upper mate.
 The PROG center, screw pattern and rear envelope are provisional until the
 stock extender and rack clearance are checked. See the
 [shared placement and seating study](usb-c-adapter.md#shared-mechanical-placement-and-seating)
-for the connector, standoff and Seed3 coordinates. The native CAD transfer
-places those datums, compact bypass parts and the rest of the front
-hardware together after the mechanical review.
+for the connector, standoff and Seed3 coordinates. The [native placement review](board-mockups.md#native-product-placement) links those datums to the compact bypass parts and the rest of the front hardware in KiCad.
 [Editable artwork](../../hardware/panel/concept/wide-placement/bottom-prog-fronts.svg) ·
 [Study centers](../../hardware/panel/concept/wide-placement/bottom-prog.json)
 

@@ -109,18 +109,14 @@ edge by about **0.52 mm**. The bypass gate housings clear the modeled PROG
 boot by **3.00 mm** on both stacks. Check the selected solder profile,
 actual boot and simultaneous engagement on the mated coupon.
 
-| Physical mate      | Contacts from the current logical pinout |
-| ------------------ | ---------------------------------------- |
-| J1 upper, 22       | J2.1–20, J1.5 (CTRL_5V) and J1.8 (DGND)  |
-| J2 lower left, 14  | J1.1–4, J1.6–7 and J1.9–16               |
-| J3 lower right, 14 | J1.17–30                                 |
+| Physical mate      | Physical pads  | Contacts from the logical pinout      |
+| ------------------ | -------------- | ------------------------------------- |
+| J1 upper, 22       | 1–20, 21, 22   | J2.1–20, J1.5 (CTRL_5V), J1.8 (DGND)  |
+| J2 lower left, 14  | 1–4, 5–6, 7–14 | J1.1–4, J1.6–7, J1.9–16               |
+| J3 lower right, 14 | 1–14           | J1.17–30                              |
 
-Carry all **50 contacts** and keep the existing J1/J2 logical identifiers,
-electrical functions and returns. Resolve physical pad order, including
-the I²C group's adjacent digital return and connector keying, during
-placement and routing. J1/J2/J3 here identify the three physical bodies.
-Give the Seed3 socket a distinct reference when annotating the new
-Processing layout. Its existing native reference is J3.
+The three native product schematics and PCBs use this 50-contact permutation. The I²C pair on physical J2.5/.6 sits in the same 2 × 2 group as DGND on J2.3. On Mono, J1.3 grounds the unused right converter input at the I/O board and J1.7 is open. Processing J30 carries Seed3 physical contacts H1–H40. The 1.27 mm Samtec trials use a 2.54 mm row spacing, 0.66 mm finished holes on DWM and 0.80 mm on SLM. Check polarization or assembly marking, actual engagement and contact alignment with #110/#111.
+[Native seat and circuitry](board-mockups.md#native-product-placement) · [SLM land pattern](https://suddendocs.samtec.com/prints/slm-d.pdf) · [DWM land pattern](https://suddendocs.samtec.com/prints/dwm-th.pdf)
 
 The inboard support is at **X+6.35/Y40.90 mm**. It sits beside the
 ribbon and clears both mirrored two-row pot layouts.
@@ -354,7 +350,7 @@ free jacket length and front boot length need measurement.
 
 ## Cable retention and service slack
 
-The gallery's [compact cable study](board-mockups.md#upper-prog-routing-proof)
+The [compact upper-port cable study](figures/prog-short-cutout.svg)
 uses a 72 mm free jacket and one broad service bend. It specifies a left-exit
 male and a first-flex depth of 26.59 mm at the fixed front opening. The
 shallow plug lets the shared processor use an illustrative 8.52 × 12.00 mm

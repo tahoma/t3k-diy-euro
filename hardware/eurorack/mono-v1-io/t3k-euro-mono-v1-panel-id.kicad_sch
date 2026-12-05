@@ -271,7 +271,7 @@
 		)
 	)
 	(text "Mono v1 fixed front-end ID • 0x1" (at 25.4 24.13 0) (effects (font (size 2.29 2.29) (bold yes)) (justify left top)) (uuid "ef0813dc-46bd-56e7-8ded-6aa6d946fa83"))
-	(text "J2.19 sense to Seed A7 / D22 / H29, J2.20 analog return" (at 25.4 31.75 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "a42ec805-7769-5917-aff2-acafd77a24b9"))
+	(text "J1.19 sense to Seed A7 / D22 / H29, J1.20 analog return" (at 25.4 31.75 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "a42ec805-7769-5917-aff2-acafd77a24b9"))
 	(hierarchical_label "FRONTEND_ID_ADC" (shape passive) (at 83.82 73.66 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "cbdc8292-49ae-5f99-b876-5670db66dc16"))
 	(wire (pts (xy 83.82 73.66) (xy 129.54 73.66)) (stroke (width 0) (type default)) (uuid "4cfb741f-35f6-541e-af32-7e1fb955d276"))
 	(junction (at 129.54 73.66) (diameter 0) (color 0 0 0 0) (uuid "2002e187-06a3-54c8-8b5a-ed1800f80b4d"))
