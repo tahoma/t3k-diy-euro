@@ -121,6 +121,85 @@ orientations. The front screw positions still use the y = 20.25 mm trial.
 A lower Seed socket makes the rear depth credible for #20/#21; the complete
 cable and service path still require a sample.
 
+## Stock extensions with straight and side-exit plugs
+
+A straight male plug exits along the Seed3 mating axis toward the top
+rail. A low-profile 90° side-exit plug can send the jacket across the
+module in the Seed3 board plane. Either geometry can avoid the rigid
+forward leg that drives the deep central Processing cut for the UF006446.
+The faceplate receptacle still needs its own rear passage.
+
+- USBFever `UF006484` is the straight trial candidate. The listing gives
+  a 17 mm panel-mount pitch and offers a 30 cm assembly. The plug mold,
+  flange aperture and first-flex position remain to be measured.
+  [Stock listing](https://www.usbfever.com/Panel-Mount-USB-C-Female-to-USB-C-male-Extender-Cable)
+- USBFever `UF006382` offers a 30 cm **Left-Angled** variant in the same
+  approximate 17 mm mounting family. Its dimensioned seller image shows
+  a 25 × 8 mm flange and a 12.5 × 8 mm rear body. The 18.5 mm dimension
+  omits the strain-relief tail. Check the physical exit direction in the
+  Seed3 and the first-flex point on a sample. [Stock listing](https://www.usbfever.com/panel-mount-usb-cables/right-angle-usb-c-male-to-panel-mount-usb-c-female-cable) ·
+  [Dimensioned vendor image](https://www.usbfever.com/image/cache/catalog/USB%20Cables/006382-4-500x500.jpg)
+- MODDIY `CO1083` (`USB31-C-PM`) is a shorter straight-male trial at
+  20 cm with 17 mm screw spacing. The listing gives no depths for the
+  front boot or the Seed plug. [Stock listing](https://www.moddiy.com/products/5836/USB-3.1-Type-C-Male-to-Female-Extension-Cable-with-Panel-Mount-20cm.html)
+
+- MODDIY `CO1086` (`USB31C-FPC-A`) is a 30 cm side-exit alternative.
+  The dimensioned product images show the 17 mm M3 panel pattern and a
+  20 × 16 mm side-exit male mold in plan. The depth dimension and
+  first-flex position remain open. [Stock listing](https://www.moddiy.com/products/5932/USB-3.1-Type-C-10Gbps-90-Degree-Angle-Panel-Mount-Extension-Cable-30cm.html)
+
+The previously screened [win-hezhu Left Right variant](https://www.ebay.com/itm/176000574956)
+has the shorter estimated front mold among these round-cable leads.
+Use the [seller drawing](https://i.ebayimg.com/images/g/DAoAAOSwzgJiCax0/s-l1600.jpg)
+to identify the matching 25.3 × 8 mm flange. Its 21–23 mm first-flex
+estimate still depends on the strain relief in the shipped sample.
+
+For the trial Seed3 seat, the USB mouth is 35.19 mm behind the face. A
+0.5 mm allowance to the 39.8 mm limit gives either mold **4.11 mm** of
+usable projection toward the rear from the port axis. Check the entire
+straight pull and first bend before restoring Processing material. Verify
+both parts against the 4 × 9.55 mm faceplate opening, the two screws, the
+Mono display and J1, and front USB in both orientations. These are
+candidates for #20/#21, pending the actual sample dimensions.
+
+The 152 mm My Cable Mart `FE-USB2CC-PM-6IN` is a shorter straight-lead
+candidate. The supplier specifies a 4.5 mm cable. The screw spacing,
+free jacket length and front boot length need measurement.
+[Supplier listing](https://www.mycablemart.com/store/cart.php?m=product_detail&p=11336) ·
+[Supplier datasheet](https://www.mycablemart.com/products/datasheets/USB2CC-PM_spec.pdf)
+
+## Cable retention and service slack
+
+The gallery's [compact cable study](board-mockups.md#mated-stacks-with-the-prog-extender)
+uses a 72 mm free jacket and one broad service bend. It specifies a left-exit
+male and a first-flex depth of 26.59 mm at the fixed front opening. The
+shallow plug lets the shared processor use an illustrative 8.52 × 12.00 mm
+edge pocket and recover 414.2 mm² of laminate. Verify the full molded
+assembly and cable free length before changing the Processing outline.
+
+The 200 mm MODDIY CO1083 uses the correct bolt pitch. Its front mold is
+estimated by photo to reach about 30.6–34.6 mm from the face before it can
+bend. The 39.8 mm envelope leaves 28.5 mm for that first-flex point with
+an 8.6 mm radius, 4.4 mm jacket and 0.5 mm margin. This screen needs an
+actual sample to establish mold depth and usable free span.
+[Editable stock-cable section](figures/prog-stock-co1083.svg)
+
+Test the shortest stock straight or side-exit lead that can reach both
+ends with an accessible service bend. Assemble with the actual rack
+ribbon and rack rail envelope. Release hand support and any temporary
+fixtures. Reorient the module and repeat plug seating and withdrawal.
+Check that the jacket stays within 39.8 mm and clear of the boards and
+ribbon, preserves a suitable bend radius, and leaves the Seed3 plug
+fully seated without sustained side load. Record the actual routing and
+withdrawal clearance for both builds in #107.
+
+If the clearance depends on holding the cable in a particular shape,
+record that dependency. A retained route needs stock attachment hardware,
+fixed anchor locations and a free service loop at the Seed3 end. Check
+the loop under plug movement so the anchors take the cable load without
+pulling on the Seed3 receptacle. The Mono UF006446 mold interference
+still needs its own fit check.
+
 ## Bench qualification
 
 1. Establish direct-to-Seed3 USB behavior as the control. With the assembly
@@ -129,8 +208,8 @@ cable and service path still require a sample.
    absence of added CC terminations on the exact sample.
 2. Fit the candidate mount and terminated cable. Confirm that mating and
    extracting a front plug loads the mount and the panel or I/O standoffs.
-   Check the Seed plug grip and cable through seating and withdrawal with
-   the boards assembled.
+   Check the Seed plug grip and repeatable cable placement with the boards
+   assembled using the [retention and service checks](#cable-retention-and-service-slack).
 3. Start USB-only with a protected host supply. Test both front plug
    orientations with ordinary and electronically marked C-to-C host cables,
    then include an A-to-C data cable. Record CC attach, VCONN behavior, VBUS,
