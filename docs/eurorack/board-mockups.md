@@ -87,7 +87,7 @@ The [working product stack](#working-product-stack) shows the proposed
 three-body layout and under-Seed path. The renderings below show the
 native routing proof with two connector bodies and the earlier PCB outline.
 
-![Dev v2, euT3K Mono and euT3Ks Stereo in mated and exploded views](figures/native-assemblies/native-stack-overview.webp)
+[Native routing proof in mated and exploded views](figures/native-assemblies/native-stack-overview.webp)
 
 | Stack                                   | Mated view                                                 | Opposite view                                                      | Exploded view                                                    |
 | --------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------- |
@@ -109,7 +109,7 @@ python3 docs/eurorack/figures/publish-native-assembly-previews.py \
 
 ### Upper-PROG routing proof
 
-![Short side-exit PROG cable study on Mono and Stereo, seated and pulled 10 mm](figures/native-assemblies/product-prog-stacks.webp)
+[Native short side-exit PROG withdrawal study](figures/native-assemblies/product-prog-stacks.webp)
 
 The compact mockup uses a **72 mm free jacket**, a left-exit male and one
 broad service bend above the Processing PCB. The fixed front end turns up

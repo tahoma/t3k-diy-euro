@@ -30,9 +30,7 @@ rsvg-convert -z 2 "$wide/bottom-prog-fronts.svg" -o "$wide/bottom-prog-fronts.pn
 
 ## Compact fit references
 
-![Current mono and stereo sketches with screw-mounted PROG](current-layouts.png)
-
-The [editable overview](current-layouts.svg) and the individual
+The [compact reference overview](current-layouts.svg) and the individual
 [Mono](mono/6hp-mono.svg) and [Stereo](8hp-compact.svg) drawings use the same
 geometry. The individual drawings include the assumptions and calculated warnings.
 

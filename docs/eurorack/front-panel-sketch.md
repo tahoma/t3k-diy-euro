@@ -125,8 +125,6 @@ the 8 HP and 10 HP targets under #20.
 The [faceplate-to-I/O Z check](front-panel-z-stackup.md) tracks the shared mechanical datum,
 seating heights and hardware clearance for all front components.
 
-![T3K Mono and ST3K Stereo with screw-mounted PROG](../../hardware/panel/concept/current-layouts.png)
-
 The stock screw-in PROG trial puts the extender at **y = 20.25 mm**.
 The exact extender and rear clearance still need qualification. The
 [PROG fit check](#lower-prog-fit-trial) records the mounting dimensions and
