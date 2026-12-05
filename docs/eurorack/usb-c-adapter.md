@@ -232,6 +232,76 @@ A fit at the current openings remains unverified. If a stock assembly
 requires a different mount, review its envelope on both panels before
 changing the front openings or the active Processing outline.
 
+### UT8T inlet layout limits
+
+The rigid UT8T front sleeve is shared by the UT6L and UT9B builds. With a
+flush socket and the ribbon exiting inward, the sleeve occupies roughly
+15.6 mm along the panel height and overlaps the Mono display and SEL
+encoder. It also overlaps Stereo's SEL encoder and SEL.CV jack. The
+female PCB is 27.2 mm tall in that orientation. Its top clears the
+illustrative rail band by 0.64 mm at the current centers, leaving about
+0.14 mm of upward movement with 0.50 mm clearance. A translation and
+rotation screen found no fit with the current controls and rail.
+
+Changing the mount spacers alone also fails. Recessing the socket by
+4 mm clears some front controls but puts it beyond ordinary plug reach
+through the current shell-sized hole, and drives the sleeve toward the
+I/O PCB and J1. A forward projection of about 6 mm still intersects
+nearby bushing or jack geometry. At about 6.35 mm forward, the
+12.00 × 5.21 mm socket shoulder reaches the plate and exceeds the
+4.00 × 9.55 mm opening. Keeping the existing centers would require a
+coordinated rework of the inlet mount and neighboring hardware.
+[ADT-Link STEP archive](https://www.adt.link/download/UTT3-MF-20P.ZIP) ·
+[USB-IF mating dimensions](https://www.usb.org/sites/default/files/USB%20Type-C%20Spec%20R2.0%20-%20August%202019.pdf)
+
+### UT9B lower Seed3 seat
+
+![UT9B sleeve depth compared with the Processing board and rack limit](figures/ut9b-depth-study.png)
+
+With the 7.11 mm Seed3 seat, the UT9B sleeve reaches 42.19 mm from
+the face. Clearing the 39.8 mm limit by 0.50 mm takes at least **2.89 mm**
+of forward movement. A **4.22 mm** Seed3 seat places the 14.0 mm sleeve
+between the Processing rear face at 24.8 mm and the rack depth limit,
+with approximately 0.50 mm each side before tolerances. The Samtec
+short-seat trial uses a 4.57 mm socket body before the pin header.
+
+The Mill-Max 315…004 socket with 335…160 male strip demonstrates a
+**3.94 mm** replaceable through-hole seat. In the model this leaves
+**0.78 mm** to the rack depth limit and **0.22 mm** to bare Processing.
+The Seed3 underside itself clears bare Processing by 1.91 mm in the
+current model. Verify local board-side clearance through withdrawal,
+including the nearby J2 solder tails. A trial also needs round pins on the Seed3
+and a carrier thickness within the maker's 1.57 mm socket limit.
+Treat the pair as geometry evidence until single-unit availability
+is confirmed.
+[Mill-Max stack dimensions](https://www.mill-max.com/sites/default/files/external/assets/2018-03/PR685%20-%20Super%20Low%20Profile%20sockets%20315%20-%20415.pdf)
+
+Moving the whole Processing PCB forward by 2.89 mm would require
+different J1/J2 engagement and put its front face at about 20.31 mm.
+Both native I/O assemblies have modeled rear packages reaching
+20.59 mm within the board footprint. Consider a smaller carrier move
+combined with a lower Seed seat only if the rest of the UT9B assembly
+justifies revisiting the board gap. An in-plane Seed3 move can change
+plug and ribbon access. The depth limit requires a change along Z.
+
+### Ribbon passage and recovered board area
+
+The UT8T front sleeve stays ahead of the Processing PCB at the flush
+position. Its ribbon exits inboard from the front and at the left of
+the Seed3 on the rear. The Mono gap beside Processing is 0.67 mm
+against about 1.4 mm of ribbon thickness. A 50 mm stock UT6L would
+also need at least 56 mm to reach the previous right-edge pocket, or
+about 51 mm to cross over the top with the current openings, before
+bend radius. The UT9B has a comparable right-pocket length bound. A
+100 mm assembly gives more reach and needs room for the service bend.
+
+Look for an open-edge ribbon passage that can accept the factory-
+terminated cable, clear J1/J2, and accommodate plug withdrawal.
+The previous **414 mm²** recovery is a separate round-cable
+envelope result. Recovering most of the cutout is plausible with a
+small relocated passage, subject to routing the full stock ribbon and
+checking both stacks. Keep the active Processing outline provisional.
+
 ### Processing routing fit with the local pocket
 
 Tested the **8.52 × 12.00 mm** pocket on a temporary Processing PCB with
