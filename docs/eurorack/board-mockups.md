@@ -97,17 +97,24 @@ python3 docs/eurorack/figures/publish-native-assembly-previews.py \
 
 ### Mated stacks with the PROG extender
 
-![Full PROG cable on euT3K Mono and euT3Ks Stereo, seated and at the 10 mm withdrawal test position](figures/native-assemblies/product-prog-stacks.webp)
+**Clearance study.** The orange jacket follows prescribed curves. The
+model solves for equal cable length at each test position. Cable stiffness,
+springback, friction, retention and plug loads are outside that calculation.
+The perimeter layout remains an illustrative clearance case. An installed
+perimeter route would need defined capture points and a free service loop
+so the plug can move without pulling on the Seed3 receptacle.
+[Installation and sample checks](usb-c-adapter.md#cable-retention-and-service-slack)
 
-The full jacket runs up from the screw-mounted receptacle, crosses the
-upper edge, and stores length in two bows on the panel's left side. It
-wraps below the rack-power header, rises beside it, then runs back under
-the Seed3 to the folded plug. The Seed3 views use the 7.11 mm trial
-header and socket stack. The screws and front receptacle stay fixed
-during service. The plug and the first shallow bend shift 10 mm toward
-the top rail in the test pose. Each bow gives up 5 mm of path length.
+![Prescribed PROG cable poses on Mono and Stereo, with Mono plug interference shown in red](figures/native-assemblies/product-prog-stacks.webp)
 
-![PROG cable path and slack movement, with the Mono plug interference marked red](figures/native-assemblies/prog-cable-motion.webp)
+The posed path crosses the upper edge, places two bows along the panel's
+left side, then wraps below the rack-power header and returns beneath the
+Seed3. The views use the 7.11 mm trial header and socket stack. The front
+receptacle stays fixed. Moving the Seed plug and first bend 10 mm toward
+the top in the model adds 10 mm to the straight run beneath the Seed3.
+The solver removes 5 mm from each bow to show one equal-length pose.
+
+![Prescribed PROG cable shapes at two test positions, with the Mono plug interference marked red](figures/native-assemblies/prog-cable-motion.webp)
 
 **Mono service interference.** The estimated upper end of the male
 U-turn meets the fixed front receptacle mold at about **5.7 mm** of axial
@@ -123,14 +130,13 @@ boots. The straightened perimeter route requires about **287 mm Mono**
 and **292 mm Stereo** of free jacket for the full 10 mm study. Measure that
 span on the stock part. [USBFever UF006446](https://www.usbfever.com/right-angle-usb-c-male-to-panel-mount-female-cable)
 
-The jacket reaches **38.90 mm depth** with first flex assumed 26.5 mm
-behind the back of the 1.6 mm faceplate. Native board geometry yields
-0.54 mm minimum nominal jacket clearance over the sampled seated, 2.5,
-5, 7.5 and 10 mm positions. The bottom of the lower wrap lies 0.60 mm
-above the bottom edge of the faceplate. A projected rack-power mate
-leaves about 0.49 mm near the lower wrap. Verify the fitted ribbon and
-rack rails, the position of first flex, the actual bend radius, and what
-can be gripped with the module out of the rack.
+For the prescribed poses, the jacket reaches **38.90 mm depth** with
+first flex assumed 26.5 mm behind the back of the 1.6 mm faceplate. Native
+board geometry yields 0.54 mm minimum nominal jacket clearance over the
+sampled positions. The lower wrap leaves about 0.49 mm to a projected
+rack-power mate. Those gaps can disappear with small cable movement.
+Evaluate a shorter straight or side-exit lead with the fitted ribbon
+and rack rails, then decide whether any restraint is needed.
 
 ![Section through the Seed3 plug and plan of the shared Processing relief](figures/native-assemblies/prog-clearance-section.webp)
 

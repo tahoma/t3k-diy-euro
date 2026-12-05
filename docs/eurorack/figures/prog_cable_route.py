@@ -1,8 +1,9 @@
-"""Centerline screen for the stock PROG cable in the mated product boards.
+"""Prescribed cable centerlines for the PROG clearance screen.
 
-Coordinates are millimetres from panel center, top, and face. The straight
-and circular sections are defined by their tangents, so moving the plug can
-change the left-side service bows without changing the cable's length.
+Coordinates are millimetres from panel center, top, and face. The solver
+adjusts the prescribed bows to keep the same arc length at each test
+position. Cable stiffness, springback, friction and retention are outside
+this geometric model.
 """
 
 from dataclasses import dataclass

@@ -162,6 +162,31 @@ both parts against the 4 × 9.55 mm faceplate opening, the two screws, the
 Mono display and J1, and front USB in both orientations. These are
 candidates for #20/#21, pending the actual sample dimensions.
 
+## Cable retention and service slack
+
+The gallery's [perimeter loop](board-mockups.md#mated-stacks-with-the-prog-extender)
+places the jacket on two prescribed bows to screen clearances. It needs a
+mechanical retention design before it can serve as an installation route.
+The cable can spring away from the poses, bear against the rack ribbon,
+or put side load on the Seed3 receptacle. The modeled 0.90 mm rear margin
+applies to the prescribed shape.
+
+Test the shortest stock straight or side-exit lead that can reach both
+ends with an accessible service bend. Assemble with the actual rack
+ribbon and rack rail envelope. Release hand support and any temporary
+fixtures. Reorient the module and repeat plug seating and withdrawal.
+Check that the jacket stays within 39.8 mm and clear of the boards and
+ribbon, preserves a suitable bend radius, and leaves the Seed3 plug
+fully seated without sustained side load. Record the actual routing and
+withdrawal clearance for both builds in #107.
+
+If the clearance depends on holding the cable in a particular shape,
+record that dependency. A retained route needs stock attachment hardware,
+fixed anchor locations and a free service loop at the Seed3 end. Check
+the loop under plug movement so the anchors take the cable load without
+pulling on the Seed3 receptacle. The Mono UF006446 mold interference
+still needs its own fit check.
+
 ## Bench qualification
 
 1. Establish direct-to-Seed3 USB behavior as the control. With the assembly
@@ -170,8 +195,8 @@ candidates for #20/#21, pending the actual sample dimensions.
    absence of added CC terminations on the exact sample.
 2. Fit the candidate mount and terminated cable. Confirm that mating and
    extracting a front plug loads the mount and the panel or I/O standoffs.
-   Check the Seed plug grip and cable through seating and withdrawal with
-   the boards assembled.
+   Check the Seed plug grip and repeatable cable placement with the boards
+   assembled using the [retention and service checks](#cable-retention-and-service-slack).
 3. Start USB-only with a protected host supply. Test both front plug
    orientations with ordinary and electronically marked C-to-C host cables,
    then include an A-to-C data cable. Record CC attach, VCONN behavior, VBUS,

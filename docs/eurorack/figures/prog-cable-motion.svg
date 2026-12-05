@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="825" viewBox="0 0 1440 825" role="img" aria-labelledby="title desc">
-<title id="title">Where the PROG cable moves during Seed3 withdrawal</title>
-<desc id="desc">Mono and Stereo stack plans show the entire seated and withdrawn cable, with a red interference area on Mono.</desc>
+<title id="title">Prescribed PROG cable poses during Seed3 withdrawal</title>
+<desc id="desc">Clearance-study centerlines at two plug positions with the Mono mold interference marked red. Cable retention and loaded shape await verification.</desc>
 <rect width="1440" height="825" fill="#f2f5f4"/>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7553a8"/></marker></defs>
 <g font-family="Arial,sans-serif" fill="#1c3037">
-<text x="47" y="52" font-size="32" fill="#1c3037" font-weight="700">The full PROG route and its 10 mm service stroke</text>
-<text x="47" y="82" font-size="19" fill="#1c3037">View through the faceplate · panel left is at left · geometry assumes 300 mm of flexible jacket</text>
+<text x="47" y="52" font-size="32" fill="#1c3037" font-weight="700">PROG clearance study at two plug positions</text>
+<text x="47" y="82" font-size="19" fill="#1c3037">View through the faceplate · prescribed 300 mm centerlines · cable retention and plug loads unverified</text>
 <polyline points="47.00,112.00 78.00,112.00" fill="none" stroke="#c76a30" stroke-width="4"/>
 <text x="87" y="118" font-size="17" fill="#1c3037">Seated</text>
 <polyline points="185.00,112.00 216.00,112.00" fill="none" stroke="#7553a8" stroke-width="4" stroke-dasharray="7 5"/>
@@ -32,10 +32,10 @@
 <text x="308" y="344" font-size="15" fill="#435c60">First contact at about 5.7 mm</text>
 <polyline points="208.80,463.10 282.00,452.00 298.00,452.00" fill="none" stroke="#1c3037" stroke-width="1.3"/>
 <text x="308" y="457" font-size="17" fill="#1c3037" font-weight="700">Hidden run beneath Seed3</text>
-<text x="308" y="479" font-size="15" fill="#435c60">The lower lead feeds length toward the plug.</text>
+<text x="308" y="479" font-size="15" fill="#435c60">The prescribed straight section grows.</text>
 <polyline points="119.10,517.70 282.00,553.00 298.00,553.00" fill="none" stroke="#7553a8" stroke-width="1.3"/>
-<text x="308" y="558" font-size="17" fill="#7553a8" font-weight="700">Two slack bows flatten</text>
-<text x="308" y="580" font-size="15" fill="#435c60">The jacket stays the same length.</text>
+<text x="308" y="558" font-size="17" fill="#7553a8" font-weight="700">Two prescribed bows</text>
+<text x="308" y="580" font-size="15" fill="#435c60">The solver reallocates arc length.</text>
 <polyline points="165.90,684.23 282.00,665.00 298.00,665.00" fill="none" stroke="#1c3037" stroke-width="1.3"/>
 <text x="308" y="670" font-size="17" fill="#1c3037" font-weight="700">Loop crosses below the rack header</text>
 <text x="308" y="692" font-size="15" fill="#435c60">Check the fitted ribbon and rack case.</text>
@@ -58,14 +58,14 @@
 <text x="1031" y="344" font-size="15" fill="#435c60">at constant depth in this test.</text>
 <polyline points="931.80,463.10 1005.00,452.00 1021.00,452.00" fill="none" stroke="#1c3037" stroke-width="1.3"/>
 <text x="1031" y="457" font-size="17" fill="#1c3037" font-weight="700">Hidden run beneath Seed3</text>
-<text x="1031" y="479" font-size="15" fill="#435c60">The lower lead feeds length toward the plug.</text>
+<text x="1031" y="479" font-size="15" fill="#435c60">The prescribed straight section grows.</text>
 <polyline points="842.10,517.70 1005.00,553.00 1021.00,553.00" fill="none" stroke="#7553a8" stroke-width="1.3"/>
-<text x="1031" y="558" font-size="17" fill="#7553a8" font-weight="700">Two slack bows flatten</text>
-<text x="1031" y="580" font-size="15" fill="#435c60">The jacket stays the same length.</text>
+<text x="1031" y="558" font-size="17" fill="#7553a8" font-weight="700">Two prescribed bows</text>
+<text x="1031" y="580" font-size="15" fill="#435c60">The solver reallocates arc length.</text>
 <polyline points="888.90,684.23 1005.00,665.00 1021.00,665.00" fill="none" stroke="#1c3037" stroke-width="1.3"/>
 <text x="1031" y="670" font-size="17" fill="#1c3037" font-weight="700">Loop crosses below the rack header</text>
 <text x="1031" y="692" font-size="15" fill="#435c60">Check the fitted ribbon and rack case.</text>
 <polyline points="48.00,735.00 1392.00,735.00" fill="none" stroke="#a6babc" stroke-width="1"/>
 <text x="47" y="771" font-size="18" fill="#a63e40" font-weight="700">The dashed Mono pose shows the interference. It is a test position beyond the modeled stop.</text>
-<text x="47" y="800" font-size="17" fill="#1c3037">The cable and molded parts are screening geometry. Check the actual free jacket length, plug grip, and fitted rack hardware.</text>
+<text x="47" y="800" font-size="17" fill="#1c3037">The positions screen geometry. Verify the actual cable, retention, plug load and rack hardware on the assembled module.</text>
 </g></svg>

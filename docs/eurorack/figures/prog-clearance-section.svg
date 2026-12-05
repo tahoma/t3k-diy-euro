@@ -149,5 +149,5 @@ text{font-family:Arial,Helvetica,sans-serif;fill:#1b2b34}.title{font-size:34px;f
 <text x="802.00" y="789.00" class="small" >Dashed inlet outlines are estimated 8 × 14 mm rear-mold projections.</text>
 <path d="M 54.000,798.000 L 1346.000,798.000" stroke="#ced9d9"/>
 <text x="55.00" y="825.00" class="small" >Native laminate and Seed position. Plug bounds come from product photos. Section uses the proposed 7.11 mm Seed seat and the nominal 10 mm board gap.</text>
-<text x="55.00" y="846.00" class="small" >The gallery shows the full modeled cable. Check the bend radius, usable length, mold and hand clearance on a sample.</text>
+<text x="55.00" y="846.00" class="small" >The gallery shows prescribed cable poses. Verify bend radius, usable length, retention and access on a sample.</text>
 </svg>
