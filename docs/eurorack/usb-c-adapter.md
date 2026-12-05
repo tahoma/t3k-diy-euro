@@ -184,6 +184,93 @@ an 8.6 mm radius, 4.4 mm jacket and 0.5 mm margin. This screen needs an
 actual sample to establish mold depth and usable free span.
 [Editable stock-cable section](figures/prog-stock-co1083.svg)
 
+### Stock cable screen for the short route
+
+Screen the two current vertical PROG openings at their 17 mm screw pitch.
+The short-seat trial puts the Seed3 port axis at 35.19 mm behind the
+face, giving a plug up to **4.11 mm** rear projection with 0.5 mm
+clearance to the 39.8 mm plane. Treat 28.5 mm from the face as the
+first-flex limit for a rear-exit Ø4.4 mm round cable and the modeled
+8.6 mm bend radius. Measure from the faceplate to the end of the rigid
+strain relief. A front boot that redirects the cable, or a flat cable,
+needs its own bend and component clearance check.
+
+Sweeping 0–10 mm of plug travel in 1 mm steps gives a common
+**66.5–73.0 mm** free-span range for the modeled round cable route with
+0.5 mm side clearance. This screen covers the panel edges. Check the
+component, rack and grip clearances separately. Use the actual free
+length between rigid strain reliefs when comparing to a sales listing.
+
+- **ADT-Link `UT9B-UT8T-NC+BK`, side exit.** Manufacturer STEP puts the
+  14.0 mm male transition across the rear depth axis when plugged into
+  the Seed. Its rear edge reaches **42.19 mm** with the short seat.
+  The bundled mount has 19 mm pitch. MODDIY CAB123 photos show the same
+  adapter family in shorter lengths. [ADT-Link product and STEP archive](https://www.adt.link/product/UTT3-MF-20P.html) ·
+  [MODDIY CAB123](https://www.moddiy.com/products/6026/USB-3.2-Gen-2x2-20G-Type-C-Male-to-Female-Panel-Mount-Angled-Cable.html)
+- **ADT-Link `UT6A-UT8T-NC`, straight.** The rigid Seed plug stays within
+  **37.8 mm**, but the female end rules out a direct mount. The PCB slots
+  can take the existing 17 mm screw pitch with spacers. With the nose
+  flush, the rigid inward exit crosses the display/encoder and J1
+  envelopes on Mono and the encoder and J1 envelopes on Stereo. Reversing
+  the exit points it outside both panel widths. Retail photos of MODDIY
+  CAB122 show the same UT8T female board. The retail listing leaves the
+  exact wiring unspecified. [ADT-Link product and STEP archive](https://www.adt.link/product/UTT3-MF-20P.html) ·
+  [MODDIY CAB122](https://www.moddiy.com/products/6025/USB-3.2-Gen-2x2-20G-Type-C-Male-to-Female-Data-Power-Panel-Mount-Cable.html)
+- **USBFever `UF006382-SS`, side exit.** The supplier offers a left-angle
+  plug and lists about 17 mm pitch. Its length specification starts at
+  0.3 m. Request the exact free length and molded-end drawing before
+  treating the short plug as a short assembly. [USBFever listing](https://www.usbfever.com/short-right-angle-usb-c-male-to-panel-mount-usb-c-female-cable)
+
+### Existing-tooling sample inquiry
+
+Witacon lists a configurable side-exit USB 2.0 assembly with a dual-screw
+female inlet. Goochain lists a panel-mount flex assembly with configurable
+ends. Neither publishes a matching stocked SKU or small-quantity price.
+Check whether either supplier can meet the fit with existing connector
+molds and a shorter factory-terminated lead.
+[Witacon part 191](https://www.witacon.com/Over-molding-Cable/Left-Right-Angled-USB-20-CM-TO-USB-20-CF-panel-mount-cable/) ·
+[Goochain panel-mount flex](https://www.cngoochain.com/product/usb-c-panel-mount-fpc-extension-cable.html)
+
+Request a drawing and pin map, including the following.
+
+- Female mating-face and mounting datums for 1.6 mm FR-4, a
+  4.00 × 9.55 mm vertical aperture, and 17.00 mm screw pitch.
+  Show the body across the PCB passage and the location of first flex.
+- Male plug side-exit orientation, outer shape, and rear projection
+  from the Seed3 mating axis. Include the rigid strain-relief envelope.
+- Actual flexible span and bend radius with installed motion. For the
+  Ø4.4 mm round-cable trial, target 72 mm of free jacket. Quote a
+  flat lead using its drawing and rated bending plane.
+- Passive USB 2.0 data, VBUS, ground, shield, and both CC paths.
+  The assembled extender needs ordinary C-to-C insertion in either
+  orientation and USB 2.0 for CDC/DFU.
+- Delivered cost for one and five assemblies, sample lead time, minimum
+  order, and any setup or tooling charge itemized separately. Keep the
+  quote outside the baseline BOM until approved.
+
+### Processing routing fit with the local pocket
+
+Tested the **8.52 × 12.00 mm** pocket on a temporary Processing PCB with
+the native J1/J2 and Seed3 socket locations. With zones refilled, the
+pocket alone leaves the same **79 open connections** and adds three edge
+clearance flags on one F.Cu `SEL_CONTACT_PUSH` dogleg. The nominal
+clearance there is 0.351 mm against the 0.50 mm rule.
+
+A short B.Cu detour between the same F.Cu anchors clears the pocket.
+The trial uses 0.60/0.30 mm vias at (123.2834, 36.2539) and
+(123.75, 41.6625) mm, with a corner at (123.2834, 41.1959) mm.
+Check its return path before adopting the detour because the adjacent
+plane changes from In1.Cu DGND to In2.Cu AGND along the B.Cu segment.
+The recovered material also takes a 0.20 mm F.Cu route from the existing
+`CV_RX_SHUNT_N` track at (115.896, 62.0043) mm via (121.4003, 56.50) mm
+to R2834.1. That closes one connection without a layer change and stays
+over In1.Cu DGND. The native trial goes from **79 to 78** open connections
+with the same nine library-footprint warnings and zero schematic-parity
+findings. Apply the routing to the active PCB after the cable sample sets
+the actual pocket geometry.
+
+### Sample test on the mated stacks
+
 Test the shortest stock straight or side-exit lead that can reach both
 ends with an accessible service bend. Assemble with the actual rack
 ribbon and rack rail envelope. Release hand support and any temporary
