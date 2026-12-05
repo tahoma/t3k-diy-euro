@@ -17,6 +17,7 @@ STACK_VIEWS = (
     "mono-mated", "mono-mated-front", "mono-mated-exploded",
     "stereo-mated", "stereo-mated-front", "stereo-mated-exploded",
 )
+PROG_VIEWS = ("mono-prog", "stereo-prog")
 FONT = Path("/System/Library/Fonts/Supplemental/Arial.ttf")
 PAPER = "#f2f5f4"
 
@@ -25,14 +26,14 @@ def magick(*args):
     subprocess.run(["magick", *(str(arg) for arg in args)], check=True)
 
 
-def sheet(images, destination, name, columns, tiles):
+def sheet(images, destination, name, columns, tiles, height=535):
     font = os.environ.get("T3K_PREVIEW_FONT", str(FONT) if FONT.is_file() else "DejaVu-Sans")
     with tempfile.TemporaryDirectory(prefix="t3k-assembly-sheet-") as work:
         paths = []
         for i, (key, label) in enumerate(tiles):
             tile = Path(work) / f"tile-{i}.png"
-            magick(images[key], "-resize", "660x535", "-background", PAPER, "-alpha", "remove",
-                   "-gravity", "center", "-extent", "700x550", "-font", font,
+            magick(images[key], "-resize", f"660x{height}", "-background", PAPER, "-alpha", "remove",
+                   "-gravity", "center", "-extent", f"700x{height + 15}", "-font", font,
                    "-fill", "#142729", "-pointsize", "28", "-gravity", "north",
                    "-background", PAPER, "-splice", "0x54", "-annotate", "+0+14", label, tile)
             paths.append(tile)
@@ -59,6 +60,10 @@ def main():
           (("dev-v1", "Dev v1 · component side"), ("dev-v1-back", "Dev v1 · rear side")))
     sheet(images, args.output, "product-stacks", 2,
           (("mono-mated", "euT3K Mono · mated"), ("stereo-mated", "euT3Ks Stereo · mated")))
+    if all(view in images for view in PROG_VIEWS):
+        sheet(images, args.output, "product-prog-stacks", 2,
+              (("mono-prog", "euT3K · 8 HP Mono"), ("stereo-prog", "euT3Ks · 10 HP Stereo")),
+              height=850)
     sheet(images, args.output, "native-stack-overview", 3,
           (("dev-v2-mated", "Dev v2 · mated"), ("mono-mated", "euT3K Mono · mated"),
            ("stereo-mated", "euT3Ks Stereo · mated"), ("dev-v2-mated-exploded", "Dev v2 · exploded"),

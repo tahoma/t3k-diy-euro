@@ -61,6 +61,9 @@ The modeled assemblies show stock package bodies and the modeled sockets. Proces
 
 ## Multi-board stacks
 
+See the [mated stacks with the PROG extender](#mated-stacks-with-the-prog-extender) for the
+product cable bends and Processing cutout section.
+
 ![Dev v2, euT3K Mono and euT3Ks Stereo in mated and exploded views](figures/native-assemblies/native-stack-overview.webp)
 
 | Stack                                   | Mated view                                                 | Opposite view                                                      | Exploded view                                                    |
@@ -79,6 +82,55 @@ blender --background --factory-startup --python docs/eurorack/figures/render-nat
   -- /path/to/models /path/to/images
 python3 docs/eurorack/figures/publish-native-assembly-previews.py \
   docs/eurorack/figures/native-assemblies /path/to/images
+```
+
+### Mated stacks with the PROG extender
+
+![Native euT3K and euT3Ks mated stacks with the UF006446 connector bodies and local bends in orange](figures/native-assemblies/product-prog-stacks.webp)
+
+Both product stacks show the direct faceplate mount, the two stock screw
+positions, and the folded male plug seated at the Seed3. Orange shows the
+estimated connector molds and the two local cable bends. The remainder of
+the 300 mm cable and the grip envelope still need a physical fit check.
+The unprinted front plates locate the apertures. The Seed3 model uses the
+7.11 mm trial seat for this view. Other native gallery views use the
+original 10.50 mm model offset. The vendor specifies the 17 mm screw pitch
+and cable length. Mold and bend dimensions come from the photo-based fit
+study. [USBFever UF006446](https://www.usbfever.com/right-angle-usb-c-male-to-panel-mount-female-cable) ·
+[Fit inputs and measurement plan](usb-c-adapter.md#moving-the-seed3-toward-the-face)
+
+![Section through the Seed3 plug and plan of the shared Processing relief](figures/native-assemblies/prog-clearance-section.webp)
+
+The forward toe of the U-turn reaches an estimated **20.19 mm** behind
+the front face at the trial seat. The Processing PCB occupies **23.20–24.80 mm**,
+so the toe crosses its full thickness. The jacket at the Seed-side cable
+exit also reaches **22.89 mm** before bending rearward. The 7.11 mm stand-off
+under the bare Seed laminate gives the cable room to rise out of the slot
+locally. Raising the Seed enough to put the toe 0.5 mm behind the
+Processing PCB would move the estimated heel to **43.8 mm** from the
+face at the upper mold estimate. The panel receptacle uses a separate,
+smaller edge pocket.
+
+The native Processing channel is **11.18 mm wide** over panel Y **21.0–58.2 mm**.
+Its upper length reserves a 10 mm axial withdrawal toward the top rail.
+Below about Y 50 mm, the calculation reserves space for the jacket and
+its bend. A measured jacket-only lane could recover routing area on
+both sides of the bottom end. Keep the current outline provisional until
+we measure mold width, actual withdrawal, hand access and cable bend on
+both panels. The estimated rear heel is **38.29–38.69 mm**. The separate
+front bend screens from **38.4 to 40.4 mm** against the 39.8 mm depth limit.
+[Packaging #20](https://github.com/tahoma/t3k-diy-euro/issues/20) ·
+[PROG #21](https://github.com/tahoma/t3k-diy-euro/issues/21) ·
+[Assembled fit #107](https://github.com/tahoma/t3k-diy-euro/issues/107)
+
+[Editable section drawing](figures/prog-clearance-section.svg) ·
+[3D overlay and render source](figures/render-native-prog-stackups.py)
+
+```sh
+blender --background --factory-startup --python docs/eurorack/figures/render-native-prog-stackups.py \
+  -- /path/to/models hardware/panel/concept/wide-placement/layout-centers.json /path/to/prog-images
+python3 docs/eurorack/figures/publish-native-assembly-previews.py \
+  docs/eurorack/figures/native-assemblies /path/to/images /path/to/prog-images
 ```
 
 ## 8 HP Mono and 10 HP Stereo
