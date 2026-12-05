@@ -9,13 +9,15 @@ Both panels put horizontal PROG at the bottom, PRESET and SEL together
 at the top, and GAIN / THRSH / VOL above LOW / MID / HIGH. Mono keeps
 SEL.CV between IN and OUT. Stereo puts SEL.CV in the top row.
 
-The six pots share row centers at **Y34.00 and Y50.00 mm**. Mono uses
-columns at **X7.35 / 20.17 / 32.99 mm**, measured from the left edge.
+The six pots share row centers at **Y33.25 and Y49.25 mm**. The 16.00 mm
+pitch keeps the knob block together while giving the BYP row more room.
+Mono uses columns at **X7.35 / 20.17 / 32.99 mm**, measured from the left edge.
 The 12.82 mm pitch leaves **4.32 mm** between nominal Ø8.5 mm knobs and
 **0.82 mm** between Ø12 mm washers. Check finger access with adjacent
 modules and the intended knobs. Each pot sits over its corresponding
-CV column. The shared M2 support clears the nearest pot terminal by
-**0.80 mm** and the front screw head by **0.85 mm** in the nominal model.
+CV column. The upper mate clears the nearest pot by **3.89 mm** in
+projection. The M2 spacer and its front head clear the nearest pot
+by **0.63 mm** and **0.70 mm** respectively.
 
 Both faces use the same row centers and legend baselines. Keep the
 vertical spacing in the shared source so changes to fit or balance

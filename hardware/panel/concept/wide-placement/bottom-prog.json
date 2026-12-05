@@ -6,7 +6,7 @@
   "preset_display_y_mm": 13.05,
   "preset_control_y_mm": 14.45,
   "mono_parameter_columns_mm": [7.35, 20.17, 32.99],
-  "parameter_rows_mm": [34.00, 50.00],
+  "parameter_rows_mm": [33.25, 49.25],
   "signal_jack_rows_mm": {
     "parameter_cv": 77.00,
     "eq_cv": 91.00,

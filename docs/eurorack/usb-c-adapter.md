@@ -94,10 +94,10 @@ socket rows.
 
 | Body               | Panel-relative center (mm) | Processing KiCad (mm) | Orientation | Nominal clearance from envelope screen                      |
 | ------------------ | -------------------------- | --------------------- | ----------- | ----------------------------------------------------------- |
-| J1 upper, 22       | X−11.60/Y19.00             | 102.40/41.00          | Horizontal  | 0.90 mm to Mono GAIN, 0.93 mm to Stereo display             |
+| J1 upper, 22       | X−11.60/Y19.00             | 102.40/41.00          | Horizontal  | 3.89 mm to nearest pot, 0.93 mm to display tail             |
 | J2 lower left, 14  | X−16.475/Y115.85           | 97.525/137.85         | Vertical    | 0.535 mm to Harwin solder envelope and Processing side edge |
 | J3 lower right, 14 | X+16.475/Y115.85           | 130.475/137.85        | Vertical    | 0.535 mm to Harwin solder envelope and Processing side edge |
-| M2 standoff        | X+6.35/Y40.90              | 120.35/62.90          | Through Z   | 0.80 mm at the nylon body and 1.10 mm beside the ribbon |
+| M2 standoff        | X+6.35/Y40.90              | 120.35/62.90          | Through Z   | 0.63 mm at the nylon body and 1.10 mm beside the ribbon     |
 
 The lower clearance assumes **1.50 mm pad width across each outer
 Harwin tail row** and a hand-soldered joint contained within that width.
@@ -126,7 +126,7 @@ Use a **10 mm Essentra `302110059935` M2 female/female nylon standoff** with
 two **Bossard `1726552` M2 × 5 button-head screws**. The screws give
 **3.40 mm** of nominal thread engagement per end through 1.60 mm PCBs.
 The rear head is at most 1.30 mm high and sits **1.10 mm** laterally
-from the ribbon. The front head has **0.85 mm** nominal clearance
+from the ribbon. The front head has **0.70 mm** nominal clearance
 on both stacks and takes a straight 1.3 mm hex key. Keep **Ø5.90 mm all-layer copper clearances** around both
 Ø2.20 mm unplated holes.
 [Standoff drawing](https://www.mouser.com/datasheet/2/990/Essentra_462051-3517075.pdf#page=21) ·
