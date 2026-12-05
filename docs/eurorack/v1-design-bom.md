@@ -53,21 +53,22 @@ fully seated connector gap from the coupon. [Hardware drawings](component-datash
 
 ### Standalone Dev v1 DIP socket purchases
 
-The standalone bench fixture uses 28 sockets. This includes U610, U1701
-and U1720, which start empty. U20 is the only DIP socket needed for first
-power. Solder U1230 directly as an SOIC-16. The socket costs below
-cover the 28 DIP sites. The DIP ICs and PCB are separate.
+The standalone bench fixture uses 27 sockets. The U1701 MIDI and U1720
+Select Bus sockets start empty. U20 is the only DIP socket needed for
+first power. Solder U1230 directly as an SOIC-16. The DIP ICs and PCB
+are priced separately.
 [Exact socket parts and distributor prices](dev-v1-purchasing-bom.md#dip-ic-sockets)
 
 | Socket cost in USD        |     1 |      5 |      25 |     100 |       300 |       500 |     1,000 |
 | ------------------------- | ----: | -----: | ------: | ------: | --------: | --------: | --------: |
-| Per fully prepared board  | $6.74 |  $5.75 |   $5.08 |   $4.84 |     $4.49 |     $4.49 |     $4.44 |
-| Full-fixture socket order | $6.74 | $28.77 | $126.88 | $484.15 | $1,346.61 | $2,244.35 | $4,435.50 |
+| Per fully prepared board  | $6.52 |  $5.60 |   $4.88 |   $4.67 |     $4.33 |     $4.33 |     $4.28 |
+| Full-fixture socket order | $6.52 |    $28 |    $122 |    $467 |    $1,299 |    $2,164 |    $4,277 |
 
-Extended prices use each supplier's break for the exact line quantities,
-checked 2026-12-04. The DIP-8 line uses the last published 2,520-piece
-break at 300 boards and above. Confirm stock, tariffs and final prices at
-checkout. These amounts exclude shipping and tax.
+The one-board estimate uses the 2026-12-04 socket rates, carrying 23 DIP-8
+sockets at the prior $0.226 rate. At higher volumes the planning table
+scales those fixture socket estimates by 27/28 and rounds the
+batch total to dollars. Reprice the actual 23-socket line at each order
+quantity before purchasing. These amounts exclude shipping and tax.
 [DIP-4](https://www.digikey.com/en/products/detail/preci-dip/110-87-304-41-001101/3757251) ·
 [DIP-6](https://www.mouser.com/en/ProductDetail/TE-Connectivity/1-2199298-1?qs=fK8dlpkaUMsQ%252BTzExsKLsw%3D%3D) ·
 [DIP-8](https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/1-2199298-2/5022039) ·
@@ -159,8 +160,7 @@ The mated fixture totals below use a separate design.
 Fit one package per resistor and supply seven removable shunts for the
 [CV split headers](dev-v1-control-sections.md#io-and-processing-split-jumpers).
 
-The left analog bypass switch (U610, DG419LDJ+), TRS MIDI optocoupler
-(U1701, H11L1M), Select Bus receiver (U1720, LM2903P) and I²C accessory
+The TRS MIDI optocoupler (U1701, H11L1M), Select Bus receiver (U1720, LM2903P) and I²C accessory
 header (J1220, B4B-PH-K-S) are DNP in the baseline. The [purchasing BOM](dev-v1-purchasing-bom.md)
 includes the 16-pin J5, Q85 and both 5 V source selectors. Use the actual
 bare-board quote when budgeting a complete standalone fixture.
@@ -472,8 +472,7 @@ need owner review of the full cost and assembly steps before it is budgeted.
 ## Optional plug-in bench fixtures
 
 The rows below cover separate plug-in fixtures for bench experiments.
-Standalone Dev v1 places the optional left analog bypass and TRS MIDI on
-its bench PCB. TP1701 accepts a conditioned Select Bus stimulus.
+Standalone Dev v1 places optional TRS MIDI on its bench PCB. TP1701 accepts a conditioned Select Bus stimulus.
 
 Each row includes one small PCB allocated from its own minimum order, the
 named electronics and typical cable or bench lead materials. Testing raw Select
@@ -484,12 +483,11 @@ the budget retains the 1- and 5-build scenarios.
 
 | Experiment                     | Board and parts included                                     | 1 build | 5 builds each |
 | ------------------------------ | ------------------------------------------------------------ | ------: | ------------: |
-| Analog bypass                  | Template PCB, one DG419LDJ+, passives and harness            |  $24–34 |        $15–23 |
 | TRS MIDI/Select Bus receiver   | Selector PCB, TRS jack, optocoupler, buffer and keyed cables |  $15–25 |         $8–15 |
 | Raw Select Bus bench interface | Protected conditioner PCB and dedicated backplane breakout   |  $12–24 |         $6–13 |
 
 These fixtures use their own receiver and connector hardware.
-[Analog bypass](dev-v1-bypass-controls.md) · [MIDI and Select Bus](dev-v1-midi-select-bus.md)
+[MIDI and Select Bus](dev-v1-midi-select-bus.md)
 
 ### Optional engineering flat-test accessory
 

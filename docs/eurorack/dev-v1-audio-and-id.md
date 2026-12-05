@@ -40,7 +40,7 @@ TP202 with a Seed fitted. Remove the Seed before injecting at a product output t
 
 Fit the left shunts when the processor stages are qualified and the jack
 path is needed. Change shunts with audio, USB and bench sources disconnected.
-Use the [bypass guide](dev-v1-bypass-controls.md) for the optional onboard analog experiment.
+Use the [bypass guide](dev-v1-bypass-controls.md) for the Seed3 gate and firmware-controlled dry path.
 
 ## Panel ID shunt
 

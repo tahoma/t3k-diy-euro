@@ -15,7 +15,6 @@ SVG = "http://www.w3.org/2000/svg"
 ET.register_namespace("", SVG)
 DESTINATION = Path(__file__).resolve().parent
 REPO = DESTINATION.parents[3]
-DEV_V1_REF = "70613824921ce824d03b7cefdb89fe07124d72ef"
 PALETTE = (
     ("F.Cu", "Front copper", "#B04B36"),
     ("In1.Cu", "First inner copper", "#285A92"),
@@ -58,7 +57,7 @@ def run(*command):
 
 
 def snapshot(board, dev_v1_ref):
-    revision = run("git", "rev-parse", "--verify", dev_v1_ref).decode().strip() if board.name == "dev-v1" else None
+    revision = run("git", "rev-parse", "--verify", dev_v1_ref).decode().strip() if board.name == "dev-v1" and dev_v1_ref else None
     project = board.pcb.with_suffix(".kicad_pro")
     if revision:
         pcb = run("git", "show", f"{revision}:{board.pcb}")
@@ -162,7 +161,7 @@ def render(board, pcb, pro, revision, work, output, version):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--board", choices=[board.name for board in BOARDS], action="append")
-    parser.add_argument("--dev-v1-ref", default=DEV_V1_REF)
+    parser.add_argument("--dev-v1-ref", help="Use an explicit Dev v1 Git ref instead of the current board")
     parser.add_argument("--output", type=Path, default=DESTINATION)
     options = parser.parse_args()
     output = options.output.resolve()

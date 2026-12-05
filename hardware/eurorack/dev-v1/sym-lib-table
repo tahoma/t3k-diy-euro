@@ -1,6 +1,5 @@
 (sym_lib_table
     (version 7)
-    (lib (name "T3K_Dev_Bypass")(type "KiCad")(uri "${KIPRJMOD}/../dev-v1-io/optional-bypass-adapter/T3K_Dev_Bypass.kicad_sym")(options "")(descr "Optional Dev analog switch"))
     (lib (name "T3K_Selector_CV")(type "KiCad")(uri "${KIPRJMOD}/../dev-v1-io/cv-input-prototype/selector/T3K_Selector_CV.kicad_sym")(options "")(descr "Issue 15 selector CV devices"))
     (lib (name "T3K_CV_Parameter")(type "KiCad")(uri "${KIPRJMOD}/../dev-v1-io/cv-input-prototype/parameter/t3k-cv-parameter.kicad_sym")(options "")(descr "Issue 15 CV prototype devices"))
     (lib (name "T3K_Dev_v1_CV")(type "KiCad")(uri "${KIPRJMOD}/T3K_Dev_v1_CV.kicad_sym")(options "")(descr "Dev v1 shared CV package"))

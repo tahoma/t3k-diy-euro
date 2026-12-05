@@ -62,7 +62,7 @@ counts and distributor listings. The DIP ICs keep their native designators.
 | ---------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
 | `110-87-304-41-001101` | PRECI-DIP       | [Front and top drawings](https://precidip.com/product/110-87-304-41-001101/)                                                                                                                           | DIP-4 at U1103 and U1105.                                                                           |
 | `1-2199298-1`          | TE Connectivity | [Part data and drawing](https://www.te.com/en/product-1-2199298-1.html)                                                                                                                                | DIP-6 at the U1701 optional MIDI position. Leave the socket empty.                                  |
-| `1-2199298-2`          | TE Connectivity | [Part data and drawing](https://www.te.com/en/product-1-2199298-2.html)                                                                                                                                | DIP-8 at 24 positions, including U20 for first power and empty U610.                                |
+| `1-2199298-2`          | TE Connectivity | [Part data and drawing](https://www.te.com/en/product-1-2199298-2.html)                                                                                                                                | DIP-8 at 23 positions, including U20 for first power and empty U1720.                               |
 | `1-2199298-3`          | TE Connectivity | [Part data and drawing](https://www.te.com/en/product-1-2199298-3.html)                                                                                                                                | DIP-14 at U2901.                                                                                    |
 
 ### Standalone Dev v1 diode alternatives
@@ -136,7 +136,6 @@ The bus receiver uses the existing LM2903P, 1N3595 and 2N7000 through-hole part 
 | TI `OPA1652`               | [OPA1652 datasheet](https://www.ti.com/lit/ds/symlink/opa1652.pdf)                                        | Historical audio trial. Dev v1 uses AD823ANZ and the mated drafts trial AD823ARZ-R7.  |
 | Vishay `BAT46`             | [BAT46 datasheet](https://www.vishay.com/docs/85662/bat46.pdf)                                            | Through-hole summing-node clamp candidate for #17.                                    |
 | Samtec `TSW-103-07-G-S`    | [TSW header drawing and model](https://www.samtec.com/products/tsw-103-07-g-s)                            | Candidate 2.54 mm male JP5 header for Dev v1.                                         |
-| Analog Devices `DG419LDJ+` | [DG419L datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/DG417L-DG419L.pdf) | PDIP SPDT candidate for the optional #18 logic-controlled bench adapter.              |
 
 ### Hand-solderable SMT study
 

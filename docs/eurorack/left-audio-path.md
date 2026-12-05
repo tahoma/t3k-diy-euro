@@ -37,15 +37,14 @@ Stereo LEFT/MONO normaling remains a #17 task. Check input impedance with the
 right normalled: directly paralleling the two 100 kΩ stages would give only
 50 kΩ at the left jack. Qualify right-only, both patched and neither patched.
 
-## Optional Dev v1 analog bypass
+## Dev v1 codec output isolation
 
-Standalone Dev v1 uses JP6 for the Seed command and JP7 for the independent analog
-switch command. The optional selector masks the unchosen audio source. TP203,
-TP202 and TP201 expose codec output, driver input and conditioned dry audio.
-With all supplies off, set JP201 to 1–2 for the direct codec path or 2–3 for
-the optional selector. Leave it open for isolated driver checkout. The product
-processor connects H18 directly to its output stage.
-[Analog selector](dev-v1-bypass-controls.md#optional-selector-checkout)
+Use JP6 to enable the left Seed3 gate command. TP203, TP202 and TP201
+expose codec output, driver input and conditioned codec input. With all
+supplies off, fit JP201 to connect the left codec output to its driver.
+Open it before isolated driver injection at TP202. The product processor
+connects H18 directly to its output stage.
+[Gate and bypass checks](dev-v1-bypass-controls.md#bench-verification)
 
 ## First bench pass
 

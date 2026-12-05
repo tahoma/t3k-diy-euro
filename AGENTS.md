@@ -374,7 +374,8 @@
   and its bypass receiver on their I/O boards.
   Hardwire the regulated rack supply through its protection diode to Seed3 VIN and connect
   Seed3 H18 directly to the left output stage. Keep the VIN source selector JP80, Seed VIN
-  isolation JP1, and left output source selector JP201 on standalone Dev v1 only.
+  isolation JP1, and two-pin left codec output isolation JP201 on standalone Dev v1 only.
+  Use the Seed3 command and codec paths for processed and dry audio on Dev v1 and Dev v2.
   Keep jack normaling, gate qualification, physical controls and ID coding on the I/O boards.
   Follow the inter-board pinout for panel power, left rack-level audio and right codec-level
   audio. Verify processor-side CV conditioning in the shared single-sided SMT layout and

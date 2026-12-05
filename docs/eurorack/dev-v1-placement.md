@@ -14,39 +14,37 @@ Use the Seed3's onboard USB-C port from the top edge.
 [First-power plan](dev-v1-bringup.md)
 
 The first quote package was exported from [`152e3a4`](https://github.com/tahoma/t3k-diy-euro/commit/152e3a407d98e01304502a2fc252404a88e389c7).
-It passed the native checks and predates the PCA9531 display update.
-Use a fabrication export from the updated design for a new quote and CAM review.
+It predates the PCA9531 display update and the removal of the optional
+analog bypass experiment. Export Gerbers and separate drill files from the
+reviewed current design for a new quote and CAM review.
 Physical assembly and powered testing remain in #109.
 [#108 design](https://github.com/tahoma/t3k-diy-euro/issues/108) ·
 [#109 hardware qualification](https://github.com/tahoma/t3k-diy-euro/issues/109)
 
 ## Assembly and copper views
 
-Solder the PCA9531D to its front SOIC-16 lands. The 28 DIP sites use
-sockets. Leave U610, U1701 and U1720 empty for
-later bypass, MIDI and Select Bus experiments.
+Solder the PCA9531D to its front SOIC-16 lands. Fit all 27 DIP sockets.
+Leave U1701 and U1720 empty until the MIDI and Select Bus circuits are
+exercised. The left and right bypass controls drive the Seed3. The two-pin
+JP201 shunt connects its left codec output to the driver for normal use and
+opens for isolated bench checks. [Bench sequence](dev-v1-bypass-controls.md#bench-verification)
 
-The board previews below show the quote baseline, including the leaded
-and SMT options for resistors, capacitors and axial diodes. Check the
-current PCB for the updated display block. The top legend marks the bench
-supplies, probes and lower-right serial field.
-
-The renders use generic KiCad socket bodies scaled to the specified
-4.2 mm and 5.1 mm seating heights. The oblique detail shows the empty
-U610 socket beside seated ICs. Confirm actual fit and extraction access
-with the received parts on the first board.
+The board previews show the leaded and SMT options for resistors,
+capacitors and axial diodes. The renders use generic KiCad socket bodies
+scaled to their specified heights. Confirm IC seating and extractor
+access on the first assembly.
 
 | Socket                            | Full fixture | First power | Empty socket in full fixture |
 | --------------------------------- | -----------: | ----------: | ---------------------------- |
-| DIP-4, 7.62 mm row spacing        |            2 |           0 |                              |
-| DIP-6, 7.62 mm row spacing        |            1 |           0 | U1701                        |
-| DIP-8, 7.62 mm row spacing        |           24 |           1 | U610, U1720                  |
-| DIP-14, 7.62 mm row spacing       |            1 |           0 |                              |
+| DIP-4, 7.62 mm row spacing        | 2            | 0           |                              |
+| DIP-6, 7.62 mm row spacing        | 1            | 0           | U1701                        |
+| DIP-8, 7.62 mm row spacing        | 23           | 1           | U1720                        |
+| DIP-14, 7.62 mm row spacing       | 1            | 0           |                              |
 
 [Dev v1 purchasing BOM](dev-v1-purchasing-bom.md) ·
 [First-power assembly checks](dev-v1-bringup.md#unpowered-inspection-and-initial-link-state)
 
-![Dev v1 quote baseline bare board and both assemblies, including axial diode alternates](figures/dev-v1-current-assembly.png)
+![Current Dev v1 bare board and both assemblies, including axial diode alternates](figures/dev-v1-current-assembly.png)
 
 [Full-size bare board](figures/dev-v1-current-bare.png) ·
 [Through-hole assembly](figures/dev-v1-current-through-hole.png) ·
@@ -54,6 +52,22 @@ with the received parts on the first board.
 [Oblique socket detail](figures/dev-v1-dip-socket-detail.png) ·
 [All-layer copper vector](figures/dev-v1-routing-layout.svg) ·
 [Assembly rendering source](../../hardware/eurorack/cv-placement/dev-v1-dual-land-study.mjs)
+
+## What Dev v1 can prove
+
+The standalone fixture proves the circuits in stages. Compare the active
+Dev v1 BOM and circuit sheets with the product design at the
+[#35 placement draft](https://github.com/tahoma/t3k-diy-euro/pull/169).
+Supported variants, measured equivalence and the product BOM remain review
+items. [Dev v1 purchasing BOM](dev-v1-purchasing-bom.md) · [Fabrication waves](fabrication-waves.md)
+
+| Circuit              | Dev v1 evidence                                                                                                                                                                                                                                                     | Check on the mated product configuration                                                                                                                                                                                                                                                                                                                |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Audio and bypass     | AD823ANZ and LM2903P are leaded versions of the product stage families. The audio gain/filter values are shared. Both bypass commands and the fixed codec dry path are available with isolation and probes.                                                         | AD823ARZ-R7 and LM2903DR in their actual layouts, noise, thresholds, powered faults, return paths and stereo jack normaling.                                                                                                                                                                                                                            |
+| Six parameter CVs    | Bench front ends and protected receivers use the same nominal transfer circuits. Dev v1 uses leaded MCP6022, J111 and AQW212EH with split and Seed shunts. Six 47 kΩ pulldowns behind the shunts provide stock-smoke ADC levels and load the receivers when linked. | SMT MCP6022, MMBFJ111 and AQW212EHAX, actual jacks, PCB leakage, inter-board references and transfer without the bench pulldowns.                                                                                                                                                                                                                       |
+| SEL.CV               | The 2.20 MΩ and 1.10 MΩ summing network and 100 pF filter represent the product transfer. Exercise patched 0 V and all 61 slots from a 1 kΩ source. Dev v1 has a local relay qualifier and presence flag.                                                           | The product exports a local 3 V-sourced flag and combines it with the shared CV rail enable at U1106 before D26. Verify A6 and D26 during insertion and partial-power transitions in #24/#106 and the mated #128 fixture.                                                                                                                               |
+| Display and controls | The PCA9531D, Houkem 2521 red common-anode specification and Same Sky push encoder match the product candidates.                                                                                                                                                    | Check final display order code and the SMT digit/segment drivers, including the AO3400A segment FET in place of the bench TN0702. Qualify the compact E-Switch toggle, raised SunLED and Qingpu jack in the actual panel stack. Dev v1 uses the larger toggle and indicator and independent-detect Same Sky jacks on the eight parameter/bypass inputs. |
+| Power and PROG       | The rack regulator and the stock Seed USB port support the initial pedal smoke test. Use the specified Dev bench modes and diode packages.                                                                                                                          | Validate rack-only power, the selected SMT rectifiers, actual Seed socket and stock extender, the connector rail drop and reference continuity.                                                                                                                                                                                                         |
 
 ## Four-layer routing and ground reference
 
@@ -202,22 +216,22 @@ powered checks and SEL.CV leakage measurements follow in #109.
 
 ### Passive package audit before fabrication
 
-The complete PCB has 346 resistor and capacitor dual-land sites, with 282 fixed resistors and 64
+The complete PCB has 342 resistor and capacitor dual-land sites, with 280 fixed resistors and 62
 capacitors. That includes every DNP reference. Fit one component per
 populated reference. Each SMT pad pair connects to the same two nets
-as the leaded pads. All 346 SMT alternatives and all through-hole bodies
+as the leaded pads. All 342 SMT alternatives and all through-hole bodies
 assemble on the front. The SMT
 lands have solder-mask openings for hand soldering and no paste
 apertures. The purchasing BOM identifies each package and face.
 
-All 60 radial ceramic capacitors use centered perpendicular SMT pads.
+All 58 radial ceramic capacitors use centered perpendicular SMT pads.
 Separate openings leave a solder-mask web at the 2.5 mm lead pitch.
 The CV receiver banks use the 0603 cross. Eight sites use a 1206 cross.
 The 16 Panel ID resistors use the same centered front-side 1206 footprint.
 Their 0.90 mm designators sit outside the bank outline. The vertical
 labels serve the left column and the horizontal labels serve the right
 column. R314 is printed above the adjacent R69 courtyard.
-Across the board, 275 resistors share the centered 1206 pattern.
+Across the board, 273 resistors share the centered 1206 pattern.
 
 ![Consistent through-hole and 1206 lands next to the Panel ID selector](figures/dev-v1-panel-id-lands.png)
 

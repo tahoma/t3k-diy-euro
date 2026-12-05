@@ -390,8 +390,7 @@ Stereo and save about 519 mm² of footprint courtyard on the processor.
 The right audio signals cross J2.3 and J2.7 at codec levels. Recheck those
 returns, the unused Mono input termination,
 partial-power behavior and the bypass receiver's default dry state before
-changing the interface contract. The optional DG419 and raw MIDI receiver
-already live on stand-alone Dev fixtures. The processor's DNP RX
+changing the interface contract. The isolated TRS MIDI and Select Bus receivers live on standalone Dev v1. The processor's DNP RX
 provision is small and stays allocated under
 [ADR 0004](decisions/0004-midi-expansion-reservation.md).
 
