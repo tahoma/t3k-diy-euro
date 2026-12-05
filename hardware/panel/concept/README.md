@@ -13,7 +13,15 @@ wider inter-board placement work.
 
 ![euT3K and euT3Ks front panels](wide-placement/wider-fronts.png)
 
-To regenerate the wider views from the source coordinates and mating projections:
+Use KiCad's Python environment to refresh the rear-projection source from the
+registered I/O boards, then render both wider views.
+
+```sh
+python3 tools/check_eurorack_panel_registration.py \
+  --rear-geometry hardware/panel/concept/wide-placement/wide-mates.json
+```
+
+Render the artwork with the panel generator:
 
 ```sh
 wide=hardware/panel/concept/wide-placement

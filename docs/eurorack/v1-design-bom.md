@@ -243,6 +243,36 @@ The through-hole baseline uses the AD823ANZ and LM2903P in DIP-8. The Dev Qty
 column counts Processor and I/O devices once per mated set.
 [Mated SOIC package trial](#mated-soic-package-trial)
 
+### Current product assembly substitutions
+
+These package candidates match the updated native footprints and take
+precedence over their leaded equivalents in the costing tables below.
+The price totals still use the existing part-group allowances. Check
+cut-tape availability and the actual package prices before purchasing.
+Keep the Dev v1 bench options in its separate purchasing BOM.
+
+| Board      | References    | Package candidate                                 |
+| ---------- | ------------- | ------------------------------------------------- |
+| Processing | D80–D83       | Nexperia PMEG4010ER,115, SOD-123W                 |
+| Processing | D2900–D2902   | Vishay BAT54W-E3-18, SOD-123                      |
+| Mono       | R20           | Yageo RC0805FR-0710KL, 10 kΩ 1%, 0805             |
+| Mono       | R24           | Yageo AC1206FR-0722KL, 22 kΩ 1%, 1206             |
+| Mono       | D22           | Vishay BAT46W-G3-08, SOD-123                      |
+| Stereo     | D21, D50, D51 | Vishay BAT46W-G3-08, SOD-123                      |
+| Stereo     | D20, D52      | ST BAT46JFILM, SOD-323                            |
+| Stereo     | C20           | KEMET C0805C105K5RACTU, 1 µF 50 V X7R, 0805       |
+| Stereo     | C211          | KEMET C0805X104K5RACTU, 100 nF 50 V X7R, 0805     |
+| Stereo     | C50           | TDK C1608X7R1E105KT000N, 1 µF 25 V X7R, 0603      |
+| Stereo     | C212          | Murata GRM188R72A104KA35D, 100 nF 100 V X7R, 0603 |
+| Mono       | C20           | TDK C1608X7R1V105K080AC, 1 µF 35 V X7R, 0603      |
+
+Check effective capacitance at operating bias and toggle debounce on C20
+and C50. Check rail-drop, surge, heating and USB backfeed for D80–D83.
+Check leakage and the gate or rail-sense response where the Schottky
+package changes. Follow the current solder-side and connector notes.
+[Part drawings and cut-tape listings](component-datasheets.md#product-single-face-assembly-candidates) ·
+[Assembly and connector geometry](dev-v1-board-interface.md#product-soldering-faces)
+
 ### Shared processor
 
 | Part or group                                    | Qty    | Basis                                              |      1 |      5 |     25 |    100 |    300 |    500 |  1,000 |

@@ -13,6 +13,28 @@
 
 ## Candidates
 
+### Product single-face assembly candidates
+
+The power and rail-sense diode substitutions reuse the PMEG4010ER and
+BAT54W options in the diode table below. The shared regulator, supervisor
+and FET choices are package studies. Check the manufacturer pin map and
+native fit before applying them to common sheets.
+
+| Part                        | Use                                                 | Datasheet or orderable listing                                                                                                                                                         |
+| --------------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Vishay BAT46W-G3-08         | SOD-123 bypass diode                                | [Datasheet](https://www.vishay.com/docs/86407/bat46w-g.pdf) · [Cut tape](https://www.digikey.com/en/products/detail/vishay-general-semiconductor-diodes-division/BAT46W-G3-08/4830231) |
+| ST BAT46JFILM               | SOD-323 bypass diode in tighter Stereo seats        | [Datasheet](https://www.st.com/resource/en/datasheet/bat46.pdf)                                                                                                                        |
+| Yageo RC0805FR-0710KL       | Mono R20, 10 kΩ 0805                                | [Part and datasheet](https://www.digikey.com/en/products/detail/yageo/RC0805FR-0710KL/727535)                                                                                          |
+| Yageo AC1206FR-0722KL       | Mono R24, 22 kΩ 1206                                | [Part and datasheet](https://www.digikey.com/en/products/detail/yageo/AC1206FR-0722KL/6006695)                                                                                         |
+| KEMET C0805C105K5RACTU      | Stereo C20, 1 µF 50 V X7R                           | [Part and datasheet](https://www.digikey.com/en/products/detail/kemet/C0805C105K5RACTU/3317615)                                                                                        |
+| KEMET C0805X104K5RACTU      | 100 nF 50 V X7R for 0805 bypass sites               | [Part and datasheet](https://www.digikey.com/en/products/detail/kemet/C0805X104K5RACTU/1842309)                                                                                        |
+| TDK C1608X7R1E105KT000N     | Stereo C50, 1 µF 25 V X7R                           | [Manufacturer data](https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1E105KT000N)                                                                         |
+| Murata GRM188R72A104KA35D   | Stereo C212, 100 nF 100 V X7R                       | [Manufacturer data](https://www.murata.com/en-us/products/productdetail?partno=GRM188R72A104KA35D)                                                                                     |
+| Microchip MCP1700T-3002E/MB | SOT-89 regulator candidate for shared U1100         | [Data sheet](https://www.microchip.com/en-us/product/MCP1700)                                                                                                                          |
+| Microchip MCP102T-270E/TT   | SOT-23 supervisor candidate for shared U1106        | [Data sheet](https://www.microchip.com/en-us/product/MCP102)                                                                                                                           |
+| onsemi 2N7002LT1G           | SOT-23 switch candidate, with different pin mapping | [Datasheet](https://www.onsemi.com/pdf/datasheet/2n7002l-d.pdf)                                                                                                                        |
+| TDK C1608X7R1V105K080AC     | Mono C20, 1 µF 35 V X7R in 0603                     | [Manufacturer data](https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1V105K080AC)                                                                         |
+
 ### Mated stack and Dev v2 bench hardware
 
 | Part                       | Manufacturer drawing                                                                                 | Use                                                                            |

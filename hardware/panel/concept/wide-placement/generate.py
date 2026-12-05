@@ -45,6 +45,9 @@ for variant, filename in (('mono', 'mono-layout.json'), ('stereo', 'layout.json'
         x, y = shape['centers'][key]
         item['x_mm'] = x
         item['y_mm'] = y
+        if key in shape['jack_angles_deg']:
+            # The drawing uses clockwise angles in faceplate coordinates.
+            item['rotation_deg'] = -shape['jack_angles_deg'][key]
         if 'label_x_mm' in item:
             item['label_x_mm'] = shape['label_centers'].get(key, x)
     diagnostic = panel.diagnostic(model, layout)
@@ -96,14 +99,11 @@ def overview(front):
             if item.get('label'):
                 svg.append(panel.text(p['x_mm'], p['y_mm'] + 3.0, item['label'], 1.30, extra='fill-opacity="0.85"'))
         variant = layout['id']
-        pads = mechanical['connector']['2']['profiles'][variant]['rotations']['boxes']
-        fixed = mechanical['front_obstacles'][variant]['fixed']
-        for key, (x0, y0, x1, y1) in pads + fixed:
+        projection = mechanical[variant]
+        for key, (x0, y0, x1, y1) in projection['pad_bounds']:
             pad = dict(shape='rect', x=(x0+x1+w)/2, y=(y0+y1)/2, w=x1-x0, h=y1-y0)
             svg.append(panel.xml_shape(pad, f'data-pad-for="{key}" fill="#4e5b6b" fill-opacity="0.44" stroke="#374f58" stroke-opacity="0.75" stroke-width="0.12"'))
-        for number, matcher in mechanical['connector'].items():
-            ref = f'J{number}'
-            xmin, ymin, xmax, ymax = matcher['body']
+        for ref, (xmin, ymin, xmax, ymax) in projection['mating_bodies'].items():
             cx, cy, bw, bh = (xmin+xmax+w)/2, (ymin+ymax)/2, xmax-xmin, ymax-ymin
             svg.append(panel.xml_shape(dict(shape='rect', x=cx, y=cy, w=bw, h=bh), f'data-connector="{ref}" fill="#c9553522" stroke="#a34732" stroke-width="0.28" stroke-dasharray="0.85 0.60"'))
             svg.append(panel.text(cx, cy + 0.7, ref, 1.8, extra='font-weight="700"'))
@@ -121,7 +121,7 @@ def overview(front):
     if front:
         note = 'Placement draft · screw-mounted PROG · build and cable clearance pending'
     else:
-        note = 'XY projections · proposed J1/J2 dashed · plated sites shaded · PROG mold and flange illustrative'
+        note = 'XY projections · J1/J2 dashed · native pad bounds shaded · PROG mold and flange illustrative'
     svg += [panel.text(width / 2, 146.8, note, 1.45), '</svg>']
     return '\n'.join(svg) + '\n'
 
