@@ -97,14 +97,11 @@ shows the preceding placement proof. Its coordinates below describe that proof.
 | SEL.CV               | (20.42, 115.85) mm | (18.25, 26.90) mm   |
 | PROG                 | (35.50, 20.25) mm  | (45.66, 20.25) mm   |
 
-The native jack housings sit square to the PCB edges. The three upper
-Stereo CV jacks sit at y = 93.85 mm from the panel top and align with
-the matching pot columns. The rear projection uses native through-hole
-pad bounds and J1/J2 body locations. Check registration when moving
-component shafts or rotating housings. Both I/O trials use an
-8.59 × 14.50 mm edge notch behind PROG. The placement study sets the shared connector datums and the
-39.00 mm Processing outline. Routing, actual extender dimensions,
-assembled fit and manufacturing costs still need verification.
+In that proof the three upper Stereo CV jacks were at Y93.85 mm. The
+rear projection used the then-current through-hole footprints and two
+mating bodies. The I/O trials used an 8.59 × 14.50 mm upper edge notch.
+Use the [working bottom-PROG datums](#working-bottom-prog-layout) for
+the next KiCad placement.
 [Editable front view](../../hardware/panel/concept/wide-placement/wider-fronts.svg) ·
 [Rear projections](../../hardware/panel/concept/wide-placement/wider-rear-projections.png) ·
 [Placement and mating results](two-board-cv-feasibility.md#8-hp-mono-and-10-hp-stereo-one-smt-face-per-pcb)

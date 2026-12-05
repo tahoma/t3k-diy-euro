@@ -82,6 +82,8 @@ received Seed3 and check the force to seat both rows squarely.
 
 ![Mono and Stereo connector and support positions with the shared Seed3 seating section](figures/under-seed-stack.png)
 
+[Current stack isometrics and front art](board-mockups.md#working-product-stack)
+
 Both panels use the same Processing board, three through-hole mating bodies
 and one M2 retainer. X is relative to the panel center, increasing to the
 right as viewed from the front. Y is down from the top edge. The display

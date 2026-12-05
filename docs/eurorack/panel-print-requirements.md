@@ -90,12 +90,13 @@ Its tightest closed counter admits a 0.31 mm round probe.
 The adjacent parameter CV legends have at least 0.63 mm clearance on Mono and 2.16 mm
 on Stereo. The EQ CV rows have at least 1.35 mm on Mono and 4.37 mm on Stereo.
 
-The vector bounding-box review checks at least 0.30 mm between labels and 1.0 mm to the
-outside edge. In the current layouts, the tightest label-to-hardware clearance is 0.26 mm.
-The check includes the modeled 12 mm washers, 7.8 mm trial jack nuts, audio and gate
-outlines, and a swept 6.3 mm rack washer. Validate the installed washer, nut and LED dimensions, the internal
-spaces in letters, and the final logo on a printed proof. Larger nuts require another
-artwork check. See the [compact source-fit reference](../../hardware/panel/concept/current-layouts.png).
+Check at least 0.30 mm between labels and 1.0 mm to the outside edge in the
+[current artwork](front-panel-sketch.md#working-bottom-prog-layout).
+The earlier compact fit screen found 0.26 mm minimum label-to-hardware
+clearance with 12 mm pot washers, 7.8 mm jack nuts and a swept 6.3 mm rack
+washer. For the bottom-PROG panels, use the installed washers, jack nuts,
+LEDs and rack hardware on the 1:1 proof. Check the ink gaps and logo at
+the same scale.
 
 The active previews draw 7.8 mm trial jack nuts. Light-ink squares mark audio jacks and
 regular octagons mark bypass gate jacks. Both use a 0.22 mm stroke whose inside edge is tangent
