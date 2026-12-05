@@ -121,6 +121,31 @@ orientations. The front screw positions still use the y = 20.25 mm trial.
 A lower Seed socket makes the rear depth credible for #20/#21; the complete
 cable and service path still require a sample.
 
+## Stock extensions with straight and side-exit plugs
+
+A straight male plug exits along the Seed3 mating axis toward the top
+rail. A low-profile 90° side-exit plug can send the jacket across the
+module in the Seed3 board plane. Either geometry can avoid the rigid
+forward leg that drives the deep central Processing cut for the UF006446.
+The faceplate receptacle still needs its own rear passage.
+
+- USBFever `UF006484` is the straight trial candidate. The listing gives
+  a 17 mm panel-mount pitch and offers a 30 cm assembly. The plug mold,
+  flange aperture and first-flex position remain to be measured.
+  [Stock listing](https://www.usbfever.com/Panel-Mount-USB-C-Female-to-USB-C-male-Extender-Cable)
+- USBFever `UF006382` offers a 30 cm **Left-Angled** variant in the same
+  approximate 17 mm mounting family. Check the physical exit direction
+  in the Seed3 and how far the strain relief projects toward the rear.
+  [Stock listing](https://www.usbfever.com/panel-mount-usb-cables/right-angle-usb-c-male-to-panel-mount-usb-c-female-cable)
+
+For the trial Seed3 seat, the USB mouth is 35.19 mm behind the face. A
+0.5 mm allowance to the 39.8 mm limit gives either mold **4.11 mm** of
+usable projection toward the rear from the port axis. Check the entire
+straight pull and first bend before restoring Processing material. Verify
+both parts against the 4 × 9.55 mm faceplate opening, the two screws, the
+Mono display and J1, and front USB in both orientations. Both are
+candidates for #20/#21, pending the actual sample dimensions.
+
 ## Bench qualification
 
 1. Establish direct-to-Seed3 USB behavior as the control. With the assembly

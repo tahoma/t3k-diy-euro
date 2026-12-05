@@ -86,44 +86,62 @@ python3 docs/eurorack/figures/publish-native-assembly-previews.py \
 
 ### Mated stacks with the PROG extender
 
-![Native euT3K and euT3Ks mated stacks with the UF006446 connector bodies and local bends in orange](figures/native-assemblies/product-prog-stacks.webp)
+![Full PROG cable on euT3K Mono and euT3Ks Stereo, seated and at the 10 mm withdrawal test position](figures/native-assemblies/product-prog-stacks.webp)
 
-Both product stacks show the direct faceplate mount, the two stock screw
-positions, and the folded male plug seated at the Seed3. Orange shows the
-estimated connector molds and the two local cable bends. The remainder of
-the 300 mm cable and the grip envelope still need a physical fit check.
-The unprinted front plates locate the apertures. The Seed3 model uses the
-7.11 mm trial seat for this view. Other native gallery views use the
-original 10.50 mm model offset. The vendor specifies the 17 mm screw pitch
-and cable length. Mold and bend dimensions come from the photo-based fit
-study. [USBFever UF006446](https://www.usbfever.com/right-angle-usb-c-male-to-panel-mount-female-cable) ·
-[Fit inputs and measurement plan](usb-c-adapter.md#moving-the-seed3-toward-the-face)
+The full jacket runs up from the screw-mounted receptacle, crosses the
+upper edge, and stores length in two bows on the panel's left side. It
+wraps below the rack-power header, rises beside it, then runs back under
+the Seed3 to the folded plug. The Seed3 views use the 7.11 mm trial
+header and socket stack. The screws and front receptacle stay fixed
+during service. The plug and the first shallow bend shift 10 mm toward
+the top rail in the test pose. Each bow gives up 5 mm of path length.
+
+![PROG cable path and slack movement, with the Mono plug interference marked red](figures/native-assemblies/prog-cable-motion.webp)
+
+**Mono service interference.** The estimated upper end of the male
+U-turn meets the fixed front receptacle mold at about **5.7 mm** of axial
+travel. The red 10 mm view shows the interference test position. The
+receptacle on Stereo sits 5.08 mm farther outboard and clears the same
+modeled plug sweep. Verify the stock mold, grip access and, if the Mono
+conflict is confirmed, a disassembly sequence that preserves the cable.
+
+The geometry uses **300 mm of flexible jacket**, a 4.4 mm outside diameter,
+and an assumed 8.6 mm centerline bend radius. The vendor lists 30 cm and
+17 mm mounting pitch without dimensioning the free jacket between the
+boots. The straightened perimeter route requires about **287 mm Mono**
+and **292 mm Stereo** of free jacket for the full 10 mm study. Measure that
+span on the stock part. [USBFever UF006446](https://www.usbfever.com/right-angle-usb-c-male-to-panel-mount-female-cable)
+
+The jacket reaches **38.90 mm depth** with first flex assumed 26.5 mm
+behind the back of the 1.6 mm faceplate. Native board geometry yields
+0.54 mm minimum nominal jacket clearance over the sampled seated, 2.5,
+5, 7.5 and 10 mm positions. The bottom of the lower wrap lies 0.60 mm
+above the bottom edge of the faceplate. A projected rack-power mate
+leaves about 0.49 mm near the lower wrap. Verify the fitted ribbon and
+rack rails, the position of first flex, the actual bend radius, and what
+can be gripped with the module out of the rack.
 
 ![Section through the Seed3 plug and plan of the shared Processing relief](figures/native-assemblies/prog-clearance-section.webp)
 
-The forward toe of the U-turn reaches an estimated **20.19 mm** behind
-the front face at the trial seat. The Processing PCB occupies **23.20–24.80 mm**,
-so the toe crosses its full thickness. The jacket at the Seed-side cable
-exit also reaches **22.89 mm** before bending rearward. The 7.11 mm stand-off
-under the bare Seed laminate gives the cable room to rise out of the slot
-locally. Raising the Seed enough to put the toe 0.5 mm behind the
-Processing PCB would move the estimated heel to **43.8 mm** from the
-face at the upper mold estimate. The panel receptacle uses a separate,
-smaller edge pocket.
-
-The native Processing channel is **11.18 mm wide** over panel Y **21.0–58.2 mm**.
-Its upper length reserves a 10 mm axial withdrawal toward the top rail.
-Below about Y 50 mm, the calculation reserves space for the jacket and
-its bend. A measured jacket-only lane could recover routing area on
-both sides of the bottom end. Keep the current outline provisional until
-we measure mold width, actual withdrawal, hand access and cable bend on
-both panels. The estimated rear heel is **38.29–38.69 mm**. The separate
-front bend screens from **38.4 to 40.4 mm** against the 39.8 mm depth limit.
+The molded toe reaches about **20.19 mm** behind the front face at the
+trial seat. The Processing PCB occupies **23.20–24.80 mm**. A 0.5 mm toe
+clearance behind an uninterrupted PCB would move the estimated rear
+heel to **43.8 mm** at the upper photo bound. The shallow first bend
+shifts the jacket sideways and rises toward the Seed3 underside. The
+jacket clears the rear surface of Processing by panel **Y ≈ 56.5 mm**,
+or **Y ≈ 58.0 mm** with 0.5 mm allowance. The existing cut runs to
+**Y = 58.2 mm**. That lower extension is for the jacket, and the rigid mold
+ends around Y = 49.5 mm when seated. The top of the cut reserves plug
+travel. The square front receptacle still needs its own edge pocket.
+Check the measured jacket sweep before narrowing the lower part of the
+11.18 mm channel. [Straight and side-exit candidates](usb-c-adapter.md#stock-extensions-with-straight-and-side-exit-plugs)
 [Packaging #20](https://github.com/tahoma/t3k-diy-euro/issues/20) ·
 [PROG #21](https://github.com/tahoma/t3k-diy-euro/issues/21) ·
 [Assembled fit #107](https://github.com/tahoma/t3k-diy-euro/issues/107)
 
+[Editable motion drawing](figures/prog-cable-motion.svg) ·
 [Editable section drawing](figures/prog-clearance-section.svg) ·
+[Centerline and service geometry](figures/prog_cable_route.py) ·
 [3D overlay and render source](figures/render-native-prog-stackups.py)
 
 ```sh
