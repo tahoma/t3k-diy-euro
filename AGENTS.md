@@ -285,6 +285,10 @@
   silkscreen bar beyond the end of the land corresponding to the band or polarity mark on
   the part. Give each stuffing option a clear cue. Verify the plotted marks against solder-mask
   openings and the fitted package or socket body on its assembly face.
+- Print the board name and version prominently and add a light-filled, labeled S/N field
+  for a fine-tip permanent marker. On product PCBs use the face opposite the SMT assembly
+  face: Processing B.SilkS, Mono and Stereo F.SilkS. Keep the marks clear of the fitted
+  hardware and mask openings. Mark the I/O boards before fitting the faceplates.
 - Build Dev v1 as one bench PCB with the Seed3, two-digit display and the Mono/Stereo I/O
   superset. Use onboard circuits, jumper disconnects and probe posts for section tests.
   Bring every otherwise unused Seed3 socket signal to a through-hole bench header.
