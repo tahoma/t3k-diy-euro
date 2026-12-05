@@ -8,12 +8,12 @@
   "mono_parameter_columns_mm": [7.35, 20.17, 32.99],
   "parameter_rows_mm": [33.25, 49.25],
   "signal_jack_rows_mm": {
-    "parameter_cv": 77.00,
-    "eq_cv": 91.00,
-    "audio": 105.00
+    "parameter_cv": 63.00,
+    "eq_cv": 77.00,
+    "audio": 91.00
   },
-  "bypass_row_y_mm": 63.00,
-  "bypass_legend_y_mm": 69.20,
+  "bypass_row_y_mm": 105.00,
+  "bypass_legend_y_mm": 111.20,
   "bypass_toggle_angle_deg": 0,
   "bypass_led_toward_toggle_mm": 0.60,
   "signal_jack_angle_deg": 180,

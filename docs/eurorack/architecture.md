@@ -38,11 +38,12 @@ The Eurorack legends follow the pedal's control order with **GAIN, THRSH, VOL** 
 THRSH controls the noise-gate threshold. LOW and HIGH map to the internal BASS and TREBLE
 parameters. Both variants place the `PRESET` display at the upper left and place the horizontal
 USB-C inlet labeled `PROG` below the jack bank. Mono puts `SEL` beside the display and has
-`IN`, `SEL.CV`, `OUT` in its bottom jack row. Stereo puts `SEL.CV` and `SEL` beside the
-display and has `IN.L`, `IN.R`, `OUT.L`, `OUT.R` in its bottom jack row. Both panels
+`IN`, `SEL.CV`, `OUT` in its audio row. Stereo puts `SEL.CV` and `SEL` beside the
+display and has `IN.L`, `IN.R`, `OUT.L`, `OUT.R` in its audio row. Both panels
 use two rows of three pots, with GAIN/THRSH/VOL above LOW/MID/HIGH.
 
-Below the pots, both variants put bypass and FX first, followed by parameter CV, EQ CV, and audio.
+Below the pots, both variants put parameter CV, EQ CV, audio, and bypass with FX in that order.
+The bypass row sits directly above PROG.
 Each FX indicator sits in the row between its vertical toggle and its octagonal gate jack.
 The group legends are `BYP` on Mono and `BYP.L` and `BYP.R` on Stereo.
 [#20](https://github.com/tahoma/t3k-diy-euro/issues/20) owns the

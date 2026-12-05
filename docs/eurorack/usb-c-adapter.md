@@ -101,10 +101,11 @@ socket rows.
 
 The lower clearance assumes **1.50 mm pad width across each outer
 Harwin tail row** and a hand-soldered joint contained within that width.
-Use the extra pad length along each row. The lower audio housings
-clear the nearest mating tail by **0.83 mm** and the nominal projected
-land edge by about **0.52 mm**. Check the selected solder profile and
-simultaneous engagement on the mated coupon.
+Use the extra pad length along each row. Stereo's right bypass jack
+clears the nearest J3 tail by **0.83 mm** and its nominal projected land
+edge by about **0.52 mm**. The bypass gate housings clear the modeled PROG
+boot by **3.00 mm** on both stacks. Check the selected solder profile,
+actual boot and simultaneous engagement on the mated coupon.
 
 | Physical mate      | Contacts from the current logical pinout |
 | ------------------ | ---------------------------------------- |

@@ -9,8 +9,8 @@ Both panels put horizontal PROG at the bottom, PRESET and SEL together
 at the top, and GAIN / THRSH / VOL above LOW / MID / HIGH. Mono keeps
 SEL.CV between IN and OUT. Stereo puts SEL.CV in the top row.
 
-The six pots share row centers at **Y33.25 and Y49.25 mm**. The 16.00 mm
-pitch keeps the knob block together while giving the BYP row more room.
+The six pots share row centers at **Y33.25 and Y49.25 mm**, with a
+16.00 mm pitch.
 Mono uses columns at **X7.35 / 20.17 / 32.99 mm**, measured from the left edge.
 The 12.82 mm pitch leaves **4.32 mm** between nominal Ø8.5 mm knobs and
 **0.82 mm** between Ø12 mm washers. Check finger access with adjacent
@@ -25,10 +25,10 @@ apply to both widths.
 
 | Row                  | Center Y (mm) | Legend baseline Y (mm) |
 | -------------------- | ------------: | ---------------------: |
-| Bypass               |         63.00 |                  69.20 |
-| GAIN/THRSH/VOL CV    |         77.00 |                  83.50 |
-| LOW/MID/HIGH CV      |         91.00 |                  97.25 |
-| Audio / Mono SEL.CV  |        105.00 |                 111.55 |
+| GAIN/THRSH/VOL CV    |         63.00 |                  69.50 |
+| LOW/MID/HIGH CV      |         77.00 |                  83.25 |
+| Audio / Mono SEL.CV  |         91.00 |                  97.55 |
+| Bypass               |        105.00 |                 111.20 |
 
 Use **14.00 mm row pitch** and orient every Qingpu jack at **180° in
 KiCad, sleeve toward the top**. This includes gate and SEL.CV jacks.
@@ -36,7 +36,8 @@ The modeled coincident-column gaps are **1.37 mm** at the closest
 housing/terminal, **1.10 mm** between copper lands and **0.05 mm**
 between the existing nominal rectangular courtyards. The Mono toggle
 and gate sit between jack columns at X13.96 and X26.63 mm.
-Each direct-mount LED moves 0.60 mm toward its toggle from the nominal indicator
+The bypass row sits between audio and PROG on each face.
+Each direct-mount LED sits 0.60 mm toward its toggle from the nominal indicator
 center, to X19.82 mm on Mono and X12.65/X36.65 mm on Stereo. The group
 legends are BYP, BYP.L and BYP.R. The LEDs light while processing.
 
@@ -54,7 +55,7 @@ changing the native PCBs.
 | -------------------- | ------------------ | ------------------- |
 | PRESET display       | (11.35, 13.05) mm  | (11.70, 13.05) mm   |
 | SEL                  | (30.00, 14.45) mm  | (40.30, 14.45) mm   |
-| SEL.CV               | (20.42, 105.00) mm | (26.85, 14.45) mm   |
+| SEL.CV               | (20.42, 91.00) mm  | (26.85, 14.45) mm   |
 | Horizontal PROG      | (20.17, 118.00) mm | (25.25, 118.00) mm  |
 
 The panel generator checks the visible hardware and mounting envelopes,

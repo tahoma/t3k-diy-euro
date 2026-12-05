@@ -27,12 +27,12 @@ labels preserve the inherited firmware names, net names, and ADC scan order:
 | 6        | HIGH        | `TREBLE` / `CONTROL_TREBLE_ADC`                   | 4         | D19 / A4               |
 
 On the working panels, Mono puts `SEL` beside the `PRESET` display and `SEL.CV` between `IN`
-and `OUT` in the bottom jack row. Stereo puts `SEL.CV` and `SEL` beside the display and
-`IN.L`, `IN.R`, `OUT.L`, `OUT.R` in its bottom jack row. Both layouts use two rows of
+and `OUT` in the audio row. Stereo puts `SEL.CV` and `SEL` beside the display and
+`IN.L`, `IN.R`, `OUT.L`, `OUT.R` in its audio row. Both layouts use two rows of
 three pots, with GAIN/THRSH/VOL above LOW/MID/HIGH, and put `PROG` horizontally below
 the jack bank.
 
-The lower rows put bypass and FX nearest the knobs, followed by parameter CV, EQ CV, and audio.
+The lower rows put parameter CV nearest the knobs, followed by EQ CV, audio, and bypass with FX.
 Each FX indicator sits between its vertical toggle and octagonal gate jack. The
 [working panel study](front-panel-sketch.md#working-bottom-prog-layout) owns the exact centers.
 [#20](https://github.com/tahoma/t3k-diy-euro/issues/20) reviews the geometry and

@@ -72,11 +72,11 @@ Both sketches put horizontal `PROG` at the bottom. The top row holds the
 `PRESET` display and `SEL` encoder, plus `SEL.CV` on Stereo. Both layouts
 put GAIN/THRSH/VOL above LOW/MID/HIGH.
 
-Below the pots, both variants place bypass and FX first, then the parameter CV and EQ CV rows,
-and finally audio. `BYP` labels the Mono switch-and-gate pair. `BYP.L` and `BYP.R` label the
-Stereo pairs. Octagons identify the bypass gate jacks. Squares identify audio, with
-`IN`, `SEL.CV`, and `OUT` in the bottom Mono row and
-`IN.L`, `IN.R`, `OUT.L`, and `OUT.R` in the bottom Stereo row.
+Below the pots, both variants place parameter CV, EQ CV, audio, and bypass in that order.
+The bypass row sits immediately above PROG. `BYP` labels the Mono switch-and-gate pair.
+`BYP.L` and `BYP.R` label the Stereo pairs. Octagons identify the bypass gate jacks.
+Squares identify the audio jacks. The Mono audio row has `IN`, `SEL.CV`, and `OUT`.
+Stereo has `IN.L`, `IN.R`, `OUT.L`, and `OUT.R`.
 The labels preserve the pedal's parameter order and the existing ADC and pin assignments.
 #20 validates component positions, access, and fit with the shared processing board.
 Supported processing combinations and preset-switching rates also require target measurements.

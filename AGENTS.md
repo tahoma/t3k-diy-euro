@@ -27,14 +27,15 @@
 - Label the USB-C port `PROG`. Review the horizontal placement below the jack bank in the
   [working bottom-PROG sketch](docs/eurorack/front-panel-sketch.md#working-bottom-prog-layout).
   The top row puts SEL beside the display on Mono and SEL.CV/SEL beside the display on Stereo.
-  Use the sketch for exact centers. Mono keeps SEL.CV between IN and OUT in the bottom jack row.
+  Use the sketch for exact centers. Mono keeps SEL.CV between IN and OUT in the audio row.
   Both panels use two rows of three pots, with GAIN/THRSH/VOL above LOW/MID/HIGH.
   Use the shared vertical row centers and legend baselines in
   [bottom-prog.json](hardware/panel/concept/wide-placement/bottom-prog.json) on both widths.
   Apply vertical balancing or fit adjustments to both panels and check the two stacks together.
   SEL and SEL.CV are panel labels for the preset controls.
-- Below the pots, place the bypass and FX area above the parameter CV jacks, EQ CV jacks, and audio
-  jacks, in that order. Octagons identify bypass gate jacks. Keep each FX status LED in the
+- Below the pots, place the parameter CV jacks, EQ CV jacks, audio jacks, and bypass controls,
+  in that order. Place the bypass row directly above PROG. Octagons identify bypass gate jacks.
+  Keep each FX status LED in the
   row between its vertical toggle and gate jack. Throw up for processing and down for bypass.
   Mount the LED directly to the I/O board with the lens slightly recessed in a plain panel drill.
   Use outlined squares for audio
