@@ -31,7 +31,8 @@ rsvg-convert docs/eurorack/figures/current-stack-isometric.svg \
 
 The Dev v1 and Dev v2 images use the PCB sources from merged PRs #162
 and #163. The product images show the preceding two-connector routing
-proof with board markings from #167.
+proof from #165, the squared Mono encoder from #166, and the board
+name, version and writable serial field from #167.
 [Dev v1 source PR #162](https://github.com/tahoma/t3k-diy-euro/pull/162) ·
 [Dev v2 source PR #163](https://github.com/tahoma/t3k-diy-euro/pull/163) ·
 [Product CAD source PR #165](https://github.com/tahoma/t3k-diy-euro/pull/165) ·
@@ -74,6 +75,10 @@ All fitted SMT lands are on Processing F.Cu or on Mono and Stereo B.Cu.
 The native proof's connector parts and several I/O semiconductors still require
 outer-face solder access.
 [Product assembly faces and remaining joints](https://github.com/tahoma/t3k-diy-euro/blob/633429e51a0ec54c8699b8d6c7869851a3b78b64/docs/eurorack/two-board-cv-feasibility.md#product-assembly-faces)
+
+Read the board names and versions on the Processing back and the Mono and
+Stereo fronts. Use a fine-tip permanent marker on the light-filled S/N
+fields. Mark the I/O boards before installing the faceplates.
 
 The Mono SEL encoder is square at its existing shaft center. The assembled
 model shows 0.47 mm nominal clearance to the neighboring pot terminal
