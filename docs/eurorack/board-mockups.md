@@ -27,7 +27,7 @@ parts, connector bodies, Seed3 sockets and retainer in one coordinate frame. The
 Mono and Stereo I/O boards place display and encoder circuitry at the top, CV
 parts under their control columns and bypass circuits near the bottom. Processing
 puts rack power near J5, left audio near the upper analog mate, and CV receivers
-in the remaining area around the Harwin land pattern.
+in the remaining area around the two single-row Seed3 socket strips.
 [Placement checks and open items](product-placement.md) ·
 [Editable floorplan](figures/product-floorplan.svg) ·
 [Floorplan generator](figures/render-product-floorplan.py)
@@ -97,7 +97,7 @@ The modeled assemblies show stock package bodies and the modeled sockets. Proces
 | euT3Ks Stereo with Processing and Seed3 | [Rack side](figures/native-assemblies/stereo-mated.webp)   | [Controls side](figures/native-assemblies/stereo-mated-front.webp) | [Exploded](figures/native-assemblies/stereo-mated-exploded.webp) |
 
 
-The native models use J1/J2/J3, the Harwin landing and a nominal 10 mm board
+The native models use J1/J2/J3, the two single-row Seed3 sockets and a nominal 10 mm board
 gap. The exploded views separate the boards by 20 mm for inspection. See
 the [working product stack](#working-product-stack) for faceplates,
 fasteners and the full under-Seed PROG cable envelope.

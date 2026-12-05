@@ -189,8 +189,8 @@
 <text x="94" y="19" text-anchor="middle" class="board">Shared Processing</text>
 <polygon points="74.500,32.000 113.500,32.000 113.500,145.000 98.000,145.000 98.000,140.640 90.000,140.640 90.000,145.000 74.500,145.000 74.500,32.000" fill="#22373c" stroke="#789398" stroke-width=".26"/>
 <circle cx="100.35" cy="64.9" r="2.95" fill="none" stroke="#e0e7ec" stroke-width=".34" stroke-dasharray=".7 .5"/>
-<rect x="81.24000000000001" y="86.20599999999999" width="5.2" height="53.34" rx=".5" fill="none" stroke="#d2dde2" stroke-width=".3" stroke-dasharray=".8 .55"/>
-<rect x="101.56" y="86.20599999999999" width="5.2" height="53.34" rx=".5" fill="none" stroke="#d2dde2" stroke-width=".3" stroke-dasharray=".8 .55"/>
+<rect x="85.11" y="87.476" width="2.54" height="50.8" rx=".5" fill="none" stroke="#d2dde2" stroke-width=".3" stroke-dasharray=".8 .55"/>
+<rect x="100.35000000000001" y="87.476" width="2.54" height="50.8" rx=".5" fill="none" stroke="#d2dde2" stroke-width=".3" stroke-dasharray=".8 .55"/>
 <rect x="-7.1" y="-2.49" width="14.2" height="4.98" rx=".65" fill="#e0e7ec" transform="translate(82.4 43.0) rotate(-0.0)"/>
 <rect x="-4.56" y="-2.49" width="9.12" height="4.98" rx=".65" fill="#e0e7ec" transform="translate(77.525 139.85) rotate(90.0)"/>
 <rect x="-4.56" y="-2.49" width="9.12" height="4.98" rx=".65" fill="#e0e7ec" transform="translate(110.475 139.85) rotate(-90.0)"/>

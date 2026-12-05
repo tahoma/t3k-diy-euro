@@ -174,10 +174,10 @@ def view(variant, left, baseline, study):
     port_y, port_z = seed["port_y_mm"], seed["port_z_mm"]
     body_top = port_y + 1.28
     seed_bottom = PROCESSING_REAR + seed["seat_height_mm"]
-    socket_x = 7.62 + seed["socket_row_pitch_mm"]/2
-    for side in (-1, 1):
-        box(faces, (side*socket_x, body_top+25.56), (seed["socket_width_mm"], 51.30),
-            PROCESSING_REAR, PROCESSING_REAR + 5, "#405a66", 0.8)
+    socket_y = port_y + 2.73 + 19 * 2.54 / 2
+    for socket_x in (-7.62, 7.62):
+        box(faces, (socket_x, socket_y), (seed["socket_body_width_mm"], seed["socket_body_length_mm"]),
+            PROCESSING_REAR, PROCESSING_REAR + seed["socket_body_height_mm"], "#405a66", 0.8)
     box(faces, (0, body_top + 51.15/2), (18, 51.15), seed_bottom, seed_bottom + 1.6,
         "#266f62", 0.48, stroke="#28675b")
     box(faces, (0, port_y - seed["male_transition_mm"]/2), (8, seed["male_transition_mm"]),
@@ -200,7 +200,7 @@ def view(variant, left, baseline, study):
                       (f'{first["ref"]} · {first["contacts"]} contacts',), MATE)
     result += callout(origin, (*support_xy, 24.8), (labels, 278), ("M2 standoff",), SUPPORT)
     result += callout(origin, (2, port_y + 11, seed_bottom + 1.6), (labels, 430),
-                      ("Seed3", "Ribbon passes under the board"))
+                      ("Seed3 · two single-row sockets", "Ribbon path for cable sizing"))
     result += callout(origin, (audio["x_mm"]-width/2, audio["y_mm"], 7), (labels, 515),
                       (f'Audio · Y{audio["y_mm"]:.0f}',), AUDIO)
     result += callout(origin, (gate["x_mm"]-width/2, gate["y_mm"], 7), (labels, 567),
@@ -226,8 +226,8 @@ def render():
         text(30, 57, "Rack-side orthographic views · 10 mm between facing boards · translucent board envelopes"),
         *view("mono", 30, baseline, study),
         *view("stereo", 650, baseline, study),
-        text(30, 786, "Mechanical layout for KiCad transfer · schematic component bodies and I/O board outlines.", 15, 700),
-        text(30, 808, "Orange shows the full modeled PROG assembly. Stock cable and clearance qualification remain pending."),
+        text(30, 786, "Orange shows the cable sizing path through the provisional local reliefs.", 15, 700),
+        text(30, 808, "The modeled plug exceeds the depth target. Refit with an available stock extender."),
         "</g></svg>",
     ]
     return "\n".join(drawing) + "\n"

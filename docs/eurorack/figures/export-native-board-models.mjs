@@ -32,21 +32,22 @@ function withSeed(board) {
     assert(statSync(seed).isFile(), `Missing Seed3 model: ${seed}`);
     let sockets = 0;
     const fitted = board.replace(/^\t\(footprint [\s\S]*?^\t\)$/gm, footprint => {
-        if (!footprint.startsWith('\t(footprint "T3K_Processor:Seed3_Harwin_M20-7852042_Pair"') ||
-            !footprint.includes('(property "Reference" "J30"')) return footprint;
+        if (!footprint.includes('(property "Reference" "J30"')) return footprint;
+        const strips = footprint.match(/PinSocket_1x20_P2\.54mm_Vertical\.step/g) ?? [];
+        assert.equal(strips.length, 2, 'J30 must model two independent 1×20 socket strips');
         sockets++;
-        // The STEP datum is relative to H1; the nominal seat is 7.055 mm above Processing.
+        // The STEP datum is relative to H1; the nominal seat is 10.565 mm above Processing.
         return footprint.replace(/\n\t\)$/, [
             '',
             `\t\t(model ${JSON.stringify(seed)}`,
-            '\t\t\t(offset (xyz 16.65 1.45 7.055))',
+            '\t\t\t(offset (xyz 16.65 1.45 10.565))',
             '\t\t\t(scale (xyz 1 1 1))',
             '\t\t\t(rotate (xyz 0 0 -180))',
             '\t\t)',
             '\t)',
         ].join('\n'));
     });
-    assert.equal(sockets, 1, 'Expected one native Processing Harwin J30 landing');
+    assert.equal(sockets, 1, 'Expected one native Processing J30 landing');
     return fitted;
 }
 

@@ -71,23 +71,21 @@ native XY layout. Check component height, terminals and solder tails against
 the actual mating stack. Repair the Mono edge clearance or justify a specific
 rule change. Resolve or document the placement findings before starting #36.
 I/O silkscreen and footprint comparison warnings remain. Review silk after
-placement is settled. Processing reports nine footprint comparison warnings,
-including the native all-layer M2 clearance on the embedded mounting-hole
-footprint.
+placement is settled. Processing reports ten footprint comparison warnings,
+including the single-row Seed3 composite and the native all-layer M2 clearance
+on the embedded mounting-hole footprint.
 
 ## Mechanical qualification
 
 - The stock PROG cable remains open in [#21](https://github.com/tahoma/t3k-diy-euro/issues/21).
-  The model reaches 38.62 mm within the 39.8 mm depth target with a 100 mm
-  **exposed** ribbon, R3.50 mm bends and an early first-flex point. Verify the
-  exact cable’s boot cross-section, free length, bend radius and relaxed run
-  with the rack power ribbon before fixing the local reliefs.
-- The nominal 7.06 mm Harwin M20-7852042 seat uses separate factory-pin clearance
-  bores and plated tail holes. Daisy’s two published pin lengths differ by
-  0.84 mm. Verify the received module’s pin projection, the loose Seed3 seating
-  motion with USB connected and the sample’s underside clearance. The lower
-  mate has 0.535 mm of modeled lateral margin to the nearest Harwin tail
-  envelope. Check the Samtec DWM/SLM contacts, same-number continuity,
+  With the updated socket seat and assumed 7 mm plug envelope, the route sizing
+  reaches 42.13 mm against the 39.8 mm depth target and uses about 103.5 mm of
+  exposed ribbon. Refit the cable, boots and bend in the actual rack envelope
+  with the power ribbon. Keep the local reliefs provisional.
+- Two single-row Samtec `SSW-120-01-G-S` strips on Processing give a nominal
+  10.565 mm Seed3 seat. Verify stock header projection against the receptacle
+  insertion range, seating with the internal cable attached and solder-tail
+  clearance. Check the three Samtec DWM/SLM mates, same-number continuity,
   offset and reversal protection, and M2 screw access and clamping force on the
   [#110](https://github.com/tahoma/t3k-diy-euro/issues/110) coupon and through
   [#111](https://github.com/tahoma/t3k-diy-euro/issues/111).

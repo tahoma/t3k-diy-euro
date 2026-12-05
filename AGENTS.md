@@ -349,6 +349,9 @@
   to validate a product circuit. Keep bench shunts, probes and alternate sources outside the
   matching block. Record the exact shared candidate and any unresolved product placement.
   Report results by tested circuit and part revision.
+- Seat the factory Seed3 headers in two separate through-hole 1 × 20 female socket strips.
+  Qualify factory pin engagement and PROG clearance with the selected stock parts before freezing
+  the Processing board.
 - Use the same [through-hole direct mating interface](docs/eurorack/dev-v1-board-interface.md)
   for Mono v1, Stereo v1 and processor-mated Dev v2. The working floorplan assigns all 50
   logical J1/J2 contacts to physical J1/J2/J3 (22/14/14). Preserve the signal identities and

@@ -76,9 +76,9 @@ def draw_board(source, label, offset):
                        f'fill="{color}" transform="translate({x} {y}) rotate({-angle})"/>')
             labels.append(f'<text x="{x}" y="{y+.72}" class="mate" text-anchor="middle">{ref}</text>')
         elif ref == "J30":
-            for dx in (-10.16, 10.16):
-                start = offset + dx - 2.6
-                out.append(f'<rect x="{start}" y="{y-2.54}" width="5.2" height="53.34" rx=".5" '
+            for dx in (-7.62, 7.62):
+                start = offset + dx - 1.27
+                out.append(f'<rect x="{start}" y="{y-1.27}" width="2.54" height="50.8" rx=".5" '
                            'fill="none" stroke="#d2dde2" stroke-width=".3" stroke-dasharray=".8 .55"/>')
             labels.append(f'<text x="{offset}" y="{y+24}" fill="#e0e7ec" class="seed" text-anchor="middle">Seed3</text>')
         elif ref in {"H101", "H102"}:

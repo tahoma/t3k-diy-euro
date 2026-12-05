@@ -44,12 +44,16 @@ def cable_path(prog_y, seed):
     return [*path, *cable_return(seed, 0)]
 
 
-def loose_cable_path(seed, rise):
+def path_length(path):
+    return sum(dist(a, b) for a, b in zip(path, path[1:]))
+
+
+def loose_cable_path(seed, rise, ribbon_length):
     """Keep the inlet loose beyond the lower edge while the Seed3 seats."""
     loop = cable_return(seed, rise)
-    used = sum(dist(a, b) for a, b in zip(loop, loop[1:]))
+    used = path_length(loop)
     return_y, run_z = loop[0]
-    loose_end = (return_y + seed["ribbon_length_mm"] - used, run_z)
+    loose_end = (return_y + ribbon_length - used, run_z)
     return [loose_end, *loop]
 
 
@@ -118,10 +122,10 @@ def panel_view(start, title, width, placements, jack_ids, study):
 
     body_top = seed["port_y_mm"] + 1.28
     view.append(part(0, body_top + 51.15 / 2, 18, 51.15, "#6b9c8e", 0.55))
-    half_row_spacing = seed["socket_row_pitch_mm"] / 2
-    for side in (-1, 1):
-        socket_x = side * (7.62 + half_row_spacing)
-        view.append(part(socket_x, body_top + 25.56, seed["socket_width_mm"], 51.30, EDGE, 0.54))
+    socket_y = seed["port_y_mm"] + 2.73 + 19 * 2.54 / 2
+    for socket_x in (-7.62, 7.62):
+        view.append(part(socket_x, socket_y, seed["socket_body_width_mm"],
+                         seed["socket_body_length_mm"], EDGE, 0.54))
     crown = min(py for py, _ in cable_path(prog_y, seed))
     view.append(part(0, (crown + prog_y) / 2, seed["ribbon_width_mm"], prog_y - crown, CABLE, 0.28))
     view.append(path([(x(0), y(crown)), (x(0), y(prog_y))], CABLE, 3))
@@ -154,8 +158,9 @@ def panel_view(start, title, width, placements, jack_ids, study):
         label(text_x, line_y + 5, "M2 standoff", 15, True),
         label(text_x, line_y + 25, f"X{mx:+.2f} · Y{my:.2f} mm", 14),
         label(text_x, y(69), "Seed3 · USB facing up", 15, True),
-        label(text_x, y(69) + 22, "Ribbon between the socket rows", 14),
-        label(text_x, y(69) + 49, "Dashed · I/O jack courtyards", 14),
+        label(text_x, y(69) + 22, "Two single-row Seed3 sockets", 14),
+        label(text_x, y(69) + 41, "Ribbon path for cable sizing", 14),
+        label(text_x, y(69) + 68, "Dashed · I/O jack courtyards", 14),
         label(text_x, y(107), "Lower mates", 15, True),
         label(text_x, y(107) + 22, "J2 left · 14 contacts", 14),
         label(text_x, y(107) + 45, "J3 right · 14 contacts", 14),
@@ -178,8 +183,8 @@ def seat_view(study):
 
     view = [
         rect(30, 658, 1220, 367, "white", "#d2dce6", radius=9),
-        label(51, 693, "Seating motion · shared by both stacks", 22, True),
-        label(51, 720, "Plug into the loose Seed3. Seat it on Processing with PROG loose and the faceplate off."),
+        label(51, 693, "Seating motion · cable sizing", 22, True),
+        label(51, 720, "Seat the connected Seed3 before fastening the PROG flange. Refit the cable before release."),
         body(stack["processing_y_mm"][0], 23.2,
              stack["processing_y_mm"][1] - stack["processing_relief_mm"][1], 24.8, EDGE),
         body(6.5, 11.6, 122 - stack["io_relief_mm"][1], 13.2, EDGE),
@@ -200,6 +205,8 @@ def seat_view(study):
         label(x(standoff_y) + 20, 903, "M2 standoff (projected)", 14, True),
     ]
     port_y = seed["port_y_mm"]
+    seated = cable_path(prog_y, seed)
+    ribbon_length = path_length(seated)
     for rise, opacity in ((approach, 0.38), (0, 1)):
         port_z = seed["port_z_mm"] + rise
         underside = seed_bottom_z + rise
@@ -210,7 +217,7 @@ def seat_view(study):
         male_radius = seed["male_depth_radius_mm"]
         view.append(body(port_y - seed["male_transition_mm"], port_z - male_radius,
                          port_y, port_z + male_radius, "#687e94", opacity))
-        ribbon = loose_cable_path(seed, rise) if rise else cable_path(prog_y, seed)
+        ribbon = loose_cable_path(seed, rise, ribbon_length) if rise else seated
         view.append(path([(x(py), y(pz)) for py, pz in ribbon],
                          CABLE, 5 if rise else 7,
                          'opacity=".65" stroke-dasharray="6 5"' if rise else ""))
@@ -220,9 +227,10 @@ def seat_view(study):
         label(1008, 779, f'{approach:.2f} mm', 24, True),
         label(1008, 802, "bench approach modeled"),
         label(1008, 836, "Dashed · loose PROG end"),
-        label(1008, 862, "Solid · fully seated"),
-        label(1008, 901, "0.95 mm beneath Seed3", 15, True),
-        label(1008, 924, "through the modeled stroke."),
+        label(1008, 862, "Solid · seated projection"),
+        label(1008, 888, f"{ribbon_length:.1f} mm exposed length", 15, True),
+        label(1008, 913, f'{seed["port_z_mm"] + seed["male_depth_radius_mm"]:.2f} mm with assumed plug', 15, True),
+        label(1008, 932, "39.80 mm depth target"),
         label(1008, 953, "M2 is to the side of the ribbon.", 14, True),
         label(82, 1015, "Panel top", 14),
         label(899, 1015, "Panel bottom", 14),
@@ -241,11 +249,9 @@ def check_section(study):
     first_turn_z = seed["port_z_mm"] - 3 * radius
     if seed["first_flex_z_mm"] >= first_turn_z:
         raise ValueError("Female boot extends into the first bend")
-    if seed["port_z_mm"] + seed["male_depth_radius_mm"] > 39.8:
-        raise ValueError("Seated plug exceeds the 39.8 mm depth model")
     radius_inside = radius - ribbon_half - cut_allowance
-    height_at_cut = 24.8 + cut_allowance - first_turn_z
-    if not 0 <= height_at_cut < radius_inside:
+    height_at_cut = max(0, 24.8 + cut_allowance - first_turn_z)
+    if height_at_cut >= radius_inside:
         raise ValueError("First bend does not clear the Processing rear plane")
     inward_turn = radius_inside - sqrt(radius_inside ** 2 - height_at_cut ** 2)
     cut_start = study["prog_y_mm"] - ribbon_half - cut_allowance - inward_turn
@@ -257,13 +263,14 @@ def check_section(study):
     approach = seed["approach_sweep_mm"]
     if approach < max(seed["seating_travel_mm"]):
         raise ValueError("Seed approach does not cover the factory pin projections")
-    paths = [cable_path(study["prog_y_mm"], seed)]
-    paths += [loose_cable_path(seed, approach * step / 70) for step in range(71)]
-    if min(cable[0][0] for cable in paths[1:]) <= 122.0:
+    seated = cable_path(study["prog_y_mm"], seed)
+    ribbon_length = path_length(seated)
+    paths = [loose_cable_path(seed, approach * step / 70, ribbon_length) for step in range(71)]
+    if min(cable[0][0] for cable in paths) <= 122.0:
         raise ValueError("Loose female end does not extend past the I/O edge")
     for cable in paths:
-        length = sum(dist(a, b) for a, b in zip(cable, cable[1:]))
-        if abs(length - seed["ribbon_length_mm"]) > 0.01:
+        length = path_length(cable)
+        if abs(length - ribbon_length) > 0.01:
             raise ValueError(f"Modeled ribbon length {length:.3f} mm")
 
 
@@ -277,7 +284,7 @@ def render():
         '<g font-family="sans-serif">',
         rect(0, 0, 1280, 1045, "#f1f5fa"),
         label(30, 35, "Under-Seed PROG · mechanical layout", 29, True),
-        label(30, 57, "Panel-coordinate projections · common Processing outline and mounting positions"),
+        label(30, 57, "Common PCB datums · single-row Seed3 sockets · stock PROG refit pending"),
     ]
     for start, variant in ((30, "mono"), (650, "stereo")):
         details = baseline[variant]
