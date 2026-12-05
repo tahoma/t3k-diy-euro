@@ -1,0 +1,63 @@
+{
+  "prog_y_mm": 118.00,
+  "prog_screw_pitch_mm": 16.00,
+  "prog_label_y_mm": 124.15,
+  "preset_label_y_mm": 23.15,
+  "preset_display_y_mm": 13.05,
+  "preset_control_y_mm": 14.45,
+  "mono_parameter_columns_mm": [7.35, 20.17, 32.99],
+  "parameter_rows_mm": [33.25, 49.25],
+  "signal_jack_rows_mm": {
+    "parameter_cv": 63.00,
+    "eq_cv": 77.00,
+    "audio": 91.00
+  },
+  "bypass_row_y_mm": 105.00,
+  "bypass_legend_y_mm": 111.20,
+  "bypass_toggle_angle_deg": 0,
+  "bypass_led_toward_toggle_mm": 0.60,
+  "signal_jack_angle_deg": 180,
+  "preset_columns_mm": {
+    "mono": {"display": 11.35, "pot_preset": 30.00},
+    "stereo": {"display": 11.70, "cv_preset": 26.85, "pot_preset": 40.30}
+  },
+  "under_seed_stack": {
+    "processing_width_mm": 39.0,
+    "processing_y_mm": [8.00, 121.00],
+    "processing_relief_mm": [8.00, 4.36],
+    "io_relief_mm": [13.50, 8.50],
+    "seed": {
+      "port_y_mm": 62.016,
+      "port_z_mm": 35.123,
+      "seat_height_mm": 7.055,
+      "socket_width_mm": 5.20,
+      "socket_row_pitch_mm": 2.54,
+      "first_flex_z_mm": 21.60,
+      "ribbon_length_mm": 100.00,
+      "ribbon_width_mm": 7.00,
+      "ribbon_thickness_mm": 1.50,
+      "bend_radius_mm": 3.50,
+      "male_transition_mm": 22.00,
+      "male_depth_radius_mm": 3.50,
+      "straight_at_plug_mm": 3.00,
+      "seating_travel_mm": [5.50, 6.35],
+      "approach_sweep_mm": 7.00
+    },
+    "mates": [
+      {"ref": "J1", "name": "Upper mate", "contacts": 22, "center_mm": [-11.60, 19.00], "envelope_mm": [14.20, 4.98]},
+      {"ref": "J2", "name": "Lower left", "contacts": 14, "center_mm": [-16.475, 115.85], "envelope_mm": [4.98, 9.12]},
+      {"ref": "J3", "name": "Lower right", "contacts": 14, "center_mm": [16.475, 115.85], "envelope_mm": [4.98, 9.12]}
+    ],
+    "standoff": {
+      "center_mm": [6.35, 40.90],
+      "length_mm": 10.00,
+      "hole_mm": 2.20,
+      "across_flats_mm": 5.00,
+      "screw_length_mm": 5.00,
+      "screw_head_diameter_mm": 3.50,
+      "screw_head_height_mm": 1.30,
+      "io_copper_clearance_mm": 5.90,
+      "processing_copper_clearance_mm": 5.90
+    }
+  }
+}

@@ -21,7 +21,7 @@ by channel. PRESET, SEL and SEL.CV are on the left. The bottom row
 reads IN.L → OUT.L, then IN.R → OUT.R, with a stacked channel heading
 between each jack pair. The white S/N box near the
 lower edge is 26 × 4.3 mm and accepts a fine-tip permanent marker.
-[Board previews](board-mockups.md#processor-mated-dev-v2)
+[Board previews](board-mockups.md#multi-board-stacks)
 
 | Area                  | Current capture                                                                   |
 | --------------------- | --------------------------------------------------------------------------------- |
@@ -42,6 +42,13 @@ selector or replace R305 for alternate-ID experiments.
 [Bench qualification #128](https://github.com/tahoma/t3k-diy-euro/issues/128)
 
 ## Upward Processor mount
+
+The coordinates and checker below apply to the native two-body routing proof. For the
+next pass, reflect all three mates and the M2 standoff from the
+[working product floorplan](usb-c-adapter.md#shared-mechanical-placement-and-seating) across
+the same centerline. Preserve all 50 logical contacts and update the mating checker for the
+three footprints. Dev v2 has bench access to the Seed3 port. Use the packaged I/O and
+Processing stack to verify that the Seed3 can seat with the extender connected.
 
 The two mating footprints use 1.27 mm pitch within a row, 2.54 mm
 between rows and 0.80 mm drills. Dev v2 mounts both sockets on F.Cu.

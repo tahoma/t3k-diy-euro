@@ -1,13 +1,42 @@
 # T3K Eurorack board previews
 
+## Working product stack
+
+The centered bottom-PROG layout routes the ribbon under Seed3 and uses
+the same J1/J2/J3 mates (22/14/14 contacts) on Mono and Stereo. Both use an
+inboard M2 standoff at X+6.35 / Y40.90 mm. BYP sits at Y105 mm, between
+audio at Y91 mm and PROG at Y118 mm.
+
+![Current 8 HP and 10 HP panels with BYP between audio and PROG](../../hardware/panel/concept/wide-placement/bottom-prog-fronts.png)
+
+![Current Mono and Stereo mechanical envelope isometrics](figures/current-stack-isometric.png)
+
+The isometrics use the working mechanical datums and provisional cable
+envelope. The [dimensioned plan and seating section](figures/under-seed-stack.svg)
+shows the plugged-in Seed3 seating motion with the PROG flange loose.
+[#35](https://github.com/tahoma/t3k-diy-euro/issues/35) transfers this
+layout into KiCad and generates the native assembly views.
+[Editable isometric drawing](figures/current-stack-isometric.svg) ·
+[Isometric generator](figures/render-current-stack-isometric.py) ·
+[Working stack and fit checks](usb-c-adapter.md#shared-mechanical-placement-and-seating)
+
+```sh
+python3 docs/eurorack/figures/render-current-stack-isometric.py
+rsvg-convert docs/eurorack/figures/current-stack-isometric.svg \
+  -o docs/eurorack/figures/current-stack-isometric.png
+```
+
+<details>
+<summary>Native KiCad previews before the bottom-PROG transfer</summary>
+
 The Dev v1 and Dev v2 images use the PCB sources from merged PRs #162
-and #163. The product layouts use the routing drafts from #165 and the
-squared Mono encoder from #166. The product face views also show the
-board name, version, and writable serial field.
+and #163. The product images show the preceding two-connector routing
+proof from #165, the squared Mono encoder from #166, and the board
+name, version and writable serial field from #167.
 [Dev v1 source PR #162](https://github.com/tahoma/t3k-diy-euro/pull/162) ·
 [Dev v2 source PR #163](https://github.com/tahoma/t3k-diy-euro/pull/163) ·
 [Product CAD source PR #165](https://github.com/tahoma/t3k-diy-euro/pull/165) ·
-[Mono source PR #166](https://github.com/tahoma/t3k-diy-euro/pull/166)
+[Board markings PR #167](https://github.com/tahoma/t3k-diy-euro/pull/167)
 
 ## Copper layers
 
@@ -43,7 +72,7 @@ node docs/eurorack/figures/render-native-board-faces.mjs docs/eurorack/figures/n
 
 The product views show the square jack bodies and matching pot angles.
 All fitted SMT lands are on Processing F.Cu or on Mono and Stereo B.Cu.
-The current J1/J2 parts and several I/O semiconductors still require
+The native proof's connector parts and several I/O semiconductors still require
 outer-face solder access.
 [Product assembly faces and remaining joints](https://github.com/tahoma/t3k-diy-euro/blob/633429e51a0ec54c8699b8d6c7869851a3b78b64/docs/eurorack/two-board-cv-feasibility.md#product-assembly-faces)
 
@@ -72,10 +101,11 @@ The modeled assemblies show stock package bodies and the modeled sockets. Proces
 
 ## Multi-board stacks
 
-See the [mated stacks with the PROG extender](#mated-stacks-with-the-prog-extender) for the
-short cable study and proposed Processing pocket.
+The [working product stack](#working-product-stack) shows the proposed
+three-body layout and under-Seed path. The renderings below show the
+native routing proof with two connector bodies and the earlier PCB outline.
 
-![Dev v2, euT3K Mono and euT3Ks Stereo in mated and exploded views](figures/native-assemblies/native-stack-overview.webp)
+[Native routing proof in mated and exploded views](figures/native-assemblies/native-stack-overview.webp)
 
 | Stack                                   | Mated view                                                 | Opposite view                                                      | Exploded view                                                    |
 | --------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------- |
@@ -95,9 +125,9 @@ python3 docs/eurorack/figures/publish-native-assembly-previews.py \
   docs/eurorack/figures/native-assemblies /path/to/images
 ```
 
-### Mated stacks with the PROG extender
+### Upper-PROG routing proof
 
-![Short side-exit PROG cable study on Mono and Stereo, seated and pulled 10 mm](figures/native-assemblies/product-prog-stacks.webp)
+[Native short side-exit PROG withdrawal study](figures/native-assemblies/product-prog-stacks.webp)
 
 The compact mockup uses a **72 mm free jacket**, a left-exit male and one
 broad service bend above the Processing PCB. The fixed front end turns up
@@ -105,9 +135,11 @@ and left. When the Seed3 plug moves 10 mm toward the top, the modeled bend
 shifts 5 mm sideways at constant cable length. The 4.4 mm jacket reaches
 **37.39 mm** depth with an assumed 8.6 mm centerline bend radius. The
 geometric cable screen gives **1.04 mm minimum on Mono** and **2.01 mm on
-Stereo** across the sampled withdrawal. The plug molds, cable springback
-and hand access need a fitted sample. No matching 72 mm stock lead with
-verified 17 mm panel mounts has been found.
+Stereo** across that optional withdrawal study. With the plug seated, side
+clearance is **2.64 mm** on either panel. Check the actual molds, cable
+springback and [bench assembly order](usb-c-adapter.md#bench-assembly-order)
+with a fitted sample. No matching 72 mm stock lead with verified 17 mm
+panel mounts has been found.
 
 The stock 200 mm **MODDIY CO1083** has the 17 mm pattern and a straight
 Seed3 plug. Its photo suggests **30.6–34.6 mm** from the face to first flex,
@@ -119,10 +151,9 @@ using CO1083's shape. [Stock section and dimensional checks](figures/native-asse
 
 ![Native Processing outline plan showing 414 mm² of proposed reclaimed laminate](figures/native-assemblies/prog-short-cutout.webp)
 
-The short side-exit mold and withdrawal sweep stay behind the Processing
-PCB. Keep an **8.52 × 12.00 mm** local edge pocket for the panel receptacle,
-with both panel openings and screw patterns fixed. This recovers **414.2 mm²
-of 516.4 mm²** removed in the current PCB, about **80%**. The screen reserves
+The short side-exit mold and withdrawal sweep stayed behind the Processing
+PCB in this trial. Its **8.52 × 12.00 mm** upper edge pocket recovered
+**414.2 mm² of 516.4 mm²**, about **80%**. The screen reserved
 a 7.7 × 11.0 mm receptacle body and 0.5 mm clearance. The candidate
 outline appears only in the PROG renders. Check the sample's front boot,
 male mold and free span before changing the native board or routing.
@@ -144,11 +175,13 @@ python3 docs/eurorack/figures/publish-native-assembly-previews.py \
   docs/eurorack/figures/native-assemblies /path/to/images /path/to/prog-images
 ```
 
+</details>
+
 ## Faceplates and KiCad projects
 
 The [current front-panel sketches](front-panel-sketch.md) show the 8 HP euT3K,
-10 HP euT3Ks, and their PROG and SEL positions. Use the native board images
-above to inspect control orientation, package placement and the mated stack.
+10 HP euT3Ks, and their PROG and SEL positions. Use the KiCad projects
+below for the native transfer in #35.
 [Mechanical model sources](../../hardware/eurorack/3d-models/README.md)
 
 - [Standalone Dev v1 KiCad board](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_pcb)

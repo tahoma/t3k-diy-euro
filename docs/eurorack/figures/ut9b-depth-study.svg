@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="370" viewBox="0 0 900 370" role="img" aria-labelledby="title description">
+  <title id="title">UT9B sleeve depth at three Seed3 seat heights</title>
+  <desc id="description">The 7.11 mm seat exceeds the 39.8 mm rack limit. The 4.22 and 3.94 mm seats fit between that limit and the 24.8 mm Processing rear face on nominal depth alone.</desc>
+  <rect width="900" height="370" fill="#f4f6f5"/>
+  <g font-family="Arial, sans-serif" fill="#163234">
+    <text x="27" y="36" font-size="26" font-weight="bold">UT9B Seed3 plug depth</text>
+    <text x="27" y="60" font-size="15">Nominal rigid sleeve only · 14.00 mm thick</text>
+
+    <path d="M221 94 H269 V285 H221Z" fill="#cfe4db"/>
+    <path d="M719 94 H824 V285 H719Z" fill="#f4dcda"/>
+    <g stroke="#7c9993" stroke-width="1">
+      <path d="M269 90V289 M719 90V289" stroke-dasharray="4 4"/>
+      <path d="M199 288H824"/>
+      <path d="M269 285V295 M419 285V295 M569 285V295 M719 285V295"/>
+    </g>
+    <g font-size="14">
+      <text x="275" y="87">Processing rear face</text>
+      <text x="719" y="87" text-anchor="middle">Rack limit</text>
+      <text x="269" y="313" text-anchor="middle">24.80</text>
+      <text x="419" y="313" text-anchor="middle">29.80</text>
+      <text x="569" y="313" text-anchor="middle">34.80</text>
+      <text x="719" y="313" text-anchor="middle">39.80</text>
+      <text x="823" y="332" text-anchor="end">mm from face</text>
+    </g>
+
+    <g font-size="16" font-weight="bold">
+      <text x="27" y="129">7.11 mm seat</text>
+      <text x="27" y="192">4.22 mm seat</text>
+      <text x="27" y="255">3.94 mm seat</text>
+    </g>
+    <path d="M370.7 105H790.7V137H370.7Z" fill="#9b3437"/>
+    <path d="M284 168H704V200H284Z M275.6 231H695.6V263H275.6Z" fill="#2d7265"/>
+    <g font-size="15" fill="#fff">
+      <text x="380.7" y="126">28.19</text>
+      <text x="780.7" y="126" text-anchor="end">42.19</text>
+      <text x="294" y="189">25.30</text>
+      <text x="694" y="189" text-anchor="end">39.30</text>
+      <text x="285.6" y="252">25.02</text>
+      <text x="685.6" y="252" text-anchor="end">39.02</text>
+    </g>
+    <g font-size="13">
+      <text x="370.7" y="153" fill="#8e3335">2.39 mm beyond the rack limit</text>
+      <text x="284" y="216">0.50 mm nominal clearance on both sides</text>
+      <text x="275.6" y="279">0.22 mm to bare Processing · 0.78 mm to rack limit</text>
+      <text x="27" y="348">Check solder tails, tolerances and the ribbon throughout withdrawal.</text>
+    </g>
+  </g>
+</svg>

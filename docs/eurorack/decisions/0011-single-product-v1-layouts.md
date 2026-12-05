@@ -18,7 +18,10 @@ the mechanical fit permits so their solder joints share the SMT
 assembly face. Use 0603 or larger passives and review active packages
 for hand soldering and rework access.
 
-The current J1/J2 through-hole bodies must face their mates. Their
+The through-hole bodies in the
+[working bottom-PROG floorplan](../usb-c-adapter.md#shared-mechanical-placement-and-seating)
+must face their mates. This floorplan assigns 50 logical contacts to three
+physical connectors and uses one M2 standoff. Their connector
 solder tails emerge on the opposite face from SMT. Resolve connector
 solder access and any other remaining assembly exceptions before
 claiming one-sided soldering in the released board instructions.
@@ -54,13 +57,15 @@ on either panel PCB. The full installed PROG service reserve reduces
 the Mono trial to 216 of 247. In the widened study, all 208 movable
 Processing sites fit on one side with the withdrawal reserve, and both
 I/O boards fit on one SMT assembly face each. These results support the
-wider target. The current compact native layouts still need to be moved
-to the accepted outline and mating datums.
+wider target. Recheck the native product layouts using the working
+three-body mating datums and lower edge relief before detailed routing.
 [Two-board placement and service-sweep evidence](../two-board-cv-feasibility.md) ·
 [Placement review #148](https://github.com/tahoma/t3k-diy-euro/pull/148)
 
-Resolve the PROG bend, unplugging clearance and assembled 39.8 mm
-depth in #20/#21. Finish
+Resolve the stock PROG bend, bench seating order and assembled 39.8 mm
+depth in #20/#21. The working sequence seats the connected Seed3 with its
+flange free and ends by fastening the flange to the faceplate. Routine
+host plugging and unplugging occur at the face. Finish
 the protected CV and fixed mating-domain design in #15/#16/#34.
 Review native placement and route escape, small-quantity parts,
 hand assembly, rework and any quoted assembly charges under #35.

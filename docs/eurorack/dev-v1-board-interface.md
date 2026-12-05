@@ -1,7 +1,7 @@
 # Shared processing board and mated I/O interface
 
 One Seed3 processing PCB will mate directly to Mono v1, Stereo v1 and Dev v2.
-Use the same through-hole J1/J2 mating parts, relative connector centers, orientation, board spacing
+Use the same through-hole mating parts, relative connector centers, orientation, board spacing
 and pin mapping on those three I/O boards. Dev v2 can extend past the module footprint to expose
 bench controls, section shunts and probe posts. Mate or exchange boards with all power removed,
 including USB. Open the [Dev v2 project](../../hardware/eurorack/dev-v2/t3k-euro-dev-v2.kicad_pro)
@@ -9,7 +9,7 @@ for the processor-mated bench fixture.
 
 [Single-board Dev v1](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_pro) carries equivalent
 circuits and Seed3 interfaces on local nets with bench isolation. This page specifies the detachable
-J1/J2 implementation for the products and Dev v2. [#108](https://github.com/tahoma/t3k-diy-euro/issues/108)
+interface for the products and Dev v2. [#108](https://github.com/tahoma/t3k-diy-euro/issues/108)
 owns the Dev v1 design, [#109](https://github.com/tahoma/t3k-diy-euro/issues/109) owns its assembly and checks,
 and [#3](https://github.com/tahoma/t3k-diy-euro/issues/3) owns the initial stock-audio and USB smoke test.
 
@@ -18,8 +18,12 @@ Start design work from the [KiCad project index](../../hardware/eurorack/README.
 [accepted jack-domain electrical requirements](decisions/0002-electrical-interface-contract.md)
 apply across the projects. Work through [#20](https://github.com/tahoma/t3k-diy-euro/issues/20) for the stack and
 [#34](https://github.com/tahoma/t3k-diy-euro/issues/34) for the circuit/interface review.
-The current KiCad symbols capture the logical contacts. Exact connectors, physical pad
-mapping, board envelopes and stack height remain to be selected and verified in #20/#34/#35.
+The current KiCad symbols capture the logical contacts. The
+[working product floorplan](usb-c-adapter.md#shared-mechanical-placement-and-seating)
+locates physical J1/J2/J3 (22/14/14 contacts) and one M2 standoff at panel-relative
+X+6.35/Y40.90 mm. The proposal retains the existing logical groups and all returns. In this document,
+numbered J1/J2 contacts refer to those logical groups unless stated otherwise.
+Select and verify exact connector parts and pad assignments in #20/#34/#35.
 [#110](https://github.com/tahoma/t3k-diy-euro/issues/110) designs the passive connector coupon and
 [#111](https://github.com/tahoma/t3k-diy-euro/issues/111) measures its mating, clearance and continuity.
 [#112](https://github.com/tahoma/t3k-diy-euro/issues/112) develops the processor-mated
@@ -118,8 +122,8 @@ Pin 1 is marked on both board headers.
   Keep the processor's AGND/DGND bond. Review return currents with USB, rack power and
   a loaded panel before accepting the layout.
 
-- Route PROG independently of J1/J2 to the Seed3 USB-C port with the
-  [factory-terminated extender](usb-c-adapter.md#kit-assembly). Use catalog
+- Route PROG independently of the inter-board signal contacts to the Seed3 USB-C port with the
+  [factory-terminated extender](usb-c-adapter.md#shared-mechanical-placement-and-seating). Use catalog
   mounting hardware to carry insertion and withdrawal loads.
   [#21](https://github.com/tahoma/t3k-diy-euro/issues/21) verifies orientation, CC/data,
   VBUS/backfeed, shielding and routine updates. Keep rear access to BOOT/RESET for forced recovery.
@@ -201,6 +205,9 @@ inactive source and during USB enumeration. Qualify the assembled design under #
 `Hn` is a physical Seed3 header contact. `I/O → core` means the fitted I/O board drives the signal.
 The three front ends reuse each contact number. Reserved and right-channel contacts retain their
 roles on boards where the hardware is unpopulated.
+The working [bottom-PROG floorplan](usb-c-adapter.md#shared-mechanical-placement-and-seating)
+assigns these logical contacts to physical mates J1/J2/J3 of 22, 14 and 14 contacts. The
+numbering and connector locations below describe the native routing proof.
 
 ### J1, upper connector, 30 logical contacts
 
@@ -278,6 +285,11 @@ channel isolation, connector faults, preset CV acquisition and ID margins with t
 
 ### Numbering and mating
 
+Use the [three-body mapping](usb-c-adapter.md#shared-mechanical-placement-and-seating)
+for the next mechanical transfer. This pin-1 drawing describes the native two-body
+routing proof. Recheck polarization, keying and same-contact continuity for all three bodies
+after pad assignment.
+
 In the panel-aligned projection as viewed from the **processor-side mating face**, J1 has
 pin 1 at the upper left. J2 is vertical below J1 with pin 1 at the upper right.
 The routing proof uses (106.00, 39.65) mm at 0° for J1 and (97.25, 49.50) mm
@@ -313,18 +325,14 @@ reference for a cabled fixture.
 ### KiCad placement and assembly preview
 
 Open the [native Processing PCB](../../hardware/eurorack/processor/t3k-euro-processor.kicad_pcb)
-alongside the [current product PCB and assembled-stack previews](board-mockups.md#8-hp-mono-and-10-hp-stereo).
-The current study keeps a nominal 10 mm gap between facing PCB surfaces and
-uses through-hole J1/J2 mates with the same shifted datums on both product
-panels. Dev v2 uses the same contacts on its upper face, reflected across
-the Processor centerline so the boards stack upward. The native projects
-include matching stock M2 support holes. Check the connector bodies, plated
-tails, seated support hardware and screw-in PROG extender before releasing
-the relevant assemblies.
-Keep the Processing cutout provisional until the actual extender bend
-and unplugging stroke are measured.
-[Current connector centers](two-board-cv-feasibility.md#upper-j2-and-stack-support) ·
-[PROG fit and installation](usb-c-adapter.md)
+alongside the [mechanical review and native PCB previews](board-mockups.md). The 10 mm
+gap is nominal between facing PCB surfaces. The native two-body placement and support holes
+show the electrical routing proof. Use the three working mate centers and the M2 retainer in
+the [shared stack model](usb-c-adapter.md#shared-mechanical-placement-and-seating) for the
+next placement pass. Reflect contacts and support across the Processor centerline for the
+upward Dev v2 stack. Confirm the available mated height, tail clearances, retention and
+installed cable envelope before release. Keep the local PROG edge relief provisional until
+the stock extender's actual bend and shape are measured.
 
 ### Product soldering faces
 
@@ -444,7 +452,7 @@ that clearance review and hardware evidence.
 
 ### Compact product J1 and USB relief trial
 
-This fit model uses a compact fine-pitch SMT pair as a clearance reference. The DIY
+This earlier fit model uses a compact fine-pitch SMT pair as a clearance reference. The DIY
 connector selection uses through-hole parts. The [PROG and clip study](front-panel-z-stackup.md#ut2d-ut4d-clip-and-cable-route) keeps
 the panel jack centers at (25.34, 12.25) mm on Mono and (35.50, 12.25) mm on Stereo. The
 50 mm ADT-Link UT2D-UT4D model clears the display and compact J1 at those centers.
@@ -459,8 +467,8 @@ separate slot in the shared processor clears the Seed-end sleeve and ribbon retu
 | Shared processor relief | Open the upper-right corner from processor-local x=21.75 mm to the right edge, through y=0–10.00 mm. This clears the USB passage with the existing common centered processor position on both variants.                                                                                |
 | J1-to-USB passage       | 1.75 mm plan gap on Mono and 6.83 mm on Stereo at those trial positions.                                                                                                                                                                                                               |
 
-The SMT trial maps 30 signals to 40 contacts with ten unused positions. For the through-hole
-layout, qualify a 30-contact J1 and 20-contact J2 as a pair at the same mated height. The Samtec
+The SMT trial maps 30 signals to 40 contacts with ten unused positions. The native through-hole
+proof uses a 30-contact J1 and 20-contact J2 at the same mated height. The Samtec
 DWM stacker and SLM socket families offer vertical through-hole mating at 1.27 mm contact pitch
 and 2.54 mm row spacing near the 10 mm study target. Check exact orderable pairs and small-quantity
 availability before assigning footprints. Check PROG and display clearance, solder tail clearance,
@@ -483,7 +491,7 @@ envelopes at nominal dimensions. [3D stack drawing](figures/usb-c-j1-stack.svg)
 
 ### Common connector placement alternatives
 
-Use the same connector pair, contact numbering, and processor-relative mating
+These two-body trials used the same connector pair, contact numbering and processor-relative mating
 datums on Dev v2, Mono and Stereo. The trials use a centered 28 mm processor and
 measure x from its left edge and y from the top of the faceplate. All candidate
 centers below are for horizontal bodies. The display and round jack openings

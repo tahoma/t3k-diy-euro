@@ -22,6 +22,12 @@ forced recovery. Those extra front controls therefore need not consume space or 
   USB while the application and Daisy bootloader respond, without physical BOOT/RESET access.
 - Forced recovery may require withdrawing the module to reach the Seed's own BOOT/RESET controls.
   Document and test that service path on the actual Seed3/carrier assembly.
+- The internal extender may be plugged into the loose Seed3 on the bench. The
+  [working assembly order](../usb-c-adapter.md#shared-mechanical-placement-and-seating)
+  mates and retains the circuit boards first, seats the Seed3 with the PROG flange free, and
+  fastens the flange after fitting the faceplate. #20/#21 verify assembly access and rack fit.
+  Disconnecting the internal plug may require opening the stack. Routine use and host-cable
+  removal happen at the front receptacle.
 - A dedicated front REC control, PRESET push recovery gesture or independent hardware recovery sequencer is
   optional; the selector push hardware itself is required by ADR 0008. Do not require additional GPIO, Seed modifications or panel holes solely for recovery.
 - Preset-bank upload is a maintenance operation that resets/re-enumerates the device and interrupts
@@ -70,9 +76,8 @@ actual Seed boot/reset circuitry, electrical coexistence and restart behavior; a
 not sufficient. #20 must budget the extra toggle/button, clear labels and accidental-operation risk.
 These service controls do not replace or alter either channel's audio-bypass toggle.
 
-The initial sketches still contain the earlier REC placeholder. #20 must remove/reassess that
-reservation in its next layout revision; those initial collision reports include it. Do not count it
-as a required front control or silently select a switched pot from the old symbol.
+The [working panel layouts](../front-panel-sketch.md#working-bottom-prog-layout) omit the
+earlier REC placeholder. The SEL encoder's push retains its preset-selection function under ADR 0008.
 
 ## Acceptance and follow-up
 

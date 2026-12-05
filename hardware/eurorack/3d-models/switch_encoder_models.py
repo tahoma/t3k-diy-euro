@@ -1,4 +1,4 @@
-"""Build the Dev v1 toggle and push-encoder STEP models from datasheet dimensions.
+"""Build toggle, indicator and push-encoder STEP models from datasheet dimensions.
 
 Run with CadQuery installed. Models use millimetres. At the PCB seating plane
 z=0, CAD X matches footprint X and CAD Y is the negative of footprint Y.
@@ -7,16 +7,21 @@ separate assemblies and are omitted from these component models.
 
 E-Switch drawing, pp. 2, 5, 6 and 8 (SP1, T1, B1 and M2):
 https://configured-product-images.s3.amazonaws.com/Datasheets/100.pdf
+E-Switch compact toggle drawing T211079:
+https://configured-product-images.s3.amazonaws.com/2D/specs/200MSP1T1B1M2RE.pdf
+SunLED rectangular-body indicator drawing:
+https://www.sunledusa.com/products/spec/XLVG13D.pdf
 Same Sky ACZ11 family drawing, pp. 2 and 4, and exact ordering variant:
 https://www.sameskydevices.com/product/resource/acz11.pdf
 https://www.sameskydevices.com/product/motion-and-control/rotary-encoders/incremental/panel/mechanical/acz11br2e-20fd1-20cz-0546
 
-Housing detail, terminal shapes, and the actuator pivot are simplified where
-undimensioned. The encoder is released and the toggle is thrown toward pin 3.
+Housing detail, terminal shapes, and actuator pivots are simplified where
+undimensioned. The encoder is released. The Dev v1 toggle is thrown toward
+pin 3, and the compact product toggle is thrown toward pin 1 for FX on.
 """
 
 import argparse
-from math import cos, radians
+from math import cos, radians, sin
 from pathlib import Path
 
 import cadquery as cq
@@ -28,8 +33,11 @@ CASE_METAL = cq.Color(0.65, 0.68, 0.70)
 BUSHING = cq.Color(0.73, 0.72, 0.65)
 SHAFT = cq.Color(0.82, 0.83, 0.84)
 TERMINAL = cq.Color(0.77, 0.72, 0.58)
+INDICATOR_GREEN = cq.Color(0.15, 0.60, 0.20)
 
 TOGGLE = "E-Switch_100SP1T1B1M2REH"
+COMPACT_TOGGLE = "E-Switch_200MSP1T1B1M2RE_FX-up"
+INDICATOR = "SunLED_XLVG13D_Raised"
 ENCODER = "Same-Sky_ACZ11BR2E-20FD1-20CZ-0546"
 
 
@@ -96,6 +104,70 @@ def toggle():
     return model, (12.70, 6.86, -5.10, highest), 10
 
 
+def compact_toggle():
+    # The 0.80 mm stock shim places the mounting shoulder at Z=9.20 in
+    # the 10 mm stack. The shoulder is the datum for the body and bushing.
+    shoulder = 10.00 - 0.80
+    body_bottom = shoulder - 8.64
+    collar_top = shoulder
+    collar_height = 0.51
+    lid_height = 0.30
+    lid_top = collar_top - collar_height
+    bushing_height = 5.59
+    bushing_top = shoulder + bushing_height
+    bushing_radius = 4.826 / 2  # No. 10 thread major diameter, 10-48 UNS-2A.
+    flat_y = bushing_radius - 4.39
+    terminal_projection = 3.30
+
+    model = cq.Assembly(name=COMPACT_TOGGLE)
+    model.add(box(5.08, 8.13, lid_top - lid_height - body_bottom, z=body_bottom),
+              name="insulating body", color=HOUSING)
+    model.add(box(5.08, 8.13, lid_height, z=lid_top - lid_height),
+              name="case lid", color=CASE_METAL)
+    model.add(cylinder(3.00, collar_height, lid_top), name="shoulder collar", color=BUSHING)
+    flat = box(6.0, 2.0, bushing_height + 0.20, y=flat_y - 1.0, z=shoulder - 0.10)
+    bushing = ring(bushing_radius, 1.52, bushing_height, shoulder).cut(flat)
+    model.add(bushing, name="keyed B1 bushing", color=BUSHING)
+
+    # The pin row runs along footprint Y, with pin 1 at the panel upper end.
+    # Position 1 points toward pin 1 and closes the pin 2–3 contact pair.
+    throw = 25.0
+    tip_radius = 2.54 / 2
+    tip_center = (9.40 - tip_radius) / cos(radians(throw))
+    stem = cq.Solid.makeCone(0.80, tip_radius, tip_center + 0.85, (0, 0, -0.85))
+    tip = cq.Solid.makeSphere(tip_radius, (0, 0, tip_center), angleDegrees1=-90)
+    actuator = stem.fuse(tip).rotate((0, 0, 0), (1, 0, 0), -throw)
+    model.add(actuator.translate((0, 0, bushing_top)), name="T1 actuator in position 1", color=SHAFT)
+
+    pin_bottom = body_bottom - terminal_projection
+    for pin, y in enumerate((2.54, 0.0, -2.54), start=1):
+        model.add(box(0.76, 0.51, terminal_projection, y=y, z=pin_bottom),
+                  name=f"M2 terminal {pin}", color=TERMINAL)
+
+    full_depth = max(8.13 / 2, tip_center * sin(radians(throw)) + tip_radius) + 8.13 / 2
+    return model, (6.00, full_depth, pin_bottom, bushing_top + 9.40), 8
+
+
+def raised_indicator():
+    # FR-4 assembly: 10.00 mm gap + 1.60 mm plate - 0.25 mm recess - 8.00 mm LED.
+    body_bottom = 3.35
+    body_height = 3.50
+    body = box(2.50, 4.80, body_height, z=body_bottom)
+    nose = cylinder(1.00, 4.50, body_bottom + body_height)
+
+    model = cq.Assembly(name=INDICATOR)
+    model.add(body.union(nose), name="green molded body and lens", color=INDICATOR_GREEN)
+
+    # Model the installed state after trimming. Pad 1 is the cathode, and
+    # the two square leads project 0.8 mm beyond a 1.6 mm I/O PCB.
+    tip_z = -2.40
+    for pin, y in (("cathode", 1.27), ("anode", -1.27)):
+        model.add(box(0.50, 0.50, body_bottom - tip_z, y=y, z=tip_z),
+                  name=f"{pin} lead", color=TERMINAL)
+
+    return model, (2.50, 4.80, tip_z, body_bottom + 8.00), 3
+
+
 def encoder():
     body_depth = 7.25 + 6.50
     body_y = (7.25 - 6.50) / 2
@@ -159,7 +231,7 @@ def main():
     parser.add_argument("--output-dir", type=Path, default=Path(__file__).parent)
     output = parser.parse_args().output_dir
     output.mkdir(parents=True, exist_ok=True)
-    for build in (toggle, encoder):
+    for build in (toggle, encoder, compact_toggle, raised_indicator):
         export_and_check(build, output)
 
 

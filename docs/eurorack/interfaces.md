@@ -5,8 +5,11 @@ electrical/behavior targets and ADR reservations, verified pedal assignments, an
 Seed3 resource allocation** below. `TBD` marks downstream choices such as component values,
 connector contact numbers and firmware implementation. Hardware checks remain in #80 and #81.
 
-The [v1 inter-board draft](dev-v1-board-interface.md) assigns PCB ownership, numbered contact
-candidates and trial connector spacing for the shared processor and three I/O boards.
+The [v1 inter-board draft](dev-v1-board-interface.md) assigns PCB ownership and electrical
+contact identifiers for the shared processor and three I/O boards. References to logical
+`J1.n` and `J2.n` in this document use that pinout. The
+[working product stack](usb-c-adapter.md#shared-mechanical-placement-and-seating)
+redistributes the 50 contacts across three physical mates.
 
 ## Panel names and parameter order
 
@@ -23,22 +26,17 @@ labels preserve the inherited firmware names, net names, and ADC scan order:
 | 5        | MID         | `MID` / `CONTROL_MID_ADC`                         | 3         | D18 / A3               |
 | 6        | HIGH        | `TREBLE` / `CONTROL_TREBLE_ADC`                   | 4         | D19 / A4               |
 
-On both active variants, the `PRESET` display and the USB-C port marked `PROG` sit side by side
-above a centered selector row. Mono has SEL alone in that row and SEL.CV in the bottom jack bank. Stereo centers
-SEL.CV and SEL as a pair. The panel legends refer to the preset encoder and CV interface
-documented below. Mono uses three pot rows with GAIN/THRSH/VOL down the left and LOW/MID/HIGH down
-the right. Stereo puts GAIN/THRSH/VOL above LOW/MID/HIGH.
+On the working panels, Mono puts `SEL` beside the `PRESET` display and `SEL.CV` between `IN`
+and `OUT` in the audio row. Stereo puts `SEL.CV` and `SEL` beside the display and
+`IN.L`, `IN.R`, `OUT.L`, `OUT.R` in its audio row. Both layouts use two rows of
+three pots, with GAIN/THRSH/VOL above LOW/MID/HIGH, and put `PROG` horizontally below
+the jack bank.
 
-The shared lower rows place bypass and FX nearest the knobs, with switch/gate centers at
-`y = 82.85`. Mono labels the pair `BYP` and puts FX to its right at `(24.68, 82.85)`.
-Stereo places `BYP.L` and `BYP.R` beneath their respective pairs and centers the indicators above
-them at `(10.15, 73.75)` and `(30.15, 73.75)`. Octagonal outlines identify the gate jacks.
-The next rows hold parameter CV at `y = 94.10` and EQ CV at `y = 104.85`.
-The audio row is at `y = 115.60`. Mono has `IN` at `(5.5, 115.60)`, `SEL.CV` at
-`(15.09, 115.60)`, and `OUT` at `(24.68, 115.60)`. Stereo has `IN.L`, `IN.R`, `OUT.L`,
-and `OUT.R` in that row.
-The [working panel study](front-panel-sketch.md) owns the geometry. #20 verifies the component
-fit, USB cable path, processing-board stack, and access with a patched prototype.
+The lower rows put parameter CV nearest the knobs, followed by EQ CV, audio, and bypass with FX.
+Each FX indicator sits between its vertical toggle and octagonal gate jack. The
+[working panel study](front-panel-sketch.md#working-bottom-prog-layout) owns the exact centers.
+[#20](https://github.com/tahoma/t3k-diy-euro/issues/20) reviews the geometry and
+[#107](https://github.com/tahoma/t3k-diy-euro/issues/107) verifies the built, patched stack.
 
 ## Accepted electrical design targets
 
