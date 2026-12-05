@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare the native component axes with the approved Eurorack panel art."""
+"""Check native Eurorack panel centers and control orientations."""
 
 import argparse
 import json
@@ -51,19 +51,26 @@ def mechanical_center(footprint, radius):
     return pcbnew.ToMM(markers[0].GetCenter())
 
 
-def check(path, panel, datum, controls):
-    board = pcbnew.LoadBoard(str(path))
-    if board is None:
-        raise ValueError(f"Could not open {path}")
-
+def check(board, panel, datum, controls):
     x_origin = datum[0] - panel["width_mm"] / 2
     y_origin = datum[1]
     errors = []
+    pot_angles = {}
     for name, (reference, radius) in controls.items():
         footprint = board.FindFootprintByReference(reference)
         if footprint is None:
             errors.append(f"{name} is missing footprint {reference}")
             continue
+        angle = round(footprint.GetOrientationDegrees(), 3) % 360
+        if reference.startswith("J"):
+            if angle % 90:
+                errors.append(f"{reference} {name} has a non-cardinal jack angle of {angle:g}°")
+            elif angle != panel["jack_angles_deg"][name]:
+                drawn_angle = panel["jack_angles_deg"][name]
+                errors.append(f"{reference} {name} angle {angle:g}° should match the drawing at {drawn_angle:g}°")
+        if reference.startswith("RV"):
+            pot_angles[reference] = angle
+
         x, y = panel["centers"][name]
         expected = (x_origin + x, y_origin + y)
         actual = mechanical_center(footprint, radius)
@@ -72,7 +79,42 @@ def check(path, panel, datum, controls):
                 f"{reference} {name} center ({actual[0]:.3f}, {actual[1]:.3f}) mm "
                 f"should be ({expected[0]:.3f}, {expected[1]:.3f}) mm"
             )
+    if len(set(pot_angles.values())) > 1:
+        angles = ", ".join(f"{ref} {angle:g}°" for ref, angle in pot_angles.items())
+        errors.append(f"Parameter pots need a common orientation ({angles})")
     return errors
+
+
+def rear_geometry(board, datum, controls):
+    """Project native through-hole lands and mating bodies into the panel frame."""
+    def bounds(box):
+        return [
+            round(pcbnew.ToMM(coord) - origin, 3)
+            for coord, origin in zip(
+                (box.GetX(), box.GetY(), box.GetRight(), box.GetBottom()), datum * 2
+            )
+        ]
+
+    pads = []
+    for name, (reference, _) in controls.items():
+        footprint = board.FindFootprintByReference(reference)
+        pads.extend(
+            [name, bounds(pad.GetBoundingBox())]
+            for pad in footprint.Pads()
+            if pad.GetAttribute() in (pcbnew.PAD_ATTRIB_PTH, pcbnew.PAD_ATTRIB_NPTH)
+        )
+
+    bodies = {}
+    for reference in ("J1", "J2"):
+        footprint = board.FindFootprintByReference(reference)
+        body, = [
+            shape for shape in footprint.GraphicalItems()
+            if shape.GetLayer() == pcbnew.B_Fab
+            and hasattr(shape, "GetShape")
+            and shape.GetShape() == pcbnew.SHAPE_T_RECT
+        ]
+        bodies[reference] = bounds(body.GetBoundingBox())
+    return {"pad_bounds": pads, "mating_bodies": bodies}
 
 
 def main():
@@ -80,13 +122,21 @@ def main():
     for variant in ("mono", "stereo"):
         stem = f"{variant}-v1-io"
         parser.add_argument(f"--{variant}", type=Path, default=HARDWARE / stem / f"t3k-euro-{stem}.kicad_pcb")
+    parser.add_argument("--rear-geometry", type=Path, help="Write the registered rear-projection source")
     args = parser.parse_args()
     panel = json.loads(PANEL.read_text())
     datum = json.loads(PLACEMENT.read_text())["panelDatum"]
     failed = False
+    projections = {}
     for variant, controls in (("mono", COMMON), ("stereo", COMMON | STEREO)):
         try:
-            errors = check(getattr(args, variant), panel[variant], datum, controls)
+            path = getattr(args, variant)
+            board = pcbnew.LoadBoard(str(path))
+            if board is None:
+                raise ValueError(f"Could not open {path}")
+            errors = check(board, panel[variant], datum, controls)
+            if not errors and args.rear_geometry:
+                projections[variant] = rear_geometry(board, datum, controls)
         except ValueError as exc:
             errors = [str(exc)]
         for error in errors:
@@ -94,7 +144,9 @@ def main():
         if errors:
             failed = True
         else:
-            print(f"{variant}: {len(controls)} mechanical centers match the panel")
+            print(f"{variant}: {len(controls)} mechanical centers match the panel, jacks are square, and pot angles match")
+    if args.rear_geometry and not failed:
+        args.rear_geometry.write_text(json.dumps(projections, indent=2) + "\n")
     return int(failed)
 
 

@@ -122,7 +122,7 @@ changing the schematic interface.
 
 ## Dual-land passive placement
 
-See the [routed Dev v1 board and assembly choices](dev-v1-placement.md#current-assembly-and-copper-views)
+See the [routed Dev v1 board and assembly choices](dev-v1-placement.md#assembly-and-copper-views)
 for the standalone fixture.
 
 The product trial added 92 local ties across 46 placed axial resistor

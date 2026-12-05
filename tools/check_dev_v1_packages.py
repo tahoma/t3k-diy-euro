@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check Dev v1 assembly face and resistor, capacitor and diode lands with KiCad's Python."""
+"""Check Dev v1 front assembly, passive lands, and the SOIC display with KiCad's Python."""
 
 import argparse
 from collections import Counter
@@ -18,6 +18,8 @@ PASSIVE_REFERENCE = re.compile(r"[RC]\d+[A-Za-z0-9_]*")
 AXIAL_DIODE = re.compile(r"(?:Diode_THT|T3K_Dev_Tuning):D_DO-?(?:35|41)_")
 PANEL_ID_RESISTORS = {"R40", "R41", "R42"} | {f"R{number}" for number in range(303, 316)}
 PANEL_ID_FOOTPRINT = "T3K_Dev_Tuning:R_Axial_P7.62mm_or_1206_IDBank"
+DISPLAY_REF = "U1230"
+DISPLAY_FOOTPRINT = "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm"
 
 
 def dual_lands_match(footprint, pads, smd):
@@ -44,6 +46,27 @@ def dual_lands_match(footprint, pads, smd):
     return footprint.GetFPIDAsString().startswith("T3K_Dev_Tuning:")
 
 
+def display_lands_match(footprint, pads, smd):
+    if footprint.GetFPIDAsString() != DISPLAY_FOOTPRINT:
+        return False
+    if footprint.GetValue() != "PCA9531D,118" or footprint.IsDNP():
+        return False
+    if len(pads) != 16 or len(smd) != 16:
+        return False
+    pin_numbers = {str(pin) for pin in range(1, 17)}
+    smd_nets = {pad.GetNumber(): pad.GetNetname() for pad in smd}
+    if set(smd_nets) != pin_numbers or not all(smd_nets.values()):
+        return False
+    for pad in smd:
+        layers = pad.GetLayerSet()
+        front_layers = (pcbnew.F_Cu, pcbnew.F_Mask, pcbnew.F_Paste)
+        if not all(layers.Contains(layer) for layer in front_layers):
+            return False
+        if any(layers.Contains(layer) for layer in (pcbnew.B_Cu, pcbnew.B_Mask, pcbnew.B_Paste)):
+            return False
+    return True
+
+
 def capacitor_land_geometry(pads):
     plated = [pad.GetPosition() for pad in pads if pad.GetAttribute() == pcbnew.PAD_ATTRIB_PTH]
     surface = [pad.GetPosition() for pad in pads if pad.GetAttribute() == pcbnew.PAD_ATTRIB_SMD]
@@ -63,6 +86,7 @@ def check(board):
     invalid = []
     alternates = Counter()
     seen_alternates = set()
+    display_count = 0
     for footprint in footprints:
         ref = footprint.GetReference()
         library_id = footprint.GetFPIDAsString()
@@ -73,6 +97,12 @@ def check(board):
             continue
         if footprint.GetLayer() != pcbnew.F_Cu:
             invalid.append(f"{ref} is mounted on the rear face")
+
+        if ref == DISPLAY_REF:
+            display_count += 1
+            if not display_lands_match(footprint, pads, smd):
+                invalid.append(f"{ref} needs one front SOIC-16 land per pin [{library_id}]")
+            continue
 
         if PASSIVE_REFERENCE.fullmatch(ref) or AXIAL_DIODE.match(library_id):
             if ref in seen_alternates:
@@ -100,6 +130,8 @@ def check(board):
         invalid.append(f"{ref}{disposition} has SMT lands outside the dual-land library [{library_id}]")
     if not all(alternates[kind] for kind in "RCD"):
         invalid.append("expected resistor, capacitor and axial diode alternates")
+    if display_count != 1:
+        invalid.append(f"expected one {DISPLAY_REF} display driver, found {display_count}")
     if invalid:
         raise ValueError(
             f"{len(invalid)} Dev v1 assembly package violations\n"
@@ -108,7 +140,8 @@ def check(board):
     print(
         "Verified front SMT alternates on "
         f"{alternates['R']} resistors, {alternates['C']} capacitors and "
-        f"{alternates['D']} axial diodes. Single-sided assembly verified."
+        f"{alternates['D']} axial diodes, and 16 front SOIC pads at {DISPLAY_REF}. "
+        "Single-sided assembly verified."
     )
 
 

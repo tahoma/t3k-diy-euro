@@ -46,23 +46,32 @@ The standalone Dev v1 draft uses one PCB, direct Seed3 USB-C and no J1/J2
 mating hardware. The [standalone purchasing BOM](dev-v1-purchasing-bom.md)
 tracks the staged one-board inventory from the protected-CV design.
 
+Budget one Ø4 mm insulating spacer, one M2 × 16 screw and one M2 nut
+for each Processor-mated assembly. Include four 6 mm insulating M3 feet
+and four M3 × 5 mm screws for Dev v2. Select the spacer length against the
+fully seated connector gap from the coupon. [Hardware drawings](component-datasheets.md#mated-stack-and-dev-v2-bench-hardware)
+
 ### Standalone Dev v1 DIP socket purchases
 
-The standalone bench fixture uses 30 sockets. This includes the unpopulated
-device positions U610, U1701 and U1720. U20 is the only DIP socket needed for the
-first-power purchase. These are socket hardware prices only. The DIP ICs
-and the four-layer PCB quote are separate.
+The standalone bench fixture uses 28 sockets. This includes U610, U1701
+and U1720, which start empty. U20 is the only DIP socket needed for first
+power. Solder U1230 directly as an SOIC-16. The socket costs below
+cover the 28 DIP sites. The DIP ICs and PCB are separate.
 [Exact socket parts and distributor prices](dev-v1-purchasing-bom.md#dip-ic-sockets)
 
 | Socket cost in USD        |     1 |      5 |      25 |     100 |       300 |       500 |     1,000 |
 | ------------------------- | ----: | -----: | ------: | ------: | --------: | --------: | --------: |
-| Per fully prepared board  | $7.60 |  $6.93 |   $6.08 |   $5.76 |     $5.33 |     $5.33 |     $5.25 |
-| Full-fixture socket order | $7.60 | $34.67 | $152.03 | $575.54 | $1,597.78 | $2,662.97 | $5,248.79 |
+| Per fully prepared board  | $6.74 |  $5.75 |   $5.08 |   $4.84 |     $4.49 |     $4.49 |     $4.44 |
+| Full-fixture socket order | $6.74 | $28.77 | $126.88 | $484.15 | $1,346.61 | $2,244.35 | $4,435.50 |
 
-Extended prices use the next lower published U.S. distributor break for each
-order line, checked 2026-12-03. For the DIP-8 socket, the 300, 500 and
-1,000 scenarios carry the last verified 2,520-piece break. Confirm stock,
-tariffs and final prices at checkout. These amounts exclude shipping and tax.
+Extended prices use each supplier's break for the exact line quantities,
+checked 2026-12-04. The DIP-8 line uses the last published 2,520-piece
+break at 300 boards and above. Confirm stock, tariffs and final prices at
+checkout. These amounts exclude shipping and tax.
+[DIP-4](https://www.digikey.com/en/products/detail/preci-dip/110-87-304-41-001101/3757251) ·
+[DIP-6](https://www.mouser.com/en/ProductDetail/TE-Connectivity/1-2199298-1?qs=fK8dlpkaUMsQ%252BTzExsKLsw%3D%3D) ·
+[DIP-8](https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/1-2199298-2/5022039) ·
+[DIP-14](https://www.mouser.com/en/c/connectors/ic-component-sockets/?termination+style=Through+Hole&type=DIP+Socket)
 
 ## Mated SOIC package trial
 
@@ -129,22 +138,23 @@ The leaded candidates have their own qualification and costing.
 ## Standalone Dev v1 partial fitted inventory
 
 These counts come from the current standalone KiCad PCB. They cover the
-through-hole devices affected by the package, display and control changes.
+devices affected by the package, display and control changes.
 The mated fixture totals below use a separate design.
 
-| Device                        | Package       | Qty | PCB references                                      | Purpose                                                                 |
-| ----------------------------- | ------------- | --: | --------------------------------------------------- | ----------------------------------------------------------------------- |
-| AD823ANZ                      | DIP-8         |   6 | U20, U21, U2601, U900, U930, U960                   | Audio, shared pot references and six pot-wiper buffers.                 |
-| LM2903P                       | DIP-8         |   2 | U3, U5                                              | Left and right bypass gate and toggle processing.                       |
-| LM4040BIZ-5.0/NOPB            | TO-92         |   1 | U2600                                               | Shared nominal 5 V shunt reference for the pot supply.                  |
-| P82B96P                       | DIP-8         |   1 | U1221                                               | Display I²C buffer.                                                     |
-| MCP23017-E/SP                 | SPDIP-28      |   1 | U1230                                               | Onboard display I²C expander.                                           |
-| Houkem 2521, red common anode | 9-lead THT    |   1 | DS1230                                              | Two-digit display. Confirm exact order suffix and lead fit.             |
-| 2N3906BU                      | TO-92         |   2 | Q1230, Q1231                                        | Multiplexed display digit switches.                                     |
-| 2.54 mm male 1×2 header       | THT           |   7 | JP2701–JP2707                                       | Control split headers. Leave the removable shunts open for first power. |
-| 2.54 mm male 1×1 header       | THT           |  17 | TP2700, TP2708–TP2709, TP2711–TP2717, TP2721–TP2727 | Fourteen split signal posts and three analog return posts.              |
-| 86.6 kΩ resistor              | Axial or 1206 |   6 | R2731–R2736                                         | Series leg of the parameter split attenuator.                           |
-| 20.0 kΩ resistor              | Axial or 1206 |   6 | R2741–R2746                                         | Analog return leg of the parameter split attenuator.                    |
+| Device                        | Package       | Qty | PCB references                                      | Purpose                                                                         |
+| ----------------------------- | ------------- | --: | --------------------------------------------------- | ------------------------------------------------------------------------------- |
+| AD823ANZ                      | DIP-8         |   6 | U20, U21, U2601, U900, U930, U960                   | Audio, shared pot references and six pot-wiper buffers.                         |
+| LM2903P                       | DIP-8         |   2 | U3, U5                                              | Left and right bypass gate and toggle processing.                               |
+| LM4040BIZ-5.0/NOPB            | TO-92         |   1 | U2600                                               | Shared nominal 5 V shunt reference for the pot supply.                          |
+| MCP1700-3302E/TO              | TO-92         |   1 | U1221                                               | Switched 3.3 V rail for the display and its I²C pull-ups.                       |
+| PCA9531D,118                  | SOIC-16       |   1 | U1230                                               | Shared display driver. Solder directly to the front lands.                      |
+| Houkem 2521, red common anode | 9-lead THT    |   1 | DS1230                                              | Two-digit display. Confirm exact order suffix and lead fit.                     |
+| 2N3906BU                      | TO-92         |   2 | Q1230, Q1231                                        | Multiplexed display digit switches.                                             |
+| TN0702N3-G                    | TO-92         |   1 | Q1232                                               | Complements the digit-select switch drive.                                      |
+| 2.54 mm male 1×2 header       | THT           |   7 | JP2701–JP2707                                       | Control split headers. Leave the removable shunts open for first power.         |
+| 2.54 mm male 1×1 header       | THT           |  17 | TP2700, TP2708–TP2709, TP2711–TP2717, TP2721–TP2727 | Fourteen split signal posts and three analog return posts.                      |
+| 86.6 kΩ resistor              | Axial or 1206 |   6 | R2731–R2736                                         | Series leg of the parameter split attenuator.                                   |
+| 20.0 kΩ resistor              | Axial or 1206 |   6 | R2741–R2746                                         | Analog return leg of the parameter split attenuator.                            |
 
 Fit one package per resistor and supply seven removable shunts for the
 [CV split headers](dev-v1-control-sections.md#io-and-processing-split-jumpers).
@@ -232,6 +242,36 @@ jacks before relying on those retail prices.
 The through-hole baseline uses the AD823ANZ and LM2903P in DIP-8. The Dev Qty
 column counts Processor and I/O devices once per mated set.
 [Mated SOIC package trial](#mated-soic-package-trial)
+
+### Current product assembly substitutions
+
+These package candidates match the updated native footprints and take
+precedence over their leaded equivalents in the costing tables below.
+The price totals still use the existing part-group allowances. Check
+cut-tape availability and the actual package prices before purchasing.
+Keep the Dev v1 bench options in its separate purchasing BOM.
+
+| Board      | References    | Package candidate                                 |
+| ---------- | ------------- | ------------------------------------------------- |
+| Processing | D80–D83       | Nexperia PMEG4010ER,115, SOD-123W                 |
+| Processing | D2900–D2902   | Vishay BAT54W-E3-18, SOD-123                      |
+| Mono       | R20           | Yageo RC0805FR-0710KL, 10 kΩ 1%, 0805             |
+| Mono       | R24           | Yageo AC1206FR-0722KL, 22 kΩ 1%, 1206             |
+| Mono       | D22           | Vishay BAT46W-G3-08, SOD-123                      |
+| Stereo     | D21, D50, D51 | Vishay BAT46W-G3-08, SOD-123                      |
+| Stereo     | D20, D52      | ST BAT46JFILM, SOD-323                            |
+| Stereo     | C20           | KEMET C0805C105K5RACTU, 1 µF 50 V X7R, 0805       |
+| Stereo     | C211          | KEMET C0805X104K5RACTU, 100 nF 50 V X7R, 0805     |
+| Stereo     | C50           | TDK C1608X7R1E105KT000N, 1 µF 25 V X7R, 0603      |
+| Stereo     | C212          | Murata GRM188R72A104KA35D, 100 nF 100 V X7R, 0603 |
+| Mono       | C20           | TDK C1608X7R1V105K080AC, 1 µF 35 V X7R, 0603      |
+
+Check effective capacitance at operating bias and toggle debounce on C20
+and C50. Check rail-drop, surge, heating and USB backfeed for D80–D83.
+Check leakage and the gate or rail-sense response where the Schottky
+package changes. Follow the current solder-side and connector notes.
+[Part drawings and cut-tape listings](component-datasheets.md#product-single-face-assembly-candidates) ·
+[Assembly and connector geometry](dev-v1-board-interface.md#product-soldering-faces)
 
 ### Shared processor
 

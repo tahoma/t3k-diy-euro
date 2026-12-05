@@ -18,35 +18,85 @@ signal, encoder, display, FX, and panel ID. The ordinary CV links land
 on J2.9/.10/.12/.13/.14/.16 and pass through the Processor receiver
 circuits before reaching Seed header H22–H27. The buffered SEL.CV link
 uses J2.17 and the receiver on H28. The separate qualified presence
-receiver drives H33/D26. Physical J1/J2 datums are (106.00, 39.65) mm
-and (97.25, 49.50) mm across the wide boards and Dev v2. J1.27 and J1.29
+receiver drives H33/D26. The product J1/J2 datums are (106.00, 39.65) mm
+and (97.25, 49.50) mm. Dev v2 reflects them to (122.00, 39.65) mm
+and (130.75, 49.50) mm for the [upward Processor mount](dev-v2-mated-fixture.md#upward-processor-mount).
+J1.27 and J1.29
 are reserved physically and electrically for MIDI RX and plug detect.
 J1.6/.7 carry the single I²C bus for the display and future expansion.
 
 | Board           | Schematic footprints on outline | Open pad connections | Schematic parity findings |
 | --------------- | ------------------------------: | -------------------: | ------------------------: |
-| Dev v1 baseline | All                             | 0                    | 0                         |
-| Dev v2          | 271 / 271                       | 0                    | 0                         |
-| Processing v1   | 196 / 196                       | 100                  | 0                         |
-| Mono v1         | 167 / 167                       | 40                   | 0                         |
-| Stereo v1       | 216 / 216                       | 153                  | 0                         |
+| Dev v1 baseline |                             All |                    0 |                         0 |
+| Dev v2          |                       271 / 271 |                    0 |                         0 |
+| Processing v1   |                       196 / 196 |                   79 |                         0 |
+| Mono v1         |                       167 / 167 |                   22 |                         0 |
+| Stereo v1       |                       216 / 216 |                  159 |                         0 |
 
 Counts come from the native KiCad 10.0.8 boards with refill and
 schematic parity. Board-only support holes are outside the schematic
-count. Dev v2 has no DRC findings. Processing has footprint and
-silkscreen warnings. Mono has 40 mechanical and two thermal findings.
-Stereo has 39 mechanical and seven thermal findings. The jack rotations
-reopened traces on both panels. The counts include remaining display
-connections on both product I/O boards.
-Dev v1 has zero DRC findings. Its Qingpu fabrication drawing correction
-produces identical Gerber and drill geometry to the quote baseline.
+count. Dev v1 and Dev v2 have no DRC findings. Processing and Mono
+have zero error-level findings apart from the opens listed above.
+Processing retains nine footprint-library warnings. Mono still needs
+display and control connections and has ten dangling-track warnings. The Stereo
+placement pass preserves schematic parity and clears the disturbed
+copper. After the package pass, KiCad reports 15 courtyard overlaps,
+15 plated-hole proximity findings and seven starved thermals. Nine connections disturbed by
+the jack moves remain open. Stereo routing follows Processing and Mono.
+
+The Processor routing pass closed seven ground links, two 2.5 V CV
+bias links, the MID receiver buffer branch, and the GAIN and BASS ADC
+links. In1.Cu remains the ground reference. The two bias ties use In2.Cu for part of their path;
+each crosses multiple layers and needs return and noise review.
+The MID buffer uses about 34.8 mm of B.Cu, with about 32.5 mm over
+the refilled In1.Cu AGND plane. GAIN ADC uses the outer layers. The
+refilled In1.Cu AGND plane covers about 31.8 mm of its 34.0 mm trace.
+The added 35.7 mm BASS route stays on the outer layers. Its nearest
+inner layer is AGND for 27.3 mm. Review the remaining return
+transitions, including the two via antipads. The BASS clearance fix
+moves the nearby 2.5 V bias and DGND routes.
+
+Mono closes the display driver's LED0 series link with a 29.4 mm
+route on F.Cu and B.Cu. Other display, FX and parameter links remain open.
 
 The Mono route keeps both left audio links, buffered SEL.CV and
-panel ID continuous across J2 and closes three local CV op-amp
-feedback connections and the SCL bus. Stereo connects all four J2 audio links,
+panel ID continuous across J2 and closes local CV op-amp feedback,
+the bypass-gate path and the SCL bus. The guarded SEL.CV summing node
+stays entirely on B.Cu without vias. The longest In2 signal sections
+in this layout include GAIN attenuation and rack left output. Review
+their routing and reference copper before accepting the layout.
+Stereo connects all four J2 audio links,
 both analog rails and the right-channel feedback network. The Stereo
 SEL.CV summing node stays on the rear copper without a via. The
 right codec-output route still needs length and transition review.
+
+The Processing left audio reflow puts both inverting summing paths
+entirely on F.Cu above In1 AGND. The input summing net is 27.74 mm and
+the output summing net is 15.36 mm. Both are via-free, and the two
+Seed codec branches are connected. Optional encoder filter C62 uses
+a hand-solderable 0603 land beside the Seed push input. Its 1.92 mm
+F.Cu signal tap and 2.21 mm ground trace connect it to the header
+pin and In1 DGND. The schematic retains the 10 nF value and DNP
+status. A compact placement trial closed 54 local CV feedback and
+bias links and 14 local left-audio links on F.Cu. Its staged pass still
+had 135 opens. The main constraint is getting the long runs out of
+J1/J2 and around the lower edge of the PROG cutout. The active
+layout retains the round Seed socket lands and the shorter checked
+audio paths.
+[Prior rear copper checkpoint](figures/processor-routing-proof-back.png) ·
+[Copper vector](figures/processor-routing-proof-back.svg)
+
+A near-J2 left audio placement trial connected both rack leads in native
+KiCad, with 15.55 mm of input copper and 36.27 mm of output copper.
+The two inverting summing networks ran entirely on F.Cu without vias.
+About 11.4 mm of the rack output crossed above DGND, so its analog
+return needs another placement or plane pass.
+The trial moved 45 footprints, lengthened the codec-side and rail-sense
+connections, and displaced local SEL.CV and 5 V routes. The active board
+retains the existing audio placement while the full-path trade-off is
+evaluated.
+[Trial placement](figures/processor-near-j2-audio-placement.png) ·
+[Trial placement vectors](figures/processor-near-j2-audio-placement.svg)
 
 Processing routes both MIDI signals around the provisional PROG cutout.
 J1.27 reaches H15/D14 through R4, with R5 holding RX high when the front
@@ -66,9 +116,25 @@ Review the RX detour and its return before layout acceptance in
 hardware, check UART edges and idle, detect transitions, and injection
 into audio and SEL.CV with the display and I²C active.
 
-The remaining Processing ground work includes getting the Seed VIN
-bypass capacitor C1 and regulator capacitor C82 back to DGND within
-their local power layouts. Stereo needs space for both I²C traces in
+V1 uses passive jack normaling for the six pot/CV pairs and both bypass
+gate overrides. Inserting a plug opens the jack's tip-normal contact and
+substitutes the external signal for the local pot or toggle. Firmware
+ignores the eight reserved CV and bypass presence flags. SEL.CV retains
+the separate D26 detection path for encoder arbitration.
+
+Processing now connects GAIN.CV presence from J1.18 to H1/D0 and HIGH.CV
+presence from J1.22 to H11/D10. KiCad refill and schematic parity reduce
+the board's open connections from 100 to 98, with zero copper-rule or
+parity findings. VOL.CV, THRSH.CV and BYP.R presence remain open. The two
+new routes use the outer layers and approximately 59 mm (GAIN) and 70 mm
+(HIGH) of In2 copper. In1 carries ground. Review return paths across the
+DGND and AGND regions and clearance gaps before accepting the layout.
+[J1 pinout](dev-v1-board-interface.md#j1-upper-connector-30-logical-contacts) ·
+[#36 routing review](https://github.com/tahoma/t3k-diy-euro/issues/36)
+
+The remaining Processing power-layout work includes local returns for
+Seed VIN bypass C1, selector receiver bypass C1111, and regulator
+output bypass C83. Stereo needs space for both I²C traces in
 the left-edge channel. In2 carries +12 V there, and In1 provides
 AGND in that part of the board. Keep a continuous digital return
 through the relocated bus corridor.
@@ -150,6 +216,146 @@ requires every footprint on the board, zero unintended open nets, and
 mechanical clearance through the assembled stack. Check actual J1/J2
 bodies, plated tails, mating travel, and the 39.8 mm PROG envelope.
 
+The current Mono opens are in the display (eight), pot normaling
+(five), selector conditioning (four), J2 attenuated controls (three),
+FX indication (two), and the THRSH/MID probe pad (one). The display
+and control supplies, the bipolar rails, and both ground nets are
+continuous. The 1.27 mm J1 pitch leaves a nominal 0.22 mm gap between
+adjacent 1.05 mm lands. At 0.20 mm trace width and 0.20 mm clearance on
+each side, the bus needs an escape around the ends of J1. The PROG
+cutout limits space on the right. Favor placing the active display
+parts near their segment and digit nets when reflowing this area.
+J1 has 0.80 mm drills, leaving 0.47 mm between adjacent hole edges.
+Removing unused inner lands still leaves less space than the two
+0.30 mm PTH hole-to-copper clearances JLCPCB specifies. The trial
+land also leaves a 0.125 mm nominal narrow-side ring, below the
+shop's published 0.15 mm multilayer minimum. Resolve the footprint
+and confirm the ring with CAM during the connector coupon review.
+[JLCPCB rigid PCB capabilities](https://jlcpcb.com/capabilities/Capabilities?type=1)
+
+The nominal Mono gap from the display pads to J1 is 1.585 mm. A
+0.50 mm upward shift of the display and window makes room for four
+0.20 mm routes at 0.20 mm clearance and leaves 0.15 mm of modeled
+rack-head reserve after allowances. The native reconnect still has
+23 opens. Segment E closes and SEL_CONTACT_A opens. The active panel
+retains its current display center. Lifting the display alone behind
+the fixed window reduces the modeled full-digit sightline from above
+to 14° at the 1.75 mm target recess with allowances.
+[Clearance comparison](figures/mono-display-routing-clearance.png) ·
+[Editable drawing](figures/mono-display-routing-clearance.svg) ·
+[Houkem 2521 dimensions](https://www.dghongke.com/product/red-green-yellow-white-025-inch-mini-7-segment-led-display-2-digits)
+
+### Square Mono jack housings
+
+Both placement candidates orient all ten Qingpu housings at 90° increments on the
+existing 8 HP Mono outline. The smallest shifts found in the placement screen top out
+at 0.625 mm and stagger the faceplate jack centers. The aligned candidate lines up
+the lower nine jacks in three rows and columns. Its largest move is the BYP gate
+jack at 1.52 mm. The toggle and FX lens stay fixed. Both candidates retain the
+existing artwork and label size, with local label shifts to clear the hardware.
+
+The deltas below are measured from the existing faceplate hole centers. Positive
+X is right and positive Y is down. Angles use KiCad's PCB convention.
+
+| Mono jack   | Ref   | Smallest shifts ΔX, ΔY (mm) | Angle | Aligned grid ΔX, ΔY (mm) | Angle |
+| ----------- | ----- | --------------------------: | ----: | -----------------------: | ----: |
+| BYP gate    | J21   |                0.00, −0.125 |  180° |             +0.25, −1.50 |   90° |
+| GAIN.CV     | J701  |                0.00,  0.000 |  180° |              0.00, −1.00 |   90° |
+| THRSH.CV    | J702  |               −0.50, −0.375 |  270° |             +0.25, −1.00 |  180° |
+| VOL.CV      | J703  |                0.00, −0.625 |  270° |              0.00, −1.00 |  270° |
+| LOW.CV      | J704  |               −0.50, +0.250 |   90° |              0.00, −0.75 |    0° |
+| MID.CV      | J705  |                0.00, −0.625 |   90° |             +0.25, −0.75 |   90° |
+| HIGH.CV     | J706  |                0.00, −0.375 |    0° |              0.00, −0.75 |    0° |
+| IN          | J201  |                0.00,  0.000 |   90° |              0.00, +0.25 |   90° |
+| SEL.CV      | J1101 |                0.00, +0.375 |  180° |             +0.25, +0.25 |  180° |
+| OUT         | J202  |                0.00, +0.625 |  270° |              0.00, +0.25 |  270° |
+
+The housing and sleeve projections leave 0.50 mm minimum nominal clearance between
+jacks in both candidates. The minimum modeled copper gap between jack lands is
+0.28 mm for the smallest shifts and 2.73 mm for the aligned grid. The active
+PCB and panel use the aligned grid. All six parameter pots are at 270° in
+KiCad. A 6° rotation of the SEL encoder around its shaft clears the squared
+GAIN pot. The nominal body-to-lead and body-to-housing margins in that
+area are about 0.36 mm. Check them with actual parts in the fit coupon.
+All 20 registered centers and the J1/J2 and H101 datums agree in native CAD.
+
+[Panel comparison](figures/mono-cardinal-jacks-panel.png) ·
+[Panel vectors](figures/mono-cardinal-jacks-panel.svg) ·
+[Housing comparison](figures/mono-cardinal-jacks-housings.png) ·
+[Housing vectors](figures/mono-cardinal-jacks-housings.svg)
+
+### Square Stereo jack housings
+
+Both candidates square all 13 Qingpu housings on the existing 10 HP outline.
+The **square housings** candidate keeps all jack X coordinates and aligns the six
+parameter CV jacks with their corresponding knobs. It raises the GAIN/THRSH/VOL
+CV row by 0.25 mm and keeps all other jack centers fixed.
+The **shared outer columns** candidate moves the four outer parameter CV jacks
+2.75 mm outward so they line up with IN.L and OUT.R. It raises the upper CV row
+and both BYP gate jacks by 0.50 mm. Either candidate keeps the audio
+row, rack slots, SEL.CV and the other upper controls at their existing centers.
+
+The table uses faceplate deltas, with positive X to the right and positive Y
+down. Angles use KiCad's PCB convention.
+
+| Stereo jack | Ref   | Square housings ΔX, ΔY (mm) | Angle | Shared columns ΔX, ΔY (mm) | Angle |
+| ----------- | ----- | --------------------------: | ----: | -------------------------: | ----: |
+| SEL.CV      | J1101 |                  0.00, 0.00 |    0° |                 0.00, 0.00 |    0° |
+| BYP.L gate  | J21   |                  0.00, 0.00 |    0° |                0.00, −0.50 |  180° |
+| BYP.R gate  | J27   |                  0.00, 0.00 |  180° |                0.00, −0.50 |  180° |
+| GAIN.CV     | J701  |                 0.00, −0.25 |  270° |               −2.75, −0.50 |   90° |
+| THRSH.CV    | J702  |                 0.00, −0.25 |  270° |                0.00, −0.50 |  270° |
+| VOL.CV      | J703  |                 0.00, −0.25 |   90° |               +2.75, −0.50 |  270° |
+| LOW.CV      | J704  |                  0.00, 0.00 |   90° |                −2.75, 0.00 |   90° |
+| MID.CV      | J705  |                  0.00, 0.00 |    0° |                 0.00, 0.00 |    0° |
+| HIGH.CV     | J706  |                  0.00, 0.00 |   90° |                +2.75, 0.00 |  270° |
+| IN.L        | J201  |                  0.00, 0.00 |   90° |                 0.00, 0.00 |   90° |
+| IN.R        | J211  |                  0.00, 0.00 |  180° |                 0.00, 0.00 |  180° |
+| OUT.L       | J202  |                  0.00, 0.00 |  180° |                 0.00, 0.00 |  180° |
+| OUT.R       | J212  |                  0.00, 0.00 |  270° |                 0.00, 0.00 |  270° |
+
+| Modeled result                         | Square housings | Shared outer columns |
+| -------------------------------------- | --------------: | -------------------: |
+| Largest center move                    |         0.25 mm |              2.80 mm |
+| Closest jack housing or sleeve gap     |         0.50 mm |              0.75 mm |
+| Closest copper gap between jack lands  |         2.37 mm |              2.98 mm |
+| Closest jack-to-jack center pitch      |        11.00 mm |             10.75 mm |
+
+The native Stereo PCB and faceplate use the square-housings candidate.
+All thirteen jack bodies are axis-aligned and the six pots share the
+270° native orientation. The three upper CV shafts moved 0.25 mm up,
+and the registration check matches all 25 control centers. The mechanical
+pass shifted rear components including U21 to clear the jack lands.
+Stereo still needs courtyard, plated-hole proximity and thermal-relief
+review, as well as the remaining route work. Check the actual jack bodies,
+leads and washers in the assembled stack.
+
+![Native Mono and Stereo boards with square jacks and aligned parameter pots](figures/mono-stereo-control-alignment.png)
+
+[Panel comparison](figures/stereo-cardinal-jacks-panel.png) ·
+[Panel vectors](figures/stereo-cardinal-jacks-panel.svg) ·
+[Housing comparison](figures/stereo-cardinal-jacks-housings.png) ·
+[Housing vectors](figures/stereo-cardinal-jacks-housings.svg)
+
+### Product assembly faces
+
+The package pass keeps each board's populated SMT on one face. Panels
+insert their controls from the panel side. Processing inserts its rack
+connectors and retained leaded power components from the rack side.
+These remaining parts still have solder joints on the outer face.
+
+| Board      | SMT and target solder face | Outer-face solder joints                      |
+| ---------- | -------------------------- | --------------------------------------------- |
+| Processing | F.Cu                       | `J1`, `J2`                                    |
+| Mono       | B.Cu                       | `J1`, `J2`, `Q1`, `U1101`, `U1106`            |
+| Stereo     | B.Cu                       | `J1`, `J2`, `Q1100`, `Q1101`, `U1100`, `U703` |
+
+The J1/J2 mating bodies mount on the inside of the stack. The other
+exceptions need package or local placement changes. Check the current
+assembly instructions against the native PCB before preparing a kit.
+[Assembly decision](decisions/0011-single-product-v1-layouts.md) ·
+[Population candidates](v1-design-bom.md#current-product-assembly-substitutions)
+
 ### Upper J2 and stack support
 
 J2 is at (97.25, 49.50) mm at −90° on the Processor front and I/O
@@ -161,15 +367,43 @@ figures use the corrected Stereo shaft positions. Verify actual solder
 fillets, mating travel and access before finalizing the connector.
 [Samtec SLM mechanical drawing](https://suddendocs.samtec.com/prints/slm-1xx-01-x-x-mkt.pdf)
 
-The shared Processor can carry two screened M2 holes and use one
-per panel. The Mono candidate at (97.50, 84.375) mm clears the nearest
-pot by 0.321 mm. The Stereo candidate at (105.75, 92.625) mm clears the
-nearest fixed part by 0.341 mm and leaves the lower display-driver
-pocket available. The Processor places both 2.2 mm non-plated holes.
-Use only the stock mount for the fitted front panel. Check tool access
-and board stiffness before selecting this assembly geometry. Dev v2
-connects all 50 mating contacts, with an In2 feed for J2's analog
-return and outer-layer signal routes.
+Each mated assembly uses one stock M2 fastener through aligned Ø2.2 mm
+non-plated holes. Fit the nylon spacer between the PCBs with a compact
+screw head and nut on the outer faces. The hardware parks midway down
+the Processor, away from J1/J2. The lower-right area carries audio jack
+tails, Processor circuitry and the rack-power connector and ribbon
+service envelope.
+
+| Assembly | Processor seat and KiCad center  | I/O or fixture center |
+| -------- | -------------------------------- | --------------------- |
+| Mono     | H101 (97.50, 84.375) mm          | (97.50, 84.375) mm    |
+| Stereo   | H102 (105.75, 92.625) mm         | (105.75, 92.625) mm   |
+| Dev v2   | H102 (105.75, 92.625) mm         | (122.25, 92.625) mm   |
+
+Leave the unused Processor mounting hole empty. Install the fastener
+before the faceplate on the product assemblies. The Processor H102
+metal-bearing face has a Ø5.30 mm copper reserve. The Ø4 mm nylon
+spacer seats on the opposite face over intact solder mask, clear of
+exposed pads, vias and components. Mono H101 and the Processor H101
+have Ø5.30 mm outer-layer copper reserves. Stereo H102 uses Ø5.90 mm.
+Dev v2 puts its Processor above the bench fixture and uses the four outer
+M3 holes for insulating feet. Check the fully seated gap on the connector
+coupon before choosing the spacer length. On populated boards, check connector engagement and
+board flatness again after tightening, then measure board movement and
+check continuity during rack-ribbon insertion and withdrawal. Use the
+installed-stack access checks for encoder and PROG loads. The nominal
+spacer length is 10 mm.
+[Stock mounting hardware](component-datasheets.md#mated-stack-and-dev-v2-bench-hardware) ·
+[Upward fixture](dev-v2-mated-fixture.md#upward-processor-mount) ·
+[Coupon #111](https://github.com/tahoma/t3k-diy-euro/issues/111) ·
+[Product fit #107](https://github.com/tahoma/t3k-diy-euro/issues/107) ·
+[Fixture qualification #128](https://github.com/tahoma/t3k-diy-euro/issues/128)
+
+The Mono H101 clearance uses short In2 escapes for rack audio input
+and buffered SEL.CV (6.40 and 8.87 mm), referenced to the same continuous
+In1 AGND pour between their own via antipads. The Processor support
+reroutes preserve In1 ground, the two MIDI routes and existing connector
+assignments.
 
 ## What fits
 

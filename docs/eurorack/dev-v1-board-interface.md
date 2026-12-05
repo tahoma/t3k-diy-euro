@@ -316,12 +316,38 @@ Open the [native Processing PCB](../../hardware/eurorack/processor/t3k-euro-proc
 alongside the [current product PCB and assembled-stack previews](board-mockups.md#8-hp-mono-and-10-hp-stereo).
 The current study keeps a nominal 10 mm gap between facing PCB surfaces and
 uses through-hole J1/J2 mates with the same shifted datums on both product
-panels. The connector bodies, plated tails, standoffs and screw-in PROG
-extender need a physical service-clearance check before #35 closes.
+panels. Dev v2 uses the same contacts on its upper face, reflected across
+the Processor centerline so the boards stack upward. The native projects
+include matching stock M2 support holes. Check the connector bodies, plated
+tails, seated support hardware and screw-in PROG extender before releasing
+the relevant assemblies.
 Keep the Processing cutout provisional until the actual extender bend
 and unplugging stroke are measured.
 [Current connector centers](two-board-cv-feasibility.md#upper-j2-and-stack-support) ·
 [PROG fit and installation](usb-c-adapter.md)
+
+### Product soldering faces
+
+Processing uses F.Cu as its SMT and target soldering face. Mono and
+Stereo use B.Cu. Insert panel controls from F.Cu on the I/O boards
+and the Seed3 and rack connectors from B.Cu on Processing. The
+through-hole J1/J2 bodies occupy the mating faces of their boards,
+so they still require soldering from the outer faces. The standard
+SLM/DWM pair needs a different termination arrangement to make those
+joints accessible on the SMT faces. A bottom-entry socket is a fit
+study only until its drill pattern, contact engagement, unplugging
+force, and nominal 10 mm mating gap are verified.
+
+Processing C80–C83 and U80 insert from the rack face. C80 and C81
+share their original hole centers. Their modeled courtyard clears the
+Seed3 body by 3.75 mm in plan. The specified 13 mm bulk cap envelope
+reaches 37.8 mm from the faceplate datum, leaving 2.0 mm nominal
+depth margin. Check the actual cans and seated stack. The smaller SMT
+bulk trial conflicts with plated holes or nearby parts, and the 0805
+C83 trial leaves the local return open.
+
+[Samtec SLM footprint](https://suddendocs.samtec.com/prints/slm-d.pdf) ·
+[Assembly direction](decisions/0011-single-product-v1-layouts.md)
 
 ### Common control circuitry on the processor
 

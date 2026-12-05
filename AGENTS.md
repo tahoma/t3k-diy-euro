@@ -36,8 +36,10 @@
   inputs and filled squares for audio outputs. Keep the lower audio positions and accept partial
   coverage of the outer audio legends by some rack hardware. Place legends below their hardware
   and draw a white, upright 180° arc with flat ends on the faceplate outside the SEL washer. Follow the [working sketch](docs/eurorack/front-panel-sketch.md) for the
-  current bypass pair and audio legends. #20 verifies front USB fit, packaging, and patched
-  access. See [requirements](docs/eurorack/requirements.md).
+  current bypass pair and audio legends. Square the jack housings to the PCB edges and use a
+  common orientation for the six parameter pots on each board. Keep the product jack angles
+  and shaft centers in sync with the panel art using `tools/check_eurorack_panel_registration.py`.
+  #20 verifies front USB fit, packaging, and patched access. See [requirements](docs/eurorack/requirements.md).
 - Name the 8 HP Mono panel **euT3K** and the 10 HP Stereo panel **euT3Ks**. Use a
   [shared lowercase cursive `eu` outline](hardware/panel/concept/artwork/eu-prefix.svg) at its
   native size on both faces. Join it to the solid T3K letters. Join a cursive `s` to the lower
@@ -138,10 +140,11 @@
   front-end code table intact. Qualify startup loading and partial-power behavior before using J1.30.
 - Follow UX-27/UX-28 in [requirements](docs/eurorack/requirements.md) for hobbyist hardware.
   Verify exact parts can be purchased in small quantities before BOM selection. Keep all fitted
-  connectors, jacks, knobs and other mechanically loaded parts through-hole. Keep a through-hole
-  stuffing option for all Dev v1 circuitry, including optional and DNP sections, and keep its ICs
-  through-hole. Specify a socket at every Dev v1 DIP IC site in the purchasing BOM and assembly
-  views. Show empty sockets where the ICs are DNP. Put through-hole and hand-solderable SMT lands
+  connectors, jacks, knobs and other mechanically loaded parts through-hole. Solder the shared
+  display driver U1230 in its front-face 1.27 mm SOIC-16 footprint on Dev v1. Keep the other
+  Dev v1 ICs through-hole, including optional and DNP sections. Specify a socket at each DIP
+  site in the purchasing BOM and assembly views. Show empty sockets where the ICs are DNP.
+  Put through-hole and hand-solderable SMT lands
   on every fixed resistor and capacitor on Dev v1, including DNP positions. Place all assembled
   components and alternate lands on the front face. Resolve both options during
   placement, with room for the component bodies and separate solder-mask openings. Use centered 1206 lands
@@ -156,10 +159,14 @@
   for either assembly choice. Select the alternate by circuit function, including leakage for
   SEL.CV and thermal and reverse-current behavior for power rectifiers.
   For the product candidate in [ADR 0011](docs/eurorack/decisions/0011-single-product-v1-layouts.md),
-  use one hand-solderable SMT assembly face per PCB. Verify the placement and routing in native CAD.
-  Use 0603 or larger passives. Evaluate IC packages individually for hand soldering and rework. Keep dual-land product
-  resistors where verified to fit and use single-land SMT at constrained sites. Give each product
-  capacitor one footprint. Record the actual assembly and rework trade-offs before BOM selection.
+  default electrically suitable nonmechanical parts to hand-solderable SMT on F.Cu for Processing
+  and B.Cu for Mono and Stereo. Insert retained through-hole parts from the opposite face where
+  the footprint and mechanical envelope allow it so the solder joints are accessible from the SMT
+  face. Keep connectors and mechanically loaded parts through-hole. Track J1/J2 solder access
+  against the mated stack and document remaining placement, electrical or assembly exceptions.
+  Use 0603 or larger passives and verify IC package and rework access individually. Use SMT
+  population at verified dual-land product resistor sites and give each product capacitor one
+  footprint. Verify actual parts, placement and routing in native CAD before BOM selection.
   Follow [ADR 0010](docs/eurorack/decisions/0010-dual-land-passives-and-four-layer-routing.md)
   for the preferred circuit-board stack. From top to bottom, use F.Cu for components and signals,
   In1.Cu for ground, In2.Cu for power with opportunistic ground fill, and B.Cu for signals.
@@ -274,6 +281,10 @@
   face, including their own part and either approved stuffing option. Check fitted bodies that
   extend past their footprints, such as the Seed3 over its sockets. Verify the printed glyphs
   against the assembly geometry as well as the solder-mask and silkscreen DRC checks.
+  Place a dot, triangle or bold asymmetric corner at the IC's actual pin-1 corner. Place a
+  silkscreen bar beyond the end of the land corresponding to the band or polarity mark on
+  the part. Give each stuffing option a clear cue. Verify the plotted marks against solder-mask
+  openings and the fitted package or socket body on its assembly face.
 - Build Dev v1 as one bench PCB with the Seed3, two-digit display and the Mono/Stereo I/O
   superset. Use onboard circuits, jumper disconnects and probe posts for section tests.
   Bring every otherwise unused Seed3 socket signal to a through-hole bench header.
@@ -302,14 +313,19 @@
   Report results by tested circuit and part revision.
 - Use the same [through-hole direct J1/J2 mating interface](docs/eurorack/dev-v1-board-interface.md)
   for Mono v1, Stereo v1 and processor-mated Dev v2. Carry the selected connector pair,
-  orientation, placement datums, spacing and logical pin mapping across those layouts.
+  spacing and logical pin mapping across those layouts. Mate Mono and Stereo on B.Cu.
+  Mate Dev v2 on F.Cu so the Processor sits above the bench fixture. Reflect both connector
+  locations and same-number pad positions across x = 114 mm in the native board frame.
+  Keep bench probes and the four insulating feet accessible with the Processor installed.
+  Provide matching board-to-board mounting holes and copper clearance for stock fasteners
+  away from J1/J2. Verify tool access, contact engagement and board deflection before release.
   Track the passive J1/J2 coupon design in #110 and physical mating, clearance and continuity
   checks in #111. Design Dev v2 in `hardware/eurorack/dev-v2/` under #112.
   Fit a single 2.7 kΩ coding resistor for front-end ID `0x3` on Dev v2.
   Use Dev v1's selector or Dev v2 resistor rework for alternate ID experiments.
   #128 owns powered exercise of that fixture and Processor v1.
   Run `tools/check_dev_v2_mating.py` in KiCad's Python environment after editing trial
-  connector footprints or locations.
+  connector footprints, locations or support holes.
 - Keep rack power, the left codec audio stage, encoder bias/filtering and Seed-side bypass
   pull-ups on the processor in the mated stack. Dev v2 and Stereo carry the right audio stage
   and its bypass receiver on their I/O boards.
