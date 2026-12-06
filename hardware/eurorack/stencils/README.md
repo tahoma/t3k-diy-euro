@@ -26,8 +26,9 @@ orientation and clearance before releasing the stencil.
 The [geometry audit](clearance-audit.json) compares the actual Gerber flashes
 with the native solder-mask plots and plated and unplated drills. No through-hole
 lands, slots or probe holes get paste apertures. That includes all ten pins of
-the Processor J5 rack power inlet. The closest stencil aperture is 0.30 mm from
-a through-hole mask opening, and the narrowest aperture is 0.60 mm. Processing
+the Processor J5 rack power inlet. The closest stencil aperture to a through-hole
+mask opening is Mono R1222, which clears J702 by 0.257 mm. The narrowest
+aperture is 0.60 mm. Processing
 also omits ten apertures for five explicitly DNP parts. The closest plated
 drill-to-paste gaps are 0.138 mm on Processing, 0.200 mm on Mono and 0.209 mm
 on Stereo. The nearest plated drill to the Mono display segment E resistor

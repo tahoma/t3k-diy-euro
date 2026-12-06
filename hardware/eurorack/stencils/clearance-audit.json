@@ -64,7 +64,7 @@
       "gerber_coordinates": "original PCB coordinate frame, no mirror",
       "paste_apertures": 303,
       "excluded_dnp_apertures": 0,
-      "plated_drills_and_slots": 529,
+      "plated_drills_and_slots": 534,
       "nonplated_drills_and_slots": 11,
       "minimum_gaps": {
         "paste_aperture_to_aperture": {
@@ -96,10 +96,10 @@
           ]
         },
         "paste_aperture_to_through_hole_mask_opening": {
-          "gap_mm": 0.3,
+          "gap_mm": 0.257475,
           "features": [
-            "D1100@(99.23,-104.3)",
-            "J704@(101.33,-103.92)"
+            "R1222@(116.05,-77.9875)",
+            "J702@(114.25,-78.520001)"
           ]
         }
       },
@@ -117,7 +117,7 @@
       "gerber_coordinates": "original PCB coordinate frame, no mirror",
       "paste_apertures": 394,
       "excluded_dnp_apertures": 0,
-      "plated_drills_and_slots": 594,
+      "plated_drills_and_slots": 598,
       "nonplated_drills_and_slots": 14,
       "minimum_gaps": {
         "paste_aperture_to_aperture": {

@@ -1,12 +1,12 @@
 %TF.GenerationSoftware,KiCad,Pcbnew,10.0.8*%
-%TF.CreationDate,2026-12-06T03:40:52-08:00*%
+%TF.CreationDate,2026-12-06T04:11:58-08:00*%
 %TF.ProjectId,t3k-euro-mono-v1-io,74336b2d-6575-4726-9f2d-6d6f6e6f2d76,Bottom PROG placement draft*%
 %TF.SameCoordinates,Original*%
 %TF.FileFunction,Paste,Bot*%
 %TF.FilePolarity,Positive*%
 %FSLAX46Y46*%
 G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
-G04 Created by KiCad (PCBNEW 10.0.8) date 2026-12-06 03:40:52*
+G04 Created by KiCad (PCBNEW 10.0.8) date 2026-12-06 04:11:58*
 %MOMM*%
 %LPD*%
 G01*
@@ -441,8 +441,8 @@ X107150000Y-84862500D03*
 %TD*%
 D12*
 %TO.C,R1222*%
-X122430000Y-38912500D03*
-X122430000Y-37087500D03*
+X116050000Y-79812500D03*
+X116050000Y-77987500D03*
 %TD*%
 D30*
 %TO.C,U701*%

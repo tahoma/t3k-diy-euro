@@ -226,7 +226,11 @@ feedback local. A 0.61 mm B.Cu section projects over the edge of the
 In2 DGND extension. Continuous In1 AGND remains under that section.
 The left bypass process command and the unused U3B input bias gain
 connected routes, including 9.19 mm and 11.40 mm of In2.Cu, respectively.
-Both sit within 1 mm of connected DGND for the full run.
+Both sit within 1 mm of connected DGND for the full run. Moving the
+4.7 kΩ R1222 SDA pull-up beside U1230 yields a 12.30 mm SDA branch and
+an 8.10 mm 3.3 V feed, both on the outer layers. The local 3.63 mm DGND
+tie and In2 extension follow the SDA transition without disturbing
+the nearby analog returns. The longer J2-to-driver SDA link is open.
 
 Stereo connects the SEL.CV analog 3.3 V and qualification supplies and
 ties the upper display-side DGND back to the main digital ground. The
@@ -237,13 +241,17 @@ a 0.98 mm In2.Cu branch. The D1103 clamp and the SEL.CV presence to
 the panel both connect on the outer layers. The wiper routes and the
 analog reference beneath the guarded summing node keep their coverage.
 The Q1100 collector and Q1200 base branches also connect, with 3.31 mm
-and 6.70 mm of In2.Cu, respectively.
+and 6.70 mm of In2.Cu, respectively. The R3722 negative pot-reference
+tap reaches its rail in 5.76 mm, including a 3.25 mm In2.Cu crossover.
+Both pot-reference test points remain. The analog SEL.CV 3 V branch
+uses a 10.2 mm In2 power run. A 1.46 mm B.Cu stitch reconnects the
+nearby DGND fills, and the 17.79 mm guarded summing route stays over AGND.
 
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
 | Processing |            107 |            52 |               0 |                    0 |
-| Mono       |            116 |            22 |               0 |                    0 |
-| Stereo     |             92 |            38 |               0 |                    0 |
+| Mono       |            116 |            21 |               0 |                    0 |
+| Stereo     |             92 |            36 |               0 |                    0 |
 
 Native KiCad DRC with refilled zones confirms the counts above. The
 [stencil exporter](../../tools/export_product_stencils.py) checks every
