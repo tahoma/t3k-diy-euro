@@ -33,12 +33,22 @@ in the remaining area around the two single-row Seed3 socket strips.
 [Floorplan generator](figures/render-product-floorplan.py)
 
 The product images use the #35 floorplan. [#36](https://github.com/tahoma/t3k-diy-euro/issues/36)
-starts with both raw ±12 V feeds from J5 to the Processor protection diodes.
-The feeds use 0.50 mm In2.Cu trunks and short F.Cu escapes from 0.70/0.30 mm
-through vias. The initial rails pass a 0.20 mm copper-clearance rule and the
-0.50 mm copper-to-edge rule. This completes the five raw-rail connections.
-Return planes and regulated-power distribution remain open. Copper near
-the bottom PROG reliefs stays provisional under [#21](https://github.com/tahoma/t3k-diy-euro/issues/21).
+routes Processing's protected ±12 V, 5 V regulator, Seed VIN, both Seed 3.3 V
+supplies and the 2.8 V receiver rail. In2.Cu carries the supply trunks.
+The split In1.Cu ground pours cover about 82.5% of the board area and connect
+through NT1 on B.Cu. Small return fills use the available In2.Cu copper around
+the supplies. The lower-right DGND fill uses a short B.Cu link past the −12 V
+trunk. Both ground nets connect in native DRC. Powered rail drop and ripple
+checks remain in [#14](https://github.com/tahoma/t3k-diy-euro/issues/14).
+
+The first paired signal pass connects J1.2 and J1.6 to the left audio stage on
+Processing and to the audio jacks on Mono. It uses F.Cu on both boards.
+Processing's audio tracks avoid the DGND plane boundary. Mono separates the
+input and output runs on opposite sides of the jack field. The remaining
+Mono returns, the Processor's 2.5 V CV bias reference and other signal routes
+are open. There are 266 open connections on Processing and 328 on Mono,
+with zero schematic parity findings. Copper near the bottom PROG reliefs
+stays provisional under [#21](https://github.com/tahoma/t3k-diy-euro/issues/21).
 
 Dev v1 and Dev v2 views use their separate KiCad layouts. The Dev v2 mating
 transfer is tracked in [#112](https://github.com/tahoma/t3k-diy-euro/issues/112).

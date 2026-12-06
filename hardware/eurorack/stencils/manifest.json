@@ -3,7 +3,7 @@
   "boards": {
     "processing-v1": {
       "board": "hardware/eurorack/processor/t3k-euro-processor.kicad_pcb",
-      "board_sha256": "7ad420aec6072106c966a3a515b29d213fb2ec2b55b58321a7a752b6c76267d3",
+      "board_sha256": "bc67ca2dc093da909f170d1bc5cdbb8c470d43fde4b179345763fd4c8dccaef7",
       "project_sha256": "37a5c7b3d90850fdf02c8256f982718834a587c28d2466e8af2254246708dbf3",
       "paste": "processing-v1/t3k-euro-processor-F_Paste.gtp",
       "profile": "processing-v1/t3k-euro-processor-Edge_Cuts.gm1",
@@ -21,7 +21,7 @@
     },
     "mono-v1": {
       "board": "hardware/eurorack/mono-v1-io/t3k-euro-mono-v1-io.kicad_pcb",
-      "board_sha256": "dc0a460dfae39832802c2240cb73f008e6de33add2668c3d697ce11a0cda6c50",
+      "board_sha256": "182001f4b699a4a833d3abf4b4595a6d08263dafc23a1f5f62b511dd61c98cbe",
       "project_sha256": "d833fd49c15e364df9cf53140ab8fc850193cbb3c8d427363d17c4998335b874",
       "paste": "mono-v1/t3k-euro-mono-v1-io-B_Paste.gbp",
       "profile": "mono-v1/t3k-euro-mono-v1-io-Edge_Cuts.gm1",

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1182" height="906" viewBox="0 0 1182 906" role="img"><title>euT3K Mono v1 copper layers</title><desc>Integration worktree. hardware/eurorack/mono-v1-io/t3k-euro-mono-v1-io.kicad_pcb. PCB SHA-256 dc0a460dfae39832802c2240cb73f008e6de33add2668c3d697ce11a0cda6c50. KiCad 10.0.8. F.Cu through B.Cu in unmirrored native coordinates.</desc><rect width="1182" height="906" fill="#F2F5F4" /><text x="30" y="49" font-family="sans-serif" font-size="37" font-weight="700" fill="#172B31">euT3K Mono v1 copper layers</text><text x="30" y="79" font-family="sans-serif" font-size="19" font-weight="400" fill="#4B6267">Same view from the front on all four layers</text><rect x="30" y="100" width="270" height="752" rx="12" fill="#FCFDFD" stroke="#DAE3E1" /><circle cx="52" cy="128" r="5.5" fill="#B04B36" /><text x="66" y="135" font-family="sans-serif" font-size="24" font-weight="700" fill="#172B31">F.Cu</text><text x="66" y="158" font-family="sans-serif" font-size="16" font-weight="400" fill="#4B6267">Front copper</text><svg version="1.1" width="222" height="652" viewBox="0.0000 0.0000 39.3192 115.4938" x="54.0" y="172">
+<svg xmlns="http://www.w3.org/2000/svg" width="1182" height="906" viewBox="0 0 1182 906" role="img"><title>euT3K Mono v1 copper layers</title><desc>Integration worktree. hardware/eurorack/mono-v1-io/t3k-euro-mono-v1-io.kicad_pcb. PCB SHA-256 182001f4b699a4a833d3abf4b4595a6d08263dafc23a1f5f62b511dd61c98cbe. KiCad 10.0.8. F.Cu through B.Cu in unmirrored native coordinates.</desc><rect width="1182" height="906" fill="#F2F5F4" /><text x="30" y="49" font-family="sans-serif" font-size="37" font-weight="700" fill="#172B31">euT3K Mono v1 copper layers</text><text x="30" y="79" font-family="sans-serif" font-size="19" font-weight="400" fill="#4B6267">Same view from the front on all four layers</text><rect x="30" y="100" width="270" height="752" rx="12" fill="#FCFDFD" stroke="#DAE3E1" /><circle cx="52" cy="128" r="5.5" fill="#B04B36" /><text x="66" y="135" font-family="sans-serif" font-size="24" font-weight="700" fill="#172B31">F.Cu</text><text x="66" y="158" font-family="sans-serif" font-size="16" font-weight="400" fill="#4B6267">Front copper</text><svg version="1.1" width="222" height="652" viewBox="0.0000 0.0000 39.3192 115.4938" x="54.0" y="172">
 <g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000; stroke-linecap:round; stroke-linejoin:round;" transform="translate(0 0) scale(1 1)">
 </g>
 <g style="fill:none;  stroke:#B04B36; stroke-width:1.5000; stroke-opacity:1;  stroke-linecap:round; stroke-linejoin:round;">
@@ -223,6 +223,32 @@
 <path d="M37.3400 106.8100 L37.4900 106.8100 " />
 <path d="M34.8000 105.5400 L34.9500 105.5400 " />
 <path d="M37.3400 105.5400 L37.4900 105.5400 " />
+</g>
+<g style="fill:none;  stroke:#B04B36; stroke-width:0.2800; stroke-opacity:1;  stroke-linecap:round; stroke-linejoin:round;">
+<path d="M1.7200 13.7700 L1.7200 23.8100 " />
+<path d="M1.7200 23.8100 L3.6550 25.7450 " />
+<path d="M3.6550 25.7450 L3.8050 25.8950 " />
+<path d="M3.8050 25.8950 L3.8050 27.5450 " />
+<path d="M3.8050 27.5450 L3.0550 28.2950 " />
+<path d="M3.0550 28.2950 L3.0550 40.7450 " />
+<path d="M3.0550 40.7450 L4.7050 42.3950 " />
+<path d="M4.7050 42.3950 L4.7050 84.9950 " />
+<path d="M4.7050 84.9950 L4.7050 87.1250 " />
+<path d="M4.7050 87.1250 L7.0000 89.4200 " />
+<path d="M4.2600 13.7700 L4.2600 14.1000 " />
+<path d="M4.2600 14.1000 L5.0050 14.8450 " />
+<path d="M5.0050 14.8450 L25.8550 14.8450 " />
+<path d="M25.8550 14.8450 L28.2550 17.2450 " />
+<path d="M28.2550 17.2450 L28.2550 20.3950 " />
+<path d="M28.2550 20.3950 L35.6050 27.7450 " />
+<path d="M35.6050 27.7450 L35.6050 33.2950 " />
+<path d="M35.6050 33.2950 L36.3550 34.0450 " />
+<path d="M36.3550 34.0450 L36.3550 40.7950 " />
+<path d="M36.3550 40.7950 L35.6050 41.5450 " />
+<path d="M35.6050 41.5450 L34.5550 42.5950 " />
+<path d="M34.5550 42.5950 L34.5550 85.3450 " />
+<path d="M34.5550 85.3450 L34.5550 87.2050 " />
+<path d="M34.5550 87.2050 L32.3400 89.4200 " />
 </g>
 <g style="fill:none;  stroke:#65767A; stroke-width:0.0500; stroke-opacity:1;  stroke-linecap:round; stroke-linejoin:round;">
 <path d="M0.0000 0.0000 L39.3400 0.0000 " />
@@ -3224,4 +3250,4 @@
 <g style="fill:#FCFDFD; fill-opacity:1.0000; stroke:none;">
 <circle cx="37.4150" cy="105.5400" r="0.4000" />
 </g>
-</svg><text x="30" y="885" font-family="sans-serif" font-size="15" font-weight="400" fill="#4B6267">Integration worktree  /  PCB SHA-256 dc0a460dfae3</text></svg>
+</svg><text x="30" y="885" font-family="sans-serif" font-size="15" font-weight="400" fill="#4B6267">Integration worktree  /  PCB SHA-256 182001f4b699</text></svg>
