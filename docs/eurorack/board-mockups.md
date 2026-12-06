@@ -32,7 +32,8 @@ in the remaining area around the two single-row Seed3 socket strips.
 [Editable floorplan](figures/product-floorplan.svg) ·
 [Floorplan generator](figures/render-product-floorplan.py)
 
-The product images use the #35 floorplan. [#36](https://github.com/tahoma/t3k-diy-euro/issues/36)
+The product images use the #35 floorplan with the circuit-local placement
+updates below. [#36](https://github.com/tahoma/t3k-diy-euro/issues/36)
 routes Processing's protected ±12 V, 5 V regulator, Seed VIN, both Seed 3.3 V
 supplies and the 2.8 V receiver rail. In2.Cu carries the supply trunks.
 The split In1.Cu ground pours cover about 82.5% of the board area and connect
@@ -108,25 +109,31 @@ The panel SEL.CV summing-node parts also need grouping so the high-impedance
 node can stay short and guarded. Mono has a separate display fanout and
 J2 encoder escape bottleneck.
 
-The routing checkpoint advances local CV receivers and the BASS ADC path on
-Processing, CV and SEL.CV wiring on Mono, and buffered SEL.CV and local analog
-connections on Stereo. All new signal routes use the outer layers. The next
-placement and escape work includes the Processing CV receiver feedback
-loops, the panel SEL.CV high-impedance summing nodes, and Mono’s display and
-encoder fanout.
+The routing checkpoint adds local receiver branches and BASS ADC continuity
+on Processing. It moves the U2807 feedback resistor R2842 closer to the amp
+and routes threshold CV and right bypass presence. Those presence signals use
+1.84 mm and 10.52 mm of In2.Cu escapes, respectively. Mono adds CV and display
+branches. Its pot-bias feedback and display segment A use local In2.Cu escapes
+of about 6.3 mm and 4.3 mm. Mono's SEL.CV sum still needs a shorter route and
+guard review.
+
+Stereo groups its SEL.CV summing parts. The 17.79 mm summing-node tree stays on
+B.Cu over AGND without vias. Stereo also advances display, control and analog
+wiring. Remaining work on the three boards includes connector and driver pin
+escapes, circuit-local CV feedback on Processing, and reference continuity
+around the remaining layer transitions.
 
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
-| Processing |            107 |            83 |               0 |                    0 |
-| Mono       |            116 |            31 |               0 |                    0 |
-| Stereo     |             92 |            85 |               0 |                    0 |
+| Processing |            107 |            76 |               0 |                    0 |
+| Mono       |            116 |            28 |               0 |                    0 |
+| Stereo     |             92 |            51 |               0 |                    0 |
 
 Native KiCad DRC with refilled zones confirms the counts above. The
 [footprint-library audit](product-placement.md#footprint-library-audit) records
-the existing board-local differences. Footprint and pad positions, board
-outlines, panel registration, and all 50 mating contacts match the placement
-checkpoint. The bottom PROG reliefs remain provisional under
-[#21](https://github.com/tahoma/t3k-diy-euro/issues/21).
+the existing board-local differences. Panel registration, all 50 mating
+contacts and standoff registration pass. The bottom PROG reliefs remain
+provisional under [#21](https://github.com/tahoma/t3k-diy-euro/issues/21).
 
 Dev v1 and Dev v2 views use their separate KiCad layouts. The Dev v2 mating
 transfer is tracked in [#112](https://github.com/tahoma/t3k-diy-euro/issues/112).

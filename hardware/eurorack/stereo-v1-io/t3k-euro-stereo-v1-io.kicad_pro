@@ -133,11 +133,11 @@
           "U1101: Keep panel-specific outline, pin-1 or polarity markings and Fab readability. Pad, drill, mask and paste geometry match."
         ],
         [
-          "lib_footprint_mismatch|110802500|34520000|d41b3fd3-6c2a-5756-81ed-2058700a759c|00000000-0000-0000-0000-000000000000",
+          "lib_footprint_mismatch|121792500|47375000|d41b3fd3-6c2a-5756-81ed-2058700a759c|00000000-0000-0000-0000-000000000000",
           "U1102: Keep panel-specific outline, pin-1 or polarity markings and Fab readability. Pad, drill, mask and paste geometry match."
         ],
         [
-          "lib_footprint_mismatch|114897500|52400000|2a2a3860-5058-5d4d-99ab-0546cfdaccc7|00000000-0000-0000-0000-000000000000",
+          "lib_footprint_mismatch|127000000|37122500|2a2a3860-5058-5d4d-99ab-0546cfdaccc7|00000000-0000-0000-0000-000000000000",
           "U1104: Keep panel-specific outline, pin-1 or polarity markings and Fab readability. Pad, drill, mask and paste geometry match."
         ],
         [
