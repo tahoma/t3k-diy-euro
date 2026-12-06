@@ -3,7 +3,7 @@
   "boards": {
     "processing-v1": {
       "board": "hardware/eurorack/processor/t3k-euro-processor.kicad_pcb",
-      "board_sha256": "217a079e8c5eb2557e8f6bdf85e4cea7885d5f9d226423366dbf4f2a08856699",
+      "board_sha256": "6e69273203cfe058309f7d9365134f762b31aec19ef49004258b808b79612b68",
       "project_sha256": "37a5c7b3d90850fdf02c8256f982718834a587c28d2466e8af2254246708dbf3",
       "paste": "processing-v1/t3k-euro-processor-F_Paste.gtp",
       "profile": "processing-v1/t3k-euro-processor-Edge_Cuts.gm1",
@@ -21,7 +21,7 @@
     },
     "mono-v1": {
       "board": "hardware/eurorack/mono-v1-io/t3k-euro-mono-v1-io.kicad_pcb",
-      "board_sha256": "d123f09977745eb595f721e20a1b0bca1d3ade847cd8cfe6e427418c46cd99ab",
+      "board_sha256": "bbb729ade140ff15313234a5e55a3a2893eafa15986a091fcfb6da0e6e0f8252",
       "project_sha256": "d833fd49c15e364df9cf53140ab8fc850193cbb3c8d427363d17c4998335b874",
       "paste": "mono-v1/t3k-euro-mono-v1-io-B_Paste.gbp",
       "profile": "mono-v1/t3k-euro-mono-v1-io-Edge_Cuts.gm1",
@@ -33,7 +33,7 @@
     },
     "stereo-v1": {
       "board": "hardware/eurorack/stereo-v1-io/t3k-euro-stereo-v1-io.kicad_pcb",
-      "board_sha256": "b91590dc3f29a2d340f3c6ff6376958b840707edcfd10b2cc2ab915f98ab6ef2",
+      "board_sha256": "fcb995e5600dc8e7c1f8c6e925ee73825964b7f9f655a5e5e042680f2b802add",
       "project_sha256": "975b25f8d949fe35dfd5ae2952c819adf197124d6db9cd3572cb611da61b1637",
       "paste": "stereo-v1/t3k-euro-stereo-v1-io-B_Paste.gbp",
       "profile": "stereo-v1/t3k-euro-stereo-v1-io-Edge_Cuts.gm1",

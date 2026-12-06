@@ -70,16 +70,20 @@ the Stereo right gate land 0.570 mm from J3. These distances describe the
 native XY layout. Check component height, terminals and solder tails against
 the actual mating stack. Repair the Mono edge clearance or justify a specific
 rule change. Resolve or document the placement findings before starting #36.
-The first placement review moved the Mono and Stereo board names and writable
-serial fields to the clear strip below the upper controls. The Processing
-marks are now high on its rear, beside the rack inlet and clear of the Seed3.
-The serial fields are 9.20 × 3.00 mm on Mono, 11.35 × 3.00 mm on Stereo and
-15.85 × 4.45 mm on Processing. Keep the fields accessible for marking before
-fitting the front plates. The I/O silkscreen plots clear the solder-mask
-openings. Use the fabrication layers for reference designators where a
-readable printed location would cover installed hardware or a solder joint.
-Board-local artwork and other footprint differences still produce library
-comparison warnings. [Updated native views](board-mockups.md#bare-and-assembled-board-faces)
+The 2.40 mm Mono name uses the strip below the upper controls. Its
+9.20 × 3.00 mm writable serial field sits lower on the board beside SW1.
+The 2.20 mm Processing name is high on its rear, beside the rack inlet.
+Its 15.85 × 4.45 mm writable field is below the upper mate's solder tails.
+Stereo puts its name and 11.35 × 3.00 mm serial field below the upper controls.
+Mark the I/O boards before fitting the front plates.
+
+The Stereo control face uses closed outlines for the jack bodies, pots,
+LEDs, display and encoder. The pot outlines detour around the mounting tabs
+and the display outline identifies pin 1. The silkscreen plots clear the
+solder-mask openings. Use the fabrication layers for reference designators
+where a readable printed location would cover installed hardware or a
+solder joint. Board-local artwork and other footprint differences still
+produce library comparison warnings. [Updated native views](board-mockups.md#bare-and-assembled-board-faces)
 
 The I/O boards' fixed passives fit on their rear SMT faces. Mono moves D21,
 C21, C22, R25 and R26, and Stereo moves D22. The Schottky diodes use the

@@ -658,46 +658,6 @@
 		(sheetfile "t3k-euro-stereo-v1-audio-left.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start 4.86 -5.36)
-			(end 4.86 5.36)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "03b78cdc-86f7-5b8f-8600-bfea920d1dc2")
-		)
-		(fp_line
-			(start 1.47 -5.36)
-			(end 4.86 -5.36)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "f049eb92-e612-550f-a862-fa412f3a1eed")
-		)
-		(fp_line
-			(start -4.86 -5.36)
-			(end -1.47 -5.36)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "fe4ce9c9-4b18-5b87-ae93-cbfa35d74918")
-		)
-		(fp_line
-			(start -4.86 -5.36)
-			(end -4.86 5.36)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "219e4a41-78a0-594f-aa60-4475c08077ad")
-		)
 		(fp_poly
 			(pts
 				(xy 5.25 -6.2) (xy 5.25 7.75) (xy -5.25 7.75) (xy -5.25 -6.2)
@@ -780,6 +740,10 @@
 				(xyz 0 0 0)
 			)
 		)
+		(fp_line (start -4.68 -6.28) (end 4.68 -6.28) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "bde92a0b-e382-51e3-98f7-af0470d560f7"))
+		(fp_line (start 4.68 -6.28) (end 4.68 4.68) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "3cd5261d-a2f0-5dc8-87de-624c8f92fe45"))
+		(fp_line (start 4.68 4.68) (end -4.68 4.68) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "b9db4a25-f78f-5462-bf31-c580e13abc8b"))
+		(fp_line (start -4.68 4.68) (end -4.68 -6.28) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "35fc2991-3423-57ae-bde7-616665634dee"))
 	)
 	(footprint "T3K_Dev_Controls:Jack_Qingpu_WQP518MA_Normalled"
 		(locked yes)
@@ -840,16 +804,6 @@
 		(sheetfile "t3k-euro-common-parameter-pair.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start 1.47 -5.36)
-			(end 4.86 -5.36)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "203fc785-7c1f-526b-bede-d5d9782a346e")
-		)
 		(fp_poly
 			(pts
 				(xy -5.25 7.75) (xy -5.25 -6.2) (xy 5.25 -6.2) (xy 5.25 7.75)
@@ -934,6 +888,10 @@
 				(xyz 0 0 0)
 			)
 		)
+		(fp_line (start -4.68 -6.28) (end 4.68 -6.28) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "bc15f8e6-3c8b-5c49-82f9-3e84cfaf3ca2"))
+		(fp_line (start 4.68 -6.28) (end 4.68 4.68) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "5db6bc75-6217-59aa-ba88-a9b859d6c0aa"))
+		(fp_line (start 4.68 4.68) (end -4.68 4.68) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "f1c7cbf2-d058-58cc-923f-42e984d66fbb"))
+		(fp_line (start -4.68 4.68) (end -4.68 -6.28) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "60fe00aa-83c5-5993-89a3-2bd4aa35b269"))
 	)
 	(footprint "T3K_Dev_Controls:Jack_Qingpu_WQP518MA_Normalled"
 		(locked yes)
@@ -994,16 +952,6 @@
 		(sheetfile "t3k-euro-common-parameter-pair.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start 1.47 -5.359999)
-			(end 4.86 -5.36)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "a78218b8-dc7d-5df8-b5c0-cb3409ac8c0a")
-		)
 		(fp_poly
 			(pts
 				(xy -5.25 -6.2) (xy 5.25 -6.2) (xy 5.25 7.749999) (xy -5.25 7.75)
@@ -1088,6 +1036,10 @@
 				(xyz 0 0 0)
 			)
 		)
+		(fp_line (start -4.68 -6.28) (end 4.68 -6.28) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "b13dc940-a24a-57f6-b5ba-fee4260444d6"))
+		(fp_line (start 4.68 -6.28) (end 4.68 4.68) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "049e8b78-e089-5ec5-b0ef-9a61e1525fc6"))
+		(fp_line (start 4.68 4.68) (end -4.68 4.68) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "e6e56cc9-54bc-5adc-ac76-bb486b9e8dec"))
+		(fp_line (start -4.68 4.68) (end -4.68 -6.28) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "62e354a0-fd2a-5653-a4ae-ec2d87d971f5"))
 	)
 	(footprint "Package_TO_SOT_THT:TO-92_Inline"
 		(layer "F.Cu")
@@ -1381,16 +1333,6 @@
 		(sheetfile "t3k-euro-stereo-v1-audio-right.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start 1.47 -5.359999)
-			(end 4.86 -5.359999)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "19c6ae37-67d8-52bd-aa76-e2dd14eb4766")
-		)
 		(fp_poly
 			(pts
 				(xy -5.25 -6.2) (xy 5.25 -6.2) (xy 5.25 7.749999) (xy -5.25 7.75)
@@ -1473,6 +1415,10 @@
 				(xyz 0 0 0)
 			)
 		)
+		(fp_line (start -4.68 -6.28) (end 4.68 -6.28) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "ea35b7ad-fa7a-5470-b397-8e728b62abcc"))
+		(fp_line (start 4.68 -6.28) (end 4.68 4.68) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "3e1f56cc-e2dd-59d2-be23-b3a80d165bec"))
+		(fp_line (start 4.68 4.68) (end -4.68 4.68) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "1cf6cf10-6987-5eac-af20-24e412f4583c"))
+		(fp_line (start -4.68 4.68) (end -4.68 -6.28) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "164625ea-a16d-5fce-9d7f-5269be26c3a1"))
 	)
 	(footprint "T3K_Dev_Controls:Jack_Qingpu_WQP518MA_Normalled"
 		(locked yes)
@@ -1533,36 +1479,6 @@
 		(sheetfile "t3k-euro-common-parameter-pair.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start 4.86 -5.36)
-			(end 4.86 5.36)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "7e065b08-acea-5c17-b38b-07b9c0a5182f")
-		)
-		(fp_line
-			(start -4.86 -5.36)
-			(end -1.47 -5.36)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "64109a82-eb1c-5a16-93c5-871729105d35")
-		)
-		(fp_line
-			(start -4.86 -5.36)
-			(end -4.86 5.36)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "77b030c4-4ecb-5ca2-b3d3-a24a97d731f9")
-		)
 		(fp_poly
 			(pts
 				(xy 5.25 -6.199999) (xy 5.25 7.75) (xy -5.25 7.75) (xy -5.25 -6.2)
@@ -1647,6 +1563,10 @@
 				(xyz 0 0 0)
 			)
 		)
+		(fp_line (start -4.68 -6.28) (end 4.68 -6.28) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "3c830f8d-88ed-586d-8002-55a9f124f275"))
+		(fp_line (start 4.68 -6.28) (end 4.68 4.68) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "651dcb94-3052-55d1-9d98-a1823f51ee82"))
+		(fp_line (start 4.68 4.68) (end -4.68 4.68) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "672a2d0b-581f-509a-8a70-9109a69be49e"))
+		(fp_line (start -4.68 4.68) (end -4.68 -6.28) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "ae54523a-d3ee-54ee-9eb9-ea199d951c97"))
 	)
 	(footprint "T3K_Dev_Controls:Toggle_E-Switch_200MSP1T1B1M2RE"
 		(layer "F.Cu")
@@ -1833,6 +1753,10 @@
 				(xyz 0 0 0)
 			)
 		)
+		(fp_line (start -4.68 -6.28) (end 4.68 -6.28) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "4d087f07-c5a6-5deb-812f-feab7a81343f"))
+		(fp_line (start 4.68 -6.28) (end 4.68 4.68) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "35f27d83-4566-587c-906a-dc78f447ab56"))
+		(fp_line (start 4.68 4.68) (end -4.68 4.68) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "935c3c8f-73b0-5ad3-bdcb-f5dc872334f0"))
+		(fp_line (start -4.68 4.68) (end -4.68 -6.28) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "feae8788-8a09-5921-8ca5-c93b8472e484"))
 	)
 	(footprint "T3K_Dev_Controls:Potentiometer_Alpha_RD901F-40-15F-B10K"
 		(locked yes)
@@ -1896,96 +1820,6 @@
 		(sheetfile "t3k-euro-common-parameter-pair.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start 0.88 7.37)
-			(end 5.6 7.37)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "2582c29c-0c6b-5b83-89bb-7807e75fe47c")
-		)
-		(fp_line
-			(start 0.88 7.37)
-			(end 0.88 5.88)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "fd9b807e-a8e6-5b00-933d-e07fb7cd30b2")
-		)
-		(fp_line
-			(start 9.41 7.37)
-			(end 12.47 7.37)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "cda3a386-5bec-5cb9-b5f5-89043cc77251")
-		)
-		(fp_line
-			(start 12.47 7.37)
-			(end 12.47 -2.37)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "f356f446-32a2-5649-97ff-42b45d873e13")
-		)
-		(fp_line
-			(start 0.88 4.16)
-			(end 0.88 3.33)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "2a25d90c-5b48-500f-bb84-a8e415263e6b")
-		)
-		(fp_line
-			(start 0.88 1.71)
-			(end 0.88 1.18)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "6f564f67-4c78-541f-a7cd-459a9a7729c4")
-		)
-		(fp_line
-			(start 0.88 -1.19)
-			(end 0.88 -2.37)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "d32a4bbb-f0b8-5233-8384-a83a664538b1")
-		)
-		(fp_line
-			(start 9.41 -2.37)
-			(end 12.47 -2.37)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "2cb8506f-196f-590c-b4b3-2ffe0e321ee9")
-		)
-		(fp_line
-			(start 0.88 -2.38)
-			(end 5.6 -2.38)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "4847797c-5493-5c13-a315-c28a6f058ee9")
-		)
 		(fp_line
 			(start -1.15 8.91)
 			(end 12.6 8.91)
@@ -2149,6 +1983,18 @@
 				(xyz 0 0 0)
 			)
 		)
+		(fp_line (start -1.14 -2.52) (end 5.48 -2.52) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "bc72f4b6-0399-58ce-8894-12d486252b00"))
+		(fp_line (start 5.48 -2.52) (end 5.48 -4.2) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "4b6b3cb7-b8ea-50d6-8cca-7e3bf4d1c5f2"))
+		(fp_line (start 5.48 -4.2) (end 9.54 -4.2) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "2a3245ef-b813-5819-b205-47ee4e1ed560"))
+		(fp_line (start 9.54 -4.2) (end 9.54 -2.52) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "63992f54-2302-5889-a11e-f38384a209a8"))
+		(fp_line (start 9.54 -2.52) (end 12.57 -2.52) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "1cf9e0b5-81e1-59ef-a91b-d6a85b98579b"))
+		(fp_line (start 12.57 -2.52) (end 12.57 7.53) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "c33a0331-e7e9-5642-9845-c1a0964b9635"))
+		(fp_line (start 12.57 7.53) (end 9.54 7.53) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "1110a444-ee78-526c-b046-a3f2503d4925"))
+		(fp_line (start 9.54 7.53) (end 9.54 9.2) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "573cb19f-35e0-5054-bd83-7b751822e5c0"))
+		(fp_line (start 9.54 9.2) (end 5.48 9.2) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "4374bf6b-8678-5ce5-82b8-6e326eaa7be2"))
+		(fp_line (start 5.48 9.2) (end 5.48 7.53) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "5208b149-77a3-5455-adf5-ec8eb59e0d53"))
+		(fp_line (start 5.48 7.53) (end -1.14 7.53) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "a4fa75dd-776d-57c1-8a43-0c921cf06f25"))
+		(fp_line (start -1.14 7.53) (end -1.14 -2.52) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "6c471975-562a-5e21-b5ae-3340a01c2c93"))
 	)
 	(footprint "T3K_Dev_Controls:Jack_Qingpu_WQP518MA_Normalled"
 		(locked yes)
@@ -2209,16 +2055,6 @@
 		(sheetfile "t3k-euro-stereo-v1-bypass-right.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -4.86 5.359999)
-			(end 4.860001 5.359999)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "b364dbff-7988-57ed-9676-94d4e4b567f4")
-		)
 		(fp_poly
 			(pts
 				(xy -5.25 -6.2) (xy 5.25 -6.2) (xy 5.25 7.749999) (xy -5.25 7.75)
@@ -2303,6 +2139,10 @@
 				(xyz 0 0 0)
 			)
 		)
+		(fp_line (start -4.68 -6.13) (end 4.68 -6.13) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "c4e9b891-6e44-503c-b6a2-dbaf271a4ded"))
+		(fp_line (start 4.68 -6.13) (end 4.68 4.68) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "9c69d692-0e68-5fa3-b154-b96c20325c71"))
+		(fp_line (start 4.68 4.68) (end -4.68 4.68) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "8be4f56b-82d6-5051-b9b9-c81982a0d1ad"))
+		(fp_line (start -4.68 4.68) (end -4.68 -6.13) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "a999f989-b1cd-54eb-9b1c-d06b933e0002"))
 	)
 	(footprint "T3K_Dev_Controls:Encoder_Same_Sky_ACZ11BR2E-20FD1-20CZ-0546"
 		(locked yes)
@@ -2363,96 +2203,6 @@
 		(sheetfile "t3k-euro-stereo-v1-sel-encoder.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start 5.96 -7.36)
-			(end 5.96 -2.1)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "5bebae49-3e6d-54e4-a36c-84fe382dc014")
-		)
-		(fp_line
-			(start 3.72 -7.36)
-			(end 5.96 -7.36)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "bc8ba59f-d66d-5cf2-bc8f-e3e56b3d5f9b")
-		)
-		(fp_line
-			(start -1.28 -7.36)
-			(end 1.28 -7.36)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "90b37c27-7f75-5793-a675-9b5a7fcbf61d")
-		)
-		(fp_line
-			(start -5.96 -7.36)
-			(end -3.72 -7.36)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "ceb1c630-88a7-534a-acc6-4b1e7d6dbc23")
-		)
-		(fp_line
-			(start -5.96 -7.36)
-			(end -5.96 -2.1)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "218889ff-3cea-5f95-a70f-f97d6bfa24da")
-		)
-		(fp_line
-			(start 5.96 2.1)
-			(end 5.96 6.61)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "f47f4619-12c8-56d8-8c1d-4c535e9a6787")
-		)
-		(fp_line
-			(start -5.96 2.1)
-			(end -5.96 6.61)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "98ae2831-709d-580d-ac78-3482b32c8903")
-		)
-		(fp_line
-			(start 3.74 6.61)
-			(end 5.96 6.61)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "b6c561be-c203-5b94-94b4-2b252c53866f")
-		)
-		(fp_line
-			(start -5.96 6.61)
-			(end -3.74 6.61)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "e4ba0e75-fa28-568e-aa94-fdc2533a657b")
-		)
 		(fp_rect
 			(start -6.5 -8.4)
 			(end 6.5 8.9)
@@ -2569,6 +2319,10 @@
 				(xyz 0 0 0)
 			)
 		)
+		(fp_line (start -6.36 -8.2) (end 6.36 -8.2) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "80e664bc-4251-52f4-9dd5-884b65c78d84"))
+		(fp_line (start 6.36 -8.2) (end 6.36 8.7) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "83beb084-9283-5cc6-bbef-c910b0218570"))
+		(fp_line (start 6.36 8.7) (end -6.36 8.7) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "1032f8c6-0f92-585b-8062-a17c41f56f61"))
+		(fp_line (start -6.36 8.7) (end -6.36 -8.2) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "c10436a2-4aee-5f9a-ad6e-e682685c4768"))
 	)
 	(footprint "T3K_Dev_Controls:LED_SunLED_XLVG13D_Raised"
 		(layer "F.Cu")
@@ -2587,8 +2341,6 @@
 		(attr through_hole)
 		(fp_rect (start -1.25 -2.4) (end 1.25 2.4) (stroke (width 0.10) (type solid)) (fill no) (layer "F.Fab"))
 		(fp_circle (center 0 0) (end 1 0) (stroke (width 0.10) (type solid)) (fill no) (layer "F.Fab"))
-		(fp_line (start -1.45 -2.68) (end 1.45 -2.68) (stroke (width 0.18) (type solid)) (layer "F.SilkS"))
-		(fp_line (start -1.45 2.4) (end 1.45 2.4) (stroke (width 0.12) (type solid)) (layer "F.SilkS"))
 		(fp_rect (start -1.65 -2.78) (end 1.65 2.78) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))
 		(pad "1" thru_hole rect (at 0 -1.27) (size 1.65 1.65) (drill 0.9) (layers "*.Cu" "*.Mask")
 			(net "Net-(D1200-K)")
@@ -2607,6 +2359,10 @@
 			(scale (xyz 1 1 1))
 			(rotate (xyz 0 0 0))
 		)
+		(fp_line (start -1.47 -2.68) (end 1.47 -2.68) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "cf9924ac-e0c8-5e16-a2b8-54a87004cc9b"))
+		(fp_line (start 1.47 -2.68) (end 1.47 2.4) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "df72178f-bd24-5b32-ae2d-86007b9e3deb"))
+		(fp_line (start 1.47 2.4) (end -1.47 2.4) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "4e60adb4-871c-5a39-a86c-9e3fd30cf2e5"))
+		(fp_line (start -1.47 2.4) (end -1.47 -2.68) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "179580ea-d44b-5b52-8bf5-ad06491386d8"))
 	)
 	(footprint "Diode_SMD:D_SOD-123"
 		(layer "B.Cu")
@@ -2965,16 +2721,6 @@
 		(sheetfile "t3k-euro-common-parameter-pair.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start 1.47 -5.36)
-			(end 4.86 -5.36)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "cd834bc7-b263-5201-8a14-6bff9eda805e")
-		)
 		(fp_poly
 			(pts
 				(xy -5.25 -6.2) (xy 5.250001 -6.2) (xy 5.25 7.75) (xy -5.25 7.750001)
@@ -3059,6 +2805,10 @@
 				(xyz 0 0 0)
 			)
 		)
+		(fp_line (start -4.68 -6.28) (end 4.68 -6.28) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "06397556-d9bd-59df-81af-114a3eb2b909"))
+		(fp_line (start 4.68 -6.28) (end 4.68 4.68) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "a5530e84-ee2f-578f-8669-4798e65e6a36"))
+		(fp_line (start 4.68 4.68) (end -4.68 4.68) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "e6f643c6-e0ca-55ea-ae69-8c0bdf3b4050"))
+		(fp_line (start -4.68 4.68) (end -4.68 -6.28) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "7c803e4b-1ffb-5102-8a1d-93e853f93e4c"))
 	)
 	(footprint "Package_TO_SOT_THT:TO-92_Inline"
 		(layer "F.Cu")
@@ -3350,46 +3100,6 @@
 		(sheetfile "t3k-euro-common-display-driver.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -6.12 -3.62)
-			(end -6.12 2.8)
-			(stroke
-				(width 0.12)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "7f1a8ac5-e3a7-5d98-9caf-abd0242f9353")
-		)
-		(fp_line
-			(start -6.12 -3.62)
-			(end 6.12 -3.62)
-			(stroke
-				(width 0.12)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "bce3b5cd-e5a5-53c3-adde-15f84d8030cb")
-		)
-		(fp_line
-			(start -6.12 2.8)
-			(end -5.3 3.62)
-			(stroke
-				(width 0.12)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "0d612314-4257-56e9-84b1-58e56618571b")
-		)
-		(fp_line
-			(start 6.12 -3.62)
-			(end 6.12 3.62)
-			(stroke
-				(width 0.12)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "d05d74d3-8b32-54a8-a1f7-ab9a4db6f5c8")
-		)
 		(fp_rect
 			(start -6.25 -3.75)
 			(end 6.25 3.75)
@@ -3523,6 +3233,11 @@
 				(xyz 0 0 0)
 			)
 		)
+		(fp_line (start -6.12 -3.62) (end 6.12 -3.62) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "aeb3a809-6bf9-5a6e-a1ea-ce846df0cabc"))
+		(fp_line (start 6.12 -3.62) (end 6.12 3.7) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "51b7d09f-f2d3-5ea8-80f5-67002b269be0"))
+		(fp_line (start 6.12 3.7) (end -5.3 3.7) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "7d0e70fa-adaa-5bf5-ab28-3df21b3505ea"))
+		(fp_line (start -5.3 3.7) (end -6.12 2.8) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "dcdfbdd0-f616-5110-b37d-779acf377e15"))
+		(fp_line (start -6.12 2.8) (end -6.12 -3.62) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "406928de-3171-522b-b712-4a5d44c2936f"))
 	)
 	(footprint "T3K_Dev_Controls:Potentiometer_Alpha_RD901F-40-15F-B10K"
 		(locked yes)
@@ -3586,96 +3301,6 @@
 		(sheetfile "t3k-euro-common-parameter-pair.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start 0.88 7.37)
-			(end 5.6 7.37)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "763ecf06-39a1-5d2d-a1cf-b3e1ed090f40")
-		)
-		(fp_line
-			(start 0.88 7.37)
-			(end 0.88 5.88)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "710060b5-9acf-525c-854f-bcae4dd0b239")
-		)
-		(fp_line
-			(start 9.41 7.37)
-			(end 12.47 7.37)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "7e762f5a-5fff-5601-b5fe-352d4cfc533c")
-		)
-		(fp_line
-			(start 12.47 7.37)
-			(end 12.47 -2.37)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "5ca707be-4e9c-5960-9333-1b24a52e704d")
-		)
-		(fp_line
-			(start 0.88 4.16)
-			(end 0.88 3.33)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "389b7c58-1ad9-5431-8281-081e70836109")
-		)
-		(fp_line
-			(start 0.88 1.71)
-			(end 0.88 1.18)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "b656c195-b7e3-52c4-8140-cc15b4f85df3")
-		)
-		(fp_line
-			(start 0.88 -1.19)
-			(end 0.88 -2.37)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "9210bf94-49c6-517a-9cfa-44a5b0d18d64")
-		)
-		(fp_line
-			(start 9.41 -2.37)
-			(end 12.47 -2.37)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "bb8d175f-360c-530d-a070-3766abed13db")
-		)
-		(fp_line
-			(start 0.88 -2.38)
-			(end 5.6 -2.38)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "c63227dd-414e-5da0-abb9-0b2f079f81bb")
-		)
 		(fp_line
 			(start -1.15 8.91)
 			(end 12.6 8.91)
@@ -3839,6 +3464,18 @@
 				(xyz 0 0 0)
 			)
 		)
+		(fp_line (start -1.14 -2.52) (end 5.48 -2.52) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "f66e2c51-b441-5231-b2fb-e4106cfdfc29"))
+		(fp_line (start 5.48 -2.52) (end 5.48 -4.2) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "de2e470a-1bfa-5130-9a09-89ca21955b54"))
+		(fp_line (start 5.48 -4.2) (end 9.54 -4.2) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "aa357a45-4bc8-5f8c-b013-9a8977697872"))
+		(fp_line (start 9.54 -4.2) (end 9.54 -2.52) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "ae363ae3-81db-558c-9220-20a1504c34c6"))
+		(fp_line (start 9.54 -2.52) (end 12.47 -2.52) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "61d94429-ea13-55c6-89b0-0be3740efb26"))
+		(fp_line (start 12.47 -2.52) (end 12.47 7.4) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "626392fc-e368-5dd8-a187-34d8a80e349e"))
+		(fp_line (start 12.47 7.4) (end 9.54 7.4) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "5d7b849d-dea1-5217-ab1d-61d19d55750a"))
+		(fp_line (start 9.54 7.4) (end 9.54 9.2) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "ab48f60d-f45c-5d29-855c-ea1fc973912f"))
+		(fp_line (start 9.54 9.2) (end 5.48 9.2) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "b13b953e-faeb-52cf-b9da-4ade593e19dd"))
+		(fp_line (start 5.48 9.2) (end 5.48 7.4) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "ec52c407-d6aa-59af-91b9-133d9ececabd"))
+		(fp_line (start 5.48 7.4) (end -1.14 7.4) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "2b84dfd6-e638-5665-b6bc-7cb751d06a1a"))
+		(fp_line (start -1.14 7.4) (end -1.14 -2.52) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "63bbfc25-4363-556e-b54e-58dd7048df7c"))
 	)
 	(footprint "T3K_Dev_Controls:Potentiometer_Alpha_RD901F-40-15F-B10K"
 		(locked yes)
@@ -3902,86 +3539,6 @@
 		(sheetfile "t3k-euro-common-parameter-pair.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start 0.88 7.37)
-			(end 5.6 7.37)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "a052f64f-a5be-5aa8-bd5e-0abfe22026b8")
-		)
-		(fp_line
-			(start 0.88 7.37)
-			(end 0.88 5.88)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "dff59fa8-49d0-5991-8412-5f4a4f14b9d7")
-		)
-		(fp_line
-			(start 9.41 7.37)
-			(end 12.47 7.37)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "12e43ed5-d01c-5966-a0ec-6d7ae61d80bf")
-		)
-		(fp_line
-			(start 0.88 4.16)
-			(end 0.88 3.33)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "da8b193f-36d3-58e2-b132-6405e9f12952")
-		)
-		(fp_line
-			(start 0.88 1.71)
-			(end 0.88 1.18)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "305c12a2-e0a7-54fe-b29d-002da19351a5")
-		)
-		(fp_line
-			(start 0.88 -1.19)
-			(end 0.88 -2.37)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "30baa3b3-421d-57d8-86cf-994169fda3e6")
-		)
-		(fp_line
-			(start 9.41 -2.37)
-			(end 12.47 -2.37)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "148b4628-bc17-5bd0-b244-26be6fd65e5a")
-		)
-		(fp_line
-			(start 0.88 -2.38)
-			(end 5.6 -2.38)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "bd979263-e910-5f96-9e5c-f3dfece7ea21")
-		)
 		(fp_line
 			(start -1.15 8.91)
 			(end 12.6 8.91)
@@ -4145,6 +3702,18 @@
 				(xyz 0 0 0)
 			)
 		)
+		(fp_line (start -1.14 -2.52) (end 5.48 -2.52) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "07afec0b-8a03-5b74-a18b-dd6e2910aa36"))
+		(fp_line (start 5.48 -2.52) (end 5.48 -4.2) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "55c8e3e2-9e48-51a1-95e7-04ed40226430"))
+		(fp_line (start 5.48 -4.2) (end 9.54 -4.2) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "b6fc7fd0-9ca6-5c4e-8007-0ee5cce3b8e0"))
+		(fp_line (start 9.54 -4.2) (end 9.54 -2.52) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "e9a66d68-672f-55d9-9906-ff43bfabf108"))
+		(fp_line (start 9.54 -2.52) (end 12.47 -2.52) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "1a57dfb8-ee5c-5906-afd4-3eb2009b698c"))
+		(fp_line (start 12.47 -2.52) (end 12.47 7.4) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "c88b362e-bd37-5716-91da-38dc9b87a4d7"))
+		(fp_line (start 12.47 7.4) (end 9.54 7.4) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "6bcfbde2-007b-51ff-a72c-b337fe1baae5"))
+		(fp_line (start 9.54 7.4) (end 9.54 9.2) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "4029d4c0-52dd-53c8-8cc0-6b81d0df2953"))
+		(fp_line (start 9.54 9.2) (end 5.48 9.2) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "5dc21ffc-735e-555e-bf09-9da4537fb3ab"))
+		(fp_line (start 5.48 9.2) (end 5.48 7.4) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "2e2c2e3f-5f9d-5284-b598-1486932a03bf"))
+		(fp_line (start 5.48 7.4) (end -1.14 7.4) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "6d36ef53-7501-5dd5-b9f7-6ccc27e97f22"))
+		(fp_line (start -1.14 7.4) (end -1.14 -2.52) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "a367f9ed-f823-58db-85f2-91e10741e5a5"))
 	)
 	(footprint "T3K_Dev_Controls:Potentiometer_Alpha_RD901F-40-15F-B10K"
 		(locked yes)
@@ -4208,96 +3777,6 @@
 		(sheetfile "t3k-euro-common-parameter-pair.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start 0.88 7.37)
-			(end 5.6 7.37)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "0d7f3def-6c77-50ee-b6e9-cb444164a74e")
-		)
-		(fp_line
-			(start 0.88 7.37)
-			(end 0.88 5.88)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "bcc7fb3a-de54-50a7-aecb-4eaa336797ee")
-		)
-		(fp_line
-			(start 9.41 7.37)
-			(end 12.47 7.37)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "94f185a9-c333-5550-a24f-6170b9a096d1")
-		)
-		(fp_line
-			(start 12.47 7.37)
-			(end 12.47 -2.37)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "6a9556e5-4c09-5a9a-b38c-db0f49ca071b")
-		)
-		(fp_line
-			(start 0.88 4.16)
-			(end 0.88 3.33)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "da20cdc1-2adc-56c5-bb52-0de6c8a36ee6")
-		)
-		(fp_line
-			(start 0.88 1.71)
-			(end 0.88 1.18)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "8f8295a8-384c-5f9c-8c27-8507bfe32bfc")
-		)
-		(fp_line
-			(start 0.88 -1.19)
-			(end 0.88 -2.37)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "a643dafc-29ed-5197-9367-633224a10010")
-		)
-		(fp_line
-			(start 9.41 -2.37)
-			(end 12.47 -2.37)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "c7d31e17-ea92-5ddf-87a3-cb4e6961769d")
-		)
-		(fp_line
-			(start 0.88 -2.38)
-			(end 5.6 -2.38)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "95593019-9bf7-5909-b2e6-cb195eac036f")
-		)
 		(fp_line
 			(start -1.15 8.91)
 			(end 12.6 8.91)
@@ -4461,6 +3940,18 @@
 				(xyz 0 0 0)
 			)
 		)
+		(fp_line (start -1.14 -2.4) (end 5.48 -2.4) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "5f59fcf6-ca69-59d8-b370-3fafff8bb818"))
+		(fp_line (start 5.48 -2.4) (end 5.48 -4.2) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "a80a7871-d1f0-56fb-a35f-ef331c554784"))
+		(fp_line (start 5.48 -4.2) (end 9.54 -4.2) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "6aea633d-702e-506f-9d53-4db16a3feaa9"))
+		(fp_line (start 9.54 -4.2) (end 9.54 -2.4) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "f5e27a4d-4862-5fd9-b7b9-3cab3e4973d6"))
+		(fp_line (start 9.54 -2.4) (end 12.47 -2.4) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "b23271e5-8c33-57c9-8664-712e267292a6"))
+		(fp_line (start 12.47 -2.4) (end 12.47 7.53) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "32dea5af-8dbf-566a-8cb3-fad6533a9d83"))
+		(fp_line (start 12.47 7.53) (end 9.54 7.53) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "63f6cb46-40c2-5cbb-ab90-170041975a2f"))
+		(fp_line (start 9.54 7.53) (end 9.54 9.2) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "674c521e-227e-52a2-9845-a16999372750"))
+		(fp_line (start 9.54 9.2) (end 5.48 9.2) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "7cead65e-e817-536a-acd1-cc7cb9cb0428"))
+		(fp_line (start 5.48 9.2) (end 5.48 7.53) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "01d7df06-eb8e-5d22-83b1-fdd9c2c10863"))
+		(fp_line (start 5.48 7.53) (end -1.14 7.53) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "f56367ee-8a14-5fd1-a310-5076543099cd"))
+		(fp_line (start -1.14 7.53) (end -1.14 -2.4) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "955a0313-fbde-566f-a850-0d8812bbd94b"))
 	)
 	(footprint "T3K_Dev_Controls:Jack_Qingpu_WQP518MA_Normalled"
 		(locked yes)
@@ -4521,16 +4012,6 @@
 		(sheetfile "t3k-euro-common-parameter-pair.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start 1.47 -5.36)
-			(end 4.86 -5.36)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "12b9dd21-26d8-5ccc-bde6-4223082dd73c")
-		)
 		(fp_poly
 			(pts
 				(xy -5.249999 -6.200001) (xy 5.249999 -6.2) (xy 5.25 7.749999) (xy -5.25 7.75)
@@ -4615,6 +4096,10 @@
 				(xyz 0 0 0)
 			)
 		)
+		(fp_line (start -4.68 -6.28) (end 4.68 -6.28) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "c2128833-016d-5d50-8070-5386ab19197f"))
+		(fp_line (start 4.68 -6.28) (end 4.68 4.68) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "a54dc9a4-9801-54a0-b22b-d3790d387686"))
+		(fp_line (start 4.68 4.68) (end -4.68 4.68) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "a78ea373-6f11-597c-8b0c-0da732befb57"))
+		(fp_line (start -4.68 4.68) (end -4.68 -6.28) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "cf8b2b0a-b853-506b-aaff-be926b33b1bb"))
 	)
 	(footprint "Package_TO_SOT_THT:TO-92_Inline"
 		(layer "F.Cu")
@@ -4908,46 +4393,6 @@
 		(sheetfile "t3k-euro-stereo-v1-bypass-left.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -4.860001 5.359999)
-			(end 4.86 5.359999)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "8fe08394-a0f7-56b9-8dae-7e736f1c53ea")
-		)
-		(fp_line
-			(start -4.86 -5.359999)
-			(end -4.860001 5.359999)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "a1c794ea-24bd-553d-8e3f-01980aa8ff8c")
-		)
-		(fp_line
-			(start -4.86 -5.359999)
-			(end -1.47 -5.359999)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "b2e3456f-e68f-5d68-90d9-c3561e2d78ff")
-		)
-		(fp_line
-			(start 4.860001 -5.359999)
-			(end 4.86 5.359999)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "7b0d4cc7-5769-592d-aae6-cd4af5dca962")
-		)
 		(fp_poly
 			(pts
 				(xy -5.25 -6.2) (xy 5.25 -6.2) (xy 5.25 7.75) (xy -5.25 7.749999)
@@ -5032,6 +4477,10 @@
 				(xyz 0 0 0)
 			)
 		)
+		(fp_line (start -4.68 -6.13) (end 4.68 -6.13) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "ed6fdfeb-586f-5bcc-a52a-1e42409c03b0"))
+		(fp_line (start 4.68 -6.13) (end 4.68 4.68) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "9d02fc59-1320-5a7a-9fdd-6484dc6dcf22"))
+		(fp_line (start 4.68 4.68) (end -4.68 4.68) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "232c0e78-d404-53fe-bbc6-b4bd95f6af8b"))
+		(fp_line (start -4.68 4.68) (end -4.68 -6.13) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "7a7edd4d-f418-5e70-9f67-bff1547ee0d2"))
 	)
 	(footprint "T3K_Dev_Controls:Potentiometer_Alpha_RD901F-40-15F-B10K"
 		(locked yes)
@@ -5095,76 +4544,6 @@
 		(sheetfile "t3k-euro-common-parameter-pair.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start 0.88 7.37)
-			(end 5.6 7.37)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "1aa8d0c2-059d-58eb-b1eb-52be6b280f96")
-		)
-		(fp_line
-			(start 0.88 7.37)
-			(end 0.88 5.88)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "95e3b305-ce6c-5721-92b5-86f523057f36")
-		)
-		(fp_line
-			(start 9.41 7.37)
-			(end 12.47 7.37)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "ebe1d9b9-992d-5eb2-8e79-969c5a804bb5")
-		)
-		(fp_line
-			(start 0.88 4.16)
-			(end 0.88 3.33)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "758c6175-dbfe-51f0-b68f-1f3f898fdadd")
-		)
-		(fp_line
-			(start 0.88 1.71)
-			(end 0.88 1.18)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "493555f9-76cb-598a-ae07-d2dde7dba882")
-		)
-		(fp_line
-			(start 0.88 -1.19)
-			(end 0.88 -2.37)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "4d79641e-4a6f-54e6-b953-28d62afb0445")
-		)
-		(fp_line
-			(start 0.88 -2.38)
-			(end 5.6 -2.38)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "f80a5699-521e-5ca6-bc85-158fa2712ade")
-		)
 		(fp_line
 			(start -1.15 8.91)
 			(end 12.6 8.91)
@@ -5328,6 +4707,18 @@
 				(xyz 0 0 0)
 			)
 		)
+		(fp_line (start -1.14 -2.52) (end 5.48 -2.52) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "3120bb56-d27a-5f66-8d01-a4aa40f63aea"))
+		(fp_line (start 5.48 -2.52) (end 5.48 -4.2) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "0999f309-f015-50e6-8291-c354071425a7"))
+		(fp_line (start 5.48 -4.2) (end 9.54 -4.2) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "1786ff71-f34e-5f86-a74f-1bccd5aa0436"))
+		(fp_line (start 9.54 -4.2) (end 9.54 -2.52) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "b0fc9ee2-ad10-5e60-963c-360107bb1488"))
+		(fp_line (start 9.54 -2.52) (end 12.47 -2.52) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "d260144d-7a6d-5724-aa28-0288e0e03532"))
+		(fp_line (start 12.47 -2.52) (end 12.47 7.4) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "74581568-3426-5321-a904-a91f724d37ce"))
+		(fp_line (start 12.47 7.4) (end 9.54 7.4) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "fc90816e-190b-59c9-8e02-76c5b42de560"))
+		(fp_line (start 9.54 7.4) (end 9.54 9.2) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "df251899-6796-5465-9b1a-c8a1cfa00282"))
+		(fp_line (start 9.54 9.2) (end 5.48 9.2) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "310eea91-997b-564b-9ea3-0fbdaf33982d"))
+		(fp_line (start 5.48 9.2) (end 5.48 7.4) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "8edf8f4d-d9f7-5c5c-bf8d-41b4d9bbdc3e"))
+		(fp_line (start 5.48 7.4) (end -1.14 7.4) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "ba6c86f9-da54-5f42-bf8b-8fdbdfb71a6e"))
+		(fp_line (start -1.14 7.4) (end -1.14 -2.52) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "25257c46-c31e-51ee-994e-374fee3d53bb"))
 	)
 	(footprint "T3K_Dev_Controls:LED_SunLED_XLVG13D_Raised"
 		(layer "F.Cu")
@@ -5346,8 +4737,6 @@
 		(attr through_hole)
 		(fp_rect (start -1.25 -2.4) (end 1.25 2.4) (stroke (width 0.10) (type solid)) (fill no) (layer "F.Fab"))
 		(fp_circle (center 0 0) (end 1 0) (stroke (width 0.10) (type solid)) (fill no) (layer "F.Fab"))
-		(fp_line (start -1.45 -2.68) (end 1.45 -2.68) (stroke (width 0.18) (type solid)) (layer "F.SilkS"))
-		(fp_line (start -1.45 2.4) (end 1.45 2.4) (stroke (width 0.12) (type solid)) (layer "F.SilkS"))
 		(fp_rect (start -1.65 -2.78) (end 1.65 2.78) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))
 		(pad "1" thru_hole rect (at 0 -1.27) (size 1.65 1.65) (drill 0.9) (layers "*.Cu" "*.Mask")
 			(net "Net-(D1210-K)")
@@ -5366,6 +4755,10 @@
 			(scale (xyz 1 1 1))
 			(rotate (xyz 0 0 0))
 		)
+		(fp_line (start -1.47 -2.68) (end 1.47 -2.68) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "4ac3d236-6ee8-59a5-a1aa-eccbfe276800"))
+		(fp_line (start 1.47 -2.68) (end 1.47 2.4) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "9177c278-673c-5dbf-b84b-ecaeb7ac7834"))
+		(fp_line (start 1.47 2.4) (end -1.47 2.4) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "6016992a-327c-5b83-9a78-51e34094ea71"))
+		(fp_line (start -1.47 2.4) (end -1.47 -2.68) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "b3b5abb2-92c5-5ff5-803b-977bedf27772"))
 	)
 	(footprint "T3K_Dev_Controls:Jack_Qingpu_WQP518MA_Normalled"
 		(locked yes)
@@ -5426,36 +4819,6 @@
 		(sheetfile "t3k-euro-common-parameter-pair.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start 4.86 -5.36)
-			(end 4.86 5.36)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "4889d698-2af0-5a33-9205-d785a071211f")
-		)
-		(fp_line
-			(start 1.47 -5.36)
-			(end 4.86 -5.36)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "f900f3ac-c08c-585c-98b6-f1a7d42bd603")
-		)
-		(fp_line
-			(start -4.86 5.36)
-			(end 4.86 5.36)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "64cdf3bc-42da-5746-8a4f-95c6de113e01")
-		)
 		(fp_poly
 			(pts
 				(xy -5.25 7.75) (xy -5.25 -6.2) (xy 5.25 -6.2) (xy 5.25 7.75)
@@ -5540,6 +4903,10 @@
 				(xyz 0 0 0)
 			)
 		)
+		(fp_line (start -4.68 -6.28) (end 4.68 -6.28) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "0452e615-5536-5cd0-8784-9fde07338477"))
+		(fp_line (start 4.68 -6.28) (end 4.68 4.68) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "e9745ad9-c46f-505d-bbef-7c6d889090f0"))
+		(fp_line (start 4.68 4.68) (end -4.68 4.68) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "e2988fd4-bb58-5418-94bb-22a8e8a1fee9"))
+		(fp_line (start -4.68 4.68) (end -4.68 -6.28) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "74a5f293-c9d3-5d68-b57d-0386539fe1b2"))
 	)
 	(footprint "T3K_Dev_Controls:Jack_Qingpu_WQP518MA_TS"
 		(locked yes)
@@ -5600,26 +4967,6 @@
 		(sheetfile "t3k-euro-stereo-v1-audio-left.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -4.860001 -5.36)
-			(end -1.47 -5.359999)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "68782f02-b9c8-5b9f-9b1d-89090581d940")
-		)
-		(fp_line
-			(start -4.860001 -5.36)
-			(end -4.86 5.36)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "15add386-80cb-5d49-9224-814aa893a612")
-		)
 		(fp_poly
 			(pts
 				(xy -5.250001 -6.2) (xy 5.25 -6.2) (xy 5.25 7.75) (xy -5.25 7.75)
@@ -5702,6 +5049,10 @@
 				(xyz 0 0 0)
 			)
 		)
+		(fp_line (start -4.68 -6.28) (end 4.68 -6.28) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "73e84a94-92a9-504d-a29c-30453840cbb5"))
+		(fp_line (start 4.68 -6.28) (end 4.68 4.68) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "f0e0d20b-9d5e-5e03-8be3-8afc6bb94be7"))
+		(fp_line (start 4.68 4.68) (end -4.68 4.68) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "6781e2d7-337d-5e45-a7c9-8dd3a4662453"))
+		(fp_line (start -4.68 4.68) (end -4.68 -6.28) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "ebb86934-7f08-55dd-917c-92079750ae3e"))
 	)
 	(footprint "T3K_Dev_Controls:Jack_Qingpu_WQP518MA_Normalled"
 		(locked yes)
@@ -5762,56 +5113,6 @@
 		(sheetfile "../common-io/sel-cv-io.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -4.86 -5.36)
-			(end -4.86 5.36)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "11a21402-1d76-5f21-8679-b906fb4ce56c")
-		)
-		(fp_line
-			(start -4.86 -5.36)
-			(end -1.470001 -5.36)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "d23e704c-6fbb-55b8-a440-1a59317922fa")
-		)
-		(fp_line
-			(start -4.86 5.36)
-			(end 4.86 5.36)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "c0666cdb-24f5-5967-adcd-9c8672a30f99")
-		)
-		(fp_line
-			(start 1.47 -5.36)
-			(end 4.86 -5.36)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "2184f360-ab24-5783-a670-236925a9d607")
-		)
-		(fp_line
-			(start 4.86 -5.36)
-			(end 4.86 5.36)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "983e232c-052a-5226-bda5-53a8aad4bb82")
-		)
 		(fp_poly
 			(pts
 				(xy -5.25 -6.2) (xy 5.25 -6.2) (xy 5.25 7.75) (xy -5.25 7.749999)
@@ -5899,6 +5200,10 @@
 				(xyz 0 0 0)
 			)
 		)
+		(fp_line (start -4.68 -6.13) (end 4.68 -6.13) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "a59feb4b-1310-52ff-847f-29827384bc3c"))
+		(fp_line (start 4.68 -6.13) (end 4.68 4.68) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "e962f933-bf6d-536a-8e8b-6c52e248d5ec"))
+		(fp_line (start 4.68 4.68) (end -4.68 4.68) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "da3db70a-39d2-5cc1-ad2a-41df84676292"))
+		(fp_line (start -4.68 4.68) (end -4.68 -6.13) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "19d6a15c-2347-5ad1-9ec4-a5329eeebc12"))
 	)
 	(footprint "T3K_Dev_Controls:Potentiometer_Alpha_RD901F-40-15F-B10K"
 		(locked yes)
@@ -5962,96 +5267,6 @@
 		(sheetfile "t3k-euro-common-parameter-pair.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start 0.88 7.37)
-			(end 5.6 7.37)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "12090be1-f87e-5a02-bb86-93790ec61af4")
-		)
-		(fp_line
-			(start 0.88 7.37)
-			(end 0.88 5.88)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "bf28877b-b157-508f-936b-98c7f4aff187")
-		)
-		(fp_line
-			(start 9.41 7.37)
-			(end 12.47 7.37)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "d93d6b1d-4c23-54e0-a033-5b6119638364")
-		)
-		(fp_line
-			(start 12.47 7.37)
-			(end 12.47 -2.37)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "8e1c1d0d-277e-53c1-939c-e2c3de6fb9a2")
-		)
-		(fp_line
-			(start 0.88 4.16)
-			(end 0.88 3.33)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "acdfb0ef-84bc-5447-80f5-14bed6f41060")
-		)
-		(fp_line
-			(start 0.88 1.71)
-			(end 0.88 1.18)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "5f92c27b-33e0-5928-996a-4a24c17646d3")
-		)
-		(fp_line
-			(start 0.88 -1.19)
-			(end 0.88 -2.37)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "ba0db5d0-d537-541e-8526-724d14b98a9a")
-		)
-		(fp_line
-			(start 9.41 -2.37)
-			(end 12.47 -2.37)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "d9509452-a499-57be-9b70-da50fd0cf43f")
-		)
-		(fp_line
-			(start 0.88 -2.38)
-			(end 5.6 -2.38)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "e6273923-9095-5d0a-8cd6-4d9993e8689a")
-		)
 		(fp_line
 			(start -1.15 8.91)
 			(end 12.6 8.91)
@@ -6215,6 +5430,18 @@
 				(xyz 0 0 0)
 			)
 		)
+		(fp_line (start -1.14 -2.52) (end 5.48 -2.52) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "9820f0eb-56e5-5996-a294-bae242602bca"))
+		(fp_line (start 5.48 -2.52) (end 5.48 -4.2) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "e6aecc84-d6ac-5f2f-86e7-d4aa0ccb75b3"))
+		(fp_line (start 5.48 -4.2) (end 9.54 -4.2) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "9e4bb577-b932-567c-b697-e1dc06d22ee9"))
+		(fp_line (start 9.54 -4.2) (end 9.54 -2.52) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "2d4a4546-27a3-5777-af19-820fd053e1b8"))
+		(fp_line (start 9.54 -2.52) (end 12.47 -2.52) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "998abee0-65e9-5e1d-b681-f4d2a26bca54"))
+		(fp_line (start 12.47 -2.52) (end 12.47 7.4) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "f4bd0826-93ff-511f-8f3a-5fd8ecdc9f45"))
+		(fp_line (start 12.47 7.4) (end 9.54 7.4) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "2091cd23-b50f-56e3-81d5-a68bb788af65"))
+		(fp_line (start 9.54 7.4) (end 9.54 9.2) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "5228ef77-27cd-5d6a-9099-a69b29e49520"))
+		(fp_line (start 9.54 9.2) (end 5.48 9.2) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "69fa4fe1-5574-52f7-ba76-5f7482910156"))
+		(fp_line (start 5.48 9.2) (end 5.48 7.4) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "61c43e59-06c8-59a4-9c29-d28f243c45a3"))
+		(fp_line (start 5.48 7.4) (end -1.14 7.4) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "6c5f0947-f69e-524f-bc61-3fd8262a855c"))
+		(fp_line (start -1.14 7.4) (end -1.14 -2.52) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "5b8dc6d3-3f40-595d-8a52-d5d6f541cb86"))
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 		(layer "B.Cu")

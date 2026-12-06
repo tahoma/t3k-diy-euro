@@ -40853,19 +40853,19 @@
 	)
 	(embedded_fonts no)
 	(gr_text "PROCESSING V1"
-		(at 108.4 32.35 0)
+		(at 108.0 32.8 0)
 		(layer "B.SilkS")
 		(uuid "881f5788-c670-544f-ba61-6ea9845982f7")
 		(effects
 			(font
-				(size 1.85 1.85)
-				(thickness 0.3)
+				(size 2.2 2.2)
+				(thickness .35)
 			)
 			(justify mirror)
 		)
 	)
 	(gr_text "S/N"
-		(at 116 36.43 0)
+		(at 116 48.15 0)
 		(layer "B.SilkS")
 		(uuid "23d71b62-2650-5800-a24a-4f41ee6f7bd3")
 		(effects
@@ -40877,8 +40877,8 @@
 		)
 	)
 	(gr_rect
-		(start 97 34.2)
-		(end 112.85 38.65)
+		(start 97 45.93)
+		(end 112.85 50.38)
 		(stroke
 			(width 0)
 			(type default)
