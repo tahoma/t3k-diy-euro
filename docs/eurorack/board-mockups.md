@@ -282,11 +282,17 @@ connect. They total 21.71 mm, using 1.75 mm of In2.Cu and four vias.
 Of that length, 21.52 mm stays within 0.80 mm of connected AGND.
 The left gate sense branch now connects in 6.11 mm, including a 4.89 mm
 In2.Cu crossover. Connected DGND stays within 0.65 mm of the entire route.
+The bypass jack's normal contact now reaches the receiver in 35.51 mm,
+including a 14.89 mm In2.Cu escape. DGND stays within 1 mm for 35.06 mm
+of that route. Two local In1.Cu stitches reconnect the receiver's digital
+return. The In1.Cu analog pour wraps around the stitches to preserve the
+SEL.CV regulator return. The three new plated drills clear the existing
+B.Paste apertures by at least 0.20 mm.
 
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
 | Processing |            107 |            49 |               0 |                    0 |
-| Mono       |            116 |            16 |               0 |                    0 |
+| Mono       |            116 |            15 |               0 |                    0 |
 | Stereo     |             92 |            29 |               0 |                    0 |
 
 Native KiCad DRC with refilled zones confirms the counts above. The
