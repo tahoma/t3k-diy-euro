@@ -74,7 +74,9 @@ The 2.40 mm Mono name uses the strip below the upper controls. Its
 9.20 × 3.00 mm writable serial field sits lower on the board beside SW1.
 The 2.20 mm Processing name is high on its rear, beside the rack inlet.
 Its 15.85 × 4.45 mm writable field is below the upper mate's solder tails.
-Stereo puts its name and 11.35 × 3.00 mm serial field below the upper controls.
+The 2.75 mm Stereo name is centered below the upper controls. Its
+11.35 × 3.00 mm writable serial field runs vertically between the center
+and right CV jack columns.
 Mark the I/O boards before fitting the front plates.
 
 The Stereo control face uses closed outlines for the jack bodies, pots,

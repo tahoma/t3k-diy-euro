@@ -33,7 +33,7 @@
     },
     "stereo-v1": {
       "board": "hardware/eurorack/stereo-v1-io/t3k-euro-stereo-v1-io.kicad_pcb",
-      "board_sha256": "fcb995e5600dc8e7c1f8c6e925ee73825964b7f9f655a5e5e042680f2b802add",
+      "board_sha256": "ca9828e8c0f149908b593856f7b2a3d0fcd6bbde23f20243482a40aba36e1e24",
       "project_sha256": "975b25f8d949fe35dfd5ae2952c819adf197124d6db9cd3572cb611da61b1637",
       "paste": "stereo-v1/t3k-euro-stereo-v1-io-B_Paste.gbp",
       "profile": "stereo-v1/t3k-euro-stereo-v1-io-Edge_Cuts.gm1",
