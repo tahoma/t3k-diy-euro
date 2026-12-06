@@ -55,7 +55,7 @@
       "center_mm": [6.35, 40.90],
       "length_mm": 10.00,
       "hole_mm": 2.20,
-      "across_flats_mm": 5.00,
+      "across_flats_mm": 4.00,
       "screw_length_mm": 5.00,
       "screw_head_diameter_mm": 3.50,
       "screw_head_height_mm": 1.30,

@@ -98,14 +98,15 @@ The three native product schematics and PCBs use this 50-contact permutation. Th
 The inboard support is at **X+6.35/Y40.90 mm**. It sits beside the
 ribbon and clears both mirrored two-row pot layouts.
 
-Use a **10 mm Essentra `302110059935` M2 female/female nylon standoff** with
-two **Bossard `1726552` M2 × 5 button-head screws**. The screws give
-**3.40 mm** of nominal thread engagement per end through 1.60 mm PCBs.
+Use a **10 mm Würth `970100244` M2 female/female brass standoff** with
+two **Bossard `1726552` M2 × 5 button-head screws** on both stacks. Its
+4 mm across-flats body clears the nearest I/O pot land by **0.64 mm nominal**
+at any clocking. The screws engage **3.40 mm** per end through 1.60 mm PCBs.
 The rear head is at most 1.30 mm high and sits **1.10 mm** laterally
 from the ribbon. The front head has **0.70 mm** nominal clearance
 on both stacks and takes a straight 1.3 mm hex key. Keep **Ø5.90 mm all-layer copper clearances** around both
 Ø2.20 mm unplated holes.
-[Standoff drawing](https://www.mouser.com/datasheet/2/990/Essentra_462051-3517075.pdf#page=21) ·
+[Standoff drawing](https://www.we-online.com/components/products/datasheet/970100244.pdf) ·
 [Button-head screw drawing](https://www.tme.com/Document/39047ca762e4aa9000ec95ec5cd2c564/BN_8699.pdf#page=1)
 
 Fasten the standoff to the I/O board with the faceplate off. Engage all

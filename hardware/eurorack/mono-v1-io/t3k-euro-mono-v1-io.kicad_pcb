@@ -6572,7 +6572,7 @@
 		)
 		(pad "" thru_hole oval
 			(at 7.5 7.3 270)
-			(size 2.72 3.24)
+			(size 2.72 2.7)
 			(drill oval 1.1 1.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
