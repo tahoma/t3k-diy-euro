@@ -9,6 +9,9 @@
 <text x="177.5" y="145" text-anchor="middle" font-size="13" letter-spacing="1.1" fill="#496572">FRONT · F.PASTE</text>
 <polygon points="83.900,161.000 271.100,161.000 271.100,703.400 196.700,703.400 196.700,682.472 158.300,682.472 158.300,703.400 83.900,703.400" fill="#143042" stroke="#416174" stroke-width="1"/>
 <circle cx="207.980" cy="318.920" r="5.280" fill="#dae4e8"><title>NPTH.drl@[(120.35, -62.9)]</title></circle>
+<circle cx="259.100" cy="237.320" r="0.720" fill="#91a4af"><title>PTH.drl@[(131.0, -45.9)]</title></circle>
+<circle cx="259.820" cy="246.920" r="0.720" fill="#91a4af"><title>PTH.drl@[(131.15, -47.9)]</title></circle>
+<circle cx="263.900" cy="269.960" r="0.720" fill="#91a4af"><title>PTH.drl@[(132.0, -52.7)]</title></circle>
 <circle cx="91.340" cy="207.704" r="1.584" fill="#91a4af"><title>PTH.drl@[(96.05, -39.73)]</title></circle>
 <circle cx="91.340" cy="219.896" r="1.584" fill="#91a4af"><title>PTH.drl@[(96.05, -42.27)]</title></circle>
 <circle cx="92.324" cy="660.392" r="1.584" fill="#91a4af"><title>PTH.drl@[(96.255, -134.04)]</title></circle>

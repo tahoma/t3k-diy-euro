@@ -1,0 +1,5 @@
+(version 1)
+
+(rule "Raw rack rails copper clearance"
+  (constraint clearance (min 0.20mm))
+  (condition "A.NetName == '/Rack power/RACK_+12V' || A.NetName == '/Rack power/RACK_-12V' || B.NetName == '/Rack power/RACK_+12V' || B.NetName == '/Rack power/RACK_-12V'"))
