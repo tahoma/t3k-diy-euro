@@ -583,15 +583,22 @@ and the right gate sense reaches U5.3 after a local encoder via
 move. The right jack's DGND tie recovers the encoder reference,
 leaving two gaps under 0.90 mm at the transitions. The left gate
 receiver and normal contact also pass continuity. A west DGND
-stitch and a local In2 AGND tie maintain the display clock and left
-audio returns. The remaining eight opens are in the display fanout.
-The new geometry passes the native stencil and mating checks.
+stitch and a local In2 AGND tie support the display clock and left
+audio returns. Segment G now reaches its series resistor via the west
+side. Two local 5 V jogs preserve the supply width. Most of the segment
+G route has digital reference copper within 0.65 mm. The widened west
+DGND fill recovers clock reference where it can share the same layer.
+The ground projection still changes locally along SCL and SDA. R1241
+sits near the display and connects to the second digit's base. A 9.02 mm
+In1.Cu ground stitch joins the decoupling returns through existing vias.
+Five segment routes and the R1239 base branch remain open. The new
+geometry passes the native stencil and mating checks.
 
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
 | Processing |            107 |             0 |               0 |                    0 |
 | Mono       |            116 |             0 |               0 |                    0 |
-| Stereo     |             92 |             8 |               0 |                    0 |
+| Stereo     |             92 |             6 |               0 |                    0 |
 
 Native KiCad DRC with refilled zones confirms the counts above. The
 [stencil exporter](../../tools/export_product_stencils.py) checks every
