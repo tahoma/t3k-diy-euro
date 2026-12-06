@@ -543,8 +543,15 @@ The MID bias divider reaches U2809.5. Its routed net measures
 crossovers preserve the −12 V, 5 V and VIN feed widths. The right
 codec input changes at one transition. A separate AGND stitch
 restores the nearby analog return and keeps the analog and digital
-grounds joined at NT1. Exercise MID settling and the right audio
-input during powered checks.
+grounds joined at NT1. About 13.6 mm of MID routing on the rear
+and In2 lies outside the 0.65 mm AGND proximity envelope.
+Exercise MID settling and the right audio input during powered checks.
+
+The shared CV relay and shunt controls shed 99.36 mm of redundant
+copper and 17 vias. All pads on both networks remain connected.
+The codec routes and their measured analog plane coverage stay
+intact. The remaining Processing opens are the MID relay input
+and both HIGH relay outputs.
 
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
