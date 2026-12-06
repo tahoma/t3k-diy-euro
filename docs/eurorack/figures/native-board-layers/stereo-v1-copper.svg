@@ -1,5 +1,5 @@
-<?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1182" height="772" viewBox="0 0 1182 772" role="img"><title>euT3Ks Stereo v1 copper layers</title><desc>Integration worktree. hardware/eurorack/stereo-v1-io/t3k-euro-stereo-v1-io.kicad_pcb. PCB SHA-256 5073cf2745a614635b680fcbe60329687e374ec1291b719cc2135355bd1e1a56. KiCad 10.0.8. F.Cu through B.Cu in unmirrored native coordinates.</desc><rect width="1182" height="772" fill="#F2F5F4" /><text x="30" y="49" font-family="sans-serif" font-size="37" font-weight="700" fill="#172B31">euT3Ks Stereo v1 copper layers</text><text x="30" y="79" font-family="sans-serif" font-size="19" font-weight="400" fill="#4B6267">Same view from the front on all four layers</text><rect x="30" y="100" width="270" height="618" rx="12" fill="#FCFDFD" stroke="#DAE3E1" /><circle cx="52" cy="128" r="5.5" fill="#B04B36" /><text x="66" y="135" font-family="sans-serif" font-size="24" font-weight="700" fill="#172B31">F.Cu</text><text x="66" y="158" font-family="sans-serif" font-size="16" font-weight="400" fill="#4B6267">Front copper</text><svg version="1.1" width="222" height="518" viewBox="0.0000 0.0000 49.4792 115.4938" x="54.0" y="172">
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1182" height="772" viewBox="0 0 1182 772" role="img"><title>euT3Ks Stereo v1 copper layers</title><desc>Integration worktree. hardware/eurorack/stereo-v1-io/t3k-euro-stereo-v1-io.kicad_pcb. PCB SHA-256 b91590dc3f29a2d340f3c6ff6376958b840707edcfd10b2cc2ab915f98ab6ef2. KiCad 10.0.8. F.Cu through B.Cu in unmirrored native coordinates.</desc><rect width="1182" height="772" fill="#F2F5F4" /><text x="30" y="49" font-family="sans-serif" font-size="37" font-weight="700" fill="#172B31">euT3Ks Stereo v1 copper layers</text><text x="30" y="79" font-family="sans-serif" font-size="19" font-weight="400" fill="#4B6267">Same view from the front on all four layers</text><rect x="30" y="100" width="270" height="618" rx="12" fill="#FCFDFD" stroke="#DAE3E1" /><circle cx="52" cy="128" r="5.5" fill="#B04B36" /><text x="66" y="135" font-family="sans-serif" font-size="24" font-weight="700" fill="#172B31">F.Cu</text><text x="66" y="158" font-family="sans-serif" font-size="16" font-weight="400" fill="#4B6267">Front copper</text><svg version="1.1" width="222" height="518" viewBox="0.0000 0.0000 49.4792 115.4938" x="54.0" y="172">
 <g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000; stroke-linecap:round; stroke-linejoin:round;" transform="translate(0 0) scale(1 1)">
 <path style="fill:#B04B36; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;" d="M 47.8250,106.2500 47.8250,107.7500 46.7750,107.7500 46.7750,106.2500 Z" />
 </g>
@@ -77,8 +77,6 @@
 <circle cx="32.8000" cy="5.4500" r="0.9000" />
 <path style="fill:#B04B36; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;" d="M 11.3250,98.0550 11.3250,96.4050 12.9750,96.4050 12.9750,98.0550 Z" />
 <circle cx="12.1500" cy="99.7700" r="0.8250" />
-<path style="fill:#B04B36; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;" d="M 2.5500,91.5000 2.6457,91.5190 2.7268,91.5732 2.7810,91.6543 2.8000,91.7500 2.8000,92.8500 2.7810,92.9457 2.7268,93.0268 2.6457,93.0810 2.5500,93.1000 1.4500,93.1000 1.3543,93.0810 1.2732,93.0268 1.2190,92.9457 1.2000,92.8500 1.2000,91.7500 1.2190,91.6543 1.2732,91.5732 1.3543,91.5190 1.4500,91.5000 Z" />
-<circle cx="2.0000" cy="99.9200" r="0.8000" />
 </g>
 <g style="fill:none;  stroke:#B04B36; stroke-width:1.5000; stroke-opacity:1;  stroke-linecap:round; stroke-linejoin:round;">
 <path d="M40.3500 64.0200 L39.6500 64.0200 " />
@@ -430,12 +428,6 @@
 </g>
 <g style="fill:#FCFDFD; fill-opacity:1.0000; stroke:none;">
 <circle cx="12.1500" cy="99.7700" r="0.4500" />
-</g>
-<g style="fill:#FCFDFD; fill-opacity:1.0000; stroke:none;">
-<circle cx="2.0000" cy="92.3000" r="0.4000" />
-</g>
-<g style="fill:#FCFDFD; fill-opacity:1.0000; stroke:none;">
-<circle cx="2.0000" cy="99.9200" r="0.4000" />
 </g>
 <g style="fill:#000000; fill-opacity:1.0000; stroke:none;">
 <circle cx="40.0000" cy="70.5000" r="1.8000" />
@@ -902,8 +894,6 @@
 <circle cx="32.8000" cy="5.4500" r="0.9000" />
 <path style="fill:#285A92; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;" d="M 11.3250,98.0550 11.3250,96.4050 12.9750,96.4050 12.9750,98.0550 Z" />
 <circle cx="12.1500" cy="99.7700" r="0.8250" />
-<path style="fill:#285A92; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;" d="M 2.5500,91.5000 2.6457,91.5190 2.7268,91.5732 2.7810,91.6543 2.8000,91.7500 2.8000,92.8500 2.7810,92.9457 2.7268,93.0268 2.6457,93.0810 2.5500,93.1000 1.4500,93.1000 1.3543,93.0810 1.2732,93.0268 1.2190,92.9457 1.2000,92.8500 1.2000,91.7500 1.2190,91.6543 1.2732,91.5732 1.3543,91.5190 1.4500,91.5000 Z" />
-<circle cx="2.0000" cy="99.9200" r="0.8000" />
 </g>
 <g style="fill:none;  stroke:#285A92; stroke-width:1.5000; stroke-opacity:1;  stroke-linecap:round; stroke-linejoin:round;">
 <path d="M40.3500 64.0200 L39.6500 64.0200 " />
@@ -1255,12 +1245,6 @@
 </g>
 <g style="fill:#FCFDFD; fill-opacity:1.0000; stroke:none;">
 <circle cx="12.1500" cy="99.7700" r="0.4500" />
-</g>
-<g style="fill:#FCFDFD; fill-opacity:1.0000; stroke:none;">
-<circle cx="2.0000" cy="92.3000" r="0.4000" />
-</g>
-<g style="fill:#FCFDFD; fill-opacity:1.0000; stroke:none;">
-<circle cx="2.0000" cy="99.9200" r="0.4000" />
 </g>
 <g style="fill:#000000; fill-opacity:1.0000; stroke:none;">
 <circle cx="40.0000" cy="70.5000" r="1.8000" />
@@ -1727,8 +1711,6 @@
 <circle cx="32.8000" cy="5.4500" r="0.9000" />
 <path style="fill:#806817; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;" d="M 11.3250,98.0550 11.3250,96.4050 12.9750,96.4050 12.9750,98.0550 Z" />
 <circle cx="12.1500" cy="99.7700" r="0.8250" />
-<path style="fill:#806817; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;" d="M 2.5500,91.5000 2.6457,91.5190 2.7268,91.5732 2.7810,91.6543 2.8000,91.7500 2.8000,92.8500 2.7810,92.9457 2.7268,93.0268 2.6457,93.0810 2.5500,93.1000 1.4500,93.1000 1.3543,93.0810 1.2732,93.0268 1.2190,92.9457 1.2000,92.8500 1.2000,91.7500 1.2190,91.6543 1.2732,91.5732 1.3543,91.5190 1.4500,91.5000 Z" />
-<circle cx="2.0000" cy="99.9200" r="0.8000" />
 </g>
 <g style="fill:none;  stroke:#806817; stroke-width:1.5000; stroke-opacity:1;  stroke-linecap:round; stroke-linejoin:round;">
 <path d="M40.3500 64.0200 L39.6500 64.0200 " />
@@ -2080,12 +2062,6 @@
 </g>
 <g style="fill:#FCFDFD; fill-opacity:1.0000; stroke:none;">
 <circle cx="12.1500" cy="99.7700" r="0.4500" />
-</g>
-<g style="fill:#FCFDFD; fill-opacity:1.0000; stroke:none;">
-<circle cx="2.0000" cy="92.3000" r="0.4000" />
-</g>
-<g style="fill:#FCFDFD; fill-opacity:1.0000; stroke:none;">
-<circle cx="2.0000" cy="99.9200" r="0.4000" />
 </g>
 <g style="fill:#000000; fill-opacity:1.0000; stroke:none;">
 <circle cx="40.0000" cy="70.5000" r="1.8000" />
@@ -2552,8 +2528,8 @@
 <circle cx="32.8000" cy="5.4500" r="0.9000" />
 <path style="fill:#087574; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;" d="M 11.3250,98.0550 11.3250,96.4050 12.9750,96.4050 12.9750,98.0550 Z" />
 <circle cx="12.1500" cy="99.7700" r="0.8250" />
-<path style="fill:#087574; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;" d="M 2.5500,91.5000 2.6457,91.5190 2.7268,91.5732 2.7810,91.6543 2.8000,91.7500 2.8000,92.8500 2.7810,92.9457 2.7268,93.0268 2.6457,93.0810 2.5500,93.1000 1.4500,93.1000 1.3543,93.0810 1.2732,93.0268 1.2190,92.9457 1.2000,92.8500 1.2000,91.7500 1.2190,91.6543 1.2732,91.5732 1.3543,91.5190 1.4500,91.5000 Z" />
-<circle cx="2.0000" cy="99.9200" r="0.8000" />
+<path style="fill:#087574; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;" d="M 9.5500,85.2250 9.5671,85.1389 9.6159,85.0659 9.6889,85.0171 9.7750,85.0000 10.2250,85.0000 10.3111,85.0171 10.3841,85.0659 10.4329,85.1389 10.4500,85.2250 10.4500,85.9750 10.4329,86.0611 10.3841,86.1341 10.3111,86.1829 10.2250,86.2000 9.7750,86.2000 9.6889,86.1829 9.6159,86.1341 9.5671,86.0611 9.5500,85.9750 Z" />
+<path style="fill:#087574; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;" d="M 12.8500,85.2250 12.8671,85.1389 12.9159,85.0659 12.9889,85.0171 13.0750,85.0000 13.5250,85.0000 13.6111,85.0171 13.6841,85.0659 13.7329,85.1389 13.7500,85.2250 13.7500,85.9750 13.7329,86.0611 13.6841,86.1341 13.6111,86.1829 13.5250,86.2000 13.0750,86.2000 12.9889,86.1829 12.9159,86.1341 12.8671,86.0611 12.8500,85.9750 Z" />
 </g>
 <g style="fill:none;  stroke:#087574; stroke-width:1.5000; stroke-opacity:1;  stroke-linecap:round; stroke-linejoin:round;">
 <path d="M40.3500 64.0200 L39.6500 64.0200 " />
@@ -3327,12 +3303,6 @@
 <g style="fill:#FCFDFD; fill-opacity:1.0000; stroke:none;">
 <circle cx="12.1500" cy="99.7700" r="0.4500" />
 </g>
-<g style="fill:#FCFDFD; fill-opacity:1.0000; stroke:none;">
-<circle cx="2.0000" cy="92.3000" r="0.4000" />
-</g>
-<g style="fill:#FCFDFD; fill-opacity:1.0000; stroke:none;">
-<circle cx="2.0000" cy="99.9200" r="0.4000" />
-</g>
 <g style="fill:#000000; fill-opacity:1.0000; stroke:none;">
 <circle cx="40.0000" cy="70.5000" r="1.8000" />
 </g>
@@ -3720,4 +3690,4 @@
 <g style="fill:#FCFDFD; fill-opacity:1.0000; stroke:none;">
 <circle cx="42.4950" cy="105.5400" r="0.4000" />
 </g>
-</svg><text x="30" y="751" font-family="sans-serif" font-size="15" font-weight="400" fill="#4B6267">Integration worktree  /  PCB SHA-256 5073cf2745a6</text></svg>
+</svg><text x="30" y="751" font-family="sans-serif" font-size="15" font-weight="400" fill="#4B6267">Integration worktree  /  PCB SHA-256 b91590dc3f29</text></svg>

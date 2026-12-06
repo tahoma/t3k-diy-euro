@@ -62,9 +62,9 @@
       "paste_file": "t3k-euro-mono-v1-io-B_Paste.gbp",
       "profile_file": "t3k-euro-mono-v1-io-Edge_Cuts.gm1",
       "gerber_coordinates": "original PCB coordinate frame, no mirror",
-      "paste_apertures": 293,
+      "paste_apertures": 303,
       "excluded_dnp_apertures": 0,
-      "plated_drills_and_slots": 162,
+      "plated_drills_and_slots": 152,
       "nonplated_drills_and_slots": 11,
       "minimum_gaps": {
         "paste_aperture_to_aperture": {
@@ -115,9 +115,9 @@
       "paste_file": "t3k-euro-stereo-v1-io-B_Paste.gbp",
       "profile_file": "t3k-euro-stereo-v1-io-Edge_Cuts.gm1",
       "gerber_coordinates": "original PCB coordinate frame, no mirror",
-      "paste_apertures": 392,
+      "paste_apertures": 394,
       "excluded_dnp_apertures": 0,
-      "plated_drills_and_slots": 174,
+      "plated_drills_and_slots": 172,
       "nonplated_drills_and_slots": 14,
       "minimum_gaps": {
         "paste_aperture_to_aperture": {

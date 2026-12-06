@@ -626,8 +626,6 @@
 <circle cx="577.676" cy="691.976" r="1.920" fill="#91a4af"><title>PTH.drl@[(96.255, -139.12)]</title></circle>
 <circle cx="577.676" cy="698.072" r="1.920" fill="#91a4af"><title>PTH.drl@[(96.255, -140.39)]</title></circle>
 <circle cx="577.676" cy="704.168" r="1.920" fill="#91a4af"><title>PTH.drl@[(96.255, -141.66)]</title></circle>
-<circle cx="574.436" cy="610.664" r="1.920" fill="#91a4af"><title>PTH.drl@[(96.93, -122.18)]</title></circle>
-<circle cx="574.436" cy="647.240" r="1.920" fill="#91a4af"><title>PTH.drl@[(96.93, -129.8)]</title></circle>
 <circle cx="572.564" cy="214.904" r="1.920" fill="#91a4af"><title>PTH.drl@[(97.32, -39.73)]</title></circle>
 <circle cx="572.564" cy="227.096" r="1.920" fill="#91a4af"><title>PTH.drl@[(97.32, -42.27)]</title></circle>
 <circle cx="566.468" cy="214.904" r="1.920" fill="#91a4af"><title>PTH.drl@[(98.59, -39.73)]</title></circle>
@@ -641,37 +639,29 @@
 <circle cx="565.484" cy="704.168" r="1.920" fill="#91a4af"><title>PTH.drl@[(98.795, -141.66)]</title></circle>
 <circle cx="560.372" cy="214.904" r="1.920" fill="#91a4af"><title>PTH.drl@[(99.86, -39.73)]</title></circle>
 <circle cx="560.372" cy="227.096" r="1.920" fill="#91a4af"><title>PTH.drl@[(99.86, -42.27)]</title></circle>
-<circle cx="560.036" cy="617.864" r="1.920" fill="#91a4af"><title>PTH.drl@[(99.93, -123.68)]</title></circle>
-<circle cx="560.036" cy="654.440" r="1.920" fill="#91a4af"><title>PTH.drl@[(99.93, -131.3)]</title></circle>
 <circle cx="559.220" cy="186.344" r="1.920" fill="#91a4af"><title>PTH.drl@[(100.1, -33.78)]</title></circle>
 <circle cx="559.220" cy="198.536" r="1.920" fill="#91a4af"><title>PTH.drl@[(100.1, -36.32)]</title></circle>
 <circle cx="554.276" cy="214.904" r="1.920" fill="#91a4af"><title>PTH.drl@[(101.13, -39.73)]</title></circle>
 <circle cx="554.276" cy="227.096" r="1.920" fill="#91a4af"><title>PTH.drl@[(101.13, -42.27)]</title></circle>
-<circle cx="549.092" cy="604.040" r="1.920" fill="#91a4af"><title>PTH.drl@[(102.21, -120.8)]</title></circle>
 <circle cx="548.180" cy="214.904" r="1.920" fill="#91a4af"><title>PTH.drl@[(102.4, -39.73)]</title></circle>
 <circle cx="548.180" cy="227.096" r="1.920" fill="#91a4af"><title>PTH.drl@[(102.4, -42.27)]</title></circle>
 <circle cx="547.028" cy="186.344" r="1.920" fill="#91a4af"><title>PTH.drl@[(102.64, -33.78)]</title></circle>
 <circle cx="547.028" cy="198.536" r="1.920" fill="#91a4af"><title>PTH.drl@[(102.64, -36.32)]</title></circle>
-<circle cx="546.116" cy="691.880" r="1.920" fill="#91a4af"><title>PTH.drl@[(102.83, -139.1)]</title></circle>
 <circle cx="542.084" cy="214.904" r="1.920" fill="#91a4af"><title>PTH.drl@[(103.67, -39.73)]</title></circle>
 <circle cx="542.084" cy="227.096" r="1.920" fill="#91a4af"><title>PTH.drl@[(103.67, -42.27)]</title></circle>
 <circle cx="535.988" cy="214.904" r="1.920" fill="#91a4af"><title>PTH.drl@[(104.94, -39.73)]</title></circle>
 <circle cx="535.988" cy="227.096" r="1.920" fill="#91a4af"><title>PTH.drl@[(104.94, -42.27)]</title></circle>
 <circle cx="534.836" cy="186.344" r="1.920" fill="#91a4af"><title>PTH.drl@[(105.18, -33.78)]</title></circle>
 <circle cx="534.836" cy="198.536" r="1.920" fill="#91a4af"><title>PTH.drl@[(105.18, -36.32)]</title></circle>
-<circle cx="534.116" cy="691.880" r="1.920" fill="#91a4af"><title>PTH.drl@[(105.33, -139.1)]</title></circle>
 <circle cx="529.892" cy="214.904" r="1.920" fill="#91a4af"><title>PTH.drl@[(106.21, -39.73)]</title></circle>
 <circle cx="529.892" cy="227.096" r="1.920" fill="#91a4af"><title>PTH.drl@[(106.21, -42.27)]</title></circle>
 <circle cx="523.796" cy="214.904" r="1.920" fill="#91a4af"><title>PTH.drl@[(107.48, -39.73)]</title></circle>
 <circle cx="523.796" cy="227.096" r="1.920" fill="#91a4af"><title>PTH.drl@[(107.48, -42.27)]</title></circle>
 <circle cx="522.644" cy="186.344" r="1.920" fill="#91a4af"><title>PTH.drl@[(107.72, -33.78)]</title></circle>
 <circle cx="522.644" cy="198.536" r="1.920" fill="#91a4af"><title>PTH.drl@[(107.72, -36.32)]</title></circle>
-<circle cx="518.756" cy="663.080" r="1.920" fill="#91a4af"><title>PTH.drl@[(108.53, -133.1)]</title></circle>
 <circle cx="517.700" cy="214.904" r="1.920" fill="#91a4af"><title>PTH.drl@[(108.75, -39.73)]</title></circle>
 <circle cx="517.700" cy="227.096" r="1.920" fill="#91a4af"><title>PTH.drl@[(108.75, -42.27)]</title></circle>
-<circle cx="512.516" cy="604.040" r="1.920" fill="#91a4af"><title>PTH.drl@[(109.83, -120.8)]</title></circle>
 <circle cx="510.452" cy="186.344" r="1.920" fill="#91a4af"><title>PTH.drl@[(110.26, -33.78)]</title></circle>
-<circle cx="506.756" cy="663.080" r="1.920" fill="#91a4af"><title>PTH.drl@[(111.03, -133.1)]</title></circle>
 <circle cx="419.516" cy="667.592" r="1.920" fill="#91a4af"><title>PTH.drl@[(129.205, -134.04)]</title></circle>
 <circle cx="419.516" cy="673.688" r="1.920" fill="#91a4af"><title>PTH.drl@[(129.205, -135.31)]</title></circle>
 <circle cx="419.516" cy="679.784" r="1.920" fill="#91a4af"><title>PTH.drl@[(129.205, -136.58)]</title></circle>
@@ -758,6 +748,16 @@
 <polyline points="407.924,364.520 407.924,367.880" fill="none" stroke="#91a4af" stroke-width="5.280" stroke-linecap="round" stroke-linejoin="round"><title>PTH.drl@[(131.62, -70.9), (131.62, -71.6)]</title></polyline>
 <polyline points="447.476,176.600 443.156,176.600" fill="none" stroke="#91a4af" stroke-width="10.560" stroke-linecap="round" stroke-linejoin="round"><title>PTH.drl@[(123.38, -31.75), (124.28, -31.75)]</title></polyline>
 <polyline points="447.476,221.720 443.156,221.720" fill="none" stroke="#91a4af" stroke-width="10.560" stroke-linecap="round" stroke-linejoin="round"><title>PTH.drl@[(123.38, -41.15), (124.28, -41.15)]</title></polyline>
+<polygon points="527.900,667.760 525.740,667.760 525.740,664.160 527.900,664.160" fill="#ffcb8a" stroke="#ffcb8a" stroke-width="2.160" stroke-linecap="round" stroke-linejoin="round"><title>D21@(106.85,-133.7)</title></polygon>
+<polygon points="512.060,667.760 509.900,667.760 509.900,664.160 512.060,664.160" fill="#ffcb8a" stroke="#ffcb8a" stroke-width="2.160" stroke-linecap="round" stroke-linejoin="round"><title>D21@(110.15,-133.7)</title></polygon>
+<polygon points="525.296,613.820 522.416,613.820 522.416,611.540 525.296,611.540" fill="#ffcb8a" stroke="#ffcb8a" stroke-width="2.280" stroke-linecap="round" stroke-linejoin="round"><title>C22@(107.4675,-122.6)</title></polygon>
+<polygon points="517.016,613.820 514.136,613.820 514.136,611.540 517.016,611.540" fill="#ffcb8a" stroke="#ffcb8a" stroke-width="2.280" stroke-linecap="round" stroke-linejoin="round"><title>C22@(109.1925,-122.6)</title></polygon>
+<polygon points="512.000,606.260 512.000,603.860 514.280,603.860 514.280,606.260" fill="#ffcb8a" stroke="#ffcb8a" stroke-width="2.280" stroke-linecap="round" stroke-linejoin="round"><title>R26@(109.7,-121.0125)</title></polygon>
+<polygon points="512.000,597.500 512.000,595.100 514.280,595.100 514.280,597.500" fill="#ffcb8a" stroke="#ffcb8a" stroke-width="2.280" stroke-linecap="round" stroke-linejoin="round"><title>R26@(109.7,-119.1875)</title></polygon>
+<polygon points="557.600,600.380 555.200,600.380 555.200,598.100 557.600,598.100" fill="#ffcb8a" stroke="#ffcb8a" stroke-width="2.280" stroke-linecap="round" stroke-linejoin="round"><title>R25@(100.6875,-119.8)</title></polygon>
+<polygon points="548.840,600.380 546.440,600.380 546.440,598.100 548.840,598.100" fill="#ffcb8a" stroke="#ffcb8a" stroke-width="2.280" stroke-linecap="round" stroke-linejoin="round"><title>R25@(102.5125,-119.8)</title></polygon>
+<polygon points="540.800,690.140 537.920,690.140 537.920,687.860 540.800,687.860" fill="#ffcb8a" stroke="#ffcb8a" stroke-width="2.280" stroke-linecap="round" stroke-linejoin="round"><title>C21@(104.2375,-138.5)</title></polygon>
+<polygon points="532.520,690.140 529.640,690.140 529.640,687.860 532.520,687.860" fill="#ffcb8a" stroke="#ffcb8a" stroke-width="2.280" stroke-linecap="round" stroke-linejoin="round"><title>C21@(105.9625,-138.5)</title></polygon>
 <polygon points="455.636,664.400 459.476,664.400 459.476,670.400 455.636,670.400" fill="#ffcb8a" stroke="#ffcb8a" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><title>R33@(121.28,-134.0)</title></polygon>
 <polygon points="470.516,664.400 474.356,664.400 474.356,670.400 470.516,670.400" fill="#ffcb8a" stroke="#ffcb8a" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><title>R33@(118.18,-134.0)</title></polygon>
 <polygon points="505.916,496.880 505.916,493.640 510.476,493.640 510.476,496.880" fill="#ffcb8a" stroke="#ffcb8a" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><title>C1103@(110.73,-98.1375)</title></polygon>
@@ -946,8 +946,8 @@
 <polygon points="436.496,293.300 438.896,293.300 438.896,295.580 436.496,295.580" fill="#ffcb8a" stroke="#ffcb8a" stroke-width="2.280" stroke-linecap="round" stroke-linejoin="round"><title>R3721@(125.4175,-56.3)</title></polygon>
 <polygon points="410.876,390.320 410.876,387.080 415.436,387.080 415.436,390.320" fill="#ffcb8a" stroke="#ffcb8a" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><title>C704@(130.53,-75.9375)</title></polygon>
 <polygon points="410.876,380.360 410.876,377.120 415.436,377.120 415.436,380.360" fill="#ffcb8a" stroke="#ffcb8a" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><title>C704@(130.53,-73.8625)</title></polygon>
-<polygon points="525.296,613.820 522.416,613.820 522.416,611.540 525.296,611.540" fill="#ffcb8a" stroke="#ffcb8a" stroke-width="2.280" stroke-linecap="round" stroke-linejoin="round"><title>C20@(107.4675,-122.6)</title></polygon>
-<polygon points="517.016,613.820 514.136,613.820 514.136,611.540 517.016,611.540" fill="#ffcb8a" stroke="#ffcb8a" stroke-width="2.280" stroke-linecap="round" stroke-linejoin="round"><title>C20@(109.1925,-122.6)</title></polygon>
+<polygon points="580.640,646.460 577.760,646.460 577.760,644.180 580.640,644.180" fill="#ffcb8a" stroke="#ffcb8a" stroke-width="2.280" stroke-linecap="round" stroke-linejoin="round"><title>C20@(95.9375,-129.4)</title></polygon>
+<polygon points="572.360,646.460 569.480,646.460 569.480,644.180 572.360,644.180" fill="#ffcb8a" stroke="#ffcb8a" stroke-width="2.280" stroke-linecap="round" stroke-linejoin="round"><title>C20@(97.6625,-129.4)</title></polygon>
 <polygon points="498.596,225.440 498.596,219.800 500.036,219.800 500.036,225.440" fill="#ffcb8a" stroke="#ffcb8a" stroke-width="1.440" stroke-linecap="round" stroke-linejoin="round"><title>Q1230@(112.58,-41.3375)</title></polygon>
 <polygon points="507.716,225.440 507.716,219.800 509.156,219.800 509.156,225.440" fill="#ffcb8a" stroke="#ffcb8a" stroke-width="1.440" stroke-linecap="round" stroke-linejoin="round"><title>Q1230@(110.68,-41.3375)</title></polygon>
 <polygon points="503.156,216.440 503.156,210.800 504.596,210.800 504.596,216.440" fill="#ffcb8a" stroke="#ffcb8a" stroke-width="1.440" stroke-linecap="round" stroke-linejoin="round"><title>Q1230@(111.63,-39.4625)</title></polygon>
@@ -1051,7 +1051,7 @@
 <polygon points="566.936,435.860 566.936,438.260 564.656,438.260 564.656,435.860" fill="#ffcb8a" stroke="#ffcb8a" stroke-width="2.280" stroke-linecap="round" stroke-linejoin="round"><title>R3702@(98.73,-86.0125)</title></polygon>
 <polygon points="516.116,507.440 519.956,507.440 519.956,513.440 516.116,513.440" fill="#ffcb8a" stroke="#ffcb8a" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><title>R1107@(108.68,-101.3)</title></polygon>
 <polygon points="530.996,507.440 534.836,507.440 534.836,513.440 530.996,513.440" fill="#ffcb8a" stroke="#ffcb8a" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><title>R1107@(105.58,-101.3)</title></polygon>
-<text x="492.5" y="741" text-anchor="middle" font-size="14" font-weight="600" fill="#142b38">293 paste apertures</text>
+<text x="492.5" y="741" text-anchor="middle" font-size="14" font-weight="600" fill="#142b38">303 paste apertures</text>
 <rect x="658" y="96" width="299" height="659" rx="10" fill="#fbfdfd" stroke="#c6d9df"/>
 <text x="807.5" y="123" text-anchor="middle" font-size="21" font-weight="700" fill="#142b38">euT3Ks Stereo</text>
 <text x="807.5" y="145" text-anchor="middle" font-size="13" letter-spacing="1.1" fill="#496572">BACK · B.PASTE</text>
@@ -1097,8 +1097,6 @@
 <circle cx="703.244" cy="318.920" r="1.800" fill="#91a4af"><title>PTH.drl@[(135.72, -61.4)]</title></circle>
 <circle cx="699.260" cy="674.600" r="1.800" fill="#91a4af"><title>PTH.drl@[(136.55, -135.5)]</title></circle>
 <circle cx="697.148" cy="318.920" r="1.800" fill="#91a4af"><title>PTH.drl@[(136.99, -61.4)]</title></circle>
-<circle cx="916.700" cy="604.040" r="1.920" fill="#91a4af"><title>PTH.drl@[(91.25, -120.8)]</title></circle>
-<circle cx="916.700" cy="640.616" r="1.920" fill="#91a4af"><title>PTH.drl@[(91.25, -128.42)]</title></circle>
 <circle cx="896.924" cy="186.344" r="1.920" fill="#91a4af"><title>PTH.drl@[(95.37, -33.78)]</title></circle>
 <circle cx="896.924" cy="198.536" r="1.920" fill="#91a4af"><title>PTH.drl@[(95.37, -36.32)]</title></circle>
 <circle cx="893.660" cy="214.904" r="1.920" fill="#91a4af"><title>PTH.drl@[(96.05, -39.73)]</title></circle>
@@ -1244,6 +1242,8 @@
 <polyline points="711.260,364.520 711.260,367.880" fill="none" stroke="#91a4af" stroke-width="5.280" stroke-linecap="round" stroke-linejoin="round"><title>PTH.drl@[(134.05, -70.9), (134.05, -71.6)]</title></polyline>
 <polyline points="737.420,176.600 733.100,176.600" fill="none" stroke="#91a4af" stroke-width="10.560" stroke-linecap="round" stroke-linejoin="round"><title>PTH.drl@[(128.6, -31.75), (129.5, -31.75)]</title></polyline>
 <polyline points="737.420,221.720 733.100,221.720" fill="none" stroke="#91a4af" stroke-width="10.560" stroke-linecap="round" stroke-linejoin="round"><title>PTH.drl@[(128.6, -41.15), (129.5, -41.15)]</title></polyline>
+<polygon points="879.380,573.680 877.220,573.680 877.220,570.080 879.380,570.080" fill="#ffcb8a" stroke="#ffcb8a" stroke-width="2.160" stroke-linecap="round" stroke-linejoin="round"><title>D22@(99.25,-114.1)</title></polygon>
+<polygon points="863.540,573.680 861.380,573.680 861.380,570.080 863.540,570.080" fill="#ffcb8a" stroke="#ffcb8a" stroke-width="2.160" stroke-linecap="round" stroke-linejoin="round"><title>D22@(102.55,-114.1)</title></polygon>
 <polygon points="692.360,657.140 692.360,654.740 694.640,654.740 694.640,657.140" fill="#ffcb8a" stroke="#ffcb8a" stroke-width="2.280" stroke-linecap="round" stroke-linejoin="round"><title>R703@(137.75,-131.6125)</title></polygon>
 <polygon points="692.360,648.380 692.360,645.980 694.640,645.980 694.640,648.380" fill="#ffcb8a" stroke="#ffcb8a" stroke-width="2.280" stroke-linecap="round" stroke-linejoin="round"><title>R703@(137.75,-129.7875)</title></polygon>
 <polygon points="751.400,419.540 751.400,417.140 753.680,417.140 753.680,419.540" fill="#ffcb8a" stroke="#ffcb8a" stroke-width="2.280" stroke-linecap="round" stroke-linejoin="round"><title>R3709@(125.45,-82.1125)</title></polygon>
@@ -1636,7 +1636,7 @@
 <polygon points="706.760,642.620 706.760,640.220 709.040,640.220 709.040,642.620" fill="#ffcb8a" stroke="#ffcb8a" stroke-width="2.280" stroke-linecap="round" stroke-linejoin="round"><title>R704@(134.75,-128.5875)</title></polygon>
 <polygon points="722.600,419.540 722.600,417.140 724.880,417.140 724.880,419.540" fill="#ffcb8a" stroke="#ffcb8a" stroke-width="2.280" stroke-linecap="round" stroke-linejoin="round"><title>R3708@(131.45,-82.1125)</title></polygon>
 <polygon points="722.600,410.780 722.600,408.380 724.880,408.380 724.880,410.780" fill="#ffcb8a" stroke="#ffcb8a" stroke-width="2.280" stroke-linecap="round" stroke-linejoin="round"><title>R3708@(131.45,-80.2875)</title></polygon>
-<text x="807.5" y="741" text-anchor="middle" font-size="14" font-weight="600" fill="#142b38">392 paste apertures</text>
+<text x="807.5" y="741" text-anchor="middle" font-size="14" font-weight="600" fill="#142b38">394 paste apertures</text>
 <rect x="28" y="774" width="13" height="10" rx="2" fill="#ffcb8a" stroke="#496572" stroke-width=".6"/>
 <text x="49" y="784" font-size="13" fill="#142b38">Paste apertures</text>
 <rect x="193" y="774" width="13" height="10" rx="2" fill="#91a4af" stroke="#496572" stroke-width=".6"/>

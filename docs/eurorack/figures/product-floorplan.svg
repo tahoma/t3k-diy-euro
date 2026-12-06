@@ -64,14 +64,14 @@
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(18.730 87.100) rotate(90)"><title>R3702 · GAIN and LOW</title></rect>
 </g>
 <g fill="#ef9297">
-<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(16.930 131.800) rotate(-90)"><title>D21 · Left bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(28.500 135.700) rotate(-0)"><title>D21 · Left bypass controls</title></rect>
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(33.650 129.000) rotate(-0)"><title>D1200 · FX left</title></rect>
-<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(25.330 141.100) rotate(-180)"><title>C22 · Left bypass controls</title></rect>
-<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(19.930 133.300) rotate(-90)"><title>R26 · Left bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(28.330 124.600) rotate(-0)"><title>C22 · Left bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(29.700 122.100) rotate(-90)"><title>R26 · Left bypass controls</title></rect>
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(40.460 129.000) rotate(-180)"><title>J21 · Left bypass controls</title></rect>
-<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(29.830 122.800) rotate(-180)"><title>R25 · Left bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(21.600 121.800) rotate(-0)"><title>R25 · Left bypass controls</title></rect>
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(27.790 129.000) rotate(-0)"><title>SW1 · Left bypass controls</title></rect>
-<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(31.030 135.100) rotate(-180)"><title>C21 · Left bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(25.100 140.500) rotate(-0)"><title>C21 · Left bypass controls</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(39.730 136.000) rotate(-180)"><title>R33 · Left bypass controls</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(43.030 115.000) rotate(-90)"><title>R1200 · FX left</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(22.630 136.900) rotate(-90)"><title>R24 · Left bypass controls</title></rect>
@@ -85,7 +85,7 @@
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(17.530 127.900) rotate(-90)"><title>R23 · Left bypass controls</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(16.330 109.900) rotate(-90)"><title>D22 · Left bypass controls</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(46.630 127.300) rotate(-0)"><title>R1201 · FX left</title></rect>
-<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(28.330 124.600) rotate(-0)"><title>C20 · Left bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(16.800 131.400) rotate(-0)"><title>C20 · Left bypass controls</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(31.030 128.800) rotate(-90)"><title>Q1200 · FX left</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(31.330 132.400) rotate(-180)"><title>R22 · Left bypass controls</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(19.930 129.100) rotate(-270)"><title>R21 · Left bypass controls</title></rect>
@@ -414,7 +414,7 @@
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(160.000 129.000) rotate(-0)"><title>SW2 · Right bypass controls</title></rect>
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(172.000 129.000) rotate(-180)"><title>J27 · Right bypass controls</title></rect>
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(141.400 129.000) rotate(-0)"><title>D1200 · FX left</title></rect>
-<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(131.250 122.800) rotate(-270)"><title>D22 · Left bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(140.900 116.100) rotate(-0)"><title>D22 · Left bypass controls</title></rect>
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(143.550 137.500) rotate(-180)"><title>Q1 · Left bypass controls</title></rect>
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(148.000 129.000) rotate(-180)"><title>J21 · Left bypass controls</title></rect>
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(165.400 129.000) rotate(-0)"><title>D1210 · FX right</title></rect>

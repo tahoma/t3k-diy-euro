@@ -11,8 +11,8 @@ hand soldering on the SMT face.
 | Board         | SMT face / KiCad layer | Apertures | Paste Gerber                                                     | Separate registration profile                                        |
 | ------------- | ---------------------- | --------: | ---------------------------------------------------------------- | -------------------------------------------------------------------- |
 | Processing v1 | Front / F.Paste        |       460 | [Front paste](processing-v1/t3k-euro-processor-F_Paste.gtp)      | [Processing outline](processing-v1/t3k-euro-processor-Edge_Cuts.gm1) |
-| Mono v1       | Rear / B.Paste         |       293 | [Rear paste](mono-v1/t3k-euro-mono-v1-io-B_Paste.gbp)            | [Mono outline](mono-v1/t3k-euro-mono-v1-io-Edge_Cuts.gm1)            |
-| Stereo v1     | Rear / B.Paste         |       392 | [Rear paste](stereo-v1/t3k-euro-stereo-v1-io-B_Paste.gbp)        | [Stereo outline](stereo-v1/t3k-euro-stereo-v1-io-Edge_Cuts.gm1)      |
+| Mono v1       | Rear / B.Paste         |       303 | [Rear paste](mono-v1/t3k-euro-mono-v1-io-B_Paste.gbp)            | [Mono outline](mono-v1/t3k-euro-mono-v1-io-Edge_Cuts.gm1)            |
+| Stereo v1     | Rear / B.Paste         |       394 | [Rear paste](stereo-v1/t3k-euro-stereo-v1-io-B_Paste.gbp)        | [Stereo outline](stereo-v1/t3k-euro-stereo-v1-io-Edge_Cuts.gm1)      |
 
 Only the paste Gerber defines stencil openings. The outline gives the shop a
 registration reference. Keep the Gerbers in native board coordinates. The rear
