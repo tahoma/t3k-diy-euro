@@ -102,11 +102,11 @@ to Qwiic through a stock PH-to-SH cable.
 
 Keep a through-hole stuffing option for all Dev v1 circuitry, including
 optional sections. Its ICs use through-hole packages.
-On both Dev v1 and Dev v2, give the assembler a choice of through-hole
-or hand-solderable SMT at accessible resistor and capacitor sites,
-including fixed values. Keep product resistor alternates where the layout
-can support them. Use single-land SMT at constrained sites and one footprint
-per product capacitor. Fit one package per reference.
+On Dev v1, give the assembler a choice of through-hole or hand-solderable
+SMT for fixed resistors and capacitors. On Dev v2, mirror SMT-only sites
+from Mono and Stereo while retaining bench isolation and probe access.
+Keep product resistor alternates where the layout supports them. Use one
+footprint per product capacitor. Fit one package per reference.
 Preserve the product circuit functions, voltage domains and
 Seed3 pin map with local nets between sheets. A passive, selectable divider
 provides all 16 ID codes.

@@ -95,7 +95,8 @@ The product renders include the four- and eight-lead PhotoMOS packages. The
 plotted pin-1 marks sit beside the mounted bodies.
 [Processing pin-1 close-up](figures/processor-pin1-closeup.png)
 
-The Dev v2 render shows U1105 and several passives and test pads as exposed lands.
+The Dev v2 renders include the four-lead Panasonic AQY212EHAX PhotoMOS
+relay at U1105. Its pin-1 recess aligns with the adjacent silkscreen dot.
 
 ## Multi-board stacks
 

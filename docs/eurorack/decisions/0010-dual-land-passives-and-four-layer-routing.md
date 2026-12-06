@@ -33,15 +33,18 @@ anode. Use the package’s cathode mark to map vendor terminal numbers. Select
 SMT alternatives by circuit function and fit one part per position. FX LEDs
 and the numeric display carry their own optical footprints.
 
-Default to through-hole or hand-solderable SMT resistor lands on every
-other v1 circuit board. Include fixed-value resistors and document sites with a fit,
-electrical or rework-access constraint. Continue broad resistor package
-choice on Dev v2. Prefer same-face SMT pads between the lead holes
-where possible. The kit carries one chosen part per reference.
+Plan through-hole or hand-solderable SMT resistor lands on the product
+PCBs where [ADR 0011](0011-single-product-v1-layouts.md) permits. Include
+fixed-value resistors and document sites with a fit, electrical or
+rework-access constraint. Prefer same-face SMT pads between lead holes
+where the layout supports both. Give each product capacitor one
+footprint. The kit carries one chosen part per reference.
 
-Give each capacitor on a product layout one footprint appropriate to
-that layout's package technology. Dev v2 offers both packages where
-placement and electrical suitability allow.
+Dev v2 uses SMT-only at equivalent Mono and Stereo SMT-only circuit
+positions so the mated fixture can test the production package
+technology. Keep its bench isolation and probes, along with through-hole
+mechanical and product through-hole positions. The review adopted this
+Dev v2 package scope in [PR #175](https://github.com/tahoma/t3k-diy-euro/pull/175).
 
 Use four copper layers as the routing baseline for Dev v1, Dev v2,
 shared Processor, Mono and Stereo circuit layouts. Keep the
