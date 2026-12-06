@@ -30,15 +30,14 @@ parts. Reallocate the costs by physical PCB and account for the common encoder
 bias and optional filter passives when the complete BOM is available.
 [Current interface](dev-v1-board-interface.md)
 
-The through-hole Dev v2 rows cover audio and bypass across its I/O board and the shared Processor.
-Per set, the update replaces two OPA1652 and two LM393B with two AD823ANZ and
-two LM2903P, and adds two 4.02 kΩ reference resistors. With the dated price
-breaks and other allowances held constant, one modeled set rises from
-**$163.83 to $188.41**. The five-build order rises from **$628.25 to $723.28**.
-These estimates budget the full fixture inventory. The Dev v2 I/O board's
-native routing proof includes ordinary CV conditioning, SEL.CV, FX and
-the two-digit display. Update the price model from the final BOM after
-the mated stack and component choices are reviewed.
+The older through-hole cost basis covers audio and bypass across Dev v2
+and its shared Processor. It models two AD823ANZ, two LM2903P and two
+4.02 kΩ reference resistors per set, for **$188.41** per single build or
+**$723.28** for a five-build order. The SOIC pricing below models the current
+amplifier and comparator packages separately. The native Dev v2 circuit
+also uses SMT-only resistors, capacitors, bypass and audio clamp diodes,
+and FX driver transistors at the corresponding product sites. Update
+the full price model from the native BOM after package review.
 [Dev v2 draft scope](dev-v2-mated-fixture.md#staged-scope) ·
 [Earlier estimate](https://github.com/tahoma/t3k-diy-euro/blob/96eaa65b183b3c80ce7d92f8ea94eb988c61e49d/docs/eurorack/v1-design-bom.md#hardware-budget-per-build-before-prog)
 
@@ -297,6 +296,10 @@ when the design is ready to source.
 [Daisy direct prices and breaks](https://daisy.audio/products/seed3)
 
 ### I/O circuit assemblies and mechanical hardware
+
+The audio and bypass semiconductor and reference resistor rows retain
+the leaded pricing basis for the Dev v2, Mono and Stereo cost comparison.
+Use the native assignments for purchasing.
 
 | Part or group                                | Basis                                       | Dev qty | Mono qty | Stereo qty |        1 |         5 |        25 |      100 |      300 |                            500 |                          1,000 |
 | -------------------------------------------- | ------------------------------------------- | ------: | -------: | ---------: | -------: | --------: | --------: | -------: | -------: | -----------------------------: | -----------------------------: |

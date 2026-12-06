@@ -184,8 +184,10 @@
   Orient capacitor SMT lands at 90 degrees to the plated leads. Center radial ceramics and
   offset the polarized can pattern where needed to keep mask openings separate. Use the part drawing for
   polarized SMT cans. Revisit placement or routing to clear the standard lands, and document
-  any remaining footprint exceptions. Offer alternate lands broadly on Dev v2. Fit one part
-  per reference.
+  any remaining footprint exceptions. On Dev v2 use SMT-only at equivalent Mono v1 or
+  Stereo v1 SMT-only circuit positions. Keep the circuit values, bench isolation and probe
+  access. Preserve through-hole at mechanical and product through-hole positions. Fit one
+  part per reference.
   Give Dev v1 axial diodes both leaded and front SMT lands. Keep the plated holes and independent
   mask openings. Tie each cathode and anode to its matching schematic pin and mark polarity
   for either assembly choice. Select the alternate by circuit function, including leakage for
