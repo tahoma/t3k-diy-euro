@@ -377,9 +377,16 @@ A plated stitch joins the local In2 analog return to In1 AGND. Part of
 the D2902 and qualification control path crosses the existing In1
 digital return. Check rail transitions and CV behavior on the bench.
 
+The selector's filtered ADC node now reaches J30.28. Its 41.44 mm
+route uses 3.18 mm of In2.Cu. A separate crossing keeps left bypass
+presence connected and preserves both outer lands and the plated drill
+at each Seed3 socket pad. The relocated right codec output segment
+remains over In1 AGND for its full 36.20 mm. The upstream selector
+relay connections remain open.
+
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
-| Processing |            107 |            25 |               0 |                    0 |
+| Processing |            107 |            24 |               0 |                    0 |
 | Mono       |            116 |             0 |               0 |                    0 |
 | Stereo     |             92 |            29 |               0 |                    0 |
 
@@ -413,7 +420,7 @@ fills most of In2 using both ground domains around the rails.
 | ---------- | ------------------: | ------------------: |
 | Dev v1     |               82.6% |                5.8% |
 | Dev v2     |               91.6% |               85.5% |
-| Processing |               75.3% |               29.2% |
+| Processing |               75.2% |               29.1% |
 | Mono       |               60.4% |               18.8% |
 | Stereo     |               71.5% |               34.1% |
 
