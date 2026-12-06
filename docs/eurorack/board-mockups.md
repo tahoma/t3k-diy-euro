@@ -605,14 +605,21 @@ the central analog area. An upper DGND stitch restores the digital island
 without interrupting the audio or clock reference. The SEL_VREF_A ground
 projection loses 0.31 mm at one transition. Include selector settling
 and audio noise during display scanning in powered qualification.
-Segments B, C and D remain open. The new geometry passes the native
-stencil and mating checks.
+Segment B now crosses to the east of J1. Its 51.62 mm route uses
+8.89 mm of In2.Cu and four vias. The width of the 5 V feed is preserved
+as it moves past that crossing. The local reset and second digit drain
+paths move clear of the escape, and the LED0 layer change reuses two vias.
+The LED1 and POT_NEG rethreads stay on B.Cu. A 5.55 mm front ground stitch
+reconnects the upper and lower display returns through their existing
+vias. The checked audio, control, and display bus tracks retain their
+existing combined same-net ground coverage. Segments C and D remain
+open. The new geometry passes the native stencil and mating checks.
 
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
 | Processing |            107 |             0 |               0 |                    0 |
 | Mono       |            116 |             0 |               0 |                    0 |
-| Stereo     |             92 |             3 |               0 |                    0 |
+| Stereo     |             92 |             2 |               0 |                    0 |
 
 Native KiCad DRC with refilled zones confirms the counts above. The
 [stencil exporter](../../tools/export_product_stencils.py) checks every
