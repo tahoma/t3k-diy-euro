@@ -21,7 +21,7 @@
     },
     "mono-v1": {
       "board": "hardware/eurorack/mono-v1-io/t3k-euro-mono-v1-io.kicad_pcb",
-      "board_sha256": "4e0eac4f0c1a26e864b13d62da6da3b1ea3af9b689e127668b3b94ab8d437474",
+      "board_sha256": "5e4dc5368647f30cafe7aabbbb896e2253c24ec9c8378e9623973bcc4368c3f2",
       "project_sha256": "2724796ec57da8861fd6b5e9a2ac0b20879b1cde195e728d1552fb907105426d",
       "paste": "mono-v1/t3k-euro-mono-v1-io-B_Paste.gbp",
       "profile": "mono-v1/t3k-euro-mono-v1-io-Edge_Cuts.gm1",

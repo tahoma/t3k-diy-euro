@@ -325,7 +325,13 @@ for the new run. The pot-reference and display-supply branches remain
 connected. AGND stays within 0.8 mm of all but 0.04 mm of the THLD run.
 The new drill edges clear paste by at least 0.45 mm.
 
-Mono's remaining display cathodes, encoder contacts and MID.CV share the
+MID.CV now reaches J1.13 over 104.37 mm with eight vias. Three In2.Cu
+sections total 32.16 mm. Refilled AGND stays within 0.8 mm along all
+but 0.03 mm of the run. Both ground domains retain their connected
+regions. The eight new plated drill edges clear B.Paste by at least
+0.385 mm.
+
+Mono's remaining display cathodes and encoder contacts share the
 escape past the upper pots. The segment G trial closed in KiCad
 but ran 18.51 mm of its In2.Cu segment directly below AGND. Extending In1.Cu
 DGND to cover that segment took the reference away from at least 7.68 mm of
@@ -335,7 +341,7 @@ with DGND through this area while preserving the adjacent analog return.
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
 | Processing |            107 |            45 |               0 |                    0 |
-| Mono       |            116 |            10 |               0 |                    0 |
+| Mono       |            116 |             9 |               0 |                    0 |
 | Stereo     |             92 |            29 |               0 |                    0 |
 
 Native KiCad DRC with refilled zones confirms the counts above. The
@@ -369,7 +375,7 @@ fills most of In2 using both ground domains around the rails.
 | Dev v1     |               82.6% |                5.8% |
 | Dev v2     |               91.6% |               85.5% |
 | Processing |               77.0% |               34.9% |
-| Mono       |               60.5% |               29.8% |
+| Mono       |               60.4% |               29.7% |
 | Stereo     |               71.5% |               34.1% |
 
 Stereo adds 529.6 mm² of In2 AGND beneath the left and right rear analog
