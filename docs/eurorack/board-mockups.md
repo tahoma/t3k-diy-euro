@@ -352,9 +352,23 @@ bridges for panel ID, selector presence, and the 2.5 V reference. Review
 those return paths and exercise the selector and reference during powered
 qualification.
 
+The Processing MIDI receive path now connects from J3 through R4 to the
+Seed3. Moving R4 and its bias resistor R5 near the Seed3 lands shortens
+the local branch. A short In1.Cu DGND stitch replaces the bottom-layer
+stitch to maintain the lower return. The front-panel MIDI receiver remains
+a future I/O board option.
+
+Moving R2826 and R2827 next to U2805 closes the VOL reference leg. The
+U2803A input crosses the PROG rim on the outer layers with 0.515 mm
+minimum clearance to the current board edge. If cable qualification in
+#21 changes that edge, recheck this route against the revised relief.
+The compensated MID feedback route crosses the existing ground-domain
+boundary. Check analog noise and settling with the sequencer and
+display active during bench qualification.
+
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
-| Processing |            107 |            33 |               0 |                    0 |
+| Processing |            107 |            29 |               0 |                    0 |
 | Mono       |            116 |             0 |               0 |                    0 |
 | Stereo     |             92 |            29 |               0 |                    0 |
 
@@ -388,7 +402,7 @@ fills most of In2 using both ground domains around the rails.
 | ---------- | ------------------: | ------------------: |
 | Dev v1     |               82.6% |                5.8% |
 | Dev v2     |               91.6% |               85.5% |
-| Processing |               76.3% |               33.1% |
+| Processing |               75.9% |               32.4% |
 | Mono       |               60.4% |               18.8% |
 | Stereo     |               71.5% |               34.1% |
 
