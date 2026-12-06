@@ -312,13 +312,17 @@ Moving SEL.CV decoupler C1105 by 0.32 mm left and 0.03 mm down frees
 the buffered output and feedback. The 16.22 mm U1102B output link uses
 the outer layers. The replacement feedback includes a 4.06 mm In2.Cu
 escape. Both stay within 0.8 mm of AGND along their full lengths. The
-guarded summing-node copper is outside this reflow. The buffered
-output still needs its J1.17 connection.
+guarded summing-node copper is outside this reflow. The buffered output
+now reaches J1.17 on 83.51 mm of outer-layer copper. AGND stays within
+0.8 mm along 83.46 mm of that run. Rerouting the static front-end ID
+sense frees the shared escape. Its replacement copper includes one
+4.56 mm In2.Cu section. The new SEL.CV and ID via drills clear paste
+by at least 0.46 mm.
 
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
 | Processing |            107 |            45 |               0 |                    0 |
-| Mono       |            116 |            12 |               0 |                    0 |
+| Mono       |            116 |            11 |               0 |                    0 |
 | Stereo     |             92 |            29 |               0 |                    0 |
 
 Native KiCad DRC with refilled zones confirms the counts above. The
