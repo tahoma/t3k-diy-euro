@@ -325,6 +325,13 @@ for the new run. The pot-reference and display-supply branches remain
 connected. AGND stays within 0.8 mm of all but 0.04 mm of the THLD run.
 The new drill edges clear paste by at least 0.45 mm.
 
+Mono's remaining display cathodes, encoder contacts and MID.CV share the
+escape past the upper pots. The segment G trial closed in KiCad
+but ran 18.51 mm of its In2.Cu segment directly below AGND. Extending In1.Cu
+DGND to cover that segment took the reference away from at least 7.68 mm of
+left audio input and 5.11 mm of U700B's analog feedback. Route the cathodes
+with DGND through this area while preserving the adjacent analog return.
+
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
 | Processing |            107 |            45 |               0 |                    0 |
@@ -363,15 +370,18 @@ fills most of In2 using both ground domains around the rails.
 | Dev v2     |               91.6% |               85.5% |
 | Processing |               77.0% |               34.9% |
 | Mono       |               60.5% |               29.8% |
-| Stereo     |               66.5% |               34.1% |
+| Stereo     |               71.5% |               34.1% |
 
 Stereo adds 529.6 mm² of In2 AGND beneath the left and right rear analog
 routes. The added pour provides direct reference for 47.25 mm of the west
 analog traces and 93.99 mm of the east analog traces evaluated there.
 The plane has a 0.65 mm reserve around projected B.Cu digital centerlines.
-The existing In1 AGND and In2 DGND fill retain their geometry. Review the
-remaining open areas with their signal returns and keep In2 supply routing
-clear as the routes close.
+Four In1 DGND fills add 279.5 mm² across the display, encoder
+and lower bypass areas. The upper fills put 21.95 mm of front-layer
+display and encoder traces directly over digital ground. KiCad connects
+the new pours through existing ground pads. In1 AGND and In2 DGND
+retain their filled geometry. Check the remaining open areas with the
+signal returns and keep In2 supply routing clear as the routes close.
 
 | Board                   | Four-layer view                                             | Editable plot                                               |
 | ----------------------- | ----------------------------------------------------------- | ----------------------------------------------------------- |
