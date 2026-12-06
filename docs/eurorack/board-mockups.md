@@ -577,16 +577,21 @@ loops, pot supply ESR and positive reference feedback. The
 panel-ID resistor sits beside its quiet return. LOW.CV and HIGH.CV
 reach the attenuators, and the left digit’s first driver branch is
 connected. The selector’s LED, rail supervisor and second reference
-are routed. A west-side DGND corridor restores the display clock
-reference. The bypass legs, encoder push and remaining display
-segments are still in routing. The new geometry passes the native
-stencil and mating checks.
+are routed. Encoder push reaches J2, and both bypass channels now
+reach the inter-board connectors. C50 sits beside its clamp feed,
+and the right gate sense reaches U5.3 after a local encoder via
+move. The right jack's DGND tie recovers the encoder reference,
+leaving two gaps under 0.90 mm at the transitions. The left gate
+receiver and normal contact also pass continuity. A west DGND
+stitch and a local In2 AGND tie maintain the display clock and left
+audio returns. The remaining eight opens are in the display fanout.
+The new geometry passes the native stencil and mating checks.
 
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
 | Processing |            107 |             0 |               0 |                    0 |
 | Mono       |            116 |             0 |               0 |                    0 |
-| Stereo     |             92 |            16 |               0 |                    0 |
+| Stereo     |             92 |             8 |               0 |                    0 |
 
 Native KiCad DRC with refilled zones confirms the counts above. The
 [stencil exporter](../../tools/export_product_stencils.py) checks every
