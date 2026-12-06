@@ -323,9 +323,9 @@ The lower digital ground stitch uses existing vias and the In1 digital pour.
 
 The protected LOW, THLD, HIGH, MID, and buffered SEL.CV paths are connected.
 The local SCL reflow makes room for THLD and SEL.CV to share the
-display corridor. The MID, THLD and SEL runs have 36.49, 27.44 and 30.05 mm
+display corridor. The MID, THLD and SEL runs have 36.49, 27.44 and 31.48 mm
 of In2.Cu respectively. Their longest spans more than 0.65 mm from AGND
-are 7.79, 13.52, and 8.53 mm respectively. Include those spans in the powered
+are 7.79, 13.52, and 8.75 mm respectively. Include those spans in the powered
 CV noise and settling checks. The SEL.CV guard and insertion detector
 remain intact.
 
@@ -333,15 +333,16 @@ The left audio output detour stays within 0.8 mm of connected AGND using
 three bounded return additions. All seven display cathode paths retain
 their local digital reference.
 
-The PCA9531 LED4 output at U1230.9 still needs to reach R1235.1.
-The segment E cathode already reaches R1235.2. KiCad reports zero physical
-errors or schematic parity findings at this checkpoint. It still flags
-11 track stubs and one via for cleanup.
+Rotating R1235 at its existing center closes the PCA9531 LED4 output on
+B.Cu and keeps the segment E cathode connected. A short In2.Cu bridge
+moves SEL.CV clear of that link, and pin 8 of the PCA9531 has a local
+DGND stitch. Refilled KiCad DRC reports zero unrouted connections, zero
+configured violations, and zero schematic parity findings for Mono.
 
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
 | Processing |            107 |            45 |               0 |                    0 |
-| Mono       |            116 |             1 |               0 |                    0 |
+| Mono       |            116 |             0 |               0 |                    0 |
 | Stereo     |             92 |            29 |               0 |                    0 |
 
 Native KiCad DRC with refilled zones confirms the counts above. The
@@ -375,7 +376,7 @@ fills most of In2 using both ground domains around the rails.
 | Dev v1     |               82.6% |                5.8% |
 | Dev v2     |               91.6% |               85.5% |
 | Processing |               77.0% |               34.9% |
-| Mono       |               60.4% |               18.9% |
+| Mono       |               60.4% |               18.8% |
 | Stereo     |               71.5% |               34.1% |
 
 Stereo adds 529.6 mm² of In2 AGND beneath the left and right rear analog
