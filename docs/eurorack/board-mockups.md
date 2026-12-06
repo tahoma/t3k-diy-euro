@@ -597,14 +597,22 @@ copper along both. Both digit drivers are fully routed. The segment E
 resistor moves to the west of the driver, making the run 32.6 mm from
 the display and 11.4 mm back to the driver. The moved resistor retains
 its package and rating. Existing protected analog and clock traces
-retain their combined AGND or DGND coverage. Segments B, C, D and F
-remain open. The new geometry passes the native stencil and mating checks.
+retain their combined AGND or DGND coverage after that change.
+Segment F now reaches the display through a 34.41 mm In2.Cu escape.
+Parts of that escape reference AGND on In1.Cu. The escape stays within
+0.81 mm of filled ground copper, with greater separation from DGND in
+the central analog area. An upper DGND stitch restores the digital island
+without interrupting the audio or clock reference. The SEL_VREF_A ground
+projection loses 0.31 mm at one transition. Include selector settling
+and audio noise during display scanning in powered qualification.
+Segments B, C and D remain open. The new geometry passes the native
+stencil and mating checks.
 
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
 | Processing |            107 |             0 |               0 |                    0 |
 | Mono       |            116 |             0 |               0 |                    0 |
-| Stereo     |             92 |             4 |               0 |                    0 |
+| Stereo     |             92 |             3 |               0 |                    0 |
 
 Native KiCad DRC with refilled zones confirms the counts above. The
 [stencil exporter](../../tools/export_product_stencils.py) checks every
