@@ -382,7 +382,7 @@ route uses 3.18 mm of In2.Cu. A separate crossing keeps left bypass
 presence connected and preserves both outer lands and the plated drill
 at each Seed3 socket pad. The relocated right codec output segment
 remains over In1 AGND for its full 36.20 mm. The buffered panel
-input still needs its connection to the selector relay.
+input connection is described below.
 
 The reserved LOW.CV presence line now reaches J30.9. It uses 28.74 mm
 on the front and a 12.67 mm In2 escape. A local −12 V jog on In2 keeps
@@ -522,9 +522,18 @@ retain continuity and the 0.33 mm bias feed. Measure THLD noise
 and settling with digital activity and track the result in
 powered qualification.
 
+Buffered SEL.CV now connects J1.17 to U1103.4. The 86.68 mm
+run uses 42.32 mm on In2 and sixteen vias. Two local 22 kΩ shunt
+pull-downs move to existing shunt branches. That removes 69.98 mm
+of shunt copper and nine vias from the high-level shunt network.
+An AGND stitch near J1.5 and a second near the shared supervisor
+return keep both analog ground paths connected. Codec copper is
+unchanged. Check selection accuracy and jitter across all 61
+positions as part of powered SEL.CV qualification.
+
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
-| Processing |            107 |             6 |               0 |                    0 |
+| Processing |            107 |             5 |               0 |                    0 |
 | Mono       |            116 |             0 |               0 |                    0 |
 | Stereo     |             92 |            29 |               0 |                    0 |
 
