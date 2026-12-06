@@ -620,14 +620,21 @@ projected coverage. The GAIN trace has a 0.75 mm direct projection gap
 where connected AGND is within 0.39 mm laterally. Include these crossings
 in the powered display noise checks. At the driver, the B via moves
 0.13 mm, POT_NEG jogs locally, and C clears the unchanged −12 V route.
-Segment D is the sole remaining open. The new geometry passes the
-native stencil and mating checks.
+Segment D now follows the west corridor to the existing R1234 site.
+The route is 82.66 mm long, with 46.02 mm on In2.Cu and 13 vias. The
+adjacent digit gate shifts locally while retaining its four terminals.
+The THLD crossover stays connected through a 17.62 mm rethread. The
+left rail, clock and audio circuits retain continuity. The west clock
+and data traces have local decreases in direct DGND projection. The
+longest are 5.70 mm on SCL and 4.73 mm on SDA. Include these sections and
+the display load in powered audio noise and bus checks. The native
+stencil and mating checks pass. All three boards are fully routed.
 
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
 | Processing |            107 |             0 |               0 |                    0 |
 | Mono       |            116 |             0 |               0 |                    0 |
-| Stereo     |             92 |             1 |               0 |                    0 |
+| Stereo     |             92 |             0 |               0 |                    0 |
 
 Native KiCad DRC with refilled zones confirms the counts above. The
 [stencil exporter](../../tools/export_product_stencils.py) checks every
