@@ -369,6 +369,8 @@ plotted pin-1 marks sit beside the mounted bodies.
 
 The Dev v2 renders include the four-lead Panasonic AQY212EHAX PhotoMOS
 relay at U1105. Its pin-1 recess aligns with the adjacent silkscreen dot.
+The current Dev v2 PCB uses fixed SMT resistor and capacitor footprints.
+[Dev v2 assembly choices](dev-v2-mated-fixture.md#passive-assembly-choices)
 
 ## Multi-board stacks
 
@@ -377,7 +379,7 @@ documents the J1/J2/J3 bench layout. Its
 [assembled front](figures/native-assemblies/dev-v2.webp) shows the three
 sockets and M2 support used to mate upward with Processing.
 
-![Mono and Stereo native KiCad stacks, mated and exploded](figures/native-assemblies/native-stack-overview.webp)
+![Mono and Stereo stacks with native KiCad geometry, mated and exploded](figures/native-assemblies/native-stack-overview.webp)
 
 | Stack                                   | Mated view                                                 | Opposite view                                                      | Exploded view                                                    |
 | --------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------- |
@@ -390,14 +392,14 @@ gap. The exploded views separate the boards by 20 mm for inspection. See
 the [working product stack](#working-product-stack) for faceplates,
 fasteners and the full under-Seed PROG cable envelope.
 
-Use KiCad’s dark-green board and white silkscreen palette throughout the
-board gallery. The shared Blender renderer applies the same dark-green
-board material to the Dev boards, product boards and mated views. Set
-`KICAD10_3DMODEL_DIR` if the STEP library is installed outside its standard
-macOS location.
+Render each standalone board directly in KiCad to show the native solder
+mask, copper, pads and silkscreen. Blender uses the exported KiCad geometry
+for mated and exploded views. Set `KICAD10_3DMODEL_DIR` if the STEP library is
+installed outside its standard macOS location.
 
 ```sh
-node docs/eurorack/figures/export-native-board-models.mjs /path/to/models
+node docs/eurorack/figures/render-native-board-faces.mjs --isometric /path/to/images
+node docs/eurorack/figures/export-native-board-models.mjs /path/to/models --products
 blender --background --factory-startup --python docs/eurorack/figures/render-native-board-assemblies.py \
   -- /path/to/models /path/to/images
 python3 docs/eurorack/figures/publish-native-assembly-previews.py \

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Save the native Blender views and build the labeled comparison sheets."""
+"""Publish the KiCad board and Blender stack views with labeled comparisons."""
 
 import argparse
 import os
@@ -61,10 +61,11 @@ def main():
                   if not args.products or not name.startswith("dev-"))
     missing = sorted(set(views) - images.keys())
     if missing:
-        parser.error(f"Missing Blender renders: {', '.join(missing)}")
+        parser.error(f"Missing board or stack renders: {', '.join(missing)}")
     args.output.mkdir(parents=True, exist_ok=True)
     for name in views:
-        magick(images[name], "-quality", "90", args.output / f"{name}.webp")
+        settings = ("-define", "webp:lossless=true", "-define", "webp:method=6") if name in BOARD_VIEWS else ("-quality", "90")
+        magick(images[name], *settings, args.output / f"{name}.webp")
     if not args.products:
         sheet(images, args.output, "dev-v1-isometric-pair", 2,
               (("dev-v1", "Dev v1 · component side"), ("dev-v1-back", "Dev v1 · rear side")))

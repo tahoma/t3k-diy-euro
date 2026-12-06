@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the current native board and stack GLBs with Blender in background mode."""
+"""Render the mated product stacks from the native KiCad geometry with Blender."""
 
 import math
 from pathlib import Path
@@ -10,16 +10,6 @@ from mathutils import Matrix, Vector
 
 
 VIEWS = (
-    ("dev-v1", "dev-v1", (0.53, -0.73, 1.55)),
-    ("dev-v1", "dev-v1-back", (0.53, -0.73, -1.55)),
-    ("dev-v2", "dev-v2", (0.65, -0.55, 1.70)),
-    ("dev-v2", "dev-v2-back", (0.65, -0.55, -1.70)),
-    ("processor", "processor-seed", (0.90, -0.35, -1.40)),
-    ("processor", "processor-mating", (0.90, -0.35, 1.40)),
-    ("mono-io", "mono-io", (0.65, -0.55, 1.55)),
-    ("mono-io", "mono-io-back", (0.65, -0.55, -1.55)),
-    ("stereo-io", "stereo-io", (0.65, -0.55, 1.55)),
-    ("stereo-io", "stereo-io-back", (0.65, -0.55, -1.55)),
     ("mono-mated", "mono-mated", (1.85, -0.60, -1.05)),
     ("mono-mated", "mono-mated-front", (1.85, -0.60, 1.05)),
     ("mono-mated", "mono-mated-exploded", (1.85, -0.60, -0.95)),
