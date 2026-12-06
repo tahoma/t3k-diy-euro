@@ -150,7 +150,16 @@ the fixed mate requires reflowing the adjacent pot-signal routes.
 Stereo now connects switched 5 V and its previously separate digital ground
 regions. The regulated trunk uses 26.10 mm on In2.Cu. An outer-layer stitch
 links the digital returns. The left bypass comparator and upper display
-supply gain local branches without new inner-layer signals.
+supply gain local branches without new inner-layer signals. A 1.19 mm back
+trace and a local via connect C1101 to In1 AGND. The via clears the C1101
+paste aperture by 0.225 mm. Two short jogs free the via site while preserving
+the digital returns and both ground pours. Two duplicate track records were
+removed from the Stereo file, preserving their copper paths.
+
+Mono connects the D21 bypass input clamp. The 14.13 mm route uses an
+8.17 mm In2.Cu escape beside the DGND fill, with nearby ground stitches
+at each transition. The local ground connections remain connected after
+zone refill.
 
 Processing connects the HIGH PhotoMOS LED drive, the D2900 qualifier
 branch and the rail qualifier output. The LED and D2900 routes use 9.08 mm
@@ -165,8 +174,8 @@ before releasing the layout.
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
 | Processing |            107 |            66 |               0 |                    0 |
-| Mono       |            116 |            30 |               0 |                    0 |
-| Stereo     |             92 |            51 |               0 |                    0 |
+| Mono       |            116 |            29 |               0 |                    0 |
+| Stereo     |             92 |            50 |               0 |                    0 |
 
 Native KiCad DRC with refilled zones confirms the counts above. The
 [stencil exporter](../../tools/export_product_stencils.py) checks every

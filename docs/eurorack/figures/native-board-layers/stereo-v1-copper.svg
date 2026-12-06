@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1182" height="772" viewBox="0 0 1182 772" role="img"><title>euT3Ks Stereo v1 copper layers</title><desc>Integration worktree. hardware/eurorack/stereo-v1-io/t3k-euro-stereo-v1-io.kicad_pcb. PCB SHA-256 e5c864967dce5474503789929c2b9718acfa96b92e1868d8238aad6357e39fb7. KiCad 10.0.8. F.Cu through B.Cu in unmirrored native coordinates.</desc><rect width="1182" height="772" fill="#F2F5F4" /><text x="30" y="49" font-family="sans-serif" font-size="37" font-weight="700" fill="#172B31">euT3Ks Stereo v1 copper layers</text><text x="30" y="79" font-family="sans-serif" font-size="19" font-weight="400" fill="#4B6267">Same view from the front on all four layers</text><rect x="30" y="100" width="270" height="618" rx="12" fill="#FCFDFD" stroke="#DAE3E1" /><circle cx="52" cy="128" r="5.5" fill="#B04B36" /><text x="66" y="135" font-family="sans-serif" font-size="24" font-weight="700" fill="#172B31">F.Cu</text><text x="66" y="158" font-family="sans-serif" font-size="16" font-weight="400" fill="#4B6267">Front copper</text><svg version="1.1" width="222" height="518" viewBox="0.0000 0.0000 49.4792 115.4938" x="54.0" y="172">
+<svg xmlns="http://www.w3.org/2000/svg" width="1182" height="772" viewBox="0 0 1182 772" role="img"><title>euT3Ks Stereo v1 copper layers</title><desc>Integration worktree. hardware/eurorack/stereo-v1-io/t3k-euro-stereo-v1-io.kicad_pcb. PCB SHA-256 b2cc7d062805ec9775e49b7a7a32d279215c50a4b006fadc522766a12bc48082. KiCad 10.0.8. F.Cu through B.Cu in unmirrored native coordinates.</desc><rect width="1182" height="772" fill="#F2F5F4" /><text x="30" y="49" font-family="sans-serif" font-size="37" font-weight="700" fill="#172B31">euT3Ks Stereo v1 copper layers</text><text x="30" y="79" font-family="sans-serif" font-size="19" font-weight="400" fill="#4B6267">Same view from the front on all four layers</text><rect x="30" y="100" width="270" height="618" rx="12" fill="#FCFDFD" stroke="#DAE3E1" /><circle cx="52" cy="128" r="5.5" fill="#B04B36" /><text x="66" y="135" font-family="sans-serif" font-size="24" font-weight="700" fill="#172B31">F.Cu</text><text x="66" y="158" font-family="sans-serif" font-size="16" font-weight="400" fill="#4B6267">Front copper</text><svg version="1.1" width="222" height="518" viewBox="0.0000 0.0000 49.4792 115.4938" x="54.0" y="172">
 <g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000; stroke-linecap:round; stroke-linejoin:round;" transform="translate(0 0) scale(1 1)">
 <path style="fill:#B04B36; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;" d="M 47.8250,106.2500 47.8250,107.7500 46.7750,107.7500 46.7750,106.2500 Z" />
 </g>
@@ -519,6 +519,7 @@
 <circle cx="5.2000" cy="13.9500" r="0.3000" />
 <circle cx="11.1500" cy="92.8000" r="0.3000" />
 <circle cx="10.7500" cy="94.4000" r="0.3000" />
+<circle cx="10.7700" cy="32.8000" r="0.3000" />
 <circle cx="3.8720" cy="11.8001" r="0.3000" />
 <circle cx="14.1250" cy="85.6000" r="0.3000" />
 <circle cx="47.6369" cy="101.4592" r="0.3000" />
@@ -877,7 +878,6 @@
 <path d="M23.7500 58.7000 L22.5500 57.5000 " />
 <path d="M22.5500 50.2000 L24.1500 48.6000 " />
 <path d="M24.1500 48.6000 L24.9500 48.6000 " />
-<path d="M22.5500 57.5000 L22.5500 54.5000 " />
 <path d="M42.5500 44.6000 L44.1500 44.6000 " />
 <path d="M44.1500 44.6000 L44.4500 44.9000 " />
 <path d="M44.4500 44.9000 L45.2500 44.9000 " />
@@ -1401,6 +1401,7 @@
 <circle cx="5.2000" cy="13.9500" r="0.1500" />
 <circle cx="11.1500" cy="92.8000" r="0.1500" />
 <circle cx="10.7500" cy="94.4000" r="0.1500" />
+<circle cx="10.7700" cy="32.8000" r="0.1500" />
 <circle cx="3.8720" cy="11.8001" r="0.1500" />
 <circle cx="14.1250" cy="85.6000" r="0.1500" />
 <circle cx="47.6369" cy="101.4592" r="0.1500" />
@@ -2543,6 +2544,7 @@
 <circle cx="5.2000" cy="13.9500" r="0.3000" />
 <circle cx="11.1500" cy="92.8000" r="0.3000" />
 <circle cx="10.7500" cy="94.4000" r="0.3000" />
+<circle cx="10.7700" cy="32.8000" r="0.3000" />
 <circle cx="3.8720" cy="11.8001" r="0.3000" />
 <circle cx="14.1250" cy="85.6000" r="0.3000" />
 <circle cx="47.6369" cy="101.4592" r="0.3000" />
@@ -2890,6 +2892,7 @@
 <circle cx="5.2000" cy="13.9500" r="0.1500" />
 <circle cx="11.1500" cy="92.8000" r="0.1500" />
 <circle cx="10.7500" cy="94.4000" r="0.1500" />
+<circle cx="10.7700" cy="32.8000" r="0.1500" />
 <circle cx="3.8720" cy="11.8001" r="0.1500" />
 <circle cx="14.1250" cy="85.6000" r="0.1500" />
 <circle cx="47.6369" cy="101.4592" r="0.1500" />
@@ -4032,6 +4035,7 @@
 <circle cx="5.2000" cy="13.9500" r="0.3000" />
 <circle cx="11.1500" cy="92.8000" r="0.3000" />
 <circle cx="10.7500" cy="94.4000" r="0.3000" />
+<circle cx="10.7700" cy="32.8000" r="0.3000" />
 <circle cx="3.8720" cy="11.8001" r="0.3000" />
 <circle cx="14.1250" cy="85.6000" r="0.3000" />
 <circle cx="47.6369" cy="101.4592" r="0.3000" />
@@ -4510,6 +4514,7 @@
 <circle cx="5.2000" cy="13.9500" r="0.1500" />
 <circle cx="11.1500" cy="92.8000" r="0.1500" />
 <circle cx="10.7500" cy="94.4000" r="0.1500" />
+<circle cx="10.7700" cy="32.8000" r="0.1500" />
 <circle cx="3.8720" cy="11.8001" r="0.1500" />
 <circle cx="14.1250" cy="85.6000" r="0.1500" />
 <circle cx="47.6369" cy="101.4592" r="0.1500" />
@@ -6075,6 +6080,7 @@
 <circle cx="5.2000" cy="13.9500" r="0.3000" />
 <circle cx="11.1500" cy="92.8000" r="0.3000" />
 <circle cx="10.7500" cy="94.4000" r="0.3000" />
+<circle cx="10.7700" cy="32.8000" r="0.3000" />
 <circle cx="3.8720" cy="11.8001" r="0.3000" />
 <circle cx="14.1250" cy="85.6000" r="0.3000" />
 <circle cx="47.6369" cy="101.4592" r="0.3000" />
@@ -6292,7 +6298,6 @@
 <path d="M28.2500 80.1000 L28.2500 79.0000 " />
 <path d="M27.8500 78.0000 L28.2500 78.4000 " />
 <path d="M28.7125 78.5000 L28.2500 78.9625 " />
-<path d="M28.2500 78.9625 L28.2500 79.0000 " />
 <path d="M28.2500 80.1000 L28.2500 80.4500 " />
 <path d="M28.2500 80.4500 L28.1000 80.6000 " />
 <path d="M31.2500 75.9000 L30.8500 75.9000 " />
@@ -7005,7 +7010,6 @@
 <path d="M40.7721 28.5175 L42.0700 28.5175 " />
 <path d="M13.2925 34.2685 L13.2925 34.5715 " />
 <path d="M12.4365 33.4125 L13.2925 34.2685 " />
-<path d="M8.7500 33.4125 L12.4365 33.4125 " />
 <path d="M14.4260 35.7050 L14.8250 35.7050 " />
 <path d="M13.2925 34.5715 L14.4260 35.7050 " />
 <path d="M17.3000 21.8700 L17.7218 21.8700 " />
@@ -7124,7 +7128,6 @@
 <path d="M18.1687 29.1151 L18.5713 28.7125 " />
 <path d="M22.1051 88.4086 L20.3644 88.4086 " />
 <path d="M22.3194 87.0637 L22.4518 87.1961 " />
-<path d="M12.9259 33.0107 L10.0607 33.0107 " />
 <path d="M7.5300 32.5000 L6.6296 31.5996 " />
 <path d="M14.3502 34.4350 L12.9259 33.0107 " />
 <path d="M21.7313 15.6501 L8.8597 15.6501 " />
@@ -7400,6 +7403,16 @@
 <path d="M14.3750 92.8650 L14.3100 92.8000 " />
 <path d="M9.6900 94.4000 L9.4250 94.1350 " />
 <path d="M14.3100 92.8000 L11.1500 92.8000 " />
+<path d="M10.5625 31.7000 L10.5625 32.5925 " />
+<path d="M10.5625 32.5925 L10.7700 32.8000 " />
+<path d="M8.7500 33.4125 L9.5700 33.4125 " />
+<path d="M9.5700 33.4125 L10.1175 33.9600 " />
+<path d="M10.1175 33.9600 L11.8890 33.9600 " />
+<path d="M11.8890 33.9600 L12.4365 33.4125 " />
+<path d="M10.5300 33.4800 L11.6200 33.4800 " />
+<path d="M10.0607 33.0107 L10.5300 33.4800 " />
+<path d="M11.6200 33.4800 L12.0893 33.0107 " />
+<path d="M12.0893 33.0107 L12.9259 33.0107 " />
 </g>
 <g style="fill:none;  stroke:#087574; stroke-width:0.2500; stroke-opacity:1;  stroke-linecap:round; stroke-linejoin:round;">
 <path d="M19.7750 29.3550 L19.7750 30.6250 " />
@@ -7748,6 +7761,7 @@
 <circle cx="5.2000" cy="13.9500" r="0.1500" />
 <circle cx="11.1500" cy="92.8000" r="0.1500" />
 <circle cx="10.7500" cy="94.4000" r="0.1500" />
+<circle cx="10.7700" cy="32.8000" r="0.1500" />
 <circle cx="3.8720" cy="11.8001" r="0.1500" />
 <circle cx="14.1250" cy="85.6000" r="0.1500" />
 <circle cx="47.6369" cy="101.4592" r="0.1500" />
@@ -8370,4 +8384,4 @@
 <g style="fill:#FCFDFD; fill-opacity:1.0000; stroke:none;">
 <circle cx="42.4950" cy="105.5400" r="0.4000" />
 </g>
-</svg><text x="30" y="751" font-family="sans-serif" font-size="15" font-weight="400" fill="#4B6267">Integration worktree  /  PCB SHA-256 e5c864967dce</text></svg>
+</svg><text x="30" y="751" font-family="sans-serif" font-size="15" font-weight="400" fill="#4B6267">Integration worktree  /  PCB SHA-256 b2cc7d062805</text></svg>
