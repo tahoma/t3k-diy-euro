@@ -1744,7 +1744,7 @@
         (uuid "3c0e7fd2-3f92-5bbf-92bf-5de2d58f3d9d")
         (property "Reference" "C60" (at 73.66 149.86 0) (effects (font (size 1.1 1.1))))
         (property "Value" "10 nF" (at 73.66 152.40 0) (effects (font (size 1.1 1.1))))
-        (property "Footprint" "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder" (at 68.58 151.13 0) (effects (font (size 1.27 1.27)) (hide yes)))
+        (property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 68.58 151.13 0) (effects (font (size 1.27 1.27)) (hide yes)))
         (property "Datasheet" "" (at 68.58 151.13 0) (effects (font (size 1.27 1.27)) (hide yes)))
         (property "Description" "Optional edge filter. Confirm with encoder and firmware timing." (at 68.58 151.13 0) (effects (font (size 1.27 1.27)) (hide yes)))
         (pin "1" (uuid "cbb1af08-66fb-5f4b-8492-e1c7ab7bdb2a"))

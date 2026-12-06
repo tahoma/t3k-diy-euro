@@ -439,9 +439,18 @@ Refill removes about 0.28 mm of projected In2 return at an existing
 left-output crossing, where nearby return copper still surrounds the
 crossing. Include this area in powered audio checks.
 
+The MID relay’s U2808.6 contact reaches the relocated C2808 in
+2.27 mm on F.Cu. C2808 returns to In1 AGND, and R2856 remains
+open upstream. The optional 10 nF encoder A filter C60 uses a
+hand-solderable 0805 footprint and a nearby DGND stitch. Its
+value and default DNP status are unchanged. The replacement
+3.3 V feed keeps its 0.35 mm width except for a 3.13 mm
+In2 crossing at 0.225 mm between nearby ground vias. Include
+this supply crossing and MID.CV settling in powered checks.
+
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
-| Processing |            107 |            16 |               0 |                    0 |
+| Processing |            107 |            15 |               0 |                    0 |
 | Mono       |            116 |             0 |               0 |                    0 |
 | Stereo     |             92 |            29 |               0 |                    0 |
 
