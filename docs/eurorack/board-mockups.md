@@ -319,10 +319,16 @@ sense frees the shared escape. Its replacement copper includes one
 4.56 mm In2.Cu section. The new SEL.CV and ID via drills clear paste
 by at least 0.46 mm.
 
+THLD.CV now reaches J1.16 in 52.27 mm with a 5.17 mm In2.Cu escape.
+Short LOW and HIGH trace jogs beside a pot mounting tab make room
+for the new run. The pot-reference and display-supply branches remain
+connected. AGND stays within 0.8 mm of all but 0.04 mm of the THLD run.
+The new drill edges clear paste by at least 0.45 mm.
+
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
 | Processing |            107 |            45 |               0 |                    0 |
-| Mono       |            116 |            11 |               0 |                    0 |
+| Mono       |            116 |            10 |               0 |                    0 |
 | Stereo     |             92 |            29 |               0 |                    0 |
 
 Native KiCad DRC with refilled zones confirms the counts above. The
