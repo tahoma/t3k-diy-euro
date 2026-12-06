@@ -3,8 +3,8 @@
   "boards": {
     "processing-v1": {
       "board": "hardware/eurorack/processor/t3k-euro-processor.kicad_pcb",
-      "board_sha256": "4bb08041516e5df339d286528dbe99a553eff7d073d3b295ccf16e3a64a33492",
-      "project_sha256": "37a5c7b3d90850fdf02c8256f982718834a587c28d2466e8af2254246708dbf3",
+      "board_sha256": "4af86c470ac6edfc88ebabb4e23776528a6218176df420ce8aace8d3f451fcd0",
+      "project_sha256": "b788cc1560c19d68357e2ff3e22e3d01a20c1c9ce71b5716c42351dc38293da6",
       "paste": "processing-v1/t3k-euro-processor-F_Paste.gtp",
       "profile": "processing-v1/t3k-euro-processor-Edge_Cuts.gm1",
       "layer": "F.Paste",
@@ -21,8 +21,8 @@
     },
     "mono-v1": {
       "board": "hardware/eurorack/mono-v1-io/t3k-euro-mono-v1-io.kicad_pcb",
-      "board_sha256": "7b3701c784cb5d9fa6af4b968a56134098b2135b6f0fe12ed93d25cb1e8ef1f7",
-      "project_sha256": "d833fd49c15e364df9cf53140ab8fc850193cbb3c8d427363d17c4998335b874",
+      "board_sha256": "c252239e3f192be0c03bb7d75ccc7d99121e39ec74a032fc98106713085c77f5",
+      "project_sha256": "4560c492bef82f3e7a8d6516a38d19356b0be1ebb756b7a3f7431765b2a87466",
       "paste": "mono-v1/t3k-euro-mono-v1-io-B_Paste.gbp",
       "profile": "mono-v1/t3k-euro-mono-v1-io-Edge_Cuts.gm1",
       "layer": "B.Paste",
@@ -33,8 +33,8 @@
     },
     "stereo-v1": {
       "board": "hardware/eurorack/stereo-v1-io/t3k-euro-stereo-v1-io.kicad_pcb",
-      "board_sha256": "32e2bd8a9d7b179cb8a9485a50697379b9e284a783b13d8d88626abe8d7f254b",
-      "project_sha256": "975b25f8d949fe35dfd5ae2952c819adf197124d6db9cd3572cb611da61b1637",
+      "board_sha256": "299a1ceaaaafe5ed56165277fb2d6d90973c3ee7768edf83f73550fca0dae461",
+      "project_sha256": "c081ea58c4109468ff7dfa69a3b6bcc6605b4c7f2284e807602a538736fa8d18",
       "paste": "stereo-v1/t3k-euro-stereo-v1-io-B_Paste.gbp",
       "profile": "stereo-v1/t3k-euro-stereo-v1-io-Edge_Cuts.gm1",
       "layer": "B.Paste",

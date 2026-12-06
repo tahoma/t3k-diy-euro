@@ -112,24 +112,49 @@ J2 encoder escape bottleneck.
 The routing checkpoint adds local receiver branches and BASS ADC continuity
 on Processing. It moves the U2807 feedback resistor R2842 closer to the amp
 and routes threshold CV and right bypass presence. Those presence signals use
-1.84 mm and 10.52 mm of In2.Cu escapes, respectively. Mono adds CV and display
-branches. Its pot-bias feedback and display segment A use local In2.Cu escapes
-of about 6.3 mm and 4.3 mm. Mono's SEL.CV sum still needs a shorter route and
-guard review.
+1.84 mm and 10.52 mm of In2.Cu escapes, respectively. Relay enable,
+attenuated VOL and the left bypass switch each gain a branch with a short
+In2.Cu escape. The shared shunt-enable wiring closes two more branches.
+Its added In2.Cu segments total 19.9 mm and the longest is 6.7 mm.
+The J1.1 pad thermal rotates 45° to restore two spokes in both AGND pours.
+
+Processing routes all three encoder signal paths after moving six resistors
+toward J2. The encoder A pull-up still needs a 3.3 V escape with more paste
+clearance. The DNP capacitors stay where they are. The raw A, B and push
+routes use 4.02, 12.73 and 4.16 mm of In2.Cu. Their filtered paths use
+12.69, 0 and 30.38 mm there. Review the longer escapes and their returns
+before fabrication. The right-codec signal traces and their nearest
+In1.Cu references stay unchanged. The SEL.CV qualification resistor R1132
+moves closer to D1130, closing that control branch.
+
+Mono adds CV and display branches. Pot-bias feedback, display segments A and F,
+and the Q1231 base branch use local In2.Cu escapes of about 6.3, 4.3, 4.7 and
+4.6 mm. A dedicated return keeps J1.22 DGND linked after the display fanout
+changes. Mono’s SEL.CV sum still needs a shorter route and guard review.
+Via moves and reroutes clear the paste apertures. Several branches remain
+open where the drills need a new escape. The closest remaining Mono site
+is about 0.10 mm from the segment E aperture at R1235.
 
 Stereo groups its SEL.CV summing parts. The 17.79 mm summing-node tree stays on
 B.Cu over AGND without vias. Stereo also advances display, control and analog
-wiring. Remaining work on the three boards includes connector and driver pin
-escapes, circuit-local CV feedback on Processing, and reference continuity
-around the remaining layer transitions.
+wiring, including two pot-wiper connections, encoder B, display reset and
+U1104's analog return. The stencil corrections also reopen routes for safer
+via escape. The 1.27 mm pitch of the display-side mate leaves too little
+clearance between pads for a 0.20 mm trace. Taking the display wires around
+the fixed mate requires reflowing the adjacent pot-signal routes.
+Processing still needs shorter local CV feedback paths and more connector
+escapes. Check reference continuity at the remaining layer transitions.
 
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
-| Processing |            107 |            76 |               0 |                    0 |
-| Mono       |            116 |            28 |               0 |                    0 |
-| Stereo     |             92 |            51 |               0 |                    0 |
+| Processing |            107 |            71 |               0 |                    0 |
+| Mono       |            116 |            32 |               0 |                    0 |
+| Stereo     |             92 |            55 |               0 |                    0 |
 
 Native KiCad DRC with refilled zones confirms the counts above. The
+[stencil exporter](../../tools/export_product_stencils.py) checks every
+plated via drill against the actual paste flashes. Both I/O layouts required
+corrections that ordinary connectivity DRC does not report. The
 [footprint-library audit](product-placement.md#footprint-library-audit) records
 the existing board-local differences. Panel registration, all 50 mating
 contacts and standoff registration pass. The bottom PROG reliefs remain

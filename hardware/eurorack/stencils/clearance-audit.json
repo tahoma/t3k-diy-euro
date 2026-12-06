@@ -11,7 +11,7 @@
       "gerber_coordinates": "original PCB coordinate frame, no mirror",
       "paste_apertures": 460,
       "excluded_dnp_apertures": 10,
-      "plated_drills_and_slots": 460,
+      "plated_drills_and_slots": 586,
       "nonplated_drills_and_slots": 1,
       "minimum_gaps": {
         "paste_aperture_to_aperture": {
@@ -64,7 +64,7 @@
       "gerber_coordinates": "original PCB coordinate frame, no mirror",
       "paste_apertures": 303,
       "excluded_dnp_apertures": 0,
-      "plated_drills_and_slots": 330,
+      "plated_drills_and_slots": 500,
       "nonplated_drills_and_slots": 11,
       "minimum_gaps": {
         "paste_aperture_to_aperture": {
@@ -75,10 +75,10 @@
           ]
         },
         "paste_aperture_to_plated_drill": {
-          "gap_mm": 0.197,
+          "gap_mm": 0.101,
           "features": [
-            "U1104@(128.205,-123.605)",
-            "PTH.drl@[(128.473, -124.252)]"
+            "R1235@(112.5425,-43.4)",
+            "PTH.drl@[(112.571, -42.674)]"
           ]
         },
         "paste_aperture_to_unplated_drill": {
@@ -117,14 +117,14 @@
       "gerber_coordinates": "original PCB coordinate frame, no mirror",
       "paste_apertures": 394,
       "excluded_dnp_apertures": 0,
-      "plated_drills_and_slots": 471,
+      "plated_drills_and_slots": 548,
       "nonplated_drills_and_slots": 14,
       "minimum_gaps": {
         "paste_aperture_to_aperture": {
-          "gap_mm": 0.545,
+          "gap_mm": 0.575,
           "features": [
-            "C1223@(110.5875,-29.8)",
-            "U1102@(110.415,-32.045)"
+            "R22@(94.55,-122.0125)",
+            "C22@(93.95,-123.6625)"
           ]
         },
         "paste_aperture_to_plated_drill": {
@@ -149,10 +149,10 @@
           ]
         },
         "paste_aperture_to_through_hole_mask_opening": {
-          "gap_mm": 0.3,
+          "gap_mm": 0.315,
           "features": [
-            "U1104@(114.015,-49.925)",
-            "RV702@(114.0,-47.75)"
+            "R3719@(120.95,-71.3125)",
+            "RV705@(118.8,-71.25)"
           ]
         }
       },
