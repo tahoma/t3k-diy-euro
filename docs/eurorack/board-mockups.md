@@ -408,8 +408,8 @@ The lower VOL ADC link now connects Q2802.1 to Seed socket J30.23.
 It uses 8.07 mm on In2 near the Seed field and keeps both left audio
 paths and SEL ADC copper and returns intact. The adjacent U2804B
 input uses an 8.78 mm In2 crossing with 7.78 mm over In1 analog ground.
-The upstream R2833.2-to-Q2802 leg remains open. Check VOL settling
-and noise with the digital controls active during bench qualification.
+Check VOL settling and noise with the digital controls active during
+bench qualification.
 
 The U2901C reference input is connected. Its new transition clears
 HIGH.CV and retains both relay continuity and the local 2.8 V feed.
@@ -477,9 +477,16 @@ left codec output keep In1 analog return through the areas where
 the combined reflow displaces secondary In2 fill. Check THLD
 settling and audio noise with the digital controls active.
 
+The upper VOL ADC now connects R2833.2 to the existing Q2802
+branch. The 55.16 mm addition uses four vias and 18.52 mm on In2.
+Short local reroutes keep the shunt and adjacent relay signal
+connected. The left codec output keeps its In1 analog return where
+the new route displaces 0.62 mm of secondary In2 fill. Check VOL
+settling and ADC noise with the digital controls active.
+
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
-| Processing |            107 |            12 |               0 |                    0 |
+| Processing |            107 |            11 |               0 |                    0 |
 | Mono       |            116 |             0 |               0 |                    0 |
 | Stereo     |             92 |            29 |               0 |                    0 |
 
