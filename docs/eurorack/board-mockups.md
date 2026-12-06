@@ -108,19 +108,24 @@ The panel SEL.CV summing-node parts also need grouping so the high-impedance
 node can stay short and guarded. Mono has a separate display fanout and
 J2 encoder escape bottleneck.
 
+The routing checkpoint advances local CV receivers and the BASS ADC path on
+Processing, CV and SEL.CV wiring on Mono, and buffered SEL.CV and local analog
+connections on Stereo. All new signal routes use the outer layers. The next
+placement and escape work includes the Processing CV receiver feedback
+loops, the panel SEL.CV high-impedance summing nodes, and Mono’s display and
+encoder fanout.
+
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
-| Processing |            210 |           107 |               0 |                    0 |
-| Mono       |            218 |           116 |               0 |                    0 |
-| Stereo     |            257 |            92 |               0 |                    0 |
+| Processing |            107 |            83 |               0 |                    0 |
+| Mono       |            116 |            31 |               0 |                    0 |
+| Stereo     |             92 |            85 |               0 |                    0 |
 
-Refilled KiCad DRC has no unexplained footprint-library warnings. The
+Native KiCad DRC with refilled zones confirms the counts above. The
 [footprint-library audit](product-placement.md#footprint-library-audit) records
-seven library matches restored and each retained local difference. All
-mates and footprints stay in place. Panel registration passes and native
-stencil apertures are unchanged. The closest new via drills to paste are 0.233 mm
-on Processing, 0.201 mm on Mono and 0.213 mm on Stereo. The provisional
-bottom PROG reliefs remain clear of new copper under
+the existing board-local differences. Footprint and pad positions, board
+outlines, panel registration, and all 50 mating contacts match the placement
+checkpoint. The bottom PROG reliefs remain provisional under
 [#21](https://github.com/tahoma/t3k-diy-euro/issues/21).
 
 Dev v1 and Dev v2 views use their separate KiCad layouts. The Dev v2 mating
