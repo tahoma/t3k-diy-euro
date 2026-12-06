@@ -219,6 +219,10 @@ THLD detector input then connects to R2815 on F.Cu in 2.53 mm, without
 additional drills. The other THLD divider branch remains open. R2907
 and R2908 now connect locally on F.Cu, as do R2909 and R2910 in the
 D2900 qualifier branch. Both repairs fit with the existing via count.
+Rotating R2814 closes the THLD op-amp's noninverting input connection.
+The new 24.17 mm path uses five transitions and 14.09 mm of In2.Cu.
+The gaps in In1 AGND projection are mainly via antipads. The longest
+gap between transitions is 0.36 mm, and the path avoids In1 DGND.
 
 Mono connects the buffered LOW pot normal from U700B to R3710. The
 40.52 mm run stays on the outer layers and leaves the short op-amp
@@ -231,6 +235,10 @@ Both sit within 1 mm of connected DGND for the full run. Moving the
 an 8.10 mm 3.3 V feed, both on the outer layers. The local 3.63 mm DGND
 tie and In2 extension follow the SDA transition without disturbing
 the nearby analog returns. The longer J2-to-driver SDA link is open.
+Swapping the R26 and R1202 sites closes the bypass reference with a
+2.63 mm B.Cu branch. Mono also connects U1104A to the selector enable
+resistor with a 19.60 mm In2 escape. In1 AGND covers 18.56 mm of that
+escape, and the existing guarded SEL input retains its ground coverage.
 
 Stereo connects the SEL.CV analog 3.3 V and qualification supplies and
 ties the upper display-side DGND back to the main digital ground. The
@@ -246,12 +254,18 @@ tap reaches its rail in 5.76 mm, including a 3.25 mm In2.Cu crossover.
 Both pot-reference test points remain. The analog SEL.CV 3 V branch
 uses a 10.2 mm In2 power run. A 1.46 mm B.Cu stitch reconnects the
 nearby DGND fills, and the 17.79 mm guarded summing route stays over AGND.
+Moving R22 beside J21 closes the left gate tip with a 6.44 mm B.Cu
+trace. Moving R20 closes the left toggle input with a 5.38 mm In2.Cu
+escape and a 0.68 mm DGND stitch at SW1. The C20 clamp branch connects
+in 8.93 mm, with 2.59 mm on In2.Cu. A short reroute of SEL contact A
+frees a 3.97 mm B.Cu link for the right bypass reference without a
+via on the reference. The printed rear TP402 and its pad remain in place.
 
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
-| Processing |            107 |            52 |               0 |                    0 |
-| Mono       |            116 |            21 |               0 |                    0 |
-| Stereo     |             92 |            36 |               0 |                    0 |
+| Processing |            107 |            51 |               0 |                    0 |
+| Mono       |            116 |            19 |               0 |                    0 |
+| Stereo     |             92 |            32 |               0 |                    0 |
 
 Native KiCad DRC with refilled zones confirms the counts above. The
 [stencil exporter](../../tools/export_product_stencils.py) checks every

@@ -30,7 +30,7 @@ the Processor J5 rack power inlet. The closest stencil aperture to a through-hol
 mask opening is Mono R1222, which clears J702 by 0.257 mm. The narrowest
 aperture is 0.60 mm. Processing
 also omits ten apertures for five explicitly DNP parts. The closest plated
-drill-to-paste gaps are 0.138 mm on Processing, 0.200 mm on Mono and 0.209 mm
+drill-to-paste gaps are 0.138 mm on Processing, 0.200 mm on Mono and 0.207 mm
 on Stereo. The nearest plated drill to the Mono display segment E resistor
 R1235 clears the paste aperture by 0.387 mm. Foil thickness and any aperture adjustments belong to the
 final CAM review.
