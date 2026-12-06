@@ -52,7 +52,8 @@ and a bounded In2.Cu DGND fill. J2.2 (+12 V) and J2.4 (−12 V) feed the CV inpu
 op amps, rail decouplers and TP1/TP2 via In2.Cu trunks with B.Cu escapes.
 Refilling after routing the two trunks preserves the return paths and the
 In1.Cu analog reference beneath both rack traces. NT1 on Processing remains
-the sole AGND–DGND bond. The separate J1.21 switched 5 V supply still needs routing.
+the sole AGND–DGND bond. J1.21 now supplies switched 5 V through an In2.Cu
+trunk and local outer-layer escapes.
 
 On Processing, all 16 pads of the 2.5 V CV bias net connect to U2902 using F.Cu
 and B.Cu with four layer changes. A local AGND stitch supports the layer
@@ -89,9 +90,35 @@ a roughly 42 mm detour on the A-side op-amp reference branch. Review its
 noise pickup before applying this routing pattern to the other channels.
 [Controls qualification #106](https://github.com/tahoma/t3k-diy-euro/issues/106)
 
-Native KiCad DRC reports zero physical errors and zero schematic mismatches.
-Unrouted connections are down to 210 on Processing, 218 on Mono, and 257 on
-Stereo. The footprint library mismatch warnings are inherited. The provisional
+The next pass routes the front-end ID on all three boards. Mono and Stereo
+now have their full switched 5 V distribution. Mono closes the raw and
+normalled paths on all six parameter inputs and the GAIN, VOL, LOW and HIGH
+attenuated links to J1. Stereo closes all six attenuated links, the encoder,
+display SCL, preset presence and both FX commands. Stereo's display SDA,
+buffered SEL.CV link and right effective bypass still need routing.
+
+Processing routes the filtered encoder outputs to Seed3, the display I²C
+pair, both effective bypass signals, both FX commands and the D25
+expansion and startup-ID node. It advances the CV receiver and shared
+qualification wiring. The low-frequency digital routes and the new
+analog segments stay on the outer layers. Several receiver feedback
+branches still need closer placement. For example, the HIGH PhotoMOS
+output pin U2810.7 is about 72 mm from R2862.1 with the current floorplan.
+The panel SEL.CV summing-node parts also need grouping so the high-impedance
+node can stay short and guarded. Mono has a separate display fanout and
+J2 encoder escape bottleneck.
+
+| Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
+| ---------- | -------------: | ------------: | --------------: | -------------------: |
+| Processing |            210 |           107 |               0 |                    0 |
+| Mono       |            218 |           116 |               0 |                    0 |
+| Stereo     |            257 |            92 |               0 |                    0 |
+
+Refilled KiCad DRC retains the 10 Processing, 38 Mono and 40 Stereo
+footprint-library warnings from placement. All mates, footprints and board
+profiles stay in place, and panel registration still passes. Native stencil
+apertures are unchanged. The closest new via drills to paste are 0.233 mm
+on Processing, 0.201 mm on Mono and 0.213 mm on Stereo. The provisional
 bottom PROG reliefs remain clear of new copper under
 [#21](https://github.com/tahoma/t3k-diy-euro/issues/21).
 
