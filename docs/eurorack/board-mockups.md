@@ -538,9 +538,17 @@ codec copper and measured return overlap are unchanged. Include the
 MID ADC noise and settling checks with the nearby digital supplies
 active.
 
+The MID bias divider reaches U2809.5. Its routed net measures
+92.20 mm, including 40.43 mm on In2 and twelve vias. Local power
+crossovers preserve the −12 V, 5 V and VIN feed widths. The right
+codec input changes at one transition. A separate AGND stitch
+restores the nearby analog return and keeps the analog and digital
+grounds joined at NT1. Exercise MID settling and the right audio
+input during powered checks.
+
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
-| Processing |            107 |             4 |               0 |                    0 |
+| Processing |            107 |             3 |               0 |                    0 |
 | Mono       |            116 |             0 |               0 |                    0 |
 | Stereo     |             92 |            29 |               0 |                    0 |
 
