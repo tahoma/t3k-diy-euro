@@ -214,10 +214,7 @@ divider to the sense pins is open. Turning R2850 in its current footprint
 opens two short top-layer links in the MID receiver. The adjacent 2.5 V
 reference stays on the outer layers.
 
-Processing moves R2856 beside R2855 to close the 1.59 mm top-layer MID
-feedback link. The adjacent encoder A and SEL.CV presence routes use
-1.21 mm and 4.53 mm of In2.Cu to clear the new resistor position. The
-codec and SEL ADC ground references match their prior coverage. Moving
+Processing routes the MID relay filter beside U2808. Moving
 R2839 toward its LOW op-amp stage frees a nearby seat for R2815. The
 THLD detector input then connects to R2815 on F.Cu in 2.53 mm, without
 additional drills. The other THLD divider branch remains open. R2907
@@ -538,15 +535,6 @@ codec copper and measured return overlap are unchanged. Include the
 MID ADC noise and settling checks with the nearby digital supplies
 active.
 
-The MID bias divider reaches U2809.5. Its routed net measures
-92.20 mm, including 40.43 mm on In2 and twelve vias. Local power
-crossovers preserve the −12 V, 5 V and VIN feed widths. The right
-codec input changes at one transition. A separate AGND stitch
-restores the nearby analog return and keeps the analog and digital
-grounds joined at NT1. About 13.6 mm of MID routing on the rear
-and In2 lies outside the 0.65 mm AGND proximity envelope.
-Exercise MID settling and the right audio input during powered checks.
-
 The shared CV relay and shunt controls shed 99.36 mm of redundant
 copper and 17 vias. All pads on both networks remain connected.
 The codec routes and their measured analog plane coverage stay
@@ -569,11 +557,24 @@ ground pads. A small In1 AGND extension restores reference
 under the right codec output. The codec traces and their
 reference coverage pass comparison after refill. Include
 HIGH settling and right audio noise in powered qualification.
-The MID relay input is the only remaining Processing open.
+
+Processing closes the final MID relay input. R2856 sits beside
+U2808, and the filtered node including C2808 uses 8.41 mm on the
+outer layers. The driven op-amp output reaches R2856 over
+84.46 mm, including 18.75 mm on In2. Moving R2850 and R2851 near
+U2809 shortens its noninverting bias branch from 92.20 mm to 7.91 mm,
+all on the outer layers. Local 2.8 V and 5 V rail jogs preserve the
+supply widths. The shared rail qualification signal uses a 4.33 mm
+In2 crossover. The codec paths retain their primary In1 references.
+The panel-ID routing, mounting keepout and PROG
+reliefs are unchanged. Include MID noise, settling and rail
+supervisor behavior in powered qualification.
+See [#106](https://github.com/tahoma/t3k-diy-euro/issues/106) and
+[#128](https://github.com/tahoma/t3k-diy-euro/issues/128).
 
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
-| Processing |            107 |             1 |               0 |                    0 |
+| Processing |            107 |             0 |               0 |                    0 |
 | Mono       |            116 |             0 |               0 |                    0 |
 | Stereo     |             92 |            29 |               0 |                    0 |
 
