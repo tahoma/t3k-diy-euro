@@ -507,9 +507,15 @@ ground throughout the jog. The optional encoder push filter C62
 moves to the rear near its existing push trace. It uses the same
 0603 no-paste land as C60 and stays DNP in standard builds.
 
+The THLD relay’s U2802.5 output now reaches R2821.1 across
+43.98 mm of outer-layer copper and four vias. Local reroutes keep
+SEL.CV and bypass presence, MIDI detect, and Panel ID connected.
+The left codec copper and its reference coverage are unchanged.
+Check THLD settling with bypass and the presence inputs exercised.
+
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
-| Processing |            107 |             8 |               0 |                    0 |
+| Processing |            107 |             7 |               0 |                    0 |
 | Mono       |            116 |             0 |               0 |                    0 |
 | Stereo     |             92 |            29 |               0 |                    0 |
 
