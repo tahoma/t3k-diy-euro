@@ -624,11 +624,15 @@ Segment D now follows the west corridor to the existing R1234 site.
 The route is 82.66 mm long, with 46.02 mm on In2.Cu and 13 vias. The
 adjacent digit gate shifts locally while retaining its four terminals.
 The THLD crossover stays connected through a 17.62 mm rethread. The
-left rail, clock and audio circuits retain continuity. The west clock
-and data traces have local decreases in direct DGND projection. The
-longest are 5.70 mm on SCL and 4.73 mm on SDA. Include these sections and
-the display load in powered audio noise and bus checks. The native
-stencil and mating checks pass. All three boards are fully routed.
+left rail, clock and audio circuits retain continuity. A local In2.Cu
+DGND patch ties into the existing display return and adds 3.13 mm of
+direct coverage under D on B.Cu, including R1234. A short D jog restores
+0.74 mm of combined SDA coverage relative to the first closed route.
+The longest remaining changes in direct DGND projection are 5.70 mm on
+SCL and 4.73 mm on SDA. SCL's west F.Cu span has In1.Cu AGND beneath it.
+Check audio noise, selector settling, and display bus operation with the
+display scanning in [#39](https://github.com/tahoma/t3k-diy-euro/issues/39).
+The native stencil and mating checks pass. All three boards are fully routed.
 
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
