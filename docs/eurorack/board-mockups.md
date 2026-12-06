@@ -32,10 +32,16 @@ in the remaining area around the two single-row Seed3 socket strips.
 [Editable floorplan](figures/product-floorplan.svg) ·
 [Floorplan generator](figures/render-product-floorplan.py)
 
-The product images below use the unrouted #35 floorplan. Layer views show
-lands and holes that are present at this stage. Dev v1 and the standalone
-Dev v2 views use their separate KiCad layouts. Dev v2's mating transfer is
-tracked in [#112](https://github.com/tahoma/t3k-diy-euro/issues/112).
+The product images use the #35 floorplan. [#36](https://github.com/tahoma/t3k-diy-euro/issues/36)
+starts with both raw ±12 V feeds from J5 to the Processor protection diodes.
+The feeds use 0.50 mm In2.Cu trunks and short F.Cu escapes from 0.70/0.30 mm
+through vias. The initial rails pass a 0.20 mm copper-clearance rule and the
+0.50 mm copper-to-edge rule. This completes the five raw-rail connections.
+Return planes and regulated-power distribution remain open. Copper near
+the bottom PROG reliefs stays provisional under [#21](https://github.com/tahoma/t3k-diy-euro/issues/21).
+
+Dev v1 and Dev v2 views use their separate KiCad layouts. The Dev v2 mating
+transfer is tracked in [#112](https://github.com/tahoma/t3k-diy-euro/issues/112).
 
 ## Copper layers
 

@@ -3,7 +3,7 @@
   "boards": {
     "processing-v1": {
       "board": "hardware/eurorack/processor/t3k-euro-processor.kicad_pcb",
-      "board_sha256": "6e69273203cfe058309f7d9365134f762b31aec19ef49004258b808b79612b68",
+      "board_sha256": "7ad420aec6072106c966a3a515b29d213fb2ec2b55b58321a7a752b6c76267d3",
       "project_sha256": "37a5c7b3d90850fdf02c8256f982718834a587c28d2466e8af2254246708dbf3",
       "paste": "processing-v1/t3k-euro-processor-F_Paste.gtp",
       "profile": "processing-v1/t3k-euro-processor-Edge_Cuts.gm1",

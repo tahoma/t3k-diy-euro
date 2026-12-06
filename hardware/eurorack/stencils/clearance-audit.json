@@ -11,7 +11,7 @@
       "gerber_coordinates": "original PCB coordinate frame, no mirror",
       "paste_apertures": 460,
       "excluded_dnp_apertures": 10,
-      "plated_drills_and_slots": 111,
+      "plated_drills_and_slots": 114,
       "nonplated_drills_and_slots": 1,
       "minimum_gaps": {
         "paste_aperture_to_aperture": {
@@ -22,10 +22,10 @@
           ]
         },
         "paste_aperture_to_plated_drill": {
-          "gap_mm": 0.74684,
+          "gap_mm": 0.25,
           "features": [
-            "R2815@(120.8875,-136.7)",
-            "PTH.drl@[(121.62, -135.006)]"
+            "D81@(130.0,-45.9)",
+            "PTH.drl@[(131.0, -45.9)]"
           ]
         },
         "paste_aperture_to_unplated_drill": {
