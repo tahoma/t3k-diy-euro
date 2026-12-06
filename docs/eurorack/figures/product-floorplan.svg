@@ -322,7 +322,7 @@
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(92.800 109.100) rotate(-90)"><title>U2805 · VOL receiver</title></rect>
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(79.200 71.100) rotate(-0)"><title>U2804 · VOL receiver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(97.000 114.300) rotate(-90)"><title>R2821 · THRSH receiver</title></rect>
-<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(112.200 131.100) rotate(-90)"><title>R2870 · HIGH receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(99.350 34.350) rotate(-0)"><title>R2870 · HIGH receiver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(104.600 139.700) rotate(-90)"><title>R2822 · THRSH receiver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(78.400 103.100) rotate(-90)"><title>Q2802 · VOL receiver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(78.600 106.100) rotate(-0)"><title>R2804 · GAIN receiver</title></rect>
@@ -403,10 +403,10 @@
 <text x="94" y="112.746" fill="#e0e7ec" class="seed" text-anchor="middle">Seed3</text>
 <text x="154" y="19" text-anchor="middle" class="board">euT3Ks Stereo I/O</text>
 <polygon points="129.250,30.500 178.750,30.500 178.750,146.000 160.750,146.000 160.750,137.500 147.250,137.500 147.250,146.000 129.250,146.000 129.250,30.500" fill="#22373c" stroke="#789398" stroke-width=".26"/>
-<rect x="-4.56" y="-2.49" width="9.12" height="4.98" rx=".65" fill="#e0e7ec" transform="translate(137.525 139.85) rotate(90.0)"/>
 <circle cx="160.35" cy="64.9" r="2.95" fill="none" stroke="#e0e7ec" stroke-width=".34" stroke-dasharray=".7 .5"/>
-<rect x="-4.56" y="-2.49" width="9.12" height="4.98" rx=".65" fill="#e0e7ec" transform="translate(170.475 139.85) rotate(-90.0)"/>
 <rect x="-7.1" y="-2.49" width="14.2" height="4.98" rx=".65" fill="#e0e7ec" transform="translate(142.4 43.0) rotate(-0.0)"/>
+<rect x="-4.56" y="-2.49" width="9.12" height="4.98" rx=".65" fill="#e0e7ec" transform="translate(137.525 139.85) rotate(90.0)"/>
+<rect x="-4.56" y="-2.49" width="9.12" height="4.98" rx=".65" fill="#e0e7ec" transform="translate(170.475 139.85) rotate(-90.0)"/>
 <g fill="#ef9297">
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(176.550 137.500) rotate(-180)"><title>Q702 · BYP.R output</title></rect>
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(136.000 129.000) rotate(-0)"><title>SW1 · Left bypass controls</title></rect>
@@ -414,6 +414,7 @@
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(160.000 129.000) rotate(-0)"><title>SW2 · Right bypass controls</title></rect>
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(172.000 129.000) rotate(-180)"><title>J27 · Right bypass controls</title></rect>
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(141.400 129.000) rotate(-0)"><title>D1200 · FX left</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(140.900 116.100) rotate(-0)"><title>D22 · Left bypass controls</title></rect>
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(143.550 137.500) rotate(-180)"><title>Q1 · Left bypass controls</title></rect>
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(148.000 129.000) rotate(-180)"><title>J21 · Left bypass controls</title></rect>
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(165.400 129.000) rotate(-0)"><title>D1210 · FX right</title></rect>
@@ -423,7 +424,7 @@
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(164.250 133.900) rotate(-180)"><title>R52 · Right bypass controls</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(141.750 135.400) rotate(-0)"><title>TP201 · Left bypass controls</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(175.350 128.500) rotate(-0)"><title>TP251 · Right bypass controls</title></rect>
-<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(158.250 129.700) rotate(90)"><title>R1211 · FX right</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(158.250 129.700) rotate(-270)"><title>R1211 · FX right</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(158.250 126.100) rotate(-90)"><title>R1212 · FX right</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(132.150 126.700) rotate(-90)"><title>R25 · Left bypass controls</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(136.350 123.400) rotate(-90)"><title>D20 · Left bypass controls</title></rect>
@@ -439,7 +440,6 @@
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(141.150 118.300) rotate(-180)"><title>R23 · Left bypass controls</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(164.250 132.100) rotate(-0)"><title>C50 · Right bypass controls</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(141.150 120.100) rotate(-0)"><title>C21 · Left bypass controls</title></rect>
-<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(140.900 116.100) rotate(-0)"><title>D22 · Left bypass controls</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(168.450 129.400) rotate(-90)"><title>R57 · Right bypass controls</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(139.950 132.400) rotate(-0)"><title>D21 · Left bypass controls</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(138.750 128.800) rotate(-90)"><title>Q1200 · FX left</title></rect>
@@ -463,7 +463,7 @@
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(143.550 129.400) rotate(-90)"><title>R27 · Left bypass controls</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(133.950 126.700) rotate(-90)"><title>C22 · Left bypass controls</title></rect>
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(141.150 124.000) rotate(-180)"><title>U3 · Left bypass controls</title></rect>
-<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(175.950 118.300) rotate(90)"><title>R51 · Right bypass controls</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(175.950 118.300) rotate(-270)"><title>R51 · Right bypass controls</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(157.650 123.400) rotate(-180)"><title>R63 · Right bypass controls</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(174.450 124.600) rotate(90)"><title>D51 · Right bypass controls</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(174.750 131.500) rotate(-90)"><title>R704 · BYP.R output</title></rect>
@@ -483,7 +483,7 @@
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(163.650 107.800) rotate(-0)"><title>R217 · Right audio stage</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(157.050 109.000) rotate(-180)"><title>R215 · Right audio stage</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(163.650 120.100) rotate(-0)"><title>C214 · Right audio stage</title></rect>
-<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(154.650 115.000) rotate(90)"><title>R213 · Right audio stage</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(154.650 115.000) rotate(-270)"><title>R213 · Right audio stage</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(160.050 106.900) rotate(-180)"><title>R214 · Right audio stage</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(168.750 115.000) rotate(-90)"><title>C211 · Right audio stage</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(169.650 111.400) rotate(90)"><title>R216 · Right audio stage</title></rect>
@@ -523,7 +523,7 @@
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(151.050 98.200) rotate(-180)"><title>R3714 · THRSH and MID</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(166.650 100.900) rotate(-90)"><title>R3716 · VOL and HIGH</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(141.450 104.200) rotate(-0)"><title>TP707 · GAIN and LOW</title></rect>
-<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(136.650 83.200) rotate(90)"><title>R3701 · GAIN and LOW</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(136.650 83.200) rotate(-270)"><title>R3701 · GAIN and LOW</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(166.650 104.200) rotate(-0)"><title>TP711 · VOL and HIGH</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(138.150 31.600) rotate(-0)"><title>R1230 · CV / control</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(151.350 90.100) rotate(-0)"><title>TP703 · THRSH and MID</title></rect>
@@ -535,7 +535,7 @@
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(146.550 64.300) rotate(-180)"><title>U1230 · CV / control</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(151.950 83.200) rotate(-90)"><title>R3704 · THRSH and MID</title></rect>
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(169.350 75.400) rotate(-90)"><title>U702 · VOL and HIGH</title></rect>
-<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(142.650 83.200) rotate(90)"><title>R3703 · GAIN and LOW</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(142.650 83.200) rotate(-270)"><title>R3703 · GAIN and LOW</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(173.250 76.900) rotate(-90)"><title>C705 · VOL and HIGH</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(156.750 100.900) rotate(-90)"><title>R3715 · THRSH and MID</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(172.050 100.900) rotate(-90)"><title>R3717 · VOL and HIGH</title></rect>
@@ -560,7 +560,7 @@
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(169.050 38.450) rotate(-90)"><title>SW31 · SEL encoder</title></rect>
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(140.450 37.050) rotate(-0)"><title>DS1230 · Preset display and driver</title></rect>
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(155.600 38.450) rotate(-180)"><title>J1101 · SEL.CV input</title></rect>
-<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(156.450 59.800) rotate(90)"><title>R1239 · Preset display and driver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(156.450 59.800) rotate(-270)"><title>R1239 · Preset display and driver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(136.350 56.800) rotate(-90)"><title>R1241 · Preset display and driver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(141.000 69.500) rotate(-180)"><title>R1235 · Preset display and driver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(138.000 63.000) rotate(-90)"><title>R1237 · Preset display and driver</title></rect>
@@ -605,7 +605,7 @@
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(132.450 44.500) rotate(90)"><title>U1101 · Local supply and references</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(171.750 63.100) rotate(-90)"><title>R3721 · Pot references</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(172.050 68.500) rotate(-90)"><title>R3723 · Pot references</title></rect>
-<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(146.550 51.100) rotate(90)"><title>U1100 · Local supply and references</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(146.550 51.100) rotate(-270)"><title>U1100 · Local supply and references</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(152.875 62.125) rotate(-0)"><title>R1106 · Local supply and references</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(166.050 70.300) rotate(-0)"><title>TP714 · Pot references</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(160.650 69.400) rotate(-0)"><title>TP713 · Pot references</title></rect>
@@ -631,9 +631,9 @@
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(156.250 45.250) rotate(-180)"><title>C1103 · Local supply and references</title></rect>
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(167.250 61.900) rotate(-180)"><title>U704 · Pot references</title></rect>
 </g>
+<text x="142.4" y="43.72" class="mate" text-anchor="middle">J1</text>
 <text x="137.525" y="140.57" class="mate" text-anchor="middle">J2</text>
 <text x="170.475" y="140.57" class="mate" text-anchor="middle">J3</text>
-<text x="142.4" y="43.72" class="mate" text-anchor="middle">J1</text>
 <circle cx="9" cy="155.5" r=".85" fill="#4fb5a1"/>
 <text x="11.5" y="156.5" class="meta">CV / control</text>
 <circle cx="71" cy="155.5" r=".85" fill="#e8bc66"/>

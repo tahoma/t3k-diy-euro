@@ -223,6 +223,9 @@ Rotating R2814 closes the THLD op-amp's noninverting input connection.
 The new 24.17 mm path uses five transitions and 14.09 mm of In2.Cu.
 The gaps in In1 AGND projection are mainly via antipads. The longest
 gap between transitions is 0.36 mm, and the path avoids In1 DGND.
+R2870 moves alongside the matching 22 kΩ R2858 pull-down on the shared
+CV shunt line. Both resistors retain their connections to the same nets.
+The new ties use 3.47 mm of F.Cu with no additional drills.
 
 Mono connects the buffered LOW pot normal from U700B to R3710. The
 40.52 mm run stays on the outer layers and leaves the short op-amp
@@ -239,6 +242,9 @@ Swapping the R26 and R1202 sites closes the bypass reference with a
 2.63 mm B.Cu branch. Mono also connects U1104A to the selector enable
 resistor with a 19.60 mm In2 escape. In1 AGND covers 18.56 mm of that
 escape, and the existing guarded SEL input retains its ground coverage.
+The C707/R3723 potentiometer reference damping branch connects in 18.19 mm.
+Its 12.10 mm In2.Cu segment stays beside connected AGND, with 0.274 mm
+from the routed copper to the M2 keepout.
 
 Stereo connects the SEL.CV analog 3.3 V and qualification supplies and
 ties the upper display-side DGND back to the main digital ground. The
@@ -260,12 +266,15 @@ escape and a 0.68 mm DGND stitch at SW1. The C20 clamp branch connects
 in 8.93 mm, with 2.59 mm on In2.Cu. A short reroute of SEL contact A
 frees a 3.97 mm B.Cu link for the right bypass reference without a
 via on the reference. The printed rear TP402 and its pad remain in place.
+Both U1101 cathode branches in the SEL qualification circuit now
+connect. They total 21.71 mm, using 1.75 mm of In2.Cu and four vias.
+Of that length, 21.52 mm stays within 0.80 mm of connected AGND.
 
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
-| Processing |            107 |            51 |               0 |                    0 |
-| Mono       |            116 |            19 |               0 |                    0 |
-| Stereo     |             92 |            32 |               0 |                    0 |
+| Processing |            107 |            50 |               0 |                    0 |
+| Mono       |            116 |            18 |               0 |                    0 |
+| Stereo     |             92 |            30 |               0 |                    0 |
 
 Native KiCad DRC with refilled zones confirms the counts above. The
 [stencil exporter](../../tools/export_product_stencils.py) checks every
@@ -324,7 +333,7 @@ Stereo prints all 38 front through-hole and mechanical references. Its
 rear prints all 12 SMT IC IDs and 21 test-point IDs.
 
 Processing prints all 15 rear through-hole, standoff and probe IDs. The
-SMT face has 17 IC and probe references or locators and 42 passive references.
+SMT face has 17 IC and probe references or locators and 41 passive references.
 Use the fabrication view for U2804, U2806, U2808, U2810, U2900, U2902, U2903,
 TP201 and TP203 where the front legend has insufficient room. TP201 also has
 its printed reference on the physical rear probe face.
