@@ -550,12 +550,24 @@ Exercise MID settling and the right audio input during powered checks.
 The shared CV relay and shunt controls shed 99.36 mm of redundant
 copper and 17 vias. All pads on both networks remain connected.
 The codec routes and their measured analog plane coverage stay
-intact. The remaining Processing opens are the MID relay input
-and both HIGH relay outputs.
+intact.
+
+The HIGH relay output U2810.7 now reaches R2861.1 and R2862.1.
+The 100.25 mm path includes 16.09 mm on In2 and nineteen vias.
+All of its In2 copper lies within 0.65 mm of AGND. About 10.75 mm
+on the outer layers falls outside that envelope. C61 moves beside
+the encoder B trace on the rear, using the same optional 0603
+no-paste footprint as C60 and C62. D25 moves to F.Cu, with a small
+ADC jog and a 0.15 mm move of R2869 to retain clearance. A
+ground-only In1 stitch reconnects the lower digital return with
+all 28 DGND pads continuous. Codec copper and its measured plane
+coverage stay intact. Include HIGH settling with digital activity
+in powered qualification. The remaining Processing opens are the
+MID relay input and the second HIGH relay output.
 
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
-| Processing |            107 |             3 |               0 |                    0 |
+| Processing |            107 |             2 |               0 |                    0 |
 | Mono       |            116 |             0 |               0 |                    0 |
 | Stereo     |             92 |            29 |               0 |                    0 |
 

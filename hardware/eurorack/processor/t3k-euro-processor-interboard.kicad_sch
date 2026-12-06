@@ -1794,7 +1794,7 @@
         (uuid "18f02737-d69d-54b3-a202-18fa9ee3e986")
         (property "Reference" "C61" (at 149.86 149.86 0) (effects (font (size 1.1 1.1))))
         (property "Value" "10 nF" (at 149.86 152.40 0) (effects (font (size 1.1 1.1))))
-        (property "Footprint" "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder" (at 144.78 151.13 0) (effects (font (size 1.27 1.27)) (hide yes)))
+        (property "Footprint" "T3K_Processor:C_0603_1608Metric_HandSolder_NoPaste" (at 144.78 151.13 0) (effects (font (size 1.27 1.27)) (hide yes)))
         (property "Datasheet" "" (at 144.78 151.13 0) (effects (font (size 1.27 1.27)) (hide yes)))
         (property "Description" "Optional edge filter. Confirm with encoder and firmware timing." (at 144.78 151.13 0) (effects (font (size 1.27 1.27)) (hide yes)))
         (pin "1" (uuid "2d986e6a-ff11-5000-908a-3ceb6cf18b92"))
