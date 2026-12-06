@@ -531,9 +531,16 @@ return keep both analog ground paths connected. Codec copper is
 unchanged. Check selection accuracy and jitter across all 61
 positions as part of powered SEL.CV qualification.
 
+Moving R2857 next to the MID relay shortens U2808.5 to R2857.1
+to 2.50 mm. Its ADC side reaches Q2804 over 53.07 mm, including
+22.67 mm on In2. The −12 V trunk retains its 0.40 mm width. The
+codec copper and measured return overlap are unchanged. Include the
+MID ADC noise and settling checks with the nearby digital supplies
+active.
+
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
-| Processing |            107 |             5 |               0 |                    0 |
+| Processing |            107 |             4 |               0 |                    0 |
 | Mono       |            116 |             0 |               0 |                    0 |
 | Stereo     |             92 |            29 |               0 |                    0 |
 
