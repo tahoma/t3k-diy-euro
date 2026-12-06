@@ -572,11 +572,21 @@ supervisor behavior in powered qualification.
 See [#106](https://github.com/tahoma/t3k-diy-euro/issues/106) and
 [#128](https://github.com/tahoma/t3k-diy-euro/issues/128).
 
+Stereo connects the THLD attenuator, both CV follower feedback
+loops, pot supply ESR and positive reference feedback. The
+panel-ID resistor sits beside its quiet return. LOW.CV and HIGH.CV
+reach the attenuators, and the left digit’s first driver branch is
+connected. The selector’s LED, rail supervisor and second reference
+are routed. A west-side DGND corridor restores the display clock
+reference. The bypass legs, encoder push and remaining display
+segments are still in routing. The new geometry passes the native
+stencil and mating checks.
+
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
 | Processing |            107 |             0 |               0 |                    0 |
 | Mono       |            116 |             0 |               0 |                    0 |
-| Stereo     |             92 |            29 |               0 |                    0 |
+| Stereo     |             92 |            16 |               0 |                    0 |
 
 Native KiCad DRC with refilled zones confirms the counts above. The
 [stencil exporter](../../tools/export_product_stencils.py) checks every
