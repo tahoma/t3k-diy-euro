@@ -43,7 +43,7 @@
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(23.830 90.100) rotate(-0)"><title>TP701 · GAIN and LOW</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(37.330 96.400) rotate(-180)"><title>R3714 · THRSH and MID</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(31.330 96.400) rotate(-180)"><title>R3713 · THRSH and MID</title></rect>
-<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(20.530 76.000) rotate(-180)"><title>C700 · GAIN and LOW</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(30.100 63.050) rotate(-0)"><title>C700 · GAIN and LOW</title></rect>
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(21.430 71.200) rotate(-90)"><title>U700 · GAIN and LOW</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(41.530 100.600) rotate(-0)"><title>TP710 · THRSH and MID</title></rect>
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(34.030 71.200) rotate(-90)"><title>U701 · THRSH and MID</title></rect>
@@ -57,7 +57,7 @@
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(16.030 100.900) rotate(90)"><title>R3710 · GAIN and LOW</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(34.930 78.100) rotate(-180)"><title>C703 · THRSH and MID</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(18.430 96.700) rotate(-180)"><title>R3712 · GAIN and LOW</title></rect>
-<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(20.530 78.100) rotate(-180)"><title>C701 · GAIN and LOW</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(17.650 69.500) rotate(-90)"><title>C701 · GAIN and LOW</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(44.830 138.100) rotate(-0)"><title>TP2 · Processing board interface</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(49.930 101.500) rotate(-0)"><title>TP712 · VOL and HIGH</title></rect>
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(46.630 75.400) rotate(-90)"><title>U702 · VOL and HIGH</title></rect>
@@ -74,7 +74,7 @@
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(49.330 129.100) rotate(-180)"><title>Q1101 · Plug detection and panel flag</title></rect>
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(43.830 38.450) rotate(-90)"><title>SW31 · SEL encoder</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(51.780 109.350) rotate(-90)"><title>R1113 · Plug detection and panel flag</title></rect>
-<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(28.030 48.400) rotate(-180)"><title>R1231 · Preset display and driver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(29.700 87.000) rotate(90)"><title>R1231 · Preset display and driver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(27.130 100.900) rotate(-180)"><title>R1109 · Guarded input and buffer</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(34.330 103.900) rotate(-0)"><title>C1105 · Guarded input and buffer</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(31.030 105.700) rotate(-90)"><title>D1102 · Guarded input and buffer</title></rect>
@@ -86,7 +86,7 @@
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(30.730 38.500) rotate(-180)"><title>Q1231 · Preset display and driver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(39.130 45.100) rotate(-180)"><title>C1223 · Display</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(39.730 39.100) rotate(-0)"><title>C1220 · Display</title></rect>
-<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(35.530 33.100) rotate(90)"><title>R1237 · Preset display and driver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(20.700 78.750) rotate(-180)"><title>R1237 · Preset display and driver</title></rect>
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(29.530 114.100) rotate(-90)"><title>U1102 · Guarded input and buffer</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(33.730 34.900) rotate(-90)"><title>R1238 · Preset display and driver</title></rect>
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(27.730 78.700) rotate(-90)"><title>U1230 · Preset display and driver</title></rect>
@@ -94,12 +94,12 @@
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(33.730 38.500) rotate(-90)"><title>C1222 · Preset display and driver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(25.630 115.000) rotate(-90)"><title>D1101 · Guarded input and buffer</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(49.330 109.300) rotate(-90)"><title>R1119 · Plug detection and panel flag</title></rect>
-<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(31.630 45.450) rotate(-0)"><title>R1235 · Preset display and driver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(20.700 76.200) rotate(-180)"><title>R1235 · Preset display and driver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(36.730 132.400) rotate(-180)"><title>R1122 · Plug detection and panel flag</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(44.230 105.400) rotate(-90)"><title>R1121 · Plug detection and panel flag</title></rect>
-<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(28.030 46.600) rotate(-0)"><title>R1236 · Preset display and driver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(18.000 78.750) rotate(90)"><title>R1236 · Preset display and driver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(36.730 110.200) rotate(90)"><title>R1108 · Guarded input and buffer</title></rect>
-<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(31.930 34.900) rotate(-90)"><title>R1233 · Preset display and driver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(27.150 85.950) rotate(90)"><title>R1233 · Preset display and driver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(42.430 40.000) rotate(-90)"><title>R1222 · Display</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(28.030 33.100) rotate(-0)"><title>Q1232 · Preset display and driver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(44.830 140.800) rotate(-0)"><title>TP401 · Panel ID</title></rect>
@@ -113,10 +113,10 @@
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(45.730 123.700) rotate(-180)"><title>U1104 · Plug detection and panel flag</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(31.930 32.200) rotate(-0)"><title>R1242 · Preset display and driver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(49.930 114.400) rotate(-90)"><title>R1115 · Plug detection and panel flag</title></rect>
-<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(24.130 34.000) rotate(-0)"><title>R1234 · Preset display and driver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(18.300 82.500) rotate(-180)"><title>R1234 · Preset display and driver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(18.430 38.500) rotate(-90)"><title>R1239 · Preset display and driver</title></rect>
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(39.730 42.100) rotate(-90)"><title>U1221 · Display</title></rect>
-<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(21.430 33.100) rotate(-90)"><title>R1232 · Preset display and driver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(26.700 83.250) rotate(-180)"><title>R1232 · Preset display and driver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(46.930 118.000) rotate(-180)"><title>D1103 · Plug detection and panel flag</title></rect>
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(40.030 111.100) rotate(-90)"><title>U1106 · Plug detection and panel flag</title></rect>
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(39.130 117.100) rotate(-90)"><title>U1105 · Plug detection and panel flag</title></rect>
@@ -197,7 +197,7 @@
 <g fill="#6ba9ed">
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(110.800 56.100) rotate(-90)"><title>D82 · Rack power</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(110.000 51.300) rotate(-90)"><title>D80 · Rack power</title></rect>
-<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(99.000 42.100) rotate(-0)"><title>R2906 · Reference and rail qualification</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(99.000 42.100) rotate(-180)"><title>R2906 · Reference and rail qualification</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(88.000 52.100) rotate(-90)"><title>D2900 · Reference and rail qualification</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(91.000 77.500) rotate(-0)"><title>R2903 · Reference and rail qualification</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(107.400 37.500) rotate(-90)"><title>R2900 · Reference and rail qualification</title></rect>
@@ -227,7 +227,7 @@
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(109.000 75.100) rotate(-0)"><title>Q2901 · Reference and rail qualification</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(93.800 49.900) rotate(-90)"><title>C2902 · Reference and rail qualification</title></rect>
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(109.400 61.500) rotate(-0)"><title>U2903 · Reference and rail qualification</title></rect>
-<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(103.800 37.500) rotate(-90)"><title>R2902 · Reference and rail qualification</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(104.750 34.890) rotate(-180)"><title>R2902 · Reference and rail qualification</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(94.000 34.100) rotate(-0)"><title>R5 · Seed3 carrier and power</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(108.200 56.900) rotate(-90)"><title>D2901 · Reference and rail qualification</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(95.000 66.900) rotate(-0)"><title>C2900 · Reference and rail qualification</title></rect>
@@ -308,7 +308,7 @@
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(97.000 93.900) rotate(-90)"><title>C2802 · THRSH receiver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(78.600 107.900) rotate(-0)"><title>R2805 · GAIN receiver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(91.000 118.500) rotate(-90)"><title>R2814 · THRSH receiver</title></rect>
-<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(95.600 39.500) rotate(-0)"><title>R2850 · MID receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(95.600 39.500) rotate(-180)"><title>R2850 · MID receiver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(88.200 139.100) rotate(-0)"><title>R2820 · THRSH receiver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(78.600 115.500) rotate(-0)"><title>R2830 · VOL receiver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(94.000 116.500) rotate(-0)"><title>Q2801 · THRSH receiver</title></rect>
@@ -352,7 +352,7 @@
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(87.600 85.700) rotate(-90)"><title>R2808 · GAIN receiver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(102.000 39.300) rotate(-90)"><title>R2848 · MID receiver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(110.000 96.100) rotate(-0)"><title>Q2804 · MID receiver</title></rect>
-<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(75.800 113.300) rotate(-90)"><title>R2826 · VOL receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(75.965 113.300) rotate(-90)"><title>R2826 · VOL receiver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(109.400 109.500) rotate(-0)"><title>R2853 · MID receiver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(110.400 123.900) rotate(-90)"><title>R2868 · HIGH receiver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(83.500 123.750) rotate(-90)"><title>R61 · Front-end connectors</title></rect>
@@ -566,7 +566,7 @@
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(138.000 63.000) rotate(-90)"><title>R1237 · Preset display and driver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(145.000 70.500) rotate(-180)"><title>R1232 · Preset display and driver</title></rect>
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(175.050 46.600) rotate(-180)"><title>Q1101 · Plug detection and panel flag</title></rect>
-<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(146.750 57.250) rotate(-90)"><title>R1231 · Preset display and driver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(154.400 58.460) rotate(-90)"><title>R1231 · Preset display and driver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(156.250 56.125) rotate(-90)"><title>C1105 · Guarded input and buffer</title></rect>
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(167.000 38.875) rotate(-0)"><title>U1104 · Plug detection and panel flag</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(152.875 34.750) rotate(-90)"><title>R1116 · Plug detection and panel flag</title></rect>
@@ -581,7 +581,7 @@
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(162.125 33.625) rotate(-180)"><title>D1104 · Plug detection and panel flag</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(175.375 67.375) rotate(-0)"><title>R1121 · Plug detection and panel flag</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(159.625 43.000) rotate(-90)"><title>R1110 · Guarded input and buffer</title></rect>
-<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(130.350 49.900) rotate(-90)"><title>R1240 · Preset display and driver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(130.350 49.720) rotate(-90)"><title>R1240 · Preset display and driver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(145.950 38.500) rotate(-180)"><title>Q1230 · Preset display and driver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(142.050 139.300) rotate(-180)"><title>R42 · Panel ID</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(152.375 55.750) rotate(-90)"><title>D1103 · Plug detection and panel flag</title></rect>

@@ -171,11 +171,50 @@ after refill. About 32.70 mm of the 44.34 mm MID route projects over AGND.
 Review the remaining reference transitions and local CV feedback paths
 before releasing the layout.
 
+## Display fanout and CV feedback
+
+Route In2.Cu power first. Use short signal escapes on In2 only where the
+outer layers cannot provide a suitable route, and use the remaining space
+for ground fill. In1.Cu remains the ground reference. Refill and check
+analog and digital returns after adding each escape.
+
+Mono groups the seven display series resistors around the PCA9531. The
+driver-to-resistor routes run 1.68–8.17 mm on B.Cu with no vias. Moving
+C700 and C701 opens the local fanout while preserving the analog follower
+and the ±12 V connections. Five of the seven short fanout routes have
+continuous direct DGND beneath them. The DGND coverage at the LED5 and
+LED6 transitions remains part of the display return review. The seven
+resistor-to-display runs remain open. The outer layers now connect the
+Q1230 base and Q1232 drain branches. The D1200 and SEL.CV presence
+branches use 5.08 mm and 2.73 mm In2.Cu escapes, respectively. Both stay
+within 0.65 mm of DGND and clear of the driven SEL.CV guard.
+
+Stereo connects the SCL transition, display 3.3 V branch at R1240, and
+LED0 from the driver to R1231. It also connects the segment A route.
+That run is 46.75 mm with seven vias and In2.Cu sections of 2.08 mm and
+12.84 mm. About 45.17 mm of the run is within 1 mm of DGND. Review the
+longer section with the remaining display routes and their returns.
+
+Processing closes the local VOL inverting feedback and restores the two
+divider pads along the board edge. It also connects the MID feedback
+branch with a 6.55 mm In2.Cu bypass for the adjacent D25 signal, and
+closes the LOW op-amp input at U2807 and connects the treble ADC path.
+The LOW route is 17.93 mm on the outer layers. Its 2.5 V reference crosses
+the treble path with a short In2.Cu bridge. The treble ADC path runs
+51.26 mm in total with
+17.04 mm on In2.Cu. HIGH op-amp input A+ uses 3.70 mm on In2.Cu,
+with a 6.32 mm escape in the neighboring shunt route. The rail comparator sense connections now join both
+sets of input pins, with a 3.02 mm In2.Cu bridge. The R2901/R2902 divider
+and R2905/R2906 group connect locally. The remaining link from the
+divider to the sense pins is open. Turning R2850 in its current footprint
+opens two short top-layer links in the MID receiver. The adjacent 2.5 V
+reference stays on the outer layers.
+
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
-| Processing |            107 |            66 |               0 |                    0 |
-| Mono       |            116 |            29 |               0 |                    0 |
-| Stereo     |             92 |            50 |               0 |                    0 |
+| Processing |            107 |            56 |               0 |                    0 |
+| Mono       |            116 |            25 |               0 |                    0 |
+| Stereo     |             92 |            46 |               0 |                    0 |
 
 Native KiCad DRC with refilled zones confirms the counts above. The
 [stencil exporter](../../tools/export_product_stencils.py) checks every
