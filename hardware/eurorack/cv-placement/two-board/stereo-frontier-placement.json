@@ -534,7 +534,7 @@
         "tht": "Package_DIP:DIP-8_W7.62mm",
         "smt": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
         "note": "Dual wiper followers on protected bipolar rails. Existing Dev v1 U930.",
-        "group": "wiper_thrsh_mid"
+        "group": "wiper_thld_mid"
       },
       "wh": [
         7.4,
@@ -2486,7 +2486,7 @@
         "tht": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm",
         "smt": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
         "note": "Positive local rail decoupling. Existing Dev v1 C930.",
-        "group": "wiper_thrsh_mid"
+        "group": "wiper_thld_mid"
       },
       "wh": [
         3.76,
@@ -2521,7 +2521,7 @@
         "tht": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm",
         "smt": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
         "note": "Negative local rail decoupling. Existing Dev v1 C931.",
-        "group": "wiper_thrsh_mid"
+        "group": "wiper_thld_mid"
       },
       "wh": [
         3.76,
@@ -5501,7 +5501,7 @@
         "tht": "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P5.08mm_Horizontal",
         "smt": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
         "note": "Pot wiper overlap limiter. Standalone Dev v1 already uses R930.",
-        "group": "thrsh"
+        "group": "thld"
       },
       "wh": [
         3.3,
@@ -5536,7 +5536,7 @@
         "tht": "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P5.08mm_Horizontal",
         "smt": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
         "note": "Rack tip input series resistor. Confirm voltage and fault energy in each package.",
-        "group": "thrsh"
+        "group": "thld"
       },
       "wh": [
         3.3,
@@ -5571,7 +5571,7 @@
         "tht": "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P5.08mm_Horizontal",
         "smt": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
         "note": "Rack tip attenuator shunt.",
-        "group": "thrsh"
+        "group": "thld"
       },
       "wh": [
         3.3,
@@ -8443,7 +8443,7 @@
       },
       {
         "ref": "CV02K01",
-        "group": "thrsh",
+        "group": "thld",
         "face": "processor:F",
         "package": "Panasonic:AQW212EHAX-courtyard-proxy",
         "box": [
@@ -8608,7 +8608,7 @@
       },
       {
         "ref": "CV02U01",
-        "group": "thrsh",
+        "group": "thld",
         "face": "processor:F",
         "package": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
         "box": [
@@ -9028,7 +9028,7 @@
       },
       {
         "ref": "CV02Q01",
-        "group": "thrsh",
+        "group": "thld",
         "face": "processor:B",
         "package": "Package_TO_SOT_SMD:SOT-23",
         "box": [
@@ -9523,7 +9523,7 @@
       },
       {
         "ref": "CV02C02",
-        "group": "thrsh",
+        "group": "thld",
         "face": "processor:B",
         "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
         "box": [
@@ -9553,7 +9553,7 @@
       },
       {
         "ref": "CV02C01",
-        "group": "thrsh",
+        "group": "thld",
         "face": "processor:B",
         "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
         "box": [
@@ -10243,7 +10243,7 @@
       },
       {
         "ref": "CV02R11",
-        "group": "thrsh",
+        "group": "thld",
         "face": "processor:B",
         "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
         "box": [
@@ -10288,7 +10288,7 @@
       },
       {
         "ref": "CV02R06",
-        "group": "thrsh",
+        "group": "thld",
         "face": "processor:B",
         "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
         "box": [
@@ -10318,7 +10318,7 @@
       },
       {
         "ref": "CV02R10",
-        "group": "thrsh",
+        "group": "thld",
         "face": "processor:B",
         "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
         "box": [
@@ -10333,7 +10333,7 @@
       },
       {
         "ref": "CV02R08",
-        "group": "thrsh",
+        "group": "thld",
         "face": "processor:F",
         "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
         "box": [
@@ -10363,7 +10363,7 @@
       },
       {
         "ref": "CV02R15",
-        "group": "thrsh",
+        "group": "thld",
         "face": "processor:B",
         "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
         "box": [
@@ -10798,7 +10798,7 @@
       },
       {
         "ref": "CV02R16",
-        "group": "thrsh",
+        "group": "thld",
         "face": "processor:F",
         "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
         "box": [
@@ -10843,7 +10843,7 @@
       },
       {
         "ref": "CV02R05",
-        "group": "thrsh",
+        "group": "thld",
         "face": "processor:F",
         "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
         "box": [
@@ -11113,7 +11113,7 @@
       },
       {
         "ref": "CV02R12",
-        "group": "thrsh",
+        "group": "thld",
         "face": "processor:B",
         "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
         "box": [
@@ -11158,7 +11158,7 @@
       },
       {
         "ref": "CV02R07",
-        "group": "thrsh",
+        "group": "thld",
         "face": "processor:F",
         "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
         "box": [
@@ -11278,7 +11278,7 @@
       },
       {
         "ref": "CV02R14",
-        "group": "thrsh",
+        "group": "thld",
         "face": "processor:F",
         "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
         "box": [
@@ -11293,7 +11293,7 @@
       },
       {
         "ref": "CV02R09",
-        "group": "thrsh",
+        "group": "thld",
         "face": "processor:B",
         "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
         "box": [
@@ -11308,7 +11308,7 @@
       },
       {
         "ref": "CV02R04",
-        "group": "thrsh",
+        "group": "thld",
         "face": "processor:B",
         "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
         "box": [
@@ -11323,7 +11323,7 @@
       },
       {
         "ref": "CV02R13",
-        "group": "thrsh",
+        "group": "thld",
         "face": "processor:F",
         "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
         "box": [

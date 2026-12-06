@@ -15,7 +15,7 @@ leaving about 2.49 mm nominal clearance before solder and tolerances.
 ## Front-face controls
 
 The right-hand bank pairs each knob with its CV jack on the same row.
-From top to bottom it follows GAIN, THRSH, VOL, LOW, MID and HIGH.
+From top to bottom it follows GAIN, THLD, VOL, LOW, MID and HIGH.
 The two upper bypass groups each label the gate jack, toggle and FX LED
 by channel. PRESET, SEL and SEL.CV are on the left. The bottom row
 reads IN.L → OUT.L, then IN.R → OUT.R, with a stacked channel heading
@@ -74,7 +74,7 @@ accessible on a mated bench fixture and shortens their routes from J3.
 
 | Probe positions      | Silkscreen, left to right        | References                   |
 | -------------------- | -------------------------------- | ---------------------------- |
-| Y149.0 mm            | GAIN, VOL, LOW, MID, HIGH, THRSH | TP1811–TP1816                |
+| Y149.0 mm            | GAIN, VOL, LOW, MID, HIGH, THLD  | TP1811–TP1816                |
 | Y154.0 mm            | BYP.L, BYP.R, RX, D2, DET, D25   | TP1817–TP1818, TP1801–TP1804 |
 | X107.5 mm, Y159.1 mm | DGND                             | TP1805                       |
 
@@ -159,7 +159,7 @@ and In1 retains the analog and digital return fills. Eight J3 signal
 escapes occupy about 50 mm of In2.Cu in total, with a longest single
 route on In2 of 13.82 mm.
 
-The J1 THRSH and LOW escapes run 6.01 mm and 1.97 mm on In2, respectively.
+The J1 THLD and LOW escapes run 6.01 mm and 1.97 mm on In2, respectively.
 They cross portions of the In1 DGND area. The buffered SEL.CV route also
 crosses In1 DGND for about 21 mm. Check CV transfer and noise with the
 display active on the mated fixture. [Powered qualification #128](https://github.com/tahoma/t3k-diy-euro/issues/128)

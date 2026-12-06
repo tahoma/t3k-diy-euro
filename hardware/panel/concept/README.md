@@ -36,8 +36,8 @@ geometry. The individual drawings include the assumptions and calculated warning
 
 | Variant     | Parameter controls                                          | Preset section                                          | Panel envelope                  |
 | ----------- | ----------------------------------------------------------- | ------------------------------------------------------- | ------------------------------- |
-| 6 HP Mono   | Three rows with GAIN/THRSH/VOL left and LOW/MID/HIGH right. | Upper display, PROG and SEL. SEL.CV in the bottom row.  | 30.18 × 128.5 mm, illustrative. |
-| 8 HP Stereo | GAIN/THRSH/VOL row followed by a LOW/MID/HIGH row.          | Upper display and PROG beside the SEL.CV / SEL pair.    | 40.34 × 128.5 mm, illustrative. |
+| 6 HP Mono   | Three rows with GAIN/THLD/VOL left and LOW/MID/HIGH right.  | Upper display, PROG and SEL. SEL.CV in the bottom row.  | 30.18 × 128.5 mm, illustrative. |
+| 8 HP Stereo | GAIN/THLD/VOL row followed by a LOW/MID/HIGH row.           | Upper display and PROG beside the SEL.CV / SEL pair.    | 40.34 × 128.5 mm, illustrative. |
 
 Coordinates are in millimetres from the panel's top-left corner.
 
@@ -57,7 +57,7 @@ and unplugging clearance remain open. [PROG fit and withdrawal](../../../docs/eu
 [Front-panel guide](../../../docs/eurorack/front-panel-sketch.md)
 
 Mono parameter rows are y=40.76 / 55.58 / 70.40 mm (14.82 mm pitch). Stereo rows are
-y=43.0 / 62.6 mm (19.6 mm pitch). The lower rows carry bypass, GAIN.CV / THRSH.CV / VOL.CV,
+y=43.0 / 62.6 mm (19.6 mm pitch). The lower rows carry bypass, GAIN.CV / THLD.CV / VOL.CV,
 LOW/MID/HIGH CV, and audio at y=82.85 / 94.10 / 104.85 / 115.60 mm. Mono reads IN, SEL.CV, OUT
 on the bottom row.
 Stereo reads IN.L, IN.R, OUT.L, OUT.R. Printed squares mark audio jacks and regular
@@ -128,7 +128,7 @@ in [#20](https://github.com/tahoma/t3k-diy-euro/issues/20) and
 [#21](https://github.com/tahoma/t3k-diy-euro/issues/21).
 
 The Mono parameter rows use 14.82 mm pitch, with each horizontal legend centered below
-its shaft. The GAIN.CV / THRSH.CV / VOL.CV row uses narrower glyphs and small centering offsets
+its shaft. The GAIN.CV / THLD.CV / VOL.CV row uses narrower glyphs and small centering offsets
 for a 1.26 mm minimum ink gap. The bypass and Mono FX legends share the
 y=89.45 mm baseline. The smallest illustrative lower-row rear gap is 0.25 mm.
 The [native Mono trial](../../../docs/eurorack/mono-processor-placement-trial.md#mono-io-fit)

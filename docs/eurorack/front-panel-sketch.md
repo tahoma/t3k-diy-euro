@@ -6,7 +6,7 @@ Current layout and mechanical integration: [#20](https://github.com/tahoma/t3k-d
 ## Working bottom-PROG layout
 
 Both panels put horizontal PROG at the bottom, PRESET and SEL together
-at the top, and GAIN / THRSH / VOL above LOW / MID / HIGH. Mono keeps
+at the top, and GAIN / THLD / VOL above LOW / MID / HIGH. Mono keeps
 SEL.CV between IN and OUT. Stereo puts SEL.CV in the top row and pairs
 its audio jacks by channel. From left to right they read
 `IN.L`, `OUT.L`, `IN.R`, `OUT.R`.
@@ -27,7 +27,7 @@ apply to both widths.
 
 | Row                  | Center Y (mm) | Legend baseline Y (mm) |
 | -------------------- | ------------: | ---------------------: |
-| GAIN/THRSH/VOL CV    |         63.00 |                  69.50 |
+| GAIN/THLD/VOL CV     |         63.00 |                  69.50 |
 | LOW/MID/HIGH CV      |         77.00 |                  83.25 |
 | Audio / Mono SEL.CV  |         91.00 |                  97.55 |
 | Bypass               |        105.00 |                 111.20 |
@@ -141,26 +141,17 @@ ink geometry before exporting the artwork for fabrication.
 
 ## Panel labels and control positions
 
-Use **GAIN, THRSH, VOL / LOW, MID, HIGH** in the pedal's control order. `THRSH` and `THRSH.CV` control
+Use **GAIN, THLD, VOL / LOW, MID, HIGH** in the pedal's control order. `THLD` and `THLD.CV` control
 the noise-gate threshold.
 
 | Product       | Parameter arrangement             | Preset section                                     |
 | ------------- | --------------------------------- | -------------------------------------------------- |
-| euT3K Mono    | GAIN/THRSH/VOL above LOW/MID/HIGH | SEL beside PRESET. SEL.CV stays in the lower bank. |
-| euT3Ks Stereo | GAIN/THRSH/VOL above LOW/MID/HIGH | PRESET, SEL.CV and SEL share the top row.          |
+| euT3K Mono    | GAIN/THLD/VOL above LOW/MID/HIGH  | SEL beside PRESET. SEL.CV stays in the lower bank. |
+| euT3Ks Stereo | GAIN/THLD/VOL above LOW/MID/HIGH  | PRESET, SEL.CV and SEL share the top row.          |
 
-Both parameter-CV banks read `GAIN.CV`, `THRSH.CV`, `VOL.CV`, then `LOW.CV`, `MID.CV`, `HIGH.CV`.
-At the same print height, the shorter `THRSH.CV` legend increases the nearest ink-to-ink
-gap in its row from 0.63 to 1.26 mm on Mono and from 2.17 to 2.90 mm on Stereo.
-[#20](https://github.com/tahoma/t3k-diy-euro/issues/20) covers the actual-size print check.
-The current bypass study labels the Mono switch-and-gate pair `BYP` and the Stereo pairs
-`BYP.L` and `BYP.R`. Octagonal outlines identify the gate jacks. Audio inputs use
-outlined squares and audio outputs use filled squares. This also identifies the
-jacks when rack hardware partly covers the outer audio legends, an accepted fit
-trade-off for the current layout. [Rack hardware and print proof](panel-print-requirements.md#rack-screw-head-clearance)
-In the compact reference drawings, Mono reads `IN`, `SEL.CV`, `OUT`
-across its bottom row. Stereo reads `IN.L`, `IN.R`, `OUT.L`, `OUT.R`. `IN.L` feeds both processing channels
-when `IN.R` is unpatched.
+Both parameter-CV banks read `GAIN.CV`, `THLD.CV`, `VOL.CV`, then `LOW.CV`, `MID.CV`, `HIGH.CV`.
+The `THLD.CV` legend uses the shared parameter-row print height. The artwork
+check measures spacing using the finished glyph outlines.
 
 The compact reference centers are measured from each panel's upper-left corner.
 
@@ -180,7 +171,7 @@ Both compact reference layouts use the following row heights.
 | Row, top to bottom | Center y  | Arrangement                                                                       |
 | ------------------ | --------- | --------------------------------------------------------------------------------- |
 | Bypass             | 82.85 mm  | Maintained toggles and gate inputs. Mono FX sits to the right of its bypass pair. |
-| GAIN/THRSH/VOL CV  | 94.10 mm  | Three matching parameter CV jacks.                                                |
+| GAIN/THLD/VOL CV   | 94.10 mm  | Three matching parameter CV jacks.                                                |
 | LOW/MID/HIGH CV    | 104.85 mm | Three matching EQ CV jacks.                                                       |
 | Audio              | 115.60 mm | Mono IN, SEL.CV, OUT. Stereo IN.L, IN.R, OUT.L, OUT.R.                            |
 
@@ -197,7 +188,7 @@ Panel names preserve the inherited firmware identities and ADC scan order:
 | Panel label | Inherited internal name | Preserved ADC index |
 | ----------- | ----------------------- | ------------------- |
 | GAIN        | INPUT_GAIN              | 0                   |
-| THRSH       | NOISE_GATE_THRESHOLD    | 5                   |
+| THLD        | NOISE_GATE_THRESHOLD    | 5                   |
 | VOL         | OUTPUT_VOLUME           | 1                   |
 | LOW         | BASS                    | 2                   |
 | MID         | MID                     | 3                   |

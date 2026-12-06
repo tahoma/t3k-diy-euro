@@ -26,8 +26,8 @@
   "SEL",
   "SEL.CV",
   "STEREO",
-  "THRSH",
-  "THRSH.CV",
+  "THLD",
+  "THLD.CV",
   "VOL",
   "VOL.CV"
 ]

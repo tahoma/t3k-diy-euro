@@ -146,9 +146,9 @@ function frontControls(id) {
     const spec = panels[id];
     const [datumX,datumY] = fit.panelDatum;
     const layout = {
-        RV_M1:['pot_drive','GAIN'], RV_M2:['pot_noise_gate','THRSH'], RV_M3:['pot_level','VOL'],
+        RV_M1:['pot_drive','GAIN'], RV_M2:['pot_noise_gate','THLD'], RV_M3:['pot_level','VOL'],
         RV_M4:['pot_bass','LOW'], RV_M5:['pot_mid','MID'], RV_M6:['pot_treble','HIGH'],
-        J_M1:['cv_drive','GAIN.CV'], J_M2:['cv_noise_gate','THRSH.CV'], J_M3:['cv_level','VOL.CV'],
+        J_M1:['cv_drive','GAIN.CV'], J_M2:['cv_noise_gate','THLD.CV'], J_M3:['cv_level','VOL.CV'],
         J_M4:['cv_bass','LOW.CV'], J_M5:['cv_mid','MID.CV'], J_M6:['cv_treble','HIGH.CV'],
         SW31:['pot_preset','SEL'], [id==='mono'?'J_M8':'J_M7']:['cv_preset','SEL.CV'],
         J201:['audio_in_l',id==='mono'?'IN':'IN.L'], J202:['audio_out_l',id==='mono'?'OUT':'OUT.L'],

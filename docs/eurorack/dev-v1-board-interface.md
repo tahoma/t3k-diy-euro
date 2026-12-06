@@ -272,7 +272,7 @@ channel isolation, connector faults, preset CV acquisition and ID margins with t
 |  13 | CONTROL_MID_ATT        | I/O → core, attenuated MID         | Processing receiver → H25 / D18 / A3 / index 3  |
 |  14 | CONTROL_TREBLE_ATT     | I/O → core, attenuated HIGH        | Processing receiver → H26 / D19 / A4 / index 4  |
 |  15 | AGND                   | ADC return                         | H20                                             |
-|  16 | CONTROL_NOISE_GATE_ATT | I/O → core, attenuated THRSH       | Processing receiver → H27 / D20 / A5 / index 5  |
+|  16 | CONTROL_NOISE_GATE_ATT | I/O → core, attenuated THLD        | Processing receiver → H27 / D20 / A5 / index 5  |
 |  17 | SEL_CV_BUFFERED        | I/O → core, buffered SEL.CV        | Processing ADC guard → H28 / D21 / A6 / index 6 |
 |  18 | AGND                   | PRESET ADC return                  | H20                                             |
 |  19 | FRONTEND_ID_ADC        | Core-biased sense, resistor on I/O | H29 / D22 / A7 / index 7                        |

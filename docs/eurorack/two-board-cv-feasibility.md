@@ -134,7 +134,7 @@ the separate D26 detection path for encoder arbitration.
 Processing now connects GAIN.CV presence from J1.18 to H1/D0 and HIGH.CV
 presence from J1.22 to H11/D10. KiCad refill and schematic parity reduce
 the board's open connections from 100 to 98, with zero copper-rule or
-parity findings. VOL.CV, THRSH.CV and BYP.R presence remain open. The two
+parity findings. VOL.CV, THLD.CV and BYP.R presence remain open. The two
 new routes use the outer layers and approximately 59 mm (GAIN) and 70 mm
 (HIGH) of In2 copper. In1 carries ground. Review return paths across the
 DGND and AGND regions and clearance gaps before accepting the layout.
@@ -227,7 +227,7 @@ bodies, plated tails, mating travel, and the 39.8 mm PROG envelope.
 
 The current Mono opens are in the display (eight), pot normaling
 (five), selector conditioning (four), J2 attenuated controls (three),
-FX indication (two), and the THRSH/MID probe pad (one). The display
+FX indication (two), and the THLD/MID probe pad (one). The display
 and control supplies, the bipolar rails, and both ground nets are
 continuous. The 1.27 mm J1 pitch leaves a nominal 0.22 mm gap between
 adjacent 1.05 mm lands. At 0.20 mm trace width and 0.20 mm clearance on
@@ -270,7 +270,7 @@ X is right and positive Y is down. Angles use KiCad's PCB convention.
 | ----------- | ----- | --------------------------: | ----: | -----------------------: | ----: |
 | BYP gate    | J21   |                0.00, −0.125 |  180° |             +0.25, −1.50 |   90° |
 | GAIN.CV     | J701  |                0.00,  0.000 |  180° |              0.00, −1.00 |   90° |
-| THRSH.CV    | J702  |               −0.50, −0.375 |  270° |             +0.25, −1.00 |  180° |
+| THLD.CV     | J702  |               −0.50, −0.375 |  270° |             +0.25, −1.00 |  180° |
 | VOL.CV      | J703  |                0.00, −0.625 |  270° |              0.00, −1.00 |  270° |
 | LOW.CV      | J704  |               −0.50, +0.250 |   90° |              0.00, −0.75 |    0° |
 | MID.CV      | J705  |                0.00, −0.625 |   90° |             +0.25, −0.75 |   90° |
@@ -297,7 +297,7 @@ All 20 registered centers and the J1/J2 and H101 datums agree in native CAD.
 
 Both candidates square all 13 Qingpu housings on the existing 10 HP outline.
 The **square housings** candidate keeps all jack X coordinates and aligns the six
-parameter CV jacks with their corresponding knobs. It raises the GAIN/THRSH/VOL
+parameter CV jacks with their corresponding knobs. It raises the GAIN/THLD/VOL
 CV row by 0.25 mm and keeps all other jack centers fixed.
 The **shared outer columns** candidate moves the four outer parameter CV jacks
 2.75 mm outward so they line up with IN.L and OUT.R. It raises the upper CV row
@@ -313,7 +313,7 @@ down. Angles use KiCad's PCB convention.
 | BYP.L gate  | J21   |                  0.00, 0.00 |    0° |                0.00, −0.50 |  180° |
 | BYP.R gate  | J27   |                  0.00, 0.00 |  180° |                0.00, −0.50 |  180° |
 | GAIN.CV     | J701  |                 0.00, −0.25 |  270° |               −2.75, −0.50 |   90° |
-| THRSH.CV    | J702  |                 0.00, −0.25 |  270° |                0.00, −0.50 |  270° |
+| THLD.CV     | J702  |                 0.00, −0.25 |  270° |                0.00, −0.50 |  270° |
 | VOL.CV      | J703  |                 0.00, −0.25 |   90° |               +2.75, −0.50 |  270° |
 | LOW.CV      | J704  |                  0.00, 0.00 |   90° |                −2.75, 0.00 |   90° |
 | MID.CV      | J705  |                  0.00, 0.00 |    0° |                 0.00, 0.00 |    0° |

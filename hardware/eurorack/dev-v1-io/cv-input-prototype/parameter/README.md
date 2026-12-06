@@ -26,7 +26,7 @@ contact overlap to about 9.2 mA.
 
 | Build                        | Pot low via JP1 | R107     | R109     | R110     | Nominal prefilter output for loaded jack voltage \(V\)    |
 | ---------------------------- | --------------- | -------- | -------- | -------- | --------------------------------------------------------- |
-| Unipolar GAIN / THRSH / VOL  | AGND            | 66.5 kΩ  | 10.5 kΩ  | 16.9 kΩ  | 0.19296 + 0.48387 × V, from 0.193 to 2.612 V              |
+| Unipolar GAIN / THLD / VOL  | AGND            | 66.5 kΩ  | 10.5 kΩ  | 16.9 kΩ  | 0.19296 + 0.48387 × V, from 0.193 to 2.612 V              |
 | Bipolar LOW / MID / HIGH     | −5.11 V         | 28.7 kΩ  | 11.8 kΩ  | 13.7 kΩ  | 1.43018 + 0.24478 × V, from 0.206 to 2.654 V              |
 
 J101 has 99.68 kΩ nominal small-signal input impedance with the front

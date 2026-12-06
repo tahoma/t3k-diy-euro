@@ -1714,7 +1714,7 @@
 			)
 		)
 		(path "/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/7c43e646-31f0-5781-8d0c-b0cc9308abde/867c74bb-8650-53df-a44a-b78a81b34d1c")
-		(sheetname "THRSH and MID")
+		(sheetname "THLD and MID")
 		(sheetfile "t3k-euro-dev-v1-parameter-pair.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -3277,7 +3277,7 @@
 			)
 		)
 		(path "/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/7c43e646-31f0-5781-8d0c-b0cc9308abde/279732f0-19c8-5e59-ab24-c86d26858139")
-		(sheetname "THRSH and MID")
+		(sheetname "THLD and MID")
 		(sheetfile "t3k-euro-dev-v1-parameter-pair.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -3360,7 +3360,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Parameter pot and CV bench/THRSH and MID/CV_ATT_BIPOLAR_IO")
+			(net "/Parameter pot and CV bench/THLD and MID/CV_ATT_BIPOLAR_IO")
 			(pintype "passive")
 			(uuid "944f4ab5-1b11-51bd-940f-c1952d2d6230")
 		)
@@ -3369,7 +3369,7 @@
 			(size 1.3 1.75)
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.192308)
-			(net "/Parameter pot and CV bench/THRSH and MID/CV_ATT_BIPOLAR_IO")
+			(net "/Parameter pot and CV bench/THLD and MID/CV_ATT_BIPOLAR_IO")
 			(pintype "passive")
 			(uuid "e7f8366b-63cd-5e12-905c-00f3a0b9457d")
 		)
@@ -6381,7 +6381,7 @@
 			)
 		)
 		(path "/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/7c43e646-31f0-5781-8d0c-b0cc9308abde/52f2e438-d046-51ad-a51d-1ef0a35ff0eb")
-		(sheetname "THRSH and MID")
+		(sheetname "THLD and MID")
 		(sheetfile "t3k-euro-dev-v1-parameter-pair.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -6464,7 +6464,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Parameter pot and CV bench/THRSH and MID/ADC_PULLDOWN_UNIPOLAR")
+			(net "/Parameter pot and CV bench/THLD and MID/ADC_PULLDOWN_UNIPOLAR")
 			(pintype "passive")
 			(uuid "f35cd360-3238-4a3e-a869-5cbb6749c182")
 		)
@@ -6473,7 +6473,7 @@
 			(size 1.3 1.75)
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.192308)
-			(net "/Parameter pot and CV bench/THRSH and MID/ADC_PULLDOWN_UNIPOLAR")
+			(net "/Parameter pot and CV bench/THLD and MID/ADC_PULLDOWN_UNIPOLAR")
 			(pintype "passive")
 			(uuid "f639598d-c8fa-43e0-bedd-e581261b6e35")
 		)
@@ -6928,7 +6928,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Plug detection B/PRES_THRSH_LOGIC")
+			(net "/Plug detection B/PRES_THLD_LOGIC")
 			(uuid "c3a0974f-ceeb-5e32-967a-e1fecae1e7fa")
 		)
 		(pad "2" thru_hole circle
@@ -14124,7 +14124,7 @@
 			)
 		)
 		(path "/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/7c43e646-31f0-5781-8d0c-b0cc9308abde/5ce7266c-5401-5b25-aa0c-35249949207c")
-		(sheetname "THRSH and MID")
+		(sheetname "THLD and MID")
 		(sheetfile "t3k-euro-dev-v1-parameter-pair.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -14207,7 +14207,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_BIPOLAR")
+			(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_BIPOLAR")
 			(pintype "passive")
 			(uuid "6957bd18-83f0-51c8-9295-32401f1bc579")
 		)
@@ -14216,7 +14216,7 @@
 			(size 1.3 1.75)
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.192308)
-			(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_BIPOLAR")
+			(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_BIPOLAR")
 			(pintype "passive")
 			(uuid "8b382294-0401-5752-b2da-55c1d481ecc6")
 		)
@@ -14225,7 +14225,7 @@
 			(size 1.3 1.75)
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.192308)
-			(net "/Parameter pot and CV bench/THRSH and MID/CV_ATT_BIPOLAR_IO")
+			(net "/Parameter pot and CV bench/THLD and MID/CV_ATT_BIPOLAR_IO")
 			(pintype "passive")
 			(uuid "211fa718-0fe0-5ac6-b893-48fce7b2df38")
 		)
@@ -14235,7 +14235,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Parameter pot and CV bench/THRSH and MID/CV_ATT_BIPOLAR_IO")
+			(net "/Parameter pot and CV bench/THLD and MID/CV_ATT_BIPOLAR_IO")
 			(pintype "passive")
 			(uuid "b8d56c4e-5a5c-5262-9f2b-9f3d77183a80")
 		)
@@ -16257,7 +16257,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Plug detection B/PRES_THRSH_LOGIC")
+			(net "/Plug detection B/PRES_THLD_LOGIC")
 			(uuid "37bfd2a3-5192-5ed4-9d15-b3a6842ce9bf")
 		)
 		(pad "1" smd roundrect
@@ -16265,7 +16265,7 @@
 			(size 1.3 1.75)
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.192308)
-			(net "/Plug detection B/PRES_THRSH_LOGIC")
+			(net "/Plug detection B/PRES_THLD_LOGIC")
 			(uuid "954f934b-2df0-5a59-9f2d-5a2d6be6eede")
 		)
 		(pad "2" smd roundrect
@@ -19474,7 +19474,7 @@
 			(drill 0.75)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+			(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 			(uuid "9f035047-53d6-5c74-8153-55e6d047a55b")
 		)
 		(pad "2" thru_hole oval
@@ -30843,7 +30843,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "PRES_THRSH_RN")
+			(net "PRES_THLD_RN")
 			(uuid "6ec82a07-2c77-50bf-bed1-34334568bde9")
 		)
 		(pad "1" smd roundrect
@@ -30851,7 +30851,7 @@
 			(size 1.3 1.75)
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.192308)
-			(net "PRES_THRSH_RN")
+			(net "PRES_THLD_RN")
 			(uuid "7c53c112-4818-55c7-bdbd-7ef00b2e6fcf")
 		)
 		(pad "2" smd roundrect
@@ -34401,7 +34401,7 @@
 			)
 		)
 		(path "/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/7c43e646-31f0-5781-8d0c-b0cc9308abde/424c6d40-d038-5aed-9bf3-59044b09d03f")
-		(sheetname "THRSH and MID")
+		(sheetname "THLD and MID")
 		(sheetfile "t3k-euro-dev-v1-parameter-pair.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -34543,7 +34543,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Parameter pot and CV bench/THRSH and MID/CV_ATT_UNIPOLAR_IO")
+			(net "/Parameter pot and CV bench/THLD and MID/CV_ATT_UNIPOLAR_IO")
 			(pinfunction "1_1")
 			(pintype "passive")
 			(uuid "f551bbcc-9a50-538b-9ebf-cc96971a76df")
@@ -36513,7 +36513,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+			(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 			(pinfunction "A_1")
 			(pintype "passive")
 			(uuid "79101bc5-7d87-4f3b-a79d-5788536679c4")
@@ -36535,7 +36535,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Parameter pot and CV bench/THRSH and MID/ADC_PULLDOWN_BIPOLAR")
+			(net "/Parameter pot and CV bench/THLD and MID/ADC_PULLDOWN_BIPOLAR")
 			(pinfunction "B_3")
 			(pintype "passive")
 			(uuid "fbe7089f-e611-5528-aec3-594dc8bf90ce")
@@ -40686,7 +40686,7 @@
 			)
 		)
 		(path "/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/7c43e646-31f0-5781-8d0c-b0cc9308abde/37ef35fc-8994-5bc5-8811-1bed7c32b6c7")
-		(sheetname "THRSH and MID")
+		(sheetname "THLD and MID")
 		(sheetfile "t3k-euro-dev-v1-parameter-pair.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -40828,7 +40828,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Parameter pot and CV bench/THRSH and MID/CV_ATT_BIPOLAR_IO")
+			(net "/Parameter pot and CV bench/THLD and MID/CV_ATT_BIPOLAR_IO")
 			(pinfunction "1_1")
 			(pintype "passive")
 			(uuid "e312b5ac-3c5d-5240-a71b-cba67dadf10b")
@@ -45160,7 +45160,7 @@
 			)
 		)
 		(path "/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/7c43e646-31f0-5781-8d0c-b0cc9308abde/17160482-a8db-5b6f-9120-fde74000995d")
-		(sheetname "THRSH and MID")
+		(sheetname "THLD and MID")
 		(sheetfile "t3k-euro-dev-v1-parameter-pair.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -45464,7 +45464,7 @@
 			)
 		)
 		(path "/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/7c43e646-31f0-5781-8d0c-b0cc9308abde/f66ae145-1593-50af-a83e-a565ecf496f8")
-		(sheetname "THRSH and MID")
+		(sheetname "THLD and MID")
 		(sheetfile "t3k-euro-dev-v1-parameter-pair.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -45547,7 +45547,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Parameter pot and CV bench/THRSH and MID/CV_ATT_UNIPOLAR_IO")
+			(net "/Parameter pot and CV bench/THLD and MID/CV_ATT_UNIPOLAR_IO")
 			(pintype "passive")
 			(uuid "e9f4f648-e2f5-55fe-ac64-1537134dc510")
 		)
@@ -45556,7 +45556,7 @@
 			(size 1.3 1.75)
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.192308)
-			(net "/Parameter pot and CV bench/THRSH and MID/CV_ATT_UNIPOLAR_IO")
+			(net "/Parameter pot and CV bench/THLD and MID/CV_ATT_UNIPOLAR_IO")
 			(pintype "passive")
 			(uuid "f992aa23-b7cb-5321-962b-0cc9784e2994")
 		)
@@ -46057,7 +46057,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Parameter pot and CV bench/THRSH and MID/CV_ATT_UNIPOLAR_PROC")
+			(net "/Parameter pot and CV bench/THLD and MID/CV_ATT_UNIPOLAR_PROC")
 			(uuid "e045d8a5-453c-5db0-946a-75762eaf20f2")
 		)
 		(embedded_fonts no)
@@ -48747,7 +48747,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Parameter pot and CV bench/THRSH and MID/CV_ATT_BIPOLAR_PROC")
+			(net "/Parameter pot and CV bench/THLD and MID/CV_ATT_BIPOLAR_PROC")
 			(uuid "9447eaa5-ec43-5525-817e-517d94cd1d4b")
 		)
 		(embedded_fonts no)
@@ -51843,7 +51843,7 @@
 			)
 		)
 		(path "/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/7c43e646-31f0-5781-8d0c-b0cc9308abde/611207ac-0e81-5096-aedb-c79285423d35")
-		(sheetname "THRSH and MID")
+		(sheetname "THLD and MID")
 		(sheetfile "t3k-euro-dev-v1-parameter-pair.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -51985,7 +51985,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Parameter pot and CV bench/THRSH and MID/CV_ATT_BIPOLAR_PROC")
+			(net "/Parameter pot and CV bench/THLD and MID/CV_ATT_BIPOLAR_PROC")
 			(pinfunction "1_1")
 			(pintype "passive")
 			(uuid "208c9f03-96de-5d44-af5b-b6c5eec690ad")
@@ -53160,7 +53160,7 @@
 			)
 		)
 		(path "/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/7c43e646-31f0-5781-8d0c-b0cc9308abde/1309cea9-de21-5bd8-9887-df81234fa466")
-		(sheetname "THRSH and MID")
+		(sheetname "THLD and MID")
 		(sheetfile "t3k-euro-dev-v1-parameter-pair.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -53254,7 +53254,7 @@
 			(drill oval 0.8 2.5)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_BIPOLAR")
+			(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_BIPOLAR")
 			(uuid "39b742ea-b970-55a2-8a05-61c8b4806d5f")
 		)
 		(pad "TN" thru_hole oval
@@ -54375,7 +54375,7 @@
 			)
 		)
 		(path "/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/7c43e646-31f0-5781-8d0c-b0cc9308abde/857c3ed6-22fe-5c84-8093-fb56a342d8c4")
-		(sheetname "THRSH and MID")
+		(sheetname "THLD and MID")
 		(sheetfile "t3k-euro-dev-v1-parameter-pair.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -54517,7 +54517,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_UNIPOLAR")
+			(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_UNIPOLAR")
 			(uuid "0a481ea0-b6a7-4950-847f-1bb40b82785e")
 		)
 		(embedded_fonts no)
@@ -57179,7 +57179,7 @@
 			)
 		)
 		(path "/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/7c43e646-31f0-5781-8d0c-b0cc9308abde/e69625f2-ad1b-5b13-86e4-080ffb176bd2")
-		(sheetname "THRSH and MID")
+		(sheetname "THLD and MID")
 		(sheetfile "t3k-euro-dev-v1-parameter-pair.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -57262,7 +57262,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Parameter pot and CV bench/THRSH and MID/ADC_PULLDOWN_BIPOLAR")
+			(net "/Parameter pot and CV bench/THLD and MID/ADC_PULLDOWN_BIPOLAR")
 			(pintype "passive")
 			(uuid "437c3331-24c6-4afa-97e5-0d161e78f74c")
 		)
@@ -57271,7 +57271,7 @@
 			(size 1.3 1.75)
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.192308)
-			(net "/Parameter pot and CV bench/THRSH and MID/ADC_PULLDOWN_BIPOLAR")
+			(net "/Parameter pot and CV bench/THLD and MID/ADC_PULLDOWN_BIPOLAR")
 			(pintype "passive")
 			(uuid "3a2d375c-cf0b-4c91-9d9c-273ef1814d3f")
 		)
@@ -61608,7 +61608,7 @@
 			)
 		)
 		(path "/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/7c43e646-31f0-5781-8d0c-b0cc9308abde/b7db56ea-5ed7-5f60-83a9-2d5478b0a5af")
-		(sheetname "THRSH and MID")
+		(sheetname "THLD and MID")
 		(sheetfile "t3k-euro-dev-v1-parameter-pair.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -64653,7 +64653,7 @@
 			)
 		)
 		(path "/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/7c43e646-31f0-5781-8d0c-b0cc9308abde/ef2bfa95-116e-5cad-a701-ca368cf53343")
-		(sheetname "THRSH and MID")
+		(sheetname "THLD and MID")
 		(sheetfile "t3k-euro-dev-v1-parameter-pair.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -64877,7 +64877,7 @@
 			)
 		)
 		(path "/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/7c43e646-31f0-5781-8d0c-b0cc9308abde/3af21c77-ca96-5b91-81ad-82eba4065a77")
-		(sheetname "THRSH and MID")
+		(sheetname "THLD and MID")
 		(sheetfile "t3k-euro-dev-v1-parameter-pair.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -65019,7 +65019,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Parameter pot and CV bench/THRSH and MID/CV_ATT_UNIPOLAR_IO")
+			(net "/Parameter pot and CV bench/THLD and MID/CV_ATT_UNIPOLAR_IO")
 			(pinfunction "A_1")
 			(pintype "passive")
 			(uuid "4169e2fc-f8ba-56e9-9bcd-8dd0df827cee")
@@ -65030,7 +65030,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Parameter pot and CV bench/THRSH and MID/CV_ATT_UNIPOLAR_PROC")
+			(net "/Parameter pot and CV bench/THLD and MID/CV_ATT_UNIPOLAR_PROC")
 			(pinfunction "B_2")
 			(pintype "passive")
 			(uuid "084ed636-700e-5816-8eaf-0149758c15a3")
@@ -65847,7 +65847,7 @@
 			)
 		)
 		(path "/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/7c43e646-31f0-5781-8d0c-b0cc9308abde/1bd514df-2ae1-5362-9b01-354378bc2733")
-		(sheetname "THRSH and MID")
+		(sheetname "THLD and MID")
 		(sheetfile "t3k-euro-dev-v1-parameter-pair.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -70388,7 +70388,7 @@
 			(size 1.3 1.75)
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.192308)
-			(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+			(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 			(uuid "5cfd9eb4-204a-5c57-9209-a846c3ab50af")
 		)
 		(pad "2" thru_hole circle
@@ -70397,7 +70397,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+			(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 			(uuid "17dafdec-d4c9-57e7-875b-805af2d7dedd")
 		)
 		(embedded_fonts no)
@@ -76596,7 +76596,7 @@
 			)
 		)
 		(path "/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/7c43e646-31f0-5781-8d0c-b0cc9308abde/c529badc-4289-5c62-a2f4-e51638650a58")
-		(sheetname "THRSH and MID")
+		(sheetname "THLD and MID")
 		(sheetfile "t3k-euro-dev-v1-parameter-pair.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -76679,7 +76679,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_UNIPOLAR")
+			(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_UNIPOLAR")
 			(pintype "passive")
 			(uuid "b6fe82ae-b588-50bc-8593-6647e1e8d72d")
 		)
@@ -76688,7 +76688,7 @@
 			(size 1.3 1.75)
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.192308)
-			(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_UNIPOLAR")
+			(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_UNIPOLAR")
 			(pintype "passive")
 			(uuid "634e6c9a-bf13-5c6b-907e-5b087c385106")
 		)
@@ -76697,7 +76697,7 @@
 			(size 1.3 1.75)
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.192308)
-			(net "/Parameter pot and CV bench/THRSH and MID/CV_ATT_UNIPOLAR_IO")
+			(net "/Parameter pot and CV bench/THLD and MID/CV_ATT_UNIPOLAR_IO")
 			(pintype "passive")
 			(uuid "33b51926-04b0-553a-ad75-dc78e3fbf204")
 		)
@@ -76707,7 +76707,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Parameter pot and CV bench/THRSH and MID/CV_ATT_UNIPOLAR_IO")
+			(net "/Parameter pot and CV bench/THLD and MID/CV_ATT_UNIPOLAR_IO")
 			(pintype "passive")
 			(uuid "323ba281-3c19-5c6b-80a7-339694bde675")
 		)
@@ -77987,7 +77987,7 @@
 			)
 		)
 		(path "/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/7c43e646-31f0-5781-8d0c-b0cc9308abde/d5fa5f1b-c99d-5c3d-be2d-a1db044c2204")
-		(sheetname "THRSH and MID")
+		(sheetname "THLD and MID")
 		(sheetfile "t3k-euro-dev-v1-parameter-pair.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -79052,7 +79052,7 @@
 			)
 		)
 		(path "/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/7c43e646-31f0-5781-8d0c-b0cc9308abde/3f48843d-6c37-5f21-8326-a667f7474eba")
-		(sheetname "THRSH and MID")
+		(sheetname "THLD and MID")
 		(sheetfile "t3k-euro-dev-v1-parameter-pair.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -79194,7 +79194,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+			(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 			(uuid "c97644e8-cc5a-4b7e-a9da-a9939dc4d762")
 		)
 		(embedded_fonts no)
@@ -86008,7 +86008,7 @@
 			)
 		)
 		(path "/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/7c43e646-31f0-5781-8d0c-b0cc9308abde/fbbc1788-92d0-5b3c-9578-13471c65a614")
-		(sheetname "THRSH and MID")
+		(sheetname "THLD and MID")
 		(sheetfile "t3k-euro-dev-v1-parameter-pair.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -86150,7 +86150,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+			(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 			(uuid "f440d880-5d38-4697-99bc-594664263011")
 		)
 		(embedded_fonts no)
@@ -86395,7 +86395,7 @@
 			)
 		)
 		(path "/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/7c43e646-31f0-5781-8d0c-b0cc9308abde/163825d3-2b11-5da0-9d0b-d26192023913")
-		(sheetname "THRSH and MID")
+		(sheetname "THLD and MID")
 		(sheetfile "t3k-euro-dev-v1-parameter-pair.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -86537,7 +86537,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Parameter pot and CV bench/THRSH and MID/CV_ATT_BIPOLAR_IO")
+			(net "/Parameter pot and CV bench/THLD and MID/CV_ATT_BIPOLAR_IO")
 			(pinfunction "A_1")
 			(pintype "passive")
 			(uuid "f607b751-40b2-522b-95bd-84689dd2e3dd")
@@ -86548,7 +86548,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Parameter pot and CV bench/THRSH and MID/CV_ATT_BIPOLAR_PROC")
+			(net "/Parameter pot and CV bench/THLD and MID/CV_ATT_BIPOLAR_PROC")
 			(pinfunction "B_2")
 			(pintype "passive")
 			(uuid "6f3dd1de-0ed4-5b45-8959-175f84c1939f")
@@ -98087,7 +98087,7 @@
 			(drill 0.75)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+			(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 			(uuid "617ef454-5338-5583-b625-fbefb751d10a")
 		)
 		(pad "2" thru_hole oval
@@ -100148,7 +100148,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+			(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 			(pinfunction "A_1")
 			(pintype "passive")
 			(uuid "0d16ca5e-93fb-4faf-9a2b-acc02c9fbc77")
@@ -100170,7 +100170,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Parameter pot and CV bench/THRSH and MID/ADC_PULLDOWN_UNIPOLAR")
+			(net "/Parameter pot and CV bench/THLD and MID/ADC_PULLDOWN_UNIPOLAR")
 			(pinfunction "B_3")
 			(pintype "passive")
 			(uuid "c290f042-8305-5773-8c25-67e130d534a7")
@@ -103151,7 +103151,7 @@
 			(size 1.3 1.75)
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.192308)
-			(net "PRES_THRSH_R")
+			(net "PRES_THLD_R")
 			(uuid "0201fb95-805f-5fb7-87aa-faef987af36a")
 		)
 		(pad "2" thru_hole circle
@@ -103160,7 +103160,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "PRES_THRSH_R")
+			(net "PRES_THLD_R")
 			(uuid "6442f2bd-d9a7-5b66-93b6-b895fe0a7a7b")
 		)
 		(embedded_fonts no)
@@ -108399,7 +108399,7 @@
 			)
 		)
 		(path "/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/7c43e646-31f0-5781-8d0c-b0cc9308abde/eba70918-22e3-5a38-835a-b9ad03f053c6")
-		(sheetname "THRSH and MID")
+		(sheetname "THLD and MID")
 		(sheetfile "t3k-euro-dev-v1-parameter-pair.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -108804,7 +108804,7 @@
 			(size 1.3 1.75)
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.192308)
-			(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+			(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 			(uuid "1c72e6c1-63e2-54d4-82b5-60c4bbd55512")
 		)
 		(pad "2" thru_hole circle
@@ -108813,7 +108813,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+			(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 			(uuid "d1ab4604-3088-51e9-b8f9-6f0f4aa88bff")
 		)
 		(embedded_fonts no)
@@ -110706,7 +110706,7 @@
 			)
 		)
 		(path "/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/7c43e646-31f0-5781-8d0c-b0cc9308abde/35b1b79e-5433-5cc6-b435-c0bb5dd188d0")
-		(sheetname "THRSH and MID")
+		(sheetname "THLD and MID")
 		(sheetfile "t3k-euro-dev-v1-parameter-pair.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -110848,7 +110848,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Parameter pot and CV bench/THRSH and MID/CV_ATT_UNIPOLAR_PROC")
+			(net "/Parameter pot and CV bench/THLD and MID/CV_ATT_UNIPOLAR_PROC")
 			(pinfunction "1_1")
 			(pintype "passive")
 			(uuid "6907d36f-233c-5422-a966-321dea7ded98")
@@ -111966,7 +111966,7 @@
 			)
 		)
 		(path "/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/7c43e646-31f0-5781-8d0c-b0cc9308abde/3d599c81-e5a9-5aac-8580-04f07799b1b5")
-		(sheetname "THRSH and MID")
+		(sheetname "THLD and MID")
 		(sheetfile "t3k-euro-dev-v1-parameter-pair.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -116039,7 +116039,7 @@
 			(size 0.9 1.2)
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.25)
-			(net "/Plug detection B/PRES_THRSH_LOGIC")
+			(net "/Plug detection B/PRES_THLD_LOGIC")
 			(uuid "09a3eb9d-8da3-5bdc-afa6-d05706314d3a")
 		)
 		(pad "2" thru_hole circle
@@ -116048,7 +116048,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Plug detection B/PRES_THRSH_LOGIC")
+			(net "/Plug detection B/PRES_THLD_LOGIC")
 			(uuid "92ceb00a-47e6-56b2-ae57-85a8eb25a9e1")
 		)
 		(embedded_fonts no)
@@ -123280,7 +123280,7 @@
 			)
 		)
 		(path "/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/7c43e646-31f0-5781-8d0c-b0cc9308abde/94d24c27-abf0-59e4-b26a-7fa38cc4954f")
-		(sheetname "THRSH and MID")
+		(sheetname "THLD and MID")
 		(sheetfile "t3k-euro-dev-v1-parameter-pair.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -123347,7 +123347,7 @@
 			(drill oval 0.8 2.5)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "PRES_THRSH_R")
+			(net "PRES_THLD_R")
 			(uuid "fbc1bd22-261c-56ac-a3e0-2c2c05e44827")
 		)
 		(pad "RN" thru_hole oval
@@ -123356,7 +123356,7 @@
 			(drill oval 2.5 0.6)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "PRES_THRSH_RN")
+			(net "PRES_THLD_RN")
 			(uuid "0562ba97-46c4-5858-b989-4d0e646d56cc")
 		)
 		(pad "S" thru_hole oval
@@ -123374,7 +123374,7 @@
 			(drill oval 0.8 2.5)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_UNIPOLAR")
+			(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_UNIPOLAR")
 			(uuid "3c24299b-ec1a-5fad-aa68-268046038648")
 		)
 		(pad "TN" thru_hole oval
@@ -125633,7 +125633,7 @@
 			)
 		)
 		(path "/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/7c43e646-31f0-5781-8d0c-b0cc9308abde/63f44b75-fd9a-5de6-833e-bd8137aadd90")
-		(sheetname "THRSH and MID")
+		(sheetname "THLD and MID")
 		(sheetfile "t3k-euro-dev-v1-parameter-pair.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -125775,7 +125775,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_BIPOLAR")
+			(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_BIPOLAR")
 			(uuid "f212250e-0fc6-475d-a5e8-af9ffbbd3544")
 		)
 		(embedded_fonts no)
@@ -130905,7 +130905,7 @@
 			)
 		)
 	)
-	(gr_text "THRSH"
+	(gr_text "THLD"
 		(at 75.5 151 0)
 		(layer "F.SilkS")
 		(uuid "2eaf72e8-ed22-52f0-a519-c3938c6140c9")
@@ -131603,7 +131603,7 @@
 			)
 		)
 	)
-	(gr_text "THRSH"
+	(gr_text "THLD"
 		(at 85 158.078571 0)
 		(layer "Dwgs.User")
 		(uuid "8772ec9c-beef-4014-af66-f0bbd370c837")
@@ -152122,7 +152122,7 @@
 		(end 168.6 154.5)
 		(width 0.3)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_ATT_BIPOLAR_IO")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_ATT_BIPOLAR_IO")
 		(uuid "1de7c171-cb52-5326-b233-489fbe3e1bca")
 	)
 	(segment
@@ -152130,7 +152130,7 @@
 		(end 173.5 154.5)
 		(width 0.3)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_ATT_BIPOLAR_IO")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_ATT_BIPOLAR_IO")
 		(uuid "46d84c23-7055-5536-aa66-2df6b152b7a1")
 	)
 	(segment
@@ -152138,7 +152138,7 @@
 		(end 168.6 158.7)
 		(width 0.3)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_ATT_BIPOLAR_IO")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_ATT_BIPOLAR_IO")
 		(uuid "90dcf4f3-5f3c-578d-aef2-ed0ecea697bc")
 	)
 	(segment
@@ -152146,7 +152146,7 @@
 		(end 166.34 158.7)
 		(width 0.3)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_ATT_BIPOLAR_IO")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_ATT_BIPOLAR_IO")
 		(uuid "94d9c8cf-3ce2-5122-ac91-975b46573d94")
 	)
 	(segment
@@ -152154,7 +152154,7 @@
 		(end 170.86 150.3)
 		(width 0.3)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_ATT_BIPOLAR_IO")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_ATT_BIPOLAR_IO")
 		(uuid "ae367813-8e54-5926-915f-dac50e23f658")
 	)
 	(segment
@@ -159250,7 +159250,7 @@
 		(end 209.26 51.500003)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/ADC_PULLDOWN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/ADC_PULLDOWN_UNIPOLAR")
 		(uuid "16d76fcf-f272-4252-9b90-83e2659d5670")
 	)
 	(segment
@@ -159258,7 +159258,7 @@
 		(end 207 51.6)
 		(width 0.3)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/ADC_PULLDOWN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/ADC_PULLDOWN_UNIPOLAR")
 		(uuid "03756e0d-0c5b-cd3f-e0b2-cf609be8f711")
 	)
 	(segment
@@ -159266,7 +159266,7 @@
 		(end 207 51.5)
 		(width 0.3)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/ADC_PULLDOWN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/ADC_PULLDOWN_UNIPOLAR")
 		(uuid "63fbb861-dd47-c8e5-16c7-35261e579d9a")
 	)
 	(segment
@@ -159274,7 +159274,7 @@
 		(end 192.5 58.92)
 		(width 0.225)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/ADC_PULLDOWN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/ADC_PULLDOWN_UNIPOLAR")
 		(uuid "80c686b8-d3a3-5b42-bd2d-16056138789d")
 	)
 	(segment
@@ -159282,7 +159282,7 @@
 		(end 197.4 61.2)
 		(width 0.3)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/ADC_PULLDOWN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/ADC_PULLDOWN_UNIPOLAR")
 		(uuid "b2653fae-1c4f-3f65-15d5-13396b73afb5")
 	)
 	(segment
@@ -159290,7 +159290,7 @@
 		(end 192.5 59.5)
 		(width 0.225)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/ADC_PULLDOWN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/ADC_PULLDOWN_UNIPOLAR")
 		(uuid "fa591ca7-156a-55de-aefb-6afba2b2b12a")
 	)
 	(segment
@@ -159338,7 +159338,7 @@
 		(end 101.8822 186.7839)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Plug detection B/PRES_THRSH_LOGIC")
+		(net "/Plug detection B/PRES_THLD_LOGIC")
 		(uuid "184ff5ad-8cda-5942-8a7b-b5c83d13d54a")
 	)
 	(segment
@@ -159346,7 +159346,7 @@
 		(end 105.26 180.5)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Plug detection B/PRES_THRSH_LOGIC")
+		(net "/Plug detection B/PRES_THLD_LOGIC")
 		(uuid "19680473-2a3d-5b83-ba4e-1348bd588ea9")
 	)
 	(segment
@@ -159354,7 +159354,7 @@
 		(end 102.2101 187.1118)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Plug detection B/PRES_THRSH_LOGIC")
+		(net "/Plug detection B/PRES_THLD_LOGIC")
 		(uuid "2c131544-c3a5-5a36-9ae5-b6bb31f2cbff")
 	)
 	(segment
@@ -159362,7 +159362,7 @@
 		(end 104.1242 188.0895)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Plug detection B/PRES_THRSH_LOGIC")
+		(net "/Plug detection B/PRES_THLD_LOGIC")
 		(uuid "45b93441-e32d-5f89-8e79-c5df8e7c6ce1")
 	)
 	(segment
@@ -159370,7 +159370,7 @@
 		(end 99.5 197.96)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Plug detection B/PRES_THRSH_LOGIC")
+		(net "/Plug detection B/PRES_THLD_LOGIC")
 		(uuid "5d1b64a8-dd83-53e1-bcf7-ac9a9e1ccc7f")
 	)
 	(segment
@@ -159378,7 +159378,7 @@
 		(end 99.5 197.96)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Plug detection B/PRES_THRSH_LOGIC")
+		(net "/Plug detection B/PRES_THLD_LOGIC")
 		(uuid "6a7dc63c-1cd0-53e6-a1ef-70dfec81641a")
 	)
 	(segment
@@ -159386,7 +159386,7 @@
 		(end 104.3259 182.7785)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Plug detection B/PRES_THRSH_LOGIC")
+		(net "/Plug detection B/PRES_THLD_LOGIC")
 		(uuid "77cabb9b-673a-58c5-b3b9-19e4c11fa205")
 	)
 	(segment
@@ -159394,7 +159394,7 @@
 		(end 104.1242 194.0957)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Plug detection B/PRES_THRSH_LOGIC")
+		(net "/Plug detection B/PRES_THLD_LOGIC")
 		(uuid "94d139fb-354d-5815-9b23-350b531db458")
 	)
 	(segment
@@ -159402,7 +159402,7 @@
 		(end 101.8822 185.2222)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Plug detection B/PRES_THRSH_LOGIC")
+		(net "/Plug detection B/PRES_THLD_LOGIC")
 		(uuid "9eb45b7e-a37c-57dc-89ec-02d60de211a6")
 	)
 	(segment
@@ -159410,7 +159410,7 @@
 		(end 103.1465 187.1118)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Plug detection B/PRES_THRSH_LOGIC")
+		(net "/Plug detection B/PRES_THLD_LOGIC")
 		(uuid "b6f9dcdf-0719-529e-8136-6ac974158881")
 	)
 	(segment
@@ -159418,7 +159418,7 @@
 		(end 100.2599 197.96)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Plug detection B/PRES_THRSH_LOGIC")
+		(net "/Plug detection B/PRES_THLD_LOGIC")
 		(uuid "e3f78a8e-91c2-552d-b98e-2cc72fb4061f")
 	)
 	(segment
@@ -159426,7 +159426,7 @@
 		(end 124.7264 182.7785)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Plug detection B/PRES_THRSH_LOGIC")
+		(net "/Plug detection B/PRES_THLD_LOGIC")
 		(uuid "e7a18933-9581-5491-83eb-38ac902006a1")
 	)
 	(via
@@ -159434,7 +159434,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "/Plug detection B/PRES_THRSH_LOGIC")
+		(net "/Plug detection B/PRES_THLD_LOGIC")
 		(uuid "1a87855e-e945-5580-b65b-e820469da594")
 	)
 	(segment
@@ -159442,7 +159442,7 @@
 		(end 101.2682 198.3518)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Plug detection B/PRES_THRSH_LOGIC")
+		(net "/Plug detection B/PRES_THLD_LOGIC")
 		(uuid "3a197ca1-fe5b-5137-80cc-c28fe73acb3a")
 	)
 	(segment
@@ -159450,7 +159450,7 @@
 		(end 124.7861 182.8382)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Plug detection B/PRES_THRSH_LOGIC")
+		(net "/Plug detection B/PRES_THLD_LOGIC")
 		(uuid "83f695ed-7f92-57a4-96cb-52c8d63d1ffd")
 	)
 	(segment
@@ -159458,7 +159458,7 @@
 		(end 101.2682 182.2318)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Plug detection B/PRES_THRSH_LOGIC")
+		(net "/Plug detection B/PRES_THLD_LOGIC")
 		(uuid "ac7bc628-26f6-5b6c-851e-349707bb3264")
 	)
 	(segment
@@ -159466,7 +159466,7 @@
 		(end 99.5 200.12)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Plug detection B/PRES_THRSH_LOGIC")
+		(net "/Plug detection B/PRES_THLD_LOGIC")
 		(uuid "d5e1b6b3-e2f9-5c6a-b7d4-6d348d13aab2")
 	)
 	(segment
@@ -159474,7 +159474,7 @@
 		(end 125 182.6243)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Plug detection B/PRES_THRSH_LOGIC")
+		(net "/Plug detection B/PRES_THLD_LOGIC")
 		(uuid "f7907261-ffdc-52f0-9579-bc422ae04719")
 	)
 	(segment
@@ -170474,7 +170474,7 @@
 		(end 163.24 160.8588)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_BIPOLAR")
 		(uuid "1c34365f-2d14-5c72-84b2-9c06f5f28c8b")
 	)
 	(segment
@@ -170482,7 +170482,7 @@
 		(end 163.24 158.7)
 		(width 0.3)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_BIPOLAR")
 		(uuid "71a9f217-faa9-56bd-9ffa-d2a33c1ecffa")
 	)
 	(segment
@@ -170490,7 +170490,7 @@
 		(end 181.5759 162.8686)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_BIPOLAR")
 		(uuid "927e5c03-294e-5565-ab81-f64282d3ac67")
 	)
 	(segment
@@ -170498,7 +170498,7 @@
 		(end 182.1975 162.247)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_BIPOLAR")
 		(uuid "cbeeb153-4192-520d-9eb1-8aa0460a3954")
 	)
 	(segment
@@ -170506,7 +170506,7 @@
 		(end 165.2498 162.8686)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_BIPOLAR")
 		(uuid "e61ff66f-e184-54c9-b24c-20f99cc3e81a")
 	)
 	(via
@@ -170514,7 +170514,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_BIPOLAR")
 		(uuid "dfd9b38c-911e-584f-bd27-307aca8e7142")
 	)
 	(segment
@@ -170522,7 +170522,7 @@
 		(end 188.8355 163.0231)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_BIPOLAR")
 		(uuid "03caa4a0-8f94-5d8b-90ba-cbf7cf1df9dd")
 	)
 	(segment
@@ -170530,7 +170530,7 @@
 		(end 185 159.5)
 		(width 0.3)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_BIPOLAR")
 		(uuid "19b19224-ca45-3819-2728-05068232fb19")
 	)
 	(segment
@@ -170538,7 +170538,7 @@
 		(end 180 164.5)
 		(width 0.3)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_BIPOLAR")
 		(uuid "277e545e-0ebf-8fff-5a64-71c8d5f48cf2")
 	)
 	(segment
@@ -170546,7 +170546,7 @@
 		(end 192.0383 171.3464)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_BIPOLAR")
 		(uuid "2862ae1e-ebeb-54f6-b197-c948c1a09e94")
 	)
 	(segment
@@ -170554,7 +170554,7 @@
 		(end 193.3031 165.3033)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_BIPOLAR")
 		(uuid "3245e4ab-a198-5042-9575-c2645b5c56df")
 	)
 	(segment
@@ -170562,7 +170562,7 @@
 		(end 185 135.75)
 		(width 0.3)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_BIPOLAR")
 		(uuid "3758b00c-7c37-bb9f-45ac-8ae6b1395e19")
 	)
 	(segment
@@ -170570,7 +170570,7 @@
 		(end 192.0383 170.9274)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_BIPOLAR")
 		(uuid "4be98c6f-1b8a-53ee-9974-2b0a77dd998e")
 	)
 	(segment
@@ -170578,7 +170578,7 @@
 		(end 184.6086 167.25)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_BIPOLAR")
 		(uuid "5bdbabd8-3881-577d-99ae-51c0a6f65496")
 	)
 	(segment
@@ -170586,7 +170586,7 @@
 		(end 193.3031 170.2111)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_BIPOLAR")
 		(uuid "704a6fd2-34bd-5068-b2a3-5b609415803b")
 	)
 	(segment
@@ -170594,7 +170594,7 @@
 		(end 184.6086 167.25)
 		(width 0.3)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_BIPOLAR")
 		(uuid "76ccc52f-74d2-c963-dc40-1ff57738e35d")
 	)
 	(segment
@@ -170602,7 +170602,7 @@
 		(end 183.3204 161.1241)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_BIPOLAR")
 		(uuid "9b36b009-0e3f-5de4-a461-d14bb25f8ecf")
 	)
 	(segment
@@ -170610,7 +170610,7 @@
 		(end 191.0229 163.0231)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_BIPOLAR")
 		(uuid "a44ae39b-fa54-59dc-b60e-1bb2100d9d17")
 	)
 	(segment
@@ -170618,7 +170618,7 @@
 		(end 180 167.25)
 		(width 0.3)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_BIPOLAR")
 		(uuid "c2db80b3-1b3f-6a21-38d5-5c3ce504c1a3")
 	)
 	(segment
@@ -170626,7 +170626,7 @@
 		(end 182.1975 162.247)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_BIPOLAR")
 		(uuid "cb75ef28-798d-524f-85aa-723a9180d8d3")
 	)
 	(segment
@@ -170634,7 +170634,7 @@
 		(end 192.873 170.6412)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_BIPOLAR")
 		(uuid "d4ed8af7-9c5b-57a9-b1a7-c2933116abb1")
 	)
 	(segment
@@ -170642,7 +170642,7 @@
 		(end 192.3662 170.6411)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_BIPOLAR")
 		(uuid "e9f3945e-dc1b-50d7-bc5f-9572a98e14e0")
 	)
 	(segment
@@ -170650,7 +170650,7 @@
 		(end 192.3246 170.6411)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_BIPOLAR")
 		(uuid "f0fa3845-51e7-5d9b-98f9-ce588d468b85")
 	)
 	(segment
@@ -174898,7 +174898,7 @@
 		(end 184.1517 58)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "0191ef17-90ea-5ff6-8c4b-e2d9cce5adda")
 	)
 	(segment
@@ -174906,7 +174906,7 @@
 		(end 206.169 102.2595)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "02076306-d398-5cb3-ae60-2f80b6bdbf1e")
 	)
 	(segment
@@ -174914,7 +174914,7 @@
 		(end 193.7982 63.3982)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "034e90f6-70bf-5808-b719-b1531a88165e")
 	)
 	(segment
@@ -174922,7 +174922,7 @@
 		(end 205.7896 102.6389)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "07516ad4-c428-579a-9200-bd109e3d8812")
 	)
 	(segment
@@ -174930,7 +174930,7 @@
 		(end 199.3314 158.7096)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "092baa16-735e-59e9-97b5-e417f678415a")
 	)
 	(segment
@@ -174938,7 +174938,7 @@
 		(end 193.7982 63.0018)
 		(width 0.225)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "0b25bb5b-8ce4-5c93-82e4-26e09ef80d2b")
 	)
 	(segment
@@ -174946,7 +174946,7 @@
 		(end 197.7414 91.3737)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "17707c42-498b-5246-803b-0732b6f79acd")
 	)
 	(segment
@@ -174954,7 +174954,7 @@
 		(end 174.625 209.5)
 		(width 0.25)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "17f81bbf-7832-bdd5-3736-443c2b23a191")
 	)
 	(segment
@@ -174962,7 +174962,7 @@
 		(end 177.875 198.875)
 		(width 0.25)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "18912a30-e7f5-bafb-7dea-9142d5283ddc")
 	)
 	(segment
@@ -174970,7 +174970,7 @@
 		(end 199.7605 159.5835)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "1a6fab40-1ae5-5eec-a769-fe0c505a18da")
 	)
 	(segment
@@ -174978,7 +174978,7 @@
 		(end 195.7482 70.9982)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "1c8125bd-239c-57d7-910f-eb99e23d1a7c")
 	)
 	(segment
@@ -174986,7 +174986,7 @@
 		(end 181.75 198.875)
 		(width 0.25)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "2aa93190-ccaa-8916-64c9-7b8ae0ecf704")
 	)
 	(segment
@@ -174994,7 +174994,7 @@
 		(end 194.4 59.2)
 		(width 0.225)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "2f78c6c4-59aa-5050-933f-38f4b8ac14e6")
 	)
 	(segment
@@ -175002,7 +175002,7 @@
 		(end 197.3125 142.721)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "3394ed65-7b9c-51e3-9771-79f600ee4a70")
 	)
 	(segment
@@ -175010,7 +175010,7 @@
 		(end 185.25 194.875)
 		(width 0.25)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "37745e80-1420-12ac-7919-af14e801ef9b")
 	)
 	(segment
@@ -175018,7 +175018,7 @@
 		(end 191.7 56.3)
 		(width 0.225)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "378211d0-6bab-5a1a-8d98-d1104f9716c8")
 	)
 	(segment
@@ -175026,7 +175026,7 @@
 		(end 172.38 209.5)
 		(width 0.3)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "3e32d85a-47b0-5cb0-ad59-e82c7a6d2633")
 	)
 	(segment
@@ -175034,7 +175034,7 @@
 		(end 194.9288 106.7572)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "42f16064-5cad-58e9-bd88-be5a70f08898")
 	)
 	(segment
@@ -175042,7 +175042,7 @@
 		(end 174.625 209.5)
 		(width 0.3)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "441f84a3-0b37-5f4d-8a95-dfc3f13fb42b")
 	)
 	(segment
@@ -175050,7 +175050,7 @@
 		(end 184.1517 58)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "4ec6a0db-9fff-5f26-a9a8-07d99e9cb638")
 	)
 	(segment
@@ -175058,7 +175058,7 @@
 		(end 184.75 195.375)
 		(width 0.25)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "516c67c4-cb00-fc63-20e0-c8540f479f42")
 	)
 	(segment
@@ -175066,7 +175066,7 @@
 		(end 194.4696 106.7572)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "57e2dfdc-0632-58b5-b4f4-e2dab6ba5366")
 	)
 	(segment
@@ -175074,7 +175074,7 @@
 		(end 194.4 62.4)
 		(width 0.225)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "7b7330f7-caca-53e3-b40d-81c548cde623")
 	)
 	(segment
@@ -175082,7 +175082,7 @@
 		(end 176.625 200.125)
 		(width 0.25)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "7e1eba00-ad82-b925-0b3c-053194ea4fc8")
 	)
 	(segment
@@ -175090,7 +175090,7 @@
 		(end 206.169 101.6307)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "820c152e-9d56-5105-bb2c-29b6017a0163")
 	)
 	(segment
@@ -175098,7 +175098,7 @@
 		(end 184.9 56.3)
 		(width 0.225)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "8b95817b-6b67-51ef-810f-3d9488c3ea34")
 	)
 	(segment
@@ -175106,7 +175106,7 @@
 		(end 199.6861 144.729)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "8d1029e7-e2df-5d18-bb94-9dd7b02fc9e8")
 	)
 	(segment
@@ -175114,7 +175114,7 @@
 		(end 189.5185 114.6633)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "90c40b93-bf23-54fc-9f95-ae9f89a94710")
 	)
 	(segment
@@ -175122,7 +175122,7 @@
 		(end 183.375 195.375)
 		(width 0.25)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "990f8c46-3be6-af21-ea67-0e25f0a4bdb9")
 	)
 	(segment
@@ -175130,7 +175130,7 @@
 		(end 189.5185 111.7083)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "9cef7341-5e32-5a0e-a753-3f10f7a71e81")
 	)
 	(segment
@@ -175138,7 +175138,7 @@
 		(end 197.7414 93.2031)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "b298dd0d-90ac-597e-a652-c9e857c92170")
 	)
 	(segment
@@ -175146,7 +175146,7 @@
 		(end 200.041 158)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "b47f2698-7d57-573d-bc98-12a1cb977942")
 	)
 	(segment
@@ -175154,7 +175154,7 @@
 		(end 194.9288 105.3962)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "b75f2e68-abd6-5e66-8f82-93a0dbcd5ec0")
 	)
 	(segment
@@ -175162,7 +175162,7 @@
 		(end 181.75 197)
 		(width 0.25)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "bb3fe670-daf2-0840-2bdb-cf75655982e6")
 	)
 	(segment
@@ -175170,7 +175170,7 @@
 		(end 200.5 158)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "bf147b8a-cf32-5f42-8b29-5e374026ecab")
 	)
 	(segment
@@ -175178,7 +175178,7 @@
 		(end 205.2876 102.6389)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "c6960ccd-4166-5fa4-ab26-9254068e7db0")
 	)
 	(segment
@@ -175186,7 +175186,7 @@
 		(end 204.25 103.6765)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "c80169e0-df96-5d43-b615-1cd91bdc6a68")
 	)
 	(segment
@@ -175194,7 +175194,7 @@
 		(end 197.6781 142.721)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "cbf888ba-3e64-58b8-bf7c-310b24a059b6")
 	)
 	(segment
@@ -175202,7 +175202,7 @@
 		(end 184.1517 57.0483)
 		(width 0.225)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "ccff880c-0e97-5e77-b8cc-2985fba1137e")
 	)
 	(segment
@@ -175210,7 +175210,7 @@
 		(end 188.1726 123.8647)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "d1d30e29-b4b2-5f32-8d79-9d14037732e9")
 	)
 	(segment
@@ -175218,7 +175218,7 @@
 		(end 199.3314 159.1544)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "d27433e4-d362-521d-a57e-b5af29d3e6c1")
 	)
 	(segment
@@ -175226,7 +175226,7 @@
 		(end 184.1517 57.712)
 		(width 0.225)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "ddad356c-dc8b-5a26-a215-1fd38413e95b")
 	)
 	(segment
@@ -175234,7 +175234,7 @@
 		(end 195.7482 68.1373)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "f0a3f95a-bb3d-538b-8ad2-4c22cf60a127")
 	)
 	(segment
@@ -175242,7 +175242,7 @@
 		(end 202.8538 105.3962)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "f49e25be-0643-5da3-bbc3-aac3dc18fa27")
 	)
 	(segment
@@ -175250,7 +175250,7 @@
 		(end 193.7982 66.1873)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "f64a8919-7300-5c89-83ad-3661c58eb178")
 	)
 	(segment
@@ -175258,7 +175258,7 @@
 		(end 184.75 195.375)
 		(width 0.25)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "f777d7e4-1d24-38b2-7e38-d7c6001a6b54")
 	)
 	(segment
@@ -175266,7 +175266,7 @@
 		(end 176.625 207.5)
 		(width 0.25)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "f97f3f0b-9134-a776-8ed3-c4bc21b65f55")
 	)
 	(via
@@ -175274,7 +175274,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "1081a505-207a-562e-9299-d388caca5a8e")
 	)
 	(via
@@ -175282,7 +175282,7 @@
 		(size 0.7)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "1a1c6914-65b0-1896-1eb5-7fab02ff9bbe")
 	)
 	(via
@@ -175290,7 +175290,7 @@
 		(size 0.7)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "29ef4f22-8219-9353-03e4-a3ff4a373e0f")
 	)
 	(via
@@ -175298,7 +175298,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "308addd8-b6c9-5602-a8ef-431d6f7f2519")
 	)
 	(via
@@ -175306,7 +175306,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "48eb682f-4f3a-5908-8eec-7dde9dde9fa2")
 	)
 	(via
@@ -175314,7 +175314,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "581479af-2e56-531f-ad97-8993603a3bfc")
 	)
 	(via
@@ -175322,7 +175322,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "5c92f00e-a534-5eb0-ac13-38ada821b5bd")
 	)
 	(via
@@ -175330,7 +175330,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "656b568b-35d0-5923-8852-ca16b2d3ad58")
 	)
 	(via
@@ -175338,7 +175338,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "80050bc4-def9-5545-b7bf-85ea7cfb7bb8")
 	)
 	(via
@@ -175346,7 +175346,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "93e6bede-7c7d-599a-b15c-2e64d56b90b5")
 	)
 	(via
@@ -175354,7 +175354,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "a295442e-18f3-5f42-a73c-1e11383ec05c")
 	)
 	(via
@@ -175362,7 +175362,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "d754dcd1-3f62-54a0-a0e4-1d72c4115e93")
 	)
 	(via
@@ -175370,7 +175370,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "f2c0e357-a2f9-5b56-b014-f2a9c1c95f7a")
 	)
 	(via
@@ -175378,7 +175378,7 @@
 		(size 0.7)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "f8f738b0-e551-ec98-6954-46e454aa981e")
 	)
 	(segment
@@ -175386,7 +175386,7 @@
 		(end 202.0433 144.729)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "00bb77fd-9ab9-5234-b303-d1dd8913f0d8")
 	)
 	(segment
@@ -175394,7 +175394,7 @@
 		(end 185.25 193.125)
 		(width 0.25)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "083d470f-5cb4-4c21-df04-29084c57594e")
 	)
 	(segment
@@ -175402,7 +175402,7 @@
 		(end 202 142.25)
 		(width 0.35)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "087cc34a-0d0d-5abd-9510-4b3270cf828e")
 	)
 	(segment
@@ -175410,7 +175410,7 @@
 		(end 201.25 137.25)
 		(width 0.35)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "08dede0b-7715-39bc-32af-e1d1b09a3c99")
 	)
 	(segment
@@ -175418,7 +175418,7 @@
 		(end 189 187.5)
 		(width 0.35)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "0b062061-f254-fc31-3ab8-4b4c60186801")
 	)
 	(segment
@@ -175426,7 +175426,7 @@
 		(end 202 144.375)
 		(width 0.35)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "0ee24439-45ca-f9f4-14a3-2162727663d5")
 	)
 	(segment
@@ -175434,7 +175434,7 @@
 		(end 189.8197 122.2176)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "1685229d-7387-5f4b-958f-b3715ab427cd")
 	)
 	(segment
@@ -175442,7 +175442,7 @@
 		(end 202.7 135.714285)
 		(width 0.35)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "1ce64986-9127-2580-6fb8-5ad371e2dbe3")
 	)
 	(segment
@@ -175450,7 +175450,7 @@
 		(end 193 57.6)
 		(width 0.225)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "3ab5fe77-aeaf-51b2-aaee-796c035c29e4")
 	)
 	(segment
@@ -175458,7 +175458,7 @@
 		(end 194.9288 105.3962)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "3bf8b41b-e8ba-5220-afea-d3dcce781f4a")
 	)
 	(segment
@@ -175466,7 +175466,7 @@
 		(end 200.5 148)
 		(width 0.35)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "3c6b3eb4-fcd2-6f7d-6c40-8cb1f6a06ba3")
 	)
 	(segment
@@ -175474,7 +175474,7 @@
 		(end 202 146.5)
 		(width 0.35)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "3fb62e69-c009-a90c-9b72-54b4e8e01625")
 	)
 	(segment
@@ -175482,7 +175482,7 @@
 		(end 188.1726 126.8428)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "49b6d4c8-b870-540b-9726-506ffd455bd4")
 	)
 	(segment
@@ -175490,7 +175490,7 @@
 		(end 195.25 183.25)
 		(width 0.35)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "5d4e752e-9e5f-902d-6696-20e729a9de6b")
 	)
 	(segment
@@ -175498,7 +175498,7 @@
 		(end 200.4369 178.0631)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "6b11b355-5057-5376-a114-ff6939439957")
 	)
 	(segment
@@ -175506,7 +175506,7 @@
 		(end 188.1726 123.8647)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "7412076c-131e-5a48-b293-061942522607")
 	)
 	(segment
@@ -175514,7 +175514,7 @@
 		(end 193 185.5)
 		(width 0.35)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "7d2d0bb2-c447-fdaa-7834-d600b741fcda")
 	)
 	(segment
@@ -175522,7 +175522,7 @@
 		(end 196 89.6323)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "84e73031-3f8d-5bbf-8fd6-5b8ddd3ee24f")
 	)
 	(segment
@@ -175530,7 +175530,7 @@
 		(end 197.7414 91.3737)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "85161509-56a9-557e-a8a5-09411d997d23")
 	)
 	(segment
@@ -175538,7 +175538,7 @@
 		(end 190.2268 115.3716)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "907556e8-365b-59a6-8d7f-6c0a0e02b349")
 	)
 	(segment
@@ -175546,7 +175546,7 @@
 		(end 201.25 141.5)
 		(width 0.35)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "9452b871-a287-312c-7ed7-903cb6e55ea8")
 	)
 	(segment
@@ -175554,7 +175554,7 @@
 		(end 185.25 189.75)
 		(width 0.25)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "9b3b37d9-9b58-3a99-0baf-f487f2fdcc76")
 	)
 	(segment
@@ -175562,7 +175562,7 @@
 		(end 192.7058 131.376)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "a184baf9-2877-52b8-b6a2-bd3e2af2e0f2")
 	)
 	(segment
@@ -175570,7 +175570,7 @@
 		(end 194.4 59)
 		(width 0.225)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "a671707a-a218-5cc2-89df-0e34357c72ce")
 	)
 	(segment
@@ -175578,7 +175578,7 @@
 		(end 190.5 185.5)
 		(width 0.35)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "a7e16bb9-a1eb-de5d-8034-98517b2b0ae0")
 	)
 	(segment
@@ -175586,7 +175586,7 @@
 		(end 190.2268 121.8105)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "a9e63a0f-87e1-59ab-aad3-a95e36ca56b2")
 	)
 	(segment
@@ -175594,7 +175594,7 @@
 		(end 200.4369 160.8923)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "aade17fd-0387-51e8-8bb5-374122de0411")
 	)
 	(segment
@@ -175602,7 +175602,7 @@
 		(end 189 187)
 		(width 0.35)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "ab782eae-90e7-613f-51f3-2ca80a592d0f")
 	)
 	(segment
@@ -175610,7 +175610,7 @@
 		(end 192.7058 135.5448)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "bafd97aa-5f11-51c1-acd6-48b83d1ec9fe")
 	)
 	(segment
@@ -175618,7 +175618,7 @@
 		(end 202.75 135.75)
 		(width 0.35)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "c8aec00c-a676-0549-780e-d54cc90d77cf")
 	)
 	(segment
@@ -175626,7 +175626,7 @@
 		(end 197.3125 140.1515)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "d0342041-9c6f-50f9-a655-9973ac3697f3")
 	)
 	(segment
@@ -175634,7 +175634,7 @@
 		(end 201.7457 159.5835)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "e3b0be77-4522-571d-bfcb-6d3222cc81d0")
 	)
 	(segment
@@ -175642,7 +175642,7 @@
 		(end 202.0433 144.4183)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_BIPOLAR")
 		(uuid "fe1613d7-0ad0-59d7-9eb7-e8c1cd2ebd56")
 	)
 	(segment
@@ -186682,7 +186682,7 @@
 		(end 81.5 165.2964)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "PRES_THRSH_RN")
+		(net "PRES_THLD_RN")
 		(uuid "0e7376ac-9e45-5c51-8d72-c4e74b1d0937")
 	)
 	(segment
@@ -186690,7 +186690,7 @@
 		(end 76.7456 171.7169)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "PRES_THRSH_RN")
+		(net "PRES_THLD_RN")
 		(uuid "2fcdd368-ea84-565e-8d8e-777b4cbff858")
 	)
 	(segment
@@ -186698,7 +186698,7 @@
 		(end 79.9284 165.2964)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "PRES_THRSH_RN")
+		(net "PRES_THLD_RN")
 		(uuid "311137d0-4e2b-5ff0-8ba0-d2be8c6bd642")
 	)
 	(segment
@@ -186706,7 +186706,7 @@
 		(end 89.1878 170.8526)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "PRES_THRSH_RN")
+		(net "PRES_THLD_RN")
 		(uuid "458a42dd-9b6b-524d-9ee7-6cc0a2800756")
 	)
 	(segment
@@ -186714,7 +186714,7 @@
 		(end 98.26 175.5)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "PRES_THRSH_RN")
+		(net "PRES_THLD_RN")
 		(uuid "83830661-31cb-5cb4-b0ce-ccb020be34cb")
 	)
 	(segment
@@ -186722,7 +186722,7 @@
 		(end 76.7456 168.4792)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "PRES_THRSH_RN")
+		(net "PRES_THLD_RN")
 		(uuid "92a89a38-b765-5248-a497-6aa764c61d7c")
 	)
 	(segment
@@ -186730,7 +186730,7 @@
 		(end 87.6334 172.407)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "PRES_THRSH_RN")
+		(net "PRES_THLD_RN")
 		(uuid "b117bf43-cb4a-5cd6-9a31-cac8cb1a1e5f")
 	)
 	(segment
@@ -186738,7 +186738,7 @@
 		(end 96 172.4807)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "PRES_THRSH_RN")
+		(net "PRES_THLD_RN")
 		(uuid "b4ee7ec7-0f86-5997-a331-fd3758eff20c")
 	)
 	(segment
@@ -186746,7 +186746,7 @@
 		(end 77.4357 172.407)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "PRES_THRSH_RN")
+		(net "PRES_THLD_RN")
 		(uuid "d7e5b5ea-13ed-5880-9cac-afa6e967fb6b")
 	)
 	(segment
@@ -186754,7 +186754,7 @@
 		(end 94.3719 170.8526)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "PRES_THRSH_RN")
+		(net "PRES_THLD_RN")
 		(uuid "d9796453-a4ef-5878-ae95-b3c481051d54")
 	)
 	(segment
@@ -188490,7 +188490,7 @@
 		(end 76 155)
 		(width 0.3)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_ATT_UNIPOLAR_IO")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_ATT_UNIPOLAR_IO")
 		(uuid "09a5fac3-0cba-555b-92e4-025530d64644")
 	)
 	(segment
@@ -188498,7 +188498,7 @@
 		(end 65.74 159.2)
 		(width 0.3)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_ATT_UNIPOLAR_IO")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_ATT_UNIPOLAR_IO")
 		(uuid "09b5a80a-df28-5b91-b300-4980e148b4a4")
 	)
 	(segment
@@ -188506,7 +188506,7 @@
 		(end 63.48 159.2)
 		(width 0.3)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_ATT_UNIPOLAR_IO")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_ATT_UNIPOLAR_IO")
 		(uuid "bbb06922-dd37-5be1-8a18-58778f6f7cff")
 	)
 	(segment
@@ -188514,7 +188514,7 @@
 		(end 68.84 150.8)
 		(width 0.3)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_ATT_UNIPOLAR_IO")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_ATT_UNIPOLAR_IO")
 		(uuid "d80f2f0d-c0bf-5359-a821-6e9dd5ef964b")
 	)
 	(segment
@@ -188522,7 +188522,7 @@
 		(end 71.1 155)
 		(width 0.3)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_ATT_UNIPOLAR_IO")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_ATT_UNIPOLAR_IO")
 		(uuid "e6d79d80-4da0-557b-9c08-e9643533998d")
 	)
 	(segment
@@ -188530,7 +188530,7 @@
 		(end 71.1 155)
 		(width 0.3)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_ATT_UNIPOLAR_IO")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_ATT_UNIPOLAR_IO")
 		(uuid "f6ea076e-6670-5288-bed3-2cb688688b53")
 	)
 	(segment
@@ -190938,7 +190938,7 @@
 		(end 204.15 32.5)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/ADC_PULLDOWN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/ADC_PULLDOWN_BIPOLAR")
 		(uuid "010fd9ff-b427-4364-bd91-dcf358b622e5")
 	)
 	(segment
@@ -190946,7 +190946,7 @@
 		(end 191.95 62.65)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/ADC_PULLDOWN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/ADC_PULLDOWN_BIPOLAR")
 		(uuid "13863cbe-a130-5f6c-98e3-cfc7ff23b5a8")
 	)
 	(segment
@@ -190954,7 +190954,7 @@
 		(end 188.35 59.45)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/ADC_PULLDOWN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/ADC_PULLDOWN_BIPOLAR")
 		(uuid "26013e82-1350-5422-b7a2-7b03cbea506b")
 	)
 	(segment
@@ -190962,7 +190962,7 @@
 		(end 195.5 57.85)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/ADC_PULLDOWN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/ADC_PULLDOWN_BIPOLAR")
 		(uuid "3aa7b065-3da6-57d6-935f-5710749306dc")
 	)
 	(segment
@@ -190970,7 +190970,7 @@
 		(end 203.1 43.2)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/ADC_PULLDOWN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/ADC_PULLDOWN_BIPOLAR")
 		(uuid "4b0ed560-5bc7-539d-9658-e929d1266296")
 	)
 	(segment
@@ -190978,7 +190978,7 @@
 		(end 200.95 52.05)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/ADC_PULLDOWN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/ADC_PULLDOWN_BIPOLAR")
 		(uuid "52e07bdc-cc82-5de1-8c45-60fe2311d5cf")
 	)
 	(segment
@@ -190986,7 +190986,7 @@
 		(end 188.08 58.62)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/ADC_PULLDOWN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/ADC_PULLDOWN_BIPOLAR")
 		(uuid "706eb9df-fabd-50f0-b9fd-f2a9179db31d")
 	)
 	(segment
@@ -190994,7 +190994,7 @@
 		(end 195.5 57.5)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/ADC_PULLDOWN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/ADC_PULLDOWN_BIPOLAR")
 		(uuid "7407a9cb-5500-57e8-b654-3997ea5739ad")
 	)
 	(segment
@@ -191002,7 +191002,7 @@
 		(end 191.05 61.75)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/ADC_PULLDOWN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/ADC_PULLDOWN_BIPOLAR")
 		(uuid "7f012729-31b2-5657-9ca7-dbddf07bd6a5")
 	)
 	(segment
@@ -191010,7 +191010,7 @@
 		(end 191.05 60.75)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/ADC_PULLDOWN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/ADC_PULLDOWN_BIPOLAR")
 		(uuid "802674ec-ca23-5d8b-9fb2-bd6536e355c1")
 	)
 	(segment
@@ -191018,7 +191018,7 @@
 		(end 204.15 42.15)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/ADC_PULLDOWN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/ADC_PULLDOWN_BIPOLAR")
 		(uuid "b67ce9c5-ce8b-53b6-b876-2607295a93cd")
 	)
 	(segment
@@ -191026,7 +191026,7 @@
 		(end 188.08 57.5)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/ADC_PULLDOWN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/ADC_PULLDOWN_BIPOLAR")
 		(uuid "bc1eb25b-3337-5cef-9b67-f3e5806866f1")
 	)
 	(segment
@@ -191034,7 +191034,7 @@
 		(end 187.8 58.9)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/ADC_PULLDOWN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/ADC_PULLDOWN_BIPOLAR")
 		(uuid "c4e8c41e-bcb3-585b-8162-e5f10e3d3d1a")
 	)
 	(segment
@@ -191042,7 +191042,7 @@
 		(end 195.05 59.6)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/ADC_PULLDOWN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/ADC_PULLDOWN_BIPOLAR")
 		(uuid "d8f09410-f688-56b7-a296-224a4311f5b9")
 	)
 	(segment
@@ -191050,7 +191050,7 @@
 		(end 195.05 61.9)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/ADC_PULLDOWN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/ADC_PULLDOWN_BIPOLAR")
 		(uuid "e06d7106-04d8-5368-93f4-fc89991d9af9")
 	)
 	(segment
@@ -191058,7 +191058,7 @@
 		(end 193.15 62.65)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/ADC_PULLDOWN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/ADC_PULLDOWN_BIPOLAR")
 		(uuid "e0db64bf-4289-5a42-b23c-e3758cac1fe3")
 	)
 	(segment
@@ -191066,7 +191066,7 @@
 		(end 204.76 32.5)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/ADC_PULLDOWN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/ADC_PULLDOWN_BIPOLAR")
 		(uuid "f7689805-92ef-5022-93a9-6a6d50ba8e54")
 	)
 	(via
@@ -191074,7 +191074,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/ADC_PULLDOWN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/ADC_PULLDOWN_BIPOLAR")
 		(uuid "10af197e-69f7-5038-a041-e7b51ec035e8")
 	)
 	(via
@@ -191082,7 +191082,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/ADC_PULLDOWN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/ADC_PULLDOWN_BIPOLAR")
 		(uuid "2b35bc87-23f5-5a05-842d-af0e8db990da")
 	)
 	(via
@@ -191090,7 +191090,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/ADC_PULLDOWN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/ADC_PULLDOWN_BIPOLAR")
 		(uuid "5012c795-f2f9-53c8-8400-a4d59dc6b273")
 	)
 	(via
@@ -191098,7 +191098,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/ADC_PULLDOWN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/ADC_PULLDOWN_BIPOLAR")
 		(uuid "6b4ba51c-191d-54c7-b9b6-e30db6c10583")
 	)
 	(via
@@ -191106,7 +191106,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/ADC_PULLDOWN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/ADC_PULLDOWN_BIPOLAR")
 		(uuid "aec527a2-7b39-57c9-986b-77a5ddb4005e")
 	)
 	(via
@@ -191114,7 +191114,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/ADC_PULLDOWN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/ADC_PULLDOWN_BIPOLAR")
 		(uuid "de8238b6-c097-5c89-9ee8-74f7f19266c2")
 	)
 	(via
@@ -191122,7 +191122,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/ADC_PULLDOWN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/ADC_PULLDOWN_BIPOLAR")
 		(uuid "dea69617-af99-58d0-bc58-facb94d927d1")
 	)
 	(via
@@ -191130,7 +191130,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/ADC_PULLDOWN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/ADC_PULLDOWN_BIPOLAR")
 		(uuid "ecdfe267-8cb9-5f52-b0b5-f50cf59ebe1b")
 	)
 	(segment
@@ -191138,7 +191138,7 @@
 		(end 193.9 61.9)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/ADC_PULLDOWN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/ADC_PULLDOWN_BIPOLAR")
 		(uuid "0ef6f664-5be0-5864-b912-f1c930fafae0")
 	)
 	(segment
@@ -191146,7 +191146,7 @@
 		(end 193.75 62.05)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/ADC_PULLDOWN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/ADC_PULLDOWN_BIPOLAR")
 		(uuid "27293c19-59d2-5e4e-9fa1-f75e77f15355")
 	)
 	(segment
@@ -191154,7 +191154,7 @@
 		(end 191.05 59.45)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/ADC_PULLDOWN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/ADC_PULLDOWN_BIPOLAR")
 		(uuid "7a9ca01a-5873-5531-9f32-04cae51d3bdb")
 	)
 	(segment
@@ -191162,7 +191162,7 @@
 		(end 200.95 43.2)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/ADC_PULLDOWN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/ADC_PULLDOWN_BIPOLAR")
 		(uuid "7bdc1137-48d9-5ca9-aa01-e14f096efd5f")
 	)
 	(segment
@@ -191170,7 +191170,7 @@
 		(end 195.5 59.15)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/ADC_PULLDOWN_BIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/ADC_PULLDOWN_BIPOLAR")
 		(uuid "a400382d-19c9-56b8-86af-f43e986d5a08")
 	)
 	(segment
@@ -195842,7 +195842,7 @@
 		(end 76 185.375)
 		(width 0.26)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_ATT_UNIPOLAR_PROC")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_ATT_UNIPOLAR_PROC")
 		(uuid "0d96670c-bd89-a5b2-6ab6-eac32f4f4523")
 	)
 	(segment
@@ -195850,7 +195850,7 @@
 		(end 76 157.5)
 		(width 0.26)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_ATT_UNIPOLAR_PROC")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_ATT_UNIPOLAR_PROC")
 		(uuid "245b0e12-c2f2-cfd5-19ea-f9d01fe5199d")
 	)
 	(segment
@@ -195858,7 +195858,7 @@
 		(end 76.625 186)
 		(width 0.26)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_ATT_UNIPOLAR_PROC")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_ATT_UNIPOLAR_PROC")
 		(uuid "599b2300-7760-a0a3-a1eb-b665ba6c9bb7")
 	)
 	(segment
@@ -195866,7 +195866,7 @@
 		(end 80.9 157.54)
 		(width 0.3)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_ATT_UNIPOLAR_PROC")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_ATT_UNIPOLAR_PROC")
 		(uuid "70ed7ff5-fae6-5585-b202-3d150dc1bb10")
 	)
 	(segment
@@ -195874,7 +195874,7 @@
 		(end 76.62 186)
 		(width 0.26)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_ATT_UNIPOLAR_PROC")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_ATT_UNIPOLAR_PROC")
 		(uuid "b1c49c7d-b714-ad07-dc1e-21a8c83ce0a5")
 	)
 	(segment
@@ -196602,7 +196602,7 @@
 		(end 178.4 157.04)
 		(width 0.3)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_ATT_BIPOLAR_PROC")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_ATT_BIPOLAR_PROC")
 		(uuid "62ef717b-3b7b-5910-ba65-259127b9d47c")
 	)
 	(segment
@@ -196610,7 +196610,7 @@
 		(end 178.375 157)
 		(width 0.26)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_ATT_BIPOLAR_PROC")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_ATT_BIPOLAR_PROC")
 		(uuid "274eb39b-12f1-57e3-2e1c-dd92bcf637a7")
 	)
 	(segment
@@ -196618,7 +196618,7 @@
 		(end 180.625 168.75)
 		(width 0.26)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_ATT_BIPOLAR_PROC")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_ATT_BIPOLAR_PROC")
 		(uuid "54c9a6f7-3f47-fdec-a0b4-d24a04ae1fc2")
 	)
 	(segment
@@ -196626,7 +196626,7 @@
 		(end 180.625 186)
 		(width 0.26)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_ATT_BIPOLAR_PROC")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_ATT_BIPOLAR_PROC")
 		(uuid "6d953ce6-6570-1cab-3fcb-bb0baf8ce1af")
 	)
 	(segment
@@ -196634,7 +196634,7 @@
 		(end 178.4 157.04)
 		(width 0.26)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_ATT_BIPOLAR_PROC")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_ATT_BIPOLAR_PROC")
 		(uuid "ce0a734a-d63c-6c60-7178-c47df17a5fcc")
 	)
 	(segment
@@ -196642,7 +196642,7 @@
 		(end 178.375 166.5)
 		(width 0.26)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_ATT_BIPOLAR_PROC")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_ATT_BIPOLAR_PROC")
 		(uuid "e8071fe8-8680-53ae-4868-c2bd7fe6d633")
 	)
 	(segment
@@ -198818,7 +198818,7 @@
 		(end 82.25 156.25)
 		(width 0.3)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_UNIPOLAR")
 		(uuid "1d620e37-9b39-caa9-1a74-d352d0502662")
 	)
 	(segment
@@ -198826,7 +198826,7 @@
 		(end 81 156.25)
 		(width 0.3)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_UNIPOLAR")
 		(uuid "3e4d5922-c9ea-8362-5641-4a1d7c434ebc")
 	)
 	(segment
@@ -198834,7 +198834,7 @@
 		(end 63.5 150.75)
 		(width 0.3)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_UNIPOLAR")
 		(uuid "5e7c4a5f-bd5b-dac0-7924-8147d90a9b79")
 	)
 	(segment
@@ -198842,7 +198842,7 @@
 		(end 84.5 158.5)
 		(width 0.3)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_UNIPOLAR")
 		(uuid "5ebe749c-4aa6-eac2-7a3a-c4e7fe6b6985")
 	)
 	(segment
@@ -198850,7 +198850,7 @@
 		(end 84.5 158.5)
 		(width 0.3)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_UNIPOLAR")
 		(uuid "6b295a6d-d175-bcdb-0d54-9e16dae82271")
 	)
 	(segment
@@ -198858,7 +198858,7 @@
 		(end 65.74 150.8)
 		(width 0.3)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_UNIPOLAR")
 		(uuid "73b4f335-5f1f-5987-b1c1-bfb370e1e37b")
 	)
 	(segment
@@ -198866,7 +198866,7 @@
 		(end 66.25 150.75)
 		(width 0.3)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_UNIPOLAR")
 		(uuid "74d45fa0-615f-5c5b-3066-f2e51c6bcf52")
 	)
 	(segment
@@ -198874,7 +198874,7 @@
 		(end 74 149.25)
 		(width 0.3)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_UNIPOLAR")
 		(uuid "873313ab-52e6-b6be-ce12-50ccc4483d81")
 	)
 	(segment
@@ -198882,7 +198882,7 @@
 		(end 76.25 135.75)
 		(width 0.3)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_UNIPOLAR")
 		(uuid "92f5963b-2405-8bf3-b671-d0bb47df0718")
 	)
 	(segment
@@ -198890,7 +198890,7 @@
 		(end 84.5 144)
 		(width 0.3)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_UNIPOLAR")
 		(uuid "d749103e-ec48-c0bb-2de0-a719f6340a1b")
 	)
 	(segment
@@ -198898,7 +198898,7 @@
 		(end 84.2248 158.2248)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_UNIPOLAR")
 		(uuid "de842345-be36-56ea-8051-13d07e60be5f")
 	)
 	(segment
@@ -198906,7 +198906,7 @@
 		(end 67.75 149.25)
 		(width 0.3)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_UNIPOLAR")
 		(uuid "e23400e6-d5f6-56c5-476b-8a9298479e2f")
 	)
 	(segment
@@ -198914,7 +198914,7 @@
 		(end 83.1383 153.608)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_UNIPOLAR")
 		(uuid "35294279-a114-50d9-af32-925a7615fbe8")
 	)
 	(segment
@@ -198922,7 +198922,7 @@
 		(end 83.1383 171.3464)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_UNIPOLAR")
 		(uuid "3a249668-aafd-50ab-9226-43637f27762b")
 	)
 	(segment
@@ -198930,7 +198930,7 @@
 		(end 83.1383 171.3464)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_UNIPOLAR")
 		(uuid "3b2b16f3-3d0c-5a66-ac87-5eacf0082c58")
 	)
 	(segment
@@ -198938,7 +198938,7 @@
 		(end 64.6285 149.6515)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_UNIPOLAR")
 		(uuid "45a978f2-668e-5315-b688-05ae570f9fe3")
 	)
 	(segment
@@ -198946,7 +198946,7 @@
 		(end 71.6515 149.6515)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_UNIPOLAR")
 		(uuid "63f6c505-2333-5b9e-81a3-19fe82c05212")
 	)
 	(segment
@@ -198954,7 +198954,7 @@
 		(end 79.7802 150.2499)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_UNIPOLAR")
 		(uuid "64844941-fc8c-52ac-b7e6-9dcf7c7359f6")
 	)
 	(segment
@@ -198962,7 +198962,7 @@
 		(end 72.2499 150.2499)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RAW_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RAW_UNIPOLAR")
 		(uuid "a7134352-b81b-5b8f-b884-07016fa93dba")
 	)
 	(segment
@@ -210314,7 +210314,7 @@
 		(end 192.5 64)
 		(width 0.225)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "0baf9cd1-f333-50ef-b83e-4c464359df7a")
 	)
 	(segment
@@ -210322,7 +210322,7 @@
 		(end 162.4918 121.4)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "11a66a09-0599-5bd8-bc24-478a31e4c218")
 	)
 	(segment
@@ -210330,7 +210330,7 @@
 		(end 180.0526 95.8643)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "19689383-7ac3-529f-a61d-ae09e0f13c39")
 	)
 	(segment
@@ -210338,7 +210338,7 @@
 		(end 83.6226 191.5073)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "1c554a3f-dd4c-597c-9347-b0278d88016b")
 	)
 	(segment
@@ -210346,7 +210346,7 @@
 		(end 183.1323 174.87)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "1e146aa9-1f45-537b-963a-f4ae2b328dfc")
 	)
 	(segment
@@ -210354,7 +210354,7 @@
 		(end 79.375 195.375)
 		(width 0.25)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "2caa0e16-eb2e-5c8e-9d7a-6d3bda9f0347")
 	)
 	(segment
@@ -210362,7 +210362,7 @@
 		(end 93.8 135.8)
 		(width 0.32)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "2f4d5978-2929-12f2-25a2-51ba15ba6dd1")
 	)
 	(segment
@@ -210370,7 +210370,7 @@
 		(end 72.625 200.125)
 		(width 0.25)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "376ad9a8-999e-aaae-1f0a-cebb5aed2f4e")
 	)
 	(segment
@@ -210378,7 +210378,7 @@
 		(end 70.625 209.5)
 		(width 0.25)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "38a5048f-9037-fe67-eebd-a1cf3f018143")
 	)
 	(segment
@@ -210386,7 +210386,7 @@
 		(end 192.5 64.7)
 		(width 0.225)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "4746095d-366c-5e9f-b309-b0393cf2e423")
 	)
 	(segment
@@ -210394,7 +210394,7 @@
 		(end 70.625 209.5)
 		(width 0.3)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "49fafae5-e86e-5332-a257-9798d05782cc")
 	)
 	(segment
@@ -210402,7 +210402,7 @@
 		(end 165.3129 148.753)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "4c1b4499-c161-5c40-8545-fb930d1bcba0")
 	)
 	(segment
@@ -210410,7 +210410,7 @@
 		(end 188.0001 63.1518)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "515d3eef-805e-5103-a5a9-33ac8ec66abe")
 	)
 	(segment
@@ -210418,7 +210418,7 @@
 		(end 168.1608 162.4669)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "5392fc9b-0e5c-57c4-b0cf-b9ec8ae1a6dd")
 	)
 	(segment
@@ -210426,7 +210426,7 @@
 		(end 82.0049 193.125)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "58c9d56a-a66e-5149-9fd3-fcf6b2c6e90c")
 	)
 	(segment
@@ -210434,7 +210434,7 @@
 		(end 188.3483 63.5)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "5b73fead-7793-5f0b-bb73-869e99503ffa")
 	)
 	(segment
@@ -210442,7 +210442,7 @@
 		(end 81.0629 181.9491)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "5ddee6aa-6bc0-5576-8689-1d23fd695ed1")
 	)
 	(segment
@@ -210450,7 +210450,7 @@
 		(end 183.1323 162.3308)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "61319eb0-d921-5ba3-9327-bc034cb962a5")
 	)
 	(segment
@@ -210458,7 +210458,7 @@
 		(end 83.6226 190.5644)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "6bedf539-6c4e-5871-af25-1a839fbea24c")
 	)
 	(segment
@@ -210466,7 +210466,7 @@
 		(end 192.8 64.3)
 		(width 0.225)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "6dbb1587-9449-5932-a635-14acd39d2eb1")
 	)
 	(segment
@@ -210474,7 +210474,7 @@
 		(end 191.6 64.7)
 		(width 0.225)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "6e56eeeb-d04f-55ac-8da1-4bec7b50b66f")
 	)
 	(segment
@@ -210482,7 +210482,7 @@
 		(end 180.0526 89.2095)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "6e715f83-3e3d-5e4c-9300-f33fc92d0ddd")
 	)
 	(segment
@@ -210490,7 +210490,7 @@
 		(end 173.9563 100.1054)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "797a3739-0dd6-5bdc-b49a-43145465a15a")
 	)
 	(segment
@@ -210498,7 +210498,7 @@
 		(end 80.75 195.375)
 		(width 0.25)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "79ac307f-45c4-dfdc-4acc-06b97cbe62c4")
 	)
 	(segment
@@ -210506,7 +210506,7 @@
 		(end 79.5573 183.4547)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "83d51f78-8bd2-5aa3-82f6-0d9923ff4938")
 	)
 	(segment
@@ -210514,7 +210514,7 @@
 		(end 183.2 80.1904)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "87b977d8-bb88-56fa-bc98-b791c18c23e4")
 	)
 	(segment
@@ -210522,7 +210522,7 @@
 		(end 181.0003 162.4669)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "8c798c3f-d25b-53a3-9e03-7fb43653b0b4")
 	)
 	(segment
@@ -210530,7 +210530,7 @@
 		(end 80.75 193.625)
 		(width 0.25)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "9586cc04-8d9f-758d-f878-aff7ff205cb6")
 	)
 	(segment
@@ -210538,7 +210538,7 @@
 		(end 192.8 64.4)
 		(width 0.225)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "9a071da8-f554-5c45-b9ad-c0157dfc829f")
 	)
 	(segment
@@ -210546,7 +210546,7 @@
 		(end 165.3129 159.619)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "a1930790-e521-5898-a14e-9f9bc8b82489")
 	)
 	(segment
@@ -210554,7 +210554,7 @@
 		(end 185.2482 63.1518)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "a557433a-3107-50a4-8cc1-4367b487a800")
 	)
 	(segment
@@ -210562,7 +210562,7 @@
 		(end 79.5573 186.4991)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "aedaf654-442a-5603-a102-13dbb5fe81af")
 	)
 	(segment
@@ -210570,7 +210570,7 @@
 		(end 176.0532 181.9491)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "b5820c41-15fe-5d8b-98bc-9d18f161be52")
 	)
 	(segment
@@ -210578,7 +210578,7 @@
 		(end 80.75 195.375)
 		(width 0.25)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "b9ec1206-c173-ccec-1879-17469d6ab269")
 	)
 	(segment
@@ -210586,7 +210586,7 @@
 		(end 77.75 198.875)
 		(width 0.25)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "c1d92924-829e-0b09-fa3f-132c715b296c")
 	)
 	(segment
@@ -210594,7 +210594,7 @@
 		(end 161.7505 128.1739)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "c6ddaf6f-ca1b-5298-b92e-c96340c1c29b")
 	)
 	(segment
@@ -210602,7 +210602,7 @@
 		(end 72.625 207.5)
 		(width 0.25)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "ca23876c-8a36-fd02-b240-1f9835d1028c")
 	)
 	(segment
@@ -210610,7 +210610,7 @@
 		(end 182.4459 161.6444)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "ca664365-86e3-50a2-b897-92bb54dd40e8")
 	)
 	(segment
@@ -210618,7 +210618,7 @@
 		(end 181.8228 161.6444)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "cbc4c2dd-bc1e-5751-847b-101a8ce46249")
 	)
 	(segment
@@ -210626,7 +210626,7 @@
 		(end 77.75 197)
 		(width 0.25)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "cf95c5a2-3a59-66d5-c271-cc136d33e0ca")
 	)
 	(segment
@@ -210634,7 +210634,7 @@
 		(end 81.25 193.125)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "d174f758-5efe-5d9d-97d4-64e803fcc634")
 	)
 	(segment
@@ -210642,7 +210642,7 @@
 		(end 178.4657 84.9247)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "d189331e-8576-5775-8637-30741b50995a")
 	)
 	(segment
@@ -210650,7 +210650,7 @@
 		(end 68.38 209.5)
 		(width 0.3)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "d8709823-914b-5a51-8945-d70291e3f7a5")
 	)
 	(segment
@@ -210658,7 +210658,7 @@
 		(end 159.1786 124.7132)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "dd905755-e7a1-5116-9f42-834165cdf789")
 	)
 	(segment
@@ -210666,7 +210666,7 @@
 		(end 173.9563 100.1586)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "dfd2cec1-4dca-5be1-8538-fc9443cb7890")
 	)
 	(segment
@@ -210674,7 +210674,7 @@
 		(end 159.1786 125.602)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "e23e2feb-9b4f-5832-92ce-091ba9cec337")
 	)
 	(segment
@@ -210682,7 +210682,7 @@
 		(end 178.4657 87.6226)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "e8a5dd79-a29f-5b61-8bbc-7e6e974b89d8")
 	)
 	(segment
@@ -210690,7 +210690,7 @@
 		(end 190.4 63.5)
 		(width 0.225)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "ecd11e37-3850-5118-ba8f-de8954c285e4")
 	)
 	(segment
@@ -210698,7 +210698,7 @@
 		(end 175.8115 100.1054)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "f5e93019-fb63-50d5-b237-3596ece22924")
 	)
 	(segment
@@ -210706,7 +210706,7 @@
 		(end 184 64.4)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "fd86d6dc-26bd-5f63-b406-fc4965591970")
 	)
 	(segment
@@ -210714,7 +210714,7 @@
 		(end 73.875 198.875)
 		(width 0.25)
 		(layer "F.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "ff6243eb-8414-4a6e-a8c5-5905819ea7e9")
 	)
 	(via
@@ -210722,7 +210722,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "033fa3ae-6b16-5f73-9dc3-d0dae925d8c6")
 	)
 	(via
@@ -210730,7 +210730,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "1d30718d-f2a8-5e8e-9010-1070ec592d7a")
 	)
 	(via
@@ -210738,7 +210738,7 @@
 		(size 0.7)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "5587bd22-f230-5a27-fd49-b7dcf5b7fd61")
 	)
 	(via
@@ -210746,7 +210746,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "5dd507b7-1e8b-560d-b6f3-b39437fe1640")
 	)
 	(via
@@ -210754,7 +210754,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "abbce3cd-b61d-5b15-b80e-6bc9926aacef")
 	)
 	(via
@@ -210762,7 +210762,7 @@
 		(size 0.7)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "d18e54f2-1005-a1e2-7383-b2a2da03ae86")
 	)
 	(via
@@ -210770,7 +210770,7 @@
 		(size 0.7)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "d3470ad1-9c12-9956-44bc-626055685295")
 	)
 	(segment
@@ -210778,7 +210778,7 @@
 		(end 89.9717 183.5283)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "02dce499-7cc7-5d11-bf89-fcee6cbeb196")
 	)
 	(segment
@@ -210786,7 +210786,7 @@
 		(end 84.75 186.75)
 		(width 0.26)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "18889164-1e12-6820-e643-a9a53bed4b58")
 	)
 	(segment
@@ -210794,7 +210794,7 @@
 		(end 84 187.5)
 		(width 0.26)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "2127f82e-d532-c5a2-894a-4230fa5cbf24")
 	)
 	(segment
@@ -210802,7 +210802,7 @@
 		(end 89.141 147.609)
 		(width 0.26)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "2266d64b-439f-8feb-44fa-f56f054f9d6a")
 	)
 	(segment
@@ -210810,7 +210810,7 @@
 		(end 170.4285 130.241)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "2796dd7a-f247-5bcb-8b23-883048fd5176")
 	)
 	(segment
@@ -210818,7 +210818,7 @@
 		(end 165.6309 124.0327)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "2db03559-324b-5008-86c1-9d1fdc4fa2c0")
 	)
 	(segment
@@ -210826,7 +210826,7 @@
 		(end 171.3167 102.7982)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "3662f2bf-39bc-55af-bb4d-c3ee2886093b")
 	)
 	(segment
@@ -210834,7 +210834,7 @@
 		(end 162.4918 121.4905)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "36d0adff-2472-5f72-abaa-29ce339ed04d")
 	)
 	(segment
@@ -210842,7 +210842,7 @@
 		(end 89.9717 148.4397)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "47d4edf8-29c3-5552-849a-e602e20ce879")
 	)
 	(segment
@@ -210850,7 +210850,7 @@
 		(end 180.2 70.6)
 		(width 0.32)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "50902d0d-ab68-d150-e1b3-515df3e75af4")
 	)
 	(segment
@@ -210858,7 +210858,7 @@
 		(end 180.2 66.4)
 		(width 0.32)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "52d53c14-a100-ad5b-53e3-d9b876d6359d")
 	)
 	(segment
@@ -210866,7 +210866,7 @@
 		(end 182 66.4)
 		(width 0.32)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "58988080-94dd-a220-1d60-26b7642f56bf")
 	)
 	(segment
@@ -210874,7 +210874,7 @@
 		(end 167.4232 125.825)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "5945ab3c-3640-51bc-b4b2-eaf34779f92e")
 	)
 	(segment
@@ -210882,7 +210882,7 @@
 		(end 83 187.5)
 		(width 0.26)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "5bfad95f-6922-a37f-be27-2daf4a108ae0")
 	)
 	(segment
@@ -210890,7 +210890,7 @@
 		(end 165.0567 127.4811)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "627e5da9-3d37-5709-b795-0410bb78e221")
 	)
 	(segment
@@ -210898,7 +210898,7 @@
 		(end 183.2 73.6)
 		(width 0.32)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "7170b9c2-5df5-9525-67c2-a68019d2c139")
 	)
 	(segment
@@ -210906,7 +210906,7 @@
 		(end 167.6686 127.4811)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "777f963e-b0b5-56a1-a1a7-fc40e0995afe")
 	)
 	(segment
@@ -210914,7 +210914,7 @@
 		(end 165.034 124.0327)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "93efb1a2-2666-5745-b3f0-6a14fb25acdc")
 	)
 	(segment
@@ -210922,7 +210922,7 @@
 		(end 169.1482 144.9177)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "95fe3567-5cda-51c9-aead-5c676b62f32b")
 	)
 	(segment
@@ -210930,7 +210930,7 @@
 		(end 168.4432 125.825)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "af862d82-5c4c-573f-8379-5723e34c3b46")
 	)
 	(segment
@@ -210938,7 +210938,7 @@
 		(end 93.75 135.75)
 		(width 0.26)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "bdd7e490-c07d-b41b-a8d7-d7d6b8bd3598")
 	)
 	(segment
@@ -210946,7 +210946,7 @@
 		(end 81.25 193.125)
 		(width 0.25)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "bea2f278-a7c1-99cd-bbb8-0368da27ddec")
 	)
 	(segment
@@ -210954,7 +210954,7 @@
 		(end 86.75 186.75)
 		(width 0.26)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "c907cfba-0615-a383-9ed2-e47cfecd85a8")
 	)
 	(segment
@@ -210962,7 +210962,7 @@
 		(end 81.25 189.25)
 		(width 0.25)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "d0fa66fe-21b3-2e8a-7158-ece9bc93c97d")
 	)
 	(segment
@@ -210970,7 +210970,7 @@
 		(end 93.75 143)
 		(width 0.26)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "d7e48256-87bd-33f5-4edd-948c393daa84")
 	)
 	(segment
@@ -210978,7 +210978,7 @@
 		(end 170.4285 143.6374)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "e33e8c03-90c2-5411-8e59-9d6de87266e0")
 	)
 	(segment
@@ -210986,7 +210986,7 @@
 		(end 184 64.4)
 		(width 0.32)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "f604d357-427a-3ee0-945e-8d575c377642")
 	)
 	(segment
@@ -210994,7 +210994,7 @@
 		(end 171.3167 122.9515)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "f739cbe4-e36e-55f2-b66f-34c05e87f894")
 	)
 	(segment
@@ -211002,7 +211002,7 @@
 		(end 162.4918 121.4)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "f81c3346-7b4b-5515-ad17-8966bcef1f35")
 	)
 	(segment
@@ -211010,7 +211010,7 @@
 		(end 89.141 147.609)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/Parameter pot and CV bench/THRSH and MID/CV_RETURN_UNIPOLAR")
+		(net "/Parameter pot and CV bench/THLD and MID/CV_RETURN_UNIPOLAR")
 		(uuid "fac86469-b6e2-5ada-a451-5f6e8b1a475f")
 	)
 	(segment
@@ -214522,7 +214522,7 @@
 		(end 89.36 175.5)
 		(width 0.2)
 		(layer "F.Cu")
-		(net "PRES_THRSH_R")
+		(net "PRES_THLD_R")
 		(uuid "acbce2b9-8ea4-5cea-b935-eb8bd84b1222")
 	)
 	(via
@@ -214530,7 +214530,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net "PRES_THRSH_R")
+		(net "PRES_THLD_R")
 		(uuid "3981f550-4cb3-57ce-ab8b-721c47d10b33")
 	)
 	(segment
@@ -214538,7 +214538,7 @@
 		(end 86.8617 163.2464)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "PRES_THRSH_R")
+		(net "PRES_THLD_R")
 		(uuid "60cc4077-765d-5e4c-86cb-e0356f06ffff")
 	)
 	(segment
@@ -214546,7 +214546,7 @@
 		(end 86.8617 173.0017)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "PRES_THRSH_R")
+		(net "PRES_THLD_R")
 		(uuid "9d0ee232-2384-595f-a699-4a926046418a")
 	)
 	(segment
@@ -214554,7 +214554,7 @@
 		(end 86.8617 163.2464)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "PRES_THRSH_R")
+		(net "PRES_THLD_R")
 		(uuid "b0e54479-44a2-563d-97c0-36d3335f3d6c")
 	)
 	(segment

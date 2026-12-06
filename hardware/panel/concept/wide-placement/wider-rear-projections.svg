@@ -29,7 +29,7 @@
 <text x="30.170" y="73.400" font-size="1.3" text-anchor="middle" fill-opacity="0.85">HIGH</text>
 <rect x="3.9200" y="49.9050" width="12.5000" height="11.3500" rx="0.6" data-component="pot_noise_gate" fill="#48636e" fill-opacity="0.10" stroke="#48636e" stroke-width="0.26"/>
 <circle cx="10.17" cy="55.58" r="0.36" fill="#48636e"/>
-<text x="10.170" y="58.580" font-size="1.3" text-anchor="middle" fill-opacity="0.85">THRSH</text>
+<text x="10.170" y="58.580" font-size="1.3" text-anchor="middle" fill-opacity="0.85">THLD</text>
 <rect x="13.1700" y="20.9000" width="14.0000" height="13.0000" rx="0.6" data-component="pot_preset" fill="#4b6b79" fill-opacity="0.10" stroke="#4b6b79" stroke-width="0.26"/>
 <circle cx="20.17" cy="27.4" r="0.36" fill="#4b6b79"/>
 <text x="20.170" y="30.400" font-size="1.3" text-anchor="middle" fill-opacity="0.85">SEL</text>
@@ -44,7 +44,7 @@
 <text x="32.840" y="96.100" font-size="1.3" text-anchor="middle" fill-opacity="0.85">VOL.CV</text>
 <rect x="15.9200" y="88.6000" width="9.0000" height="10.5000" rx="0.6" data-component="cv_noise_gate" fill="#6e5594" fill-opacity="0.10" stroke="#6e5594" stroke-width="0.26"/>
 <circle cx="20.42" cy="93.1" r="0.36" fill="#6e5594"/>
-<text x="20.420" y="96.100" font-size="1.3" text-anchor="middle" fill-opacity="0.85">THRSH.CV</text>
+<text x="20.420" y="96.100" font-size="1.3" text-anchor="middle" fill-opacity="0.85">THLD.CV</text>
 <rect x="3.0000" y="98.1000" width="9.0000" height="10.5000" rx="0.6" data-component="cv_bass" fill="#6e5594" fill-opacity="0.10" stroke="#6e5594" stroke-width="0.26"/>
 <circle cx="7.5" cy="104.1" r="0.36" fill="#6e5594"/>
 <text x="7.500" y="107.100" font-size="1.3" text-anchor="middle" fill-opacity="0.85">LOW.CV</text>
@@ -189,7 +189,7 @@
 <text x="40.500" y="46.000" font-size="1.3" text-anchor="middle" fill-opacity="0.85">VOL</text>
 <rect x="19.0000" y="37.3250" width="12.5000" height="11.3500" rx="0.6" data-component="pot_noise_gate" fill="#48636e" fill-opacity="0.10" stroke="#48636e" stroke-width="0.26"/>
 <circle cx="25.25" cy="43.0" r="0.36" fill="#48636e"/>
-<text x="25.250" y="46.000" font-size="1.3" text-anchor="middle" fill-opacity="0.85">THRSH</text>
+<text x="25.250" y="46.000" font-size="1.3" text-anchor="middle" fill-opacity="0.85">THLD</text>
 <rect x="3.7500" y="56.9250" width="12.5000" height="11.3500" rx="0.6" data-component="pot_bass" fill="#48636e" fill-opacity="0.10" stroke="#48636e" stroke-width="0.26"/>
 <circle cx="10.0" cy="62.6" r="0.36" fill="#48636e"/>
 <text x="10.000" y="65.600" font-size="1.3" text-anchor="middle" fill-opacity="0.85">LOW</text>
@@ -216,7 +216,7 @@
 <text x="40.500" y="96.850" font-size="1.3" text-anchor="middle" fill-opacity="0.85">VOL.CV</text>
 <rect x="20.7500" y="89.3500" width="10.5000" height="9.0000" rx="0.6" data-component="cv_noise_gate" fill="#6e5594" fill-opacity="0.10" stroke="#6e5594" stroke-width="0.26"/>
 <circle cx="25.25" cy="93.85" r="0.36" fill="#6e5594"/>
-<text x="25.250" y="96.850" font-size="1.3" text-anchor="middle" fill-opacity="0.85">THRSH.CV</text>
+<text x="25.250" y="96.850" font-size="1.3" text-anchor="middle" fill-opacity="0.85">THLD.CV</text>
 <rect x="4.0000" y="100.3500" width="10.5000" height="9.0000" rx="0.6" data-component="cv_bass" fill="#6e5594" fill-opacity="0.10" stroke="#6e5594" stroke-width="0.26"/>
 <circle cx="10.0" cy="104.85" r="0.36" fill="#6e5594"/>
 <text x="10.000" y="107.850" font-size="1.3" text-anchor="middle" fill-opacity="0.85">LOW.CV</text>

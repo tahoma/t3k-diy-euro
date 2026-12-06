@@ -20,15 +20,15 @@
 
 ## Preserve the agreed UX
 
-- Use **GAIN, THRSH, VOL** and **LOW, MID, HIGH** as the Eurorack panel legends and preserve the
-  pedal's control order. Matching jacks append `.CV`. `THRSH` controls the noise-gate threshold. `LOW` and
+- Use **GAIN, THLD, VOL** and **LOW, MID, HIGH** as the Eurorack panel legends and preserve the
+  pedal's control order. Matching jacks append `.CV`. `THLD` controls the noise-gate threshold. `LOW` and
   `HIGH` are UI aliases of BASS and TREBLE. Preserve the inherited ADC order, GPIO allocation,
   firmware mappings, and gain laws.
 - Label the USB-C port `PROG`. Review the horizontal placement below the jack bank in the
   [working bottom-PROG sketch](docs/eurorack/front-panel-sketch.md#working-bottom-prog-layout).
   The top row puts SEL beside the display on Mono and SEL.CV/SEL beside the display on Stereo.
   Use the sketch for exact centers. Mono keeps SEL.CV between IN and OUT in the audio row.
-  Both panels use two rows of three pots, with GAIN/THRSH/VOL above LOW/MID/HIGH.
+  Both panels use two rows of three pots, with GAIN/THLD/VOL above LOW/MID/HIGH.
   Use the shared vertical row centers and legend baselines in
   [bottom-prog.json](hardware/panel/concept/wide-placement/bottom-prog.json) on both widths.
   Apply vertical balancing or fit adjustments to both panels and check the two stacks together.
