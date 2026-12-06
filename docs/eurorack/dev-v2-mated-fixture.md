@@ -68,8 +68,15 @@ CTRL_5V and J1.22 for DGND. J2 carries the protected ±12 V rails on
 J2.2/.4, display I²C on J2.5/.6, and the SEL.CV presence flag on J2.10.
 J3 carries the right FX indicator on J3.1 and the eight reserved presence
 lines on J3.2–.9. J3.10–.14 carry DGND, MIDI RX, GPIO D2, MIDI plug
-detect and GPIO D25 in that order. The presence and expansion probes sit
-along the top edge.
+detect and GPIO D25 in that order. The presence, expansion and DGND probes
+are on the control face below the Processor's lower edge. This keeps them
+accessible on a mated bench fixture and shortens their routes from J3.
+
+| Probe positions      | Silkscreen, left to right        | References                   |
+| -------------------- | -------------------------------- | ---------------------------- |
+| Y149.0 mm            | GAIN, VOL, LOW, MID, HIGH, THRSH | TP1811–TP1816                |
+| Y154.0 mm            | BYP.L, BYP.R, RX, D2, DET, D25   | TP1817–TP1818, TP1801–TP1804 |
+| X107.5 mm, Y159.1 mm | DGND                             | TP1805                       |
 
 Dev v2 H102 aligns with Processor H101 at (120.350, 62.900) mm.
 Use the stock M2 through-fastener and insulating spacer to clamp the
@@ -94,7 +101,7 @@ Seed3 seating in the packaged I/O and Processor stack.
 
 In1.Cu is the primary return layer. In2.Cu carries the CTRL_5V and audio
 ±12 V supply trunks, with DGND and AGND poured into available copper
-after the rail routes. The three rails account for about 92% of the
+after the rail routes. The three rails account for about 84% of the
 routed track length on In2.Cu. Local ground straps supplement the pours.
 
 The three-mate transition connects CTRL_5V at J1.21 and ±12 V at J2.2/.4
@@ -138,11 +145,24 @@ independently of a future isolated receiver or additional presence detectors.
 
 The native fixture carries the three product mates, four bench-foot holes
 and the H102 support hole. KiCad checks all 50 reflected pad centers and
-net assignments. The refilled routing draft has 60 open signal connections.
-The three supply rails and both returns are connected, and the geometry
-and schematic-parity checks report zero errors. Finish the moved signal
-escapes and check their return paths before releasing the fixture for
-fabrication.
+net assignments. The routing checkpoint connects both audio channels, the
+control and display circuits, the three supplies, both returns and the
+reserved probe contacts. The connector escapes use the outer layers and
+short local In2.Cu routes near J1 and J3. In2 retains the supply trunks
+and In1 retains the analog and digital return fills. Eight J3 signal
+escapes occupy about 50 mm of In2.Cu in total, with a longest single
+route on In2 of 13.82 mm.
+
+The J1 THRSH and LOW escapes run 6.01 mm and 1.97 mm on In2, respectively.
+They cross portions of the In1 DGND area. The buffered SEL.CV route also
+crosses In1 DGND for about 21 mm. Check CV transfer and noise with the
+display active on the mated fixture. [Powered qualification #128](https://github.com/tahoma/t3k-diy-euro/issues/128)
+
+Refilled KiCad DRC reports zero unrouted connections, zero dangling traces
+or vias, zero physical errors and zero schematic mismatches. U1105 retains
+one inherited footprint-library mismatch warning. The mating check passes
+for all 50 contacts and the support bore on both Processor layouts.
+[Updated copper plots](board-mockups.md#copper-layers)
 
 Front silkscreen adds exterior pin-1 dots for the PhotoMOS receiver
 and TO-92 packages. Bars outside the axial diode and LED lands identify
