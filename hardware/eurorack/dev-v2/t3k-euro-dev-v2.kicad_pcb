@@ -52221,7 +52221,7 @@
 		)
 	)
 	(gr_text "BYPASS L"
-		(at 51 23.3 0)
+		(at 40 61.5 0)
 		(layer "F.SilkS")
 		(uuid "bf721914-f6a6-42a0-a67e-88190f03b8bc")
 		(effects
@@ -52287,13 +52287,13 @@
 		)
 	)
 	(gr_text "T3K EURO / DEV V2"
-		(at 73 24.8 0)
+		(at 71.75 23.75 0)
 		(layer "F.SilkS")
 		(uuid "8d9dfd2a-9418-45d4-a7ce-0548417d53d7")
 		(effects
 			(font
-				(size 2.35 2.35)
-				(thickness 0.3)
+				(size 3.45 3.45)
+				(thickness 0.4)
 			)
 		)
 	)
