@@ -418,9 +418,14 @@ between the via antipads. The branch also uses a 6.49 mm, 0.40 mm-wide
 outer-layer jog on the switched 5 V route. Check the rail and audio
 output during powered CV qualification.
 
+R2836 moves beside the LOW.CV selection relay and closes its LED feed
+from the existing qualification 5 V rail. Local GAIN and THLD routing
+adjustments keep both input paths connected. The left audio copper is
+unchanged, and the closest new via drill is 0.283 mm from paste.
+
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
-| Processing |            107 |            18 |               0 |                    0 |
+| Processing |            107 |            17 |               0 |                    0 |
 | Mono       |            116 |             0 |               0 |                    0 |
 | Stereo     |             92 |            29 |               0 |                    0 |
 
