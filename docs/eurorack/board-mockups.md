@@ -411,9 +411,16 @@ input uses an 8.78 mm In2 crossing with 7.78 mm over In1 analog ground.
 The upstream R2833.2-to-Q2802 leg remains open. Check VOL settling
 and noise with the digital controls active during bench qualification.
 
+The U2901C reference input is connected. Its new transition clears
+HIGH.CV and retains both relay continuity and the local 2.8 V feed.
+A 3.66 mm right codec-output escape on In2 has continuous In1 AGND
+between the via antipads. The branch also uses a 6.49 mm, 0.40 mm-wide
+outer-layer jog on the switched 5 V route. Check the rail and audio
+output during powered CV qualification.
+
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
-| Processing |            107 |            19 |               0 |                    0 |
+| Processing |            107 |            18 |               0 |                    0 |
 | Mono       |            116 |             0 |               0 |                    0 |
 | Stereo     |             92 |            29 |               0 |                    0 |
 
