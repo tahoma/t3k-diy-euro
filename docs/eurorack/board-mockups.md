@@ -48,9 +48,11 @@ AGND plane returns both jack sleeves and the unused right-input termination to
 J1. AGND lies continuously beneath both audio traces between the terminal
 antipads. The In1 plane stays at least 1.00 mm from the Mono PROG notch.
 Mono's display, encoder and bypass digital returns use short B.Cu stitches
-and a bounded In2.Cu DGND fill. The fill leaves room at the J2 ±12 V contacts
-for power routing. The In1.Cu analog reference under both rack traces is
-unchanged. NT1 on Processing remains the sole AGND–DGND bond.
+and a bounded In2.Cu DGND fill. J2.2 (+12 V) and J2.4 (−12 V) feed the CV input
+op amps, rail decouplers and TP1/TP2 via In2.Cu trunks with B.Cu escapes.
+Refilling after routing the two trunks preserves the return paths and the
+In1.Cu analog reference beneath both rack traces. NT1 on Processing remains
+the sole AGND–DGND bond. The separate J1.21 switched 5 V supply still needs routing.
 
 On Processing, all 16 pads of the 2.5 V CV bias net connect to U2902 using F.Cu
 and B.Cu with four layer changes. A local AGND stitch supports the layer
@@ -66,11 +68,32 @@ DGND at the output summing branch. The longer codec runs use both outer
 layers and follow the analog return area. Powered audio checks are tracked
 in [#105](https://github.com/tahoma/t3k-diy-euro/issues/105).
 
-Native DRC finds zero physical errors and zero schematic parity findings.
-Processing has 232 open connections and Mono has 238. Both boards still
-report footprint library mismatch warnings carried over from placement.
-The provisional bottom PROG reliefs remain clear of new copper and are
-tracked in [#21](https://github.com/tahoma/t3k-diy-euro/issues/21).
+Stereo now routes both J2 ±12 V supplies to the local CV and right audio
+stages, both return networks, the left rack input and output to J1, and the
+local right AD823 stage to the right jacks and J1.3/J1.7. Its In1.Cu AGND
+plane stays beneath the left rack-level traces between their terminal
+antipads. Two short F.Cu DGND links connect the In2.Cu return regions across
+the supply trunks. Local right summing segments on B.Cu cross above In2.Cu
+DGND with In1.Cu AGND below. Check their noise and stability on hardware
+along with the codec paths in [#105](https://github.com/tahoma/t3k-diy-euro/issues/105).
+
+Processing connects Stereo's two codec mates from J1.3 to Seed3 H17 and
+from J1.7 to H19. The two outer-layer routes follow the analog reference
+area, with five layer transitions and no overlap with adjacent DGND copper.
+
+Protected CV routing starts with GAIN. All 12 local receiver nets connect
+J1.9 through U2800/U2801, the filter and the ADC clamp to Seed3 H22. A
+shorter C2800.2 AGND stitch frees the PhotoMOS LED escape. The shared
+relay and shunt enable nets remain open. The existing placements require
+a roughly 42 mm detour on the A-side op-amp reference branch. Review its
+noise pickup before applying this routing pattern to the other channels.
+[Controls qualification #106](https://github.com/tahoma/t3k-diy-euro/issues/106)
+
+Native KiCad DRC reports zero physical errors and zero schematic mismatches.
+Unrouted connections are down to 210 on Processing, 218 on Mono, and 257 on
+Stereo. The footprint library mismatch warnings are inherited. The provisional
+bottom PROG reliefs remain clear of new copper under
+[#21](https://github.com/tahoma/t3k-diy-euro/issues/21).
 
 Dev v1 and Dev v2 views use their separate KiCad layouts. The Dev v2 mating
 transfer is tracked in [#112](https://github.com/tahoma/t3k-diy-euro/issues/112).
