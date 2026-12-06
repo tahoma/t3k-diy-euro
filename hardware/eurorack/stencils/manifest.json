@@ -1,0 +1,47 @@
+{
+  "kicad_cli": "10.0.8",
+  "boards": {
+    "processing-v1": {
+      "board": "hardware/eurorack/processor/t3k-euro-processor.kicad_pcb",
+      "board_sha256": "217a079e8c5eb2557e8f6bdf85e4cea7885d5f9d226423366dbf4f2a08856699",
+      "project_sha256": "37a5c7b3d90850fdf02c8256f982718834a587c28d2466e8af2254246708dbf3",
+      "paste": "processing-v1/t3k-euro-processor-F_Paste.gtp",
+      "profile": "processing-v1/t3k-euro-processor-Edge_Cuts.gm1",
+      "layer": "F.Paste",
+      "apertures": 460,
+      "dnp_omitted": [
+        "C2",
+        "C60",
+        "C61",
+        "C62",
+        "R8"
+      ],
+      "plated_through_hole_pads_excluded": 111,
+      "unplated_hole_pads_excluded": 1
+    },
+    "mono-v1": {
+      "board": "hardware/eurorack/mono-v1-io/t3k-euro-mono-v1-io.kicad_pcb",
+      "board_sha256": "d123f09977745eb595f721e20a1b0bca1d3ade847cd8cfe6e427418c46cd99ab",
+      "project_sha256": "d833fd49c15e364df9cf53140ab8fc850193cbb3c8d427363d17c4998335b874",
+      "paste": "mono-v1/t3k-euro-mono-v1-io-B_Paste.gbp",
+      "profile": "mono-v1/t3k-euro-mono-v1-io-Edge_Cuts.gm1",
+      "layer": "B.Paste",
+      "apertures": 303,
+      "dnp_omitted": [],
+      "plated_through_hole_pads_excluded": 152,
+      "unplated_hole_pads_excluded": 11
+    },
+    "stereo-v1": {
+      "board": "hardware/eurorack/stereo-v1-io/t3k-euro-stereo-v1-io.kicad_pcb",
+      "board_sha256": "b91590dc3f29a2d340f3c6ff6376958b840707edcfd10b2cc2ab915f98ab6ef2",
+      "project_sha256": "975b25f8d949fe35dfd5ae2952c819adf197124d6db9cd3572cb611da61b1637",
+      "paste": "stereo-v1/t3k-euro-stereo-v1-io-B_Paste.gbp",
+      "profile": "stereo-v1/t3k-euro-stereo-v1-io-Edge_Cuts.gm1",
+      "layer": "B.Paste",
+      "apertures": 394,
+      "dnp_omitted": [],
+      "plated_through_hole_pads_excluded": 172,
+      "unplated_hole_pads_excluded": 14
+    }
+  }
+}

@@ -85,7 +85,11 @@ F.Cu and I/O B.Cu. Board IDs and serial fields appear on the opposite faces.
 | 8 HP euT3K Mono I/O     | [Front](figures/native-assemblies/mono-io.webp)          | [Back](figures/native-assemblies/mono-io-back.webp)   |
 | 10 HP euT3Ks Stereo I/O | [Front](figures/native-assemblies/stereo-io.webp)        | [Back](figures/native-assemblies/stereo-io-back.webp) |
 
-The modeled assemblies show stock package bodies and the modeled sockets. Processor PhotoMOS sites, U1105 on the three I/O boards, and a handful of Dev v2 passives and test pads appear as their lands in the absence of linked package models.
+The product renders include the four- and eight-lead PhotoMOS packages. The
+plotted pin-1 marks sit beside the mounted bodies.
+[Processing pin-1 close-up](figures/processor-pin1-closeup.png)
+
+The Dev v2 render shows U1105 and several passives and test pads as exposed lands.
 
 ## Multi-board stacks
 

@@ -65,7 +65,8 @@ stock extender and rack clearance are checked. See the
 [shared placement and seating study](usb-c-adapter.md#shared-mechanical-placement-and-seating)
 for the connector, standoff and Seed3 coordinates. The [native placement review](board-mockups.md#native-product-placement) links those datums to the compact bypass parts and the rest of the front hardware in KiCad.
 [Editable artwork](../../hardware/panel/concept/wide-placement/bottom-prog-fronts.svg) ·
-[Study centers](../../hardware/panel/concept/wide-placement/bottom-prog.json)
+[Study centers](../../hardware/panel/concept/wide-placement/bottom-prog.json) ·
+[Native FR-4 plates and covered-copper artwork](../../hardware/eurorack/front-panels/README.md)
 
 ## Wide reference artwork and rack slots
 

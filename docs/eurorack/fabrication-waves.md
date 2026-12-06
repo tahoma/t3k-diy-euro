@@ -35,6 +35,11 @@ Apply Mono and bench findings before ordering the 10 HP stack. Include further D
 
 Before ordering each wave, identify the reviewed source and fabrication package, BOM and stuffing options, and evidence from preceding builds that affects the proposed hardware. Record the decision to proceed or hold. If a measurement is missing or a failure could change that build, record the affected board, the required evidence, and the issue that owns it. Continue independent design work while it is resolved.
 
+For the product fabrication package, regenerate the [FR-4 faceplate plots](../../hardware/eurorack/front-panels/README.md)
+and [single-face stencil Gerbers](../../hardware/eurorack/stencils/README.md)
+from the reviewed sources. Confirm the stock hardware cutouts and mask coverage on the faceplates
+and through-hole aperture exclusion on the stencils before ordering.
+
 ## Circuit-board assembly legends
 
 Use top silkscreen on Dev v1 for component references, pin 1 and polarity
