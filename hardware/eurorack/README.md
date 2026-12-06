@@ -60,7 +60,9 @@ has **Rack power**, **Front-end connectors**, **Seed3 carrier and power**,
 **Left audio stage**, and **Left bypass receiver**. Dev v2 and Stereo carry their own
 right audio stage and right bypass receiver. **Front-end connectors** includes
 the processor-side bias and optional edge filtering for the **SEL encoder** sheet
-on each mated I/O board. Review the product J1/J2/J3 pinout and mating positions in the
+on each mated I/O board. The product placement and Dev v2 use the same
+50-contact J1/J2/J3 interface. Dev v2 mates upward to Processing. See the
+[Dev v2 fixture guide](../../docs/eurorack/dev-v2-mated-fixture.md) and the
 [interface draft](../../docs/eurorack/dev-v1-board-interface.md).
 
 The product processor hardwires the protected rack-derived feed to Seed3 VIN and
@@ -91,18 +93,17 @@ the push encoder on the existing four-slot workflow. [#108 design](https://githu
 - [Bench power and 16-pin rack inlet](../../docs/eurorack/dev-v1-board-interface.md#dev-v1-bench-power-draft-14)
 - [Left and right audio and the 16-code Panel ID selector](../../docs/eurorack/dev-v1-audio-and-id.md)
 - [Pot/CV conditioning, plug detection, SEL encoder and SEL.CV](../../docs/eurorack/dev-v1-control-sections.md)
-- [Bypass controls and optional analog bypass](../../docs/eurorack/dev-v1-bypass-controls.md)
+- [Seed3 bypass controls and bench checks](../../docs/eurorack/dev-v1-bypass-controls.md)
 - [Onboard display, FX indicators and I²C accessory provision](../../docs/eurorack/dev-v1-indicators.md)
 - [Optional onboard MIDI and Select Bus experiments](../../docs/eurorack/dev-v1-midi-select-bus.md#standalone-dev-v1)
 
 ## Standalone circuit prototypes and product references
 
-The [#15 parameter and SEL.CV prototypes](../../docs/eurorack/protected-cv-prototypes.md),
-[#18 plug-in analog bypass adapter](../../docs/eurorack/dev-v1-bypass-controls.md), and
-optional [MIDI and Select Bus receivers](../../docs/eurorack/dev-v1-midi-select-bus.md)
+The [#15 parameter and SEL.CV prototypes](../../docs/eurorack/protected-cv-prototypes.md)
+and optional [MIDI and Select Bus receivers](../../docs/eurorack/dev-v1-midi-select-bus.md)
 open as separate KiCad projects. The parameter and SEL.CV prototypes use landscape
-US Tabloid (11 × 17 in) to keep their circuits and annotations legible. The bypass,
-MIDI and Select Bus prototypes use landscape US Letter.
+US Tabloid (11 × 17 in) to keep their circuits and annotations legible. The MIDI
+and Select Bus prototypes use landscape US Letter.
 
 The [working panel and stack](../../docs/eurorack/usb-c-adapter.md#shared-mechanical-placement-and-seating)
 use a 39 × 113 mm Processing outline, three physical mates and the

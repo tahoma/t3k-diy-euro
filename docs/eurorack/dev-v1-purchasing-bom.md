@@ -1,7 +1,7 @@
 # Standalone Dev v1 purchasing BOM
 
 Use the [one-board purchasing CSV](dev-v1-purchasing-bom.csv) for [#108](https://github.com/tahoma/t3k-diy-euro/issues/108).
-It lists all 632 component references that can receive a purchased part
+It lists all 623 component references that can receive a purchased part
 and both assembly choices for every resistor, capacitor and axial diode. NT1
 is the copper ground bond and needs no purchased part.
 [Routed Dev v1 and assembly footprints](../../hardware/eurorack/dev-v1/)
@@ -11,21 +11,21 @@ is the copper ground bond and needs no purchased part.
 Filter **First-power quantity** to nonzero and use **First-power references** to see the
 specific sites. The 75 on-board items include two socket strips for J3, four probe
 posts and the separate DIP-8 socket for U20. Add one verified Seed3, the data
-cable, stock bench hardware and the reviewed ADC stimulus. Add the left analog bypass option, right channel, controls and display
+cable, stock bench hardware and the reviewed ADC stimulus. Add the right channel, controls and display
 as the bench reaches their respective tests. [Dev v1 first-power plan](dev-v1-bringup.md)
 
-| Stage                 | Gather or populate                                                                                                                                                     |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Inspect power first   | J5, U80, D80–D83, C80–C83, JP83, TP80/TP81 and TP481/TP482. Use the current-limited keyed harness with JP83 on 1–2 for local regulation.                               |
-| Bring up the Seed3    | Both J3 sockets, the carrier items, JP1/JP80 and TP1–TP4. Confirm orientation, reach and socket seating with the received Seed3 before fitting it.                     |
-| Qualify the left path | Fit U20 in its DIP-8 socket. Left audio and bypass receiver parts, J106/J7, JP3/JP4/JP201 and the codec/rack posts. Follow the shunt sequence in the first-power plan. |
-| Set stock ADC levels  | Six ADC shunt headers plus R901/R931/R961/R973/R1003/R1033. Leave each shunt open. Use the isolated Seed-side pins for the qualified fixed-level source.               |
-| Check the bench ID    | JP10, R40 for the 0x0 code and TP301/TP302. Populate the other 15 coding legs for the full fixture.                                                                    |
+| Stage                 | Gather or populate                                                                                                                                                                    |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Inspect power first   | J5, U80, D80–D83, C80–C83, JP83, TP80/TP81 and TP481/TP482. Use the current-limited keyed harness with JP83 on 1–2 for local regulation.                                              |
+| Bring up the Seed3    | Both J3 sockets, the carrier items, JP1/JP80 and TP1–TP4. Confirm orientation, reach and socket seating with the received Seed3 before fitting it.                                    |
+| Qualify the left path | Fit U20 in its DIP-8 socket. Left audio and bypass receiver parts, J106/J7, JP3/JP4/JP201 and the codec/rack posts. Close JP201 for the codec-output test after the isolation checks. |
+| Set stock ADC levels  | Six ADC shunt headers plus R901/R931/R961/R973/R1003/R1033. Leave each shunt open. Use the isolated Seed-side pins for the qualified fixed-level source.                              |
+| Check the bench ID    | JP10, R40 for the 0x0 code and TP301/TP302. Populate the other 15 coding legs for the full fixture.                                                                                   |
 
 TP1–TP4 are marked DNP in the sourced KiCad revision. The CSV counts them under a
 **first-power probe override** because the bench worksheet uses them for VIN, return
 and analog reference checks. Reconcile those four flags in the release BOM. The
-remaining 43 DNP references have zero default purchase quantity. The U1720
+remaining 38 DNP references have zero default purchase quantity. The U1720
 socket is a separate fitted purchase.
 
 The onboard ADC links require an external six-channel stimulus for this first run.
@@ -57,8 +57,7 @@ comparison covers jack bodies and excludes the detector parts, shipping and tax.
 ## Optional population
 
 J6 is the full-rail bench input when selected by JP82/JP83. D84 is optional
-for the separate Seed-only service path. The left analog-bypass experiment
-uses U610 and its local passives. TRS MIDI uses U1701 and the right-angle
+for the separate Seed-only service path. TRS MIDI uses U1701 and the right-angle
 J1701 with a separate isolated plug-detect switch. Its optional detector adds
 R1706/R1707, C1702 and JP1702. Leave that shunt off for stock and SPI3 tests.
 The protected Select Bus option uses U1720, its input divider and
@@ -72,11 +71,11 @@ and store their removable power and output shunts off-board for the stock run.
 
 ### DIP IC sockets
 
-The default fixture uses 28 soldered sockets and 25 installed DIP ICs.
-Leave the U610 analog bypass, U1701 MIDI optocoupler and U1720 bus receiver sockets empty until
+The default fixture uses 27 soldered sockets and 25 installed DIP ICs.
+Leave the U1701 MIDI optocoupler and U1720 bus receiver sockets empty until
 their optional tests. Start with the U20 socket and AD823ANZ for first power
 and stock left audio. The CSV counts socket bodies as separate purchases.
-Their sites are listed under **Notes** and the 632 KiCad references count
+Their sites are listed under **Notes** and the 623 KiCad references count
 the IC positions once.
 Align the socket notch or pin-1 mark, then match the IC orientation when
 installing it. All sockets share 2.54 mm pin pitch and 7.62 mm row spacing.
@@ -88,12 +87,13 @@ Check seating and access on the first board in
 | ----------------------- | ---------------------- | ---------: | ----------: | ---------------------: | -------------------------------------------------------------------------------------------------------- |
 | DIP-4                   | `110-87-304-41-001101` |          2 |           0 |                  $0.39 | [DigiKey](https://www.digikey.com/en/products/detail/preci-dip/110-87-304-41-001101/3757251)             |
 | DIP-6                   | `1-2199298-1`          |          1 |           0 |                  $0.26 | [Mouser](https://www.mouser.com/ProductDetail/TE-Connectivity/1-2199298-1)                               |
-| DIP-8                   | `1-2199298-2`          |         24 |           1 |                 $0.226 | [DigiKey](https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/1-2199298-2/5022039) |
+| DIP-8                   | `1-2199298-2`          |         23 |           1 |                 $0.226 | [DigiKey](https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/1-2199298-2/5022039) |
 | DIP-14                  | `1-2199298-3`          |          1 |           0 |                  $0.28 | [Mouser](https://www.mouser.com/en/ProductDetail/TE-Connectivity/1-2199298-3)                            |
 
-The 28 sockets add **$6.74** to the full fixture and **$0.27** to first
-power before shipping, tax and tariff. The full fixture uses the 24-piece price
-for DIP-8. Solder the PCA9531D SOIC-16 directly at U1230. Check socket
+Using the 2026-12-04 price basis, budget **about $6.52** for the 27 sockets
+and **$0.27** for the first-power socket, before shipping, tax, and tariffs.
+The estimate carries forward the $0.226 DIP-8 unit rate for 23 sockets.
+Solder the PCA9531D SOIC-16 directly at U1230. Check socket
 seating and extractor access on the first board.
 [PRECI-DIP drawing](https://www.mouser.com/catalog/specsheets/preci-dip_pdsa-s-a0007382474-1.pdf#page=131) ·
 [TE shared drawing](https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocFormat=pdf&DocLang=English&DocNm=2199298&DocType=Customer+Drawing&PartCntxt=1-2199298-2)
@@ -124,7 +124,7 @@ checkout. The two-row headers use 2.54 mm pitch and row spacing.
 ## Review before buying the full fixture
 
 The CSV supplies exact through-hole catalog candidates, quantity-one links where
-checked, and alternate part codes at all 346 resistor and capacitor sites
+checked, and alternate part codes at all 342 resistor and capacitor sites
 and 50 axial diode sites. A
 **Verify exact listing** entry calls for confirmation of the exact suffix, package,
 stock and minimum at order. Family codes for commodity passives and SMT alternatives
@@ -196,8 +196,8 @@ Qualify the alternatives during [Dev v1 bench bring-up](https://github.com/tahom
 ## Passive assembly choices
 
 Fit one part per reference. Every Dev v1 resistor and capacitor has two leaded
-pads and two same-net SMT pads. The 283 resistor sites and 65 capacitor sites
-include 28 DNP references. DNP and first-power quantities follow the population
+pads and two same-net SMT pads. The 280 resistor sites and 62 capacitor sites
+include 24 DNP references. DNP and first-power quantities follow the population
 plan. Mount leaded and SMT bodies on the front face. The SMT lands omit paste
 apertures for hand assembly.
 

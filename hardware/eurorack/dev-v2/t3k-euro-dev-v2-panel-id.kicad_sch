@@ -271,7 +271,7 @@
 	)
 	)
 	(text "Dev v2 fixed front-end ID • 0x3" (at 25.4 24.13 0) (effects (font (size 2.29 2.29) (bold yes)) (justify left top)) (uuid "5f51d3cf-6d6e-e81b-c48e-2d5f3ff9149a"))
-	(text "J2.19 sense to Seed A7 / D22 / H29, J2.20 analog return" (at 25.4 31.75 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "ac81fc1d-72cb-dc44-509a-711301ed0d61"))
+	(text "J1.19 sense to Seed A7 / D22 / H29, J1.20 analog return" (at 25.4 31.75 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "ac81fc1d-72cb-dc44-509a-711301ed0d61"))
 	(hierarchical_label "FRONTEND_ID_ADC" (shape passive) (at 83.82 73.66 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "e8250e50-4548-0c37-0e05-6b8c6ca58713"))
 	(wire (pts (xy 83.82 73.66) (xy 129.54 73.66)) (stroke (width 0) (type default)) (uuid "f4f5bdb1-128a-c6c9-21d5-f1fcfe665201"))
 	(junction (at 129.54 73.66) (diameter 0) (color 0 0 0 0) (uuid "c0d2e5e4-4d88-88a8-4830-36e7b2daf7af"))

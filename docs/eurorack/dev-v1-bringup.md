@@ -25,8 +25,8 @@ or isolated probes so instrumentation preserves the measured return path.
 
 Align each DIP socket's pin-1 mark to the PCB, then align the IC to the
 socket. The first-power audio build uses a socket at U20. In the full
-fixture, leave U610 and U1701 empty until their optional circuits are
-exercised. Check that the received parts seat fully and that there is
+fixture, leave U1701 and U1720 empty until the MIDI and Select Bus
+experiments are exercised. Check that the received parts seat fully and that there is
 room to lift each DIP before wiring the neighboring probes. Use the
 socketed circuit for the SEL.CV leakage and slot-selection checks. For
 U1230, inspect the SOIC joints and the orientation of pin 1. Leave the
@@ -36,10 +36,9 @@ when enabling that optional circuit.
 | Circuit                     | Initial state and stock compatibility                                                                                                                                                            |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Power                       | Start with JP82, JP80 and JP1 open, and JP83 on 1–2 for local regulation. Disconnect J5, J6 and USB before changing any power shunt.                                                             |
-| Left audio                  | Start with JP3, JP4 and JP201 open. Fit JP3 and JP4 and select JP201 1–2 for the codec path after checking the isolated stages.                                                                  |
+| Left audio                  | Start with JP3, JP4 and JP201 open. Fit JP3, JP4 and JP201 after checking the isolated stages.                                                                                                   |
 | Right audio                 | JP8 and JP9 open at inspection. For the stock Mono run, use JP8 2–3 to terminate the right input stage at AGND once verified. Leave JP9 open.                                                    |
-| Bypass                      | JP6 and JP7 open for the stock run. Keep JP11 open, as stock drives D24/H31 as a preset LED output. JP202 and JP252 open during the stock run to isolate both gate-command supply sections.      |
-| Analog bypass experiment    | Leave the optional parts unpopulated where specified and JP610 and JP611 open. Keep JP201 in the verified codec-direct position for stock audio.                                                 |
+| Bypass                      | JP6 open for the stock run. Keep JP11 open, as stock drives D24/H31 as a preset LED output. JP202 and JP252 open during the stock run to isolate both gate-command supply sections.              |
 | Encoder and SEL.CV          | JP31–JP33, JP1101 and JP1102 open. Stock uses D3/D4 as rotary inputs and drives D26/H33 as a preset LED output.                                                                                  |
 | FX, display and expansion   | Leave JP1200, JP1210, JP1220–JP1223, JP1701, JP1702, JP1710, JP1720 and JP1721 open. Check all drivers on the stock LED pins D24–D27/H31–H34 before installing shunts.                           |
 | Panel ID                    | JP10 open during inspection. The stock application reads six ADCs and ignores this ID. After the section is checked, fit one JP10 shunt at 1–2 for Dev code 0x0 if capturing the ID measurement. |
@@ -243,7 +242,7 @@ identify the raw-signal and conditioned-return probe posts.
 ## Stock mono audio and four-slot bank
 
 1. Inspect the [left audio path](left-audio-path.md#first-bench-pass). After
-   qualifying the stages, fit JP3 and JP4 and one JP201 shunt at 1–2 while
+   qualifying the stages, fit JP3, JP4 and JP201 while
    unpowered. Drive J106 with a low-level, zero-DC mono test tone. Observe the
    conditioned input at TP201/H16, the Seed output at TP203/H18, driver input
    at TP202, and J7/TP106 with the reviewed load and AGND return. Check for

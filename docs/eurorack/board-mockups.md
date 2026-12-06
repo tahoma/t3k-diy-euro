@@ -99,6 +99,11 @@ The Dev v2 render shows U1105 and several passives and test pads as exposed land
 
 ## Multi-board stacks
 
+The [Dev v2 fixture guide](dev-v2-mated-fixture.md#upward-processor-mount)
+documents the J1/J2/J3 bench layout. Its
+[assembled front](figures/native-assemblies/dev-v2.webp) shows the three
+sockets and M2 support used to mate upward with Processing.
+
 ![Mono and Stereo native KiCad stacks, mated and exploded](figures/native-assemblies/native-stack-overview.webp)
 
 | Stack                                   | Mated view                                                 | Opposite view                                                      | Exploded view                                                    |

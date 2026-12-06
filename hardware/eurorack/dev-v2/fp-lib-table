@@ -2,6 +2,6 @@
     (version 7)
     (lib (name "T3K_Dev_Tuning")(type "KiCad")(uri "${KIPRJMOD}/../dev-v1-io/T3K_Dev_Tuning.pretty")(options "")(descr "Through-hole and hand-solder tuning pads"))
     (lib (name "T3K_Dev_Controls")(type "KiCad")(uri "${KIPRJMOD}/../dev-v1/T3K_Dev_Controls.pretty")(options "")(descr "Shared bench control lands"))
-    (lib (name "T3K_Dev_v2_Mate")(type "KiCad")(uri "${KIPRJMOD}/T3K_Dev_v2_Mate.pretty")(options "")(descr "Opposite-face mating trials"))
+	(lib (name "T3K_Product_Mates")(type "KiCad")(uri "${KIPRJMOD}/../T3K_Product_Mates.pretty")(options "")(descr "Shared through-hole product mates"))
 	(lib (name "T3K_PhotoMOS")(type "KiCad")(uri "${KIPRJMOD}/../T3K_PhotoMOS.pretty")(options "")(descr "Panasonic PhotoMOS surface-mount land patterns"))
 )
