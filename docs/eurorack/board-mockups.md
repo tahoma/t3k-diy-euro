@@ -557,17 +557,23 @@ The 100.25 mm path includes 16.09 mm on In2 and nineteen vias.
 All of its In2 copper lies within 0.65 mm of AGND. About 10.75 mm
 on the outer layers falls outside that envelope. C61 moves beside
 the encoder B trace on the rear, using the same optional 0603
-no-paste footprint as C60 and C62. D25 moves to F.Cu, with a small
-ADC jog and a 0.15 mm move of R2869 to retain clearance. A
-ground-only In1 stitch reconnects the lower digital return with
-all 28 DGND pads continuous. Codec copper and its measured plane
-coverage stay intact. Include HIGH settling with digital activity
-in powered qualification. The remaining Processing opens are the
-MID relay input and the second HIGH relay output.
+no-paste footprint as C60 and C62. D25 moves to F.Cu.
+
+The other HIGH relay output, U2810.5, now reaches R2869.1.
+The 86.60 mm path uses 38.92 mm of In2. About 24.41 mm of
+the In2 portion falls outside the 0.65 mm AGND proximity
+envelope. R2869 sits by the east escape, and the ADC branch
+runs around it. The local supply jogs retain their trace
+widths. A DGND-only stitch on In1 reconnects all 28 digital
+ground pads. A small In1 AGND extension restores reference
+under the right codec output. The codec traces and their
+reference coverage pass comparison after refill. Include
+HIGH settling and right audio noise in powered qualification.
+The MID relay input is the only remaining Processing open.
 
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
-| Processing |            107 |             2 |               0 |                    0 |
+| Processing |            107 |             1 |               0 |                    0 |
 | Mono       |            116 |             0 |               0 |                    0 |
 | Stereo     |             92 |            29 |               0 |                    0 |
 
