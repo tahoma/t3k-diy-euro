@@ -183,8 +183,12 @@ driver-to-resistor routes run 1.68–8.17 mm on B.Cu with no vias. Moving
 C700 and C701 opens the local fanout while preserving the analog follower
 and the ±12 V connections. Five of the seven short fanout routes have
 continuous direct DGND beneath them. The DGND coverage at the LED5 and
-LED6 transitions remains part of the display return review. The seven
-resistor-to-display runs remain open. The outer layers now connect the
+LED6 transitions remains part of the display return review. The segment F resistor now reaches the display. The remaining six
+resistor-to-display runs are open. The segment F route uses 20.59 mm
+of F.Cu and 31.95 mm of B.Cu. A west-edge In2.Cu DGND extension and
+two rear stitches keep DGND within 0.80 mm of 50.81 mm of that run.
+In1.Cu AGND lies closer to part of the front run. Review the return
+with the rest of the display fanout during powered qualification. The outer layers now connect the
 Q1230 base and Q1232 drain branches. The D1200 and SEL.CV presence
 branches use 5.08 mm and 2.73 mm In2.Cu escapes, respectively. Both stay
 within 0.65 mm of DGND and clear of the driven SEL.CV guard.
@@ -229,6 +233,15 @@ The new ties use 3.47 mm of F.Cu with no additional drills. Moving the
 Processor ID bias ground drop clears the J3 edge escape for HIGH.CV
 presence. That signal runs 37.91 mm on B.Cu without a via. The nearby
 D25 startup-ID tap crosses on In2.Cu for 4.12 mm over In1.Cu AGND.
+
+Moving HIGH receiver U2811 and its feedback passives closes both feedback
+loops and the remaining local HIGH input branches. C2810 and R2868 now
+share a nearby filter position. The R2867–R2868 link uses 7.66 mm
+of In2.Cu, with 6.66 mm over In1.Cu AGND. KiCad confirms that the digital
+and analog returns remain connected. The rerouted HIGH ADC shares
+7.02 mm of rear-layer projection with AGND on In1.Cu and the closer
+DGND fill on In2.Cu. Powered control-noise qualification covers this
+trace in [#106](https://github.com/tahoma/t3k-diy-euro/issues/106).
 
 Mono connects the buffered LOW pot normal from U700B to R3710. The
 40.52 mm run stays on the outer layers and leaves the short op-amp
@@ -289,10 +302,23 @@ return. The In1.Cu analog pour wraps around the stitches to preserve the
 SEL.CV regulator return. The three new plated drills clear the existing
 B.Paste apertures by at least 0.20 mm.
 
+The display SDA line now reaches J2. Its 84.11 mm run includes 19.82 mm
+on In2.Cu. DGND stays within 0.65 mm along 82.37 mm of the route.
+The new DGND stitches and the restored C1102 AGND link keep the returns
+connected after refill. The six new SDA-related drill edges clear paste
+apertures by at least 0.40 mm.
+
+Moving SEL.CV decoupler C1105 by 0.32 mm left and 0.03 mm down frees
+the buffered output and feedback. The 16.22 mm U1102B output link uses
+the outer layers. The replacement feedback includes a 4.06 mm In2.Cu
+escape. Both stay within 0.8 mm of AGND along their full lengths. The
+guarded summing-node copper is outside this reflow. The buffered
+output still needs its J1.17 connection.
+
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
-| Processing |            107 |            49 |               0 |                    0 |
-| Mono       |            116 |            15 |               0 |                    0 |
+| Processing |            107 |            45 |               0 |                    0 |
+| Mono       |            116 |            12 |               0 |                    0 |
 | Stereo     |             92 |            29 |               0 |                    0 |
 
 Native KiCad DRC with refilled zones confirms the counts above. The
