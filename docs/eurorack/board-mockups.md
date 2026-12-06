@@ -525,10 +525,10 @@ Mono exposes attenuated LOW and MID CV at opposite front-face edges
 (TP708 and TP710). TP708’s label sits below and to the right of the pad,
 clear of the fitted pot housing and washer. TP401 taps the existing
 Panel ID route at the top edge. TP706 (attenuated VOL.CV) uses the
-front-side space east of J1. TP201 (left process command) and TP2
-(−12 V) move to front-side positions near J3. The −12 V trial near J2 crossed the
-display fanout. Check probe access
-with the faceplate, rack hardware, and actual probe fitted.
+front-side space east of J1. TP2 (−12 V) is now just above J2, on a
+1.96 mm branch from the existing rail. TP201 (left process command)
+uses the space above J3. Check probe access with the faceplate, rack
+hardware, and actual probe fitted.
 
 Processing’s rack-side TP203 exposes the Seed3 left codec output at
 (101.90, 57.70) mm. TP81 provides a digital ground probe at (113.85,
