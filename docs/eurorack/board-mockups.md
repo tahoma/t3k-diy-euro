@@ -216,12 +216,17 @@ feedback link. The adjacent encoder A and SEL.CV presence routes use
 codec and SEL ADC ground references match their prior coverage. Moving
 R2839 toward its LOW op-amp stage frees a nearby seat for R2815. The
 THLD detector input then connects to R2815 on F.Cu in 2.53 mm, without
-additional drills. The other THLD divider branch remains open.
+additional drills. The other THLD divider branch remains open. R2907
+and R2908 now connect locally on F.Cu, as do R2909 and R2910 in the
+D2900 qualifier branch. Both repairs fit with the existing via count.
 
 Mono connects the buffered LOW pot normal from U700B to R3710. The
 40.52 mm run stays on the outer layers and leaves the short op-amp
 feedback local. A 0.61 mm B.Cu section projects over the edge of the
 In2 DGND extension. Continuous In1 AGND remains under that section.
+The left bypass process command and the unused U3B input bias gain
+connected routes, including 9.19 mm and 11.40 mm of In2.Cu, respectively.
+Both sit within 1 mm of connected DGND for the full run.
 
 Stereo connects the SEL.CV analog 3.3 V and qualification supplies and
 ties the upper display-side DGND back to the main digital ground. The
@@ -231,12 +236,14 @@ the C51 lands with 0.241 mm of plated-drill-to-paste clearance and has
 a 0.98 mm In2.Cu branch. The D1103 clamp and the SEL.CV presence to
 the panel both connect on the outer layers. The wiper routes and the
 analog reference beneath the guarded summing node keep their coverage.
+The Q1100 collector and Q1200 base branches also connect, with 3.31 mm
+and 6.70 mm of In2.Cu, respectively.
 
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
-| Processing |            107 |            54 |               0 |                    0 |
-| Mono       |            116 |            24 |               0 |                    0 |
-| Stereo     |             92 |            40 |               0 |                    0 |
+| Processing |            107 |            52 |               0 |                    0 |
+| Mono       |            116 |            22 |               0 |                    0 |
+| Stereo     |             92 |            38 |               0 |                    0 |
 
 Native KiCad DRC with refilled zones confirms the counts above. The
 [stencil exporter](../../tools/export_product_stencils.py) checks every
