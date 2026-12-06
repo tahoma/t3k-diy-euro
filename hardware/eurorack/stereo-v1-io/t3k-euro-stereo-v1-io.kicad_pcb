@@ -38972,7 +38972,7 @@
 		)
 	)
 	(gr_text "S/N"
-		(at 121.05 94.15 90)
+		(at 136.5 94.15 90)
 		(layer "F.SilkS")
 		(uuid "b4225366-b645-5520-8a64-5bea217f7934")
 		(effects
@@ -38983,8 +38983,8 @@
 		)
 	)
 	(gr_rect
-		(start 119.55 80.85)
-		(end 122.55 92.2)
+		(start 135 80.85)
+		(end 138 92.2)
 		(stroke
 			(width 0)
 			(type default)
