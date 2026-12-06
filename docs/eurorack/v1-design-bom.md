@@ -141,20 +141,22 @@ These counts come from the current standalone KiCad PCB. They cover the
 devices affected by the package, display and control changes.
 The mated fixture totals below use a separate design.
 
-| Device                        | Package       | Qty | PCB references                                      | Purpose                                                                         |
-| ----------------------------- | ------------- | --: | --------------------------------------------------- | ------------------------------------------------------------------------------- |
-| AD823ANZ                      | DIP-8         |   6 | U20, U21, U2601, U900, U930, U960                   | Audio, shared pot references and six pot-wiper buffers.                         |
-| LM2903P                       | DIP-8         |   2 | U3, U5                                              | Left and right bypass gate and toggle processing.                               |
-| LM4040BIZ-5.0/NOPB            | TO-92         |   1 | U2600                                               | Shared nominal 5 V shunt reference for the pot supply.                          |
-| MCP1700-3302E/TO              | TO-92         |   1 | U1221                                               | Switched 3.3 V rail for the display and its I²C pull-ups.                       |
-| PCA9531D,118                  | SOIC-16       |   1 | U1230                                               | Shared display driver. Solder directly to the front lands.                      |
-| Houkem 2521, red common anode | 9-lead THT    |   1 | DS1230                                              | Two-digit display. Confirm exact order suffix and lead fit.                     |
-| 2N3906BU                      | TO-92         |   2 | Q1230, Q1231                                        | Multiplexed display digit switches.                                             |
-| TN0702N3-G                    | TO-92         |   1 | Q1232                                               | Complements the digit-select switch drive.                                      |
-| 2.54 mm male 1×2 header       | THT           |   7 | JP2701–JP2707                                       | Control split headers. Leave the removable shunts open for first power.         |
-| 2.54 mm male 1×1 header       | THT           |  17 | TP2700, TP2708–TP2709, TP2711–TP2717, TP2721–TP2727 | Fourteen split signal posts and three analog return posts.                      |
-| 86.6 kΩ resistor              | Axial or 1206 |   6 | R2731–R2736                                         | Series leg of the parameter split attenuator.                                   |
-| 20.0 kΩ resistor              | Axial or 1206 |   6 | R2741–R2746                                         | Analog return leg of the parameter split attenuator.                            |
+| Device                        | Package       | Qty  | PCB references                                      | Purpose                                                                 |
+| ----------------------------- | ------------- | ---: | --------------------------------------------------- | ----------------------------------------------------------------------- |
+| AD823ANZ                      | DIP-8         | 6    | U20, U21, U2601, U900, U930, U960                   | Audio, shared pot references and six pot-wiper buffers.                 |
+| LM2903P                       | DIP-8         | 2    | U3, U5                                              | Left and right bypass gate and toggle processing.                       |
+| LM4040BIZ-5.0/NOPB            | TO-92         | 1    | U2600                                               | Shared nominal 5 V shunt reference for the pot supply.                  |
+| MCP1700-3302E/TO              | TO-92         | 1    | U1221                                               | Switched 3.3 V rail for the display and its I²C pull-ups.               |
+| PCA9531D,118                  | SOIC-16       | 1    | U1230                                               | Shared display driver. Solder directly to the front lands.              |
+| Houkem 2521, red common anode | 9-lead THT    | 1    | DS1230                                              | Two-digit display. Confirm exact order suffix and lead fit.             |
+| 2N3906BU                      | TO-92         | 2    | Q1230, Q1231                                        | Multiplexed display digit switches.                                     |
+| AO3400A                       | SOT-23        | 1    | Q1232                                               | Shared complementary digit-select MOSFET.                               |
+| SN74LVC1G98DBVR               | SOT-23-6      | 1    | U1107                                               | Shared panel and Seed rail qualification before D26.                    |
+| 2.54 mm male 1×3 header       | THT           | 6    | JP900, JP930, JP960, JP972, JP1002, JP1032          | ADC source selection. Provide one removable shunt per header.           |
+| 2.54 mm male 1×2 header       | THT           | 7    | JP2701–JP2707                                       | Control split headers. Leave the removable shunts open for first power. |
+| 2.54 mm male 1×1 header       | THT           | 17   | TP2700, TP2708–TP2709, TP2711–TP2717, TP2721–TP2727 | Fourteen split signal posts and three analog return posts.              |
+| 86.6 kΩ resistor              | Axial or 1206 | 6    | R2731–R2736                                         | Series leg of the parameter split attenuator.                           |
+| 20.0 kΩ resistor              | Axial or 1206 | 6    | R2741–R2746                                         | Analog return leg of the parameter split attenuator.                    |
 
 Fit one package per resistor and supply seven removable shunts for the
 [CV split headers](dev-v1-control-sections.md#io-and-processing-split-jumpers).

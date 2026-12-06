@@ -14,16 +14,18 @@ Use the Seed3's onboard USB-C port from the top edge.
 [First-power plan](dev-v1-bringup.md)
 
 The first quote package was exported from [`152e3a4`](https://github.com/tahoma/t3k-diy-euro/commit/152e3a407d98e01304502a2fc252404a88e389c7).
-It predates the PCA9531 display update and the removal of the optional
-analog bypass experiment. Export Gerbers and separate drill files from the
-reviewed current design for a new quote and CAM review.
+Hold fabrication until #108 reviews the product-matched display, SEL.CV
+qualification and ADC selector changes. The earlier package predates those
+changes. Export fresh Gerbers and separate drill files against the reviewed
+BOM for the next quote and CAM review.
 Physical assembly and powered testing remain in #109.
 [#108 design](https://github.com/tahoma/t3k-diy-euro/issues/108) ·
 [#109 hardware qualification](https://github.com/tahoma/t3k-diy-euro/issues/109)
 
 ## Assembly and copper views
 
-Solder the PCA9531D to its front SOIC-16 lands. Fit all 27 DIP sockets.
+Solder the PCA9531D, AO3400A and SEL.CV qualification gate on their
+front SMT lands. Fit all 27 DIP sockets.
 Leave U1701 and U1720 empty until the MIDI and Select Bus circuits are
 exercised. The left and right bypass controls drive the Seed3. The two-pin
 JP201 shunt connects its left codec output to the driver for normal use and
@@ -50,7 +52,7 @@ access on the first assembly.
 [Through-hole assembly](figures/dev-v1-current-through-hole.png) ·
 [SMT resistor, capacitor and diode assembly](figures/dev-v1-current-smt-passives.png) ·
 [Oblique socket detail](figures/dev-v1-dip-socket-detail.png) ·
-[All-layer copper vector](figures/dev-v1-routing-layout.svg) ·
+[All-layer copper vector](figures/native-board-layers/dev-v1-copper.svg) ·
 [Assembly rendering source](../../hardware/eurorack/cv-placement/dev-v1-dual-land-study.mjs)
 
 ## What Dev v1 can prove
@@ -61,13 +63,13 @@ Dev v1 BOM and circuit sheets with the product design at the
 Supported variants, measured equivalence and the product BOM remain review
 items. [Dev v1 purchasing BOM](dev-v1-purchasing-bom.md) · [Fabrication waves](fabrication-waves.md)
 
-| Circuit              | Dev v1 evidence                                                                                                                                                                                                                                                     | Check on the mated product configuration                                                                                                                                                                                                                                                                                                                |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Audio and bypass     | AD823ANZ and LM2903P are leaded versions of the product stage families. The audio gain/filter values are shared. Both bypass commands and the fixed codec dry path are available with isolation and probes.                                                         | AD823ARZ-R7 and LM2903DR in their actual layouts, noise, thresholds, powered faults, return paths and stereo jack normaling.                                                                                                                                                                                                                            |
-| Six parameter CVs    | Bench front ends and protected receivers use the same nominal transfer circuits. Dev v1 uses leaded MCP6022, J111 and AQW212EH with split and Seed shunts. Six 47 kΩ pulldowns behind the shunts provide stock-smoke ADC levels and load the receivers when linked. | SMT MCP6022, MMBFJ111 and AQW212EHAX, actual jacks, PCB leakage, inter-board references and transfer without the bench pulldowns.                                                                                                                                                                                                                       |
-| SEL.CV               | The 2.20 MΩ and 1.10 MΩ summing network and 100 pF filter represent the product transfer. Exercise patched 0 V and all 61 slots from a 1 kΩ source. Dev v1 has a local relay qualifier and presence flag.                                                           | The product exports a local 3 V-sourced flag and combines it with the shared CV rail enable at U1106 before D26. Verify A6 and D26 during insertion and partial-power transitions in #24/#106 and the mated #128 fixture.                                                                                                                               |
-| Display and controls | The PCA9531D, Houkem 2521 red common-anode specification and Same Sky push encoder match the product candidates.                                                                                                                                                    | Check final display order code and the SMT digit/segment drivers, including the AO3400A segment FET in place of the bench TN0702. Qualify the compact E-Switch toggle, raised SunLED and Qingpu jack in the actual panel stack. Dev v1 uses the larger toggle and indicator and independent-detect Same Sky jacks on the eight parameter/bypass inputs. |
-| Power and PROG       | The rack regulator and the stock Seed USB port support the initial pedal smoke test. Use the specified Dev bench modes and diode packages.                                                                                                                          | Validate rack-only power, the selected SMT rectifiers, actual Seed socket and stock extender, the connector rail drop and reference continuity.                                                                                                                                                                                                         |
+| Circuit              | Dev v1 evidence                                                                                                                                                                                                                                                                                                    | Check on the mated product configuration                                                                                                                                                                                                                                   |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Audio and bypass     | AD823ANZ and LM2903P are leaded versions of the product stage families. The audio gain/filter values are shared. Both bypass commands and the fixed codec dry path are available with isolation and probes.                                                                                                        | AD823ARZ-R7 and LM2903DR in their actual layouts, noise, thresholds, powered faults, return paths and stereo jack normaling.                                                                                                                                               |
+| Six parameter CVs    | Bench front ends and protected receivers use the same nominal transfer circuits. Dev v1 uses leaded MCP6022, J111 and AQW212EH with split and Seed shunts. The 2–3 selector position parks each isolated ADC through 47 kΩ. The 1–2 position feeds the receiver into the ADC with the bench resistor disconnected. | Verify the actual product packages, jack leakage and inter-board references.                                                                                                                                                                                               |
+| SEL.CV               | The 2.20 MΩ and 1.10 MΩ summing network and 100 pF filter represent the product transfer. Exercise patched 0 V and all 61 slots from a 1 kΩ source. Dev v1 uses the product panel flag and core rail-good qualification.                                                                                           | Verify A6 and D26 during insertion and partial-power transitions in #24/#106 and the mated #128 fixture.                                                                                                                                                                   |
+| Display and controls | The shared PCA9531D, Houkem 2521, AO3400A and Same Sky encoder support the product firmware interface.                                                                                                                                                                                                             | Check the display order code and the physical stack. Qualify the compact E-Switch toggle, raised SunLED and Qingpu jack in the actual panel stack. Dev v1 uses the larger toggle and indicator and independent-detect Same Sky jacks on the eight parameter/bypass inputs. |
+| Power and PROG       | The rack regulator and the stock Seed USB port support the initial pedal smoke test. Use the specified Dev bench modes and diode packages.                                                                                                                                                                         | Validate rack-only power, the selected SMT rectifiers, actual Seed socket and stock extender, the connector rail drop and reference continuity.                                                                                                                            |
 
 ## Four-layer routing and ground reference
 
@@ -104,7 +106,11 @@ In2.Cu distributes the rails on dedicated tracks and pours `CTRL_5V` and
 `CV_RX_2V8` in the receiver area. The codec region uses available In2.Cu copper
 for AGND, stitched to the main analog reference. The front-side rack
 input and regulator capacitor loops retain their local geometry. The layer
-check found zero signal tracks on In1.Cu or In2.Cu and zero supply tracks on In1.Cu.
+check found no signal or supply tracks on In1.Cu. A 19.51 mm In2.Cu
+escape connects LOW's bench-only 47 kΩ pull-down to pin 3 of JP972.
+In receiver position 1–2 that branch is disconnected. The active receiver
+and preset analog paths use the outer layers. In1.Cu provides the ground
+reference for the LOW bench branch.
 
 The return-path review checks the outer traces against both inner layers. The
 codec fill and stitches improve the reference under the rear audio routes. Some
@@ -119,17 +125,27 @@ alternate-land tie. Seed3's analog ground and NT1 retain their existing paths
 through the other layers. The D201 ground pad retains its local via and AGND
 reference. Removing the AGND diagonal near D201 also allowed removal of its
 unused branch on F.Cu and its unused via. All four codec return-path projections
-match the preceding layout. The R1120 and D8 DGND branches serve the
-SEL.CV and bypass circuits. Keep the display returns on DGND through
+match the preceding layout. The SEL.CV gate returns to DGND beside its local decoupling.
+D8 uses its existing bypass receiver return. Keep the display returns on DGND through
 the local regulator, PCA9531 and digit switches.
 
 The guarded SEL.CV summing-node copper remains on F.Cu. The last 35.64 mm of the
 preset ADC route stays on the outer layers across the display fanout. Include
 ADC settling and both codec noise measurements with the display and USB active
 in [bench qualification #109](https://github.com/tahoma/t3k-diy-euro/issues/109).
-[All four copper layers](figures/dev-v1-routing-layout.svg)
+[All four copper layers](figures/native-board-layers/dev-v1-copper.svg)
 
-![Dev v1 routed copper on all four layers](figures/dev-v1-routing-layout.png)
+![Dev v1 routed copper on all four layers](figures/native-board-layers/dev-v1-copper.png)
+
+## Product parity layout review
+
+KiCad 10.0.8 reports zero ERC findings, DRC violations, unrouted items and
+schematic-parity differences with refill. The front-silkscreen audit checks 615
+printed references against 666 assembly envelopes and finds zero overlaps.
+The package audit verifies 281 resistor, 63 capacitor and 51 axial diode
+dual-land footprints. The layout preserves the 250 × 190 mm outline and all
+75 plated slots. The smallest nominal via ring is 0.15 mm. Review a fresh
+Gerber and plated/non-plated drill export with CAM before placing an order.
 
 ## Plug detector placement and routing
 
@@ -262,25 +278,26 @@ cleaning and the 1 kΩ source under #109.
 
 ### Axial diode assembly options
 
-All 50 axial diode sites keep their plated leads and have a front SMT
+All 51 axial diode sites keep their plated leads and have a front SMT
 option. Seat one package per reference. Pad 1 and the striped device end
 are the cathode for both choices. The Vishay SOD-123 drawings number that
 physical terminal 2. The PCB numbers follow the schematic's cathode and
 anode pins. The FX LEDs and numeric display retain their optical footprints.
 
-| Native parts and sites                  | SMT assembly candidate  | Package  | Bench comparison                                         |
-| --------------------------------------- | ----------------------- | -------- | -------------------------------------------------------- |
-| 10 BAT46 audio and bypass diodes        | Vishay BAT46W-E3-18     | SOD-123  | Dry noise and distortion, bypass gate thresholds.        |
-| 3 BAT85S sense and Baker clamps         | Vishay BAT54W-E3-18     | SOD-123  | Rail trip and fault release.                             |
-| D1701 optional 1N4148                   | Vishay 1N4148W-E3-08    | SOD-123  | Optional MIDI receiver detection.                        |
-| D1101–D1104 1N3595 SEL.CV clamps        | onsemi FDLL3595         | MiniMELF | Settled leakage and all 61 slots, including 0 V.         |
-| D1720 1N3595 Select Bus clamp           | onsemi FDLL3595         | MiniMELF | Unpowered bus loading and negative fault clamp.          |
-| D80–D84 and D1100 power Schottky diodes | Nexperia PMEG4010ER,115 | SOD-123W | Forward drop, heating, inrush and reverse leakage.       |
-| 16 1N4148 presence-detector diodes      | Vishay 1N4148W-E3-08    | SOD-123  | Ring bias isolation, reverse base clamp and leakage.     |
-| 9 BAT46 presence-detector diodes        | Vishay BAT46W-E3-18     | SOD-123  | Detector rail clamp, output LOW and powered-off leakage. |
+| Native parts and sites                  | SMT assembly candidate  | Package  | Bench comparison                                                       |
+| --------------------------------------- | ----------------------- | -------- | ---------------------------------------------------------------------- |
+| 10 BAT46 audio and bypass diodes        | Vishay BAT46W-E3-18     | SOD-123  | Dry noise and distortion, bypass gate thresholds.                      |
+| 3 BAT85S sense and Baker clamps         | Vishay BAT54W-E3-18     | SOD-123  | Rail trip and fault release.                                           |
+| D1701 optional 1N4148                   | Vishay 1N4148W-E3-08    | SOD-123  | Optional MIDI receiver detection.                                      |
+| D1101–D1104 SEL.CV clamps               | onsemi FDLL3595         | MiniMELF | Product part. Measure settled leakage and all 61 slots, including 0 V. |
+| D1130 SEL.CV core rail inhibit          | Vishay BAT54W-E3-18     | SOD-123  | Product part. Qualify both rail startup and shutdown orders.           |
+| D1720 1N3595 Select Bus clamp           | onsemi FDLL3595         | MiniMELF | Unpowered bus loading and negative fault clamp.                        |
+| D80–D84 and D1100 power Schottky diodes | Nexperia PMEG4010ER,115 | SOD-123W | Forward drop, heating, inrush and reverse leakage.                     |
+| 16 1N4148 presence-detector diodes      | Vishay 1N4148W-E3-08    | SOD-123  | Ring bias isolation, reverse base clamp and leakage.                   |
+| 9 BAT46 presence-detector diodes        | Vishay BAT46W-E3-18     | SOD-123  | Detector rail clamp, output LOW and powered-off leakage.               |
 
-The existing axial parts remain the first-power build choices. Fit the
-SMT alternatives when comparing the two packages in #109. Check the
+Fit D1100–D1104 and D1130 in their SMT lands for the shared SEL.CV circuit.
+The other diodes default to axial parts. Compare alternate packages separately in #109. Check the
 warm 100 mV/1 kΩ backfeed limit at the inactive supply, and verify SEL.CV
 isolation with jack faults and partial power. Keep D84, D1701 and D1720 empty
 until their optional tests. The F.Cu guard and via-free SEL_SUM route

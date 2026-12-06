@@ -1192,6 +1192,244 @@
 		)
 		(embedded_fonts no)
 	)
+		(symbol "Jumper:Jumper_3_Open"
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "JP"
+			(at -2.54 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Jumper_3_Open"
+			(at 0 2.794 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 -10.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Jumper, 3-pole, both open"
+			(at 0 -12.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property private "KLC_S5.1" "This is a generic symbol, it has fp-filter, but no default footprint"
+			(at 0 -17.78 0)
+			(show_name yes)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property private "KLC_S3.3" "Graphical-Symbol: thickness is 6mm, fill is background"
+			(at -1.27 -20.32 0)
+			(show_name yes)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "Jumper SPDT"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Jumper* TestPoint*3Pads* TestPoint*Bridge*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "Jumper_3_Open_0_0"
+			(circle
+				(center -2.032 0)
+				(radius 0.508)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 0 0)
+				(radius 0.508)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.032 0)
+				(radius 0.508)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "Jumper_3_Open_0_1"
+			(arc
+				(start -2.032 1.016)
+				(mid -1.143 1.3235)
+				(end -0.254 1.016)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 -0.508) (xy 0 -1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start 0.254 1.016)
+				(mid 1.143 1.3235)
+				(end 2.032 1.016)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "Jumper_3_Open_1_1"
+			(pin passive line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.54)
+				(name "C"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 0 180)
+				(length 2.54)
+				(name "B"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
 		(symbol "Jumper:Jumper_2_Open"
 			(pin_numbers
 				(hide yes)
@@ -1360,7 +1598,7 @@
 		)
 	)
 	(text "Dev v1  /  Normalled pot and CV pair" (at 16.51 17.78 0) (effects (font (size 2.45 2.45) (bold yes)) (justify left top)) (uuid "cdb317d2-198f-5166-986f-4150b42648a2"))
-	(text "Keep ADC links open during setup. Drive conditioned posts only with a verified ADC-range source.\nNever connect a raw post to a conditioned post." (at 16.51 24.13 0) (effects (font (size 1.25 1.25)) (justify left top)) (uuid "f9cd1ba9-f626-5b82-aa79-d1d9e78ad7f8"))
+	(text "Fit one shunt per ADC SELECT: 1–2 = protected receiver, 2–3 = isolated stock smoke.\nUse 2–3 on first power. For external ADC stimulus, leave the shunt off and connect the defined source to pin 2 with power off." (at 16.51 24.13 0) (effects (font (size 1.25 1.25)) (justify left top)) (uuid "f9cd1ba9-f626-5b82-aa79-d1d9e78ad7f8"))
 	(hierarchical_label "AUDIO_+12V" (shape passive) (at 25.4 35.56 180) (effects (font (size 1.1 1.1)) (justify right)) (uuid "5564fb11-130b-5b7b-bd36-a3735fb7bcbd"))
 	(wire (pts (xy 25.4 35.56) (xy 45.72 35.56)) (stroke (width 0) (type default)) (uuid "7d468410-b05e-5242-aa87-a5cd9055e833"))
 	(label "AUDIO_+12V" (at 45.72 35.56 180) (effects (font (size 1.1 1.1)) (justify right bottom)) (uuid "5141dcf2-9e93-58c7-bc11-9a64a44d6781"))
@@ -1382,7 +1620,7 @@
 		(property "Value" "AD823ANZ" (at 104.14 44.45 0) (effects (font (size 1.12 1.12))))
 		(property "Footprint" "Package_DIP:DIP-8_W7.62mm" (at 95.25 44.45 0) (effects (font (size 1.12 1.12)) (hide yes)))
 		(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/ad823.pdf" (at 95.25 44.45 0) (effects (font (size 1.12 1.12)) (hide yes)))
-		(property "Description" "Through-hole Dev candidate. Pin-compatible symbol, rail decoupling close to supply pins." (at 95.25 44.45 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Description" "Through-hole Dev candidate. Unity-gain wiper buffer for the normal contact." (at 95.25 44.45 0) (effects (font (size 1.12 1.12)) (hide yes)))
 		(pin "4" (uuid "76a355e7-7e36-5c2a-8b6d-09cd51dafc5a"))
 		(pin "8" (uuid "84b2aa70-bc5d-50b8-a04d-75ec5048ad8f"))
 		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/e62deda4-b05b-567d-9e57-7c0aa2bd43a9" (reference "U900") (unit 3)) (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/7c43e646-31f0-5781-8d0c-b0cc9308abde" (reference "U930") (unit 3)) (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/a5ef0374-648e-53f8-9e54-678f5371bd69" (reference "U960") (unit 3))))
@@ -1424,7 +1662,7 @@
 	(wire (pts (xy 157.48 48.26) (xy 157.48 53.34)) (stroke (width 0) (type default)) (uuid "cb619ad7-90a7-5729-917a-a561f20f5e43"))
 	(label "AGND" (at 157.48 53.34 0) (effects (font (size 1.1 1.1)) (justify left bottom)) (uuid "152b61f7-2c22-521a-96cb-45b4bd7d0e5f"))
 	(text "CV SPLIT is upstream of the Processing receiver. Leave it open for independent tests." (at 16.51 173.99 0) (effects (font (size 1.25 1.25)) (justify left top)) (uuid "760ee4f9-b242-551c-b5ff-3835edd2b8ca"))
-	(text "Leave ADC LINK open for receiver qualification. The protected output returns at the conditioned post." (at 16.51 179.07 0) (effects (font (size 1.25 1.25)) (justify left top)) (uuid "060b36e8-d800-5c92-ac60-10e7a95427f2"))
+	(text "Set ADC SELECT to 2–3 for receiver qualification. Probe the protected return at the conditioned post." (at 16.51 179.07 0) (effects (font (size 1.25 1.25)) (justify left top)) (uuid "060b36e8-d800-5c92-ac60-10e7a95427f2"))
 	(text "The pot reference sheet supplies the local positive and negative pot rails." (at 16.51 184.15 0) (effects (font (size 1.25 1.25)) (justify left top)) (uuid "b1968d32-0a2b-5b7d-a45e-80630e104bbc"))
 	(text "Pending fit check: confirm jack contact sequence and that the 2.20 kΩ overlap resistor keeps injected current safe." (at 16.51 189.23 0) (effects (font (size 1.25 1.25)) (justify left top)) (uuid "e896c424-640c-5fb4-a497-cdc4d8d9d948"))
 	(text "UNIPOLAR  /  0 V to +5 V" (at 16.51 63.5 0) (effects (font (size 1.5 1.5) (bold yes)) (justify left top)) (uuid "a947aca6-dbfc-554a-aec9-d2e1d0ab37fd"))
@@ -1523,35 +1761,37 @@
 		(pin "1" (uuid "4a527a8c-52f0-5acb-bc06-5e9860765cc2"))
 		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/e62deda4-b05b-567d-9e57-7c0aa2bd43a9" (reference "TP901") (unit 1)) (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/7c43e646-31f0-5781-8d0c-b0cc9308abde" (reference "TP931") (unit 1)) (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/a5ef0374-648e-53f8-9e54-678f5371bd69" (reference "TP961") (unit 1))))
 	)
-	(symbol (lib_id "Jumper:Jumper_2_Open") (at 208.28 81.28 0) (unit 1)
+	(symbol (lib_id "Jumper:Jumper_3_Open") (at 208.28 81.28 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (uuid "ad228c31-9c37-5371-8717-82962258a7a7")
 		(property "Reference" "JP900" (at 208.28 76.2 0) (effects (font (size 1.12 1.12))))
-		(property "Value" "ADC LINK" (at 208.28 78.74 0) (effects (font (size 1.12 1.12))))
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical" (at 208.28 81.28 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Value" "ADC SELECT" (at 208.28 78.74 0) (effects (font (size 1.12 1.12))))
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical" (at 208.28 81.28 0) (effects (font (size 1.12 1.12)) (hide yes)))
 		(property "Datasheet" "" (at 208.28 81.28 0) (effects (font (size 1.12 1.12)) (hide yes)))
-		(property "Description" "Fit header; shunt omitted by default. Close only with the qualified protected conditioner." (at 208.28 81.28 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Description" "Use one shunt. 1–2 selects the qualified receiver. 2–3 selects the 47 kΩ pull-down for isolated stock smoke. Pin 2 is the Seed ADC stimulus post." (at 208.28 81.28 0) (effects (font (size 1.12 1.12)) (hide yes)))
 		(pin "1" (uuid "2926bee4-12e1-5327-bbcd-b03c698c7ae7"))
 		(pin "2" (uuid "7d2f795d-79d2-5a39-b488-4581368e74ad"))
+		(pin "3" (uuid "5f1ca1b1-62a9-5c60-b5c8-69477037dd3e"))
 		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/e62deda4-b05b-567d-9e57-7c0aa2bd43a9" (reference "JP900") (unit 1)) (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/7c43e646-31f0-5781-8d0c-b0cc9308abde" (reference "JP930") (unit 1)) (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/a5ef0374-648e-53f8-9e54-678f5371bd69" (reference "JP960") (unit 1))))
 	)
-	(wire (pts (xy 213.36 81.28) (xy 224.79 81.28)) (stroke (width 0) (type default)) (uuid "85295309-55ed-5393-9edd-77319ed38e51"))
-	(wire (pts (xy 224.79 81.28) (xy 252.73 81.28)) (stroke (width 0) (type default)) (uuid "f9fecbf8-efc2-5c3b-95ab-5d07e2803a63"))
-	(junction (at 224.79 81.28) (diameter 0) (color 0 0 0 0) (uuid "ed6655a7-969d-5528-bdb2-aaf90e7d33d9"))
-	(wire (pts (xy 224.79 81.28) (xy 224.79 86.36)) (stroke (width 0) (type default)) (uuid "8bdfea58-c849-5545-bf12-ee67c3ea45b8"))
-	(symbol (lib_id "Device:R") (at 224.79 90.17 0) (unit 1)
+	(symbol (lib_id "Device:R") (at 228.6 73.66 180) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (uuid "52f2e438-d046-51ad-a51d-1ef0a35ff0eb")
-		(property "Reference" "R901" (at 233.68 87.63 0) (effects (font (size 1.12 1.12))))
-		(property "Value" "47.0 kΩ" (at 233.68 90.17 0) (effects (font (size 1.12 1.12))))
-		(property "Footprint" "T3K_Dev_Tuning:R_Axial_P7.62mm_or_1206" (at 224.79 90.17 0) (effects (font (size 1.12 1.12)) (hide yes)))
-		(property "Datasheet" "" (at 224.79 90.17 0) (effects (font (size 1.12 1.12)) (hide yes)))
-		(property "Description" "ADC-side discharge and defined low while the section link is open. Fit one package." (at 224.79 90.17 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Reference" "R901" (at 234.95 71.12 0) (effects (font (size 1.12 1.12))))
+		(property "Value" "47.0 kΩ" (at 234.95 73.66 0) (effects (font (size 1.12 1.12))))
+		(property "Footprint" "T3K_Dev_Tuning:R_Axial_P7.62mm_or_1206" (at 228.6 73.66 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Datasheet" "" (at 228.6 73.66 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Description" "Stock-smoke pull-down, connected only with the 2–3 shunt. Fit one package." (at 228.6 73.66 0) (effects (font (size 1.12 1.12)) (hide yes)))
 		(pin "1" (uuid "2df1884b-94a3-5204-91a1-8b7a3ed8882a"))
 		(pin "2" (uuid "de9845f5-9dae-5119-b157-aeedef098b8a"))
 		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/e62deda4-b05b-567d-9e57-7c0aa2bd43a9" (reference "R901") (unit 1)) (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/7c43e646-31f0-5781-8d0c-b0cc9308abde" (reference "R931") (unit 1)) (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/a5ef0374-648e-53f8-9e54-678f5371bd69" (reference "R961") (unit 1))))
 	)
-	(wire (pts (xy 224.79 93.98) (xy 224.79 99.06)) (stroke (width 0) (type default)) (uuid "0480ae61-7da8-5cb1-8038-6311f52d29d1"))
-	(label "AGND" (at 224.79 99.06 0) (effects (font (size 1.1 1.1)) (justify left bottom)) (uuid "99c63d34-dc4f-50ea-b04a-c14be4d288a1"))
-	(hierarchical_label "ADC_UNIPOLAR" (shape output) (at 252.73 81.28 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "a8698618-85bb-5028-9f6e-af780abf9173"))
+	(wire (pts (xy 213.36 81.28) (xy 228.6 81.28)) (stroke (width 0) (type default)) (uuid "fcc9bfb6-7764-58e8-9797-7a7d52d9d81c"))
+	(wire (pts (xy 228.6 81.28) (xy 228.6 77.47)) (stroke (width 0) (type default)) (uuid "0b6da3f5-3eaf-5ae9-af8b-f5f1762f9a99"))
+	(label "ADC_PULLDOWN_UNIPOLAR" (at 213.36 81.28 0) (effects (font (size 1.1 1.1)) (justify left bottom)) (uuid "0d4abb69-0ac8-51be-ab2c-ba3da570ea20"))
+	(wire (pts (xy 228.6 69.85) (xy 228.6 66.04)) (stroke (width 0) (type default)) (uuid "b6b8c1e9-b7b7-5f8d-ba78-5ccfe6f7661d"))
+	(label "AGND" (at 228.6 66.04 0) (effects (font (size 1.1 1.1)) (justify left bottom)) (uuid "92961e62-4068-5f67-ac1b-1889fb8bae9a"))
+	(wire (pts (xy 208.28 85.09) (xy 208.28 86.36)) (stroke (width 0) (type default)) (uuid "45641795-22ad-5c7a-b064-1c3f3a09e49a"))
+	(wire (pts (xy 208.28 86.36) (xy 252.73 86.36)) (stroke (width 0) (type default)) (uuid "f6fe62be-2e31-5aee-b0f7-7e0d37ab9593"))
+	(hierarchical_label "ADC_UNIPOLAR" (shape output) (at 252.73 86.36 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "a8698618-85bb-5028-9f6e-af780abf9173"))
 	(text "BIPOLAR  /  −5 V to +5 V, with 0 V centered" (at 16.51 121.92 0) (effects (font (size 1.5 1.5) (bold yes)) (justify left top)) (uuid "6caefd09-3b57-54ba-8619-ac7043087b30"))
 	(symbol (lib_id "Device:R_Potentiometer") (at 33.02 137.16 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (uuid "eba70918-22e3-5a38-835a-b9ad03f053c6")
@@ -1648,35 +1888,37 @@
 		(pin "1" (uuid "da82fb93-638c-5e78-9f88-ebaa2effbc47"))
 		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/e62deda4-b05b-567d-9e57-7c0aa2bd43a9" (reference "TP973") (unit 1)) (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/7c43e646-31f0-5781-8d0c-b0cc9308abde" (reference "TP1003") (unit 1)) (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/a5ef0374-648e-53f8-9e54-678f5371bd69" (reference "TP1033") (unit 1))))
 	)
-	(symbol (lib_id "Jumper:Jumper_2_Open") (at 208.28 139.7 0) (unit 1)
+	(symbol (lib_id "Jumper:Jumper_3_Open") (at 208.28 139.7 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (uuid "614eaa5f-9804-5191-b382-6278cc2106cb")
 		(property "Reference" "JP972" (at 208.28 134.62 0) (effects (font (size 1.12 1.12))))
-		(property "Value" "ADC LINK" (at 208.28 137.16 0) (effects (font (size 1.12 1.12))))
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical" (at 208.28 139.7 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Value" "ADC SELECT" (at 208.28 137.16 0) (effects (font (size 1.12 1.12))))
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical" (at 208.28 139.7 0) (effects (font (size 1.12 1.12)) (hide yes)))
 		(property "Datasheet" "" (at 208.28 139.7 0) (effects (font (size 1.12 1.12)) (hide yes)))
-		(property "Description" "Fit header; shunt omitted by default. Close only with the qualified protected conditioner." (at 208.28 139.7 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Description" "Use one shunt. 1–2 selects the qualified receiver. 2–3 selects the 47 kΩ pull-down for isolated stock smoke. Pin 2 is the Seed ADC stimulus post." (at 208.28 139.7 0) (effects (font (size 1.12 1.12)) (hide yes)))
 		(pin "1" (uuid "fca7ad46-75ff-5719-b5d9-16cfe3c74e72"))
 		(pin "2" (uuid "d640650f-e8b5-5ac0-ada4-e4c7550ae7c3"))
+		(pin "3" (uuid "68801cda-d6c0-525f-9aaf-9010e0485720"))
 		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/e62deda4-b05b-567d-9e57-7c0aa2bd43a9" (reference "JP972") (unit 1)) (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/7c43e646-31f0-5781-8d0c-b0cc9308abde" (reference "JP1002") (unit 1)) (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/a5ef0374-648e-53f8-9e54-678f5371bd69" (reference "JP1032") (unit 1))))
 	)
-	(wire (pts (xy 213.36 139.7) (xy 224.79 139.7)) (stroke (width 0) (type default)) (uuid "f7e16b80-459c-5f80-bbdf-fc7bfab10826"))
-	(wire (pts (xy 224.79 139.7) (xy 252.73 139.7)) (stroke (width 0) (type default)) (uuid "b077e40e-cd7b-5595-8684-dfb303fd6c07"))
-	(junction (at 224.79 139.7) (diameter 0) (color 0 0 0 0) (uuid "b17b9f40-50be-54d7-a84d-8794853d2eb7"))
-	(wire (pts (xy 224.79 139.7) (xy 224.79 144.78)) (stroke (width 0) (type default)) (uuid "09cb04b3-7415-531e-a142-b62e03ad7700"))
-	(symbol (lib_id "Device:R") (at 224.79 148.59 0) (unit 1)
+	(symbol (lib_id "Device:R") (at 228.6 132.08 180) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (uuid "e69625f2-ad1b-5b13-86e4-080ffb176bd2")
-		(property "Reference" "R973" (at 233.68 146.05 0) (effects (font (size 1.12 1.12))))
-		(property "Value" "47.0 kΩ" (at 233.68 148.59 0) (effects (font (size 1.12 1.12))))
-		(property "Footprint" "T3K_Dev_Tuning:R_Axial_P7.62mm_or_1206" (at 224.79 148.59 0) (effects (font (size 1.12 1.12)) (hide yes)))
-		(property "Datasheet" "" (at 224.79 148.59 0) (effects (font (size 1.12 1.12)) (hide yes)))
-		(property "Description" "ADC-side discharge and defined low while the section link is open. Fit one package." (at 224.79 148.59 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Reference" "R973" (at 234.95 129.54 0) (effects (font (size 1.12 1.12))))
+		(property "Value" "47.0 kΩ" (at 234.95 132.08 0) (effects (font (size 1.12 1.12))))
+		(property "Footprint" "T3K_Dev_Tuning:R_Axial_P7.62mm_or_1206" (at 228.6 132.08 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Datasheet" "" (at 228.6 132.08 0) (effects (font (size 1.12 1.12)) (hide yes)))
+		(property "Description" "Stock-smoke pull-down, connected only with the 2–3 shunt. Fit one package." (at 228.6 132.08 0) (effects (font (size 1.12 1.12)) (hide yes)))
 		(pin "1" (uuid "909fa2e2-1837-5e20-a34c-f32e6ab93a3d"))
 		(pin "2" (uuid "9ad54d64-7137-50aa-a223-ea2412c37167"))
 		(instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/e62deda4-b05b-567d-9e57-7c0aa2bd43a9" (reference "R973") (unit 1)) (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/7c43e646-31f0-5781-8d0c-b0cc9308abde" (reference "R1003") (unit 1)) (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/6d08b5d5-f400-50de-b1b7-9fb93c1950aa/a5ef0374-648e-53f8-9e54-678f5371bd69" (reference "R1033") (unit 1))))
 	)
-	(wire (pts (xy 224.79 152.4) (xy 224.79 157.48)) (stroke (width 0) (type default)) (uuid "8318b9e5-504c-5bc2-8310-ab47652186af"))
-	(label "AGND" (at 224.79 157.48 0) (effects (font (size 1.1 1.1)) (justify left bottom)) (uuid "6332fbb4-bae0-5434-9e1e-8d783b824c85"))
-	(hierarchical_label "ADC_BIPOLAR" (shape output) (at 252.73 139.7 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "7e8183b3-e923-5d9a-9e36-d116fff8efe4"))
+	(wire (pts (xy 213.36 139.7) (xy 228.6 139.7)) (stroke (width 0) (type default)) (uuid "c3d1c135-45d2-53cb-8922-7692acc1dc14"))
+	(wire (pts (xy 228.6 139.7) (xy 228.6 135.89)) (stroke (width 0) (type default)) (uuid "ee30ca34-e3a7-5880-b874-79a49dbccf7d"))
+	(label "ADC_PULLDOWN_BIPOLAR" (at 213.36 139.7 0) (effects (font (size 1.1 1.1)) (justify left bottom)) (uuid "e27b91f9-7781-560c-98c6-26d9ace17a12"))
+	(wire (pts (xy 228.6 128.27) (xy 228.6 124.46)) (stroke (width 0) (type default)) (uuid "9eec32c6-3043-5c51-a2a6-01da5b0492e7"))
+	(label "AGND" (at 228.6 124.46 0) (effects (font (size 1.1 1.1)) (justify left bottom)) (uuid "3d9678cd-bdf1-542c-91a3-fb42cf742837"))
+	(wire (pts (xy 208.28 143.51) (xy 208.28 144.78)) (stroke (width 0) (type default)) (uuid "8353abe9-7790-50c4-84a8-ad6371bc9065"))
+	(wire (pts (xy 208.28 144.78) (xy 252.73 144.78)) (stroke (width 0) (type default)) (uuid "40c91ca9-5b2b-5106-9490-a6dc1c952687"))
+	(hierarchical_label "ADC_BIPOLAR" (shape output) (at 252.73 144.78 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "7e8183b3-e923-5d9a-9e36-d116fff8efe4"))
 	(label "CV_RAW_UNIPOLAR" (at 146.05 81.28 0) (effects (font (size 1.1 1.1)) (justify left bottom)) (uuid "b9c49022-0a86-5dbe-b0d2-4345a994bf61"))
 	(wire (pts (xy 194.31 81.28) (xy 203.2 81.28)) (stroke (width 0) (type default)) (uuid "464c57a7-7c84-573c-89e4-eb58f1d9d14c"))
 	(label "CV_RETURN_UNIPOLAR" (at 194.31 81.28 0) (effects (font (size 1.1 1.1)) (justify right bottom)) (uuid "12c2e07e-a5ff-5c32-bfb1-c7596fac6a04"))
