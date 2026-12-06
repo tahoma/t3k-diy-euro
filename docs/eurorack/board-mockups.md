@@ -384,9 +384,19 @@ at each Seed3 socket pad. The relocated right codec output segment
 remains over In1 AGND for its full 36.20 mm. The upstream selector
 relay connections remain open.
 
+The reserved LOW.CV presence line now reaches J30.9. It uses 28.74 mm
+on the front and a 12.67 mm In2 escape. A local −12 V jog on In2 keeps
+the supply trunk intact and connects the digital return through the fill.
+The right codec reference coverage is unchanged by this route.
+
+The U2901B reference input is connected with a 17 mm In2 escape. Its
+route keeps the 2.8 V feed and relay branch connected. A ground stitch
+reconnects U2902 to the main analog return. Include the new crossings
+in the CV noise and settling checks on the bench.
+
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
-| Processing |            107 |            24 |               0 |                    0 |
+| Processing |            107 |            22 |               0 |                    0 |
 | Mono       |            116 |             0 |               0 |                    0 |
 | Stereo     |             92 |            29 |               0 |                    0 |
 
@@ -482,10 +492,12 @@ has limited room.
 
 ### Probe access
 
-Mono’s front-face TP708 and TP710 expose the attenuated LOW and MID CV
-signals from opposite edges. Each pad has a clear side approach in the
-courtyard check. Probe them with the assembled module on the bench, and
-include the faceplate, hardware and probe tip in the physical fit check.
+Mono exposes attenuated LOW and MID CV at opposite front-face edges
+(TP708 and TP710). TP401 taps the existing Panel ID route at the top
+edge without adding a trace or via. All three probe approaches clear
+front-face component courtyards. Check access on the bench with the
+faceplate, rack hardware and actual probe fitted. TP2 stays on the
+rear to keep the edge clear of the SEL.CV status trace and its silkscreen.
 
 Processing’s rack-side TP203 exposes the Seed3 left codec output at
 (101.90, 57.70) mm. TP81 provides a digital ground probe at (113.85,
