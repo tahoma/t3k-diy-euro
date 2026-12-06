@@ -319,7 +319,7 @@ python3 docs/eurorack/figures/native-board-layers/render.py
 
 ## Bare and assembled board faces
 
-These orthographic views show soldermask, silkscreen, lands and holes in the bare views, then the fitted package models in the assembled views. Front and back follow KiCad’s F.Cu and B.Cu faces. The front of each I/O board faces the controls. The back of Processing faces the rack and carries the Seed3. Dev v1 uses leaded passives at eligible dual-land sites, with the front-mounted SOIC-16 display driver. [Dev v1 PCA9531 display circuit](dev-v1-indicators.md#display-circuit-and-assembly)
+These orthographic views show soldermask, silkscreen, lands and holes in the bare views, then the fitted package models in the assembled views. Front and back follow KiCad’s F.Cu and B.Cu faces. The front of each I/O board faces the controls. The back of Processing faces the rack and carries the Seed3. Dev v1 shows leaded passives at eligible dual-land sites and the shared SMT display and SEL.CV parts. [Dev v1 PCA9531 display circuit](dev-v1-indicators.md#display-circuit-and-assembly)
 
 | Board                   | Bare front                                                         | Bare back                                                        | Assembled front                                                              | Assembled back                                                             |
 | ----------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
@@ -367,7 +367,8 @@ The product renders include the four- and eight-lead PhotoMOS packages. The
 plotted pin-1 marks sit beside the mounted bodies.
 [Processing pin-1 close-up](figures/processor-pin1-closeup.png)
 
-The Dev v2 render shows U1105 and several passives and test pads as exposed lands.
+The Dev v2 renders include the four-lead Panasonic AQY212EHAX PhotoMOS
+relay at U1105. Its pin-1 recess aligns with the adjacent silkscreen dot.
 
 ## Multi-board stacks
 

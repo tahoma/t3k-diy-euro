@@ -172,8 +172,9 @@
   front-end code table intact. Qualify startup loading and partial-power behavior before using J1.30.
 - Follow UX-27/UX-28 in [requirements](docs/eurorack/requirements.md) for hobbyist hardware.
   Verify exact parts can be purchased in small quantities before BOM selection. Keep all fitted
-  connectors, jacks, knobs and other mechanically loaded parts through-hole. Solder the shared
-  display driver U1230 in its front-face 1.27 mm SOIC-16 footprint on Dev v1. Keep the other
+  connectors, jacks, knobs and other mechanically loaded parts through-hole. Use the shared
+  PCA9531D display driver U1230, AO3400A digit-select MOSFET Q1232, and SN74LVC1G98DBVR
+  SEL.CV rail-qualification gate U1107 on the Dev v1 front face. Keep the remaining
   Dev v1 ICs through-hole, including optional and DNP sections. Specify a socket at each DIP
   site in the purchasing BOM and assembly views. Show empty sockets where the ICs are DNP.
   Put through-hole and hand-solderable SMT lands
@@ -184,8 +185,10 @@
   Orient capacitor SMT lands at 90 degrees to the plated leads. Center radial ceramics and
   offset the polarized can pattern where needed to keep mask openings separate. Use the part drawing for
   polarized SMT cans. Revisit placement or routing to clear the standard lands, and document
-  any remaining footprint exceptions. Offer alternate lands broadly on Dev v2. Fit one part
-  per reference.
+  any remaining footprint exceptions. On Dev v2 use SMT-only at equivalent Mono v1 or
+  Stereo v1 SMT-only circuit positions. Keep the circuit values, bench isolation and probe
+  access. Preserve through-hole at mechanical and product through-hole positions. Fit one
+  part per reference.
   Give Dev v1 axial diodes both leaded and front SMT lands. Keep the plated holes and independent
   mask openings. Tie each cathode and anode to its matching schematic pin and mark polarity
   for either assembly choice. Select the alternate by circuit function, including leakage for
@@ -410,6 +413,10 @@
   assigned codes and guard windows; resistor/tolerance qualification remains open. Do not switch profiles
   live, hot-swap front boards or infer unqualified sensing/DSP support from an ID code.
 
+- On Dev v1, preserve the product display protocol and the SEL.CV panel-flag and shared
+  rail-qualification circuit. Each ordinary parameter ADC selector connects the Seed pin to its
+  protected receiver on 1–2 or to a 47 kΩ bench pull-down on 2–3. Use power-off shunt changes
+  and one shunt per three-pin header. Qualify display and CV behavior on hardware in #109.
 - Keep the interface document authoritative for pin allocation, signal units/ranges, jack normaling,
   and control priority; update schematic/net names and firmware mappings together when they change.
 - Always distinguish physical Seed header numbers, logical Daisy `seed::D*` pins, analog `seed::A*`

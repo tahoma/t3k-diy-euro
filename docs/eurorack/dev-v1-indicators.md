@@ -1,8 +1,9 @@
 # Dev v1 FX, onboard display and I²C accessory bus
 
 Both FX LEDs and the two-digit preset display are on the standalone Dev v1
-PCB. The bench circuit uses the same PCA9531D interface and common-anode
-Houkem 2521 family as Dev v2. Keep the display and FX links open for
+PCB. Dev v1, Dev v2, Mono and Stereo share the PCA9531D, common-anode
+Houkem 2521, AO3400A digit-select stage and display protocol. Keep the
+display and FX links open for
 the stock pedal smoke test. #8 and #19 own the product display
 architecture and #30 owns the shared firmware driver.
 [Indicator sheet](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-indicators.kicad_sch) ·
@@ -33,16 +34,19 @@ initialize on firmware startup because a Seed-only reset can leave
 the display state latched.
 
 Solder `PCA9531D,118` at U1230 on the front 1.27 mm-pitch SOIC-16
-lands. Align pin 1 with the triangular silkscreen mark.
+lands. Align pin 1 with the triangular silkscreen mark. Fit the shared
+`AO3400A` at Q1232 on the front SOT-23 lands. The TO-92 MCP1700 and
+2N3906 parts implement the same 3.3 V supply and anode switching as
+their SMT counterparts. JP1220–JP1223 provide bench isolation for
+the display and accessory bus.
 [#108](https://github.com/tahoma/t3k-diy-euro/issues/108) ·
 [Shared display topology](two-board-cv-feasibility.md#native-kicad-proof-of-concept) ·
 [KiCad land pattern](figures/dev-v1-pca9531-lands.svg)
 
-The assembly check verifies one front SOIC-16 land per driver pin and
-keeps the Dev v1 stuffing on the front face. KiCad 10.0.8 reports zero
-ERC findings, DRC violations, open connections, or schematic-to-board
-mismatches. The silkscreen check verifies that the reference designators
-stay clear of assembled part bodies.
+The assembly check verifies the pin lands on the front-face display
+devices. The schematic comparison checks the A–G and LED7 functions,
+the 0x60 address straps and reset, the 330 Ω segment and 750 Ω anode
+resistors, and the 3.3 V supply and I²C pull-ups.
 
 ## Optional I²C accessory port
 
@@ -68,7 +72,7 @@ before power. Check display address, left and right digit order, patterns
 such as `11`, `18`, and `61`, and visible blanking or ghosting. Measure
 refresh, brightness, peak and average current, bus edges and LOW margin
 at the Seed. Scope LED7 and both digit anodes after warm-up to check
-that the unselected digit stays dark with the leaded Q1232. Verify
+that the unselected digit stays dark. Verify
 C1223 has at least 1 µF effective capacitance at 3.3 V across the
 operating range. Test both power orders and isolated power-down. Open the
 display bus links when the display rail is off and another bus device
@@ -77,5 +81,5 @@ sections. Check audio and ADC outputs during maximum display activity.
 Verify the actual 2521 polarity, usable lead length and small-quantity
 order code with a sample. The product panel seating and viewing angle
 remain in #20.
-[TN0702 switching limits](https://www.microchip.com/content/dam/mchp/documents/APID/ProductDocuments/DataSheets/TN0702-N-Channel-Enhancement-Mode-Vertical-DMOS-FET-Data-Sheet-20005941A.pdf#page=2) ·
+[AO3400A datasheet](https://www.aosmd.com/sites/default/files/res/datasheets/AO3400A.pdf) ·
 [MCP1700 output capacitor requirements](https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MCP1700-Data-Sheet-20001826F.pdf#page=13)

@@ -1,7 +1,7 @@
 # Standalone Dev v1 purchasing BOM
 
 Use the [one-board purchasing CSV](dev-v1-purchasing-bom.csv) for [#108](https://github.com/tahoma/t3k-diy-euro/issues/108).
-It lists all 623 component references that can receive a purchased part
+It lists all 626 component references that can receive a purchased part
 and both assembly choices for every resistor, capacitor and axial diode. NT1
 is the copper ground bond and needs no purchased part.
 [Routed Dev v1 and assembly footprints](../../hardware/eurorack/dev-v1/)
@@ -19,7 +19,7 @@ as the bench reaches their respective tests. [Dev v1 first-power plan](dev-v1-br
 | Inspect power first   | J5, U80, D80–D83, C80–C83, JP83, TP80/TP81 and TP481/TP482. Use the current-limited keyed harness with JP83 on 1–2 for local regulation.                                              |
 | Bring up the Seed3    | Both J3 sockets, the carrier items, JP1/JP80 and TP1–TP4. Confirm orientation, reach and socket seating with the received Seed3 before fitting it.                                    |
 | Qualify the left path | Fit U20 in its DIP-8 socket. Left audio and bypass receiver parts, J106/J7, JP3/JP4/JP201 and the codec/rack posts. Close JP201 for the codec-output test after the isolation checks. |
-| Set stock ADC levels  | Six ADC shunt headers plus R901/R931/R961/R973/R1003/R1033. Leave each shunt open. Use the isolated Seed-side pins for the qualified fixed-level source.                              |
+| Set stock ADC levels  | Fit the six three-pin selectors and R901/R931/R961/R973/R1003/R1033. Park unused ADCs on 2–3. Use open selectors and pin 2 for the qualified fixed-level source.                      |
 | Check the bench ID    | JP10, R40 for the 0x0 code and TP301/TP302. Populate the other 15 coding legs for the full fixture.                                                                                   |
 
 TP1–TP4 are marked DNP in the sourced KiCad revision. The CSV counts them under a
@@ -30,8 +30,10 @@ socket is a separate fitted purchase.
 
 The onboard ADC links require an external six-channel stimulus for this first run.
 Use a tested existing source that tracks Seed analog power, or review a passive
-divider harness before making one. Any divider calculation needs the fitted 47 kΩ
-pulldowns. The stock pedal's optional selector and footswitch tests use separately
+divider harness before making one. With the shunt removed, the external
+source on pin 2 sees the ADC and probe load. The 47 kΩ pull-down is on pin 3.
+Attach the source with the board unpowered and leave pin 2 driven during powered
+tests. The stock pedal's optional selector and footswitch tests use separately
 qualified hardware. [Stock ADC and switch checks](dev-v1-bringup.md#set-known-adc-inputs-before-enabling-audio)
 
 Budget a known data-capable USB cable and one keyed 2 × 8 ribbon for the bench
@@ -75,7 +77,7 @@ The default fixture uses 27 soldered sockets and 25 installed DIP ICs.
 Leave the U1701 MIDI optocoupler and U1720 bus receiver sockets empty until
 their optional tests. Start with the U20 socket and AD823ANZ for first power
 and stock left audio. The CSV counts socket bodies as separate purchases.
-Their sites are listed under **Notes** and the 623 KiCad references count
+Their sites are listed under **Notes** and the 626 KiCad references count
 the IC positions once.
 Align the socket notch or pin-1 mark, then match the IC orientation when
 installing it. All sockets share 2.54 mm pin pitch and 7.62 mm row spacing.
@@ -124,8 +126,8 @@ checkout. The two-row headers use 2.54 mm pitch and row spacing.
 ## Review before buying the full fixture
 
 The CSV supplies exact through-hole catalog candidates, quantity-one links where
-checked, and alternate part codes at all 342 resistor and capacitor sites
-and 50 axial diode sites. A
+checked, and alternate part codes at all 344 resistor and capacitor sites
+and 51 axial diode sites. A
 **Verify exact listing** entry calls for confirmation of the exact suffix, package,
 stock and minimum at order. Family codes for commodity passives and SMT alternatives
 are starting points. Stock and price can change. **Hold selection** calls for review
@@ -134,14 +136,13 @@ needs a written confirmation and sample order. **CAD clearance passed, bench che
 identifies a candidate with verified layout clearance and outstanding checks on
 the assembled hardware.
 
-- R1107 and R1108 need 2.20 MΩ and 1.10 MΩ respectively at ±0.1% in leaded footprints.
-  The ordinary 1% parts exceed the specified tolerance. The checked 2.20 MΩ axial
-  order code is nonstock with a 1,000-piece minimum. The checked 1.10 MΩ military
-  axial listing is discontinued. Keep the leaded selections open. The
-  Susumu RG2012P-225-B-T5 and RGV3216P-1104-B-T1 are exact-value thin-film candidates
-  in the fitted 0805 and 1206 lands. Verify the transfer error and leakage during
-  SEL.CV qualification. [Vishay 2.20 MΩ listing](https://www.mouser.com/ProductDetail/Vishay-Dale/CMF552M2000BHEB) ·
-  [Vishay 1.10 MΩ listing](https://www.digikey.com/en/products/detail/vishay-dale/RNC55J1104BSRE8/10620608)
+- Fit Susumu RG2012P-225-B-T5 at R1107 and RGV3216P-1104-B-T1 at R1108
+  for SEL.CV parity. These individually orderable thin-film parts use Dev v1's
+  0805 and 1206 lands and match the product's 2.20 MΩ and 1.10 MΩ values at ±0.1%.
+  Qualify tracking and leakage on the built board. Keep the axial lands available
+  for bench comparisons once suitable parts are sourced.
+  [2.20 MΩ cut tape](https://www.digikey.com/en/products/detail/susumu/RG2012P-225-B-T5/7035371) ·
+  [1.10 MΩ cut tape](https://www.digikey.com/en/products/detail/susumu/RGV3216P-1104-B-T1/13180841)
 - For DS1230, ask Houkem to quote HOUKEM-2521-BSR. That suffix is inferred from
   the manufacturer's 3021 red common-anode version. The 2521 family page offers
   samples and combines both polarities. Get written confirmation of the exact
@@ -169,8 +170,9 @@ the assembled hardware.
 
 ## Diode assembly choices
 
-Fit one diode at each populated site. The axial parts remain the default.
-The 50 axial footprints also have separately masked SMT lands on the front.
+Fit one diode at each populated site. Use the product SMT parts at D1100–D1104
+and D1130 for SEL.CV qualification. Other sites default to the axial parts.
+All 51 axial footprints also have separately masked SMT lands on the front.
 Pad 1 is the cathode and pad 2 is the anode for either package.
 For the Vishay SOD-123 choices, the manufacturer's cathode terminal is
 numbered 2. Align its cathode bar with the PCB's cathode mark.
@@ -182,6 +184,7 @@ display have their own footprints.
 | D80–D84, D1100                       | `PMEG4010ER,115` (SOD-123W)    | Check rail drop and heating at load, start-up/reverse current, USB backfeed and SEL.CV supply headroom. |
 | D6–D8, D50–D52, D201/D202, D211/D212 | `BAT46W-E3-18` (SOD-123)       | Check audio noise/distortion, bypass threshold and protected input behavior both powered and unpowered. |
 | D2900–D2902                          | `BAT54W-E3-18` (SOD-123)       | Check rail-sense trip and Baker-clamp release timing. The SMD surge limit is 0.6 A at 10 ms.            |
+| D1130                                | `BAT54W-E3-18` (SOD-123)       | Use the product diode to inhibit the receiver when the Seed digital rail is unavailable.                |
 | D1101–D1104                          | `FDLL3595` (MiniMELF / SOD-80) | Check hot leakage and SEL.CV transfer, including patched 0 V. Follow the wide white cathode band.       |
 | D1701                                | `1N4148W-E3-08` (SOD-123)      | Keep DNP for the base fixture. Check the reverse clamp when qualifying optional MIDI.                   |
 | D1720                                | `FDLL3595` (MiniMELF / SOD-80) | Check leakage and negative clamp behavior on the optional Select Bus input.                             |
@@ -196,7 +199,7 @@ Qualify the alternatives during [Dev v1 bench bring-up](https://github.com/tahom
 ## Passive assembly choices
 
 Fit one part per reference. Every Dev v1 resistor and capacitor has two leaded
-pads and two same-net SMT pads. The 280 resistor sites and 62 capacitor sites
+pads and two same-net SMT pads. The 281 resistor sites and 63 capacitor sites
 include 24 DNP references. DNP and first-power quantities follow the population
 plan. Mount leaded and SMT bodies on the front face. The SMT lands omit paste
 apertures for hand assembly.

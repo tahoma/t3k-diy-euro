@@ -8,7 +8,7 @@ Review the [native product floorplan](board-mockups.md#native-product-placement)
 
 ## 1. Standalone Dev v1
 
-Review the single-board design, BOM, DRC/ERC dispositions, fabrication outputs, and first-power plan in [#108](https://github.com/tahoma/t3k-diy-euro/issues/108). In [#109](https://github.com/tahoma/t3k-diy-euro/issues/109), check current-limited rails, VIN isolation and USB backfeed, then demonstrate stock left audio and onboard USB with the existing four-slot bank and updater. Hand that baseline to [#95](https://github.com/tahoma/t3k-diy-euro/issues/95) for the first encoder firmware iteration. Exercise CV, bypass, and right audio in isolated stages, and carry the measurements and any resulting circuit changes into Dev v2, Processor v1, Mono v1, and Stereo v1. [First-power plan](dev-v1-bringup.md)
+Hold Dev v1 fabrication until the product-matched display and SEL.CV changes, selectable ADC pull-downs, and a fresh fabrication package pass review in [#108](https://github.com/tahoma/t3k-diy-euro/issues/108). Review the matching BOM, DRC/ERC dispositions and first-power plan with that package. In [#109](https://github.com/tahoma/t3k-diy-euro/issues/109), check current-limited rails, VIN isolation and USB backfeed, then demonstrate stock left audio and onboard USB with the existing four-slot bank and updater. Hand that baseline to [#95](https://github.com/tahoma/t3k-diy-euro/issues/95) for the first encoder firmware iteration. Exercise CV, bypass, and right audio in isolated stages, and carry the measurements and any resulting circuit changes into Dev v2, Processor v1, Mono v1, and Stereo v1. [First-power plan](dev-v1-bringup.md)
 
 ## 2. Dev v2 and shared Processor v1
 

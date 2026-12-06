@@ -218,8 +218,17 @@
 		  )
 		  (embedded_fonts no)
 		)
-		(symbol "Transistor_BJT:2N3904"
-		(property "Reference" "Q"
+		(symbol "Transistor_BJT:MMBT3904"
+			(pin_names
+			(offset 0)
+			(hide yes)
+		)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "Q"
 			(at 5.08 1.905 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -230,7 +239,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2N3904"
+			(property "Value" "MMBT3904"
 			(at 5.08 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -241,7 +250,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_THT:TO-92_Inline"
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
 			(at 5.08 -1.905 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -254,7 +263,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.onsemi.com/pub/Collateral/2N3903-D.PDF"
+			(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/pzt3904-d.pdf"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -266,7 +275,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "0.2A Ic, 40V Vce, Small Signal NPN Transistor, TO-92"
+			(property "Description" "0.2A Ic, 40V Vce, Small Signal NPN Transistor, SOT-23"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -277,7 +286,7 @@
 				)
 			)
 		)
-		(property "ki_keywords" "NPN Transistor"
+			(property "Sim.Device" "NPN"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -288,7 +297,7 @@
 				)
 			)
 		)
-		(property "ki_fp_filters" "TO?92*"
+			(property "Sim.Pins" "1=B 2=E 3=C"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -299,16 +308,7 @@
 				)
 			)
 		)
-		(pin_names
-			(offset 0)
-			(hide yes)
-		)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(duplicate_pin_numbers_are_jumpers no)
-		(property "Sim.Device" "NPN"
+			(property "ki_keywords" "NPN Transistor"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -319,18 +319,7 @@
 				)
 			)
 		)
-		(property "Sim.Pins" "1=E 2=B 3=C"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(symbol "2N3904_0_1"
+			(symbol "MMBT3904_0_1"
 			(polyline
 				(pts
 					(xy -2.54 0) (xy 0.635 0)
@@ -367,7 +356,7 @@
 				)
 			)
 		)
-		(symbol "2N3904_1_1"
+			(symbol "MMBT3904_1_1"
 			(polyline
 				(pts
 					(xy 0.635 0.635) (xy 2.54 2.54)
@@ -404,10 +393,10 @@
 					(type outline)
 				)
 			)
-			(pin passive line
-				(at 2.54 -5.08 90)
+			(pin input line
+				(at -5.08 0 0)
 				(length 2.54)
-				(name "E"
+				(name "B"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -422,10 +411,10 @@
 					)
 				)
 			)
-			(pin input line
-				(at -5.08 0 0)
+			(pin passive line
+				(at 2.54 -5.08 90)
 				(length 2.54)
-				(name "B"
+				(name "E"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -459,8 +448,19 @@
 				)
 			)
 		)
-		(embedded_fonts no)
-	)
+			(embedded_fonts no)
+			(property "ki_fp_filters" "SOT?23*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		)
 		(symbol "Jumper:Jumper_2_Open"
 		(pin_numbers
 			(hide yes)
@@ -1366,15 +1366,15 @@
 (text "Leave all shunts open for stock bring-up. Connect the sections individually after power-off checks." (at 15.24 22.86 0) (effects (font (size 1.12 1.12)) (justify left top)) (uuid "7e14a3d9-00c8-5aa4-af70-126efa3dcd4d"))
 (text "FX.L" (at 25.4 33.02 0) (effects (font (size 1.4 1.4) (bold yes)) (justify left top)) (uuid "59563bc5-1550-5798-966c-0c38b2feff93"))
 (text "GPIO HIGH lights the processing indicator." (at 25.4 38.1 0) (effects (font (size 1.12 1.12)) (justify left top)) (uuid "3669b80a-9c3e-52f9-add2-552659919141"))
-(symbol (lib_id "Transistor_BJT:2N3904") (at 96.52 64.77 0) (unit 1)
+(symbol (lib_id "Transistor_BJT:MMBT3904") (at 96.52 64.77 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (uuid "966c0cbb-3175-5179-90ce-cac54863f0aa")
 		(property "Reference" "Q1200" (at 102.87 63.5 0) (effects (font (size 1.1 1.1)) (justify left)))
-		(property "Value" "2N3904BU" (at 102.87 66.04 0) (effects (font (size 1.1 1.1)) (justify left)))
-		(property "Footprint" "Package_TO_SOT_THT:TO-92_Inline" (at 96.52 64.77 0) (effects (font (size 1.1 1.1)) (hide yes)))
-		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/2n3904-d.pdf" (at 96.52 64.77 0) (effects (font (size 1.1 1.1)) (hide yes)))
-		(property "Description" "0.2A Ic, 40V Vce, Small Signal NPN Transistor, TO-92" (at 96.52 64.77 0) (effects (font (size 1.1 1.1)) (hide yes)))
-		(pin "1" (uuid "b71f8f08-0064-57dd-9e57-41eac1c3c647"))
-		(pin "2" (uuid "1f0168ab-7a25-5fa7-a3ad-a14186456568"))
+		(property "Value" "MMBT3904LT1G" (at 102.87 66.04 0) (effects (font (size 1.1 1.1)) (justify left)))
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 96.52 64.77 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/mmbt3904lt1-d.pdf" (at 96.52 64.77 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(property "Description" "40 V NPN FX indicator switch, SOT-23." (at 96.52 64.77 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(pin "2" (uuid "b71f8f08-0064-57dd-9e57-41eac1c3c647"))
+		(pin "1" (uuid "1f0168ab-7a25-5fa7-a3ad-a14186456568"))
 		(pin "3" (uuid "5ed207d8-604b-538f-8676-721428ce3af1"))
 		(instances (project "t3k-euro-dev-v2" (path "/13042eb3-eb45-587c-b320-c80b4bfafb77/59808c11-b799-5d5c-8d92-3606a452fca2" (reference "Q1200") (unit 1))))
 	)
@@ -1393,7 +1393,7 @@
 		(in_bom yes) (on_board yes) (dnp no) (uuid "9ce77620-d3bd-515b-8fa4-66ab0c9b2bb0")
 		(property "Reference" "R1200" (at 73.66 55.88 90) (effects (font (size 1.1 1.1))))
 		(property "Value" "8.2 kΩ" (at 73.66 59.69 90) (effects (font (size 1.1 1.1))))
-		(property "Footprint" "T3K_Dev_Tuning:R_Axial_P7.62mm_or_1206" (at 73.66 64.77 90) (effects (font (size 1.1 1.1)) (hide yes)))
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder" (at 73.66 64.77 90) (effects (font (size 1.1 1.1)) (hide yes)))
 		(property "Datasheet" "" (at 73.66 64.77 90) (effects (font (size 1.1 1.1)) (hide yes)))
 		(property "Description" "Resistor" (at 73.66 64.77 90) (effects (font (size 1.1 1.1)) (hide yes)))
 		(pin "1" (uuid "45575ce4-660a-5ba9-85f9-ab9f4ec71b6f"))
@@ -1404,7 +1404,7 @@
 		(in_bom yes) (on_board yes) (dnp no) (uuid "6fa4824e-48cd-5ed9-9898-1bbf949849ba")
 		(property "Reference" "R1201" (at 90.17 73.66 0) (effects (font (size 1.1 1.1)) (justify left)))
 		(property "Value" "100 kΩ" (at 90.17 76.2 0) (effects (font (size 1.1 1.1)) (justify left)))
-		(property "Footprint" "T3K_Dev_Tuning:R_Axial_P7.62mm_or_1206" (at 86.36 74.93 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder" (at 86.36 74.93 0) (effects (font (size 1.1 1.1)) (hide yes)))
 		(property "Datasheet" "" (at 86.36 74.93 0) (effects (font (size 1.1 1.1)) (hide yes)))
 		(property "Description" "Resistor" (at 86.36 74.93 0) (effects (font (size 1.1 1.1)) (hide yes)))
 		(pin "1" (uuid "6d4acebf-eaad-592e-a765-b9b0ccc04ee7"))
@@ -1415,9 +1415,9 @@
 		(in_bom yes) (on_board yes) (dnp no) (uuid "e57aec65-ad98-5880-90fc-931f65a06b68")
 		(property "Reference" "R1202" (at 102.87 38.1 0) (effects (font (size 1.1 1.1)) (justify left)))
 		(property "Value" "1.5 kΩ" (at 102.87 40.64 0) (effects (font (size 1.1 1.1)) (justify left)))
-		(property "Footprint" "T3K_Dev_Tuning:R_Axial_P7.62mm_or_1206" (at 99.06 39.37 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder" (at 99.06 39.37 0) (effects (font (size 1.1 1.1)) (hide yes)))
 		(property "Datasheet" "" (at 99.06 39.37 0) (effects (font (size 1.1 1.1)) (hide yes)))
-		(property "Description" "FX current tuning. Populate one through-hole or 1206 resistor." (at 99.06 39.37 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(property "Description" "FX current setting. Populate a 1206 resistor." (at 99.06 39.37 0) (effects (font (size 1.1 1.1)) (hide yes)))
 		(pin "1" (uuid "2606fd84-250c-5b83-8112-dc2b338359b9"))
 		(pin "2" (uuid "58b199c1-55cf-5115-9708-e3d99895ca45"))
 		(instances (project "t3k-euro-dev-v2" (path "/13042eb3-eb45-587c-b320-c80b4bfafb77/59808c11-b799-5d5c-8d92-3606a452fca2" (reference "R1202") (unit 1))))
@@ -1463,15 +1463,15 @@
 (label "DGND" (at 99.06 83.82 180) (effects (font (size 1.05 1.05)) (justify right bottom)) (uuid "e4c4ab7a-e9d3-510a-8a4d-073720a58da1"))
 (text "FX.R" (at 142.24 33.02 0) (effects (font (size 1.4 1.4) (bold yes)) (justify left top)) (uuid "9cfec95d-b6fb-5e78-99e7-078f0e03c647"))
 (text "GPIO HIGH lights the processing indicator." (at 142.24 38.1 0) (effects (font (size 1.12 1.12)) (justify left top)) (uuid "30c50e53-4060-597d-b584-038aa70957c2"))
-(symbol (lib_id "Transistor_BJT:2N3904") (at 213.36 64.77 0) (unit 1)
+(symbol (lib_id "Transistor_BJT:MMBT3904") (at 213.36 64.77 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (uuid "f080a0d9-3ecd-5ce0-92a3-62f93b6a9c7a")
 		(property "Reference" "Q1210" (at 219.71 63.5 0) (effects (font (size 1.1 1.1)) (justify left)))
-		(property "Value" "2N3904BU" (at 219.71 66.04 0) (effects (font (size 1.1 1.1)) (justify left)))
-		(property "Footprint" "Package_TO_SOT_THT:TO-92_Inline" (at 213.36 64.77 0) (effects (font (size 1.1 1.1)) (hide yes)))
-		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/2n3904-d.pdf" (at 213.36 64.77 0) (effects (font (size 1.1 1.1)) (hide yes)))
-		(property "Description" "0.2A Ic, 40V Vce, Small Signal NPN Transistor, TO-92" (at 213.36 64.77 0) (effects (font (size 1.1 1.1)) (hide yes)))
-		(pin "1" (uuid "fd97daf7-594a-558f-810d-77c92bb375b0"))
-		(pin "2" (uuid "a1d8a9fa-c234-5315-a0bd-175556a78b8d"))
+		(property "Value" "MMBT3904LT1G" (at 219.71 66.04 0) (effects (font (size 1.1 1.1)) (justify left)))
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 213.36 64.77 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/mmbt3904lt1-d.pdf" (at 213.36 64.77 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(property "Description" "40 V NPN FX indicator switch, SOT-23." (at 213.36 64.77 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(pin "2" (uuid "fd97daf7-594a-558f-810d-77c92bb375b0"))
+		(pin "1" (uuid "a1d8a9fa-c234-5315-a0bd-175556a78b8d"))
 		(pin "3" (uuid "6ceb55d7-2d30-5ff3-9dd4-87cb727639ce"))
 		(instances (project "t3k-euro-dev-v2" (path "/13042eb3-eb45-587c-b320-c80b4bfafb77/59808c11-b799-5d5c-8d92-3606a452fca2" (reference "Q1210") (unit 1))))
 	)
@@ -1490,7 +1490,7 @@
 		(in_bom yes) (on_board yes) (dnp no) (uuid "ac83fec4-8ff5-56d1-86ca-1537e80de16a")
 		(property "Reference" "R1210" (at 190.5 55.88 90) (effects (font (size 1.1 1.1))))
 		(property "Value" "8.2 kΩ" (at 190.5 59.69 90) (effects (font (size 1.1 1.1))))
-		(property "Footprint" "T3K_Dev_Tuning:R_Axial_P7.62mm_or_1206" (at 190.5 64.77 90) (effects (font (size 1.1 1.1)) (hide yes)))
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder" (at 190.5 64.77 90) (effects (font (size 1.1 1.1)) (hide yes)))
 		(property "Datasheet" "" (at 190.5 64.77 90) (effects (font (size 1.1 1.1)) (hide yes)))
 		(property "Description" "Resistor" (at 190.5 64.77 90) (effects (font (size 1.1 1.1)) (hide yes)))
 		(pin "1" (uuid "8b449934-7746-585b-96c3-25a412d5530d"))
@@ -1501,7 +1501,7 @@
 		(in_bom yes) (on_board yes) (dnp no) (uuid "05195eb1-f481-5025-8544-24471c7c24bd")
 		(property "Reference" "R1211" (at 207.01 73.66 0) (effects (font (size 1.1 1.1)) (justify left)))
 		(property "Value" "100 kΩ" (at 207.01 76.2 0) (effects (font (size 1.1 1.1)) (justify left)))
-		(property "Footprint" "T3K_Dev_Tuning:R_Axial_P7.62mm_or_1206" (at 203.2 74.93 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder" (at 203.2 74.93 0) (effects (font (size 1.1 1.1)) (hide yes)))
 		(property "Datasheet" "" (at 203.2 74.93 0) (effects (font (size 1.1 1.1)) (hide yes)))
 		(property "Description" "Resistor" (at 203.2 74.93 0) (effects (font (size 1.1 1.1)) (hide yes)))
 		(pin "1" (uuid "be81bf99-2a9a-5ac9-979e-660dd79015b9"))
@@ -1512,9 +1512,9 @@
 		(in_bom yes) (on_board yes) (dnp no) (uuid "c2c109f3-3ea8-5b55-8fb6-ea9a2237fb94")
 		(property "Reference" "R1212" (at 219.71 38.1 0) (effects (font (size 1.1 1.1)) (justify left)))
 		(property "Value" "1.5 kΩ" (at 219.71 40.64 0) (effects (font (size 1.1 1.1)) (justify left)))
-		(property "Footprint" "T3K_Dev_Tuning:R_Axial_P7.62mm_or_1206" (at 215.9 39.37 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder" (at 215.9 39.37 0) (effects (font (size 1.1 1.1)) (hide yes)))
 		(property "Datasheet" "" (at 215.9 39.37 0) (effects (font (size 1.1 1.1)) (hide yes)))
-		(property "Description" "FX current tuning. Populate one through-hole or 1206 resistor." (at 215.9 39.37 0) (effects (font (size 1.1 1.1)) (hide yes)))
+		(property "Description" "FX current setting. Populate a 1206 resistor." (at 215.9 39.37 0) (effects (font (size 1.1 1.1)) (hide yes)))
 		(pin "1" (uuid "ca444d13-19c7-559f-be8d-a284a7b0bfbe"))
 		(pin "2" (uuid "280050da-e6fd-57f0-ab8e-b27281654bf6"))
 		(instances (project "t3k-euro-dev-v2" (path "/13042eb3-eb45-587c-b320-c80b4bfafb77/59808c11-b799-5d5c-8d92-3606a452fca2" (reference "R1212") (unit 1))))

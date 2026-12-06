@@ -14,6 +14,8 @@ const activeBoard = join(root, 'hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_p
 const seed = join(root, 'hardware/pcb/3d-models/ES_Daisy_Seed3_Rev5.step');
 const sourceBoard = readFileSync(source, 'utf8');
 const nativeReview = process.argv.includes('--native');
+// Use the BOM-specified SEL.CV diodes and precision resistors in either bench build.
+const selSurfaceMount = new Set(['D1100', 'D1101', 'D1102', 'D1103', 'D1104', 'D1130', 'R1107', 'R1108']);
 const native = sourceBoard.includes('"In1.Cu"') ? sourceBoard
     : sourceBoard.replace('\t\t(2 "B.Cu" signal)', '\t\t(4 "In1.Cu" signal)\n\t\t(6 "In2.Cu" signal)\n\t\t(2 "B.Cu" signal)');
 const footprintPattern = /^\t\(footprint "([^"]+)"[\s\S]*?^\t\)/gm;
@@ -360,7 +362,7 @@ function assembly(variant) {
         const part = library.split(':').at(-1);
         const options = nativeReview ? nativeOptions(block, part, ref) : packageOptions(part, ref);
         if (!options || (nativeReview && !options.existing)) return block;
-        const smt = variant === 'smt';
+        const smt = variant === 'smt' || (nativeReview && selSurfaceMount.has(ref));
         if (nativeReview && options.dnp) return hideModels(block);
         if (nativeReview && !smt && hideModels(block) !== block) return block;
         const family = { R: 'Resistor', C: 'Capacitor', D: 'Diode' }[options.kind];
@@ -378,7 +380,9 @@ const diodes = sites.filter(site => site.kind === 'D').length;
 const fittedDips = [...dipSites.values()].filter(site => site.installedIc).length;
 const modes = [
     ['bare', 'Bare board', 'All alternate lands exposed'],
-    ['through-hole', 'Through-hole assembly', `Leaded models at ${populated} populated dual-land sites`],
+    ['through-hole', 'Leaded-passive assembly', nativeReview
+        ? 'Leaded options with the SEL.CV SMT baseline'
+        : `Leaded models at ${populated} populated dual-land sites`],
     ['smt', nativeReview ? 'SMT alternate assembly' : 'SMT assembly', `SMT models at ${populated} populated dual-land sites`],
 ];
 const render = !process.argv.includes('--boards-only');

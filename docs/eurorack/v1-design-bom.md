@@ -30,15 +30,14 @@ parts. Reallocate the costs by physical PCB and account for the common encoder
 bias and optional filter passives when the complete BOM is available.
 [Current interface](dev-v1-board-interface.md)
 
-The through-hole Dev v2 rows cover audio and bypass across its I/O board and the shared Processor.
-Per set, the update replaces two OPA1652 and two LM393B with two AD823ANZ and
-two LM2903P, and adds two 4.02 kΩ reference resistors. With the dated price
-breaks and other allowances held constant, one modeled set rises from
-**$163.83 to $188.41**. The five-build order rises from **$628.25 to $723.28**.
-These estimates budget the full fixture inventory. The Dev v2 I/O board's
-native routing proof includes ordinary CV conditioning, SEL.CV, FX and
-the two-digit display. Update the price model from the final BOM after
-the mated stack and component choices are reviewed.
+The older through-hole cost basis covers audio and bypass across Dev v2
+and its shared Processor. It models two AD823ANZ, two LM2903P and two
+4.02 kΩ reference resistors per set, for **$188.41** per single build or
+**$723.28** for a five-build order. The SOIC pricing below models the current
+amplifier and comparator packages separately. The native Dev v2 circuit
+also uses SMT-only resistors, capacitors, bypass and audio clamp diodes,
+and FX driver transistors at the corresponding product sites. Update
+the full price model from the native BOM after package review.
 [Dev v2 draft scope](dev-v2-mated-fixture.md#staged-scope) ·
 [Earlier estimate](https://github.com/tahoma/t3k-diy-euro/blob/96eaa65b183b3c80ce7d92f8ea94eb988c61e49d/docs/eurorack/v1-design-bom.md#hardware-budget-per-build-before-prog)
 
@@ -142,20 +141,22 @@ These counts come from the current standalone KiCad PCB. They cover the
 devices affected by the package, display and control changes.
 The mated fixture totals below use a separate design.
 
-| Device                        | Package       | Qty | PCB references                                      | Purpose                                                                         |
-| ----------------------------- | ------------- | --: | --------------------------------------------------- | ------------------------------------------------------------------------------- |
-| AD823ANZ                      | DIP-8         |   6 | U20, U21, U2601, U900, U930, U960                   | Audio, shared pot references and six pot-wiper buffers.                         |
-| LM2903P                       | DIP-8         |   2 | U3, U5                                              | Left and right bypass gate and toggle processing.                               |
-| LM4040BIZ-5.0/NOPB            | TO-92         |   1 | U2600                                               | Shared nominal 5 V shunt reference for the pot supply.                          |
-| MCP1700-3302E/TO              | TO-92         |   1 | U1221                                               | Switched 3.3 V rail for the display and its I²C pull-ups.                       |
-| PCA9531D,118                  | SOIC-16       |   1 | U1230                                               | Shared display driver. Solder directly to the front lands.                      |
-| Houkem 2521, red common anode | 9-lead THT    |   1 | DS1230                                              | Two-digit display. Confirm exact order suffix and lead fit.                     |
-| 2N3906BU                      | TO-92         |   2 | Q1230, Q1231                                        | Multiplexed display digit switches.                                             |
-| TN0702N3-G                    | TO-92         |   1 | Q1232                                               | Complements the digit-select switch drive.                                      |
-| 2.54 mm male 1×2 header       | THT           |   7 | JP2701–JP2707                                       | Control split headers. Leave the removable shunts open for first power.         |
-| 2.54 mm male 1×1 header       | THT           |  17 | TP2700, TP2708–TP2709, TP2711–TP2717, TP2721–TP2727 | Fourteen split signal posts and three analog return posts.                      |
-| 86.6 kΩ resistor              | Axial or 1206 |   6 | R2731–R2736                                         | Series leg of the parameter split attenuator.                                   |
-| 20.0 kΩ resistor              | Axial or 1206 |   6 | R2741–R2746                                         | Analog return leg of the parameter split attenuator.                            |
+| Device                        | Package       | Qty  | PCB references                                      | Purpose                                                                 |
+| ----------------------------- | ------------- | ---: | --------------------------------------------------- | ----------------------------------------------------------------------- |
+| AD823ANZ                      | DIP-8         | 6    | U20, U21, U2601, U900, U930, U960                   | Audio, shared pot references and six pot-wiper buffers.                 |
+| LM2903P                       | DIP-8         | 2    | U3, U5                                              | Left and right bypass gate and toggle processing.                       |
+| LM4040BIZ-5.0/NOPB            | TO-92         | 1    | U2600                                               | Shared nominal 5 V shunt reference for the pot supply.                  |
+| MCP1700-3302E/TO              | TO-92         | 1    | U1221                                               | Switched 3.3 V rail for the display and its I²C pull-ups.               |
+| PCA9531D,118                  | SOIC-16       | 1    | U1230                                               | Shared display driver. Solder directly to the front lands.              |
+| Houkem 2521, red common anode | 9-lead THT    | 1    | DS1230                                              | Two-digit display. Confirm exact order suffix and lead fit.             |
+| 2N3906BU                      | TO-92         | 2    | Q1230, Q1231                                        | Multiplexed display digit switches.                                     |
+| AO3400A                       | SOT-23        | 1    | Q1232                                               | Shared complementary digit-select MOSFET.                               |
+| SN74LVC1G98DBVR               | SOT-23-6      | 1    | U1107                                               | Shared panel and Seed rail qualification before D26.                    |
+| 2.54 mm male 1×3 header       | THT           | 6    | JP900, JP930, JP960, JP972, JP1002, JP1032          | ADC source selection. Provide one removable shunt per header.           |
+| 2.54 mm male 1×2 header       | THT           | 7    | JP2701–JP2707                                       | Control split headers. Leave the removable shunts open for first power. |
+| 2.54 mm male 1×1 header       | THT           | 17   | TP2700, TP2708–TP2709, TP2711–TP2717, TP2721–TP2727 | Fourteen split signal posts and three analog return posts.              |
+| 86.6 kΩ resistor              | Axial or 1206 | 6    | R2731–R2736                                         | Series leg of the parameter split attenuator.                           |
+| 20.0 kΩ resistor              | Axial or 1206 | 6    | R2741–R2746                                         | Analog return leg of the parameter split attenuator.                    |
 
 Fit one package per resistor and supply seven removable shunts for the
 [CV split headers](dev-v1-control-sections.md#io-and-processing-split-jumpers).
@@ -297,6 +298,10 @@ when the design is ready to source.
 [Daisy direct prices and breaks](https://daisy.audio/products/seed3)
 
 ### I/O circuit assemblies and mechanical hardware
+
+The audio and bypass semiconductor and reference resistor rows retain
+the leaded pricing basis for the Dev v2, Mono and Stereo cost comparison.
+Use the native assignments for purchasing.
 
 | Part or group                                | Basis                                       | Dev qty | Mono qty | Stereo qty |        1 |         5 |        25 |      100 |      300 |                            500 |                          1,000 |
 | -------------------------------------------- | ------------------------------------------- | ------: | -------: | ---------: | -------: | --------: | --------: | -------: | -------: | -----------------------------: | -----------------------------: |

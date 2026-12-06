@@ -341,7 +341,7 @@
 		  )
 		  (embedded_fonts no)
 		)
-(symbol "T3K_Dev_v1_Display:TN0702N3-G"
+(symbol "T3K_Display:AO3400A"
 		(pin_names
 			(offset 0)
 			(hide yes)
@@ -362,7 +362,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "TN0702N3-G"
+		(property "Value" "AO3400A"
 			(at 5.08 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -373,7 +373,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_THT:TO-92_Inline"
+		(property "Footprint" ""
 			(at 5.08 2.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -384,7 +384,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.microchip.com/content/dam/mchp/documents/APID/ProductDocuments/DataSheets/TN0702-N-Channel-Enhancement-Mode-Vertical-DMOS-FET-Data-Sheet-20005941A.pdf"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -395,7 +395,7 @@
 				)
 			)
 		)
-		(property "Description" "Logic-level N-channel DMOS FET, TN0702 / N3 TO-92 pin map"
+		(property "Description" "N-MOSFET transistor, gate/source/drain"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -417,7 +417,7 @@
 				)
 			)
 		)
-		(symbol "TN0702N3-G_0_1"
+		(symbol "AO3400A_0_1"
 			(polyline
 				(pts
 					(xy 0.254 1.905) (xy 0.254 -1.905)
@@ -584,7 +584,7 @@
 				)
 			)
 		)
-		(symbol "TN0702N3-G_1_1"
+		(symbol "AO3400A_1_1"
 			(pin input line
 				(at -5.08 0 0)
 				(length 2.54)
@@ -595,7 +595,7 @@
 						)
 					)
 				)
-				(number "2"
+				(number "1"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -613,7 +613,7 @@
 						)
 					)
 				)
-				(number "1"
+				(number "2"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1116,12 +1116,12 @@
 (property "Datasheet" "https://www.onsemi.com/pdf/datasheet/2n3906-d.pdf" (at 165.10000 143.51000 0) (effects (font (size 1.10 1.10)) (hide yes)))
 (pin "1" (uuid "3fdde57b-38d3-5705-8c81-4ee842b1f1da")) (pin "2" (uuid "f2e4659e-f5ad-5319-8970-bc12355d20a4")) (pin "3" (uuid "bbfb9459-9ddd-556b-a1c1-42e7311326ed"))
 (instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/47f239ea-dfbf-5fa7-839a-e49d40290375/06ff66f5-2b21-555f-a087-6c281c5615ec" (reference "Q1230") (unit 1)))))
-	(symbol (lib_id "T3K_Dev_v1_Display:TN0702N3-G") (at 196.85 156.21 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "f4b88b8c-1cc3-5d9b-93c9-35803920164a")
+	(symbol (lib_id "T3K_Display:AO3400A") (at 196.85 156.21 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "f4b88b8c-1cc3-5d9b-93c9-35803920164a")
 (property "Reference" "Q1232" (at 206.85 154.01 0) (effects (font (size 1.10 1.10))))
-(property "Value" "TN0702N3-G" (at 209.35 156.81 0) (effects (font (size 1.10 1.10))))
-(property "Footprint" "Package_TO_SOT_THT:TO-92_Inline" (at 196.85000 156.21000 0) (effects (font (size 1.10 1.10)) (hide yes)))
-(property "Datasheet" "https://www.microchip.com/content/dam/mchp/documents/APID/ProductDocuments/DataSheets/TN0702-N-Channel-Enhancement-Mode-Vertical-DMOS-FET-Data-Sheet-20005941A.pdf" (at 196.85000 156.21000 0) (effects (font (size 1.10 1.10)) (hide yes)))
-(pin "1" (uuid "f29e2bb9-e7bf-53b4-a078-850542c19b70")) (pin "2" (uuid "90c1d6d3-5a53-58bf-978b-9bde24e5f786")) (pin "3" (uuid "1996c2e1-8b4d-5ef7-aabd-5aabe544753f"))
+(property "Value" "AO3400A" (at 209.35 156.81 0) (effects (font (size 1.10 1.10))))
+(property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 196.85000 156.21000 0) (effects (font (size 1.10 1.10)) (hide yes)))
+(property "Datasheet" "https://www.aosmd.com/sites/default/files/res/datasheets/AO3400A.pdf" (at 196.85000 156.21000 0) (effects (font (size 1.10 1.10)) (hide yes)))
+(pin "2" (uuid "f29e2bb9-e7bf-53b4-a078-850542c19b70")) (pin "1" (uuid "90c1d6d3-5a53-58bf-978b-9bde24e5f786")) (pin "3" (uuid "1996c2e1-8b4d-5ef7-aabd-5aabe544753f"))
 (instances (project "t3k-euro-dev-v1" (path "/1e147775-eeef-595e-aee6-d6bdf03443f8/47f239ea-dfbf-5fa7-839a-e49d40290375/06ff66f5-2b21-555f-a087-6c281c5615ec" (reference "Q1232") (unit 1)))))
 	(symbol (lib_id "Device:R") (at 217.17 143.51 90) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "dcbe26c1-b870-5713-840c-ba101ff98046")
 (property "Reference" "R1239" (at 212.67 141.71 90) (effects (font (size 1.10 1.10))))

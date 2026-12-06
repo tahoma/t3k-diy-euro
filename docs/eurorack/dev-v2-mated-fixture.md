@@ -8,7 +8,7 @@ Use the four outer M3 holes for 6 mm insulating feet, installed with
 M3 × 5 mm screws from the top so the bench contacts the nylon feet.
 The lowest modeled toggle terminals extend 3.51 mm below the PCB,
 leaving about 2.49 mm nominal clearance before solder and tolerances.
-[Current dual-land placement views](full-cv-placement.md#dev-v2) ·
+[Current bare and assembled views](board-mockups.md#bare-and-assembled-board-faces) ·
 [Design #112](https://github.com/tahoma/t3k-diy-euro/issues/112) ·
 [Physical build #128](https://github.com/tahoma/t3k-diy-euro/issues/128)
 
@@ -32,7 +32,7 @@ lower edge is 26 × 4.3 mm and accepts a fine-tip permanent marker.
 | Bypass                | Both Seed3 command paths, with bench supply shunts and test posts.                          |
 | SEL and panel ID      | Three encoder links and fixed ID `0x3` using R305 (2.7 kΩ) from J1.19 to J1.20.             |
 
-Fit one 1% resistor at R305, using either the axial or 1206 lands.
+Fit a 2.7 kΩ, 1% 1206 resistor at R305.
 Probe TP301 (ID) relative to TP302 (AGND). With the Processor’s 10 kΩ pull-up,
 the nominal ratio is 21.26% of the ADC reference, or 0.702 V at 3.3 V. The
 accepted code window is `[101/512, 117/512)` of the ADC reference. Use the Dev v1
@@ -68,8 +68,15 @@ CTRL_5V and J1.22 for DGND. J2 carries the protected ±12 V rails on
 J2.2/.4, display I²C on J2.5/.6, and the SEL.CV presence flag on J2.10.
 J3 carries the right FX indicator on J3.1 and the eight reserved presence
 lines on J3.2–.9. J3.10–.14 carry DGND, MIDI RX, GPIO D2, MIDI plug
-detect and GPIO D25 in that order. The presence and expansion probes sit
-along the top edge.
+detect and GPIO D25 in that order. The presence, expansion and DGND probes
+are on the control face below the Processor's lower edge. This keeps them
+accessible on a mated bench fixture and shortens their routes from J3.
+
+| Probe positions      | Silkscreen, left to right        | References                   |
+| -------------------- | -------------------------------- | ---------------------------- |
+| Y149.0 mm            | GAIN, VOL, LOW, MID, HIGH, THRSH | TP1811–TP1816                |
+| Y154.0 mm            | BYP.L, BYP.R, RX, D2, DET, D25   | TP1817–TP1818, TP1801–TP1804 |
+| X107.5 mm, Y159.1 mm | DGND                             | TP1805                       |
 
 Dev v2 H102 aligns with Processor H101 at (120.350, 62.900) mm.
 Use the stock M2 through-fastener and insulating spacer to clamp the
@@ -94,7 +101,7 @@ Seed3 seating in the packaged I/O and Processor stack.
 
 In1.Cu is the primary return layer. In2.Cu carries the CTRL_5V and audio
 ±12 V supply trunks, with DGND and AGND poured into available copper
-after the rail routes. The three rails account for about 92% of the
+after the rail routes. The three rails account for about 84% of the
 routed track length on In2.Cu. Local ground straps supplement the pours.
 
 The three-mate transition connects CTRL_5V at J1.21 and ±12 V at J2.2/.4
@@ -110,20 +117,26 @@ and return integrity on the assembled fixture in
 
 ## Passive assembly choices
 
-Fit one part per reference. Use the same schematic value, tolerance, power and voltage
-ratings for either package. Preserve C213/C214’s C0G dielectric and verify the bias
-derating of MLCC supply and bypass capacitors. Alternate lands are for hand soldering
-and use separate mask openings from the drilled leads.
+Use SMT-only lands on the control face for positions that use SMT only on
+Mono or Stereo. The table lists the positions changed to match that assembly
+choice. The 1206 resistors retain the fixture’s hand-soldering access. Use
+the stated values and tolerances, retain C213/C214’s C0G dielectric, and check
+MLCC bias derating for supply and bypass capacitors.
 
-| Through-hole or SMT            | Refs                                                   |
-| ------------------------------ | ------------------------------------------------------ |
-| Axial DIN0207, 7.62 mm or 1206 | R20–R30, R33, R50–R60, R63, R211–R217, R305, R703/R704 |
-| Radial disc, 2.50 mm or 0603   | C9, C52, C211–C214                                     |
-| Radial disc, 2.50 mm or 1206   | C7/C8, C50/C51                                         |
+| Package                         | References                                                                       |
+| ------------------------------- | -------------------------------------------------------------------------------- |
+| 1206 resistor                   | R20–R30, R33, R50–R60, R63, R211–R217, R305, R703/R704, R1200–R1202, R1210–R1212 |
+| 1206 capacitor                  | C7/C8, C50/C51                                                                   |
+| 0603 capacitor                  | C9, C52, C211–C214                                                               |
+| BAT46W, SOD-123                 | D6–D8, D50/D51, D211/D212                                                        |
+| BAT46JFILM, SOD-323             | D52                                                                              |
+| MMBT3904LT1G, SOT-23            | Q1200/Q1210                                                                      |
 
-The polarized bulk capacitors remain leaded. Review the small 0603 C0G alternatives for
-C213 and C214 against the audio-stage stability targets. Review the actual parts and tool access when selecting
-the assembly BOM. Check the actual parts and probe access on the assembled fixture.
+The control hardware, display and FX LEDs are through-hole. Keep bench
+headers and isolation shunts accessible when the processor is seated.
+The product-equivalent TO-92 devices that still use leaded packages are
+Q1/Q3/Q702, Q1100/Q1101, U703, U1100/U1101 and U1106. Check the actual
+parts and probe access on the assembled fixture.
 
 ## Staged scope
 
@@ -138,16 +151,30 @@ independently of a future isolated receiver or additional presence detectors.
 
 The native fixture carries the three product mates, four bench-foot holes
 and the H102 support hole. KiCad checks all 50 reflected pad centers and
-net assignments. The refilled routing draft has 60 open signal connections.
-The three supply rails and both returns are connected, and the geometry
-and schematic-parity checks report zero errors. Finish the moved signal
-escapes and check their return paths before releasing the fixture for
-fabrication.
+net assignments. The routing checkpoint connects both audio channels, the
+control and display circuits, the three supplies, both returns and the
+reserved probe contacts. The connector escapes use the outer layers and
+short local In2.Cu routes near J1 and J3. In2 retains the supply trunks
+and In1 retains the analog and digital return fills. Eight J3 signal
+escapes occupy about 50 mm of In2.Cu in total, with a longest single
+route on In2 of 13.82 mm.
 
-Front silkscreen adds exterior pin-1 dots for the PhotoMOS receiver
-and TO-92 packages. Bars outside the axial diode and LED lands identify
-the cathode end. The standard SMT footprints carry their own pin-1 or
-cathode marks. Verify the revised plots with solder-mask subtraction
+The J1 THRSH and LOW escapes run 6.01 mm and 1.97 mm on In2, respectively.
+They cross portions of the In1 DGND area. The buffered SEL.CV route also
+crosses In1 DGND for about 21 mm. Check CV transfer and noise with the
+display active on the mated fixture. [Powered qualification #128](https://github.com/tahoma/t3k-diy-euro/issues/128)
+
+Refilled KiCad DRC reports zero unrouted connections, zero dangling traces
+or vias, zero physical errors, zero schematic mismatches and zero warnings.
+The mating check passes for all 50 contacts and the support bore on both
+Processor layouts.
+[Updated copper plots](board-mockups.md#copper-layers)
+
+The AQY212EHAX STEP model at U1105 includes a pin-1 recess. Its silkscreen
+dot sits beyond the package outline. The remaining TO-92 packages also use
+exterior pin-1 dots. Bars outside the leaded LED lands and
+marks on the SMT diode footprints identify the cathode end. The standard
+SMT IC footprints carry their own pin-1 marks. Verify the revised plots with solder-mask subtraction
 and inspect the part markings after assembly.
 
 The right audio stage uses the AD823ARZ-R7 SOIC-8. The Processor uses
