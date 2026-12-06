@@ -484,9 +484,17 @@ connected. The left codec output keeps its In1 analog return where
 the new route displaces 0.62 mm of secondary In2 fill. Check VOL
 settling and ADC noise with the digital controls active.
 
+The LOW relay’s U2806.7 output now reaches R2837. The 95.11 mm
+path uses the west side and three In2 escapes totaling 56.28 mm.
+The existing 2.8 V and digital 3.3 V rails keep continuity through
+short local crossovers. The left codec output retains In1 analog
+return over the 9.10 mm where the new path displaces secondary In2
+fill. Include the LOW filter, rail behavior and audio return in
+powered CV qualification.
+
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
-| Processing |            107 |            11 |               0 |                    0 |
+| Processing |            107 |            10 |               0 |                    0 |
 | Mono       |            116 |             0 |               0 |                    0 |
 | Stereo     |             92 |            29 |               0 |                    0 |
 
