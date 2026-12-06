@@ -612,14 +612,22 @@ paths move clear of the escape, and the LED0 layer change reuses two vias.
 The LED1 and POT_NEG rethreads stay on B.Cu. A 5.55 mm front ground stitch
 reconnects the upper and lower display returns through their existing
 vias. The checked audio, control, and display bus tracks retain their
-existing combined same-net ground coverage. Segments C and D remain
-open. The new geometry passes the native stencil and mating checks.
+existing combined same-net ground coverage. Segment C shares the west
+fanout and uses 42.49 mm of In2.Cu on its 76.62 mm route. A short
+DGND stitch restores the display clock and data return coverage, and a
+west dogleg preserves the left audio reference except for 0.09 mm of
+projected coverage. The GAIN trace has a 0.75 mm direct projection gap
+where connected AGND is within 0.39 mm laterally. Include these crossings
+in the powered display noise checks. At the driver, the B via moves
+0.13 mm, POT_NEG jogs locally, and C clears the unchanged −12 V route.
+Segment D is the sole remaining open. The new geometry passes the
+native stencil and mating checks.
 
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
 | Processing |            107 |             0 |               0 |                    0 |
 | Mono       |            116 |             0 |               0 |                    0 |
-| Stereo     |             92 |             2 |               0 |                    0 |
+| Stereo     |             92 |             1 |               0 |                    0 |
 
 Native KiCad DRC with refilled zones confirms the counts above. The
 [stencil exporter](../../tools/export_product_stencils.py) checks every
