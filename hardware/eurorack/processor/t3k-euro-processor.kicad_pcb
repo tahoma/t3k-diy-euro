@@ -12893,109 +12893,6 @@
 			)
 		)
 	)
-	(footprint "TestPoint:TestPoint_Pad_D1.5mm"
-		(layer "F.Cu")
-		(uuid "4fce0c98-95b3-535f-bf40-7e9239a92eaf")
-		(at 120.2 42.5)
-		(descr "SMD pad as test Point, diameter 1.5mm")
-		(tags "test point SMD pad")
-		(property "Reference" "TP81"
-			(at 3.4 -5.3 90)
-			(layer "F.SilkS")
-			(uuid "a83541ee-a474-5c7a-915c-35c9bd6a4044")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "DGND"
-			(at 0 1.75 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "c7746055-c494-57cf-996c-20531c211ebb")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "73e6a8cf-aa3c-5f0e-91da-1915d33905f9")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "c1f88e11-2420-51c6-add6-8f86c5989301")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/69ea558f-eee5-5e30-b564-34ca7831c8e6/6355e1a2-f314-5b57-ac54-7c3d632ea6f9")
-		(sheetname "Rack power")
-		(sheetfile "t3k-euro-processor-power.kicad_sch")
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 0 0.95)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.SilkS")
-			(uuid "f8fa504f-8a71-5aa2-a932-4e1389b3ff88")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1.25 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "32cf60ce-4b2a-536c-a408-79b8221fe76c")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 -1.65 0)
-			(layer "F.Fab")
-			(uuid "14ce65a8-b90a-5f1c-8931-3ebcdb7f3d92")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 1.5 1.5)
-			(layers "F.Cu" "F.Mask")
-			(net "/DGND")
-			(pinfunction "1_1")
-			(pintype "passive")
-			(uuid "0962c296-d713-5c00-ab67-42904aed5bcc")
-		)
-		(embedded_fonts no)
-	)
 	(footprint "Package_TO_SOT_SMD:SOT-23"
 		(layer "F.Cu")
 		(uuid "512a61a4-bfb2-5605-9eff-270562f2aeb7")
@@ -35058,110 +34955,6 @@
 			)
 		)
 	)
-	(footprint "TestPoint:TestPoint_Pad_D1.5mm"
-		(layer "F.Cu")
-		(uuid "fb3c3990-8206-5a1e-a434-f994ace0ba93")
-		(at 105.4 45.7)
-		(descr "SMD pad as test Point, diameter 1.5mm")
-		(tags "test point SMD pad")
-		(property "Reference" "TP203"
-			(at 0 -1.648 0)
-			(layer "F.Fab")
-			(uuid "4069ddf0-0f55-5269-8c49-da5bd75c966f")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "SEED_AUDIO_OUT_L"
-			(at 0 1.75 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "41b83fee-3bad-51a8-8a26-a57c688f41fe")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b1dceb8e-ccc7-5700-8499-2cb8d8221d95")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" "Exposed Seed3 H18 codec output for wet audio bench measurements."
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "d68c6759-b2c4-5412-95ca-5537844005b1")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/f7397286-5322-4cfa-ba45-4c2256bca85c/81a9d87b-49e1-49f3-93f5-562ecd59095a")
-		(sheetname "Left audio stage")
-		(sheetfile "t3k-euro-processor-audio-left.kicad_sch")
-		(attr exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 0 0.95)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.SilkS")
-			(uuid "73fc2b2f-13cc-5fe9-a214-97b8654eead9")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1.25 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "65710671-f2bf-526a-b6e4-1cc6502f762b")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 -1.65 0)
-			(layer "F.Fab")
-			(uuid "cd92564f-ff30-5039-a59c-cda36a2cd824")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 1.5 1.5)
-			(layers "F.Cu" "F.Mask")
-			(net "/SEED_AUDIO_OUT_L")
-			(pinfunction "1_1")
-			(pintype "passive")
-			(uuid "54e492d4-f9c3-5ab5-8135-fe96822b7215")
-		)
-		(embedded_fonts no)
-	)
 	(footprint "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 		(layer "F.Cu")
 		(uuid "fc13efb6-a6ab-5d71-93b4-39a19b4cb28c")
@@ -35882,6 +35675,114 @@
 			(pinfunction "1_1")
 			(pintype "passive")
 			(uuid "667b522c-a5a6-525a-874d-8d4cfe44d562")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "TestPoint:TestPoint_Pad_D1.5mm"
+		(layer "B.Cu")
+		(uuid "4fce0c98-95b3-535f-bf40-7e9239a92eaf")
+		(at 113.85 51.2 180)
+		(descr "SMD pad as test Point, diameter 1.5mm")
+		(tags "test point SMD pad")
+		(property "Reference" "TP81"
+			(at 0 -2.3 0)
+			(layer "B.SilkS")
+			(uuid "a83541ee-a474-5c7a-915c-35c9bd6a4044")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "DGND"
+			(at 0 -1.75 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c7746055-c494-57cf-996c-20531c211ebb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "73e6a8cf-aa3c-5f0e-91da-1915d33905f9")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c1f88e11-2420-51c6-add6-8f86c5989301")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/69ea558f-eee5-5e30-b564-34ca7831c8e6/6355e1a2-f314-5b57-ac54-7c3d632ea6f9")
+		(sheetname "Rack power")
+		(sheetfile "t3k-euro-processor-power.kicad_sch")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 0 -0.95)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.SilkS")
+			(uuid "f8fa504f-8a71-5aa2-a932-4e1389b3ff88")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.25 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "32cf60ce-4b2a-536c-a408-79b8221fe76c")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 1.65 0)
+			(layer "B.Fab")
+			(uuid "14ce65a8-b90a-5f1c-8931-3ebcdb7f3d92")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd circle
+			(at 0 0 180)
+			(size 1.5 1.5)
+			(layers "B.Cu" "B.Mask")
+			(net "/DGND")
+			(pinfunction "1_1")
+			(pintype "passive")
+			(uuid "0962c296-d713-5c00-ab67-42904aed5bcc")
 		)
 		(embedded_fonts no)
 	)
@@ -41752,6 +41653,115 @@
 		)
 		(embedded_fonts no)
 	)
+	(footprint "TestPoint:TestPoint_Pad_D1.5mm"
+		(layer "B.Cu")
+		(uuid "fb3c3990-8206-5a1e-a434-f994ace0ba93")
+		(at 101.9 57.7)
+		(descr "SMD pad as test Point, diameter 1.5mm")
+		(tags "test point SMD pad")
+		(property "Reference" "TP203"
+			(at 0 2.1 0)
+			(layer "B.SilkS")
+			(uuid "29ff295d-2428-58bf-aafb-dd6a963ed624")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "SEED_AUDIO_OUT_L"
+			(at 0 -1.75 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a6ec9fea-09aa-5c70-99d6-6c5dee74e299")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "593ee48b-a9dc-5344-9b13-a732ea0da7cd")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Exposed Seed3 H18 codec output for wet audio bench measurements."
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "1997032f-bd49-54e1-9b48-2b3cf428e47b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/f7397286-5322-4cfa-ba45-4c2256bca85c/81a9d87b-49e1-49f3-93f5-562ecd59095a")
+		(sheetname "Left audio stage")
+		(sheetfile "t3k-euro-processor-audio-left.kicad_sch")
+		(attr exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 0 -0.95)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.SilkS")
+			(uuid "1e5d24f1-f8db-5b03-9df6-7511a4d06c46")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.25 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "03c7a136-efd2-5353-8cc5-8b8c39f5bd75")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 1.65 0)
+			(layer "B.Fab")
+			(uuid "f4b277db-a6c5-5239-b340-4b4cd396dc89")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 1.5 1.5)
+			(layers "B.Cu" "B.Mask")
+			(net "/SEED_AUDIO_OUT_L")
+			(pinfunction "1_1")
+			(pintype "passive")
+			(uuid "54e492d4-f9c3-5ab5-8135-fe96822b7215")
+		)
+		(embedded_fonts no)
+	)
 	(gr_rect
 		(start 97 45.93)
 		(end 112.85 50.38)
@@ -45004,14 +45014,6 @@
 		(layer "F.Cu")
 		(net "/DGND")
 		(uuid "d01bf26d-3893-5a88-926e-11bad9a22117")
-	)
-	(segment
-		(start 120.2 42.5)
-		(end 121.115 41.889)
-		(width 0.25)
-		(layer "F.Cu")
-		(net "/DGND")
-		(uuid "fb5feb70-8dd4-57eb-b8a3-3cbe2f7be3ef")
 	)
 	(via
 		(at 127.4 107.4)
@@ -62412,14 +62414,6 @@
 		(layer "F.Cu")
 		(net "/SEED_AUDIO_OUT_L")
 		(uuid "e4abd520-fd55-59ca-9206-9a2e97acba32")
-	)
-	(segment
-		(start 105.5 45.8)
-		(end 105.4 45.7)
-		(width 0.25)
-		(layer "F.Cu")
-		(net "/SEED_AUDIO_OUT_L")
-		(uuid "ebdbe073-4639-5265-8bc2-6904180be2f2")
 	)
 	(segment
 		(start 115.4 125.4)

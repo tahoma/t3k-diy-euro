@@ -460,19 +460,32 @@ The product views show square jack bodies, matching pot angles, compact
 vertical toggles and direct-mounted LEDs. SMT assembly is on Processing
 F.Cu and I/O B.Cu. Board IDs and serial fields appear on the opposite faces.
 
-The Mono front now has full jack, display and encoder boundaries and a
-complete U1100 outline. Its 31 front assembly references include the
-through-hole positions and M2 retainer. Its rear prints the 17 remaining test-point
+The Mono front prints the jack, display, encoder and U1100 outlines.
+Its 33 front assembly references include the through-hole positions,
+M2 retainer, and two edge probe pads. The rear prints the other 15 probe
 IDs and 10 of 12 IC IDs. Locate U1102 and U1105 on B.Fab.
 
 Stereo prints all 38 front through-hole and mechanical references. Its
 rear prints all 12 SMT IC IDs and 21 test-point IDs.
 
-Processing prints all 15 rear through-hole, standoff and probe IDs. The
-SMT face has 17 IC and probe references or locators and 41 passive references.
-Use the fabrication view for U2804, U2806, U2808, U2810, U2900, U2902, U2903,
-TP201 and TP203 where the front legend has insufficient room. TP201 also has
-its printed reference on the physical rear probe face.
+Processing prints the through-hole, standoff and probe IDs on the rear.
+The SMT face identifies fitted ICs and passives. Use B.SilkS for the
+rack-side probe references and the fabrication view for ICs whose silk
+has limited room.
+
+### Probe access
+
+Mono’s front-face TP708 and TP710 expose the attenuated LOW and MID CV
+signals from opposite edges. Each pad has a clear side approach in the
+courtyard check. Probe them with the assembled module on the bench, and
+include the faceplate, hardware and probe tip in the physical fit check.
+
+Processing’s rack-side TP203 exposes the Seed3 left codec output at
+(101.90, 57.70) mm. TP81 provides a digital ground probe at (113.85,
+51.20) mm. Both are bare pads on B.Cu and free their former SMT-face
+lands. After routing closure, screen the rack-side edges for access to
+the buffered preset ADC, 2.5 V CV reference and rail qualification
+nodes, then check probe clearance with the Seed3 and PROG ribbon fitted.
 
 ## Assembled isometric boards
 

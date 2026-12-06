@@ -3043,6 +3043,110 @@
 			)
 		)
 	)
+	(footprint "TestPoint:TestPoint_Pad_D1.5mm"
+		(layer "F.Cu")
+		(uuid "4c6a8614-9c5e-41bb-ba6d-6f9d5cf7da89")
+		(at 95.75 61.55)
+		(descr "SMD pad as test Point, diameter 1.5mm")
+		(tags "test point SMD pad")
+		(property "Reference" "TP708"
+			(at 1.15 -2.1 0)
+			(layer "F.SilkS")
+			(uuid "f855c0ee-bc11-5d81-99c7-fee76e0f5fa6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "I/O attenuated"
+			(at 0 1.75 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f071bf48-22a6-5140-b69e-66fc71bf3886")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1ea0d7a7-df69-5a21-acb0-f8749abad6fb")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Probe the selected, attenuated signal from the jack."
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2caeaf50-74dd-5dcb-a843-ffff99bf8e99")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/6435f4de-ab95-4698-a4c6-526b1f54b0fe/ceee3e3a-177a-5649-aa3a-d9e00e7a1ee9/e2cc7b4c-792f-5e9d-9a21-e639baabd8bc")
+		(sheetname "GAIN and LOW")
+		(sheetfile "t3k-euro-common-parameter-pair.kicad_sch")
+		(attr exclude_from_pos_files)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 0 0.95)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "00549943-89ca-5b02-890d-e95a27c5f111")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.25 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "199f61ef-905e-561f-af24-b63b1f6db36c")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 -1.65 0)
+			(layer "F.Fab")
+			(uuid "9c37d3f8-108a-573d-ab48-22c082b02e40")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 1.5 1.5)
+			(layers "F.Cu" "F.Mask")
+			(net "CONTROL_BASS_ATT")
+			(pinfunction "1_1")
+			(pintype "passive")
+			(uuid "5e090b30-af53-4cdb-8656-a951165176fc")
+		)
+		(embedded_fonts no)
+	)
 	(footprint "T3K_Dev_Controls:Jack_Qingpu_WQP518MA_Normalled"
 		(layer "F.Cu")
 		(uuid "50392a16-713a-4f2e-8b75-6fd631d402e6")
@@ -4347,6 +4451,110 @@
 				(xyz 0 0 0)
 			)
 		)
+	)
+	(footprint "TestPoint:TestPoint_Pad_D1.5mm"
+		(layer "F.Cu")
+		(uuid "a171b6a7-5526-4fce-bfb9-180dfb1a05b8")
+		(at 130.85 45.3)
+		(descr "SMD pad as test Point, diameter 1.5mm")
+		(tags "test point SMD pad")
+		(property "Reference" "TP710"
+			(at 1.55 1.78 90)
+			(layer "F.SilkS")
+			(uuid "d4e4d1cc-48b0-5bfd-b253-e90c8ef29ef2")
+			(effects
+				(font
+					(size 0.9 0.9)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "I/O attenuated"
+			(at 0 1.75 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9f028cea-e54d-5e4b-a03f-6d41b9f5aa19")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "664e3e64-82f9-5c92-aec2-3020d3805eb4")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Probe the selected, attenuated signal from the jack."
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d30bddc2-c705-5be0-b2f7-c58554d947fd")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/6435f4de-ab95-4698-a4c6-526b1f54b0fe/a4aa1a10-0c09-51da-8362-e3fc682b0028/e2cc7b4c-792f-5e9d-9a21-e639baabd8bc")
+		(sheetname "THLD and MID")
+		(sheetfile "t3k-euro-common-parameter-pair.kicad_sch")
+		(attr exclude_from_pos_files)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 0 0.95)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "35d5a035-5be6-55f1-8696-72562720d067")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.25 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "83d98d15-27c7-544a-baaf-1f6a1751cdb8")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 -1.65 0)
+			(layer "F.Fab")
+			(uuid "19c3c698-2d6f-52b4-a27c-a11a7ee585e9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 1.5 1.5)
+			(layers "F.Cu" "F.Mask")
+			(net "CONTROL_MID_ATT")
+			(pinfunction "1_1")
+			(pintype "passive")
+			(uuid "14350d0f-5b55-4c0c-8fc1-c027f5ff19c8")
+		)
+		(embedded_fonts no)
 	)
 	(footprint "T3K_Dev_Controls:Potentiometer_Alpha_RD901F-40-15F-B10K"
 		(layer "F.Cu")
@@ -13234,114 +13442,6 @@
 	)
 	(footprint "TestPoint:TestPoint_Pad_D1.5mm"
 		(layer "B.Cu")
-		(uuid "4c6a8614-9c5e-41bb-ba6d-6f9d5cf7da89")
-		(at 98.13 96.8)
-		(descr "SMD pad as test Point, diameter 1.5mm")
-		(tags "test point SMD pad")
-		(property "Reference" "TP708"
-			(at -2.1668 -1.9343 90)
-			(layer "B.SilkS")
-			(uuid "847e07ef-9c16-4918-9fb8-03ae7f648341")
-			(effects
-				(font
-					(size 0.96 0.96)
-					(thickness 0.14)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "I/O attenuated"
-			(at 0 -1.75 180)
-			(layer "B.Fab")
-			(uuid "69ce7873-f0d8-43db-8ea9-b13a75de8693")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 180)
-			(unlocked yes)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "ab6baab2-766d-4926-9815-f3b39bec3202")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" "Probe the selected, attenuated signal from the jack."
-			(at 0 0 180)
-			(unlocked yes)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "0f579819-d598-45ce-8667-cabee9128929")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(path "/6435f4de-ab95-4698-a4c6-526b1f54b0fe/ceee3e3a-177a-5649-aa3a-d9e00e7a1ee9/e2cc7b4c-792f-5e9d-9a21-e639baabd8bc")
-		(sheetname "GAIN and LOW")
-		(sheetfile "t3k-euro-common-parameter-pair.kicad_sch")
-		(attr exclude_from_pos_files)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 0 -0.95)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.SilkS")
-			(uuid "42a76de1-3c2b-43a7-9391-be4d14d3355b")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1.25 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.CrtYd")
-			(uuid "dea4d3a9-fa37-4979-9649-255cad185b08")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 1.65 180)
-			(layer "B.Fab")
-			(uuid "57164136-1f48-47eb-8873-8092106d6c8f")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 1.5 1.5)
-			(layers "B.Cu" "B.Mask")
-			(net "CONTROL_BASS_ATT")
-			(pinfunction "1_1")
-			(pintype "passive")
-			(uuid "5e090b30-af53-4cdb-8656-a951165176fc")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "TestPoint:TestPoint_Pad_D1.5mm"
-		(layer "B.Cu")
 		(uuid "4cc0abd1-964c-499f-8114-e2e5d11c03cc")
 		(at 123.93 88.1)
 		(descr "SMD pad as test Point, diameter 1.5mm")
@@ -21466,114 +21566,6 @@
 				(xyz 0 0 0)
 			)
 		)
-	)
-	(footprint "TestPoint:TestPoint_Pad_D1.5mm"
-		(layer "B.Cu")
-		(uuid "a171b6a7-5526-4fce-bfb9-180dfb1a05b8")
-		(at 121.53 98.6)
-		(descr "SMD pad as test Point, diameter 1.5mm")
-		(tags "test point SMD pad")
-		(property "Reference" "TP710"
-			(at 1.8 -3.78 0)
-			(layer "B.SilkS")
-			(uuid "e45f8dea-ccc0-47f9-a1ed-a22fccf7a12b")
-			(effects
-				(font
-					(size 0.9 0.9)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "I/O attenuated"
-			(at 0 -1.75 180)
-			(layer "B.Fab")
-			(uuid "2e697ffa-0044-410b-a05f-c85ddf3a0f50")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 180)
-			(unlocked yes)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "12f36ed6-d441-4a0a-95d4-edab684da5b1")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" "Probe the selected, attenuated signal from the jack."
-			(at 0 0 180)
-			(unlocked yes)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "1820a0d1-6578-442d-b279-f396de907af4")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(path "/6435f4de-ab95-4698-a4c6-526b1f54b0fe/a4aa1a10-0c09-51da-8362-e3fc682b0028/e2cc7b4c-792f-5e9d-9a21-e639baabd8bc")
-		(sheetname "THLD and MID")
-		(sheetfile "t3k-euro-common-parameter-pair.kicad_sch")
-		(attr exclude_from_pos_files)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 0 -0.95)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.SilkS")
-			(uuid "88251994-c33c-4a0b-9756-2b152f1a7e64")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1.25 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.CrtYd")
-			(uuid "fb2f634f-f71f-401e-9f2c-087612b87565")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 1.65 180)
-			(layer "B.Fab")
-			(uuid "76c76224-fb1e-496f-9187-59772d262fff")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 1.5 1.5)
-			(layers "B.Cu" "B.Mask")
-			(net "CONTROL_MID_ATT")
-			(pinfunction "1_1")
-			(pintype "passive")
-			(uuid "14350d0f-5b55-4c0c-8fc1-c027f5ff19c8")
-		)
-		(embedded_fonts no)
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 		(layer "B.Cu")
@@ -52710,22 +52702,6 @@
 		(uuid "9bcfa74d-f6d9-5896-b2d0-595d38f64b42")
 	)
 	(segment
-		(start 99.3425 95.5875)
-		(end 99.3425 94.7)
-		(width 0.225)
-		(layer "B.Cu")
-		(net "CONTROL_BASS_ATT")
-		(uuid "d3bd0e29-0902-5949-83a5-bc9be5ece796")
-	)
-	(segment
-		(start 98.13 96.8)
-		(end 99.3425 95.5875)
-		(width 0.225)
-		(layer "B.Cu")
-		(net "CONTROL_BASS_ATT")
-		(uuid "dc486a00-3cb8-5a29-8033-c07dde4187fc")
-	)
-	(segment
 		(start 97.4 50.3)
 		(end 95.3 48.2)
 		(width 0.225)
@@ -56038,7 +56014,7 @@
 		(uuid "1e3d753c-f741-5eb7-bf53-02912366afb9")
 	)
 	(segment
-		(start 121.53 98.6)
+		(start 121.176447 98.246447)
 		(end 120.5927 97.6627)
 		(width 0.2)
 		(layer "B.Cu")
