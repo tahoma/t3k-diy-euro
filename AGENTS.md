@@ -315,10 +315,11 @@
   face, including their own part and either approved stuffing option. Check fitted bodies that
   extend past their footprints, such as the Seed3 over its sockets. Verify the printed glyphs
   against the assembly geometry as well as the solder-mask and silkscreen DRC checks.
-  Place a dot, triangle or bold asymmetric corner at the IC's actual pin-1 corner. Place a
-  silkscreen bar beyond the end of the land corresponding to the band or polarity mark on
-  the part. Give each stuffing option a clear cue. Verify the plotted marks against solder-mask
-  openings and the fitted package or socket body on its assembly face.
+  Place a dot, triangle or bold asymmetric corner beside the IC's actual pin-1 corner where it
+  remains visible with the part installed. Place a silkscreen bar beyond the end of the land
+  corresponding to the band or polarity mark on the part. Give each stuffing option a clear cue.
+  Compare the plotted marks with solder-mask openings and neighboring fitted bodies or sockets
+  on the assembly face.
 - Print the board name and version prominently and add a light-filled, labeled S/N field
   for a fine-tip permanent marker. On product PCBs use the face opposite the SMT assembly
   face: Processing B.SilkS, Mono and Stereo F.SilkS. Keep the marks clear of the fitted
@@ -349,6 +350,9 @@
   to validate a product circuit. Keep bench shunts, probes and alternate sources outside the
   matching block. Record the exact shared candidate and any unresolved product placement.
   Report results by tested circuit and part revision.
+- Seat the factory Seed3 headers in two separate through-hole 1 × 20 female socket strips.
+  Qualify factory pin engagement and PROG clearance with the selected stock parts before freezing
+  the Processing board.
 - Use the same [through-hole direct mating interface](docs/eurorack/dev-v1-board-interface.md)
   for Mono v1, Stereo v1 and processor-mated Dev v2. The working floorplan assigns all 50
   logical J1/J2 contacts to physical J1/J2/J3 (22/14/14). Preserve the signal identities and

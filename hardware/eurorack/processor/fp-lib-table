@@ -3,4 +3,5 @@
   (lib (name "T3K_Processor")(type "KiCad")(uri "${KIPRJMOD}/T3K_Processor.pretty")(options "")(descr "Trial processor connector footprints"))
 	(lib (name "T3K_Dev_Tuning")(type "KiCad")(uri "${KIPRJMOD}/../dev-v1-io/T3K_Dev_Tuning.pretty")(options "")(descr "Tunable passives and validated leaded alternatives"))
 	(lib (name "T3K_PhotoMOS")(type "KiCad")(uri "${KIPRJMOD}/../T3K_PhotoMOS.pretty")(options "")(descr "Panasonic PhotoMOS surface-mount land patterns"))
+	(lib (name "T3K_Product_Mates")(type "KiCad")(uri "${KIPRJMOD}/../T3K_Product_Mates.pretty")(options "")(descr "Product direct-mate placement candidates"))
 )

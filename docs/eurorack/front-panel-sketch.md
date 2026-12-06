@@ -7,7 +7,9 @@ Current layout and mechanical integration: [#20](https://github.com/tahoma/t3k-d
 
 Both panels put horizontal PROG at the bottom, PRESET and SEL together
 at the top, and GAIN / THRSH / VOL above LOW / MID / HIGH. Mono keeps
-SEL.CV between IN and OUT. Stereo puts SEL.CV in the top row.
+SEL.CV between IN and OUT. Stereo puts SEL.CV in the top row and pairs
+its audio jacks by channel. From left to right they read
+`IN.L`, `OUT.L`, `IN.R`, `OUT.R`.
 
 The six pots share row centers at **Y33.25 and Y49.25 mm**, with a
 16.00 mm pitch.
@@ -46,8 +48,7 @@ SunLED 2 mm through-hole indicator fit the modeled bypass row on both
 faces. Keep up/down toggle travel in the sketch. The LED nose sits just
 behind the face in a plain round drill.
 See the [compact bypass stack check](front-panel-z-stackup.md#compact-bypass-fit-on-both-bottom-prog-stacks)
-for the actual part drawings, pin reach and optical checks before
-changing the native PCBs.
+for the actual part drawings, pin reach and optical checks.
 
 ![Wide Mono and Stereo panels with horizontal PROG at the bottom](../../hardware/panel/concept/wide-placement/bottom-prog-fronts.png)
 
@@ -64,11 +65,10 @@ Both PRESET displays move up 1.20 mm for the 22-contact upper mate.
 The PROG center, screw pattern and rear envelope are provisional until the
 stock extender and rack clearance are checked. See the
 [shared placement and seating study](usb-c-adapter.md#shared-mechanical-placement-and-seating)
-for the connector, standoff and Seed3 coordinates. The native CAD transfer
-places those datums, compact bypass parts and the rest of the front
-hardware together after the mechanical review.
+for the connector, standoff and Seed3 coordinates. The [native placement review](board-mockups.md#native-product-placement) links those datums to the compact bypass parts and the rest of the front hardware in KiCad.
 [Editable artwork](../../hardware/panel/concept/wide-placement/bottom-prog-fronts.svg) ·
-[Study centers](../../hardware/panel/concept/wide-placement/bottom-prog.json)
+[Study centers](../../hardware/panel/concept/wide-placement/bottom-prog.json) ·
+[Native FR-4 plates and covered-copper artwork](../../hardware/eurorack/front-panels/README.md)
 
 ## Wide reference artwork and rack slots
 
@@ -158,8 +158,8 @@ The current bypass study labels the Mono switch-and-gate pair `BYP` and the Ster
 outlined squares and audio outputs use filled squares. This also identifies the
 jacks when rack hardware partly covers the outer audio legends, an accepted fit
 trade-off for the current layout. [Rack hardware and print proof](panel-print-requirements.md#rack-screw-head-clearance)
-Mono reads `IN`, `SEL.CV`, `OUT` across its bottom row.
-Stereo reads `IN.L`, `IN.R`, `OUT.L`, `OUT.R`. `IN.L` feeds both processing channels
+In the compact reference drawings, Mono reads `IN`, `SEL.CV`, `OUT`
+across its bottom row. Stereo reads `IN.L`, `IN.R`, `OUT.L`, `OUT.R`. `IN.L` feeds both processing channels
 when `IN.R` is unpatched.
 
 The compact reference centers are measured from each panel's upper-left corner.
