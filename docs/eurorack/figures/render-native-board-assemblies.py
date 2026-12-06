@@ -29,6 +29,34 @@ VIEWS = (
 )
 
 
+def darken_default_board_mask():
+    """Give the imported PCB body high contrast against the white silkscreen."""
+    kicad_green = (0.08, 0.20, 0.14)
+    studio_green = (0.014, 0.038, 0.026, 1.0)
+    adjusted = {}
+    for mesh in bpy.data.meshes:
+        if not mesh.name.partition(".")[0].endswith("_PCB"):
+            continue
+        for index, material in enumerate(mesh.materials):
+            if material is None or material.node_tree is None:
+                continue
+            shader = next((node for node in material.node_tree.nodes if node.type == "BSDF_PRINCIPLED"), None)
+            if shader is None or not all(
+                math.isclose(channel, expected, abs_tol=1e-5)
+                for channel, expected in zip(shader.inputs["Base Color"].default_value, kicad_green)
+            ):
+                continue
+            if material.name not in adjusted:
+                replacement = material.copy()
+                replacement.name = "Dark green PCB mask"
+                replacement.diffuse_color = studio_green
+                inputs = replacement.node_tree.nodes[shader.name].inputs
+                inputs["Base Color"].default_value = studio_green
+                inputs["Specular IOR Level"].default_value = 0.18
+                adjusted[material.name] = replacement
+            mesh.materials[index] = adjusted[material.name]
+
+
 def scene_bounds():
     return [
         obj.matrix_world @ Vector(corner)
@@ -56,6 +84,7 @@ def area_light(name, center, direction, size, power, scale):
 
 
 def render(model, output, view, exploded):
+    darken_default_board_mask()
     processor = None
     if exploded:
         processor = bpy.data.objects["Shared Processing + Seed3"]

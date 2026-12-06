@@ -225,7 +225,10 @@ The gaps in In1 AGND projection are mainly via antipads. The longest
 gap between transitions is 0.36 mm, and the path avoids In1 DGND.
 R2870 moves alongside the matching 22 kΩ R2858 pull-down on the shared
 CV shunt line. Both resistors retain their connections to the same nets.
-The new ties use 3.47 mm of F.Cu with no additional drills.
+The new ties use 3.47 mm of F.Cu with no additional drills. Moving the
+Processor ID bias ground drop clears the J3 edge escape for HIGH.CV
+presence. That signal runs 37.91 mm on B.Cu without a via. The nearby
+D25 startup-ID tap crosses on In2.Cu for 4.12 mm over In1.Cu AGND.
 
 Mono connects the buffered LOW pot normal from U700B to R3710. The
 40.52 mm run stays on the outer layers and leaves the short op-amp
@@ -245,6 +248,14 @@ escape, and the existing guarded SEL input retains its ground coverage.
 The C707/R3723 potentiometer reference damping branch connects in 18.19 mm.
 Its 12.10 mm In2.Cu segment stays beside connected AGND, with 0.274 mm
 from the routed copper to the M2 keepout.
+
+Mono connects the PCA9531 digit-switch control to Q1232. An extension to
+the In2.Cu DGND fill and three stitched local In1.Cu DGND patches keep the
+complete trace within 0.70 mm of the connected digital return. The route
+includes 4.22 mm and 10.16 mm of In2.Cu. The seven segment-to-display runs
+still need a shared escape past J1 and the pot field. The SEL.CV clamp at
+D1103 also connects on the outer layers after rerouting the neighboring
+Q1200 base. Its 8.05 mm branch stays within 0.70 mm of AGND.
 
 Stereo connects the SEL.CV analog 3.3 V and qualification supplies and
 ties the upper display-side DGND back to the main digital ground. The
@@ -269,12 +280,14 @@ via on the reference. The printed rear TP402 and its pad remain in place.
 Both U1101 cathode branches in the SEL qualification circuit now
 connect. They total 21.71 mm, using 1.75 mm of In2.Cu and four vias.
 Of that length, 21.52 mm stays within 0.80 mm of connected AGND.
+The left gate sense branch now connects in 6.11 mm, including a 4.89 mm
+In2.Cu crossover. Connected DGND stays within 0.65 mm of the entire route.
 
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
-| Processing |            107 |            50 |               0 |                    0 |
-| Mono       |            116 |            18 |               0 |                    0 |
-| Stereo     |             92 |            30 |               0 |                    0 |
+| Processing |            107 |            49 |               0 |                    0 |
+| Mono       |            116 |            16 |               0 |                    0 |
+| Stereo     |             92 |            29 |               0 |                    0 |
 
 Native KiCad DRC with refilled zones confirms the counts above. The
 [stencil exporter](../../tools/export_product_stencils.py) checks every
@@ -376,7 +389,9 @@ gap. The exploded views separate the boards by 20 mm for inspection. See
 the [working product stack](#working-product-stack) for faceplates,
 fasteners and the full under-Seed PROG cable envelope.
 
-Regenerate the native GLBs with KiCad and render with Blender. Set
+Use KiCad’s dark-green board and white silkscreen palette throughout the
+board gallery. The shared Blender renderer applies the same dark-green
+board material to the Dev boards, product boards and mated views. Set
 `KICAD10_3DMODEL_DIR` if the STEP library is installed outside its standard
 macOS location.
 
