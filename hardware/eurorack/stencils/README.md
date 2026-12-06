@@ -29,10 +29,10 @@ lands, slots or probe holes get paste apertures. That includes all ten pins of
 the Processor J5 rack power inlet. The closest stencil aperture is 0.30 mm from
 a through-hole mask opening, and the narrowest aperture is 0.60 mm. Processing
 also omits ten apertures for five explicitly DNP parts. The closest plated
-drill-to-paste gaps are 0.138 mm on Processing, 0.101 mm on Mono and 0.209 mm
-on Stereo. The Mono display-segment escape at R1235 remains a margin item
-before fabrication. Foil thickness and any aperture adjustments belong to
-the final CAM review.
+drill-to-paste gaps are 0.138 mm on Processing, 0.200 mm on Mono and 0.209 mm
+on Stereo. The Mono display-segment escape at R1235 now clears its aperture
+by 0.245 mm. Foil thickness and any aperture adjustments belong to the
+final CAM review.
 
 Regenerate with KiCad 10 on the path. The [exporter](../../../tools/export_product_stencils.py)
 checks the actual flashes against the intended population, rejects any via

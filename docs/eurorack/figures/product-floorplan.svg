@@ -94,7 +94,7 @@
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(33.730 38.500) rotate(-90)"><title>C1222 · Preset display and driver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(25.630 115.000) rotate(-90)"><title>D1101 · Guarded input and buffer</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(49.330 109.300) rotate(-90)"><title>R1119 · Plug detection and panel flag</title></rect>
-<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(31.630 45.400) rotate(-0)"><title>R1235 · Preset display and driver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(31.630 45.450) rotate(-0)"><title>R1235 · Preset display and driver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(36.730 132.400) rotate(-180)"><title>R1122 · Plug detection and panel flag</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(44.230 105.400) rotate(-90)"><title>R1121 · Plug detection and panel flag</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(28.030 46.600) rotate(-0)"><title>R1236 · Preset display and driver</title></rect>
@@ -237,7 +237,7 @@
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(109.800 38.700) rotate(-90)"><title>R2914 · Reference and rail qualification</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(105.600 37.500) rotate(-90)"><title>R2901 · Reference and rail qualification</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(102.200 86.300) rotate(-0)"><title>C1 · Seed3 carrier and power</title></rect>
-<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(109.800 42.300) rotate(-90)"><title>R2911 · Reference and rail qualification</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(111.500 37.500) rotate(90)"><title>R2911 · Reference and rail qualification</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(82.400 142.700) rotate(-0)"><title>R3 · Seed3 carrier and power</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(95.400 41.300) rotate(-0)"><title>R2908 · Reference and rail qualification</title></rect>
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(104.200 71.100) rotate(-180)"><title>C83 · Rack power</title></rect>

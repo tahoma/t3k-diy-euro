@@ -119,8 +119,9 @@ Its added In2.Cu segments total 19.9 mm and the longest is 6.7 mm.
 The J1.1 pad thermal rotates 45° to restore two spokes in both AGND pours.
 
 Processing routes all three encoder signal paths after moving six resistors
-toward J2. The encoder A pull-up still needs a 3.3 V escape with more paste
-clearance. The DNP capacitors stay where they are. The raw A, B and push
+toward J2. The R60 encoder A pull-up connects to 3.3 V with 0.200 mm of
+drill-to-paste clearance. The two neighboring encoder traces were adjusted
+locally. The DNP capacitors stay where they are. The raw A, B and push
 routes use 4.02, 12.73 and 4.16 mm of In2.Cu. Their filtered paths use
 12.69, 0 and 30.38 mm there. Review the longer escapes and their returns
 before fabrication. The right-codec signal traces and their nearest
@@ -132,8 +133,12 @@ and the Q1231 base branch use local In2.Cu escapes of about 6.3, 4.3, 4.7 and
 4.6 mm. A dedicated return keeps J1.22 DGND linked after the display fanout
 changes. Mono’s SEL.CV sum still needs a shorter route and guard review.
 Via moves and reroutes clear the paste apertures. Several branches remain
-open where the drills need a new escape. The closest remaining Mono site
-is about 0.10 mm from the segment E aperture at R1235.
+open where the drills need a new escape. The tight Mono site
+was the display segment E via at R1235. Moving the via and shifting R1235
+by 0.050 mm gives it 0.245 mm of clearance. The display 3.3 V supply
+uses a 0.35 mm wide In2.Cu trunk outside the existing digital ground fill.
+A short F.Cu rail crossing frees the local Q1232 gate-bias route. The new
+2.71 mm B.Cu gate branch has DGND beneath its full run.
 
 Stereo groups its SEL.CV summing parts. The 17.79 mm summing-node tree stays on
 B.Cu over AGND without vias. Stereo also advances display, control and analog
@@ -142,14 +147,26 @@ U1104's analog return. The stencil corrections also reopen routes for safer
 via escape. The 1.27 mm pitch of the display-side mate leaves too little
 clearance between pads for a 0.20 mm trace. Taking the display wires around
 the fixed mate requires reflowing the adjacent pot-signal routes.
-Processing still needs shorter local CV feedback paths and more connector
-escapes. Check reference continuity at the remaining layer transitions.
+Stereo now connects switched 5 V and its previously separate digital ground
+regions. The regulated trunk uses 26.10 mm on In2.Cu. An outer-layer stitch
+links the digital returns. The left bypass comparator and upper display
+supply gain local branches without new inner-layer signals.
+
+Processing connects the HIGH PhotoMOS LED drive, the D2900 qualifier
+branch and the rail qualifier output. The LED and D2900 routes use 9.08 mm
+and 12.83 mm of In2.Cu, with individual sections of at most 3.86 mm and
+4.72 mm, respectively. Moving R2911 near the rack power header gives the
+qualifier output a direct 11.08 mm run on F.Cu. The attenuated MID signal
+routes on the outer layers and a 4.53 mm DGND stitch restores the J5 return
+after refill. About 32.70 mm of the 44.34 mm MID route projects over AGND.
+Review the remaining reference transitions and local CV feedback paths
+before releasing the layout.
 
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
-| Processing |            107 |            71 |               0 |                    0 |
-| Mono       |            116 |            32 |               0 |                    0 |
-| Stereo     |             92 |            55 |               0 |                    0 |
+| Processing |            107 |            66 |               0 |                    0 |
+| Mono       |            116 |            30 |               0 |                    0 |
+| Stereo     |             92 |            51 |               0 |                    0 |
 
 Native KiCad DRC with refilled zones confirms the counts above. The
 [stencil exporter](../../tools/export_product_stencils.py) checks every
