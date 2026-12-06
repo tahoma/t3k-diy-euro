@@ -423,9 +423,25 @@ from the existing qualification 5 V rail. Local GAIN and THLD routing
 adjustments keep both input paths connected. The left audio copper is
 unchanged, and the closest new via drill is 0.283 mm from paste.
 
+LOW relay output U2806.5 now reaches R2845.1. The 70.71 mm run
+uses the left edge and two In2 crossings totaling 8.51 mm. The
+local relay-control branch stays connected. About 2.4 mm of the
+new rear trace projects onto the In1 digital return boundary.
+Check LOW.CV noise and settling with digital activity during
+powered qualification.
+
+The THLD receiver’s C2803 now sits 3.3 mm from U2803’s supply pad,
+freeing its former site in the central fanout. The new decoupler uses
+an existing 2.8 V feed with its own nearby analog ground stitch.
+The right process LED reroute stays on the front. Refilled In1 ground
+coverage remains essentially the same beneath the four codec routes.
+Refill removes about 0.28 mm of projected In2 return at an existing
+left-output crossing, where nearby return copper still surrounds the
+crossing. Include this area in powered audio checks.
+
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
-| Processing |            107 |            17 |               0 |                    0 |
+| Processing |            107 |            16 |               0 |                    0 |
 | Mono       |            116 |             0 |               0 |                    0 |
 | Stereo     |             92 |            29 |               0 |                    0 |
 
