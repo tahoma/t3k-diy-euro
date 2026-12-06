@@ -417,8 +417,8 @@ At 500 and 1,000 builds, these are the other component pricing assumptions.
 One stock factory-terminated extender available in single quantities mounts
 directly to the product faceplate using catalog fasteners. Price the exact assembly
 after the [bottom-PROG fit study](usb-c-adapter.md#under-seed-ribbon-return)
-and cable qualification. Include the standoff and two button-head screws
-when updating the common hardware subtotal. The connector allowances above
+and cable qualification. Include one Würth `970100244` standoff and two
+Bossard `1726552` button-head screws when updating the common hardware subtotal. The connector allowances above
 still describe the two old logical connector groups. Reprice from the three
 exact mating pairs and factory-header sockets selected for the working stack.
 

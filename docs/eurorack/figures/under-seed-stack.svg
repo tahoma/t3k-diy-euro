@@ -95,10 +95,10 @@
 <circle cx="908.71" cy="419.45" r="9.82" fill="#a3b2c1" opacity="0.39"/>
 <rect x="760.49" y="443.51" width="40.43" height="53.71" fill="none" stroke="#607b91" stroke-dasharray="2.5 2" opacity=".55"/>
 <circle cx="780.70" cy="473.35" r="9.82" fill="#a3b2c1" opacity="0.39"/>
-<rect x="806.69" y="443.51" width="40.43" height="53.71" fill="none" stroke="#607b91" stroke-dasharray="2.5 2" opacity=".55"/>
-<circle cx="826.90" cy="473.35" r="9.82" fill="#a3b2c1" opacity="0.39"/>
 <rect x="852.89" y="443.51" width="40.43" height="53.71" fill="none" stroke="#607b91" stroke-dasharray="2.5 2" opacity=".55"/>
 <circle cx="873.10" cy="473.35" r="9.82" fill="#a3b2c1" opacity="0.39"/>
+<rect x="806.69" y="443.51" width="40.43" height="53.71" fill="none" stroke="#607b91" stroke-dasharray="2.5 2" opacity=".55"/>
+<circle cx="826.90" cy="473.35" r="9.82" fill="#a3b2c1" opacity="0.39"/>
 <rect x="899.09" y="443.51" width="40.43" height="53.71" fill="none" stroke="#607b91" stroke-dasharray="2.5 2" opacity=".55"/>
 <circle cx="919.30" cy="473.35" r="9.82" fill="#a3b2c1" opacity="0.39"/>
 <circle cx="780.70" cy="527.25" r="9.82" fill="#a3b2c1" opacity="0.39"/>
@@ -145,7 +145,7 @@
 <rect x="123.85" y="923.38" width="738.30" height="8.56" rx="1" fill="#4f8576" stroke="none" opacity="1"/>
 <rect x="865.60" y="878.44" width="55.20" height="107.00" rx="1" fill="#8b99a8" stroke="none" opacity="1"/>
 <rect x="79.00" y="985.44" width="886.65" height="8.56" rx="1" fill="#44586d" stroke="none" opacity="1"/>
-<rect x="343.96" y="869.88" width="34.50" height="53.50" rx="1" fill="#79588c" stroke="none" opacity="1"/>
+<rect x="347.41" y="869.88" width="27.60" height="53.50" rx="1" fill="#79588c" stroke="none" opacity="1"/>
 <rect x="349.13" y="931.94" width="24.15" height="6.95" rx="1" fill="#79588c" stroke="none" opacity="1"/>
 <rect x="349.13" y="854.37" width="24.15" height="6.95" rx="1" fill="#79588c" stroke="none" opacity="1"/>
 <text x="381.21" y="903.00" font-size="14" font-weight="700" fill="#182c43">M2 standoff (projected)</text>

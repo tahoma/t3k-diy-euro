@@ -57,19 +57,42 @@ distribution, display-switching separation and soldering and probe access.
 Native KiCad DRC reports zero schematic-parity findings and zero pad shorts
 or drill separation errors. The open items reflect the unrouted floorplan.
 
-| Board      | Open items | Outstanding physical DRC findings                                      |
-| ---------- | ---------- | ---------------------------------------------------------------------- |
-| Processing | 444        | None                                                                   |
-| Mono       | 330        | RV701 tab to board edge is 0.430 mm against the 0.500 mm rule          |
-| Stereo     | 419        | D1200/J21, D1210/J27 and SW31/J1101 courtyard overlaps, and H102/RV705 |
+| Board      | Unrouted connections | Physical geometry errors |
+| ---------- | -------------------: | -----------------------: |
+| Processing |                  444 |                        0 |
+| Mono       |                  330 |                        0 |
+| Stereo     |                  419 |                        0 |
 
-The Stereo findings are planar checks. Verify the LED/jack and encoder/jack bodies
-and the standoff/tool clearance at RV705 in the assembled geometry. The
-rear projection puts the display lands 1.365 mm from J1 on both boards and
-the Stereo right gate land 0.570 mm from J3. These distances describe the
-native XY layout. Check component height, terminals and solder tails against
-the actual mating stack. Repair the Mono edge clearance or justify a specific
-rule change. Resolve or document the placement findings before starting #36.
+The Mono GAIN pot’s isolated RV701 tab has a 2.72 × 2.70 mm land around its
+existing 1.10 × 1.80 mm plated slot. The land has 0.70 mm nominal edge clearance
+against a 0.50 mm rule, with at least 0.45 mm nominal annular ring. The
+drill, panel registration and routed outline stay as specified in the placement
+checkpoint. Check the inherited product plated slots against the selected fab
+process under [#37](https://github.com/tahoma/t3k-diy-euro/issues/37).
+
+Stereo J21, J27 and J1101 use courtyards with 0.35 mm lateral allowance per side
+around the Qingpu drawing’s nominal 9.00 mm body. The longitudinal terminal
+allowance stays in the courtyard. The two LED/gate pairs have 0.10 mm nominal
+courtyard clearance and the encoder/SEL.CV pair 0.20 mm. The corresponding
+nominal body gaps are 0.75 mm and 1.70 mm. Check the body width, raised LED fit,
+and solder access on the assembled coupon.
+[Qingpu drawing](https://www.taydaelectronics.com/datasheets/files/w-qp-518ma_drawings.pdf)
+
+Stereo RV705 follows the installed body and tab near H102, with 0.25 mm nominal
+clearance from the courtyard to the standoff drill. Both stacks use the stock
+4 mm across-flats Würth standoff. It clears the nearest I/O pad by 0.64 mm
+nominal at any clocking, or about 0.39 mm after a 0.25 mm allowance for
+mounting-hole play, registration, spacer variation and solder fillet. The
+button head has 0.70 mm nominal clearance to the Stereo pot. Install with a
+straight 1.3 mm hex key before fitting the faceplate. Route RV705.1 to the
+west, away from the Ø5.90 mm keepout. Verify the hardware and solder-tail fit
+in [#111](https://github.com/tahoma/t3k-diy-euro/issues/111) and
+[#107](https://github.com/tahoma/t3k-diy-euro/issues/107).
+[Standoff hardware](usb-c-adapter.md#shared-mechanical-placement-and-seating)
+
+The rear projection puts the display lands 1.365 mm from J1 on both boards
+and the Stereo right gate land 0.570 mm from J3. These are native XY
+clearances. Verify the terminal and solder-tail clearances in the mated stack.
 The 2.40 mm Mono name uses the strip below the upper controls. Its
 9.20 × 3.00 mm writable serial field sits lower on the board beside SW1.
 The 2.20 mm Processing name is high on its rear, beside the rack inlet.
