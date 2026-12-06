@@ -41,14 +41,24 @@ the supplies. The lower-right DGND fill uses a short B.Cu link past the −12 V
 trunk. Both ground nets connect in native DRC. Powered rail drop and ripple
 checks remain in [#14](https://github.com/tahoma/t3k-diy-euro/issues/14).
 
-The first paired signal pass connects J1.2 and J1.6 to the left audio stage on
-Processing and to the audio jacks on Mono. It uses F.Cu on both boards.
-Processing's audio tracks avoid the DGND plane boundary. Mono separates the
-input and output runs on opposite sides of the jack field. The remaining
-Mono returns, the Processor's 2.5 V CV bias reference and other signal routes
-are open. There are 266 open connections on Processing and 328 on Mono,
-with zero schematic parity findings. Copper near the bottom PROG reliefs
-stays provisional under [#21](https://github.com/tahoma/t3k-diy-euro/issues/21).
+The paired left-audio routes connect J1.2 and J1.6 to the Processing audio stage
+and to the Mono jacks. They use F.Cu and avoid Processing's DGND plane boundary.
+Mono routes the input and output on opposite sides of the jack field. Its In1.Cu
+AGND plane returns both jack sleeves and the unused right-input termination to
+J1. AGND lies continuously beneath both audio traces between the terminal
+antipads. The In1 plane stays at least 1.00 mm from the Mono PROG notch.
+Mono's digital returns remain open. NT1 on Processing remains the sole
+AGND–DGND bond.
+
+On Processing, all 16 pads of the 2.5 V CV bias net connect to U2902 using F.Cu
+and B.Cu with four layer changes. A local AGND stitch supports the layer
+transition near the receiver circuits. The short source escape over In1 DGND
+has AGND underneath on In2. The gaps in combined AGND coverage are at via
+antipads. Check bias settling and noise on hardware.
+
+Native DRC finds zero physical errors and zero schematic parity findings.
+Processing has 251 open connections and Mono has 269. Copper near the unchanged
+bottom PROG reliefs stays provisional under [#21](https://github.com/tahoma/t3k-diy-euro/issues/21).
 
 Dev v1 and Dev v2 views use their separate KiCad layouts. The Dev v2 mating
 transfer is tracked in [#112](https://github.com/tahoma/t3k-diy-euro/issues/112).
