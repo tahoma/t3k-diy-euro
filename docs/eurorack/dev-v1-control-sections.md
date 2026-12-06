@@ -51,11 +51,14 @@ The three unipolar pots use AGND at their low end. The EQ pots use the
 negative reference at their low end. The buffers run from protected analog rails.
 [Onboard pot reference sheet](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-pot-reference.kicad_sch)
 
-Each channel has separate probe posts for the raw jack/wiper signal and
-the return side of its ADC shunt. Keep the shunts open for first power.
-A 47 kΩ pull-down defines each disconnected Seed ADC. Raw test nodes can
-carry rack voltage. Use the Seed-side shunt pins for the bounded stock
-smoke stimulus.
+Each channel has probe posts for the raw jack/wiper signal and the
+conditioned receiver output. On the three-pin ADC selector, pin 1 is
+the receiver, pin 2 is the Seed ADC, and pin 3 is the 47 kΩ bench
+pull-down. Fit a single shunt on 1–2 to exercise the product transfer
+or on 2–3 to bias the isolated ADC to ground. Change shunts with all
+power off. For an external stock-smoke stimulus, leave the selector open
+and drive pin 2 from the qualified harness. Raw test nodes carry rack
+voltage.
 
 | Parameter | Raw signal post | Conditioned return post | ADC shunt |
 | --------- | --------------- | ----------------------- | --------- |
@@ -105,10 +108,10 @@ before the Seed-side guard. Keep the 2.2 MΩ summing node inside the
 guarded buffer area. Keep the A6 shunt JP1101 and D26 shunt JP1102
 open for first power and stock firmware.
 
-Keep the original ADC shunts open during the split tests. Their
-Seed-side pins remain the entry points for bounded stock firmware
-stimulus. Close each split shunt after both halves pass independently
-to check transfer under the real receiver load. Validate the connector
+Use 2–3 at each ADC selector during split tests with a powered Seed,
+except where a qualified external stimulus drives the isolated pin 2.
+Close each split shunt after both halves pass independently, then select
+1–2 to measure the receiver transfer with the product ADC load. Validate the connector
 and return path on the mated pair in [#128](https://github.com/tahoma/t3k-diy-euro/issues/128).
 
 ## Protected conditioning at the bench
@@ -128,12 +131,15 @@ driver pulls the J111 gates negative during the same interval.
 [Bipolar receiver](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-protected-cv-bipolar.kicad_sch) ·
 [Shared supply guard](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-cv-receiver-supply.kicad_sch)
 
-SEL.CV uses a separate 3.0 V buffer, low-leakage input clamps and output
-isolation. D26 comes from a separate comparator on the switch contact
-and isolated Seed-rail driver. Keep JP2900 (CV GUARD ARM), all seven
-Seed ADC shunts and the D26 shunt open before first power. Use a
-surrogate ADC load to measure fault, turn-off and rail sequencing before
-enabling any Seed connections. Qualify ±15 V inputs, mixed power, plug
+SEL.CV uses the product 3.0 V buffer and low-leakage input clamps.
+The jack detector drives a 3.0 V panel-presence flag through its
+PhotoMOS. The shared CV rail qualifier drives the analog relay and
+default-on ADC shunt. The SN74LVC1G98 gate U1107 qualifies the panel
+flag with the same core rail-good condition used on Processing before
+asserting D26. JP1101 and JP1102 independently isolate the analog and
+presence outputs from Seed3. Leave those shunts and JP2900 (CV GUARD
+ARM) open at first power. Measure fault, turn-off and rail sequencing
+on the guarded side with the Seed connections isolated. Qualify ±15 V inputs, mixed power, plug
 transitions, settling and patched 0 V separately in
 [#106](https://github.com/tahoma/t3k-diy-euro/issues/106) and
 [#109](https://github.com/tahoma/t3k-diy-euro/issues/109).

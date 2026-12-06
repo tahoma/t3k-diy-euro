@@ -28,9 +28,9 @@ socket. The first-power audio build uses a socket at U20. In the full
 fixture, leave U1701 and U1720 empty until the MIDI and Select Bus
 experiments are exercised. Check that the received parts seat fully and that there is
 room to lift each DIP before wiring the neighboring probes. Use the
-socketed circuit for the SEL.CV leakage and slot-selection checks. For
-U1230, inspect the SOIC joints and the orientation of pin 1. Leave the
-other land set empty. Verify the U1701 socket assembly against the MIDI isolation boundary
+socketed analog circuit for the SEL.CV leakage and slot-selection
+checks. Inspect the front SMT lands and pin-1 orientation at U1230,
+U1107 and Q1232. Verify the U1701 socket assembly against the MIDI isolation boundary
 when enabling that optional circuit.
 
 | Circuit                     | Initial state and stock compatibility                                                                                                                                                            |
@@ -44,7 +44,7 @@ when enabling that optional circuit.
 | Panel ID                    | JP10 open during inspection. The stock application reads six ADCs and ignores this ID. After the section is checked, fit one JP10 shunt at 1–2 for Dev code 0x0 if capturing the ID measurement. |
 | Parameter and SEL.CV splits | Leave JP2701–JP2707 open during inspection, first power and stock smoke. The ADC and presence shunts remain independent.                                                                         |
 | Plug detection              | Leave JP3000 and JP3001–JP3008 open for first power and stock smoke. Fit JP3000 after checking the detector rail, then exercise the eight outputs from their isolated shunt pins.                |
-| Parameter ADCs              | Leave all six links in the ADC table below open until the isolated source or stock-compatible harness has been checked. Leave external CV jacks empty for the first smoke.                       |
+| Parameter ADCs              | Start with the receivers isolated. Use 2–3 for the 47 kΩ pull-down or remove the shunt to connect a qualified source to pin 2. Leave CV jacks empty for the first smoke.                         |
 
 Confirm references, pad numbers and shunt orientation against the assembled variant.
 The [split-jumper table](dev-v1-control-sections.md#io-and-processing-split-jumpers)
@@ -206,7 +206,7 @@ is a bench starting point where the table calls for 0.5. Treat 1.65 V as an
 illustration for a 3.3 V converter full-scale reference, then verify actual
 voltages and, where available, reported samples on the received hardware.
 
-| Panel control | Stock ADC / Seed header | Open link | Stock smoke starting value                                                                                  |
+| Panel control | Stock ADC / Seed header | Selector  | Stock smoke starting value                                                                                  |
 | ------------- | ----------------------- | --------- | ----------------------------------------------------------------------------------------------------------- |
 | GAIN          | A0 / H22                | JP900     | 0.5 full scale gives unity input gain because stock applies twice the ADC value.                            |
 | VOL           | A1 / H23                | JP960     | 0.5 full scale initially. The ADC value scales both dry and processed audio. Raise with headroom if needed. |
@@ -215,29 +215,52 @@ voltages and, where available, reported samples on the received hardware.
 | HIGH          | A4 / H26                | JP1032    | 0.5 full scale gives nominally flat treble EQ.                                                              |
 | THRSH         | A5 / H27                | JP930     | 0 V to AGND disables the gate. Stock uses a gate-off threshold of at most 0.02 full scale.                  |
 
-The 47 kΩ Seed-side pull-downs drive the disconnected ADCs toward zero.
-That is useful for isolation, but an all-open bank makes GAIN and VOL zero.
-A stock audio smoke needs a deliberate bounded stimulus on GAIN, VOL and the
-three EQ channels. Full CCW on an uncalibrated conditioner can leave A5 above
-the stock gate-off zone. Measure A5 directly or use the reviewed zero reference.
+Fit one shunt on 2–3 to park an ADC at ground through 47 kΩ. Start the
+stock audio smoke with a deliberate bounded stimulus on GAIN, VOL and the
+three EQ channels. Keep unused ADCs parked. Use an isolated, verified zero
+reference on A5 or check that its parked reading is in the stock gate-off
+zone before enabling audio.
 
 Prefer a qualified, measured conditioner for pot testing. For the first
 fixed-level run, use a reviewed passive divider harness derived from the
 qualified Seed analog rail and referenced to AGND, or an isolated tracking
 test source with equivalent behavior. Verify that every temporary source
 follows the analog rail through startup and shutdown, remains within the ADC
-voltage range, and can settle with the 47 kΩ load and ADC sampling. Budget
-divider and probe loading on the Seed analog rail at TP4/H21. With all power off, use continuity to
+voltage range, and can settle with ADC sampling. Budget divider and
+probe loading on the Seed analog rail at TP4/H21. With all power off, use continuity to
 identify the Seed-side pin 2 of the corresponding ADC header before
 connecting the harness. Keep its shunt open so only the temporary source
 can drive the ADC. Tie A5 to AGND only at this isolated test node. Leave every
 raw jack signal disconnected from the source and ADC.
 
-Close a channel link for a pot sweep only after removing its temporary
-source and checking the actual conditioner in the powered, unpowered and
-partial-power states. Record fixed-input smoke and pot sweeps separately.
+Fit the 1–2 receiver shunt for a pot sweep only after removing the
+temporary source and checking the conditioner in powered, unpowered and
+partial-power states. In this position the bench pull-down has no
+connection to the Seed ADC. Record fixed-input smoke and pot sweeps separately.
 The [section drawing and refs](dev-v1-control-sections.md#standalone-parameter-input-draft)
 identify the raw-signal and conditioned-return probe posts.
+
+## Product circuit checks on Dev v1
+
+Run these checks with the Eurorack test firmware after passing the stock pedal
+smoke test. Record which package and stuffing option was fitted.
+
+1. Use the shared PCA9531D driver at I²C address `0x60`. Walk A–G on both digits
+   and alternate 11, 22 and 61 to check digit order, blanking and ghosting.
+   Confirm that the row-select polarity and timing work with the Dev v2, Mono
+   and Stereo configuration. The decimal points are unused.
+2. Set each of the six parameter selectors to 2–3 and confirm the receiver is
+   isolated and the ADC has a defined ground bias through 47 kΩ. Power down,
+   move each selector to 1–2 and verify the product transfer for pot and CV.
+   Check that the third pin is isolated from the ADC in this position.
+3. With JP1101 and JP1102 open, probe A6 and D26 on the receiver sides while
+   sequencing the rack and Seed rails in both orders. Verify that D26 asserts
+   only with the product panel flag and core qualification. After validating
+   safe levels, close both links and verify that D26 distinguishes unplugged
+   from patched 0 V. Sweep all 61 centers with a 1 kΩ source and check the
+   4.0 µA input-current limit, step stability and unplug behavior.
+
+Record the results in [#109](https://github.com/tahoma/t3k-diy-euro/issues/109).
 
 ## Stock mono audio and four-slot bank
 
