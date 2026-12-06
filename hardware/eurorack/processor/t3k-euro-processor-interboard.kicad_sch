@@ -1844,7 +1844,7 @@
         (uuid "96dfbed0-6ab4-567e-94f7-eddaf86bb11a")
         (property "Reference" "C62" (at 226.06 149.86 0) (effects (font (size 1.1 1.1))))
         (property "Value" "10 nF" (at 226.06 152.40 0) (effects (font (size 1.1 1.1))))
-        (property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" (at 220.98 151.13 0) (effects (font (size 1.27 1.27)) (hide yes)))
+        (property "Footprint" "T3K_Processor:C_0603_1608Metric_HandSolder_NoPaste" (at 220.98 151.13 0) (effects (font (size 1.27 1.27)) (hide yes)))
         (property "Datasheet" "" (at 220.98 151.13 0) (effects (font (size 1.27 1.27)) (hide yes)))
         (property "Description" "Optional edge filter. Confirm with encoder and firmware timing." (at 220.98 151.13 0) (effects (font (size 1.27 1.27)) (hide yes)))
         (pin "1" (uuid "35569de6-3210-5f77-a22c-4f7a0a4550ee"))

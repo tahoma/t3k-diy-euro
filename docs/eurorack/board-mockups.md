@@ -381,8 +381,8 @@ The selector's filtered ADC node now reaches J30.28. Its 41.44 mm
 route uses 3.18 mm of In2.Cu. A separate crossing keeps left bypass
 presence connected and preserves both outer lands and the plated drill
 at each Seed3 socket pad. The relocated right codec output segment
-remains over In1 AGND for its full 36.20 mm. The upstream selector
-relay connections remain open.
+remains over In1 AGND for its full 36.20 mm. The buffered panel
+input still needs its connection to the selector relay.
 
 The reserved LOW.CV presence line now reaches J30.9. It uses 28.74 mm
 on the front and a 12.67 mm In2 escape. A local −12 V jog on In2 keeps
@@ -492,9 +492,24 @@ return over the 9.10 mm where the new path displaces secondary In2
 fill. Include the LOW filter, rail behavior and audio return in
 powered CV qualification.
 
+The LOW relay’s U2806.6 now reaches the C2806/R2844 filter.
+The route adds seven vias and 64.61 mm on In2. A short 0.28 mm
+neck preserves the +12 V feed. Local jogs preserve the shunt,
+adjacent LOW output, VOL ADC and left process command. Check LOW
+settling with the rail and bypass controls active.
+
+The selector relay’s U1103.3 now reaches R1112.1. Panel ID runs
+between R1112’s pads on F.Cu. U1106 moves closer to its local logic
+load. Its panel-presence input branches from an existing via, leaving
+the paste aperture clear. A 0.16 mm same-layer jog clears the
+presence route at the right codec output, which retains In1 analog
+ground throughout the jog. The optional encoder push filter C62
+moves to the rear near its existing push trace. It uses the same
+0603 no-paste land as C60 and stays DNP in standard builds.
+
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
-| Processing |            107 |            10 |               0 |                    0 |
+| Processing |            107 |             8 |               0 |                    0 |
 | Mono       |            116 |             0 |               0 |                    0 |
 | Stereo     |             92 |            29 |               0 |                    0 |
 

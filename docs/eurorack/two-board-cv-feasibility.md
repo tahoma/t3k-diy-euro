@@ -82,11 +82,11 @@ right codec-output route still needs length and transition review.
 The Processing left audio reflow puts both inverting summing paths
 entirely on F.Cu above In1 AGND. The input summing net is 27.74 mm and
 the output summing net is 15.36 mm. Both are via-free, and the two
-Seed codec branches are connected. Optional encoder filter C62 uses
-a hand-solderable 0603 land beside the Seed push input. Its 1.92 mm
-F.Cu signal tap and 2.21 mm ground trace connect it to the header
-pin and In1 DGND. The schematic retains the 10 nF value and DNP
-status. A compact placement trial closed 54 local CV feedback and
+Seed codec branches are connected. The optional 10 nF encoder push
+filter C62 connects to the existing push trace on B.Cu using a
+hand-solderable 0603 land with no paste apertures. C62 stays DNP in
+standard builds. See the [current routing checkpoint](board-mockups.md).
+A compact placement trial closed 54 local CV feedback and
 bias links and 14 local left-audio links on F.Cu. Its staged pass still
 had 135 opens. The main constraint is getting the long runs out of
 J1/J2 and around the lower edge of the PROG cutout. The active
