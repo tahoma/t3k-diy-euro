@@ -16,7 +16,9 @@ BOARDS = (
     ("stereo-v1-io", "euT3Ks Stereo v1", "Panel side", "Processing side"),
 )
 PALETTE = {"Fab": "#e1efe7", "Courtyard": "#639889"}
-EDGE = "#9db7a9"
+EDGE = "#13382e"
+BOARD = "#18483a"
+GUTTER = "#f6eddd"
 
 
 def node(parent, tag, **attrs):
@@ -54,12 +56,42 @@ def prepare_layer(path, color, references):
 
 
 def plot_faces(board, output):
-    subprocess.run([
-        "kicad-cli", "pcb", "export", "svg", "--mode-multi",
-        "--fit-page-to-board", "--exclude-drawing-sheet", "--layers",
-        "F.CrtYd,F.Fab,B.CrtYd,B.Fab", "--common-layers", "Edge.Cuts",
-        "-o", str(output), str(board),
-    ], check=True, stdout=subprocess.DEVNULL)
+    command = ["kicad-cli", "pcb", "export", "svg", "--mode-multi",
+               "--fit-page-to-board", "--exclude-drawing-sheet"]
+    for options in (
+        ("--layers", "F.CrtYd,F.Fab,B.CrtYd,B.Fab", "--common-layers", "Edge.Cuts"),
+        ("--layers", "Edge.Cuts", "--drill-shape-opt", "0"),
+    ):
+        subprocess.run([*command, *options, "-o", str(output), str(board)],
+                       check=True, stdout=subprocess.DEVNULL)
+
+
+def board_outline(path):
+    plot = ET.parse(path).getroot()
+    number = r"(-?\d+(?:\.\d+)?)"
+    line = re.compile(rf"M\s*{number}\s+{number}\s+L\s*{number}\s+{number}\s*")
+    edges = set()
+    for item in plot.iter(f"{{{SVG}}}path"):
+        matched = line.fullmatch(item.get("d", ""))
+        if not matched:
+            raise ValueError(f"{path.name} contains a non-linear Edge.Cuts item")
+        ax, ay, bx, by = map(float, matched.groups())
+        edges.add(tuple(sorted(((ax, ay), (bx, by)))))
+    if not edges:
+        raise ValueError(f"{path.name} has no outline")
+    first, second = min(edges)
+    edges.remove((first, second))
+    ring = [first, second]
+    while edges:
+        neighbors = [edge for edge in edges if ring[-1] in edge]
+        if len(neighbors) != 1:
+            raise ValueError(f"{path.name} does not form a single closed perimeter")
+        (edge,) = neighbors
+        edges.remove(edge)
+        ring.append(edge[1] if edge[0] == ring[-1] else edge[0])
+    if ring[-1] != ring[0]:
+        raise ValueError(f"{path.name} has an open perimeter")
+    return ring[:-1]
 
 
 def draw_board(sheet, index, work, design):
@@ -67,20 +99,27 @@ def draw_board(sheet, index, work, design):
     board = HARDWARE / name / f"t3k-euro-{name}.kicad_pcb"
     references = set(re.findall(r'\(property "Reference" "([^"]+)"', board.read_text()))
     plot_faces(board, work)
+    outline = board_outline(work / f"{board.stem}-Edge_Cuts.svg")
     center = 256 + index * 512
+    scale = 4.20
     label(sheet, center, 129, 26, title, weight=700)
     for face, side, offset in (("F", front, -123), ("B", back, 123)):
         cap = f"{side} · {face}.Cu"
         label(sheet, center + offset, 166, 17, cap, "#416059")
-        tile = node(sheet, "rect", x=center + offset - 113, y=184, width=226,
-                    height=502, rx=10, fill="#18483a", stroke="#13382e")
-        tile.set("aria-hidden", "true")
-        for layer, color in (("Courtyard", PALETTE["Courtyard"]), ("Fab", PALETTE["Fab"])):
-            plot = prepare_layer(work / f"{board.stem}-{face}_{layer}.svg", color, references)
-            _, _, width, height = map(float, plot.get("viewBox").split())
-            scale = 4.20
+        node(sheet, "rect", x=center + offset - 113, y=184, width=226,
+             height=502, rx=10, fill=GUTTER, stroke="#decaae")
+        plots = [prepare_layer(work / f"{board.stem}-{face}_{layer}.svg", PALETTE[layer], references)
+                 for layer in ("Courtyard", "Fab")]
+        view, following = (plot.get("viewBox") for plot in plots)
+        if view != following:
+            raise ValueError(f"{title} {face} plots have different coordinate frames")
+        _, _, width, height = map(float, view.split())
+        left, top = center + offset - width * scale / 2, 194
+        points = " ".join(f"{left + x * scale:.4f},{top + y * scale:.4f}" for x, y in outline)
+        node(sheet, "polygon", points=points, fill=BOARD, stroke=EDGE, **{"stroke-width": 1.5})
+        for plot in plots:
             plot.attrib.update({
-                "x": str(center + offset - width * scale / 2), "y": "194",
+                "x": str(left), "y": str(top),
                 "width": str(width * scale), "height": str(height * scale),
             })
             sheet.append(plot)
@@ -97,7 +136,7 @@ def main():
     with TemporaryDirectory(prefix="t3k-footprint-plots-") as scratch:
         for index, design in enumerate(BOARDS):
             draw_board(sheet, index, Path(scratch), design)
-    label(sheet, width / 2, 716, 16, "Light footprints and edge cuts · muted courtyard outlines")
+    label(sheet, width / 2, 716, 16, "Green laminate · light footprints · muted courtyard outlines")
     vector = HERE / "processor-cv-face-map.svg"
     raw = ET.tostring(sheet, encoding="unicode", xml_declaration=True)
     vector.write_text("\n".join(line.rstrip() for line in raw.splitlines()) + "\n", encoding="utf-8")
