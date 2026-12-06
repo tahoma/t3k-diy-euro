@@ -394,9 +394,19 @@ route keeps the 2.8 V feed and relay branch connected. A ground stitch
 reconnects U2902 to the main analog return. Include the new crossings
 in the CV noise and settling checks on the bench.
 
+GAIN.CV presence now connects J3.2 to J30.1. The route uses the outer
+layers and an 11.39 mm In2 escape near J3. The short right codec-output
+crossover retains continuous In1 AGND alongside both via antipads.
+
+The attenuated HIGH.CV input now reaches U2810.8. The 21.34 mm signal
+uses 6.02 mm on In2. Encoder B is unchanged. A 0.20 mm front jog clears
+the process-command track. The C204 audio branch extends by 4.92 mm,
+including 3.69 mm on In2. Verify the audio path and CV behavior while
+toggling bypass during powered qualification.
+
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
-| Processing |            107 |            22 |               0 |                    0 |
+| Processing |            107 |            20 |               0 |                    0 |
 | Mono       |            116 |             0 |               0 |                    0 |
 | Stereo     |             92 |            29 |               0 |                    0 |
 
