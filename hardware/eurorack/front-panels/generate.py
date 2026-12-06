@@ -20,7 +20,8 @@ from fontTools.svgLib.path import parse_path
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import polygonize, unary_union
 
-from paisley import copper_pattern
+from paisley import copper_pattern as paisley_pattern
+from speaker_grille import copper_pattern as grille_pattern
 
 
 HERE = Path(__file__).resolve().parent
@@ -336,7 +337,7 @@ def svg_geometry(geometry, dx, dy):
     return " ".join(paths)
 
 
-def panel_preview(border, holes, copper, ink, offset):
+def panel_preview(border, holes, copper, ink, offset, copper_color):
     """Simulate the black mask over front copper for the side-by-side review drawing."""
     shift = (offset, 10)
     substrate = border.difference(unary_union(list(holes.values())))
@@ -345,12 +346,14 @@ def panel_preview(border, holes, copper, ink, offset):
     silk_path = svg_geometry(ink, *shift)
     return [
         f'  <path fill="#201f21" fill-rule="evenodd" d="{body_path}"/>',
-        f'  <path fill="#302e31" fill-rule="evenodd" d="{copper_path}"/>',
+        f'  <path fill="{copper_color}" fill-rule="evenodd" d="{copper_path}"/>',
         f'  <path fill="#f5f5f2" fill-rule="evenodd" d="{silk_path}"/>',
     ]
 
 
-def board_drawing(variant, width, height, panel_spec, model, layout, common, offset):
+def board_drawing(
+    variant, width, height, panel_spec, model, layout, common, offset, texture,
+):
     edges, pads, holes, border = apertures(variant, common, model, layout, width, height)
     source_svg = panel_spec.panel_svg(model, layout, panel_spec.diagnostic(model, layout))
     ink = printed_ink(ET.fromstring(source_svg))
@@ -364,7 +367,14 @@ def board_drawing(variant, width, height, panel_spec, model, layout, common, off
 
     keepouts = [list(shape.buffer(APERTURE_COPPER_SETBACK_MM).exterior.coords)
                 for shape in holes.values()]
-    copper = copper_pattern(width, height, keepouts)
+    if texture == "grille":
+        copper = grille_pattern(width, height, keepouts)
+        copper_kind = "grille-copper"
+        copper_color = "#2b292c"
+    else:
+        copper = paisley_pattern(width, height, keepouts)
+        copper_kind = "copper"
+        copper_color = "#302e31"
     if not copper:
         raise ValueError(f"{variant} copper artwork is missing")
     name = layout["panel_mark"]["name"]
@@ -379,28 +389,34 @@ def board_drawing(variant, width, height, panel_spec, model, layout, common, off
         "  )",
         *(draw_poly(list(shape.exterior.coords)[:-1], "F.SilkS", f"{variant}/ink/{i}")
           for i, shape in enumerate(filled_polygons(ink))),
-        *(draw_poly(points, "F.Cu", f"{variant}/copper/{i}") for i, points in enumerate(copper)),
+        *(draw_poly(points, "F.Cu", f"{variant}/{copper_kind}/{i}") for i, points in enumerate(copper)),
         ")",
         "",
     ]
     print(f"{variant}: {width:.2f} × {height:.2f} mm, {len(pads)} NPTH drills/slots, "
           f"{len(holes) - len(pads)} routed openings, {len(copper)} copper graphic polygons")
-    return "\n".join(board), panel_preview(border, holes, copper, ink_union, offset)
+    return "\n".join(board), panel_preview(border, holes, copper, ink_union, offset, copper_color)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--concept-dir", type=Path, default=CONCEPT)
-    parser.add_argument("--output", type=Path, default=HERE)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--texture", choices=("paisley", "grille"), default="paisley")
     arguments = parser.parse_args()
+    grille = arguments.texture == "grille"
+    out = arguments.output or (HERE / "speaker-grille" if grille else HERE)
+    file_suffix = "-speaker-grille" if grille else ""
+    preview_name = "fr4-speaker-grille-front-panels.svg" if grille else "fr4-front-panels.svg"
     source = runpy.run_path(str(arguments.concept_dir / "generate-bottom-prog.py"))
     baseline = source["read"]("layout-centers.json")
     study = source["read"]("bottom-prog.json")
-    arguments.output.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
     preview = [
         '<svg xmlns="http://www.w3.org/2000/svg" width="110.84mm" height="148.5mm" '
         'viewBox="0 0 110.84 148.5" role="img" aria-labelledby="title description">',
-        '  <title id="title">euT3K Mono and euT3Ks Stereo FR4 faceplates</title>',
+        ('  <title id="title">euT3K Mono and euT3Ks Stereo FR4 faceplates with speaker grille weave</title>'
+         if grille else '  <title id="title">euT3K Mono and euT3Ks Stereo FR4 faceplates</title>'),
         '  <desc id="description">Bare 8 HP and 10 HP front plates. Lighter black shows '
         'the copper under the black solder mask. Actual contrast depends on fabrication.</desc>',
         '  <rect width="110.84" height="148.5" fill="#e4e2e2"/>',
@@ -409,20 +425,22 @@ def main():
     for variant in ("mono", "stereo"):
         model = source["panel_model"](variant, baseline, study)
         (layout,) = model["layouts"]
-        stem = f'{layout["panel_mark"]["name"]}-{variant}-panel'
+        stem = f'{layout["panel_mark"]["name"]}-{variant}{file_suffix}-panel'
         width = baseline[variant]["width_mm"]
-        drawing, artwork = board_drawing(variant, width, baseline["height_mm"],
-                                         source["panel"], model, layout, baseline["common"], offset)
+        drawing, artwork = board_drawing(
+            variant, width, baseline["height_mm"], source["panel"], model,
+            layout, baseline["common"], offset, arguments.texture,
+        )
         label = f'{layout["panel_mark"]["name"]} · {baseline[variant]["hp"]} HP {variant.title()}'
         preview.append(f'  <text x="{offset + width / 2:.2f}" y="144" text-anchor="middle" '
                        f'font-family="sans-serif" font-size="2.5" fill="#201f21">{label}</text>')
         preview.extend(artwork)
         offset += width + 8
-        (arguments.output / f"{stem}.kicad_pcb").write_text(drawing)
-        project = arguments.output / f"{stem}.kicad_pro"
+        (out / f"{stem}.kicad_pcb").write_text(drawing)
+        project = out / f"{stem}.kicad_pro"
         if not project.exists():
             project.write_text(json.dumps({"meta": {"filename": project.name, "version": 1}}, indent=2) + "\n")
-    (arguments.output / "fr4-front-panels.svg").write_text("\n".join([*preview, "</svg>", ""]))
+    (out / preview_name).write_text("\n".join([*preview, "</svg>", ""]))
 
 
 if __name__ == "__main__":

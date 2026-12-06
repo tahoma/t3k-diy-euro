@@ -1,5 +1,7 @@
 # FR-4 front plates
 
+## Layered paisley
+
 | Front plate   | Outline (mm)   | Native KiCad project                                | PCB source                                          |
 | ------------- | -------------- | --------------------------------------------------- | --------------------------------------------------- |
 | euT3K Mono    | 40.34 × 128.50 | [8 HP project](euT3K-mono-panel.kicad_pro)          | [8 HP board](euT3K-mono-panel.kicad_pcb)            |
@@ -7,11 +9,28 @@
 
 ![euT3K Mono and euT3Ks Stereo FR-4 front plate artwork](fr4-front-panels.png)
 
-Use 1.6 mm FR-4 with black solder mask and white front silkscreen. Nested paisley teardrops, scalloped borders and curling vines are all
-in covered front copper. The white outlines, wordmarks and legends are silkscreen.
-The rear has no printed artwork. The [editable preview](fr4-front-panels.svg)
-exaggerates the small difference between covered copper and the surrounding
-black field. Verify the finish and contrast on the first physical plate.
+The paisley uses covered front copper for the nested teardrops, scalloped
+borders and curling vines. [Editable paisley preview](fr4-front-panels.svg)
+
+## Speaker grille weave
+
+The alternate pattern pairs diagonal copper strands and changes direction at
+each crossing, like woven speaker grille cloth. The strands are 0.46 mm wide
+with nominal 0.30 mm gaps. [Editable grille preview](speaker-grille/fr4-speaker-grille-front-panels.svg)
+
+| Front plate   | Native KiCad project                                                                | PCB source                                                                        |
+| ------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| euT3K Mono    | [8 HP grille project](speaker-grille/euT3K-mono-speaker-grille-panel.kicad_pro)     | [8 HP grille board](speaker-grille/euT3K-mono-speaker-grille-panel.kicad_pcb)     |
+| euT3Ks Stereo | [10 HP grille project](speaker-grille/euT3Ks-stereo-speaker-grille-panel.kicad_pro) | [10 HP grille board](speaker-grille/euT3Ks-stereo-speaker-grille-panel.kicad_pcb) |
+
+![euT3K Mono and euT3Ks Stereo with the speaker grille weave](speaker-grille/fr4-speaker-grille-front-panels.png)
+
+## Shared fabrication geometry
+
+Both patterns use 1.6 mm FR-4, black solder mask over the patterned copper
+and white front silkscreen for the outlined wordmarks and legends. The rear
+has no printed artwork. The previews simulate the subtle contrast. Verify
+the finish and visibility on a physical plate.
 
 The [working panel layout](../../../docs/eurorack/front-panel-sketch.md) supplies
 the shaft centers, jack grid and 5.4 × 3.2 mm rack slots. Both plates use a
@@ -20,13 +39,15 @@ provisional and the mounting holes allow for M2 screws. Confirm the actual
 extender flange, toggle fit and routed corner radii with the stock hardware and
 board shop before fabrication. [Mechanical fit #20](https://github.com/tahoma/t3k-diy-euro/issues/20)
 
-Regenerate both KiCad plates and the vector preview from the active outline
-artwork and [paisley source](paisley.py). Run these commands from the repository
-root. The generated artwork uses the existing outlined wordmarks and labels.
+Regenerate the native plates and vector previews from the active outline
+artwork and the [paisley](paisley.py) or [grille](speaker_grille.py) copper
+source. Run these commands from the repository root.
 
 ```sh
 uv run --script hardware/eurorack/front-panels/generate.py
 rsvg-convert -w 890 -o hardware/eurorack/front-panels/fr4-front-panels.png hardware/eurorack/front-panels/fr4-front-panels.svg
+uv run --script hardware/eurorack/front-panels/generate.py --texture grille
+rsvg-convert -w 1650 -o hardware/eurorack/front-panels/speaker-grille/fr4-speaker-grille-front-panels.png hardware/eurorack/front-panels/speaker-grille/fr4-speaker-grille-front-panels.svg
 ```
 
 Run KiCad DRC for each plate and review the plotted front copper, solder mask and
