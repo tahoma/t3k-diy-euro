@@ -47,8 +47,10 @@ Mono routes the input and output on opposite sides of the jack field. Its In1.Cu
 AGND plane returns both jack sleeves and the unused right-input termination to
 J1. AGND lies continuously beneath both audio traces between the terminal
 antipads. The In1 plane stays at least 1.00 mm from the Mono PROG notch.
-Mono's digital returns remain open. NT1 on Processing remains the sole
-AGND–DGND bond.
+Mono's display, encoder and bypass digital returns use short B.Cu stitches
+and a bounded In2.Cu DGND fill. The fill leaves room at the J2 ±12 V contacts
+for power routing. The In1.Cu analog reference under both rack traces is
+unchanged. NT1 on Processing remains the sole AGND–DGND bond.
 
 On Processing, all 16 pads of the 2.5 V CV bias net connect to U2902 using F.Cu
 and B.Cu with four layer changes. A local AGND stitch supports the layer
@@ -56,9 +58,19 @@ transition near the receiver circuits. The short source escape over In1 DGND
 has AGND underneath on In2. The gaps in combined AGND coverage are at via
 antipads. Check bias settling and noise on hardware.
 
+Processing now connects the AD823 input and output summing and feedback
+networks, the input clamps and divider, both codec test points, and Seed3
+H16/H18. The summing traces stay on F.Cu. In1.Cu AGND supports the entire
+input summing trace, and In2.Cu AGND backs the short overlap with In1.Cu
+DGND at the output summing branch. The longer codec runs use both outer
+layers and follow the analog return area. Powered audio checks are tracked
+in [#105](https://github.com/tahoma/t3k-diy-euro/issues/105).
+
 Native DRC finds zero physical errors and zero schematic parity findings.
-Processing has 251 open connections and Mono has 269. Copper near the unchanged
-bottom PROG reliefs stays provisional under [#21](https://github.com/tahoma/t3k-diy-euro/issues/21).
+Processing has 232 open connections and Mono has 238. Both boards still
+report footprint library mismatch warnings carried over from placement.
+The provisional bottom PROG reliefs remain clear of new copper and are
+tracked in [#21](https://github.com/tahoma/t3k-diy-euro/issues/21).
 
 Dev v1 and Dev v2 views use their separate KiCad layouts. The Dev v2 mating
 transfer is tracked in [#112](https://github.com/tahoma/t3k-diy-euro/issues/112).
