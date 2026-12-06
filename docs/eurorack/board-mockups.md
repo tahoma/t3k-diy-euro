@@ -404,9 +404,16 @@ the process-command track. The C204 audio branch extends by 4.92 mm,
 including 3.69 mm on In2. Verify the audio path and CV behavior while
 toggling bypass during powered qualification.
 
+The lower VOL ADC link now connects Q2802.1 to Seed socket J30.23.
+It uses 8.07 mm on In2 near the Seed field and keeps both left audio
+paths and SEL ADC copper and returns intact. The adjacent U2804B
+input uses an 8.78 mm In2 crossing with 7.78 mm over In1 analog ground.
+The upstream R2833.2-to-Q2802 leg remains open. Check VOL settling
+and noise with the digital controls active during bench qualification.
+
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
-| Processing |            107 |            20 |               0 |                    0 |
+| Processing |            107 |            19 |               0 |                    0 |
 | Mono       |            116 |             0 |               0 |                    0 |
 | Stereo     |             92 |            29 |               0 |                    0 |
 
