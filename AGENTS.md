@@ -311,10 +311,13 @@
   common supply rails, and the occasional long connection that would otherwise obscure the circuit.
   Keep useful test-point and interface net names on the drawn network. For redraws, compare the
   project netlist and run ERC to verify the pin connections and named interfaces.
-- Place component reference designators on silkscreen outside the courtyards of parts on that
-  face, including their own part and either approved stuffing option. Check fitted bodies that
-  extend past their footprints, such as the Seed3 over its sockets. Verify the printed glyphs
-  against the assembly geometry as well as the solder-mask and silkscreen DRC checks.
+- Put a silkscreen reference next to every through-hole component on the DIY assembly faces.
+  On the SMT assembly faces, prioritize IC and test-point references. Add other SMT references
+  where their printed labels fit. Identify any reference that needs to use the assembly drawing.
+  Keep the printed glyphs outside the courtyards of all parts on that face, including their own
+  part and either approved stuffing option. Check fitted bodies that extend past their footprints,
+  such as the Seed3 over its sockets. Verify the plotted glyphs against the assembly geometry,
+  solder-mask openings and silkscreen clearance rules.
   Place a dot, triangle or bold asymmetric corner beside the IC's actual pin-1 corner where it
   remains visible with the part installed. Place a silkscreen bar beyond the end of the land
   corresponding to the band or polarity mark on the part. Give each stuffing option a clear cue.

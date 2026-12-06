@@ -102,13 +102,16 @@ The 2.75 mm Stereo name is centered below the upper controls. Its
 jack column, 0.75 mm in from the routed edge.
 Mark the I/O boards before fitting the front plates.
 
-The Stereo control face uses closed outlines for the jack bodies, pots,
-LEDs, display and encoder. The pot outlines detour around the mounting tabs
-and the display outline identifies pin 1. The silkscreen plots clear the
-solder-mask openings. Use the fabrication layers for reference designators
-where a readable printed location would cover installed hardware or a
-solder joint. See the [footprint-library audit](#footprint-library-audit) for
-the reviewed board-local artwork and mechanical differences. [Updated native views](board-mockups.md#bare-and-assembled-board-faces)
+The control faces outline the jack bodies, pots, displays and encoders.
+The Mono jack outlines extend past the sleeve lands. The display outlines
+identify pin 1, and the pot outlines detour around the mounting tabs.
+
+The DIY assembly faces carry the through-hole references. They are
+Processing B.SilkS and Mono and Stereo F.SilkS. On the SMT faces, give
+IC and test-point labels priority over passive labels. Use the fabrication
+view to identify parts without a readable position in the printed legend.
+Check both the plotted legend next to the solder-mask openings and the
+assembled view next to the installed bodies. [Native board faces](board-mockups.md#bare-and-assembled-board-faces) · [Footprint-library audit](#footprint-library-audit)
 
 The I/O boards' fixed passives fit on their rear SMT faces. Mono moves D21,
 C21, C22, R25 and R26, and Stereo moves D22. The Schottky diodes use the
@@ -179,7 +182,9 @@ each entry. Other DRC checks remain enabled. Include
 `--severity-exclusions` in a DRC report to show the reviewed exceptions
 and their comments. A moved footprint can need a fresh review when the
 marker moves. Check changes to the footprint itself before carrying any
-exception forward.
+exception forward. Closing Mono’s body outlines moves 11 review
+markers. Their existing UUIDs and exclusion reasons still apply
+because only the printed outlines changed.
 
 - Processing H101 keeps its 5.90 mm copper keepout around the 2.20 mm M2
   hole. J5 and J30 keep their board-specific fabrication graphics. U2810

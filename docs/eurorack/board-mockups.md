@@ -301,6 +301,20 @@ The product views show square jack bodies, matching pot angles, compact
 vertical toggles and direct-mounted LEDs. SMT assembly is on Processing
 F.Cu and I/O B.Cu. Board IDs and serial fields appear on the opposite faces.
 
+The Mono front now has full jack, display and encoder boundaries and a
+complete U1100 outline. Its 31 front assembly references include the
+through-hole positions and M2 retainer. Its rear prints all 18 test-point
+IDs and 10 of 12 IC IDs. Locate U1102 and U1105 on B.Fab.
+
+Stereo prints all 38 front through-hole and mechanical references. Its
+rear prints all 12 SMT IC IDs and 21 test-point IDs.
+
+Processing prints all 15 rear through-hole, standoff and probe IDs. The
+SMT face has 17 IC and probe references or locators and 42 passive references.
+Use the fabrication view for U2804, U2806, U2808, U2810, U2900, U2902, U2903,
+TP201 and TP203 where the front legend has insufficient room. TP201 also has
+its printed reference on the physical rear probe face.
+
 ## Assembled isometric boards
 
 ![Dev v1 component and rear isometrics, with the Seed3 and SOIC display driver fitted](figures/native-assemblies/dev-v1-isometric-pair.webp)

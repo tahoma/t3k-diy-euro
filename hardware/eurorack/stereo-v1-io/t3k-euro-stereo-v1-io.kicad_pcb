@@ -96,9 +96,8 @@
 		(descr "TO-92 leads in-line, narrow, oval pads, drill 0.75mm (see NXP sot054_po.pdf)")
 		(tags "to-92 sc-43 sc-43a sot54 PA33 transistor")
 		(property "Reference" "Q702"
-			(at 1.27 -3.56 180)
-			(layer "Dwgs.User")
-			(hide yes)
+			(at 1.34 -3.5 0)
+			(layer "F.SilkS")
 			(uuid "618787f0-6c1e-57d4-9566-51ca7d35cfd6")
 			(effects
 				(font
@@ -332,7 +331,17 @@
 		(locked yes)
 		(descr "E-Switch 200MSP1T1B1M2RE SPDT. Use the stock washers and check the fitted bushing and leads. Throw toward pad 1 closes 2-3.")
 		(tags "E-Switch 200M toggle SPDT through hole")
-		(property "Reference" "SW1" (at 0.800000 5.259100 0) (layer "F.SilkS") (effects (font (size 0.85 0.85) (thickness 0.14))))
+		(property "Reference" "SW1"
+			(at 0.64 5.259999 0)
+			(layer "F.SilkS")
+			(uuid "cafb92b2-95a6-4f66-bc9d-307cd6926970")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property "Value" "200MSP1T1B1M2RE" (at 0 6.3 0) (layer "F.Fab") (hide yes) (effects (font (size 1 1) (thickness 0.15))))
 		(property "Datasheet" "https://configured-product-images.s3.amazonaws.com/2D/specs/200MSP1T1B1M2RE.pdf" (at 0 0 0) (layer "F.Fab") (hide yes) (effects (font (size 1 1) (thickness 0.15))))
 		(property "Description" "Maintained SPDT. Pin 1 BYPASS, pin 2 common, pin 3 PROCESS. Throw up toward pin 1 requests PROCESS." (at 0 0 0) (layer "F.Fab") (hide yes) (effects (font (size 1 1))))
@@ -373,9 +382,8 @@
 		(descr "TO-92 leads in-line, narrow, oval pads, drill 0.75mm (see NXP sot054_po.pdf)")
 		(tags "to-92 sc-43 sc-43a sot54 PA33 transistor")
 		(property "Reference" "Q3"
-			(at 1.27 -3.56 0)
-			(layer "Dwgs.User")
-			(hide yes)
+			(at 1.96 -3.540001 0)
+			(layer "F.SilkS")
 			(uuid "8b8519fe-1d32-57d9-9f7a-5ba399667745")
 			(effects
 				(font
@@ -607,9 +615,8 @@
 		(descr "Draft Dev v1 Qingpu WQP-WQP518MA vertical jack, socket-centered. T tip, S sleeve, unnumbered plated normal terminal kept electrically isolated. Fit-coupon slots and plug-tip relief. Fab envelope is provisional. Check the delivered part before fabrication.")
 		(tags "Qingpu WQP518MA audio TS vertical through-hole Dev-v1 3.5mm")
 		(property "Reference" "J201"
-			(at 0 -7.5 180)
+			(at 0.02 -7.24 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "40a1be02-29dd-5687-ba67-e746b26b86cd")
 			(effects
 				(font
@@ -753,9 +760,8 @@
 		(descr "Draft Dev v1 Qingpu WQP-WQP518MA vertical jack, socket-centered. T tip, TN normally closed tip contact, S sleeve. Fit-coupon slots and plug-tip relief. Fab envelope is provisional. Check the delivered part before fabrication.")
 		(tags "Qingpu WQP518MA audio TS vertical through-hole Dev-v1 3.5mm")
 		(property "Reference" "J702"
-			(at 0 -7.5 180)
+			(at -6.08 -3.94 90)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "d8e3608b-de3c-54c0-9d72-f7df5662a386")
 			(effects
 				(font
@@ -901,9 +907,8 @@
 		(descr "Draft Dev v1 Qingpu WQP-WQP518MA vertical jack, socket-centered. T tip, TN normally closed tip contact, S sleeve. Fit-coupon slots and plug-tip relief. Fab envelope is provisional. Check the delivered part before fabrication.")
 		(tags "Qingpu WQP518MA audio TS vertical through-hole Dev-v1 3.5mm")
 		(property "Reference" "J705"
-			(at 0 -7.500001 180)
+			(at -0.06 -8.34 90)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "2ea08e5a-bc3b-52f9-b20c-5772b85dc0ae")
 			(effects
 				(font
@@ -1048,9 +1053,8 @@
 		(descr "TO-92 leads in-line, narrow, oval pads, drill 0.75mm (see NXP sot054_po.pdf)")
 		(tags "to-92 sc-43 sc-43a sot54 PA33 transistor")
 		(property "Reference" "U1106"
-			(at 1.27 -3.56 180)
+			(at 0.64 -5.3 90)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "469c8a70-5533-55da-8da4-706c11cdb4e1")
 			(effects
 				(font
@@ -1282,9 +1286,8 @@
 		(descr "Draft Dev v1 Qingpu WQP-WQP518MA vertical jack, socket-centered. T tip, TN normally closed tip contact, S sleeve. Fit-coupon slots and plug-tip relief. Fab envelope is provisional. Check the delivered part before fabrication.")
 		(tags "Qingpu WQP518MA audio TS vertical through-hole Dev-v1 3.5mm")
 		(property "Reference" "J211"
-			(at 0 -7.5 180)
+			(at 0.02 -7.24 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "73da5c69-d1be-538f-9539-e24831582792")
 			(effects
 				(font
@@ -1428,9 +1431,8 @@
 		(descr "Draft Dev v1 Qingpu WQP-WQP518MA vertical jack, socket-centered. T tip, TN normally closed tip contact, S sleeve. Fit-coupon slots and plug-tip relief. Fab envelope is provisional. Check the delivered part before fabrication.")
 		(tags "Qingpu WQP518MA audio TS vertical through-hole Dev-v1 3.5mm")
 		(property "Reference" "J703"
-			(at 0 -7.5 180)
+			(at 6.18 -3.94 90)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "bc8d64db-8695-5b95-a75f-8d901bd4f516")
 			(effects
 				(font
@@ -1578,7 +1580,17 @@
 		(locked yes)
 		(descr "E-Switch 200MSP1T1B1M2RE SPDT. Use the stock washers and check the fitted bushing and leads. Throw toward pad 1 closes 2-3.")
 		(tags "E-Switch 200M toggle SPDT through hole")
-		(property "Reference" "SW2" (at -0.540000 5.259100 0) (layer "F.SilkS") (effects (font (size 0.85 0.85) (thickness 0.14))))
+		(property "Reference" "SW2"
+			(at -0.68 5.259999 0)
+			(layer "F.SilkS")
+			(uuid "9fd9a6b4-1075-4369-82ae-63827740567f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property "Value" "200MSP1T1B1M2RE" (at 0 6.3 0) (layer "F.Fab") (hide yes) (effects (font (size 1 1) (thickness 0.15))))
 		(property "Datasheet" "https://configured-product-images.s3.amazonaws.com/2D/specs/200MSP1T1B1M2RE.pdf" (at 0 0 0) (layer "F.Fab") (hide yes) (effects (font (size 1 1) (thickness 0.15))))
 		(property "Description" "Maintained SPDT. Pin 1 BYPASS, pin 2 common, pin 3 PROCESS. Throw up toward pin 1 requests PROCESS." (at 0 0 0) (layer "F.Fab") (hide yes) (effects (font (size 1 1))))
@@ -1620,13 +1632,12 @@
 		(descr "Draft Dev v1 Qingpu WQP-WQP518MA vertical jack, socket-centered. T tip, S sleeve, unnumbered plated normal terminal kept electrically isolated. Fit-coupon slots and plug-tip relief. Fab envelope is provisional. Check the delivered part before fabrication.")
 		(tags "Qingpu WQP518MA audio TS vertical through-hole Dev-v1 3.5mm")
 		(property "Reference" "J212"
-			(at 0.000001 -7.5 180)
+			(at 5.96 -3.94 90)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "2066611e-6818-5045-9719-45a6f38f1cab")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.9 0.9)
 					(thickness 0.15)
 				)
 			)
@@ -1766,9 +1777,8 @@
 		(descr "Potentiometer, vertical, 9mm, single, http://www.taiwanalpha.com.tw/downloads?target=products&id=113")
 		(tags "potentiometer vertical 9mm single")
 		(property "Reference" "RV703"
-			(at 6.71 -4.64 90)
+			(at 2.84 -4.68 90)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "745c53e8-5425-560e-8fa4-e8516f748831")
 			(effects
 				(font
@@ -2004,13 +2014,12 @@
 		(descr "Draft Dev v1 Qingpu WQP-WQP518MA vertical jack, socket-centered. T tip, TN normally closed tip contact, S sleeve. Fit-coupon slots and plug-tip relief. Fab envelope is provisional. Check the delivered part before fabrication.")
 		(tags "Qingpu WQP518MA audio TS vertical through-hole Dev-v1 3.5mm")
 		(property "Reference" "J27"
-			(at 0 -7.5 180)
+			(at 1.48 -7.68 90)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "a1d890f5-bc9b-509c-8d5b-8c6409094e04")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.9 0.9)
 					(thickness 0.15)
 				)
 			)
@@ -2152,9 +2161,8 @@
 		(descr "Draft Dev v1 ACZ11BR2E-20FD1-20CZ-0546, shaft-centered, front/copper view. Vertical 7 mm M7 bushing, 20 mm D-shaft. D/E map to S1/S2. Twin isolated retention slots from the fit coupon. Check the exact received variant before fabrication.")
 		(tags "Same Sky ACZ11 vertical encoder push switch M7 through-hole Dev-v1")
 		(property "Reference" "SW31"
-			(at 0 -9.7 90)
+			(at -7.46 -0.02 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "1932648d-0e63-5bda-a2f9-18f51cf1b556")
 			(effects
 				(font
@@ -2334,7 +2342,17 @@
 		(locked yes)
 		(descr "SunLED XLVG13D 2 mm flat green indicator. Lens axis at the midpoint of leads. Set height from the actual panel before soldering.")
 		(tags "SunLED XLVG13D LED through hole raised")
-		(property "Reference" "D1200" (at -0.880200 5.259100 0) (layer "F.SilkS") (effects (font (size 0.85 0.85) (thickness 0.14))))
+		(property "Reference" "D1200"
+			(at -0.9 5.259999 0)
+			(layer "F.SilkS")
+			(uuid "c4534743-4cda-4155-a346-b5e5de2087b3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property "Value" "XLVG13D" (at 0 4.5 0) (layer "F.Fab") (hide yes) (effects (font (size 1 1) (thickness 0.15))))
 		(property "Datasheet" "https://www.sunledusa.com/products/spec/XLVG13D.pdf" (at 0 0 0) (layer "F.Fab") (hide yes) (effects (font (size 1 1) (thickness 0.15))))
 		(property "Description" "Raised green LED with lens recessed into a plain panel drill. Pin 1 cathode, pin 2 anode." (at 0 0 0) (layer "F.Fab") (hide yes) (effects (font (size 1 1))))
@@ -2670,9 +2688,8 @@
 		(descr "Draft Dev v1 Qingpu WQP-WQP518MA vertical jack, socket-centered. T tip, TN normally closed tip contact, S sleeve. Fit-coupon slots and plug-tip relief. Fab envelope is provisional. Check the delivered part before fabrication.")
 		(tags "Qingpu WQP518MA audio TS vertical through-hole Dev-v1 3.5mm")
 		(property "Reference" "J706"
-			(at 0 -7.500005 180)
+			(at -6.08 -3.94 90)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "24e8667f-d00f-5043-9983-29d6b591f584")
 			(effects
 				(font
@@ -2817,9 +2834,8 @@
 		(descr "TO-92 leads in-line, narrow, oval pads, drill 0.75mm (see NXP sot054_po.pdf)")
 		(tags "to-92 sc-43 sc-43a sot54 PA33 transistor")
 		(property "Reference" "Q1"
-			(at 1.27 -3.56 180)
-			(layer "Dwgs.User")
-			(hide yes)
+			(at 1.34 -3.5 0)
+			(layer "F.SilkS")
 			(uuid "faf7ac6e-3a37-573d-b934-346e629c047e")
 			(effects
 				(font
@@ -3050,9 +3066,8 @@
 		(at 100.45 35.05 0)
 		(descr "Houkem 2521 common-anode through-hole, pin 5 absent, body centered")
 		(property "Reference" "DS1230"
-			(at 0 -4.7 0)
+			(at -0.02 -4.64 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "82d41f92-a41a-545d-9a45-bdf2b11ba012")
 			(effects
 				(font
@@ -3247,9 +3262,8 @@
 		(descr "Potentiometer, vertical, 9mm, single, http://www.taiwanalpha.com.tw/downloads?target=products&id=113")
 		(tags "potentiometer vertical 9mm single")
 		(property "Reference" "RV701"
-			(at 6.71 -4.64 90)
+			(at -2 0.68 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "ca0e116e-d300-594c-a36e-d6dfa6f433a5")
 			(effects
 				(font
@@ -3485,9 +3499,8 @@
 		(descr "Potentiometer, vertical, 9mm, single, http://www.taiwanalpha.com.tw/downloads?target=products&id=113")
 		(tags "potentiometer vertical 9mm single")
 		(property "Reference" "RV706"
-			(at 6.71 -4.64 90)
+			(at 5.92 -5.04 90)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "cf6006d4-371d-54c6-bd1f-69b4785eff97")
 			(effects
 				(font
@@ -3723,9 +3736,8 @@
 		(descr "Potentiometer, vertical, 9mm, single, http://www.taiwanalpha.com.tw/downloads?target=products&id=113")
 		(tags "potentiometer vertical 9mm single")
 		(property "Reference" "RV705"
-			(at 6.71 -4.64 90)
+			(at 2.84 -4.68 90)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "5a794529-0a0f-5768-b87f-4416f69076c5")
 			(effects
 				(font
@@ -3927,9 +3939,8 @@
 		(descr "Draft Dev v1 Qingpu WQP-WQP518MA vertical jack, socket-centered. T tip, TN normally closed tip contact, S sleeve. Fit-coupon slots and plug-tip relief. Fab envelope is provisional. Check the delivered part before fabrication.")
 		(tags "Qingpu WQP518MA audio TS vertical through-hole Dev-v1 3.5mm")
 		(property "Reference" "J701"
-			(at 0 -7.500001 180)
+			(at -6.08 -3.94 90)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "4537bc57-eda1-5b18-8fda-e027cca62e21")
 			(effects
 				(font
@@ -4074,9 +4085,8 @@
 		(descr "TO-92 leads in-line, narrow, oval pads, drill 0.75mm (see NXP sot054_po.pdf)")
 		(tags "to-92 sc-43 sc-43a sot54 PA33 transistor")
 		(property "Reference" "U1101"
-			(at 1.27 -3.56 90)
+			(at 1.3 -5.26 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "507ddfe9-6f9f-5115-b2e5-e0b0f393af87")
 			(effects
 				(font
@@ -4308,9 +4318,8 @@
 		(descr "Draft Dev v1 Qingpu WQP-WQP518MA vertical jack, socket-centered. T tip, TN normally closed tip contact, S sleeve. Fit-coupon slots and plug-tip relief. Fab envelope is provisional. Check the delivered part before fabrication.")
 		(tags "Qingpu WQP518MA audio TS vertical through-hole Dev-v1 3.5mm")
 		(property "Reference" "J21"
-			(at 0 -7.5 180)
+			(at 0.02 -7.46 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "63690140-9d00-5ed7-9d5c-b0687bc80ddf")
 			(effects
 				(font
@@ -4456,9 +4465,8 @@
 		(descr "Potentiometer, vertical, 9mm, single, http://www.taiwanalpha.com.tw/downloads?target=products&id=113")
 		(tags "potentiometer vertical 9mm single")
 		(property "Reference" "RV704"
-			(at 6.71 -4.64 90)
+			(at -2 -1.74 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "3efe0b6f-dc7a-5462-a3c2-ed1bd40971bd")
 			(effects
 				(font
@@ -4696,7 +4704,17 @@
 		(locked yes)
 		(descr "SunLED XLVG13D 2 mm flat green indicator. Lens axis at the midpoint of leads. Set height from the actual panel before soldering.")
 		(tags "SunLED XLVG13D LED through hole raised")
-		(property "Reference" "D1210" (at -0.900200 -5.300900 0) (layer "F.SilkS") (effects (font (size 0.85 0.85) (thickness 0.14))))
+		(property "Reference" "D1210"
+			(at -0.9 -5.3 0)
+			(layer "F.SilkS")
+			(uuid "d5ad6efe-36ce-4edf-b84c-37fb70927172")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property "Value" "XLVG13D" (at 0 4.5 0) (layer "F.Fab") (hide yes) (effects (font (size 1 1) (thickness 0.15))))
 		(property "Datasheet" "https://www.sunledusa.com/products/spec/XLVG13D.pdf" (at 0 0 0) (layer "F.Fab") (hide yes) (effects (font (size 1 1) (thickness 0.15))))
 		(property "Description" "Raised green LED with lens recessed into a plain panel drill. Pin 1 cathode, pin 2 anode." (at 0 0 0) (layer "F.Fab") (hide yes) (effects (font (size 1 1))))
@@ -4734,9 +4752,8 @@
 		(descr "Draft Dev v1 Qingpu WQP-WQP518MA vertical jack, socket-centered. T tip, TN normally closed tip contact, S sleeve. Fit-coupon slots and plug-tip relief. Fab envelope is provisional. Check the delivered part before fabrication.")
 		(tags "Qingpu WQP518MA audio TS vertical through-hole Dev-v1 3.5mm")
 		(property "Reference" "J704"
-			(at 0 -7.5 180)
+			(at -6.08 -3.94 90)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "0101c18d-97e6-5aff-a78c-c97bbf522eac")
 			(effects
 				(font
@@ -4882,9 +4899,8 @@
 		(descr "Draft Dev v1 Qingpu WQP-WQP518MA vertical jack, socket-centered. T tip, S sleeve, unnumbered plated normal terminal kept electrically isolated. Fit-coupon slots and plug-tip relief. Fab envelope is provisional. Check the delivered part before fabrication.")
 		(tags "Qingpu WQP518MA audio TS vertical through-hole Dev-v1 3.5mm")
 		(property "Reference" "J202"
-			(at 0 -7.5 180)
+			(at -6.08 -3.94 90)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "5c62ca92-4df8-5cd7-b1bb-76594bca217d")
 			(effects
 				(font
@@ -5028,9 +5044,8 @@
 		(descr "Draft Dev v1 Qingpu WQP-WQP518MA vertical jack, socket-centered. T tip, TN normally closed tip contact, S sleeve. Fit-coupon slots and plug-tip relief. Fab envelope is provisional. Check the delivered part before fabrication.")
 		(tags "Qingpu WQP518MA audio TS vertical through-hole Dev-v1 3.5mm")
 		(property "Reference" "J1101"
-			(at 0 -7.5 180)
+			(at 5.74 -0.64 90)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "fa2d6b28-a5d3-5808-96bb-6ab8d97cfcc9")
 			(effects
 				(font
@@ -5179,9 +5194,8 @@
 		(descr "Potentiometer, vertical, 9mm, single, http://www.taiwanalpha.com.tw/downloads?target=products&id=113")
 		(tags "potentiometer vertical 9mm single")
 		(property "Reference" "RV702"
-			(at 6.71 -4.64 90)
+			(at 2.84 -4.68 90)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "38b22e1a-40a8-528d-a04e-9c3b9a814c5d")
 			(effects
 				(font
@@ -6812,9 +6826,8 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP201"
-			(at 0 1.648 180)
+			(at 3.16 3.68 90)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "6b9f9163-58e1-5d56-93aa-09353fd8e414")
 			(effects
 				(font
@@ -7080,13 +7093,12 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP251"
-			(at 0 1.648 180)
+			(at 0.76 3.1 90)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "fa9695fd-c932-5f34-b593-75881951a75f")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.75)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -7189,9 +7201,8 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP710"
-			(at 0 1.648 0)
+			(at -0.8 3.38 0)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "164be40d-62a5-5bac-9d80-9e422acc10a4")
 			(effects
 				(font
@@ -7457,9 +7468,8 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP702"
-			(at 0 1.648 0)
+			(at -1.02 2.06 0)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "373da7c4-b025-5732-b8e5-9bfb008d0fe1")
 			(effects
 				(font
@@ -8200,9 +8210,8 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP709"
-			(at 0 1.648 0)
+			(at -1.02 2.06 0)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "054642eb-4b21-55af-a9ef-4d206d515481")
 			(effects
 				(font
@@ -8903,16 +8912,14 @@
 		(descr "TO-92 leads in-line, narrow, oval pads, drill 0.75mm (see NXP sot054_po.pdf)")
 		(tags "to-92 sc-43 sc-43a sot54 PA33 transistor")
 		(property "Reference" "U1100"
-			(at 1.27 3.56 270)
-			(layer "B.SilkS")
-			(hide yes)
+			(at 5.56 0.24 90)
+			(layer "F.SilkS")
 			(uuid "a527bd05-cec2-5154-9a18-99d34a282117")
 			(effects
 				(font
 					(size 1 1)
 					(thickness 0.15)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Value" "MCP1700-3002E/TO"
@@ -9457,13 +9464,12 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP714"
-			(at 0 1.648 0)
+			(at 3.6 0.74 0)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "096c8283-1014-58ce-aab1-6960763d9969")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.9 0.9)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -9566,13 +9572,12 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP713"
-			(at 0 1.648 0)
+			(at 1.71 3.92 90)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "d2edb81f-ac32-5fc5-9ff4-b7d2b10b79c0")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.75)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -10148,16 +10153,14 @@
 		(descr "TO-92 leads in-line, narrow, oval pads, drill 0.75mm (see NXP sot054_po.pdf)")
 		(tags "to-92 sc-43 sc-43a sot54 PA33 transistor")
 		(property "Reference" "Q1101"
-			(at 1.27 3.56 180)
-			(layer "B.SilkS")
-			(hide yes)
+			(at -1.52 -0.86 90)
+			(layer "F.SilkS")
 			(uuid "6e4c2410-07be-5b51-84ca-fb80614c114d")
 			(effects
 				(font
 					(size 1 1)
 					(thickness 0.15)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Value" "2N3904"
@@ -10702,9 +10705,8 @@
 		(descr "SOIC, 8 Pin (JEDEC MS-012AA, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_8.pdf)")
 		(tags "SOIC SO")
 		(property "Reference" "U1104"
-			(at 7.4 2.4 90)
+			(at 7.32 2.4 90)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "47277cbc-a9f7-4901-83f5-fe130b1b1cbb")
 			(effects
 				(font
@@ -13054,13 +13056,12 @@
 		(descr "SOIC, 8 Pin (JEDEC MS-012AA, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_8.pdf)")
 		(tags "SOIC SO")
 		(property "Reference" "U21"
-			(at 0 3.4 270)
+			(at 6.62 4.819999 90)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "911b3804-c1f6-5af5-93cf-a7bd5e6561ff")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.9 0.9)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -13911,9 +13912,8 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP212"
-			(at 0 1.648 180)
+			(at -2.78 -0.36 90)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "e08f015b-ceb8-5d10-86f5-2ed4c2d205a3")
 			(effects
 				(font
@@ -14653,8 +14653,8 @@
 		(descr "SOT, 3 Pin (JEDEC TO-236 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=TO-236)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U1221"
-			(at 0 2.4 270)
-			(layer "B.Fab") (hide yes)
+			(at -0.42 -4.2 0)
+			(layer "B.SilkS")
 			(uuid "32ab6d74-1b19-485e-aa3a-f98d7ea9f1d5")
 			(effects
 				(font
@@ -15190,16 +15190,14 @@
 		(descr "Mounting Hole 2.2mm, M2, no annular, generated by kicad-footprint-generator mountinghole.py")
 		(tags "mountinghole M2")
 		(property "Reference" "H102"
-			(at 0 -3.15 0)
-			(layer "B.SilkS")
-			(hide yes)
+			(at 3.84 -1.62 0)
+			(layer "F.SilkS")
 			(uuid "f5d7a17b-b561-4ff9-99d9-de41ec6a3a7b")
 			(effects
 				(font
 					(size 1 1)
 					(thickness 0.15)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Value" "MountingHole_2.2mm_M2"
@@ -15301,14 +15299,13 @@
 		(descr "Panasonic PhotoMOS EH surface-mount terminals. Manufacturer land pattern: 8.30 mm external span, 1.90 × 1.50 mm pads, 2.54 mm pitch.")
 		(tags "Panasonic PhotoMOS EHAX relay")
 		(property "Reference" "U1105"
-			(at 0 3.74 90)
+			(at -1.52 3.94 90)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "aa2baae6-3239-4e4d-8e2f-4f8300b37fe0")
 			(effects
 				(font
 					(size 0.8 0.8)
-					(thickness 0.12)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
@@ -18794,13 +18791,12 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP211"
-			(at 0 1.648 180)
+			(at 5.14 0.3 0)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "14063a84-19a7-542e-a969-48a558e07dc7")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.9 0.9)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -19218,9 +19214,8 @@
 		(descr "SOIC, 8 Pin (JEDEC MS-012AA, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_8.pdf)")
 		(tags "SOIC SO")
 		(property "Reference" "U700"
-			(at 0 3.4 90)
+			(at -1.52 5.7 90)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "dd238b89-7cc6-4469-a79a-6ffbe94e6ab5")
 			(effects
 				(font
@@ -19601,9 +19596,8 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP704"
-			(at 0 1.648 0)
+			(at 0.96 2.06 0)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "41cb90da-31aa-5695-a783-570c2643f5f7")
 			(effects
 				(font
@@ -21803,9 +21797,8 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP707"
-			(at 0 1.648 0)
+			(at 0.96 2.06 0)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "54b86bc1-c876-554a-a05b-03d0bb423c46")
 			(effects
 				(font
@@ -22705,9 +22698,8 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP711"
-			(at 0 1.648 0)
+			(at -2.12 -1.02 90)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "5852fc10-c899-5361-8b8a-e4f1896b9577")
 			(effects
 				(font
@@ -23891,9 +23883,8 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP703"
-			(at 0 1.648 0)
+			(at -1.02 2.06 0)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "06795285-2efb-589a-9ed0-d6c576a104e3")
 			(effects
 				(font
@@ -24000,9 +23991,8 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP706"
-			(at 0 1.648 0)
+			(at 0.739999 2.06 0)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "9161422d-f288-542a-8352-a8287275729e")
 			(effects
 				(font
@@ -25212,9 +25202,8 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP2"
-			(at 0 1.648 180)
+			(at -0.14 2.06 0)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "c3feea31-073d-54f1-973c-8282eb160f6a")
 			(effects
 				(font
@@ -25637,7 +25626,7 @@
 		(descr "SOIC, 16 Pin (JEDEC MS-012, variation AC, https://www.jedec.org/document_search?search_api_views_fulltext=MS-012, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_16.pdf)")
 		(tags "SOIC SO 16-pin-NSOP R-16 R-16-S D0016A M2B SO16 SOT109-1 751B SOIC_N narrow")
 		(property "Reference" "U1230"
-			(at 0 -11.565 0)
+			(at -6.36 0.24 0)
 			(layer "B.SilkS")
 			(uuid "06d265c6-c2e7-4b68-be2f-46e11aa4bb97")
 			(effects
@@ -26887,9 +26876,8 @@
 		(descr "SOIC, 8 Pin (JEDEC MS-012AA, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_8.pdf)")
 		(tags "SOIC SO")
 		(property "Reference" "U702"
-			(at 0 3.4 90)
+			(at -1.52 5.7 90)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "711caf97-f29e-4583-a66b-374851db14de")
 			(effects
 				(font
@@ -27270,16 +27258,14 @@
 		(descr "TO-92 leads in-line, narrow, oval pads, drill 0.75mm (see NXP sot054_po.pdf)")
 		(tags "to-92 sc-43 sc-43a sot54 PA33 transistor")
 		(property "Reference" "Q1100"
-			(at 1.27 3.56 0)
-			(layer "B.SilkS")
-			(hide yes)
+			(at 2.18 3.28 90)
+			(layer "F.SilkS")
 			(uuid "31f41165-0a16-5db4-addb-7ec9f2bfb52a")
 			(effects
 				(font
 					(size 1 1)
 					(thickness 0.15)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Value" "2N3904"
@@ -29495,13 +29481,12 @@
 		(descr "SOIC, 8 Pin (JEDEC MS-012AA, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_8.pdf)")
 		(tags "SOIC SO")
 		(property "Reference" "U5"
-			(at 0 3.4 0)
+			(at 4.64 2.22 0)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "25d34f0f-4975-5a94-abf0-7f1428f3a2b2")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.9 0.9)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -30785,9 +30770,8 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP708"
-			(at 0 1.648 0)
+			(at -1.02 2.06 0)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "1ccb3efa-ba91-5161-ace1-769b15654279")
 			(effects
 				(font
@@ -31212,9 +31196,8 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP701"
-			(at 0 1.648 0)
+			(at 0.96 2.06 0)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "5d39a17d-1664-5faa-a496-fe278cc177a5")
 			(effects
 				(font
@@ -31321,9 +31304,8 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP705"
-			(at 0 1.648 0)
+			(at -1.24 2.06 0)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "24a4c61e-3583-5897-9882-d3d6c323e029")
 			(effects
 				(font
@@ -32062,16 +32044,14 @@
 		(descr "TO-92 leads in-line, narrow, oval pads, drill 0.75mm (see NXP sot054_po.pdf)")
 		(tags "to-92 sc-43 sc-43a sot54 PA33 transistor")
 		(property "Reference" "U703"
-			(at 1.27 3.56 270)
-			(layer "B.SilkS")
-			(hide yes)
+			(at 3.94 0.24 0)
+			(layer "F.SilkS")
 			(uuid "da2360f4-b088-5ea1-a57c-531ff6ae9219")
 			(effects
 				(font
 					(size 1 1)
 					(thickness 0.15)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Value" "LM4040BIZ-5.0/NOPB"
@@ -32930,9 +32910,8 @@
 		(descr "SOIC, 8 Pin (JEDEC MS-012AA, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_8.pdf)")
 		(tags "SOIC SO")
 		(property "Reference" "U3"
-			(at 0 3.4 0)
+			(at -3.28 7.28 0)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "30dc9faa-be67-5449-ba1f-aaa7cb609115")
 			(effects
 				(font
@@ -33916,13 +33895,12 @@
 		(descr "SOIC, 8 Pin (JEDEC MS-012AA, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_8.pdf)")
 		(tags "SOIC SO")
 		(property "Reference" "U1102"
-			(at -4.6 10.199999 0)
+			(at 0.68 3.36 90)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "c0f86232-7c78-4811-aa86-254c0aa7e470")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -34614,9 +34592,8 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP712"
-			(at 0 1.648 0)
+			(at 0.739999 2.06 0)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "d1e02ba0-ed67-5589-98be-35736f3fa03f")
 			(effects
 				(font
@@ -35478,9 +35455,8 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP1"
-			(at 0 1.648 180)
+			(at 2.72 0.74 0)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "0596a389-3b29-596e-a3f8-80df58a93209")
 			(effects
 				(font
@@ -36981,9 +36957,8 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP402"
-			(at 0 1.648 180)
+			(at 3.6 0.96 0)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "c9f352e5-db42-57d5-9372-c5a037cbfe2c")
 			(effects
 				(font
@@ -37248,9 +37223,8 @@
 		(descr "SOIC, 8 Pin (JEDEC MS-012AA, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_8.pdf)")
 		(tags "SOIC SO")
 		(property "Reference" "U701"
-			(at 0 3.4 90)
+			(at -5.92 3.66 90)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "ef4d8a5b-0788-4eec-8336-29befec6ac6c")
 			(effects
 				(font
@@ -37947,9 +37921,8 @@
 		(descr "SOIC, 8 Pin (JEDEC MS-012AA, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_8.pdf)")
 		(tags "SOIC SO")
 		(property "Reference" "U704"
-			(at 0 3.4 180)
+			(at -3 4.86 90)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "33a45d50-b1da-450b-bb7a-4c191e498e27")
 			(effects
 				(font
@@ -49635,9 +49608,15 @@
 		(descr "Provisional direct-mate footprint. Verify stack tolerances and engagement on the coupon.")
 		(tags "Samtec 1.27 2.54 through-hole board-to-board")
 		(property "Reference" "J1"
-			(at 0 -3.48 0) (layer "B.Fab")
+			(at -0.26 2.82 0)
+			(layer "F.SilkS")
 			(uuid "2315f530-a30b-5c48-b755-cfa6a2ba5b5c")
-			(effects (font (size 0.8 0.8) (thickness 0.12)) (justify mirror))
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
 		)
 		(property "Value" "AUDIO / ANALOG"
 			(at 0 3.74 0) (layer "B.Fab") (hide yes)
@@ -49839,9 +49818,15 @@
 		(descr "Provisional direct-mate footprint. Verify stack tolerances and engagement on the coupon.")
 		(tags "Samtec 1.27 2.54 through-hole board-to-board")
 		(property "Reference" "J2"
-			(at 0 -3.48 0) (layer "B.Fab")
+			(at 3.04 -0.04 90)
+			(layer "F.SilkS")
 			(uuid "afa5cc83-42da-5b29-96bc-7821bc70aa89")
-			(effects (font (size 0.8 0.8) (thickness 0.12)) (justify mirror))
+			(effects
+				(font
+					(size 0.9 0.9)
+					(thickness 0.15)
+				)
+			)
 		)
 		(property "Value" "POWER / CONTROL"
 			(at 0 3.74 0) (layer "B.Fab") (hide yes)
@@ -49987,9 +49972,15 @@
 		(descr "Provisional direct-mate footprint. Verify stack tolerances and engagement on the coupon.")
 		(tags "Samtec 1.27 2.54 through-hole board-to-board")
 		(property "Reference" "J3"
-			(at 0 -3.48 0) (layer "B.Fab")
+			(at -3.04 0.039999 90)
+			(layer "F.SilkS")
 			(uuid "52dac91b-a07a-5314-8d3d-2acae180b21a")
-			(effects (font (size 0.8 0.8) (thickness 0.12)) (justify mirror))
+			(effects
+				(font
+					(size 0.9 0.9)
+					(thickness 0.15)
+				)
+			)
 		)
 		(property "Value" "PRESENCE / EXPANSION"
 			(at 0 3.74 0) (layer "B.Fab") (hide yes)

@@ -29,7 +29,7 @@
           "D22: Keep panel-specific outline, pin-1 or polarity markings and Fab readability. Pad, drill, mask and paste geometry match."
         ],
         [
-          "lib_footprint_mismatch|104903290|35050000|1c0c0800-fd5f-4437-bfde-d58e61bb180b|00000000-0000-0000-0000-000000000000",
+          "lib_footprint_mismatch|104903290|35052500|1c0c0800-fd5f-4437-bfde-d58e61bb180b|00000000-0000-0000-0000-000000000000",
           "DS1230: Keep panel-specific outline, pin-1 or polarity markings and Fab readability. Pad, drill, mask and paste geometry match."
         ],
         [
@@ -37,43 +37,43 @@
           "H101: Retain the locally reduced 2.10 mm courtyard radius at the M2 support. The 2.20 mm NPTH matches the library; check the actual hardware envelope in #20."
         ],
         [
-          "lib_footprint_mismatch|114250000|112497500|9afbe051-1205-4cfe-9f87-a3652f5ab20b|00000000-0000-0000-0000-000000000000",
+          "lib_footprint_mismatch|114195000|112565000|9afbe051-1205-4cfe-9f87-a3652f5ab20b|00000000-0000-0000-0000-000000000000",
           "J1101: Retain the 1.60 x 0.90 mm Qingpu sleeve slot and product outline at this routing checkpoint. Confirm tab fit and the fab slot rule in #20/#37. The T land is also 2.40 x 1.42 mm for local clearance. Its drill size is unchanged."
         ],
         [
-          "lib_footprint_mismatch|101330000|112497500|189b2202-4611-4e16-a8ad-019a7cf9af5c|00000000-0000-0000-0000-000000000000",
+          "lib_footprint_mismatch|101330000|112565000|189b2202-4611-4e16-a8ad-019a7cf9af5c|00000000-0000-0000-0000-000000000000",
           "J201: Retain the 1.60 x 0.90 mm Qingpu sleeve slot and product outline at this routing checkpoint. Confirm tab fit and the fab slot rule in #20/#37."
         ],
         [
-          "lib_footprint_mismatch|126670000|112497501|3cbdce96-a8c9-4f03-8f7f-040f4983b08c|00000000-0000-0000-0000-000000000000",
+          "lib_footprint_mismatch|126670000|112565001|3cbdce96-a8c9-4f03-8f7f-040f4983b08c|00000000-0000-0000-0000-000000000000",
           "J202: Retain the 1.60 x 0.90 mm Qingpu sleeve slot and product outline at this routing checkpoint. Confirm tab fit and the fab slot rule in #20/#37."
         ],
         [
-          "lib_footprint_mismatch|120460000|126497500|930fea18-cd42-4a76-9fe7-4958db1929e9|00000000-0000-0000-0000-000000000000",
+          "lib_footprint_mismatch|120370000|126565000|930fea18-cd42-4a76-9fe7-4958db1929e9|00000000-0000-0000-0000-000000000000",
           "J21: Retain the 1.60 x 0.90 mm Qingpu sleeve slot and product outline at this routing checkpoint. Confirm tab fit and the fab slot rule in #20/#37."
         ],
         [
-          "lib_footprint_mismatch|101330000|84497500|40bcb12b-e6ec-4599-8576-76bbcdb7c650|00000000-0000-0000-0000-000000000000",
+          "lib_footprint_mismatch|101330000|84565000|40bcb12b-e6ec-4599-8576-76bbcdb7c650|00000000-0000-0000-0000-000000000000",
           "J701: Retain the 1.60 x 0.90 mm Qingpu sleeve slot and product outline at this routing checkpoint. Confirm tab fit and the fab slot rule in #20/#37."
         ],
         [
-          "lib_footprint_mismatch|114250000|84497500|50392a16-713a-4f2e-8b75-6fd631d402e6|00000000-0000-0000-0000-000000000000",
+          "lib_footprint_mismatch|114250000|84565000|50392a16-713a-4f2e-8b75-6fd631d402e6|00000000-0000-0000-0000-000000000000",
           "J702: Retain the 1.60 x 0.90 mm Qingpu sleeve slot and product outline at this routing checkpoint. Confirm tab fit and the fab slot rule in #20/#37."
         ],
         [
-          "lib_footprint_mismatch|126670000|84497500|d0729147-08c5-4f39-80ce-369ba808ccda|00000000-0000-0000-0000-000000000000",
+          "lib_footprint_mismatch|126670000|84565000|d0729147-08c5-4f39-80ce-369ba808ccda|00000000-0000-0000-0000-000000000000",
           "J703: Retain the 1.60 x 0.90 mm Qingpu sleeve slot and product outline at this routing checkpoint. Confirm tab fit and the fab slot rule in #20/#37."
         ],
         [
-          "lib_footprint_mismatch|101330000|98497500|5593644a-9e6b-4357-b520-48cd4cddbd5b|00000000-0000-0000-0000-000000000000",
+          "lib_footprint_mismatch|101275000|98565000|5593644a-9e6b-4357-b520-48cd4cddbd5b|00000000-0000-0000-0000-000000000000",
           "J704: Retain the 1.60 x 0.90 mm Qingpu sleeve slot and product outline at this routing checkpoint. Confirm tab fit and the fab slot rule in #20/#37."
         ],
         [
-          "lib_footprint_mismatch|114250000|98497500|012f4e13-21a3-48bd-9255-095f18cdd838|00000000-0000-0000-0000-000000000000",
+          "lib_footprint_mismatch|114250000|98565000|012f4e13-21a3-48bd-9255-095f18cdd838|00000000-0000-0000-0000-000000000000",
           "J705: Retain the 1.60 x 0.90 mm Qingpu sleeve slot and product outline at this routing checkpoint. Confirm tab fit and the fab slot rule in #20/#37."
         ],
         [
-          "lib_footprint_mismatch|126670000|98497500|395f50f2-1ee2-478d-9fc0-3209f56b0e51|00000000-0000-0000-0000-000000000000",
+          "lib_footprint_mismatch|126670000|98565000|395f50f2-1ee2-478d-9fc0-3209f56b0e51|00000000-0000-0000-0000-000000000000",
           "J706: Retain the 1.60 x 0.90 mm Qingpu sleeve slot and product outline at this routing checkpoint. Confirm tab fit and the fab slot rule in #20/#37."
         ],
         [
