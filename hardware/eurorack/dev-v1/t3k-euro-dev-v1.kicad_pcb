@@ -131390,13 +131390,13 @@
 		)
 	)
 	(gr_text "T3K EURO / DEV V1"
-		(at 260 205.35 0)
+		(at 259.8 200.7 0)
 		(layer "F.SilkS")
 		(uuid "ec5cf380-c8a9-5080-9570-a545be8ea516")
 		(effects
 			(font
-				(size 1.72 1.72)
-				(thickness 0.26)
+				(size 2.4 2.4)
+				(thickness 0.36)
 			)
 		)
 	)
