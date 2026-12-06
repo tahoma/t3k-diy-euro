@@ -74,7 +74,7 @@ const schottky='Diode_SMD:D_SOD-123';
 const fixedMechanics=/^(J|RV|SW|DS|FX)/;
 const criticalSEL=new Set(['CVSU01','CVSR01','CVSR02','CVSR03','CVSR04','CVSD01','CVSD02','CVSC01']);
 const selectorJack=ioBase.panel_centers_mm.cv_preset;
-const quietSections={gain:[102,110],thrsh:[113,110],vol:[127,110],low:[101,125],mid:[113,127],high:[128,123],sel:[107,54],pot_refs:[116,72],wiper_gain_low:[104,77],wiper_thrsh_mid:[116,77],wiper_vol_high:[125,77]};
+const quietSections={gain:[102,110],thld:[113,110],vol:[127,110],low:[101,125],mid:[113,127],high:[128,123],sel:[107,54],pot_refs:[116,72],wiper_gain_low:[104,77],wiper_thld_mid:[116,77],wiper_vol_high:[125,77]};
 const packStep=.25;
 class Grid {
     constructor(bounds, obstacles) {

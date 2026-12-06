@@ -28,7 +28,7 @@ serve the display and future expansion. [MIDI reservation](decisions/0004-midi-e
 | J2.12   | `CONTROL_BASS_ATT`        | Selected attenuated LOW to Processing receiver             | H24 / A2 / ADC 2        |
 | J2.13   | `CONTROL_MID_ATT`         | Selected attenuated MID to Processing receiver             | H25 / A3 / ADC 3        |
 | J2.14   | `CONTROL_TREBLE_ATT`      | Selected attenuated HIGH to Processing receiver            | H26 / A4 / ADC 4        |
-| J2.16   | `CONTROL_NOISE_GATE_ATT`  | Selected attenuated THRSH to Processing receiver           | H27 / A5 / ADC 5        |
+| J2.16   | `CONTROL_NOISE_GATE_ATT`  | Selected attenuated THLD to Processing receiver            | H27 / A5 / ADC 5        |
 | J2.17   | `SEL_CV_BUFFERED`         | Low-impedance I/O buffer output to Processing ADC guard    | H28 / A6 / ADC 6        |
 | J1.12   | `SEL_CV_PRESENT_PANEL`    | Qualified active-HIGH logic to H38-powered core receiver   | H33 / D26, active HIGH  |
 

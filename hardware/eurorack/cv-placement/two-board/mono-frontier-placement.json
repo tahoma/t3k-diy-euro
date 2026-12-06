@@ -173,7 +173,7 @@
     },
     {
       "ref": "CV02K01",
-      "group": "thrsh",
+      "group": "thld",
       "face": "processor:F",
       "package": "Panasonic:AQW212EHAX-courtyard-proxy",
       "box": [
@@ -413,7 +413,7 @@
     },
     {
       "ref": "CV02U01",
-      "group": "thrsh",
+      "group": "thld",
       "face": "processor:F",
       "package": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
       "box": [
@@ -503,7 +503,7 @@
     },
     {
       "ref": "CVW2U1",
-      "group": "wiper_thrsh_mid",
+      "group": "wiper_thld_mid",
       "face": "mono:B",
       "package": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
       "box": [
@@ -1073,7 +1073,7 @@
     },
     {
       "ref": "CV02Q01",
-      "group": "thrsh",
+      "group": "thld",
       "face": "processor:B",
       "package": "Package_TO_SOT_SMD:SOT-23",
       "box": [
@@ -1793,7 +1793,7 @@
     },
     {
       "ref": "CV02C02",
-      "group": "thrsh",
+      "group": "thld",
       "face": "processor:B",
       "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
       "box": [
@@ -1838,7 +1838,7 @@
     },
     {
       "ref": "CV02C01",
-      "group": "thrsh",
+      "group": "thld",
       "face": "processor:B",
       "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
       "box": [
@@ -2108,7 +2108,7 @@
     },
     {
       "ref": "CVW2C2",
-      "group": "wiper_thrsh_mid",
+      "group": "wiper_thld_mid",
       "face": "mono:B",
       "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
       "box": [
@@ -2273,7 +2273,7 @@
     },
     {
       "ref": "CVW2C1",
-      "group": "wiper_thrsh_mid",
+      "group": "wiper_thld_mid",
       "face": "mono:B",
       "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
       "box": [
@@ -2648,7 +2648,7 @@
     },
     {
       "ref": "CV02R02",
-      "group": "thrsh",
+      "group": "thld",
       "face": "mono:B",
       "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
       "box": [
@@ -2783,7 +2783,7 @@
     },
     {
       "ref": "CV02R01",
-      "group": "thrsh",
+      "group": "thld",
       "face": "mono:B",
       "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
       "box": [
@@ -2963,7 +2963,7 @@
     },
     {
       "ref": "CV02R11",
-      "group": "thrsh",
+      "group": "thld",
       "face": "processor:B",
       "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
       "box": [
@@ -3023,7 +3023,7 @@
     },
     {
       "ref": "CV02R06",
-      "group": "thrsh",
+      "group": "thld",
       "face": "processor:B",
       "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
       "box": [
@@ -3083,7 +3083,7 @@
     },
     {
       "ref": "CV02R10",
-      "group": "thrsh",
+      "group": "thld",
       "face": "processor:B",
       "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
       "box": [
@@ -3098,7 +3098,7 @@
     },
     {
       "ref": "CV02R08",
-      "group": "thrsh",
+      "group": "thld",
       "face": "processor:F",
       "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
       "box": [
@@ -3128,7 +3128,7 @@
     },
     {
       "ref": "CV02R15",
-      "group": "thrsh",
+      "group": "thld",
       "face": "processor:B",
       "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
       "box": [
@@ -3638,7 +3638,7 @@
     },
     {
       "ref": "CV02R03",
-      "group": "thrsh",
+      "group": "thld",
       "face": "mono:B",
       "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
       "box": [
@@ -3668,7 +3668,7 @@
     },
     {
       "ref": "CV02R16",
-      "group": "thrsh",
+      "group": "thld",
       "face": "processor:F",
       "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
       "box": [
@@ -3713,7 +3713,7 @@
     },
     {
       "ref": "CV02R05",
-      "group": "thrsh",
+      "group": "thld",
       "face": "processor:F",
       "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
       "box": [
@@ -4133,7 +4133,7 @@
     },
     {
       "ref": "CV02R12",
-      "group": "thrsh",
+      "group": "thld",
       "face": "processor:B",
       "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
       "box": [
@@ -4178,7 +4178,7 @@
     },
     {
       "ref": "CV02R07",
-      "group": "thrsh",
+      "group": "thld",
       "face": "processor:F",
       "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
       "box": [
@@ -4373,7 +4373,7 @@
     },
     {
       "ref": "CV02R14",
-      "group": "thrsh",
+      "group": "thld",
       "face": "processor:F",
       "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
       "box": [
@@ -4388,7 +4388,7 @@
     },
     {
       "ref": "CV02R09",
-      "group": "thrsh",
+      "group": "thld",
       "face": "processor:B",
       "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
       "box": [
@@ -4433,7 +4433,7 @@
     },
     {
       "ref": "CV02R04",
-      "group": "thrsh",
+      "group": "thld",
       "face": "processor:B",
       "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
       "box": [
@@ -4448,7 +4448,7 @@
     },
     {
       "ref": "CV02R13",
-      "group": "thrsh",
+      "group": "thld",
       "face": "processor:F",
       "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
       "box": [
@@ -4562,9 +4562,9 @@
         "pot_refs": 12,
         "wiper_vol_high": 3,
         "wiper_gain_low": 3,
-        "wiper_thrsh_mid": 3,
+        "wiper_thld_mid": 3,
         "gain": 3,
-        "thrsh": 3,
+        "thld": 3,
         "low": 3,
         "high": 3,
         "mid": 3,
@@ -4600,7 +4600,7 @@
       "candidateByGroup": {
         "vol": 7,
         "mid": 9,
-        "thrsh": 8,
+        "thld": 8,
         "high": 7,
         "low": 9,
         "gain": 7,
@@ -4653,7 +4653,7 @@
         "vol": 11,
         "mid": 9,
         "low": 9,
-        "thrsh": 10
+        "thld": 10
       },
       "existingRepacked": []
     }

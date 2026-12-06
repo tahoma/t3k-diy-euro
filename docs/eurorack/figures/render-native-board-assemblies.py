@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the current native board and stack GLBs with Blender in background mode."""
+"""Render the mated product stacks from the native KiCad geometry with Blender."""
 
 import math
 from pathlib import Path
@@ -10,16 +10,6 @@ from mathutils import Matrix, Vector
 
 
 VIEWS = (
-    ("dev-v1", "dev-v1", (0.53, -0.73, 1.55)),
-    ("dev-v1", "dev-v1-back", (0.53, -0.73, -1.55)),
-    ("dev-v2", "dev-v2", (0.65, -0.55, 1.70)),
-    ("dev-v2", "dev-v2-back", (0.65, -0.55, -1.70)),
-    ("processor", "processor-seed", (0.90, -0.35, -1.40)),
-    ("processor", "processor-mating", (0.90, -0.35, 1.40)),
-    ("mono-io", "mono-io", (0.65, -0.55, 1.55)),
-    ("mono-io", "mono-io-back", (0.65, -0.55, -1.55)),
-    ("stereo-io", "stereo-io", (0.65, -0.55, 1.55)),
-    ("stereo-io", "stereo-io-back", (0.65, -0.55, -1.55)),
     ("mono-mated", "mono-mated", (1.85, -0.60, -1.05)),
     ("mono-mated", "mono-mated-front", (1.85, -0.60, 1.05)),
     ("mono-mated", "mono-mated-exploded", (1.85, -0.60, -0.95)),
@@ -27,6 +17,34 @@ VIEWS = (
     ("stereo-mated", "stereo-mated-front", (1.85, -0.60, 1.05)),
     ("stereo-mated", "stereo-mated-exploded", (1.85, -0.60, -0.95)),
 )
+
+
+def darken_default_board_mask():
+    """Give the imported PCB body high contrast against the white silkscreen."""
+    kicad_green = (0.08, 0.20, 0.14)
+    studio_green = (0.014, 0.038, 0.026, 1.0)
+    adjusted = {}
+    for mesh in bpy.data.meshes:
+        if not mesh.name.partition(".")[0].endswith("_PCB"):
+            continue
+        for index, material in enumerate(mesh.materials):
+            if material is None or material.node_tree is None:
+                continue
+            shader = next((node for node in material.node_tree.nodes if node.type == "BSDF_PRINCIPLED"), None)
+            if shader is None or not all(
+                math.isclose(channel, expected, abs_tol=1e-5)
+                for channel, expected in zip(shader.inputs["Base Color"].default_value, kicad_green)
+            ):
+                continue
+            if material.name not in adjusted:
+                replacement = material.copy()
+                replacement.name = "Dark green PCB mask"
+                replacement.diffuse_color = studio_green
+                inputs = replacement.node_tree.nodes[shader.name].inputs
+                inputs["Base Color"].default_value = studio_green
+                inputs["Specular IOR Level"].default_value = 0.18
+                adjusted[material.name] = replacement
+            mesh.materials[index] = adjusted[material.name]
 
 
 def scene_bounds():
@@ -56,6 +74,7 @@ def area_light(name, center, direction, size, power, scale):
 
 
 def render(model, output, view, exploded):
+    darken_default_board_mask()
     processor = None
     if exploded:
         processor = bpy.data.objects["Shared Processing + Seed3"]

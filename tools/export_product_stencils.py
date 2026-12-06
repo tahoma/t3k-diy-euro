@@ -6,7 +6,7 @@ from collections import Counter
 from dataclasses import dataclass
 import hashlib
 import json
-from math import cos, radians, sin
+from math import cos, hypot, radians, sin
 from pathlib import Path
 import re
 import shutil
@@ -23,6 +23,8 @@ PRODUCTS = {
 TOKEN = re.compile(r'"(?:\\.|[^"\\])*"|\(([^\s()]+)|[()]')
 PASTE = re.compile(r'\(layers?\s+[^)]*"(?:F|B|\*)\.Paste"')
 FLASH = re.compile(r"X(-?\d+)Y(-?\d+)D03\*")
+APERTURE = re.compile(r"%ADD(\d+)(\w+),([^*]+)\*%")
+D_CODE = re.compile(r"D(\d+)\*")
 COMPONENT = re.compile(r'%TO\.C,([^*]+)\*%')
 
 
@@ -121,7 +123,51 @@ def read_source(source, paste_face, verify_rack_header):
     return source, expected, sorted(no_paste), plated, holes
 
 
-def check_paste(path, side, expected):
+def via_drills(source):
+    for form in children(source):
+        if form.tag != "via":
+            continue
+        via = fields(source[form.start:form.end])
+        x, y, _ = position(via["at"])
+        diameter = float(via["drill"].removeprefix("(drill ").removesuffix(")"))
+        yield x, -y, diameter / 2
+
+
+def aperture_core(kind, sizes):
+    if kind == "RoundRect" and len(sizes) == 10 and sizes[-1] == 0:
+        return list(zip(sizes[1:9:2], sizes[2:9:2])), sizes[0]
+    if kind == "C" and len(sizes) == 1:
+        return [(0, 0)], sizes[0] / 2
+    if kind == "R" and len(sizes) == 2:
+        x, y = (size / 2 for size in sizes)
+        return [(-x, -y), (x, -y), (x, y), (-x, y)], 0
+    if kind == "O" and len(sizes) == 2:
+        radius = min(sizes) / 2
+        x, y = (size / 2 - radius for size in sizes)
+        if x or y:
+            return [(-x, -y), (x, y)], radius
+        return [(0, 0)], radius
+    raise ValueError(f"Unsupported paste aperture {kind}, {sizes}")
+
+
+def distance_to_core(x, y, corners):
+    if len(corners) == 1:
+        a, b = corners[0]
+        return hypot(x - a, y - b)
+    crosses = []
+    closest = float("inf")
+    for (a, b), (c, d) in zip(corners, corners[1:] + corners[:1]):
+        dx, dy = c - a, d - b
+        crosses.append(dx * (y - b) - dy * (x - a))
+        norm = dx * dx + dy * dy
+        fraction = max(0, min(1, ((x - a) * dx + (y - b) * dy) / norm)) if norm else 0
+        closest = min(closest, hypot(x - a - fraction * dx, y - b - fraction * dy))
+    if len(corners) > 2 and (min(crosses) >= 0 or max(crosses) <= 0):
+        return 0
+    return closest
+
+
+def check_paste(path, side, expected, vias):
     """Match actual KiCad flashes to the populated native pad centers and side."""
     gerber = path.read_text()
     for declaration in (
@@ -135,10 +181,19 @@ def check_paste(path, side, expected):
     if "G36*" in gerber or re.search(r"(?m)^X.*D01\*$", gerber):
         raise ValueError(f"{path.name}: expected a flash-only paste layer")
     plotted = Counter()
+    templates = {}
+    under_paste = []
+    active = None
     ref = None
     for line in gerber.splitlines():
-        component = COMPONENT.fullmatch(line)
-        if component:
+        if definition := APERTURE.fullmatch(line):
+            code, kind, values = definition.groups()
+            corners, radius = aperture_core(kind, list(map(float, values.split("X"))))
+            bounds = max(max(abs(x), abs(y)) for x, y in corners) + radius
+            templates[code] = (corners, radius, bounds)
+        elif selected := D_CODE.fullmatch(line):
+            active = selected[1]
+        elif component := COMPONENT.fullmatch(line):
             ref = component[1]
         elif line == "%TD*%":
             ref = None
@@ -146,20 +201,33 @@ def check_paste(path, side, expected):
             flash = FLASH.fullmatch(line)
             if ref is None or flash is None:
                 raise ValueError(f"{path.name}: unexpected aperture flash {line}")
-            plotted[(ref, int(flash[1]), int(flash[2]))] += 1
+            gx, gy = (int(value) for value in flash.groups())
+            plotted[(ref, gx, gy)] += 1
+            px, py = gx / 1_000_000, gy / 1_000_000
+            corners, radius, bounds = templates[active]
+            for x, y, drill_radius in vias:
+                if max(abs(x - px), abs(y - py)) > bounds + drill_radius:
+                    continue
+                gap = distance_to_core(x - px, y - py, corners) - radius - drill_radius
+                if gap <= 1e-8:
+                    under_paste.append(f"{ref} at via ({x:.4f}, {-y:.4f}) mm")
     if not expected or plotted != expected:
         missed = list((expected - plotted).elements())[:8]
         extra = list((plotted - expected).elements())[:8]
         raise ValueError(f"{path.name}: missing flashes {missed}; extra flashes {extra}")
+    if under_paste:
+        sample = ", ".join(under_paste[:8])
+        raise ValueError(f"{path.name}: {len(under_paste)} paste/via-drill overlaps: {sample}")
 
 
 def export_board(output, executable, name, project, face, side):
     relative = HARDWARE / project / f"t3k-euro-{project}.kicad_pcb"
     pcb = ROOT / relative
     raw = pcb.read_bytes()
+    source = raw.decode()
     paste_layer = f"{face}.Paste"
     filtered, expected, dnp, plated, holes = read_source(
-        raw.decode(), paste_layer, name == "processing-v1",
+        source, paste_layer, name == "processing-v1",
     )
     with tempfile.TemporaryDirectory(prefix=f"t3k-{name}-stencil-") as temp:
         work = Path(temp)
@@ -173,7 +241,7 @@ def export_board(output, executable, name, project, face, side):
         )
         paste = work / f"{pcb.stem}-{face}_Paste.{'gtp' if face == 'F' else 'gbp'}"
         edge = work / f"{pcb.stem}-Edge_Cuts.gm1"
-        check_paste(paste, side, expected)
+        check_paste(paste, side, expected, tuple(via_drills(source)))
         if "%TF.FileFunction,Profile," not in edge.read_text():
             raise ValueError(f"{edge.name}: missing board-profile classification\n{result.stdout}")
         folder = output / name

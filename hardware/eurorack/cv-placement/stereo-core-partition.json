@@ -6,7 +6,7 @@
       "side": "F",
       "groups": [
         "gain",
-        "thrsh",
+        "thld",
         "vol",
         "low",
         "mid",
@@ -18,7 +18,7 @@
           108,
           65
         ],
-        "thrsh": [
+        "thld": [
           115,
           74
         ],
@@ -54,7 +54,7 @@
           104,
           58
         ],
-        "wiper_thrsh_mid": [
+        "wiper_thld_mid": [
           124,
           78
         ],
@@ -122,7 +122,7 @@
       "side": "B",
       "groups": [
         "wiper_gain_low",
-        "wiper_thrsh_mid",
+        "wiper_thld_mid",
         "wiper_vol_high",
         "pot_refs",
         "sel"
@@ -144,7 +144,7 @@
           103,
           90
         ],
-        "thrsh": [
+        "thld": [
           103,
           100
         ],
@@ -176,7 +176,7 @@
           114,
           91
         ],
-        "wiper_thrsh_mid": [
+        "wiper_thld_mid": [
           114,
           101
         ],

@@ -34,13 +34,13 @@ live CV preset selection remains the separate transaction path below.
 
 ## Panel labels and signal identity
 
-The Eurorack legends follow the pedal's control order with **GAIN, THRSH, VOL** and **LOW, MID, HIGH**.
-THRSH controls the noise-gate threshold. LOW and HIGH map to the internal BASS and TREBLE
+The Eurorack legends follow the pedal's control order with **GAIN, THLD, VOL** and **LOW, MID, HIGH**.
+THLD controls the noise-gate threshold. LOW and HIGH map to the internal BASS and TREBLE
 parameters. Both variants place the `PRESET` display at the upper left and place the horizontal
 USB-C inlet labeled `PROG` below the jack bank. Mono puts `SEL` beside the display and has
 `IN`, `SEL.CV`, `OUT` in its audio row. Stereo puts `SEL.CV` and `SEL` beside the
 display and has `IN.L`, `OUT.L`, `IN.R`, `OUT.R` in its audio row. Both panels
-use two rows of three pots, with GAIN/THRSH/VOL above LOW/MID/HIGH.
+use two rows of three pots, with GAIN/THLD/VOL above LOW/MID/HIGH.
 
 Below the pots, both variants put parameter CV, EQ CV, audio, and bypass with FX in that order.
 The bypass row sits directly above PROG.

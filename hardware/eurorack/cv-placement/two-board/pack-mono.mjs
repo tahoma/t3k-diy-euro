@@ -11,8 +11,8 @@ const GUARD_ANCHOR=(process.env.GUARD_ANCHOR??'114,137.6').split(',').map(Number
 const guarded=new Set(['CVSR01','CVSR02','CVSR03','CVSR04','CVSC01','CVSU01','CVSD01','CVSD02']);
 const icol={F:'B',B:'F'};
 const domain={
-  gain:[105,104],thrsh:[114,103],vol:[124,103],low:[106,121],mid:[114,123],high:[124,122],
-  wiper_gain_low:[107,70],wiper_thrsh_mid:[114,70],wiper_vol_high:[124,70],
+  gain:[105,104],thld:[114,103],vol:[124,103],low:[106,121],mid:[114,123],high:[124,122],
+  wiper_gain_low:[107,70],wiper_thld_mid:[114,70],wiper_vol_high:[124,70],
   pot_refs:[114,62],sel:[114,137],shared:[115,91],
 };
 const fixed={

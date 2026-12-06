@@ -20,9 +20,9 @@ const fixed={
   mono:/^(?:J[0-9_]|H[0-9]+$|M[H0-9]|RV_|SW|DS_|FX_|FID|TP)/,
 };
 const palette={
-  gain:'#79b6e9',thrsh:'#79b6e9',vol:'#79b6e9',low:'#79b6e9',mid:'#79b6e9',high:'#79b6e9',
+  gain:'#79b6e9',thld:'#79b6e9',vol:'#79b6e9',low:'#79b6e9',mid:'#79b6e9',high:'#79b6e9',
   shared:'#aa98dc',sel:'#e17951',pot_refs:'#78c0ac',
-  wiper_gain_low:'#78c0ac',wiper_thrsh_mid:'#78c0ac',wiper_vol_high:'#78c0ac',native:'#96a4a0',
+  wiper_gain_low:'#78c0ac',wiper_thld_mid:'#78c0ac',wiper_vol_high:'#78c0ac',native:'#96a4a0',
 };
 const guarded=new Set(['CVSR01','CVSR02','CVSR03','CVSR04','CVSC01','CVSU01','CVSD01','CVSD02']);
 const round=(x)=>+x.toFixed(3);

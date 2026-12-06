@@ -24,7 +24,7 @@ The [requirements](docs/eurorack/requirements.md) and
 The main interface goals are:
 
 - Six shared parameter pot/CV pairs in the pedal's order. The Eurorack labels are
-  **GAIN, THRSH, VOL** and **LOW, MID, HIGH**. THRSH controls the noise-gate threshold.
+  **GAIN, THLD, VOL** and **LOW, MID, HIGH**. THLD controls the noise-gate threshold.
   Patched parameter CV replaces the pot and unplugging returns to its current position with smoothing.
 - One shared `SEL` push encoder and overriding `SEL.CV` input, with **61 supported positions**.
   Logical indices 0–60 display as 1–61; CV centers are `i / 12 V`, from 0 V = preset 1 to
@@ -70,7 +70,7 @@ Panel widths, parts, board stack, connector clearances and ergonomics still need
 physical validation. [Current front-panel sketches with screw-mounted PROG](docs/eurorack/front-panel-sketch.md)
 Both sketches put horizontal `PROG` at the bottom. The top row holds the
 `PRESET` display and `SEL` encoder, plus `SEL.CV` on Stereo. Both layouts
-put GAIN/THRSH/VOL above LOW/MID/HIGH.
+put GAIN/THLD/VOL above LOW/MID/HIGH.
 
 Below the pots, both variants place parameter CV, EQ CV, audio, and bypass in that order.
 The bypass row sits immediately above PROG. `BYP` labels the Mono switch-and-gate pair.
