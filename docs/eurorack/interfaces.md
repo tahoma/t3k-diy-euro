@@ -28,7 +28,7 @@ labels preserve the inherited firmware names, net names, and ADC scan order:
 
 On the working panels, Mono puts `SEL` beside the `PRESET` display and `SEL.CV` between `IN`
 and `OUT` in the audio row. Stereo puts `SEL.CV` and `SEL` beside the display and
-`IN.L`, `IN.R`, `OUT.L`, `OUT.R` in its audio row. Both layouts use two rows of
+`IN.L`, `OUT.L`, `IN.R`, `OUT.R` in its audio row. Both layouts use two rows of
 three pots, with GAIN/THRSH/VOL above LOW/MID/HIGH, and put `PROG` horizontally below
 the jack bank.
 

@@ -86,6 +86,9 @@ def panel_model(variant, baseline, study):
             part["label_y_mm"] = y + legend_offset
         elif name.startswith("audio_") or name == "cv_preset":
             y = jack_rows["audio"]
+            if variant == "stereo":
+                x = study["stereo_audio_columns_mm"][name]
+                part["label_x_mm"] = x
             part["label_y_mm"] = y + 6.55
         elif name.startswith(("toggle_", "gate_", "led_")):
             side = name[-1]

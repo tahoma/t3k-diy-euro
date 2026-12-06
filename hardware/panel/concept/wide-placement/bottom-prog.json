@@ -12,6 +12,9 @@
     "eq_cv": 77.00,
     "audio": 91.00
   },
+  "stereo_audio_columns_mm": {
+    "audio_in_l": 7.25, "audio_out_l": 19.25, "audio_in_r": 31.25, "audio_out_r": 43.25
+  },
   "bypass_row_y_mm": 105.00,
   "bypass_legend_y_mm": 111.20,
   "bypass_toggle_angle_deg": 0,

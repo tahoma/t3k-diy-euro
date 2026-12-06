@@ -7,7 +7,9 @@ Current layout and mechanical integration: [#20](https://github.com/tahoma/t3k-d
 
 Both panels put horizontal PROG at the bottom, PRESET and SEL together
 at the top, and GAIN / THRSH / VOL above LOW / MID / HIGH. Mono keeps
-SEL.CV between IN and OUT. Stereo puts SEL.CV in the top row.
+SEL.CV between IN and OUT. Stereo puts SEL.CV in the top row and pairs
+its audio jacks by channel. From left to right they read
+`IN.L`, `OUT.L`, `IN.R`, `OUT.R`.
 
 The six pots share row centers at **Y33.25 and Y49.25 mm**, with a
 16.00 mm pitch.
@@ -156,8 +158,8 @@ The current bypass study labels the Mono switch-and-gate pair `BYP` and the Ster
 outlined squares and audio outputs use filled squares. This also identifies the
 jacks when rack hardware partly covers the outer audio legends, an accepted fit
 trade-off for the current layout. [Rack hardware and print proof](panel-print-requirements.md#rack-screw-head-clearance)
-Mono reads `IN`, `SEL.CV`, `OUT` across its bottom row.
-Stereo reads `IN.L`, `IN.R`, `OUT.L`, `OUT.R`. `IN.L` feeds both processing channels
+In the compact reference drawings, Mono reads `IN`, `SEL.CV`, `OUT`
+across its bottom row. Stereo reads `IN.L`, `IN.R`, `OUT.L`, `OUT.R`. `IN.L` feeds both processing channels
 when `IN.R` is unpatched.
 
 The compact reference centers are measured from each panel's upper-left corner.

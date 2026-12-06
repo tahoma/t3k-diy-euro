@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1182" height="772" viewBox="0 0 1182 772" role="img"><title>euT3Ks Stereo v1 copper layers</title><desc>Integration worktree. hardware/eurorack/stereo-v1-io/t3k-euro-stereo-v1-io.kicad_pcb. PCB SHA-256 fcb995e5600dc8e7c1f8c6e925ee73825964b7f9f655a5e5e042680f2b802add. KiCad 10.0.8. F.Cu through B.Cu in unmirrored native coordinates.</desc><rect width="1182" height="772" fill="#F2F5F4" /><text x="30" y="49" font-family="sans-serif" font-size="37" font-weight="700" fill="#172B31">euT3Ks Stereo v1 copper layers</text><text x="30" y="79" font-family="sans-serif" font-size="19" font-weight="400" fill="#4B6267">Same view from the front on all four layers</text><rect x="30" y="100" width="270" height="618" rx="12" fill="#FCFDFD" stroke="#DAE3E1" /><circle cx="52" cy="128" r="5.5" fill="#B04B36" /><text x="66" y="135" font-family="sans-serif" font-size="24" font-weight="700" fill="#172B31">F.Cu</text><text x="66" y="158" font-family="sans-serif" font-size="16" font-weight="400" fill="#4B6267">Front copper</text><svg version="1.1" width="222" height="518" viewBox="0.0000 0.0000 49.4792 115.4938" x="54.0" y="172">
+<svg xmlns="http://www.w3.org/2000/svg" width="1182" height="772" viewBox="0 0 1182 772" role="img"><title>euT3Ks Stereo v1 copper layers</title><desc>Integration worktree. hardware/eurorack/stereo-v1-io/t3k-euro-stereo-v1-io.kicad_pcb. PCB SHA-256 43ecd895f83f88bd9c1a733bd5739eef874606ee8063277efac8014c5dfdc3ff. KiCad 10.0.8. F.Cu through B.Cu in unmirrored native coordinates.</desc><rect width="1182" height="772" fill="#F2F5F4" /><text x="30" y="49" font-family="sans-serif" font-size="37" font-weight="700" fill="#172B31">euT3Ks Stereo v1 copper layers</text><text x="30" y="79" font-family="sans-serif" font-size="19" font-weight="400" fill="#4B6267">Same view from the front on all four layers</text><rect x="30" y="100" width="270" height="618" rx="12" fill="#FCFDFD" stroke="#DAE3E1" /><circle cx="52" cy="128" r="5.5" fill="#B04B36" /><text x="66" y="135" font-family="sans-serif" font-size="24" font-weight="700" fill="#172B31">F.Cu</text><text x="66" y="158" font-family="sans-serif" font-size="16" font-weight="400" fill="#4B6267">Front copper</text><svg version="1.1" width="222" height="518" viewBox="0.0000 0.0000 49.4792 115.4938" x="54.0" y="172">
 <g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000; stroke-linecap:round; stroke-linejoin:round;" transform="translate(0 0) scale(1 1)">
 <path style="fill:#B04B36; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;" d="M 47.8250,106.2500 47.8250,107.7500 46.7750,107.7500 46.7750,106.2500 Z" />
 </g>
@@ -34,9 +34,9 @@
 <path d="M4.5400 105.5750 L4.5400 106.0250 " />
 </g>
 <g style="fill:none;  stroke:#B04B36; stroke-width:1.5000; stroke-opacity:1;  stroke-linecap:round; stroke-linejoin:round;">
-<path d="M19.1000 78.0200 L18.4000 78.0200 " />
-<path d="M19.2000 89.4200 L18.3000 89.4200 " />
-<path d="M19.2000 81.1200 L18.3000 81.1200 " />
+<path d="M31.1000 78.0200 L30.4000 78.0200 " />
+<path d="M31.2000 89.4200 L30.3000 89.4200 " />
+<path d="M31.2000 81.1200 L30.3000 81.1200 " />
 <path d="M40.3500 50.0200 L39.6500 50.0200 " />
 <path d="M40.4500 61.4200 L39.5500 61.4200 " />
 <path d="M40.4500 53.1200 L39.5500 53.1200 " />
@@ -156,9 +156,9 @@
 <path d="M9.8500 64.0200 L9.1500 64.0200 " />
 <path d="M9.9500 75.4200 L9.0500 75.4200 " />
 <path d="M9.9500 67.1200 L9.0500 67.1200 " />
-<path d="M31.2000 81.1200 L30.3000 81.1200 " />
-<path d="M31.1000 78.0200 L30.4000 78.0200 " />
-<path d="M31.2000 89.4200 L30.3000 89.4200 " />
+<path d="M19.2000 81.1200 L18.3000 81.1200 " />
+<path d="M19.1000 78.0200 L18.4000 78.0200 " />
+<path d="M19.2000 89.4200 L18.3000 89.4200 " />
 <path d="M26.7000 1.4700 L26.0000 1.4700 " />
 <path d="M26.8000 12.8700 L25.9000 12.8700 " />
 <path d="M26.8000 4.5700 L25.9000 4.5700 " />
@@ -331,16 +331,16 @@
 <circle cx="4.5400" cy="105.8000" r="0.3750" />
 </g>
 <g style="fill:#000000; fill-opacity:1.0000; stroke:none;">
-<circle cx="18.7500" cy="84.5000" r="1.8000" />
+<circle cx="30.7500" cy="84.5000" r="1.8000" />
 </g>
 <g style="fill:none;  stroke:#FCFDFD; stroke-width:0.9000; stroke-opacity:1;  stroke-linecap:round; stroke-linejoin:round;">
-<path d="M19.1000 78.0200 L18.4000 78.0200 " />
+<path d="M31.1000 78.0200 L30.4000 78.0200 " />
 </g>
 <g style="fill:none;  stroke:#FCFDFD; stroke-width:0.9000; stroke-opacity:1;  stroke-linecap:round; stroke-linejoin:round;">
-<path d="M19.2000 89.4200 L18.3000 89.4200 " />
+<path d="M31.2000 89.4200 L30.3000 89.4200 " />
 </g>
 <g style="fill:none;  stroke:#FCFDFD; stroke-width:0.9000; stroke-opacity:1;  stroke-linecap:round; stroke-linejoin:round;">
-<path d="M19.2000 81.1200 L18.3000 81.1200 " />
+<path d="M31.2000 81.1200 L30.3000 81.1200 " />
 </g>
 <g style="fill:#000000; fill-opacity:1.0000; stroke:none;">
 <circle cx="40.0000" cy="56.5000" r="1.8000" />
@@ -589,16 +589,16 @@
 <path d="M9.9500 67.1200 L9.0500 67.1200 " />
 </g>
 <g style="fill:#000000; fill-opacity:1.0000; stroke:none;">
-<circle cx="30.7500" cy="84.5000" r="1.8000" />
+<circle cx="18.7500" cy="84.5000" r="1.8000" />
 </g>
 <g style="fill:none;  stroke:#FCFDFD; stroke-width:0.9000; stroke-opacity:1;  stroke-linecap:round; stroke-linejoin:round;">
-<path d="M31.2000 81.1200 L30.3000 81.1200 " />
+<path d="M19.2000 81.1200 L18.3000 81.1200 " />
 </g>
 <g style="fill:none;  stroke:#FCFDFD; stroke-width:0.9000; stroke-opacity:1;  stroke-linecap:round; stroke-linejoin:round;">
-<path d="M31.1000 78.0200 L30.4000 78.0200 " />
+<path d="M19.1000 78.0200 L18.4000 78.0200 " />
 </g>
 <g style="fill:none;  stroke:#FCFDFD; stroke-width:0.9000; stroke-opacity:1;  stroke-linecap:round; stroke-linejoin:round;">
-<path d="M31.2000 89.4200 L30.3000 89.4200 " />
+<path d="M19.2000 89.4200 L18.3000 89.4200 " />
 </g>
 <g style="fill:#000000; fill-opacity:1.0000; stroke:none;">
 <circle cx="26.3500" cy="7.9500" r="1.8000" />
@@ -851,9 +851,9 @@
 <path d="M4.5400 105.5750 L4.5400 106.0250 " />
 </g>
 <g style="fill:none;  stroke:#285A92; stroke-width:1.5000; stroke-opacity:1;  stroke-linecap:round; stroke-linejoin:round;">
-<path d="M19.1000 78.0200 L18.4000 78.0200 " />
-<path d="M19.2000 89.4200 L18.3000 89.4200 " />
-<path d="M19.2000 81.1200 L18.3000 81.1200 " />
+<path d="M31.1000 78.0200 L30.4000 78.0200 " />
+<path d="M31.2000 89.4200 L30.3000 89.4200 " />
+<path d="M31.2000 81.1200 L30.3000 81.1200 " />
 <path d="M40.3500 50.0200 L39.6500 50.0200 " />
 <path d="M40.4500 61.4200 L39.5500 61.4200 " />
 <path d="M40.4500 53.1200 L39.5500 53.1200 " />
@@ -973,9 +973,9 @@
 <path d="M9.8500 64.0200 L9.1500 64.0200 " />
 <path d="M9.9500 75.4200 L9.0500 75.4200 " />
 <path d="M9.9500 67.1200 L9.0500 67.1200 " />
-<path d="M31.2000 81.1200 L30.3000 81.1200 " />
-<path d="M31.1000 78.0200 L30.4000 78.0200 " />
-<path d="M31.2000 89.4200 L30.3000 89.4200 " />
+<path d="M19.2000 81.1200 L18.3000 81.1200 " />
+<path d="M19.1000 78.0200 L18.4000 78.0200 " />
+<path d="M19.2000 89.4200 L18.3000 89.4200 " />
 <path d="M26.7000 1.4700 L26.0000 1.4700 " />
 <path d="M26.8000 12.8700 L25.9000 12.8700 " />
 <path d="M26.8000 4.5700 L25.9000 4.5700 " />
@@ -1148,16 +1148,16 @@
 <circle cx="4.5400" cy="105.8000" r="0.3750" />
 </g>
 <g style="fill:#000000; fill-opacity:1.0000; stroke:none;">
-<circle cx="18.7500" cy="84.5000" r="1.8000" />
+<circle cx="30.7500" cy="84.5000" r="1.8000" />
 </g>
 <g style="fill:none;  stroke:#FCFDFD; stroke-width:0.9000; stroke-opacity:1;  stroke-linecap:round; stroke-linejoin:round;">
-<path d="M19.1000 78.0200 L18.4000 78.0200 " />
+<path d="M31.1000 78.0200 L30.4000 78.0200 " />
 </g>
 <g style="fill:none;  stroke:#FCFDFD; stroke-width:0.9000; stroke-opacity:1;  stroke-linecap:round; stroke-linejoin:round;">
-<path d="M19.2000 89.4200 L18.3000 89.4200 " />
+<path d="M31.2000 89.4200 L30.3000 89.4200 " />
 </g>
 <g style="fill:none;  stroke:#FCFDFD; stroke-width:0.9000; stroke-opacity:1;  stroke-linecap:round; stroke-linejoin:round;">
-<path d="M19.2000 81.1200 L18.3000 81.1200 " />
+<path d="M31.2000 81.1200 L30.3000 81.1200 " />
 </g>
 <g style="fill:#000000; fill-opacity:1.0000; stroke:none;">
 <circle cx="40.0000" cy="56.5000" r="1.8000" />
@@ -1406,16 +1406,16 @@
 <path d="M9.9500 67.1200 L9.0500 67.1200 " />
 </g>
 <g style="fill:#000000; fill-opacity:1.0000; stroke:none;">
-<circle cx="30.7500" cy="84.5000" r="1.8000" />
+<circle cx="18.7500" cy="84.5000" r="1.8000" />
 </g>
 <g style="fill:none;  stroke:#FCFDFD; stroke-width:0.9000; stroke-opacity:1;  stroke-linecap:round; stroke-linejoin:round;">
-<path d="M31.2000 81.1200 L30.3000 81.1200 " />
+<path d="M19.2000 81.1200 L18.3000 81.1200 " />
 </g>
 <g style="fill:none;  stroke:#FCFDFD; stroke-width:0.9000; stroke-opacity:1;  stroke-linecap:round; stroke-linejoin:round;">
-<path d="M31.1000 78.0200 L30.4000 78.0200 " />
+<path d="M19.1000 78.0200 L18.4000 78.0200 " />
 </g>
 <g style="fill:none;  stroke:#FCFDFD; stroke-width:0.9000; stroke-opacity:1;  stroke-linecap:round; stroke-linejoin:round;">
-<path d="M31.2000 89.4200 L30.3000 89.4200 " />
+<path d="M19.2000 89.4200 L18.3000 89.4200 " />
 </g>
 <g style="fill:#000000; fill-opacity:1.0000; stroke:none;">
 <circle cx="26.3500" cy="7.9500" r="1.8000" />
@@ -1668,9 +1668,9 @@
 <path d="M4.5400 105.5750 L4.5400 106.0250 " />
 </g>
 <g style="fill:none;  stroke:#806817; stroke-width:1.5000; stroke-opacity:1;  stroke-linecap:round; stroke-linejoin:round;">
-<path d="M19.1000 78.0200 L18.4000 78.0200 " />
-<path d="M19.2000 89.4200 L18.3000 89.4200 " />
-<path d="M19.2000 81.1200 L18.3000 81.1200 " />
+<path d="M31.1000 78.0200 L30.4000 78.0200 " />
+<path d="M31.2000 89.4200 L30.3000 89.4200 " />
+<path d="M31.2000 81.1200 L30.3000 81.1200 " />
 <path d="M40.3500 50.0200 L39.6500 50.0200 " />
 <path d="M40.4500 61.4200 L39.5500 61.4200 " />
 <path d="M40.4500 53.1200 L39.5500 53.1200 " />
@@ -1790,9 +1790,9 @@
 <path d="M9.8500 64.0200 L9.1500 64.0200 " />
 <path d="M9.9500 75.4200 L9.0500 75.4200 " />
 <path d="M9.9500 67.1200 L9.0500 67.1200 " />
-<path d="M31.2000 81.1200 L30.3000 81.1200 " />
-<path d="M31.1000 78.0200 L30.4000 78.0200 " />
-<path d="M31.2000 89.4200 L30.3000 89.4200 " />
+<path d="M19.2000 81.1200 L18.3000 81.1200 " />
+<path d="M19.1000 78.0200 L18.4000 78.0200 " />
+<path d="M19.2000 89.4200 L18.3000 89.4200 " />
 <path d="M26.7000 1.4700 L26.0000 1.4700 " />
 <path d="M26.8000 12.8700 L25.9000 12.8700 " />
 <path d="M26.8000 4.5700 L25.9000 4.5700 " />
@@ -1965,16 +1965,16 @@
 <circle cx="4.5400" cy="105.8000" r="0.3750" />
 </g>
 <g style="fill:#000000; fill-opacity:1.0000; stroke:none;">
-<circle cx="18.7500" cy="84.5000" r="1.8000" />
+<circle cx="30.7500" cy="84.5000" r="1.8000" />
 </g>
 <g style="fill:none;  stroke:#FCFDFD; stroke-width:0.9000; stroke-opacity:1;  stroke-linecap:round; stroke-linejoin:round;">
-<path d="M19.1000 78.0200 L18.4000 78.0200 " />
+<path d="M31.1000 78.0200 L30.4000 78.0200 " />
 </g>
 <g style="fill:none;  stroke:#FCFDFD; stroke-width:0.9000; stroke-opacity:1;  stroke-linecap:round; stroke-linejoin:round;">
-<path d="M19.2000 89.4200 L18.3000 89.4200 " />
+<path d="M31.2000 89.4200 L30.3000 89.4200 " />
 </g>
 <g style="fill:none;  stroke:#FCFDFD; stroke-width:0.9000; stroke-opacity:1;  stroke-linecap:round; stroke-linejoin:round;">
-<path d="M19.2000 81.1200 L18.3000 81.1200 " />
+<path d="M31.2000 81.1200 L30.3000 81.1200 " />
 </g>
 <g style="fill:#000000; fill-opacity:1.0000; stroke:none;">
 <circle cx="40.0000" cy="56.5000" r="1.8000" />
@@ -2223,16 +2223,16 @@
 <path d="M9.9500 67.1200 L9.0500 67.1200 " />
 </g>
 <g style="fill:#000000; fill-opacity:1.0000; stroke:none;">
-<circle cx="30.7500" cy="84.5000" r="1.8000" />
+<circle cx="18.7500" cy="84.5000" r="1.8000" />
 </g>
 <g style="fill:none;  stroke:#FCFDFD; stroke-width:0.9000; stroke-opacity:1;  stroke-linecap:round; stroke-linejoin:round;">
-<path d="M31.2000 81.1200 L30.3000 81.1200 " />
+<path d="M19.2000 81.1200 L18.3000 81.1200 " />
 </g>
 <g style="fill:none;  stroke:#FCFDFD; stroke-width:0.9000; stroke-opacity:1;  stroke-linecap:round; stroke-linejoin:round;">
-<path d="M31.1000 78.0200 L30.4000 78.0200 " />
+<path d="M19.1000 78.0200 L18.4000 78.0200 " />
 </g>
 <g style="fill:none;  stroke:#FCFDFD; stroke-width:0.9000; stroke-opacity:1;  stroke-linecap:round; stroke-linejoin:round;">
-<path d="M31.2000 89.4200 L30.3000 89.4200 " />
+<path d="M19.2000 89.4200 L18.3000 89.4200 " />
 </g>
 <g style="fill:#000000; fill-opacity:1.0000; stroke:none;">
 <circle cx="26.3500" cy="7.9500" r="1.8000" />
@@ -2485,9 +2485,9 @@
 <path d="M4.5400 105.5750 L4.5400 106.0250 " />
 </g>
 <g style="fill:none;  stroke:#087574; stroke-width:1.5000; stroke-opacity:1;  stroke-linecap:round; stroke-linejoin:round;">
-<path d="M19.1000 78.0200 L18.4000 78.0200 " />
-<path d="M19.2000 89.4200 L18.3000 89.4200 " />
-<path d="M19.2000 81.1200 L18.3000 81.1200 " />
+<path d="M31.1000 78.0200 L30.4000 78.0200 " />
+<path d="M31.2000 89.4200 L30.3000 89.4200 " />
+<path d="M31.2000 81.1200 L30.3000 81.1200 " />
 <path d="M40.3500 50.0200 L39.6500 50.0200 " />
 <path d="M40.4500 61.4200 L39.5500 61.4200 " />
 <path d="M40.4500 53.1200 L39.5500 53.1200 " />
@@ -2609,9 +2609,9 @@
 <path d="M9.8500 64.0200 L9.1500 64.0200 " />
 <path d="M9.9500 75.4200 L9.0500 75.4200 " />
 <path d="M9.9500 67.1200 L9.0500 67.1200 " />
-<path d="M31.2000 81.1200 L30.3000 81.1200 " />
-<path d="M31.1000 78.0200 L30.4000 78.0200 " />
-<path d="M31.2000 89.4200 L30.3000 89.4200 " />
+<path d="M19.2000 81.1200 L18.3000 81.1200 " />
+<path d="M19.1000 78.0200 L18.4000 78.0200 " />
+<path d="M19.2000 89.4200 L18.3000 89.4200 " />
 <path d="M26.7000 1.4700 L26.0000 1.4700 " />
 <path d="M26.8000 12.8700 L25.9000 12.8700 " />
 <path d="M26.8000 4.5700 L25.9000 4.5700 " />
@@ -3205,16 +3205,16 @@
 <circle cx="4.5400" cy="105.8000" r="0.3750" />
 </g>
 <g style="fill:#000000; fill-opacity:1.0000; stroke:none;">
-<circle cx="18.7500" cy="84.5000" r="1.8000" />
+<circle cx="30.7500" cy="84.5000" r="1.8000" />
 </g>
 <g style="fill:none;  stroke:#FCFDFD; stroke-width:0.9000; stroke-opacity:1;  stroke-linecap:round; stroke-linejoin:round;">
-<path d="M19.1000 78.0200 L18.4000 78.0200 " />
+<path d="M31.1000 78.0200 L30.4000 78.0200 " />
 </g>
 <g style="fill:none;  stroke:#FCFDFD; stroke-width:0.9000; stroke-opacity:1;  stroke-linecap:round; stroke-linejoin:round;">
-<path d="M19.2000 89.4200 L18.3000 89.4200 " />
+<path d="M31.2000 89.4200 L30.3000 89.4200 " />
 </g>
 <g style="fill:none;  stroke:#FCFDFD; stroke-width:0.9000; stroke-opacity:1;  stroke-linecap:round; stroke-linejoin:round;">
-<path d="M19.2000 81.1200 L18.3000 81.1200 " />
+<path d="M31.2000 81.1200 L30.3000 81.1200 " />
 </g>
 <g style="fill:#000000; fill-opacity:1.0000; stroke:none;">
 <circle cx="40.0000" cy="56.5000" r="1.8000" />
@@ -3463,16 +3463,16 @@
 <path d="M9.9500 67.1200 L9.0500 67.1200 " />
 </g>
 <g style="fill:#000000; fill-opacity:1.0000; stroke:none;">
-<circle cx="30.7500" cy="84.5000" r="1.8000" />
+<circle cx="18.7500" cy="84.5000" r="1.8000" />
 </g>
 <g style="fill:none;  stroke:#FCFDFD; stroke-width:0.9000; stroke-opacity:1;  stroke-linecap:round; stroke-linejoin:round;">
-<path d="M31.2000 81.1200 L30.3000 81.1200 " />
+<path d="M19.2000 81.1200 L18.3000 81.1200 " />
 </g>
 <g style="fill:none;  stroke:#FCFDFD; stroke-width:0.9000; stroke-opacity:1;  stroke-linecap:round; stroke-linejoin:round;">
-<path d="M31.1000 78.0200 L30.4000 78.0200 " />
+<path d="M19.1000 78.0200 L18.4000 78.0200 " />
 </g>
 <g style="fill:none;  stroke:#FCFDFD; stroke-width:0.9000; stroke-opacity:1;  stroke-linecap:round; stroke-linejoin:round;">
-<path d="M31.2000 89.4200 L30.3000 89.4200 " />
+<path d="M19.2000 89.4200 L18.3000 89.4200 " />
 </g>
 <g style="fill:#000000; fill-opacity:1.0000; stroke:none;">
 <circle cx="26.3500" cy="7.9500" r="1.8000" />
@@ -3690,4 +3690,4 @@
 <g style="fill:#FCFDFD; fill-opacity:1.0000; stroke:none;">
 <circle cx="42.4950" cy="105.5400" r="0.4000" />
 </g>
-</svg><text x="30" y="751" font-family="sans-serif" font-size="15" font-weight="400" fill="#4B6267">Integration worktree  /  PCB SHA-256 fcb995e5600d</text></svg>
+</svg><text x="30" y="751" font-family="sans-serif" font-size="15" font-weight="400" fill="#4B6267">Integration worktree  /  PCB SHA-256 43ecd895f83f</text></svg>

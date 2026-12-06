@@ -1278,7 +1278,7 @@
 		(locked yes)
 		(layer "F.Cu")
 		(uuid "2144cd2a-9d27-52fc-9de1-9082b5105066")
-		(at 108 113 180)
+		(at 120 113 180)
 		(descr "Draft Dev v1 Qingpu WQP-WQP518MA vertical jack, socket-centered. T tip, TN normally closed tip contact, S sleeve. Fit-coupon slots and plug-tip relief. Fab envelope is provisional. Check the delivered part before fabrication.")
 		(tags "Qingpu WQP518MA audio TS vertical through-hole Dev-v1 3.5mm")
 		(property "Reference" "J211"
@@ -4912,7 +4912,7 @@
 		(locked yes)
 		(layer "F.Cu")
 		(uuid "ca36c99b-0c02-5bba-9d88-fe0f0333a231")
-		(at 120 113 180)
+		(at 108 113 180)
 		(descr "Draft Dev v1 Qingpu WQP-WQP518MA vertical jack, socket-centered. T tip, S sleeve, unnumbered plated normal terminal kept electrically isolated. Fit-coupon slots and plug-tip relief. Fab envelope is provisional. Check the delivered part before fabrication.")
 		(tags "Qingpu WQP518MA audio TS vertical through-hole Dev-v1 3.5mm")
 		(property "Reference" "J202"

@@ -470,9 +470,9 @@
 </g>
 <g fill="#e8bc66">
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(136.000 115.000) rotate(-180)"><title>J201 · Left audio jacks</title></rect>
-<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(148.000 115.000) rotate(-180)"><title>J211 · Right audio jacks</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(160.000 115.000) rotate(-180)"><title>J211 · Right audio jacks</title></rect>
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(172.000 115.000) rotate(-180)"><title>J212 · Right audio jacks</title></rect>
-<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(160.000 115.000) rotate(-180)"><title>J202 · Left audio jacks</title></rect>
+<rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(148.000 115.000) rotate(-180)"><title>J202 · Left audio jacks</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(169.350 117.700) rotate(-0)"><title>R212 · Right audio stage</title></rect>
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(164.850 115.000) rotate(-90)"><title>U21 · Right audio stage</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(157.350 111.100) rotate(-0)"><title>TP212 · Right audio stage</title></rect>
