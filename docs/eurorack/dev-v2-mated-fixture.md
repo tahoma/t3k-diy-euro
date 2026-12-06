@@ -165,13 +165,14 @@ crosses In1 DGND for about 21 mm. Check CV transfer and noise with the
 display active on the mated fixture. [Powered qualification #128](https://github.com/tahoma/t3k-diy-euro/issues/128)
 
 Refilled KiCad DRC reports zero unrouted connections, zero dangling traces
-or vias, zero physical errors and zero schematic mismatches. U1105 retains
-one inherited footprint-library mismatch warning. The mating check passes
-for all 50 contacts and the support bore on both Processor layouts.
+or vias, zero physical errors, zero schematic mismatches and zero warnings.
+The mating check passes for all 50 contacts and the support bore on both
+Processor layouts.
 [Updated copper plots](board-mockups.md#copper-layers)
 
-Front silkscreen adds exterior pin-1 dots for the PhotoMOS receiver
-and the remaining TO-92 packages. Bars outside the leaded LED lands and
+The AQY212EHAX STEP model at U1105 includes a pin-1 recess. Its silkscreen
+dot sits beyond the package outline. The remaining TO-92 packages also use
+exterior pin-1 dots. Bars outside the leaded LED lands and
 marks on the SMT diode footprints identify the cathode end. The standard
 SMT IC footprints carry their own pin-1 marks. Verify the revised plots with solder-mask subtraction
 and inspect the part markings after assembly.

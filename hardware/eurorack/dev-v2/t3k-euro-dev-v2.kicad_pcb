@@ -48990,8 +48990,8 @@
 			(uuid "0c864866-a07a-5c40-893c-8ef20d9d1f1e")
 		)
 		(fp_circle
-			(center -2 -1.84)
-			(end -1.84 -1.84)
+			(center -2 -3)
+			(end -1.84 -3)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -49055,6 +49055,11 @@
 			(uuid "97ab83d2-7369-508e-8f96-78f8fb1be7fe")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../3d-models/Panasonic_AQY212EHAX.step"
+			(offset (xyz 0 0 0))
+			(scale (xyz 1 1 1))
+			(rotate (xyz 0 0 0))
+		)
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 		(layer "F.Cu")
@@ -51244,17 +51249,6 @@
 		(fill yes)
 		(layer "F.SilkS")
 		(uuid "95b40fb0-9589-51d1-ab7b-4418a978e283")
-	)
-	(gr_circle
-		(center 85.2 124.23)
-		(end 85.44 124.23)
-		(stroke
-			(width 0)
-			(type solid)
-		)
-		(fill yes)
-		(layer "F.SilkS")
-		(uuid "2e068503-c758-5959-ac2f-3610f803490a")
 	)
 	(gr_circle
 		(center 86.5 115.9)
