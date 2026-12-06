@@ -441,25 +441,45 @@ crossing. Include this area in powered audio checks.
 
 The MID relay’s U2808.6 contact reaches the relocated C2808 in
 2.27 mm on F.Cu. C2808 returns to In1 AGND, and R2856 remains
-open upstream. The optional 10 nF encoder A filter C60 uses a
-hand-solderable 0805 footprint and a nearby DGND stitch. Its
-value and default DNP status are unchanged. The replacement
+open upstream. The optional 10 nF encoder A filter C60 now sits
+near its Seed input on B.Cu. Its 0603 hand-solder lands have no
+paste aperture. C60 is DNP in standard builds, which still use a
+single SMT assembly face. The shorter connection removes the
+long encoder A spur from the qualification and selector fanout.
+The replacement
 3.3 V feed keeps its 0.35 mm width except for a 3.13 mm
 In2 crossing at 0.225 mm between nearby ground vias. Include
 this supply crossing and MID.CV settling in powered checks.
 
 The HIGH relay’s U2810.6 now reaches the C2810/R2868 filter
-junction. The 73.78 mm path uses 45.43 mm on In2.Cu, including
+junction. The 74.23 mm path uses 45.87 mm on In2.Cu, including
 the central crossing under the Seed socket. Local reroutes keep
 the encoder, CV qualification and left bypass presence connected.
-The four codec routes keep their existing copper. Both codec inputs
-lose part of the secondary In2 analog fill with In1 AGND still
-continuous through those intervals. Check both codec inputs with
+The four codec routes keep their existing copper. A local AGND
+stitch and a revised central HIGH crossing recover part of the
+displaced secondary analog fill. In1 AGND remains continuous
+through the affected intervals. Check both codec inputs with
 HIGH.CV steps and bypass activity during powered qualification.
+
+The 1.25 V CV qualification sense divider now sits beside U2901.
+The B.Cu sense pickup spans 4.25 mm. Moving the 100 nF regulator
+bypass C83 to a front 0603 footprint gives R2901 and R2902 room
+next to their destination. Rotating D2902 preserves its polarity
+and frees the shunt escape. An AGND stitch joins the local bias
+return to the In1 plane. Check the qualification thresholds and
+rail transitions on the bench.
+
+The THLD relay’s U2802.7 now connects to R2813/R2814.
+Repositioning the pair leaves a 0.86 mm ground stitch beside
+R2813.2 and frees the gain ADC and right FX crossings. The 45.96 mm
+THLD path uses 17.62 mm of In2.Cu. Both codec inputs and the
+left codec output keep In1 analog return through the areas where
+the combined reflow displaces secondary In2 fill. Check THLD
+settling and audio noise with the digital controls active.
 
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
-| Processing |            107 |            14 |               0 |                    0 |
+| Processing |            107 |            12 |               0 |                    0 |
 | Mono       |            116 |             0 |               0 |                    0 |
 | Stereo     |             92 |            29 |               0 |                    0 |
 
