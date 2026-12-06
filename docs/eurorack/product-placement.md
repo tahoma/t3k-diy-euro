@@ -70,10 +70,30 @@ the Stereo right gate land 0.570 mm from J3. These distances describe the
 native XY layout. Check component height, terminals and solder tails against
 the actual mating stack. Repair the Mono edge clearance or justify a specific
 rule change. Resolve or document the placement findings before starting #36.
-I/O silkscreen and footprint comparison warnings remain. Review silk after
-placement is settled. Processing reports ten footprint comparison warnings,
-including the single-row Seed3 composite and the native all-layer M2 clearance
-on the embedded mounting-hole footprint.
+The first placement review moved the Mono and Stereo board names and writable
+serial fields to the clear strip below the upper controls. The Processing
+marks are now high on its rear, beside the rack inlet and clear of the Seed3.
+The serial fields are 9.20 × 3.00 mm on Mono, 11.35 × 3.00 mm on Stereo and
+15.85 × 4.45 mm on Processing. Keep the fields accessible for marking before
+fitting the front plates. The I/O silkscreen plots clear the solder-mask
+openings. Use the fabrication layers for reference designators where a
+readable printed location would cover installed hardware or a solder joint.
+Board-local artwork and other footprint differences still produce library
+comparison warnings. [Updated native views](board-mockups.md#bare-and-assembled-board-faces)
+
+The I/O boards' fixed passives fit on their rear SMT faces. Mono moves D21,
+C21, C22, R25 and R26, and Stereo moves D22. The Schottky diodes use the
+same SOD-123 BAT46 already used in the bypass circuits. The capacitors and
+divider keep their values and use hand-solderable 0603 lands. Check clamp
+leakage and gate timing on the assembled boards. [Substitutions and order codes](v1-design-bom.md#current-product-assembly-substitutions)
+
+The Processing bulk filter C80–C82 stays on the rack face at this placement
+checkpoint. The stock 5 × 5.8 mm SMT can has a 7.90 × 5.80 mm maximum courtyard
+extent. A quarter-millimetre screen around the three power neighborhoods
+found no legal seat within 24 mm of the existing body centers with neighboring
+parts and the mated hardware pinned. Revisit the power cluster together if
+moving the bulk capacitors. Include the C83 local return in that review.
+[Processing soldering faces](dev-v1-board-interface.md#product-soldering-faces)
 
 ## Mechanical qualification
 

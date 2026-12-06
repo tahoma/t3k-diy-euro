@@ -251,20 +251,25 @@ The price totals still use the existing part-group allowances. Check
 cut-tape availability and the actual package prices before purchasing.
 Keep the Dev v1 bench options in its separate purchasing BOM.
 
-| Board      | References    | Package candidate                                 |
-| ---------- | ------------- | ------------------------------------------------- |
-| Processing | D80–D83       | Nexperia PMEG4010ER,115, SOD-123W                 |
-| Processing | D2900–D2902   | Vishay BAT54W-E3-18, SOD-123                      |
-| Mono       | R20           | Yageo RC0805FR-0710KL, 10 kΩ 1%, 0805             |
-| Mono       | R24           | Yageo AC1206FR-0722KL, 22 kΩ 1%, 1206             |
-| Mono       | D22           | Vishay BAT46W-G3-08, SOD-123                      |
-| Stereo     | D21, D50, D51 | Vishay BAT46W-G3-08, SOD-123                      |
-| Stereo     | D20, D52      | ST BAT46JFILM, SOD-323                            |
-| Stereo     | C20           | KEMET C0805C105K5RACTU, 1 µF 50 V X7R, 0805       |
-| Stereo     | C211          | KEMET C0805X104K5RACTU, 100 nF 50 V X7R, 0805     |
-| Stereo     | C50           | TDK C1608X7R1E105KT000N, 1 µF 25 V X7R, 0603      |
-| Stereo     | C212          | Murata GRM188R72A104KA35D, 100 nF 100 V X7R, 0603 |
-| Mono       | C20           | TDK C1608X7R1V105K080AC, 1 µF 35 V X7R, 0603      |
+| Board      | References         | Package candidate                                 |
+| ---------- | ------------------ | ------------------------------------------------- |
+| Processing | D80–D83            | Nexperia PMEG4010ER,115, SOD-123W                 |
+| Processing | D2900–D2902        | Vishay BAT54W-E3-18, SOD-123                      |
+| Mono       | R20                | Yageo RC0805FR-0710KL, 10 kΩ 1%, 0805             |
+| Mono       | R24                | Yageo AC1206FR-0722KL, 22 kΩ 1%, 1206             |
+| Mono       | D21, D22           | Vishay BAT46W-G3-08, SOD-123                      |
+| Mono       | C21                | KEMET C0603C102J5GACTU, 1 nF 50 V C0G, 0603       |
+| Mono       | C22                | KEMET C0603C104K5RACTU, 100 nF 50 V X7R, 0603     |
+| Mono       | R25                | Yageo RC0603FR-07100KL, 100 kΩ 1%, 0603           |
+| Mono       | R26                | Yageo RC0603FR-074K02L, 4.02 kΩ 1%, 0603          |
+| Stereo     | D21, D22, D50, D51 | Vishay BAT46W-G3-08, SOD-123                      |
+| Stereo     | R26                | Yageo RC0603FR-074K02L, 4.02 kΩ 1%, 0603          |
+| Stereo     | D20, D52           | ST BAT46JFILM, SOD-323                            |
+| Stereo     | C20                | KEMET C0805C105K5RACTU, 1 µF 50 V X7R, 0805       |
+| Stereo     | C211               | KEMET C0805X104K5RACTU, 100 nF 50 V X7R, 0805     |
+| Stereo     | C50                | TDK C1608X7R1E105KT000N, 1 µF 25 V X7R, 0603      |
+| Stereo     | C212               | Murata GRM188R72A104KA35D, 100 nF 100 V X7R, 0603 |
+| Mono       | C20                | TDK C1608X7R1V105K080AC, 1 µF 35 V X7R, 0603      |
 
 Check effective capacitance at operating bias and toggle debounce on C20
 and C50. Check rail-drop, surge, heating and USB backfeed for D80–D83.
@@ -322,9 +327,10 @@ when the design is ready to source.
 | Keyed rack power inlet and ribbon            | / allowance per module                      |       — |        1 |          1 |    $3.25 |     $2.85 |     $2.20 |    $1.75 |    $1.50 |                          $1.50 |                          $1.50 |
 | Panel and board-stack hardware               | / allowance per module                      |       — |        1 |          1 |    $3.75 |     $3.20 |     $2.50 |    $1.90 |    $1.55 |                          $1.55 |                          $1.55 |
 
-The Dev v2 and product bypass reference adds one 4.02 kΩ ±1% axial resistor per channel.
+The bypass reference takes one 4.02 kΩ ±1% resistor per channel. The product
+layouts use SMT at these sites and the axial entries above retain the original
+cost basis. See the [current package substitutions](#current-product-assembly-substitutions).
 The existing 4.7 kΩ resistor stays in the passive allowance after reassignment.
-[4.02 kΩ volume listing](https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-4K02/13143)
 
 The passive sets include the axial 1% E24 code resistors, the axial 0.1% ID
 pull-up and power capacitors. The Dev JP10 expansion adds thirteen axial resistors,

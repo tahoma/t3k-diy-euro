@@ -321,7 +321,7 @@
 		(locked yes)
 		(descr "E-Switch 200MSP1T1B1M2RE SPDT. Use the stock washers and check the fitted bushing and leads. Throw toward pad 1 closes 2-3.")
 		(tags "E-Switch 200M toggle SPDT through hole")
-		(property "Reference" "SW1" (at 0 5.1 0) (layer "F.SilkS") (effects (font (size 0.85 0.85) (thickness 0.14))))
+		(property "Reference" "SW1" (at 0.800000 5.259100 0) (layer "F.SilkS") (effects (font (size 0.85 0.85) (thickness 0.14))))
 		(property "Value" "200MSP1T1B1M2RE" (at 0 6.3 0) (layer "F.Fab") (hide yes) (effects (font (size 1 1) (thickness 0.15))))
 		(property "Datasheet" "https://configured-product-images.s3.amazonaws.com/2D/specs/200MSP1T1B1M2RE.pdf" (at 0 0 0) (layer "F.Fab") (hide yes) (effects (font (size 1 1) (thickness 0.15))))
 		(property "Description" "Maintained SPDT. Pin 1 BYPASS, pin 2 common, pin 3 PROCESS. Throw up toward pin 1 requests PROCESS." (at 0 0 0) (layer "F.Fab") (hide yes) (effects (font (size 1 1))))
@@ -1625,7 +1625,7 @@
 		(locked yes)
 		(descr "E-Switch 200MSP1T1B1M2RE SPDT. Use the stock washers and check the fitted bushing and leads. Throw toward pad 1 closes 2-3.")
 		(tags "E-Switch 200M toggle SPDT through hole")
-		(property "Reference" "SW2" (at 0 5.1 0) (layer "F.SilkS") (effects (font (size 0.85 0.85) (thickness 0.14))))
+		(property "Reference" "SW2" (at -0.540000 5.259100 0) (layer "F.SilkS") (effects (font (size 0.85 0.85) (thickness 0.14))))
 		(property "Value" "200MSP1T1B1M2RE" (at 0 6.3 0) (layer "F.Fab") (hide yes) (effects (font (size 1 1) (thickness 0.15))))
 		(property "Datasheet" "https://configured-product-images.s3.amazonaws.com/2D/specs/200MSP1T1B1M2RE.pdf" (at 0 0 0) (layer "F.Fab") (hide yes) (effects (font (size 1 1) (thickness 0.15))))
 		(property "Description" "Maintained SPDT. Pin 1 BYPASS, pin 2 common, pin 3 PROCESS. Throw up toward pin 1 requests PROCESS." (at 0 0 0) (layer "F.Fab") (hide yes) (effects (font (size 1 1))))
@@ -2547,7 +2547,7 @@
 		(locked yes)
 		(descr "SunLED XLVG13D 2 mm flat green indicator. Lens axis at the midpoint of leads. Set height from the actual panel before soldering.")
 		(tags "SunLED XLVG13D LED through hole raised")
-		(property "Reference" "D1200" (at 0 3.4 0) (layer "F.SilkS") (effects (font (size 0.85 0.85) (thickness 0.14))))
+		(property "Reference" "D1200" (at -0.880200 5.259100 0) (layer "F.SilkS") (effects (font (size 0.85 0.85) (thickness 0.14))))
 		(property "Value" "XLVG13D" (at 0 4.5 0) (layer "F.Fab") (hide yes) (effects (font (size 1 1) (thickness 0.15))))
 		(property "Datasheet" "https://www.sunledusa.com/products/spec/XLVG13D.pdf" (at 0 0 0) (layer "F.Fab") (hide yes) (effects (font (size 1 1) (thickness 0.15))))
 		(property "Description" "Raised green LED with lens recessed into a plain panel drill. Pin 1 cathode, pin 2 anode." (at 0 0 0) (layer "F.Fab") (hide yes) (effects (font (size 1 1))))
@@ -2575,266 +2575,293 @@
 			(rotate (xyz 0 0 0))
 		)
 	)
-	(footprint "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal"
-		(layer "F.Cu")
+	(footprint "Diode_SMD:D_SOD-123"
+		(layer "B.Cu")
 		(uuid "53d3a1ce-3398-5b0a-ac7e-a66892b2b340")
-		(at 91.25 120.8 270)
-		(descr "Diode, DO-35_SOD27 series, Axial, Horizontal, pin pitch=7.62mm, length*diameter=4*2mm^2, http://www.diodes.com/_files/packages/DO-35.pdf")
-		(tags "Diode DO-35_SOD27 series Axial Horizontal pin pitch 7.62mm  length 4mm diameter 2mm")
+		(at 100.9 114.1 0)
+		(descr "SOD-123")
+		(tags "SOD-123")
 		(property "Reference" "D22"
-			(at 3.81 -2.12 270)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "c04bd1b9-3f8e-55d5-9775-3f42c5a911f1")
+			(at 0.0000 -2.0000 0)
+			(layer "B.SilkS")
+			(uuid "fb7f1648-1206-55f7-a8af-e171507abd14")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.14)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "BAT46W-G3-08"
+			(at 0 -2.1 180)
+			(layer "B.Fab")
+			(uuid "e0bb7095-38f3-52da-ad95-8abcad7d5997")
 			(effects
 				(font
 					(size 1 1)
 					(thickness 0.15)
 				)
+				(justify mirror)
 			)
 		)
-		(property "Value" "BAT46"
-			(at 3.81 2.12 270)
-			(layer "F.Fab")
+		(property "Datasheet" "https://www.vishay.com/docs/86407/bat46w-g.pdf"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
 			(hide yes)
-			(uuid "a5c09ac1-ff41-5977-920a-80027234537d")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.vishay.com/docs/85662/bat46.pdf"
-			(at 0 0 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b35c11cd-531a-576b-9aa7-a6e15ca3e4e0")
+			(uuid "24b33174-cabf-5254-bd4e-4d2d3dfd9dd0")
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
+				(justify mirror)
 			)
 		)
-		(property "Description" ""
-			(at 0 0 270)
-			(layer "F.Fab")
+		(property "Description" "Vishay BAT46W-G3-08"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
 			(hide yes)
-			(uuid "c1cd75a7-1be1-5e2f-892c-453c4fc87dd8")
+			(uuid "62906262-dfe7-5cf6-92e2-be3ab79b004a")
 			(effects
 				(font
 					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "KiLib_Generator" "diode/THT"
-			(at 0 0 270)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "bf96b22c-51aa-5bdb-8d2d-38d856500646")
-			(effects
-				(font
-					(size 1 1)
 					(thickness 0.15)
 				)
+				(justify mirror)
 			)
 		)
 		(path "/1dedad00-2474-4d13-a8b3-c3c42d9c2603/5b0abfec-f8b9-502e-90b9-12448db832fc")
 		(sheetname "Left bypass controls")
 		(sheetfile "t3k-euro-stereo-v1-bypass-left.kicad_sch")
-		(attr through_hole)
+		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 6.58 0)
-			(end 5.93 0)
+			(start -2.36 -1)
+			(end 1.65 -1)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
-			(layer "F.SilkS")
-			(uuid "ad059e20-42ad-5aa9-92c9-a52651e82485")
+			(layer "B.SilkS")
+			(uuid "bfd41e38-932a-5740-bfb6-1e09e4030124")
 		)
 		(fp_line
-			(start 2.53 -1.12)
-			(end 2.53 1.12)
+			(start -2.7 0.43)
+			(end -2.7 -0.43)
 			(stroke
-				(width 0.12)
+				(width 0.18)
 				(type solid)
 			)
-			(layer "F.SilkS")
-			(uuid "a2b57b64-93bf-5a5e-836e-b9ef0f0043e5")
+			(layer "B.SilkS")
+			(uuid "0bf2da6c-2d98-5535-96ba-581868ec1048")
 		)
 		(fp_line
-			(start 2.41 -1.12)
-			(end 2.41 1.12)
+			(start -2.36 1)
+			(end -2.36 -1)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
-			(layer "F.SilkS")
-			(uuid "671df2d6-a7af-52bd-8fb8-75ebf21c045f")
+			(layer "B.SilkS")
+			(uuid "a6844c69-af72-55ec-a7a0-2add452e0f82")
 		)
 		(fp_line
-			(start 2.29 -1.12)
-			(end 2.29 1.12)
+			(start -2.36 1)
+			(end 1.65 1)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
-			(layer "F.SilkS")
-			(uuid "992a2d68-b8fa-57c1-a660-cc17685e3df0")
+			(layer "B.SilkS")
+			(uuid "20c8b63e-3c92-58d7-8e12-99dde5e70abd")
 		)
 		(fp_line
-			(start 1.04 0)
-			(end 1.69 0)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "5258c3c3-954e-522d-aa00-a6b8dde92526")
-		)
-		(fp_rect
-			(start 1.69 -1.12)
-			(end 5.93 1.12)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.SilkS")
-			(uuid "44a3672a-1446-5b9e-9d5b-7bec2ebc933c")
-		)
-		(fp_rect
-			(start -1.05 -1.25)
-			(end 8.67 1.25)
+			(start 2.35 -1.15)
+			(end -2.35 -1.15)
 			(stroke
 				(width 0.05)
 				(type solid)
 			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "8cfdad8a-b605-5e23-aa7a-2670b9566a3d")
+			(layer "B.CrtYd")
+			(uuid "6f7368e1-4a1a-544d-9a92-a698f0557bfc")
 		)
 		(fp_line
-			(start 7.62 0)
-			(end 5.81 0)
+			(start 2.35 1.15)
+			(end 2.35 -1.15)
 			(stroke
-				(width 0.1)
+				(width 0.05)
 				(type solid)
 			)
-			(layer "F.Fab")
-			(uuid "dec74e9f-9f25-5baf-98ad-4b161bc77e42")
+			(layer "B.CrtYd")
+			(uuid "777e9fbf-4926-52c2-aa52-94eebb3426ce")
 		)
 		(fp_line
-			(start 2.51 -1)
-			(end 2.51 1)
+			(start -2.35 1.15)
+			(end -2.35 -1.15)
 			(stroke
-				(width 0.1)
+				(width 0.05)
 				(type solid)
 			)
-			(layer "F.Fab")
-			(uuid "3d18b281-af66-5bac-bc03-b4731b6ab9cf")
+			(layer "B.CrtYd")
+			(uuid "6a943769-b050-5bb0-bd6b-c7e3a887acfd")
 		)
 		(fp_line
-			(start 2.41 -1)
-			(end 2.41 1)
+			(start -2.35 1.15)
+			(end 2.35 1.15)
 			(stroke
-				(width 0.1)
+				(width 0.05)
 				(type solid)
 			)
-			(layer "F.Fab")
-			(uuid "48cebc3c-ae88-5126-b31b-a8a43924f86f")
+			(layer "B.CrtYd")
+			(uuid "801b52fe-7846-57ab-bec4-8b55fc5d3845")
 		)
 		(fp_line
-			(start 2.31 -1)
-			(end 2.31 1)
+			(start 1.4 -0.9)
+			(end -1.4 -0.9)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
-			(layer "F.Fab")
-			(uuid "6b979ee8-449c-5931-8de5-b88aab2afbc1")
+			(layer "B.Fab")
+			(uuid "454f32d5-a4d0-5c09-a303-6af2d7b778ab")
 		)
 		(fp_line
-			(start 0 0)
-			(end 1.81 0)
+			(start -1.4 -0.9)
+			(end -1.4 0.9)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
-			(layer "F.Fab")
-			(uuid "5b9f27d3-3c3f-5d1f-846b-1c877979893a")
+			(layer "B.Fab")
+			(uuid "3ba60d72-40d7-5efd-a35a-4b86775abd68")
 		)
-		(fp_rect
-			(start 1.81 -1)
-			(end 5.81 1)
+		(fp_line
+			(start 0.25 -0.4)
+			(end -0.35 0)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "5188d0f3-a77a-535d-ab48-00a3d189be2d")
+			(layer "B.Fab")
+			(uuid "c6acd616-2409-54f1-8f84-973f87912ea1")
 		)
-		(fp_text user "K"
-			(at 0 -1.8 90)
-			(layer "F.SilkS")
-			(uuid "9124f942-1653-5632-8f6c-0023504f932a")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
+		(fp_line
+			(start 0.25 0)
+			(end 0.75 0)
+			(stroke
+				(width 0.1)
+				(type solid)
 			)
+			(layer "B.Fab")
+			(uuid "71719a75-950e-5a81-940a-9cfa5bd5dea2")
+		)
+		(fp_line
+			(start -0.35 0)
+			(end -0.35 -0.55)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "73b55bb5-3b62-5b1d-9f31-ad4d649bde4a")
+		)
+		(fp_line
+			(start -0.35 0)
+			(end 0.25 0.4)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "a08d820d-9350-5f69-81d2-b64577587d2e")
+		)
+		(fp_line
+			(start -0.35 0)
+			(end -0.35 0.55)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "9fd7da0f-b17b-5ee1-83fb-1b961b266c99")
+		)
+		(fp_line
+			(start -0.75 0)
+			(end -0.35 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "ca54b26a-bec1-595c-88f4-f5f71f1b5fbc")
+		)
+		(fp_line
+			(start 0.25 0.4)
+			(end 0.25 -0.4)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "e47b6229-66ad-5392-a697-2c865ad3f47f")
+		)
+		(fp_line
+			(start 1.4 0.9)
+			(end 1.4 -0.9)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "1562cf1e-ffb7-5c26-8b45-a05bedb0bc0e")
+		)
+		(fp_line
+			(start -1.4 0.9)
+			(end 1.4 0.9)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "fff78a18-11bf-5861-b173-6e778f569d89")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 4.11 0 90)
-			(layer "F.Fab")
-			(uuid "dfd675b5-5254-52c2-9bb0-4c780df123e3")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(fp_text user "K"
-			(at 0 -1.8 90)
-			(layer "F.Fab")
-			(uuid "96f7148c-2381-5ffd-9a62-e0a7ce337dca")
+			(at 0 2 180)
+			(layer "B.Fab")
+			(uuid "ca6a4b42-8e00-5d91-a829-2990b1d9248d")
 			(effects
 				(font
 					(size 1 1)
 					(thickness 0.15)
 				)
+				(justify mirror)
 			)
 		)
-		(pad "1" thru_hole roundrect
-			(at 0 0 270)
-			(size 1.6 1.6)
-			(drill 0.8)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(roundrect_rratio 0.15625)
+		(pad "1" smd roundrect
+			(at -1.65 0 0)
+			(size 0.9 1.2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
 			(net "Net-(D22-K)")
 			(pinfunction "K_1")
 			(pintype "passive")
 			(uuid "34b27a7f-e8e0-5f3c-9148-3c14d747ed60")
 		)
-		(pad "2" thru_hole circle
-			(at 7.62 0 270)
-			(size 1.6 1.6)
-			(drill 0.8)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
+		(pad "2" smd roundrect
+			(at 1.65 0 0)
+			(size 0.9 1.2)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
 			(net "/DGND")
 			(pinfunction "A_2")
 			(pintype "passive")
 			(uuid "80e7065a-32b6-56e8-8dc7-da10e85be0b0")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Diode_THT.3dshapes/D_DO-35_SOD27_P7.62mm_Horizontal.step"
+		(model "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-123.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -5257,7 +5284,7 @@
 		(locked yes)
 		(descr "SunLED XLVG13D 2 mm flat green indicator. Lens axis at the midpoint of leads. Set height from the actual panel before soldering.")
 		(tags "SunLED XLVG13D LED through hole raised")
-		(property "Reference" "D1210" (at 0 3.4 0) (layer "F.SilkS") (effects (font (size 0.85 0.85) (thickness 0.14))))
+		(property "Reference" "D1210" (at -0.900200 -5.300900 0) (layer "F.SilkS") (effects (font (size 0.85 0.85) (thickness 0.14))))
 		(property "Value" "XLVG13D" (at 0 4.5 0) (layer "F.Fab") (hide yes) (effects (font (size 1 1) (thickness 0.15))))
 		(property "Datasheet" "https://www.sunledusa.com/products/spec/XLVG13D.pdf" (at 0 0 0) (layer "F.Fab") (hide yes) (effects (font (size 1 1) (thickness 0.15))))
 		(property "Description" "Raised green LED with lens recessed into a plain panel drill. Pin 1 cathode, pin 2 anode." (at 0 0 0) (layer "F.Fab") (hide yes) (effects (font (size 1 1))))
@@ -6935,7 +6962,7 @@
 		(tags "capacitor handsolder")
 		(property "Reference" "C1223"
 			(at 0 1.68 180)
-			(layer "B.SilkS")
+			(layer "B.Fab") (hide yes)
 			(uuid "be9243e5-3e11-43b7-b94e-04f0b253b643")
 			(effects
 				(font
@@ -7091,7 +7118,7 @@
 		(tags "SOD-123")
 		(property "Reference" "D50"
 			(at 0 2 180)
-			(layer "B.SilkS")
+			(layer "B.Fab") (hide yes)
 			(uuid "1d440e9a-2b57-4b3c-92dc-0241f2f92722")
 			(effects
 				(font
@@ -9350,7 +9377,7 @@
 		(descr "SOD-323")
 		(tags "SOD-323")
 		(property "Reference" "D20"
-			(at 0 1.85 270)
+			(at 0.203800 -3.464800 270)
 			(layer "B.SilkS")
 			(uuid "806017a1-6eb1-4f9e-b09c-9bc72b5415b1")
 			(effects
@@ -11532,10 +11559,9 @@
 			(layer "B.SilkS")
 			(uuid "7aa1aeaf-e1f3-4ea7-8301-a4e82f4666a0")
 		)
-		(fp_poly
-			(pts
-				(xy -2.6 2.47) (xy -2.84 2.8) (xy -2.36 2.8)
-			)
+		(fp_circle
+			(center -1.2 3)
+			(end -1.04 3)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -11789,7 +11815,7 @@
 		(tags "capacitor handsolder")
 		(property "Reference" "C1222"
 			(at 0 1.68 180)
-			(layer "B.SilkS")
+			(layer "B.Fab") (hide yes)
 			(uuid "8be75516-a7dc-4881-b65d-6b532dba069c")
 			(effects
 				(font
@@ -15043,7 +15069,7 @@
 		(tags "capacitor handsolder")
 		(property "Reference" "C50"
 			(at 0 -1.5 0)
-			(layer "B.SilkS")
+			(layer "B.Fab") (hide yes)
 			(uuid "98d47e4e-00b6-4f31-9400-8854767c7912")
 			(effects
 				(font
@@ -15359,7 +15385,7 @@
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U1221"
 			(at 0 2.4 270)
-			(layer "B.SilkS")
+			(layer "B.Fab") (hide yes)
 			(uuid "32ab6d74-1b19-485e-aa3a-f98d7ea9f1d5")
 			(effects
 				(font
@@ -17107,7 +17133,7 @@
 		(tags "resistor handsolder")
 		(property "Reference" "R1222"
 			(at 0 1.43 270)
-			(layer "B.SilkS")
+			(layer "B.Fab") (hide yes)
 			(uuid "e745950a-3684-4b58-827d-bbf58bc3492c")
 			(effects
 				(font
@@ -17896,7 +17922,7 @@
 		(tags "SOD-123")
 		(property "Reference" "D21"
 			(at 0 2 180)
-			(layer "B.SilkS")
+			(layer "B.Fab") (hide yes)
 			(uuid "f4e833a4-71a9-407a-a109-5aaaa8556d57")
 			(effects
 				(font
@@ -20405,7 +20431,7 @@
 		(tags "resistor handsolder")
 		(property "Reference" "R1242"
 			(at 0 1.43 0)
-			(layer "B.SilkS")
+			(layer "B.Fab") (hide yes)
 			(uuid "fa6e42de-cb73-49e8-8181-c4b2b1d7a7e9")
 			(effects
 				(font
@@ -20880,7 +20906,7 @@
 		(descr "SOD-123")
 		(tags "SOD-123")
 		(property "Reference" "D211"
-			(at 0 2 0)
+			(at -0.233800 3.574800 0)
 			(layer "B.SilkS")
 			(uuid "3da63e4e-9ed9-46e5-9dd3-9cad7510496c")
 			(effects
@@ -23825,7 +23851,7 @@
 		(tags "resistor handsolder")
 		(property "Reference" "R1230"
 			(at 0 1.43 180)
-			(layer "B.SilkS")
+			(layer "B.Fab") (hide yes)
 			(uuid "c46c83c9-4304-4310-83a8-e49f5867a690")
 			(effects
 				(font
@@ -24271,7 +24297,7 @@
 		(tags "capacitor handsolder")
 		(property "Reference" "C212"
 			(at 0 1.43 0)
-			(layer "B.SilkS")
+			(layer "B.Fab") (hide yes)
 			(uuid "5dd23121-80d4-4e54-b021-576af413efad")
 			(effects
 				(font
@@ -25595,7 +25621,7 @@
 		(tags "resistor handsolder")
 		(property "Reference" "R1221"
 			(at 0 1.43 270)
-			(layer "B.SilkS")
+			(layer "B.Fab") (hide yes)
 			(uuid "7306e26c-91ac-43a5-8a2a-7d53e13dd309")
 			(effects
 				(font
@@ -25751,7 +25777,7 @@
 		(tags "capacitor handsolder")
 		(property "Reference" "C1220"
 			(at 0 1.68 270)
-			(layer "B.SilkS")
+			(layer "B.Fab") (hide yes)
 			(uuid "a9594647-db8f-47ad-a70e-09d18a01ea8b")
 			(effects
 				(font
@@ -26331,7 +26357,7 @@
 		(descr "SOIC, 16 Pin (JEDEC MS-012, variation AC, https://www.jedec.org/document_search?search_api_views_fulltext=MS-012, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_16.pdf)")
 		(tags "SOIC SO 16-pin-NSOP R-16 R-16-S D0016A M2B SO16 SOT109-1 751B SOIC_N narrow")
 		(property "Reference" "U1230"
-			(at 0 5.9 0)
+			(at 0.046200 -6.165200 0)
 			(layer "B.SilkS")
 			(uuid "06d265c6-c2e7-4b68-be2f-46e11aa4bb97")
 			(effects
@@ -30023,7 +30049,7 @@
 		(tags "capacitor handsolder")
 		(property "Reference" "C20"
 			(at -2.6 0 90)
-			(layer "B.SilkS")
+			(layer "B.Fab") (hide yes)
 			(uuid "1c8ae347-8e6b-4e44-94fb-78dd6d7ec1fc")
 			(effects
 				(font
@@ -30306,10 +30332,9 @@
 			(layer "B.SilkS")
 			(uuid "ce5d8ccc-29d8-554c-90f2-510e45661fb2")
 		)
-		(fp_poly
-			(pts
-				(xy -2.6 2.47) (xy -2.84 2.8) (xy -2.36 2.8)
-			)
+		(fp_circle
+			(center -3.7 2.5)
+			(end -3.54 2.5)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -30561,7 +30586,7 @@
 		(tags "SOD-323")
 		(property "Reference" "D52"
 			(at 0 -1.9 90)
-			(layer "B.SilkS")
+			(layer "B.Fab") (hide yes)
 			(uuid "5fdd1088-8faf-4468-8054-8d7174ae1e0b")
 			(effects
 				(font
@@ -35399,7 +35424,7 @@
 		(descr "SOD-123")
 		(tags "SOD-123")
 		(property "Reference" "D212"
-			(at 0 2 270)
+			(at -3.796200 -2.084800 270)
 			(layer "B.SilkS")
 			(uuid "a6303758-d090-4ccf-9b3f-5b8ba4b3e339")
 			(effects
@@ -36580,7 +36605,7 @@
 		(tags "capacitor handsolder")
 		(property "Reference" "C211"
 			(at 0 -1.68 90)
-			(layer "B.SilkS")
+			(layer "B.Fab") (hide yes)
 			(uuid "a0751840-4763-4b0e-b858-4037c6342fd8")
 			(effects
 				(font
@@ -36894,7 +36919,7 @@
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "Q1232"
 			(at 0 2.4 270)
-			(layer "B.SilkS")
+			(layer "B.Fab") (hide yes)
 			(uuid "25a94f1c-83b4-4096-8236-3c149e7d10dd")
 			(effects
 				(font
@@ -39010,7 +39035,7 @@
 		(tags "SOD-123")
 		(property "Reference" "D51"
 			(at 0 2 90)
-			(layer "B.SilkS")
+			(layer "B.Fab") (hide yes)
 			(uuid "29559647-2715-4b6b-9641-5729ffe3aa92")
 			(effects
 				(font
@@ -39610,30 +39635,30 @@
 	)
 	(embedded_fonts no)
 	(gr_text "STEREO V1"
-		(at 125.4 73.55 0)
+		(at 101.65 44.8 0)
 		(layer "F.SilkS")
 		(uuid "395d6934-d1da-573f-8cd4-86e1119f4d32")
 		(effects
 			(font
-				(size 2.35 2.35)
-				(thickness 0.3)
+				(size 1.3 1.3)
+				(thickness 0.2)
 			)
 		)
 	)
 	(gr_text "S/N"
-		(at 116.35 30.0 0)
+		(at 109.18 44.8 0)
 		(layer "F.SilkS")
 		(uuid "b4225366-b645-5520-8a64-5bea217f7934")
 		(effects
 			(font
-				(size 1.1 1.1)
-				(thickness 0.18)
+				(size 0.95 0.95)
+				(thickness 0.16)
 			)
 		)
 	)
 	(gr_rect
-		(start 110.0 31.3)
-		(end 122.7 37.1)
+		(start 111.05 43.3)
+		(end 122.4 46.3)
 		(stroke
 			(width 0)
 			(type default)
