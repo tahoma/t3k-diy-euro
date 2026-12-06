@@ -36,7 +36,7 @@ The product images use the #35 floorplan with the circuit-local placement
 updates below. [#36](https://github.com/tahoma/t3k-diy-euro/issues/36)
 routes Processing's protected ±12 V, 5 V regulator, Seed VIN, both Seed 3.3 V
 supplies and the 2.8 V receiver rail. In2.Cu carries the supply trunks.
-The split In1.Cu ground pours cover about 82.5% of the board area and connect
+The split In1.Cu ground pours cover about 77.0% of the board area and connect
 through NT1 on B.Cu. Small return fills use the available In2.Cu copper around
 the supplies. The lower-right DGND fill uses a short B.Cu link past the −12 V
 trunk. Both ground nets connect in native DRC. Powered rail drop and ripple
@@ -346,6 +346,32 @@ transfer is tracked in [#112](https://github.com/tahoma/t3k-diy-euro/issues/112)
 ## Copper layers
 
 Each composite shows F.Cu, In1.Cu, In2.Cu, and B.Cu on the same scale and in the same physical front-view orientation. KiCad refills the zones for the plot. The SVGs preserve native copper, drill, and outline geometry, and the images record their PCB hashes.
+
+Ground coverage below is the union of the filled AGND and DGND polygons
+divided by the laminate outline area. It excludes discrete tracks and power
+pours. Copper clearance around drills, traces and rails, separation between
+ground domains, M2 keepouts and removed floating islands all leave visible
+gaps. Some areas also lack a zone outline. Mono and Stereo have unassigned
+In1 areas above the analog field and around the lower digital controls.
+Processing's In1 has a zone outline over 96.5% of the board. Dev v1 uses
+In2 mostly for rail distribution with local analog return copper. Dev v2
+fills most of In2 using both ground domains around the rails.
+
+| Board      | In1 ground coverage | In2 ground coverage |
+| ---------- | ------------------: | ------------------: |
+| Dev v1     |               82.6% |                5.8% |
+| Dev v2     |               91.6% |               85.5% |
+| Processing |               77.0% |               34.9% |
+| Mono       |               60.5% |               29.8% |
+| Stereo     |               66.5% |               34.1% |
+
+Stereo adds 529.6 mm² of In2 AGND beneath the left and right rear analog
+routes. The added pour provides direct reference for 47.25 mm of the west
+analog traces and 93.99 mm of the east analog traces evaluated there.
+The plane has a 0.65 mm reserve around projected B.Cu digital centerlines.
+The existing In1 AGND and In2 DGND fill retain their geometry. Review the
+remaining open areas with their signal returns and keep In2 supply routing
+clear as the routes close.
 
 | Board                   | Four-layer view                                             | Editable plot                                               |
 | ----------------------- | ----------------------------------------------------------- | ----------------------------------------------------------- |
