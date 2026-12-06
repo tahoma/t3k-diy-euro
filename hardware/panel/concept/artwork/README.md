@@ -118,14 +118,14 @@ regular face on another machine. It rejects a different PostScript family rather
 The font is an authoring input only and is never copied into this directory. Viewing/rendering the
 checked-in outputs needs neither fontTools nor an installed font.
 
-The label list is derived from the active `6hp-mono` and `8hp-compact` model inventories merged with
+The label list is derived from the Mono and Stereo control templates merged with
 placement overrides, plus annotations, MONO/STEREO and display dashes. Model label changes require
 regeneration. `--check` compares all three derived outputs without writing. `--face-svg` can accept
 an existing `pdftocairo -svg` conversion of the original face PDF; the default converts it in memory.
 The helper verifies the original logo bounds before extracting it. The panel wordmarks
-are editable SVG inputs. To regenerate the panel previews and the comparison PNG, run
-`sh hardware/panel/concept/render.sh` after the panel generator commands described in the
-[study README](../README.md#edit-and-regenerate).
+are editable SVG inputs. Regenerate the current panel previews using the commands in the
+[source guide](../README.md#edit-and-regenerate). Render the wordmark comparison from its
+editable SVG with `rsvg-convert -z 3`.
 
 ## Provenance and notices
 

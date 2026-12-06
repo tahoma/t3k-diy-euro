@@ -73,7 +73,7 @@ for the connector, standoff and Seed3 coordinates. The [native placement review]
 ## Wide reference artwork and rack slots
 
 The bottom-PROG layout inherits the wordmarks and rack slots from the
-wide one-SMT-face placement screen.
+shared panel-artwork datums.
 The centered wordmarks join the same lowercase cursive `eu` outline to
 the solid capitals at matching print height. The `u` tucks beneath the
 T crossbar. Stereo joins a cursive `s` to the lower K arm. Each panel has
@@ -88,56 +88,12 @@ screws start freely on a fixed-strip rack before releasing the panel.
 [Doepfer A-100 rack geometry](https://doepfer.de/a100_man/a100m_e.htm) ·
 [EIS mounting-hole and rail tolerances](https://lzxindustries.net/eis/spec/part-core.html#mounting-holes)
 
-The [wide upper-PROG reference](../../hardware/panel/concept/wide-placement/wider-fronts.svg)
-shows the preceding placement proof. Its coordinates below describe that proof.
-
-| Center from top-left | 8 HP euT3K Mono    | 10 HP euT3Ks Stereo |
-| -------------------- | ------------------ | ------------------- |
-| SEL                  | (20.17, 27.40) mm  | (32.25, 27.40) mm   |
-| SEL.CV               | (20.42, 115.85) mm | (18.25, 26.90) mm   |
-| PROG                 | (35.50, 20.25) mm  | (45.66, 20.25) mm   |
-
-In that proof the three upper Stereo CV jacks were at Y93.85 mm. The
-rear projection used the then-current through-hole footprints and two
-mating bodies. The I/O trials used an 8.59 × 14.50 mm upper edge notch.
-Use the [working bottom-PROG datums](#working-bottom-prog-layout) for
-the next KiCad placement.
-[Editable front view](../../hardware/panel/concept/wide-placement/wider-fronts.svg) ·
-[Rear projections](../../hardware/panel/concept/wide-placement/wider-rear-projections.png) ·
-[Placement and mating results](two-board-cv-feasibility.md#8-hp-mono-and-10-hp-stereo-one-smt-face-per-pcb)
-
 ## PROG packaging
 
 Keep the local edge reliefs and protect space around knobs and patched
 jacks. Use the [under-Seed placement and seating study](usb-c-adapter.md#shared-mechanical-placement-and-seating)
 and [bench assembly order](usb-c-adapter.md#bench-assembly-order)
 for the working layout.
-
-## Compact routing references
-
-This section records the earlier 6 HP Mono and 8 HP Stereo layouts used
-in the native KiCad drafts. Dimensions and fit figures below refer to
-those compact layouts. Recheck the board stack and patched ergonomics on
-the 8 HP and 10 HP targets under #20.
-
-The [faceplate-to-I/O Z check](front-panel-z-stackup.md) tracks the shared mechanical datum,
-seating heights and hardware clearance for all front components.
-
-The stock screw-in PROG trial puts the extender at **y = 20.25 mm**.
-The exact extender and rear clearance still need qualification. The
-[PROG fit check](#lower-prog-fit-trial) records the mounting dimensions and
-remaining assembly checks.
-
-The solid **T3K** and **ST3K** wordmarks sit at the upper right of their panels.
-The `PRESET` display and vertical USB-C port sit side by side. The port is labeled `PROG`
-and sits near the right edge.
-SEL sits below the display on Mono. Stereo puts SEL.CV and SEL in that row.
-Mono SEL.CV stays in the lower jack bank. Component legends sit below their
-hardware. `PROG` sits below the lower mounting screw at y=34.20 mm. The upper
-selector legends use y=35.82 mm.
-
-Use the [front-panel printing requirements](panel-print-requirements.md) to check finished
-ink geometry before exporting the artwork for fabrication.
 
 ## Panel labels and control positions
 
@@ -153,36 +109,6 @@ Both parameter-CV banks read `GAIN.CV`, `THLD.CV`, `VOL.CV`, then `LOW.CV`, `MID
 The `THLD.CV` legend uses the shared parameter-row print height. The artwork
 check measures spacing using the finished glyph outlines.
 
-The compact reference centers are measured from each panel's upper-left corner.
-
-| Element               | 6 HP mono                   | 8 HP stereo                 |
-| --------------------- | --------------------------- | --------------------------- |
-| PRESET display        | (10.5, 12.15) mm            | (10.5, 12.15) mm            |
-| USB-C (PROG)          | (25.55, 20.25) mm, vertical | (35.50, 20.25) mm, vertical |
-| SEL encoder           | (12.55, 27.40) mm           | (22.50, 27.40) mm           |
-| SEL.CV                | (15.09, 115.60) mm          | (9.70, 26.90) mm            |
-| Parameter row centers | y=40.76 / 55.58 / 70.40 mm  | y=43.0 / 62.6 mm            |
-
-Mono uses a 14.82 mm parameter-pot pitch to fit the labels below the 12 mm washers.
-The Mono BYP and FX legends share a y=89.45 mm baseline.
-
-Both compact reference layouts use the following row heights.
-
-| Row, top to bottom | Center y  | Arrangement                                                                       |
-| ------------------ | --------- | --------------------------------------------------------------------------------- |
-| Bypass             | 82.85 mm  | Maintained toggles and gate inputs. Mono FX sits to the right of its bypass pair. |
-| GAIN/THLD/VOL CV   | 94.10 mm  | Three matching parameter CV jacks.                                                |
-| LOW/MID/HIGH CV    | 104.85 mm | Three matching EQ CV jacks.                                                       |
-| Audio              | 115.60 mm | Mono IN, SEL.CV, OUT. Stereo IN.L, IN.R, OUT.L, OUT.R.                            |
-
-Mono FX is at (24.68, 82.85) mm, with its legend below the lens. Stereo FX.L and FX.R are at
-(10.15, 73.75) and (30.15, 73.75) mm. Each lens is centered over its bypass switch and gate jack
-pair, with its label beneath the lens. Both panels place the bottom-row labels on a
-y=122.02 mm baseline. OUT.R sits 0.15 mm inboard for the print margin. The order puts the less-used
-bypass gates nearest the knobs and audio cables at the bottom, with intended finger relief to
-verify in #20. The minimum jack-row pitch is 10.75 mm. These are packaging-study coordinates,
-not a qualified Seed3 alignment or manufacturing release.
-
 Panel names preserve the inherited firmware identities and ADC scan order:
 
 | Panel label | Inherited internal name | Preserved ADC index |
@@ -197,39 +123,11 @@ Panel names preserve the inherited firmware identities and ADC scan order:
 The [interface map](interfaces.md#panel-names-and-parameter-order) gives the corresponding pins and
 nets. Stable legacy sketch IDs such as `pot_drive` are source identifiers, not proposed face labels.
 
-## Lower PROG fit trial
-
-[Editable compact sketch](../../hardware/panel/concept/current-layouts.svg)
-
-PROG sits below the upper rail so a stock extender can screw directly
-to the faceplate. The display's **16 × 8.5 mm** window is centered at
-**(10.50, 12.15) mm** on both panels.
-
-The candidate **17 mm vertical screw pitch** puts the upper screw center at
-y=11.75 mm, below the illustrative 6 mm rail band. The 26.4 mm flange envelope from the
-combined stack screen has 1.05 mm nominal rail clearance at the lower center.
-The 5.6 mm diameter circles illustrate screw heads. The preview grows the
-PROG opening to 4.00 × 9.55 mm. Production cutout and fastener dimensions
-depend on the selected extender.
-
-The revised 3D screen leaves about **0.58 mm** from display solder to J1 and
-**0.47 mm** from the Mono PROG mold proxy to J1 after the screening allowances.
-The J1 body still needs a processor-edge tolerance check. The SparkFun screen
-exceeds the 39.8 mm depth target. A lower Seed3 seating trial with USBFever
-UF006446 puts the estimated Seed-side plug heel at 38.29–38.69 mm, while the
-estimated faceplate bend still spans 38.4–40.4 mm. Acquire a sample and check
-fastener fit, bend radius, the full 300 mm cable path, and assembly order
-under #20 and #21. Measure the assembled fit and USB behavior in #107.
-[Combined rear fit](figures/upper-stack-fit.png) ·
-[Earlier Seed-side withdrawal study](figures/uf006446-seed-clearance.png) ·
-[PROG candidate and bench checks](usb-c-adapter.md)
-
 ## Pedal artwork reference
 
 The active panels use light lettering on a black field, following the
 [original pedal presentation](https://www.tone3000.com/blog/tone3000-daisy-diy-pedal-kit).
-T3K uses the pedal's solid letter faces at 16.5 mm wide. ST3K adds an S that joins
-the T at its upper terminal, for an overall width of 20.45 mm. Small flats finish the
+Both products use the pedal's solid letter faces. Small flats finish the
 K tips, a compact angled gap separates the 3 and K, and the lower opening of the 3 stays
 enclosed. The six original knob labels use **Arial Narrow regular**, as
 confirmed by the embedded font objects in [face-artwork.pdf](../../hardware/enclosure/face-artwork.pdf).
@@ -319,37 +217,11 @@ one firmware increment per detent with the chosen part and pull-ups.
 ## Packing findings and remaining validation
 
 The `HP × 5.08 - 0.30 mm` convention gives **40.34 mm** for 8 HP Mono and
-**50.50 mm** for 10 HP Stereo, each 128.5 mm high. The compact reference
-below used **30.18 mm Mono** and **40.34 mm Stereo**. Verify the production
-widths and actual rail clearances under #20.
-
-The current panel generator checks front and mounting envelopes. The
-compact diagnostics below describe the earlier routing reference. Check
-real plug boots, adjacent modules and fit on both current layouts in
+**50.50 mm** for 10 HP Stereo, each 128.5 mm high. The current panel generator
+checks visible and mounting envelopes. Verify the actual widths and rail
+clearances under #20. Check patched access, plug boots, solder tails, tool
+access, and the installed cable with actual parts in
 [#107](https://github.com/tahoma/t3k-diy-euro/issues/107).
-
-| Compact study | Hand/plug-envelope overlaps | Hand/plug envelopes beyond panel | USB cable-to-rear-body projection intersections |
-| ------------- | --------------------------- | -------------------------------- | ----------------------------------------------- |
-| 6 HP mono     | 20                          | 13                               | 2                                               |
-| 8 HP stereo   | 20                          | 8                                | 3                                               |
-
-The cable projections stay within the panel edges and intersect nearby rear envelopes.
-Use the assembled 3D stack and a patched 1:1 prototype to check tolerance,
-cable bends, hand access, connector alignment, board relief and the Seed/header stack.
-
-The bottom pair of Mono pots clears the
-BYP GATE rear projection by 0.775 mm. The smallest gap between the illustrative
-rear bodies is 0.25 mm. The [native Mono placement](mono-processor-placement-trial.md#mono-io-fit)
-shows a separate **0.25 mm overlap** between neighboring WQP518MA plated slots
-at the current row pitch with equal orientations. Check other jack footprints or
-spacing before release. The bottom audio rear bodies clear the illustrative lower rail
-band by 2.40 mm. The projected hand/plug overlaps include the Mono VOL pot and bypass toggle.
-The display rear clears the illustrative upper rail band by 1.15 mm and the left panel edge
-by 0.50 mm. Check rail and washer tolerances, the display body and USB extender, and connector
-depth in the physical assembly under #20.
-
-The detailed [mono preview](../../hardware/panel/concept/mono/6hp-mono.png) and
-[stereo preview](../../hardware/panel/concept/8hp-compact.png) include diagnostic sidebars.
 
 ## SD, service access and internal expansion
 
@@ -373,28 +245,12 @@ flags are future reservations. The complete connector, returns and stack envelop
 
 ## Edit and regenerate
 
-[layout.json](../../hardware/panel/concept/layout.json) owns shared envelopes, labels and stereo
-placements. [mono-layout.json](../../hardware/panel/concept/mono-layout.json) inherits them and owns
-mono placements/overrides. [generate.py](../../hardware/panel/concept/generate.py) produces SVGs,
-diagnostics and the same-scale compact overview from that geometry. The
-[wider placement source](../../hardware/panel/concept/wide-placement/layout-centers.json)
-records the 8 HP and 10 HP control centers. Regenerate the corresponding
-views after updating the owning source.
-
-```sh
-python3 hardware/panel/concept/generate.py
-python3 hardware/panel/concept/generate.py \
-  --model hardware/panel/concept/mono-layout.json \
-  --output-dir hardware/panel/concept/mono
-sh hardware/panel/concept/render.sh
-```
-
-The [source guide](../../hardware/panel/concept/README.md) describes layers and assumptions. The
-[stereo diagnostics](../../hardware/panel/concept/diagnostics.json) and
-[mono diagnostics](../../hardware/panel/concept/mono/diagnostics.json) record hashes, inventories,
-front/mount/rear/access/cable intersections and illustrative rail-band intrusions separately.
-Touching edges are zero overlap, not validated clearance. Print SVGs at 100% without page fitting
-for a scale review; PNGs are enlarged previews.
+The [bottom-PROG datums](../../hardware/panel/concept/wide-placement/bottom-prog.json)
+set the working row spacing and PROG position. The [panel artwork source](../../hardware/panel/concept/README.md)
+describes the shared dimensions, front artwork, and regeneration commands.
+Use the [native FR-4 projects](../../hardware/eurorack/front-panels/README.md)
+for fabrication geometry and the [KiCad board gallery](board-mockups.md#native-product-placement)
+for component and stack placement.
 
 ## Envelope assumptions and source references
 

@@ -254,97 +254,16 @@ to 14° at the 1.75 mm target recess with allowances.
 [Editable drawing](figures/mono-display-routing-clearance.svg) ·
 [Houkem 2521 dimensions](https://www.dghongke.com/product/red-green-yellow-white-025-inch-mini-7-segment-led-display-2-digits)
 
-### Square Mono jack housings
+### Jack and pot registration
 
-Both placement candidates orient all ten Qingpu housings at 90° increments on the
-existing 8 HP Mono outline. The smallest shifts found in the placement screen top out
-at 0.625 mm and stagger the faceplate jack centers. The aligned candidate lines up
-the lower nine jacks in three rows and columns. Its largest move is the BYP gate
-jack at 1.52 mm. The toggle and FX lens stay fixed. Both candidates retain the
-existing artwork and label size, with local label shifts to clear the hardware.
+Both front panels use the current bottom-PROG layout. The two lower parameter
+CV rows and audio row use 14 mm vertical pitch. Every Qingpu jack is oriented
+at 180° in KiCad, sleeve toward the top, and the six parameter pots on each
+I/O board share one orientation. The registration check compares all 20 Mono
+and 25 Stereo control centers to the working sketches.
 
-The deltas below are measured from the existing faceplate hole centers. Positive
-X is right and positive Y is down. Angles use KiCad's PCB convention.
-
-| Mono jack   | Ref   | Smallest shifts ΔX, ΔY (mm) | Angle | Aligned grid ΔX, ΔY (mm) | Angle |
-| ----------- | ----- | --------------------------: | ----: | -----------------------: | ----: |
-| BYP gate    | J21   |                0.00, −0.125 |  180° |             +0.25, −1.50 |   90° |
-| GAIN.CV     | J701  |                0.00,  0.000 |  180° |              0.00, −1.00 |   90° |
-| THLD.CV     | J702  |               −0.50, −0.375 |  270° |             +0.25, −1.00 |  180° |
-| VOL.CV      | J703  |                0.00, −0.625 |  270° |              0.00, −1.00 |  270° |
-| LOW.CV      | J704  |               −0.50, +0.250 |   90° |              0.00, −0.75 |    0° |
-| MID.CV      | J705  |                0.00, −0.625 |   90° |             +0.25, −0.75 |   90° |
-| HIGH.CV     | J706  |                0.00, −0.375 |    0° |              0.00, −0.75 |    0° |
-| IN          | J201  |                0.00,  0.000 |   90° |              0.00, +0.25 |   90° |
-| SEL.CV      | J1101 |                0.00, +0.375 |  180° |             +0.25, +0.25 |  180° |
-| OUT         | J202  |                0.00, +0.625 |  270° |              0.00, +0.25 |  270° |
-
-The housing and sleeve projections leave 0.50 mm minimum nominal clearance between
-jacks in both candidates. The minimum modeled copper gap between jack lands is
-0.28 mm for the smallest shifts and 2.73 mm for the aligned grid. The active
-PCB and panel use the aligned grid. All six parameter pots are at 270° in
-KiCad. A 6° rotation of the SEL encoder around its shaft clears the squared
-GAIN pot. The nominal body-to-lead and body-to-housing margins in that
-area are about 0.36 mm. Check them with actual parts in the fit coupon.
-All 20 registered centers and the J1/J2 and H101 datums agree in native CAD.
-
-[Panel comparison](figures/mono-cardinal-jacks-panel.png) ·
-[Panel vectors](figures/mono-cardinal-jacks-panel.svg) ·
-[Housing comparison](figures/mono-cardinal-jacks-housings.png) ·
-[Housing vectors](figures/mono-cardinal-jacks-housings.svg)
-
-### Square Stereo jack housings
-
-Both candidates square all 13 Qingpu housings on the existing 10 HP outline.
-The **square housings** candidate keeps all jack X coordinates and aligns the six
-parameter CV jacks with their corresponding knobs. It raises the GAIN/THLD/VOL
-CV row by 0.25 mm and keeps all other jack centers fixed.
-The **shared outer columns** candidate moves the four outer parameter CV jacks
-2.75 mm outward so they line up with IN.L and OUT.R. It raises the upper CV row
-and both BYP gate jacks by 0.50 mm. Either candidate keeps the audio
-row, rack slots, SEL.CV and the other upper controls at their existing centers.
-
-The table uses faceplate deltas, with positive X to the right and positive Y
-down. Angles use KiCad's PCB convention.
-
-| Stereo jack | Ref   | Square housings ΔX, ΔY (mm) | Angle | Shared columns ΔX, ΔY (mm) | Angle |
-| ----------- | ----- | --------------------------: | ----: | -------------------------: | ----: |
-| SEL.CV      | J1101 |                  0.00, 0.00 |    0° |                 0.00, 0.00 |    0° |
-| BYP.L gate  | J21   |                  0.00, 0.00 |    0° |                0.00, −0.50 |  180° |
-| BYP.R gate  | J27   |                  0.00, 0.00 |  180° |                0.00, −0.50 |  180° |
-| GAIN.CV     | J701  |                 0.00, −0.25 |  270° |               −2.75, −0.50 |   90° |
-| THLD.CV     | J702  |                 0.00, −0.25 |  270° |                0.00, −0.50 |  270° |
-| VOL.CV      | J703  |                 0.00, −0.25 |   90° |               +2.75, −0.50 |  270° |
-| LOW.CV      | J704  |                  0.00, 0.00 |   90° |                −2.75, 0.00 |   90° |
-| MID.CV      | J705  |                  0.00, 0.00 |    0° |                 0.00, 0.00 |    0° |
-| HIGH.CV     | J706  |                  0.00, 0.00 |   90° |                +2.75, 0.00 |  270° |
-| IN.L        | J201  |                  0.00, 0.00 |   90° |                 0.00, 0.00 |   90° |
-| IN.R        | J211  |                  0.00, 0.00 |  180° |                 0.00, 0.00 |  180° |
-| OUT.L       | J202  |                  0.00, 0.00 |  180° |                 0.00, 0.00 |  180° |
-| OUT.R       | J212  |                  0.00, 0.00 |  270° |                 0.00, 0.00 |  270° |
-
-| Modeled result                         | Square housings | Shared outer columns |
-| -------------------------------------- | --------------: | -------------------: |
-| Largest center move                    |         0.25 mm |              2.80 mm |
-| Closest jack housing or sleeve gap     |         0.50 mm |              0.75 mm |
-| Closest copper gap between jack lands  |         2.37 mm |              2.98 mm |
-| Closest jack-to-jack center pitch      |        11.00 mm |             10.75 mm |
-
-The native Stereo PCB and faceplate use the square-housings candidate.
-All thirteen jack bodies are axis-aligned and the six pots share the
-270° native orientation. The three upper CV shafts moved 0.25 mm up,
-and the registration check matches all 25 control centers. The mechanical
-pass shifted rear components including U21 to clear the jack lands.
-Stereo still needs courtyard, plated-hole proximity and thermal-relief
-review, as well as the remaining route work. Check the actual jack bodies,
-leads and washers in the assembled stack.
-
-![Native Mono and Stereo boards with square jacks and aligned parameter pots](figures/mono-stereo-control-alignment.png)
-
-[Panel comparison](figures/stereo-cardinal-jacks-panel.png) ·
-[Panel vectors](figures/stereo-cardinal-jacks-panel.svg) ·
-[Housing comparison](figures/stereo-cardinal-jacks-housings.png) ·
-[Housing vectors](figures/stereo-cardinal-jacks-housings.svg)
+[Panel coordinates and modeled jack clearance](front-panel-sketch.md#working-bottom-prog-layout) ·
+[Native board placement and stack views](board-mockups.md#native-product-placement)
 
 ### Product assembly faces
 
