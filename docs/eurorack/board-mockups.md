@@ -513,9 +513,18 @@ SEL.CV and bypass presence, MIDI detect, and Panel ID connected.
 The left codec copper and its reference coverage are unchanged.
 Check THLD settling with bypass and the presence inputs exercised.
 
+The THLD relay input at U2802.6 and C2802 now also reaches
+R2820. The added 68.68 mm includes 60.29 mm on In2. Of that
+inner run, 19.76 mm projects onto In1 AGND and 37.93 mm onto
+In1 DGND. The existing audio copper and -12 V feed are unchanged.
+Short shunt, LOW receiver, encoder and digital power repairs
+retain continuity and the 0.33 mm bias feed. Measure THLD noise
+and settling with digital activity and track the result in
+powered qualification.
+
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
-| Processing |            107 |             7 |               0 |                    0 |
+| Processing |            107 |             6 |               0 |                    0 |
 | Mono       |            116 |             0 |               0 |                    0 |
 | Stereo     |             92 |            29 |               0 |                    0 |
 
