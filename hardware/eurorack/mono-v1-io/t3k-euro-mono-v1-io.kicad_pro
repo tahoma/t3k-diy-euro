@@ -101,8 +101,8 @@
           "RV702: Retain the product Alpha pot tab slots (1.80 x 1.10 mm) and body artwork. Confirm tab fit and the fab slot rule in #20/#37."
         ],
         [
-          "lib_footprint_mismatch|126820000|53565000|d0ec4dbd-dff5-486c-84b8-d6f09a19fa9c|00000000-0000-0000-0000-000000000000",
-          "RV703: Retain the product Alpha pot tab slots (1.80 x 1.10 mm) and body artwork. Confirm tab fit and the fab slot rule in #20/#37."
+          "lib_footprint_mismatch|126502500|53565000|d0ec4dbd-dff5-486c-84b8-d6f09a19fa9c|00000000-0000-0000-0000-000000000000",
+          "RV703: Retain the Alpha pot body and 1.80 × 1.10 mm plated tab slots. The east tab land is 1.45 × 3.24 mm for the encoder escape, leaving 0.175 mm nominal side annulus. Check the actual tab, solder joint and fab allowance in #20/#37."
         ],
         [
           "lib_footprint_mismatch|101180000|69565000|6b949856-c643-4f32-a2c5-c785a0fd7299|00000000-0000-0000-0000-000000000000",
@@ -113,8 +113,8 @@
           "RV705: Retain the product Alpha pot tab slots (1.80 x 1.10 mm) and body artwork. Confirm tab fit and the fab slot rule in #20/#37."
         ],
         [
-          "lib_footprint_mismatch|126820000|69565000|a733fcf0-ce85-4f34-950c-a724c87afbca|00000000-0000-0000-0000-000000000000",
-          "RV706: Retain the product Alpha pot tab slots (1.80 x 1.10 mm) and body artwork. Confirm tab fit and the fab slot rule in #20/#37."
+          "lib_footprint_mismatch|126502500|69565000|a733fcf0-ce85-4f34-950c-a724c87afbca|00000000-0000-0000-0000-000000000000",
+          "RV706: Retain the Alpha pot body and 1.80 × 1.10 mm plated tab slots. The east tab land is 1.45 × 3.24 mm for the encoder escape, leaving 0.175 mm nominal side annulus. Check the actual tab, solder joint and fab allowance in #20/#37."
         ],
         [
           "lib_footprint_mismatch|124080000|36450000|e3b3c621-c76d-430d-944c-d0556dc8ba51|00000000-0000-0000-0000-000000000000",
@@ -137,8 +137,8 @@
           "U1106: Keep panel-specific outline, pin-1 or polarity markings and Fab readability. Pad, drill, mask and paste geometry match."
         ],
         [
-          "lib_footprint_mismatch|107870745|76700000|6a7e1592-ae3c-53a0-8b6c-aeccb0623f96|00000000-0000-0000-0000-000000000000",
-          "U1230: Keep panel-specific outline, pin-1 or polarity markings and Fab readability. Pad, drill, mask and paste geometry match."
+          "lib_footprint_mismatch|107300000|78449999|6a7e1592-ae3c-53a0-8b6c-aeccb0623f96|00000000-0000-0000-0000-000000000000",
+          "U1230: Retain the board-specific PCA9531 body silkscreen and pin-1 mark at the moved footprint. Pads, solder mask and paste match the library."
         ],
         [
           "lib_footprint_mismatch|114100255|69200000|a67e5742-fc50-4567-b075-01b406c2e935|00000000-0000-0000-0000-000000000000",

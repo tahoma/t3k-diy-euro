@@ -308,40 +308,40 @@ The new DGND stitches and the restored C1102 AGND link keep the returns
 connected after refill. The six new SDA-related drill edges clear paste
 apertures by at least 0.40 mm.
 
-Moving SEL.CV decoupler C1105 by 0.32 mm left and 0.03 mm down frees
-the buffered output and feedback. The 16.22 mm U1102B output link uses
-the outer layers. The replacement feedback includes a 4.06 mm In2.Cu
-escape. Both stay within 0.8 mm of AGND along their full lengths. The
-guarded summing-node copper is outside this reflow. The buffered output
-now reaches J1.17 on 83.51 mm of outer-layer copper. AGND stays within
-0.8 mm along 83.46 mm of that run. Rerouting the static front-end ID
-sense frees the shared escape. Its replacement copper includes one
-4.56 mm In2.Cu section. The new SEL.CV and ID via drills clear paste
-by at least 0.46 mm.
+Mono now routes all seven cathodes from DS1230 to their segment
+resistors. The PCA9531 and resistor bank sit beside the cathode launch.
+Seven parallel front traces pass J1 at 0.45 mm pitch. A connected digital
+return follows the fanout past the potentiometer tabs. The upper display
+reflow keeps the U700A/B feedback loops and their AGND reference intact.
 
-THLD.CV now reaches J1.16 in 52.27 mm with a 5.17 mm In2.Cu escape.
-Short LOW and HIGH trace jogs beside a pot mounting tab make room
-for the new run. The pot-reference and display-supply branches remain
-connected. AGND stays within 0.8 mm of all but 0.04 mm of the THLD run.
-The new drill edges clear paste by at least 0.45 mm.
+The encoder contacts now reach J2. Two east potentiometer tab lands have a
+narrower outer annulus with the plated slots and mechanical geometry intact.
+Moving the bypass comparator's R33 to an 0805 anti-surge part preserves its
+4.7 kΩ value and opens the lower encoder escape. The optional +12 V probe
+TP1 gives that route room. +12 V remains measurable at J2.2.
+The lower digital ground stitch uses existing vias and the In1 digital pour.
 
-MID.CV now reaches J1.13 over 104.37 mm with eight vias. Three In2.Cu
-sections total 32.16 mm. Refilled AGND stays within 0.8 mm along all
-but 0.03 mm of the run. Both ground domains retain their connected
-regions. The eight new plated drill edges clear B.Paste by at least
-0.385 mm.
+The protected LOW, THLD, HIGH, MID, and buffered SEL.CV paths are connected.
+The local SCL reflow makes room for THLD and SEL.CV to share the
+display corridor. The MID, THLD and SEL runs have 36.49, 27.44 and 30.05 mm
+of In2.Cu respectively. Their longest spans more than 0.65 mm from AGND
+are 7.79, 13.52, and 8.53 mm respectively. Include those spans in the powered
+CV noise and settling checks. The SEL.CV guard and insertion detector
+remain intact.
 
-Mono's remaining display cathodes and encoder contacts share the
-escape past the upper pots. The segment G trial closed in KiCad
-but ran 18.51 mm of its In2.Cu segment directly below AGND. Extending In1.Cu
-DGND to cover that segment took the reference away from at least 7.68 mm of
-left audio input and 5.11 mm of U700B's analog feedback. Route the cathodes
-with DGND through this area while preserving the adjacent analog return.
+The left audio output detour stays within 0.8 mm of connected AGND using
+three bounded return additions. All seven display cathode paths retain
+their local digital reference.
+
+The PCA9531 LED4 output at U1230.9 still needs to reach R1235.1.
+The segment E cathode already reaches R1235.2. KiCad reports zero physical
+errors or schematic parity findings at this checkpoint. It still flags
+11 track stubs and one via for cleanup.
 
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
 | Processing |            107 |            45 |               0 |                    0 |
-| Mono       |            116 |             9 |               0 |                    0 |
+| Mono       |            116 |             1 |               0 |                    0 |
 | Stereo     |             92 |            29 |               0 |                    0 |
 
 Native KiCad DRC with refilled zones confirms the counts above. The
@@ -375,7 +375,7 @@ fills most of In2 using both ground domains around the rails.
 | Dev v1     |               82.6% |                5.8% |
 | Dev v2     |               91.6% |               85.5% |
 | Processing |               77.0% |               34.9% |
-| Mono       |               60.4% |               29.7% |
+| Mono       |               60.4% |               18.9% |
 | Stereo     |               71.5% |               34.1% |
 
 Stereo adds 529.6 mm² of In2 AGND beneath the left and right rear analog
@@ -423,7 +423,7 @@ F.Cu and I/O B.Cu. Board IDs and serial fields appear on the opposite faces.
 
 The Mono front now has full jack, display and encoder boundaries and a
 complete U1100 outline. Its 31 front assembly references include the
-through-hole positions and M2 retainer. Its rear prints all 18 test-point
+through-hole positions and M2 retainer. Its rear prints the 17 remaining test-point
 IDs and 10 of 12 IC IDs. Locate U1102 and U1105 on B.Fab.
 
 Stereo prints all 38 front through-hole and mechanical references. Its
