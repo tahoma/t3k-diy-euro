@@ -340,14 +340,13 @@ DGND stitch. Refilled KiCad DRC reports zero unrouted connections, zero
 configured violations, and zero schematic parity findings for Mono.
 
 Processing connects all relay and shunt qualification branches. The pass
-also connects the THLD input, the LOW feedback input, one MID feedback leg,
+also connects the THLD input, the VOL PhotoMOS input, one MID feedback leg,
 two PhotoMOS LED feeds, and the U2901A reference divider leg. Moving R2904
 next to its reference input shortens that leg and keeps its AGND stitch
 local. The existing test points remain available.
 
 In1.Cu remains ground-only. In2.Cu retains power priority and provides
-short local signal escapes. The longest new continuous In2.Cu run is
-9.74 mm on the U2808 LED feed. The selector LED crossing uses local
+short local signal escapes. The U2808 LED feed uses a 9.74 mm In2.Cu escape. The selector LED crossing uses local
 bridges for panel ID, selector presence, and the 2.5 V reference. Review
 those return paths and exercise the selector and reference during powered
 qualification.
@@ -366,9 +365,21 @@ The compensated MID feedback route crosses the existing ground-domain
 boundary. Check analog noise and settling with the sequencer and
 display active during bench qualification.
 
+The left bypass presence and the U2804A-to-VOL-divider connection
+are routed. The VOL route uses two outer-layer spans and local crossings
+for the displaced qualification signals. The new 8.54 mm front span
+avoids the In1 digital return. The rear span has 26.78 mm of direct
+In2 AGND beneath it.
+
+Exchanging the Q2901 and U2903 sites closes both D2901 connections
+on F.Cu. The revised reference and supervisor branches retain continuity.
+A plated stitch joins the local In2 analog return to In1 AGND. Part of
+the D2902 and qualification control path crosses the existing In1
+digital return. Check rail transitions and CV behavior on the bench.
+
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
-| Processing |            107 |            29 |               0 |                    0 |
+| Processing |            107 |            25 |               0 |                    0 |
 | Mono       |            116 |             0 |               0 |                    0 |
 | Stereo     |             92 |            29 |               0 |                    0 |
 
@@ -402,7 +413,7 @@ fills most of In2 using both ground domains around the rails.
 | ---------- | ------------------: | ------------------: |
 | Dev v1     |               82.6% |                5.8% |
 | Dev v2     |               91.6% |               85.5% |
-| Processing |               75.9% |               32.4% |
+| Processing |               75.3% |               29.2% |
 | Mono       |               60.4% |               18.8% |
 | Stereo     |               71.5% |               34.1% |
 
