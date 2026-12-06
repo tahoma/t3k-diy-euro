@@ -133,9 +133,9 @@ and the Q1231 base branch use local In2.Cu escapes of about 6.3, 4.3, 4.7 and
 4.6 mm. A dedicated return keeps J1.22 DGND linked after the display fanout
 changes. Mono’s SEL.CV sum still needs a shorter route and guard review.
 Via moves and reroutes clear the paste apertures. Several branches remain
-open where the drills need a new escape. The tight Mono site
-was the display segment E via at R1235. Moving the via and shifting R1235
-by 0.050 mm gives it 0.245 mm of clearance. The display 3.3 V supply
+open where the drills need a new escape. The
+display segment E resistor R1235 now has 0.387 mm to the nearest plated
+drill in the grouped fanout. The display 3.3 V supply
 uses a 0.35 mm wide In2.Cu trunk outside the existing digital ground fill.
 A short F.Cu rail crossing frees the local Q1232 gate-bias route. The new
 2.71 mm B.Cu gate branch has DGND beneath its full run.
@@ -210,11 +210,28 @@ divider to the sense pins is open. Turning R2850 in its current footprint
 opens two short top-layer links in the MID receiver. The adjacent 2.5 V
 reference stays on the outer layers.
 
+Processing moves R2856 beside R2855 to close the 1.59 mm top-layer MID
+feedback link. The adjacent encoder A and SEL.CV presence routes use
+1.21 mm and 4.53 mm of In2.Cu to clear the new resistor position. The
+codec and SEL ADC ground references match their prior coverage.
+
+Mono connects the buffered LOW pot normal from U700B to R3710. The
+40.52 mm run stays on the outer layers and leaves the short op-amp
+feedback local. A 0.61 mm B.Cu section projects over the edge of the
+In2 DGND extension. Continuous In1 AGND remains under that section.
+
+Stereo connects the SEL.CV analog 3.3 V and qualification supplies and
+ties the upper display-side DGND back to the main digital ground. The
+17.79 mm guarded SEL.CV summing route stays over AGND. The right bypass
+GATE_REF branch uses 3.46 mm of In2.Cu. The GATE_SENSE via fits between
+the C51 lands with 0.241 mm of plated-drill-to-paste clearance and has
+a 0.98 mm In2.Cu branch.
+
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
-| Processing |            107 |            56 |               0 |                    0 |
-| Mono       |            116 |            25 |               0 |                    0 |
-| Stereo     |             92 |            46 |               0 |                    0 |
+| Processing |            107 |            55 |               0 |                    0 |
+| Mono       |            116 |            24 |               0 |                    0 |
+| Stereo     |             92 |            42 |               0 |                    0 |
 
 Native KiCad DRC with refilled zones confirms the counts above. The
 [stencil exporter](../../tools/export_product_stencils.py) checks every

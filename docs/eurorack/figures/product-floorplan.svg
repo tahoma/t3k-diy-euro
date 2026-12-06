@@ -318,7 +318,7 @@
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(94.000 83.100) rotate(-90)"><title>U2802 · THRSH receiver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(88.800 141.900) rotate(-90)"><title>R2818 · THRSH receiver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(97.000 89.700) rotate(-90)"><title>C2803 · THRSH receiver</title></rect>
-<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(108.600 106.500) rotate(-90)"><title>R2856 · MID receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(98.150 110.800) rotate(-270)"><title>R2856 · MID receiver</title></rect>
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(92.800 109.100) rotate(-90)"><title>U2805 · VOL receiver</title></rect>
 <rect x="-1.3" y="-1.3" width="2.6" height="2.6" rx=".22" transform="translate(79.200 71.100) rotate(-0)"><title>U2804 · VOL receiver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(97.000 114.300) rotate(-90)"><title>R2821 · THRSH receiver</title></rect>

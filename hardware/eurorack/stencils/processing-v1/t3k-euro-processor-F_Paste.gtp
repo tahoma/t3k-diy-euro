@@ -1,12 +1,12 @@
 %TF.GenerationSoftware,KiCad,Pcbnew,10.0.8*%
-%TF.CreationDate,2026-12-06T03:43:40-08:00*%
+%TF.CreationDate,2026-12-06T03:55:46-08:00*%
 %TF.ProjectId,t3k-euro-processor,74336b2d-6575-4726-9f2d-70726f636573,placement draft*%
 %TF.SameCoordinates,Original*%
 %TF.FileFunction,Paste,Top*%
 %TF.FilePolarity,Positive*%
 %FSLAX46Y46*%
 G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
-G04 Created by KiCad (PCBNEW 10.0.8) date 2026-12-06 03:43:40*
+G04 Created by KiCad (PCBNEW 10.0.8) date 2026-12-06 03:55:46*
 %MOMM*%
 %LPD*%
 G01*
@@ -668,10 +668,10 @@ D18*
 X125662500Y-32890000D03*
 X123837500Y-32890000D03*
 %TD*%
-D13*
+D20*
 %TO.C,R2856*%
-X128600000Y-105412500D03*
-X128600000Y-103587500D03*
+X118150000Y-107887500D03*
+X118150000Y-109712500D03*
 %TD*%
 D16*
 %TO.C,R204*%
