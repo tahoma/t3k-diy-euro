@@ -263,7 +263,7 @@
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(78.400 89.700) rotate(-90)"><title>Q2800 · GAIN receiver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(91.200 124.100) rotate(-90)"><title>C2807 · LOW receiver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(83.500 131.750) rotate(-90)"><title>R64 · Front-end connectors</title></rect>
-<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(99.000 139.900) rotate(-90)"><title>R2839 · LOW receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(98.750 136.200) rotate(-270)"><title>R2839 · LOW receiver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(87.600 80.300) rotate(-90)"><title>R2812 · THRSH receiver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(94.800 37.700) rotate(-0)"><title>R2851 · MID receiver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(76.200 82.900) rotate(-90)"><title>C2800 · GAIN receiver</title></rect>
@@ -338,7 +338,7 @@
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(77.600 110.700) rotate(-90)"><title>R2825 · VOL receiver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(112.200 112.900) rotate(-90)"><title>R2869 · HIGH receiver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(105.600 55.100) rotate(-90)"><title>C60 · Front-end connectors</title></rect>
-<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(101.800 138.700) rotate(-0)"><title>R2815 · THRSH receiver</title></rect>
+<rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(99.000 139.900) rotate(-90)"><title>R2815 · THRSH receiver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(110.400 127.500) rotate(-90)"><title>R2862 · HIGH receiver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(76.200 78.700) rotate(-90)"><title>C2805 · VOL receiver</title></rect>
 <rect x="-0.56" y="-0.36" width="1.12" height="0.72" rx=".22" transform="translate(94.000 96.300) rotate(-0)"><title>R2806 · GAIN receiver</title></rect>

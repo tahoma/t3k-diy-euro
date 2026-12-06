@@ -213,7 +213,10 @@ reference stays on the outer layers.
 Processing moves R2856 beside R2855 to close the 1.59 mm top-layer MID
 feedback link. The adjacent encoder A and SEL.CV presence routes use
 1.21 mm and 4.53 mm of In2.Cu to clear the new resistor position. The
-codec and SEL ADC ground references match their prior coverage.
+codec and SEL ADC ground references match their prior coverage. Moving
+R2839 toward its LOW op-amp stage frees a nearby seat for R2815. The
+THLD detector input then connects to R2815 on F.Cu in 2.53 mm, without
+additional drills. The other THLD divider branch remains open.
 
 Mono connects the buffered LOW pot normal from U700B to R3710. The
 40.52 mm run stays on the outer layers and leaves the short op-amp
@@ -225,13 +228,15 @@ ties the upper display-side DGND back to the main digital ground. The
 17.79 mm guarded SEL.CV summing route stays over AGND. The right bypass
 GATE_REF branch uses 3.46 mm of In2.Cu. The GATE_SENSE via fits between
 the C51 lands with 0.241 mm of plated-drill-to-paste clearance and has
-a 0.98 mm In2.Cu branch.
+a 0.98 mm In2.Cu branch. The D1103 clamp and the SEL.CV presence to
+the panel both connect on the outer layers. The wiper routes and the
+analog reference beneath the guarded summing node keep their coverage.
 
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
-| Processing |            107 |            55 |               0 |                    0 |
+| Processing |            107 |            54 |               0 |                    0 |
 | Mono       |            116 |            24 |               0 |                    0 |
-| Stereo     |             92 |            42 |               0 |                    0 |
+| Stereo     |             92 |            40 |               0 |                    0 |
 
 Native KiCad DRC with refilled zones confirms the counts above. The
 [stencil exporter](../../tools/export_product_stencils.py) checks every

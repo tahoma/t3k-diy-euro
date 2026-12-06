@@ -4377,11 +4377,11 @@
 	(footprint "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 		(layer "F.Cu")
 		(uuid "16404564-f14a-5d10-a469-496e9b26d18a")
-		(at 119 137.9 90)
+		(at 118.75 134.2 270)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor handsolder")
 		(property "Reference" "R2839"
-			(at 0 -1.43 90)
+			(at 0 -1.43 270)
 			(layer "F.Fab")
 			(uuid "f37435f9-56e1-5a05-8a28-9e1cb69ba701")
 			(effects
@@ -4392,7 +4392,7 @@
 			)
 		)
 		(property "Value" "93.1 kΩ"
-			(at 0 1.43 90)
+			(at 0 1.43 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "25f556d6-1e02-5574-ad75-dd72dd6f099c")
@@ -4404,7 +4404,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 90)
+			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "09968e93-d02d-5d65-86a6-6e2ca69936aa")
@@ -4415,7 +4415,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 90)
+			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "f8f0f547-b704-5898-a6aa-e8ad1830a7cb")
@@ -4426,7 +4426,7 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
+			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "b5b07d35-7f61-5299-8bdb-2fe29cbf7eb5")
@@ -4485,7 +4485,7 @@
 			(uuid "120928e8-55ab-5f65-b7ff-8df13d820956")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 90)
+			(at 0 0 270)
 			(layer "F.Fab")
 			(uuid "5cd275da-a6bd-5c69-b145-71f9b19f5e91")
 			(effects
@@ -4496,7 +4496,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.9125 0 90)
+			(at -0.9125 0 270)
 			(size 0.975 0.95)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -4505,7 +4505,7 @@
 			(uuid "cfe61502-a28a-5b4e-92fa-606ddff91934")
 		)
 		(pad "2" smd roundrect
-			(at 0.9125 0 90)
+			(at 0.9125 0 270)
 			(size 0.975 0.95)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -28826,11 +28826,11 @@
 	(footprint "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 		(layer "F.Cu")
 		(uuid "c1c7e423-e632-524e-88f7-bf1710392275")
-		(at 121.8 136.7)
+		(at 119 137.9 90)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor handsolder")
 		(property "Reference" "R2815"
-			(at 0 -1.43 0)
+			(at 0 -1.43 90)
 			(layer "F.Fab")
 			(uuid "21ddc83d-aa85-54f8-b223-8f59f16d0eba")
 			(effects
@@ -28841,7 +28841,7 @@
 			)
 		)
 		(property "Value" "93.1 kΩ"
-			(at 0 1.43 0)
+			(at 0 1.43 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "637f355e-b45d-5cd8-8684-9bacb0c346c9")
@@ -28853,7 +28853,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "dae9bb2b-0f7a-52fc-a1e0-5a11b2bcb0c0")
@@ -28864,7 +28864,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "0b3592f3-80c3-5c26-8280-c1c461144325")
@@ -28875,7 +28875,7 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "81806b0e-7702-5dc9-9b56-be393649d9ce")
@@ -28934,7 +28934,7 @@
 			(uuid "ee2991f1-5047-5ebb-856b-77e8e9b1e939")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(uuid "71999a96-62a4-5136-8350-8019330adea8")
 			(effects
@@ -28945,7 +28945,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.9125 0)
+			(at -0.9125 0 90)
 			(size 0.975 0.95)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -28954,7 +28954,7 @@
 			(uuid "16e07d72-b0b4-5490-a344-36996451ee7f")
 		)
 		(pad "2" smd roundrect
-			(at 0.9125 0)
+			(at 0.9125 0 90)
 			(size 0.975 0.95)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -43366,14 +43366,6 @@
 		(net "Net-(U2807B-+)")
 		(uuid "ae2f0ad9-824f-57cb-9c0f-ad126c2c4b3e")
 	)
-	(segment
-		(start 119 135)
-		(end 119 136.9875)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "Net-(U2807B-+)")
-		(uuid "d23c0378-686a-5d71-a759-0d3b3f53b373")
-	)
 	(via
 		(at 115.7 128.5)
 		(size 0.6)
@@ -51791,14 +51783,6 @@
 		(uuid "78ca0da5-a44d-5430-9251-977b15bd830e")
 	)
 	(segment
-		(start 119 138.8125)
-		(end 119.5 138.8)
-		(width 0.25)
-		(layer "F.Cu")
-		(net "/Protected parameter CV/CV_RX_REF_2V5")
-		(uuid "7f36f8e7-6775-50c9-9135-f4dbd1bfc1ed")
-	)
-	(segment
 		(start 98.2 116.3)
 		(end 98.8 116.9)
 		(width 0.25)
@@ -51981,14 +51965,6 @@
 		(layer "F.Cu")
 		(net "/Protected parameter CV/CV_RX_REF_2V5")
 		(uuid "bd4709f5-d480-5605-a000-4a81db1a49a1")
-	)
-	(segment
-		(start 120.8875 136.7)
-		(end 121.4 137.2)
-		(width 0.25)
-		(layer "F.Cu")
-		(net "/Protected parameter CV/CV_RX_REF_2V5")
-		(uuid "c33b42e1-7bf1-5350-94e3-d4c151e27f78")
 	)
 	(segment
 		(start 123.7 136.2)
@@ -73179,4 +73155,11 @@
 	(via (at 118.175000 106.850000) (size 0.6) (drill 0.3) (layers "F.Cu" "B.Cu") (net "/PRESET_ENCODER_A") (uuid "5720a2db-589f-5c03-bcc9-621cec4817b5"))
 	(via (at 114.275000 112.175000) (size 0.6) (drill 0.3) (layers "F.Cu" "B.Cu") (net "SEL_CV_PRESENT_PANEL") (uuid "aa7d148d-521b-520e-80a6-fdf19b846f2d"))
 	(via (at 113.250000 108.075000) (size 0.6) (drill 0.3) (layers "F.Cu" "B.Cu") (net "SEL_CV_PRESENT_PANEL") (uuid "ae6df256-83c3-5ae2-9e09-160e055594e8"))
+	(segment (start 119 138.8125) (end 119.4875 138.8125) (width 0.25) (layer "F.Cu") (net "/Protected parameter CV/CV_RX_REF_2V5") (uuid "0b45599c-d51f-5b48-aa7f-5b2e19ee630a"))
+	(segment (start 119.4875 138.8125) (end 119.5 138.8) (width 0.25) (layer "F.Cu") (net "/Protected parameter CV/CV_RX_REF_2V5") (uuid "311ef93c-9350-53c9-8cfb-8f5cb225d449"))
+	(segment (start 118.8875 135.1125) (end 119 135.0) (width 0.20) (layer "F.Cu") (net "Net-(U2807B-+)") (uuid "46f817c4-44bf-5ad5-83cd-12572a525bbf"))
+	(segment (start 118.75 135.1125) (end 118.8875 135.1125) (width 0.20) (layer "F.Cu") (net "Net-(U2807B-+)") (uuid "51e5dba1-3eab-5463-808f-247ddcf15bb8"))
+	(segment (start 118.9825 137.005) (end 119 136.9875) (width 0.20) (layer "F.Cu") (net "Net-(U2803B-+)") (uuid "5e5a8dc8-736e-51c5-9171-b0e1a8c190d7"))
+	(segment (start 116.475 137.005) (end 118.9825 137.005) (width 0.20) (layer "F.Cu") (net "Net-(U2803B-+)") (uuid "b6524d1c-2670-5102-b7f0-199226424c9a"))
+	(segment (start 118.75 133.2875) (end 118.3875 133.2875) (width 0.25) (layer "F.Cu") (net "/Protected parameter CV/CV_RX_REF_2V5") (uuid "e610125f-8332-5bde-8c4e-a2c600121357"))
 )

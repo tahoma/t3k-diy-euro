@@ -38,15 +38,15 @@
         "paste_aperture_to_board_profile": {
           "gap_mm": 0.525,
           "features": [
-            "R2839@(119.0,-138.8125)",
+            "R2815@(119.0,-138.8125)",
             "Profile@(118.0, -143.0)\u2013(118.0, -138.64)"
           ]
         },
         "paste_aperture_to_through_hole_mask_opening": {
-          "gap_mm": 0.44684,
+          "gap_mm": 0.537083,
           "features": [
-            "R2815@(120.8875,-136.7)",
-            "J30@(121.62,-135.006)"
+            "U2900@(120.2625,-56.95)",
+            "C80@(118.2,-56.1)"
           ]
         }
       },
@@ -117,7 +117,7 @@
       "gerber_coordinates": "original PCB coordinate frame, no mirror",
       "paste_apertures": 394,
       "excluded_dnp_apertures": 0,
-      "plated_drills_and_slots": 584,
+      "plated_drills_and_slots": 586,
       "nonplated_drills_and_slots": 14,
       "minimum_gaps": {
         "paste_aperture_to_aperture": {
