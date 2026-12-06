@@ -448,9 +448,18 @@ value and default DNP status are unchanged. The replacement
 In2 crossing at 0.225 mm between nearby ground vias. Include
 this supply crossing and MID.CV settling in powered checks.
 
+The HIGH relay’s U2810.6 now reaches the C2810/R2868 filter
+junction. The 73.78 mm path uses 45.43 mm on In2.Cu, including
+the central crossing under the Seed socket. Local reroutes keep
+the encoder, CV qualification and left bypass presence connected.
+The four codec routes keep their existing copper. Both codec inputs
+lose part of the secondary In2 analog fill with In1 AGND still
+continuous through those intervals. Check both codec inputs with
+HIGH.CV steps and bypass activity during powered qualification.
+
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
-| Processing |            107 |            15 |               0 |                    0 |
+| Processing |            107 |            14 |               0 |                    0 |
 | Mono       |            116 |             0 |               0 |                    0 |
 | Stereo     |             92 |            29 |               0 |                    0 |
 
