@@ -12,6 +12,9 @@
     "eq_cv": 77.00,
     "audio": 91.00
   },
+  "stereo_audio_columns_mm": {
+    "audio_in_l": 7.25, "audio_out_l": 19.25, "audio_in_r": 31.25, "audio_out_r": 43.25
+  },
   "bypass_row_y_mm": 105.00,
   "bypass_legend_y_mm": 111.20,
   "bypass_toggle_angle_deg": 0,
@@ -28,12 +31,12 @@
     "io_relief_mm": [13.50, 8.50],
     "seed": {
       "port_y_mm": 62.016,
-      "port_z_mm": 35.123,
-      "seat_height_mm": 7.055,
-      "socket_width_mm": 5.20,
-      "socket_row_pitch_mm": 2.54,
+      "port_z_mm": 38.633,
+      "seat_height_mm": 10.565,
+      "socket_body_height_mm": 8.51,
+      "socket_body_width_mm": 2.41,
+      "socket_body_length_mm": 51.31,
       "first_flex_z_mm": 21.60,
-      "ribbon_length_mm": 100.00,
       "ribbon_width_mm": 7.00,
       "ribbon_thickness_mm": 1.50,
       "bend_radius_mm": 3.50,
@@ -52,7 +55,7 @@
       "center_mm": [6.35, 40.90],
       "length_mm": 10.00,
       "hole_mm": 2.20,
-      "across_flats_mm": 5.00,
+      "across_flats_mm": 4.00,
       "screw_length_mm": 5.00,
       "screw_head_diameter_mm": 3.50,
       "screw_head_height_mm": 1.30,

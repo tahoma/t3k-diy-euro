@@ -26,57 +26,36 @@ of the Seed3, a flatwise U-turn brings the ribbon back to the plug. The
 seated stack contains the internal run. The bend should sit relaxed
 alongside the seated plug.
 
-At Y118.00 for bottom PROG, a **100 mm exposed ribbon** puts the upward
-USB mouth at **Y62.02 mm** on the nominal **7.06 mm Harwin seat** in this
-section. It assumes first flex at **Z21.60 mm**, a **22.00 mm** male
-transition and **3.00 mm** of straight ribbon before that transition.
-Both turns use **R3.50 mm** at the ribbon centerline. The straight
-under-Seed run sits at **Z28.12 mm**, leaving about **0.95 mm** nominal
-clearance to the nearest underside feature in the vendor model. The
-Harwin housings leave **12.58 mm** across the nominal ribbon lane.
-[Daisy Seed3 CAD](https://docs.daisy.audio/hardware/Seed3/#cad-files)
-
-For this geometry, shifting the Seed3 1 mm down the panel uses roughly
-1 mm less exposed ribbon. The 5 cm variant is too short even if its label
-means 50 mm of free ribbon. A 10 cm end-to-end cable would provide about
-**51 mm** free with these ends, also too short. The 10 cm version is a
-candidate if the supplier confirms around **100 mm of exposed ribbon**,
-early first flex and a suitable bend limit. The 30 mm first-flex case
-leaves the ribbon behind the entrance to the under-Seed gap. The
-female bend begins at Z24.62 mm, or **23.02 mm behind the back of the
-1.60 mm faceplate**. Subtract the cable's required straight lead
-before the bend when screening first flex. The nominal model puts that
-first flex 20.00 mm behind the faceplate. The manufacturer has been
-asked to confirm the molds, cable length datums and bend limit.
-
-The entrance turn reaches the Processing edge and needs roughly
-**8.00 × 4.36 mm** of local relief in the Y118.00 trial. The I/O boot
-uses a **13.50 × 8.50 mm** local edge relief in the same model. The
-rest of the path stays above Processing. The rectangular Processing allowance is **34.88 mm²**, about
-**481.5 mm² reclaimed** relative to the 516.4 mm² native cutout. The
-straight run leaves a component-height keepout above the laminate.
-Repeat the crossing check with the actual boots, dimensional tolerances,
-and the fabricator's achievable relief corner radii.
-The seated section reaches **38.62 mm** from the face with the assumed
-7.00 mm Seed plug envelope, leaving **1.18 mm** to the 39.8 mm target.
-Confirm the plug and rack power cable together on the actual stack.
-
-**Factory-header socket.** Use two Harwin `M20-7852042` through-hole
-dual-entry sockets as the fit candidate. Use the inboard row of each
-2 × 20 socket and point its unused row outward. The housing is
-**5.00 ±0.15 mm** high. The factory header shoulder in Daisy's STEP
-adds **2.055 mm**. The socket accepts **0.64 mm square** posts and the
-manufacturer footprint gives each pin a **Ø1.20 mm** pass-through hole
-separate from the **Ø1.02 mm** solder-tail hole. Model the factory pin tip
-**0.50–1.35 mm** into Processing using both nominal Daisy dimensions.
-Keep those bores open and check the actual tip and solder protrusion on the
-fitted board. Daisy's Rev5 STEP shows **7.56 mm** from the Seed PCB to
-the tip, while the dimensioned drawing gives **8.40 mm**. Measure the
-received Seed3 and check the force to seat both rows squarely.
-[Harwin product](https://www.harwin.com/products/M20-7852042) ·
-[Socket drawing](https://www.mouser.com/datasheet/2/181/M20-785-1133483.pdf) ·
-[DigiKey](https://www.digikey.com/en/products/detail/harwin-inc/M20-7852042/3919667) ·
+The factory Seed3 headers seat in two single-row, through-hole Samtec
+`SSW-120-01-G-S` strips at 2.54 mm pitch and 15.24 mm between rows. The
+socket body is **8.51 mm** high. The factory header shoulder adds
+**2.055 mm** in Daisy's STEP, giving a nominal PCB-to-PCB seat of
+**10.565 mm**. The Seed3 USB mouth stays at **Y62.02 mm** and moves to
+**Z38.633 mm**. The two published pin projections (7.56 mm in Daisy's STEP
+and 8.40 mm in its technical drawing) imply **5.50–6.35 mm** of nominal
+insertion versus Samtec's **3.68–6.35 mm** range. Measure the received
+module and fit both rows squarely before release.
+[Samtec SSW product](https://www.samtec.com/products/ssw-120-01-g-s) ·
+[Insertion specifications](https://suddendocs.samtec.com/catalog_english/ssw_th.pdf) ·
+[Daisy Seed3 CAD](https://docs.daisy.audio/hardware/Seed3/#cad-files) ·
 [Daisy drawing, p. 8](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed3/Daisy_Seed3_datasheet.pdf#page=8)
+
+With the same assumed first flex at **Z21.60 mm**, 22 mm male transition,
+3 mm of straight ribbon beside the plug and R3.50 mm turns, the sizing model
+now calls for **103.5 mm of exposed ribbon**. The under-Seed straight span
+is **Z31.63 mm**. The 7.00 mm plug envelope reaches **42.13 mm** from the face,
+**2.33 mm beyond the 39.8 mm target**. These dimensions screen the two single-row
+sockets with a provisional cable path. Refit the stock cable, plug profile and
+bend with the rack power ribbon in place. Preserve the PROG and mating datums
+where possible.
+
+The model keeps **8.00 × 4.36 mm** of local relief on Processing and
+**13.50 × 8.50 mm** on each I/O board. The rest of the cable path runs
+above Processing. Use the measured boots, the actual cable shape and
+the fabricator's attainable relief corner radii before fixing either relief.
+A 5 cm cable and a 10 cm overall cable are too short for the current path.
+A supplier-confirmed 10 cm exposed ribbon is a starting point for refitting
+the bends or plug endpoint, with no known stock fit established.
 
 ## Shared mechanical placement and seating
 
@@ -94,45 +73,40 @@ socket rows.
 [Samtec SLM](https://www.samtec.com/products/slm) ·
 [Samtec DWM](https://www.samtec.com/products/dwm)
 
-| Body               | Panel-relative center (mm) | Processing KiCad (mm) | Orientation | Nominal clearance from envelope screen                      |
-| ------------------ | -------------------------- | --------------------- | ----------- | ----------------------------------------------------------- |
-| J1 upper, 22       | X−11.60/Y19.00             | 102.40/41.00          | Horizontal  | 3.89 mm to nearest pot, 0.93 mm to display tail             |
-| J2 lower left, 14  | X−16.475/Y115.85           | 97.525/137.85         | Vertical    | 0.535 mm to Harwin solder envelope and Processing side edge |
-| J3 lower right, 14 | X+16.475/Y115.85           | 130.475/137.85        | Vertical    | 0.535 mm to Harwin solder envelope and Processing side edge |
-| M2 standoff        | X+6.35/Y40.90              | 120.35/62.90          | Through Z   | 0.63 mm at the nylon body and 1.10 mm beside the ribbon     |
+| Body               | Panel-relative center (mm) | Processing KiCad (mm) | Orientation | Nominal clearance from envelope screen                  |
+| ------------------ | -------------------------- | --------------------- | ----------- | ------------------------------------------------------- |
+| J1 upper, 22       | X−11.60/Y19.00             | 102.40/41.00          | Horizontal  | 3.89 mm to nearest pot, 0.93 mm to display tail         |
+| J2 lower left, 14  | X−16.475/Y115.85           | 97.525/137.85         | Vertical    | 0.535 mm to Processing side edge                        |
+| J3 lower right, 14 | X+16.475/Y115.85           | 130.475/137.85        | Vertical    | 0.535 mm to Processing side edge                        |
+| M2 standoff        | X+6.35/Y40.90              | 120.35/62.90          | Through Z   | 0.63 mm at the nylon body and 1.10 mm beside the ribbon |
 
-The lower clearance assumes **1.50 mm pad width across each outer
-Harwin tail row** and a hand-soldered joint contained within that width.
-Use the extra pad length along each row. Stereo's right bypass jack
-clears the nearest J3 tail by **0.83 mm** and its nominal projected land
-edge by about **0.52 mm**. The bypass gate housings clear the modeled PROG
-boot by **3.00 mm** on both stacks. Check the selected solder profile,
-actual boot and simultaneous engagement on the mated coupon.
+The lower mates sit 0.535 mm from the Processing side edge in plan.
+The nearest Stereo right bypass gate land projects 0.570 mm from the J3
+body in native CAD. Check socket solder tails, the selected plug boot,
+and simultaneous engagement on the mated coupon.
+[Native placement review](product-placement.md#clearance-review-before-routing)
 
-| Physical mate      | Contacts from the current logical pinout |
-| ------------------ | ---------------------------------------- |
-| J1 upper, 22       | J2.1–20, J1.5 (CTRL_5V) and J1.8 (DGND)  |
-| J2 lower left, 14  | J1.1–4, J1.6–7 and J1.9–16               |
-| J3 lower right, 14 | J1.17–30                                 |
+| Physical mate      | Physical pads  | Contacts from the logical pinout      |
+| ------------------ | -------------- | ------------------------------------- |
+| J1 upper, 22       | 1–20, 21, 22   | J2.1–20, J1.5 (CTRL_5V), J1.8 (DGND)  |
+| J2 lower left, 14  | 1–4, 5–6, 7–14 | J1.1–4, J1.6–7, J1.9–16               |
+| J3 lower right, 14 | 1–14           | J1.17–30                              |
 
-Carry all **50 contacts** and keep the existing J1/J2 logical identifiers,
-electrical functions and returns. Resolve physical pad order, including
-the I²C group's adjacent digital return and connector keying, during
-placement and routing. J1/J2/J3 here identify the three physical bodies.
-Give the Seed3 socket a distinct reference when annotating the new
-Processing layout. Its existing native reference is J3.
+The three native product schematics and PCBs use this 50-contact permutation. The I²C pair on physical J2.5/.6 sits in the same 2 × 2 group as DGND on J2.3. On Mono, J1.3 grounds the unused right converter input at the I/O board and J1.7 is open. Processing J30 carries Seed3 physical contacts H1–H40. The 1.27 mm Samtec trials use a 2.54 mm row spacing, 0.66 mm finished holes on DWM and 0.80 mm on SLM. Check polarization or assembly marking, actual engagement and contact alignment with #110/#111.
+[Native seat and circuitry](board-mockups.md#native-product-placement) · [SLM land pattern](https://suddendocs.samtec.com/prints/slm-d.pdf) · [DWM land pattern](https://suddendocs.samtec.com/prints/dwm-th.pdf)
 
 The inboard support is at **X+6.35/Y40.90 mm**. It sits beside the
 ribbon and clears both mirrored two-row pot layouts.
 
-Use a **10 mm Essentra `302110059935` M2 female/female nylon standoff** with
-two **Bossard `1726552` M2 × 5 button-head screws**. The screws give
-**3.40 mm** of nominal thread engagement per end through 1.60 mm PCBs.
+Use a **10 mm Würth `970100244` M2 female/female brass standoff** with
+two **Bossard `1726552` M2 × 5 button-head screws** on both stacks. Its
+4 mm across-flats body clears the nearest I/O pot land by **0.64 mm nominal**
+at any clocking. The screws engage **3.40 mm** per end through 1.60 mm PCBs.
 The rear head is at most 1.30 mm high and sits **1.10 mm** laterally
 from the ribbon. The front head has **0.70 mm** nominal clearance
 on both stacks and takes a straight 1.3 mm hex key. Keep **Ø5.90 mm all-layer copper clearances** around both
 Ø2.20 mm unplated holes.
-[Standoff drawing](https://www.mouser.com/datasheet/2/990/Essentra_462051-3517075.pdf#page=21) ·
+[Standoff drawing](https://www.we-online.com/components/products/datasheet/970100244.pdf) ·
 [Button-head screw drawing](https://www.tme.com/Document/39047ca762e4aa9000ec95ec5cd2c564/BN_8699.pdf#page=1)
 
 Fasten the standoff to the I/O board with the faceplate off. Engage all
@@ -163,24 +137,22 @@ the mated coupon.
 
 ## Review and qualification
 
-| Check                      | Current result                                                                                                                   | Remaining evidence                                                                                                                                                                                                                                                        |
-| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Front panels               | Nominal front and mounting envelopes pass on both. Mono and Stereo share the two-row pot layout.                                 | [#107](https://github.com/tahoma/t3k-diy-euro/issues/107) checks 1:1 artwork, knobs, display sightlines, fasteners, adjacent modules and patched access.                                                                                                                  |
-| Stock PROG cable           | No dimensioned stock match has been confirmed. The straight ChenYang 10 cm is a candidate if it has about 100 mm exposed ribbon. | [#21](https://github.com/tahoma/t3k-diy-euro/issues/21) resolves part, first flex, free span, bend limit, rear mold, retention and routing around the power ribbon.                                                                                                       |
-| Three mates                | 22 / 14 / 14 fits nominally, with all 50 electrical contacts preserved. Lower body margins are 0.535 mm nominal.                 | [#110](https://github.com/tahoma/t3k-diy-euro/issues/110) selects exact mates, pad order, pin-1 orientation and tolerance envelope. [#111](https://github.com/tahoma/t3k-diy-euro/issues/111) checks insertion, anti-offset fit, solder tails, continuity and board flex. |
-| Seed3 and standoff         | The Harwin landing and loose-flange seating fit nominally. Rear screw sits 1.10 mm beside the ribbon.                              | Measure stock header pin projection, add plated-tail and clearance-hole geometry, check lead seating and repeat assembly on the coupon and product stacks.                                                                                                                |
-| Native CAD and fabrication | This review establishes mechanical datums.                                                                                       | [#35](https://github.com/tahoma/t3k-diy-euro/issues/35) transfers them into KiCad after review. Keep the unsampled envelope and pocket clear of irreversible fabrication commitments.                                                                                     |
+| Check                      | Current result                                                                                                         | Remaining evidence                                                                                                                                                                                                                                                        |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Front panels               | Nominal front and mounting envelopes pass on both. Mono and Stereo share the two-row pot layout.                       | [#107](https://github.com/tahoma/t3k-diy-euro/issues/107) checks 1:1 artwork, knobs, display sightlines, fasteners, adjacent modules and patched access.                                                                                                                  |
+| Stock PROG cable           | The sizing path reaches 42.13 mm with the assumed plug and requires 103.5 mm exposed ribbon. Refit the cable and plug. | [#21](https://github.com/tahoma/t3k-diy-euro/issues/21) resolves exact stock part, first flex, free span, bend limit, rear mold, retention and routing around the power ribbon.                                                                                           |
+| Three mates                | 22 / 14 / 14 fits nominally, with all 50 electrical contacts preserved. Lower body margins are 0.535 mm nominal.       | [#110](https://github.com/tahoma/t3k-diy-euro/issues/110) selects exact mates, pad order, pin-1 orientation and tolerance envelope. [#111](https://github.com/tahoma/t3k-diy-euro/issues/111) checks insertion, anti-offset fit, solder tails, continuity and board flex. |
+| Seed3 and standoff         | The nominal 10.565 mm seat uses two single-row sockets.                                                                | Measure both pin rows, seating force and solder protrusion. Repeat the loose-flange assembly and check M2/tool access in both stacks.                                                                                                                                     |
+| Native CAD and fabrication | The three native product projects use the working mechanical datums.                                                   | Check the [placement findings](product-placement.md#clearance-review-before-routing) and verify the actual cable and system before board release.                                                                                                                         |
 
 ### Retail cable screening
 
 The ChenYang CMST-CFPCB listing shows **20–30 mm** from flange to
 first flex and the photos show a **20 × 6.7 mm** flange at **16 mm**
-pitch. The 20 mm case is the current model. At 30 mm the boot itself
-extends past the plane where the under-Seed turn needs to begin.
-The 5 cm variant is too short for this path. An end-to-end 10 cm
-assembly is also too short. Orderable alternatives have longer or
-larger molds, different faceplate cutouts, or a free-length datum
-that needs confirmation. No earlier cable trial certifies this path.
+pitch. The 20 mm case is the current sizing model. A 30 mm boot extends
+past the first modeled bend. Verify the part's actual boot profile and
+exposed span. The manufacturer has been asked for both length variants
+and the minimum bend radius.
 [ChenYang 5 cm listing](https://phonesxposure.com/products/50cm-type-c-to-usb-c-90-angled-adapter-cable-power-bank-flexible-cable-pd-cable-charging-cable-usb-c-bend-flat-silicone-cable?variant=45842091999334) ·
 [ChenYang 10 cm listing](https://phonesxposure.com/products/50cm-type-c-to-usb-c-90-angled-adapter-cable-power-bank-flexible-cable-pd-cable-charging-cable-usb-c-bend-flat-silicone-cable?variant=45842092425318)
 
@@ -354,7 +326,7 @@ free jacket length and front boot length need measurement.
 
 ## Cable retention and service slack
 
-The gallery's [compact cable study](board-mockups.md#upper-prog-routing-proof)
+The [compact upper-port cable study](figures/prog-short-cutout.svg)
 uses a 72 mm free jacket and one broad service bend. It specifies a left-exit
 male and a first-flex depth of 26.59 mm at the fixed front opening. The
 shallow plug lets the shared processor use an illustrative 8.52 × 12.00 mm

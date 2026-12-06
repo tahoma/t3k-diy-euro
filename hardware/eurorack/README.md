@@ -6,14 +6,16 @@ Open the projects in KiCad 10. Each main project uses landscape US Letter
 | Project                                                           | Role                                                                                     |
 | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | [Single-board Dev v1](dev-v1/t3k-euro-dev-v1.kicad_pro)           | Routed bench PCB with Seed3, full Mono/Stereo I/O and all 16 front-end IDs.              |
-| [Shared processing board](processor/t3k-euro-processor.kicad_pro) | Seed3 and the common processing circuitry. Includes the provisional 28 × 113 mm outline. |
+| [Shared processing board](processor/t3k-euro-processor.kicad_pro) | Seed3 and the common processing circuitry. Uses the 39 × 113 mm placement outline.       |
 | [Mono v1 I/O](mono-v1-io/t3k-euro-mono-v1-io.kicad_pro)           | 8 HP product front end target. Front-end ID 0x1.                                         |
 | [Stereo v1 I/O](stereo-v1-io/t3k-euro-stereo-v1-io.kicad_pro)     | 10 HP euT3Ks front end target. Front-end ID 0x2.                                         |
 | [Processor-mated Dev v2](dev-v2/t3k-euro-dev-v2.kicad_pro)        | Bench I/O, section isolation, fixed ID 0x3 and the common Processor mating pattern.      |
 
 Use the [inter-board draft](../../docs/eurorack/dev-v1-board-interface.md) for board ownership,
 candidate connector numbering and spacing. Use the [panel studies](../../docs/eurorack/front-panel-sketch.md)
-for control positions and provisional envelopes.
+for control positions and provisional envelopes. Open the native [FR-4 front plates](front-panels/README.md)
+for the faceplate artwork and [product stencils](stencils/README.md) for the paste-layer
+Gerbers and aperture review.
 
 [Board and assembly views](../../docs/eurorack/board-mockups.md) ·
 [Fabrication waves](../../docs/eurorack/fabrication-waves.md) ·
@@ -22,8 +24,8 @@ for control positions and provisional envelopes.
 ## Placement alongside schematic capture
 
 Open the [processor placement draft](processor/t3k-euro-processor.kicad_pcb) in KiCad.
-The earlier compact 28 × 113 mm native outline has a rough-in of the Seed3 sockets, J1/J2,
-power, left audio and the encoder support. The board has no routing. Reconcile edits with the schematic
+The 39 × 113 mm placement draft includes the Seed3 sockets, J1/J2/J3, power,
+audio, CV and control circuitry. Routing follows the placement review. Reconcile edits with the schematic
 using **Update PCB from Schematic**. Review additions and removals before applying
 them so existing footprints keep their placement and schematic identity.
 
@@ -59,9 +61,9 @@ has **Rack power**, **Front-end connectors**, **Seed3 carrier and power**,
 right audio stage and right bypass receiver. **Front-end connectors** includes
 the processor-side bias and optional edge filtering for the **SEL encoder** sheet
 on each mated I/O board. The product placement and Dev v2 use the same
-50-contact J1/J2/J3 interface. Dev v2 mates upward to the Processor layout
-under review in #169. See the [Dev v2 fixture guide](../../docs/eurorack/dev-v2-mated-fixture.md)
-and the [interface draft](../../docs/eurorack/dev-v1-board-interface.md).
+50-contact J1/J2/J3 interface. Dev v2 mates upward to Processing. See the
+[Dev v2 fixture guide](../../docs/eurorack/dev-v2-mated-fixture.md) and the
+[interface draft](../../docs/eurorack/dev-v1-board-interface.md).
 
 The product processor hardwires the protected rack-derived feed to Seed3 VIN and
 the left codec output to its driver. Power-source selection, VIN isolation and the
@@ -105,8 +107,7 @@ and Select Bus prototypes use landscape US Letter.
 
 The [working panel and stack](../../docs/eurorack/usb-c-adapter.md#shared-mechanical-placement-and-seating)
 use a 39 × 113 mm Processing outline, three physical mates and the
-bottom-PROG route. Transfer those datums into the existing KiCad
-projects after the mechanical review.
+bottom-PROG route. Review those datums in the current KiCad floorplan.
 
 The [PROG assembly](../../docs/eurorack/usb-c-adapter.md) uses a stock
 factory-terminated extender with a direct faceplate mount. Selection and

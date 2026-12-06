@@ -38,22 +38,25 @@ def panel_model(variant, baseline, study):
         ("pot_drive", "pot_noise_gate", "pot_level"),
         ("pot_bass", "pot_mid", "pot_treble"),
     )
+    assert len(parameters) == len(study["parameter_rows_mm"])
     pot_y = {
         name: y
-        for row, y in zip(parameters, study["parameter_rows_mm"], strict=True)
+        for row, y in zip(parameters, study["parameter_rows_mm"])
         for name in row
     }
     jack_rows = study["signal_jack_rows_mm"]
+    jack_row_labels = (("parameter_cv", 6.50), ("eq_cv", 6.25))
+    assert len(parameters) == len(jack_row_labels)
     cv_y = {
         "cv_" + name.removeprefix("pot_"): (jack_rows[row], legend_offset)
-        for names, (row, legend_offset) in zip(
-            parameters, (("parameter_cv", 6.50), ("eq_cv", 6.25)), strict=True)
+        for names, (row, legend_offset) in zip(parameters, jack_row_labels)
         for name in names
     }
+    assert all(len(row) == len(study["mono_parameter_columns_mm"]) for row in parameters)
     mono_pot_x = {
         name: x
         for row in parameters
-        for name, x in zip(row, study["mono_parameter_columns_mm"], strict=True)
+        for name, x in zip(row, study["mono_parameter_columns_mm"])
     }
     preset_columns = study["preset_columns_mm"][variant]
     jack_ids = {item["id"] for item in model["inventory"] if item["kind"] in panel.JACK_KINDS}
@@ -83,6 +86,9 @@ def panel_model(variant, baseline, study):
             part["label_y_mm"] = y + legend_offset
         elif name.startswith("audio_") or name == "cv_preset":
             y = jack_rows["audio"]
+            if variant == "stereo":
+                x = study["stereo_audio_columns_mm"][name]
+                part["label_x_mm"] = x
             part["label_y_mm"] = y + 6.55
         elif name.startswith(("toggle_", "gate_", "led_")):
             side = name[-1]

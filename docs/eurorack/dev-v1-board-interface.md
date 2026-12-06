@@ -18,12 +18,7 @@ Start design work from the [KiCad project index](../../hardware/eurorack/README.
 [accepted jack-domain electrical requirements](decisions/0002-electrical-interface-contract.md)
 apply across the projects. Work through [#20](https://github.com/tahoma/t3k-diy-euro/issues/20) for the stack and
 [#34](https://github.com/tahoma/t3k-diy-euro/issues/34) for the circuit/interface review.
-The current KiCad symbols capture the logical contacts. The
-[working product floorplan](usb-c-adapter.md#shared-mechanical-placement-and-seating)
-locates physical J1/J2/J3 (22/14/14 contacts) and one M2 standoff at panel-relative
-X+6.35/Y40.90 mm. The proposal retains the existing logical groups and all returns. In this document,
-numbered J1/J2 contacts refer to those logical groups unless stated otherwise.
-Select and verify exact connector parts and pad assignments in #20/#34/#35.
+The [native product floorplan and pad map](usb-c-adapter.md#shared-mechanical-placement-and-seating) use physical J1/J2/J3 (22/14/14 contacts) and an M2 standoff at panel-relative X+6.35/Y40.90 mm. Numbered J1/J2 contacts in this document refer to the original logical groups unless stated otherwise. Dev v2 needs to carry the same physical map in #112. The product pin assignments are provisional until the placement and interface reviews in #20/#34/#35.
 [#110](https://github.com/tahoma/t3k-diy-euro/issues/110) designs the passive connector coupon and
 [#111](https://github.com/tahoma/t3k-diy-euro/issues/111) measures its mating, clearance and continuity.
 [#112](https://github.com/tahoma/t3k-diy-euro/issues/112) develops the processor-mated

@@ -461,7 +461,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "J1.15 carries the open-drain command. The shared processor provides the pull-up." (at 20.32 25.4 0) (effects (font (size 1.13 1.13)) (justify left top)) (uuid "a4b04f46-1779-51b2-a901-6114d983798c"))
+	(text "J2.13 carries the open-drain command. The shared processor provides the pull-up." (at 20.32 25.4 0) (effects (font (size 1.13 1.13)) (justify left top)) (uuid "a4b04f46-1779-51b2-a901-6114d983798c"))
 	(text "Seed3 open-drain bypass output" (at 52.07 45.72 0) (effects (font (size 1.75 1.75) (bold yes)) (justify left top)) (uuid "f8cdfc45-13d2-50e7-895d-b41c2394e277"))
 	(symbol (lib_id "Transistor_FET:2N7000") (at 105.41 81.28 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (uuid "59e15ea8-558c-59ca-8188-4c9756dc8e61")

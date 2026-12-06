@@ -13,7 +13,6 @@ BOARD_VIEWS = (
     "processor-seed", "mono-io", "mono-io-back", "stereo-io", "stereo-io-back",
 )
 STACK_VIEWS = (
-    "dev-v2-mated", "dev-v2-mated-back", "dev-v2-mated-exploded",
     "mono-mated", "mono-mated-front", "mono-mated-exploded",
     "stereo-mated", "stereo-mated-front", "stereo-mated-exploded",
 )
@@ -52,19 +51,23 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("images", nargs="+", type=Path)
+    parser.add_argument("--products", action="store_true")
     args = parser.parse_args()
     images = {}
     for directory in args.images:
         for image in directory.glob("*.png"):
             images.setdefault(image.stem, image)
-    missing = sorted(set(BOARD_VIEWS + STACK_VIEWS) - images.keys())
+    views = tuple(name for name in BOARD_VIEWS + STACK_VIEWS
+                  if not args.products or not name.startswith("dev-"))
+    missing = sorted(set(views) - images.keys())
     if missing:
         parser.error(f"Missing Blender renders: {', '.join(missing)}")
     args.output.mkdir(parents=True, exist_ok=True)
-    for name in BOARD_VIEWS + STACK_VIEWS:
+    for name in views:
         magick(images[name], "-quality", "90", args.output / f"{name}.webp")
-    sheet(images, args.output, "dev-v1-isometric-pair", 2,
-          (("dev-v1", "Dev v1 · component side"), ("dev-v1-back", "Dev v1 · rear side")))
+    if not args.products:
+        sheet(images, args.output, "dev-v1-isometric-pair", 2,
+              (("dev-v1", "Dev v1 · component side"), ("dev-v1-back", "Dev v1 · rear side")))
     sheet(images, args.output, "product-stacks", 2,
           (("mono-mated", "euT3K Mono · mated"), ("stereo-mated", "euT3Ks Stereo · mated")))
     if all(view in images for view in PROG_VIEWS):
@@ -72,11 +75,11 @@ def main():
               zip(PROG_VIEWS, ("Mono · seated", "Mono · 10 mm pull", "Stereo · seated", "Stereo · 10 mm pull")),
               height=780, width=440, trim=True,
               heading="Short side-exit clearance study · 72 mm free span")
-    sheet(images, args.output, "native-stack-overview", 3,
-          (("dev-v2-mated", "Dev v2 · mated"), ("mono-mated", "euT3K Mono · mated"),
-           ("stereo-mated", "euT3Ks Stereo · mated"), ("dev-v2-mated-exploded", "Dev v2 · exploded"),
+    sheet(images, args.output, "native-stack-overview", 2,
+          (("mono-mated", "euT3K Mono · mated"), ("stereo-mated", "euT3Ks Stereo · mated"),
            ("mono-mated-exploded", "euT3K Mono · exploded"),
            ("stereo-mated-exploded", "euT3Ks Stereo · exploded")))
+
 
 
 if __name__ == "__main__":

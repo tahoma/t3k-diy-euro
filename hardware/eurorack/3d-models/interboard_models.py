@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export and check four provisional Samtec-family J1/J2 mechanical fit envelopes.
+"""Export and check provisional Samtec-family interboard fit envelopes.
 
 Run with CadQuery 2.8 or later. The origin is the centered footprint anchor,
 X is local KiCad X, and Y is minus local KiCad Y. Z=0 is the connector seating
@@ -42,7 +42,8 @@ SLM_MOUTH_SIZE = 0.76  # simplified clearance pockets for the fit envelope
 SLM_POCKET_DEPTH = 3.10  # trial, not a rated insertion depth
 
 TRIAL_BOARD_GAP = 10.0
-DWM_BODY_HEIGHT = TRIAL_BOARD_GAP - SLM_BODY_HEIGHT  # 5.43 mm trial shoulder
+DWM_BODY_HEIGHT = TRIAL_BOARD_GAP - SLM_BODY_HEIGHT  # 5.43 mm original trial
+DWM_PRODUCT_BODY_HEIGHT = 5.334  # -210 specified shoulder
 DWM_SPACER_HEIGHT = 2.54  # two insulators with exposed pins between them
 DWM_TAIL_LENGTH = 3.05
 DWM_TAIL_DIAMETER = 0.51
@@ -64,6 +65,7 @@ class Envelope:
     reference: str
     columns: int
     socket: bool
+    product: bool = False
 
     @property
     def family(self):
@@ -71,20 +73,26 @@ class Envelope:
 
     @property
     def board(self):
-        return "Dev_v2" if self.socket else "Processing"
+        if self.socket:
+            return "Product_IO" if self.product else "Dev_v2"
+        return "Processing"
 
     @property
     def name(self):
+        if self.product:
+            return f"Product_2x{self.columns:02d}_{self.family}"
         return f"Trial_{self.reference}_{self.family}"
 
     @property
     def housing_length(self):
-        allowance = SLM_LENGTH_ALLOWANCE if self.socket else 0
+        allowance = SLM_LENGTH_ALLOWANCE if self.socket or self.product else 0
         return self.columns * PITCH_X + allowance
 
     @property
     def housing_height(self):
-        return SLM_BODY_HEIGHT if self.socket else DWM_BODY_HEIGHT
+        if self.socket:
+            return SLM_BODY_HEIGHT
+        return DWM_PRODUCT_BODY_HEIGHT if self.product else DWM_BODY_HEIGHT
 
     @property
     def tail_depth(self):
@@ -195,6 +203,7 @@ def verify_step(spec, path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--product", action="store_true", help="Generate the 22/14/14 product models")
     parser.add_argument("--output-dir", type=Path, default=Path(__file__).resolve().parent)
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
@@ -204,11 +213,13 @@ def main():
     if not 0 < trial_overlap < SLM_POCKET_DEPTH or not isclose(DWM_BODY_HEIGHT, socket_mouth, abs_tol=TOL):
         raise ValueError("The illustrated connector geometry does not fit the trial board gap")
     print(f"Nominal facing-board gap {TRIAL_BOARD_GAP:.2f} mm, illustrative overlap {trial_overlap:.2f} mm")
-    for reference, columns in (("J1", 15), ("J2", 10)):
+    layouts = (("J1", 11), ("J2", 7)) if args.product else (("J1", 15), ("J2", 10))
+    for reference, columns in layouts:
         for socket in (False, True):
-            spec = Envelope(reference, columns, socket)
+            spec = Envelope(reference, columns, socket, product=args.product)
             path = args.output_dir / f"{spec.name}.step"
             make_envelope(spec).export(str(path))
+            path.write_bytes(b"\n".join(line.rstrip() for line in path.read_bytes().splitlines()) + b"\n")
             verify_step(spec, path)
 
 

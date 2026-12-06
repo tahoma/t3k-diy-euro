@@ -4,11 +4,7 @@ Build the standalone Dev v1 first, then the processor-mated Dev v2 and shared Pr
 
 Keep schematics, layout, mechanical checks, and fabrication-package preparation moving in parallel. Complete design tasks when their drawings, analyses, checks, and test plans are reviewable. Keep powered and assembled-hardware checks in their own issues. The sequence applies to fabrication and assembly decisions. Each purchase requires separate authorization. [Roadmap](roadmap.md) · [Architecture](architecture.md)
 
-Review the [working bottom-PROG panels and stack](usb-c-adapter.md#shared-mechanical-placement-and-seating)
-before placing and routing the remaining product circuits. Transfer the three mating datums
-and the support together, then route each complete schematic and check the mated stack.
-Feed Dev v1 measurements into those layouts as they arrive. [Routing #36](https://github.com/tahoma/t3k-diy-euro/issues/36) ·
-[Native placement and routing proof](two-board-cv-feasibility.md#native-kicad-proof-of-concept)
+Review the [native product floorplan](board-mockups.md#native-product-placement) with the [working bottom-PROG panels and stack](usb-c-adapter.md#shared-mechanical-placement-and-seating). Review placement, escape and clearances in #35 before beginning [routing in #36](https://github.com/tahoma/t3k-diy-euro/issues/36). Feed Dev v1 measurements into those layouts as they arrive.
 
 ## 1. Standalone Dev v1
 
@@ -16,7 +12,7 @@ Review the single-board design, BOM, DRC/ERC dispositions, fabrication outputs, 
 
 ## 2. Dev v2 and shared Processor v1
 
-Before ordering the pair, incorporate Dev v1 findings that affect the build and review the common mapping, orientation, spacing, and assembly plan for the three mates. Design the fixture in [#112](https://github.com/tahoma/t3k-diy-euro/issues/112). The passive mating coupon can proceed independently of Dev v1. Bring its continuity, engagement, and clearance evidence into the mated-stack review. Use the powered pair to qualify connector drop, reference shift, crosstalk, ADC behavior, and power/USB coexistence for the later product builds. [Coupon design #110](https://github.com/tahoma/t3k-diy-euro/issues/110) · [Coupon measurements #111](https://github.com/tahoma/t3k-diy-euro/issues/111) · [Physical build #128](https://github.com/tahoma/t3k-diy-euro/issues/128) · [Dev v2 fixture](dev-v2-mated-fixture.md)
+Before ordering the pair, incorporate Dev v1 findings that affect the build and review the common mapping, orientation, spacing, and assembly plan for the three mates. The Dev v2 project still carries the two-connector bench layout. Carry the product pin map, mirrored mechanical datums and fastened support into the fixture in [#112](https://github.com/tahoma/t3k-diy-euro/issues/112). The passive mating coupon can proceed independently of Dev v1. Bring its continuity, engagement, and clearance evidence into the mated-stack review. Use the powered pair to qualify connector drop, reference shift, crosstalk, ADC behavior, and power/USB coexistence for the later product builds. [Coupon design #110](https://github.com/tahoma/t3k-diy-euro/issues/110) · [Coupon measurements #111](https://github.com/tahoma/t3k-diy-euro/issues/111) · [Physical build #128](https://github.com/tahoma/t3k-diy-euro/issues/128) · [Dev v2 fixture](dev-v2-mated-fixture.md)
 
 Mate Dev v2 to the shared Processing v1 design under
 [ADR 0011](decisions/0011-single-product-v1-layouts.md). The product layout targets one
@@ -38,6 +34,11 @@ Apply the mated bench findings before ordering the 8 HP stack and faceplate. Bui
 Apply Mono and bench findings before ordering the 10 HP stack. Include further Dev or Processor re-spins where the evidence warrants them. Use the measured stereo profiles to settle any design implications before the build. On assembled Stereo hardware, verify both audio paths, per-channel bypass, and the shared controls against the [electrical interface](interfaces.md). [Stereo DSP qualification #4](https://github.com/tahoma/t3k-diy-euro/issues/4) · [Stereo fabrication #130](https://github.com/tahoma/t3k-diy-euro/issues/130) · [Bring-up #39](https://github.com/tahoma/t3k-diy-euro/issues/39)
 
 Before ordering each wave, identify the reviewed source and fabrication package, BOM and stuffing options, and evidence from preceding builds that affects the proposed hardware. Record the decision to proceed or hold. If a measurement is missing or a failure could change that build, record the affected board, the required evidence, and the issue that owns it. Continue independent design work while it is resolved.
+
+For the product fabrication package, regenerate the [FR-4 faceplate plots](../../hardware/eurorack/front-panels/README.md)
+and [single-face stencil Gerbers](../../hardware/eurorack/stencils/README.md)
+from the reviewed sources. Confirm the stock hardware cutouts and mask coverage on the faceplates
+and through-hole aperture exclusion on the stencils before ordering.
 
 ## Circuit-board assembly legends
 

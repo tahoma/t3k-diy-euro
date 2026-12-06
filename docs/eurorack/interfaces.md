@@ -9,7 +9,7 @@ The [v1 inter-board draft](dev-v1-board-interface.md) assigns PCB ownership and 
 contact identifiers for the shared processor and three I/O boards. References to logical
 `J1.n` and `J2.n` in this document use that pinout. The
 [working product stack](usb-c-adapter.md#shared-mechanical-placement-and-seating)
-redistributes the 50 contacts across three physical mates.
+includes the pin-by-pin numbering rule for the native 22/14/14 product mates.
 
 ## Panel names and parameter order
 
@@ -28,7 +28,7 @@ labels preserve the inherited firmware names, net names, and ADC scan order:
 
 On the working panels, Mono puts `SEL` beside the `PRESET` display and `SEL.CV` between `IN`
 and `OUT` in the audio row. Stereo puts `SEL.CV` and `SEL` beside the display and
-`IN.L`, `IN.R`, `OUT.L`, `OUT.R` in its audio row. Both layouts use two rows of
+`IN.L`, `OUT.L`, `IN.R`, `OUT.R` in its audio row. Both layouts use two rows of
 three pots, with GAIN/THRSH/VOL above LOW/MID/HIGH, and put `PROG` horizontally below
 the jack bank.
 
