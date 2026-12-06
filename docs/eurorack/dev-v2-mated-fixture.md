@@ -21,16 +21,16 @@ by channel. PRESET, SEL and SEL.CV are on the left. The bottom row
 reads IN.L → OUT.L, then IN.R → OUT.R, with a stacked channel heading
 between each jack pair. The white S/N box near the
 lower edge is 26 × 4.3 mm and accepts a fine-tip permanent marker.
-[Board previews](board-mockups.md#multi-board-stacks)
+[Native board previews](board-mockups.md#assembled-isometric-boards)
 
-| Area                  | Current capture                                                                   |
-| --------------------- | --------------------------------------------------------------------------------- |
-| Processor interface   | J1 and J2 on the control face, with shared Processing facing down into the mates. |
-| Power and returns     | TP1/TP2 protected ±12 V, TP3 CTRL_5V, TP4 DGND and TP5 AGND.                      |
-| Audio                 | Left rack-level paths, local right codec stage and four jack links.               |
-| Right codec isolation | JP12 connects the local input stage to J2.3. JP13 connects J2.7 to the driver.    |
-| Bypass                | Both Seed3 command paths, with bench supply shunts and test posts.                |
-| SEL and panel ID      | Three encoder links and fixed ID `0x3` using R305 (2.7 kΩ) from J2.19 to J2.20.   |
+| Area                  | Current capture                                                                             |
+| --------------------- | ------------------------------------------------------------------------------------------- |
+| Processor interface   | J1/J2/J3 sockets on the control face, with the shared Processor facing down into the mates. |
+| Power and returns     | TP1/TP2 protected ±12 V, TP3 CTRL_5V, TP4 DGND and TP5 AGND.                                |
+| Audio                 | Left rack-level paths, local right codec stage and four jack links.                         |
+| Right codec isolation | JP12 connects the local input stage to J1.3. JP13 connects J1.7 to the driver.              |
+| Bypass                | Both Seed3 command paths, with bench supply shunts and test posts.                          |
+| SEL and panel ID      | Three encoder links and fixed ID `0x3` using R305 (2.7 kΩ) from J1.19 to J1.20.             |
 
 Fit one 1% resistor at R305, using either the axial or 1206 lands.
 Probe TP301 (ID) relative to TP302 (AGND). With the Processor’s 10 kΩ pull-up,
@@ -43,38 +43,70 @@ selector or replace R305 for alternate-ID experiments.
 
 ## Upward Processor mount
 
-The coordinates and checker below apply to the native two-body routing proof. For the
-next pass, reflect all three mates and the M2 standoff from the
-[working product floorplan](usb-c-adapter.md#shared-mechanical-placement-and-seating) across
-the same centerline. Preserve all 50 logical contacts and update the mating checker for the
-three footprints. Dev v2 has bench access to the Seed3 port. Use the packaged I/O and
-Processing stack to verify that the Seed3 can seat with the extender connected.
+Use the shared Processor layout from [#169](https://github.com/tahoma/t3k-diy-euro/pull/169)
+to check or assemble this fixture while the branch updates are in review.
+Use both updated layouts when checking pad registration and support.
+The [working product stack](usb-c-adapter.md#shared-mechanical-placement-and-seating)
+records the physical connector assignments and mating geometry.
 
-The two mating footprints use 1.27 mm pitch within a row, 2.54 mm
-between rows and 0.80 mm drills. Dev v2 mounts both sockets on F.Cu.
-Flip the Processor about the longitudinal centerline at x = 114 mm,
-with its F.Cu facing down. The Dev v2 pad coordinates are
-`x = 228 mm − x_processor` and `y = y_processor`. In native KiCad
-coordinates this puts the fixture's J1 at (122.00, 39.65) mm at 180°
-and J2 at (130.75, 49.50) mm at −90°. The socket pad numbering mates each
-contact to the same-number Processor contact. The eight presence probe
-pads sit along the top edge with the other expansion probes.
+The three mating footprints use 1.27 mm pitch within a row, 2.54 mm
+between rows and 0.80 mm through holes on the Dev v2 sockets. Dev v2
+mounts all three sockets on F.Cu. Flip the Processor about the longitudinal
+centerline at X114.00 mm, with its F.Cu facing down. Pad positions follow
+`x = 228 mm − x_processor` and `y = y_processor`. Each contact mates to
+the same-number pad on the corresponding Processor connector.
 
-Use H102 at (122.25, 92.625) mm on Dev v2 with H102 at
-(105.75, 92.625) mm on the Processor. A stock M2 through-fastener and
-insulating spacer clamp the two boards at this point. Fit the stock 10 mm
-spacer only if the fully seated sample measures within its allowed
-stack tolerance. Check that tightening preserves contact engagement and board
-flatness. Fit the Dev v2 foot at each outer Ø3.2 mm hole.
+| Dev v2 part | Center (X, Y), mm  | Rotation | Contacts or support |
+| ----------- | ------------------ | -------: | ------------------- |
+| J1          | (125.600, 41.000)  | 180°     | 22 contacts         |
+| J2          | (130.475, 137.850) | −90°     | 14 contacts         |
+| J3          | (97.525, 137.850)  | 90°      | 14 contacts         |
+| H102        | (107.650, 62.900)  | —        | Ø2.20 mm NPTH       |
+
+J1 carries audio, parameter CV signals and panel power. Use J1.21 for
+CTRL_5V and J1.22 for DGND. J2 carries the protected ±12 V rails on
+J2.2/.4, display I²C on J2.5/.6, and the SEL.CV presence flag on J2.10.
+J3 carries the right FX indicator on J3.1 and the eight reserved presence
+lines on J3.2–.9. J3.10–.14 carry DGND, MIDI RX, GPIO D2, MIDI plug
+detect and GPIO D25 in that order. The presence and expansion probes sit
+along the top edge.
+
+Dev v2 H102 aligns with Processor H101 at (120.350, 62.900) mm.
+Use the stock M2 through-fastener and insulating spacer to clamp the
+two boards. Keep the Ø5.90 mm copper-clearance envelope around each hole.
+Fit the stock 10 mm spacer after checking the manufacturer's tolerance
+against the fully seated sample. Check that tightening preserves contact
+engagement and board flatness. Fit a Dev v2 foot at each outer Ø3.2 mm hole.
 [Stock mounting hardware](component-datasheets.md#mated-stack-and-dev-v2-bench-hardware)
 
 Run the [mating checker](../../tools/check_dev_v2_mating.py) using KiCad's
-`pcbnew` Python environment whenever either footprint or its placement changes.
-It checks all 50 same-number pad centers, mating sides, paired net names,
-J1 power assignments and the support drill alignment. Use the coupon to
-verify the pin-1 marks, seating height and retention before applying power.
+`pcbnew` Python environment and pass the [Processor layout from #169](https://github.com/tahoma/t3k-diy-euro/pull/169)
+with `--processor` when checking two separate review branches. Verify the
+three mating sides, all 50 same-number pad centers and paired net names,
+the rail assignments and the reflected support drill. Use the coupon to
+verify pin-1 marks, seating height and retention before applying power.
+Dev v2 has bench access to the Seed3 port. Verify enclosed extender and
+Seed3 seating in the packaged I/O and Processor stack.
 [Coupon design #110](https://github.com/tahoma/t3k-diy-euro/issues/110) ·
 [Physical checks #111](https://github.com/tahoma/t3k-diy-euro/issues/111)
+
+## Inner-layer power distribution
+
+In1.Cu is the primary return layer. In2.Cu carries the CTRL_5V and audio
+±12 V supply trunks, with DGND and AGND poured into available copper
+after the rail routes. The three rails account for about 92% of the
+routed track length on In2.Cu. Local ground straps supplement the pours.
+
+The three-mate transition connects CTRL_5V at J1.21 and ±12 V at J2.2/.4
+to the fixture's existing supply branches. The +12 V test-point spur
+uses a short F.Cu crossover near the upper mate. Check loaded rail drop
+and return integrity on the assembled fixture in
+[#128](https://github.com/tahoma/t3k-diy-euro/issues/128).
+
+![Dev v2 In2.Cu rail routes over analog and digital ground fills](figures/dev-v2-in2-domains.png)
+
+[Editable layer view](figures/dev-v2-in2-domains.svg) ·
+[Four-layer routing policy](decisions/0010-dual-land-passives-and-four-layer-routing.md)
 
 ## Passive assembly choices
 
@@ -104,27 +136,24 @@ Dedicated MIDI RX and MIDI plug detect, two generic GPIO, DGND, and the eight re
 CV/bypass presence lines end at front-face test pads. The fixture can probe these contacts
 independently of a future isolated receiver or additional presence detectors.
 
-All 271 schematic footprints, four bench-foot holes and the H102 support hole are placed.
-KiCad 10.0.8 reports zero unconnected items, zero schematic parity
-findings and zero DRC violations on the refilled board. All 50 J1/J2
-same-number lands match the Processor's reflected centers and net names.
-ERC reports zero errors and eight local/global same-name label warnings
-for the connected CV nets.
-The SEL.CV presence flag escapes J1.12 on In2 for 2.68 mm, referenced
-to In1 DGND between its plated-hole and via clearances. It then
-continues on the outer layers.
+The native fixture carries the three product mates, four bench-foot holes
+and the H102 support hole. KiCad checks all 50 reflected pad centers and
+net assignments. The refilled routing draft has 60 open signal connections.
+The three supply rails and both returns are connected, and the geometry
+and schematic-parity checks report zero errors. Finish the moved signal
+escapes and check their return paths before releasing the fixture for
+fabrication.
 
 Front silkscreen adds exterior pin-1 dots for the PhotoMOS receiver
 and TO-92 packages. Bars outside the axial diode and LED lands identify
 the cathode end. The standard SMT footprints carry their own pin-1 or
-cathode marks. KiCad reported zero DRC and schematic parity findings
-after the marking pass.
+cathode marks. Verify the revised plots with solder-mask subtraction
+and inspect the part markings after assembly.
 
 The right audio stage uses the AD823ARZ-R7 SOIC-8. The Processor uses
 the same amplifier candidate for left audio. The two LM2903DR SOIC-8
-bypass receivers preserve the fixture isolation shunts. Both channels use
-the Seed3 for bypass. The standalone Dev v1 carries the experimental
-analog-switched audio path.
+bypass receivers preserve the fixture isolation shunts. Both channels send
+their bypass commands to the Seed3.
 [Native placement and routing proof](two-board-cv-feasibility.md#native-kicad-proof-of-concept) ·
 [Physical qualification #128](https://github.com/tahoma/t3k-diy-euro/issues/128)
 
@@ -136,5 +165,5 @@ opened or configured to use the qualified bench supply, following the
 [inter-board power and shunt notes](dev-v1-board-interface.md).
 
 Test the routed supplies and power-off behavior with the assembled pair.
-Use the current [inter-board pinout](dev-v1-board-interface.md) and
-[fabrication waves](fabrication-waves.md) when staging bench checks.
+Use the [physical three-mate map](usb-c-adapter.md#shared-mechanical-placement-and-seating)
+and [fabrication waves](fabrication-waves.md) when staging bench checks.

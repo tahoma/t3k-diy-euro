@@ -9,9 +9,18 @@ import pcbnew
 
 HARDWARE = Path(__file__).resolve().parents[1] / 'hardware' / 'eurorack'
 BENCH_MIRROR_X_MM = 114.0
-FIXED_J1_NETS = {
-    1: 'DGND', 2: 'AUDIO_+12V', 3: 'DGND', 4: 'AUDIO_-12V', 5: 'CTRL_5V',
-    27: 'MIDI_RX_EXP', 29: 'MIDI_PLUG_PRESENT',
+FIXED_LOGICAL_NETS = {
+    'J1.1': 'DGND', 'J1.2': 'AUDIO_+12V', 'J1.3': 'DGND', 'J1.4': 'AUDIO_-12V',
+    'J1.5': 'CTRL_5V', 'J1.27': 'MIDI_RX_EXP', 'J1.29': 'MIDI_PLUG_PRESENT',
+}
+THREE_MATE_CONTACTS = {
+    'J1': tuple(f'J2.{pin}' for pin in range(1, 21)) + ('J1.5', 'J1.8'),
+    'J2': tuple(f'J1.{pin}' for pin in (1, 2, 3, 4, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16)),
+    'J3': tuple(f'J1.{pin}' for pin in range(17, 31)),
+}
+TWO_MATE_CONTACTS = {
+    'J1': tuple(f'J1.{pin}' for pin in range(1, 31)),
+    'J2': tuple(f'J2.{pin}' for pin in range(1, 21)),
 }
 PRODUCT_RESERVED = {
     f'J1.{pin}': None for pin in (*range(18, 26), 28, 30)
@@ -20,6 +29,16 @@ MONO_CONTACTS = {
     **PRODUCT_RESERVED, 'J1.15': None, 'J1.17': None,
     'J2.3': 'AGND', 'J2.7': None,
 }
+
+
+def contacts_for(board):
+    j1 = board.FindFootprintByReference('J1')
+    count = len(list(j1.Pads())) if j1 is not None else 0
+    if count == 22:
+        return THREE_MATE_CONTACTS
+    if count == 30:
+        return TWO_MATE_CONTACTS
+    raise ValueError('Expected a 22-contact product or 30-contact trial J1')
 
 
 def pads_for(board, reference, layer, count):
@@ -49,31 +68,38 @@ def mating_position(position, top_mount):
 def check(processor, fixture, exceptions=None, *, top_mount=False):
     exceptions = exceptions or {}
     fixture_face = pcbnew.F_Cu if top_mount else pcbnew.B_Cu
+    contacts = contacts_for(fixture)
+    if contacts != contacts_for(processor):
+        raise ValueError('Processor and I/O board must use the same physical connector layout. '
+                         'Use --processor with the current #35 Processing board.')
     connected = 0
-    for reference, count in (('J1', 30), ('J2', 20)):
-        core = pads_for(processor, reference, pcbnew.F_Cu, count)
-        io = pads_for(fixture, reference, fixture_face, count)
-        for pin in range(1, count + 1):
+    for reference, logical_pins in contacts.items():
+        core = pads_for(processor, reference, pcbnew.F_Cu, len(logical_pins))
+        io = pads_for(fixture, reference, fixture_face, len(logical_pins))
+        for pin, logical_pin in enumerate(logical_pins, 1):
             pin_id = str(pin)
             a, b = core[pin_id], io[pin_id]
-            contact = f'{reference}.{pin}'
+            contact = f'{reference}.{pin} (logical {logical_pin})'
+            for pad in (a, b):
+                if pad.GetAttribute() != pcbnew.PAD_ATTRIB_PTH:
+                    raise ValueError(f'{contact} must have a plated through-hole land')
             expected_position = mating_position(a.GetPosition(), top_mount)
             if b.GetPosition() != expected_position:
                 raise ValueError(f'{contact} should mate at {expected_position}, got {b.GetPosition()}')
             core_net, io_net = signal_name(a), signal_name(b)
-            expected_io = exceptions.get(contact, core_net)
+            expected_io = exceptions.get(logical_pin, core_net)
             if io_net != expected_io:
                 raise ValueError(f'{contact} I/O net {io_net!r} should be {expected_io!r}')
-            if reference == 'J1' and pin in FIXED_J1_NETS and core_net != FIXED_J1_NETS[pin]:
-                raise ValueError(f'{contact} expected {FIXED_J1_NETS[pin]}, got {core_net!r}')
+            if logical_pin in FIXED_LOGICAL_NETS and core_net != FIXED_LOGICAL_NETS[logical_pin]:
+                raise ValueError(f'{contact} expected {FIXED_LOGICAL_NETS[logical_pin]}, got {core_net!r}')
             if expected_io is not None:
                 connected += 1
     print(f'50 same-number pad centers and net assignments match '
-          f'({connected} wired, {50 - connected} open on the I/O board).')
+          f'({connected} assigned, {50 - connected} intentionally open on the I/O board).')
 
 
 def check_support(processor, fixture, reference, *, top_mount=False):
-    def support_pad(board):
+    def support_pad(board, reference):
         footprint = board.FindFootprintByReference(reference)
         pads = list(footprint.Pads()) if footprint is not None else []
         drill = pcbnew.FromMM(2.2)
@@ -82,10 +108,11 @@ def check_support(processor, fixture, reference, *, top_mount=False):
             raise ValueError(f'{reference} must have one 2.2 mm non-plated support hole')
         return pads[0]
 
-    expected = mating_position(support_pad(processor).GetPosition(), top_mount)
-    if support_pad(fixture).GetPosition() != expected:
+    processor_reference = 'H101' if contacts_for(processor) == THREE_MATE_CONTACTS else reference
+    expected = mating_position(support_pad(processor, processor_reference).GetPosition(), top_mount)
+    if support_pad(fixture, reference).GetPosition() != expected:
         raise ValueError(f'{reference} support hole should align at {expected}')
-    print(f'{reference} support holes align.')
+    print(f'Processor {processor_reference} and I/O {reference} support holes align.')
 
 
 def main():

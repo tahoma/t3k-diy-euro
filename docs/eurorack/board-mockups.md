@@ -101,19 +101,22 @@ The modeled assemblies show stock package bodies and the modeled sockets. Proces
 
 ## Multi-board stacks
 
-The [working product stack](#working-product-stack) shows the proposed
-three-body layout and under-Seed path. The renderings below show the
-native routing proof with two connector bodies and the earlier PCB outline.
+The [Dev v2 fixture guide](dev-v2-mated-fixture.md#upward-processor-mount)
+documents the current J1/J2/J3 bench layout. Its
+[assembled front](figures/native-assemblies/dev-v2.webp) shows the three
+sockets and M2 support. Check their reflected mating geometry with the
+Processor layout in #169.
 
-[Native routing proof in mated and exploded views](figures/native-assemblies/native-stack-overview.webp)
+The [working product stack](#working-product-stack) shows the
+three-body layout and under-Seed path. The product views below illustrate
+the two-body routing proof and its earlier PCB outline.
 
 | Stack                                   | Mated view                                                 | Opposite view                                                      | Exploded view                                                    |
 | --------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------- |
-| Dev v2 with Processing and Seed3        | [Above bench](figures/native-assemblies/dev-v2-mated.webp) | [Underside](figures/native-assemblies/dev-v2-mated-back.webp)      | [Exploded](figures/native-assemblies/dev-v2-mated-exploded.webp) |
 | euT3K Mono with Processing and Seed3    | [Rack side](figures/native-assemblies/mono-mated.webp)     | [Controls side](figures/native-assemblies/mono-mated-front.webp)   | [Exploded](figures/native-assemblies/mono-mated-exploded.webp)   |
 | euT3Ks Stereo with Processing and Seed3 | [Rack side](figures/native-assemblies/stereo-mated.webp)   | [Controls side](figures/native-assemblies/stereo-mated-front.webp) | [Exploded](figures/native-assemblies/stereo-mated-exploded.webp) |
 
-The mated models use the common J1/J2 datums and a nominal 10 mm board gap. Dev v2 turns Processing about PCB Y for upward mating on the bench. The exploded views add 20 mm of illustrative separation along the mating axis. The renders depict the PCBs, trial connectors and fitted Seed3, with faceplates, caps, fasteners and PROG extenders outside the pictured assembly. Connector heights, support hardware and seating remain hardware checks. [Stock board-to-board mounts](two-board-cv-feasibility.md#upper-j2-and-stack-support)
+The two-body product models use the earlier J1/J2 datums and a nominal 10 mm board gap. The exploded views add 20 mm of illustrative separation along the mating axis. The renders depict the PCBs, trial connectors and fitted Seed3, with faceplates, caps, fasteners and PROG extenders outside the pictured assembly. Connector heights, support hardware and seating remain hardware checks. [Stock board-to-board mounts](two-board-cv-feasibility.md#upper-j2-and-stack-support)
 
 Regenerate the native GLBs with KiCad, render the cameras with Blender and save the web previews with ImageMagick. Set `KICAD10_3DMODEL_DIR` if the STEP library is installed outside its standard macOS location.
 

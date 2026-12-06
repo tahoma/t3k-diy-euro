@@ -58,8 +58,10 @@ has **Rack power**, **Front-end connectors**, **Seed3 carrier and power**,
 **Left audio stage**, and **Left bypass receiver**. Dev v2 and Stereo carry their own
 right audio stage and right bypass receiver. **Front-end connectors** includes
 the processor-side bias and optional edge filtering for the **SEL encoder** sheet
-on each mated I/O board. The mated projects use the same J1/J2 pinout and mating arrangement. See the
-[interface draft](../../docs/eurorack/dev-v1-board-interface.md).
+on each mated I/O board. The product placement and Dev v2 use the same
+50-contact J1/J2/J3 interface. Dev v2 mates upward to the Processor layout
+under review in #169. See the [Dev v2 fixture guide](../../docs/eurorack/dev-v2-mated-fixture.md)
+and the [interface draft](../../docs/eurorack/dev-v1-board-interface.md).
 
 The product processor hardwires the protected rack-derived feed to Seed3 VIN and
 the left codec output to its driver. Power-source selection, VIN isolation and the
