@@ -591,14 +591,17 @@ DGND fill recovers clock reference where it can share the same layer.
 The ground projection still changes locally along SCL and SDA. R1241
 sits near the display and connects to the second digit's base. A 9.02 mm
 In1.Cu ground stitch joins the decoupling returns through existing vias.
-Five segment routes and the R1239 base branch remain open. The new
-geometry passes the native stencil and mating checks.
+R1239 now sits on the other side of the display. Its base and drain
+branches use a combined 14.10 mm of In2.Cu with nearby digital return
+copper along both. Both digit drivers are fully routed. The remaining
+five opens are segments B through F. The new geometry passes the native
+stencil and mating checks.
 
 | Board      | Previous opens | Current opens | Physical errors | Schematic mismatches |
 | ---------- | -------------: | ------------: | --------------: | -------------------: |
 | Processing |            107 |             0 |               0 |                    0 |
 | Mono       |            116 |             0 |               0 |                    0 |
-| Stereo     |             92 |             6 |               0 |                    0 |
+| Stereo     |             92 |             5 |               0 |                    0 |
 
 Native KiCad DRC with refilled zones confirms the counts above. The
 [stencil exporter](../../tools/export_product_stencils.py) checks every
