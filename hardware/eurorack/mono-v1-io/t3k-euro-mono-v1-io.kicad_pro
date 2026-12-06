@@ -3,7 +3,156 @@
     "design_settings": {
       "defaults": {},
       "diff_pair_dimensions": [],
-      "drc_exclusions": [],
+      "drc_exclusions": [
+        [
+          "lib_footprint_mismatch|97612500|104300000|7484539d-6c3f-4e55-b792-d3314d96fc95|00000000-0000-0000-0000-000000000000",
+          "D1100: Keep panel-specific outline, pin-1 or polarity markings and Fab readability. Pad, drill, mask and paste geometry match."
+        ],
+        [
+          "lib_footprint_mismatch|105630000|113202500|89595215-f0e0-49cf-b6a4-a3703250946b|00000000-0000-0000-0000-000000000000",
+          "D1101: Keep panel-specific outline, pin-1 or polarity markings and Fab readability. Pad, drill, mask and paste geometry match."
+        ],
+        [
+          "lib_footprint_mismatch|127132500|116000000|dd0f5574-023d-4a58-a39b-c690ba1a4328|00000000-0000-0000-0000-000000000000",
+          "D1103: Keep panel-specific outline, pin-1 or polarity markings and Fab readability. Pad, drill, mask and paste geometry match."
+        ],
+        [
+          "lib_footprint_mismatch|116872045|124422500|c0ef6ae3-f8e1-4fce-b122-f249c2ee168b|00000000-0000-0000-0000-000000000000",
+          "D1104: Keep panel-specific outline, pin-1 or polarity markings and Fab readability. Pad, drill, mask and paste geometry match."
+        ],
+        [
+          "lib_footprint_mismatch|123630000|132407500|5a9ef040-6021-4cd4-9bd4-9414a801a1a1|00000000-0000-0000-0000-000000000000",
+          "D20: Keep panel-specific outline, pin-1 or polarity markings and Fab readability. Pad, drill, mask and paste geometry match."
+        ],
+        [
+          "lib_footprint_mismatch|96330000|108107500|79377367-15a2-490c-8238-00f1cb107719|00000000-0000-0000-0000-000000000000",
+          "D22: Keep panel-specific outline, pin-1 or polarity markings and Fab readability. Pad, drill, mask and paste geometry match."
+        ],
+        [
+          "lib_footprint_mismatch|104903290|35050000|1c0c0800-fd5f-4437-bfde-d58e61bb180b|00000000-0000-0000-0000-000000000000",
+          "DS1230: Keep panel-specific outline, pin-1 or polarity markings and Fab readability. Pad, drill, mask and paste geometry match."
+        ],
+        [
+          "lib_footprint_mismatch|120350000|62900000|b44bc08c-45a6-5ecf-bc2e-fe1a67edd66d|00000000-0000-0000-0000-000000000000",
+          "H101: Retain the locally reduced 2.10 mm courtyard radius at the M2 support. The 2.20 mm NPTH matches the library; check the actual hardware envelope in #20."
+        ],
+        [
+          "lib_footprint_mismatch|114250000|112497500|9afbe051-1205-4cfe-9f87-a3652f5ab20b|00000000-0000-0000-0000-000000000000",
+          "J1101: Retain the 1.60 x 0.90 mm Qingpu sleeve slot and product outline at this routing checkpoint. Confirm tab fit and the fab slot rule in #20/#37. The T land is also 2.40 x 1.42 mm for local clearance. Its drill size is unchanged."
+        ],
+        [
+          "lib_footprint_mismatch|101330000|112497500|189b2202-4611-4e16-a8ad-019a7cf9af5c|00000000-0000-0000-0000-000000000000",
+          "J201: Retain the 1.60 x 0.90 mm Qingpu sleeve slot and product outline at this routing checkpoint. Confirm tab fit and the fab slot rule in #20/#37."
+        ],
+        [
+          "lib_footprint_mismatch|126670000|112497501|3cbdce96-a8c9-4f03-8f7f-040f4983b08c|00000000-0000-0000-0000-000000000000",
+          "J202: Retain the 1.60 x 0.90 mm Qingpu sleeve slot and product outline at this routing checkpoint. Confirm tab fit and the fab slot rule in #20/#37."
+        ],
+        [
+          "lib_footprint_mismatch|120460000|126497500|930fea18-cd42-4a76-9fe7-4958db1929e9|00000000-0000-0000-0000-000000000000",
+          "J21: Retain the 1.60 x 0.90 mm Qingpu sleeve slot and product outline at this routing checkpoint. Confirm tab fit and the fab slot rule in #20/#37."
+        ],
+        [
+          "lib_footprint_mismatch|101330000|84497500|40bcb12b-e6ec-4599-8576-76bbcdb7c650|00000000-0000-0000-0000-000000000000",
+          "J701: Retain the 1.60 x 0.90 mm Qingpu sleeve slot and product outline at this routing checkpoint. Confirm tab fit and the fab slot rule in #20/#37."
+        ],
+        [
+          "lib_footprint_mismatch|114250000|84497500|50392a16-713a-4f2e-8b75-6fd631d402e6|00000000-0000-0000-0000-000000000000",
+          "J702: Retain the 1.60 x 0.90 mm Qingpu sleeve slot and product outline at this routing checkpoint. Confirm tab fit and the fab slot rule in #20/#37."
+        ],
+        [
+          "lib_footprint_mismatch|126670000|84497500|d0729147-08c5-4f39-80ce-369ba808ccda|00000000-0000-0000-0000-000000000000",
+          "J703: Retain the 1.60 x 0.90 mm Qingpu sleeve slot and product outline at this routing checkpoint. Confirm tab fit and the fab slot rule in #20/#37."
+        ],
+        [
+          "lib_footprint_mismatch|101330000|98497500|5593644a-9e6b-4357-b520-48cd4cddbd5b|00000000-0000-0000-0000-000000000000",
+          "J704: Retain the 1.60 x 0.90 mm Qingpu sleeve slot and product outline at this routing checkpoint. Confirm tab fit and the fab slot rule in #20/#37."
+        ],
+        [
+          "lib_footprint_mismatch|114250000|98497500|012f4e13-21a3-48bd-9255-095f18cdd838|00000000-0000-0000-0000-000000000000",
+          "J705: Retain the 1.60 x 0.90 mm Qingpu sleeve slot and product outline at this routing checkpoint. Confirm tab fit and the fab slot rule in #20/#37."
+        ],
+        [
+          "lib_footprint_mismatch|126670000|98497500|395f50f2-1ee2-478d-9fc0-3209f56b0e51|00000000-0000-0000-0000-000000000000",
+          "J706: Retain the 1.60 x 0.90 mm Qingpu sleeve slot and product outline at this routing checkpoint. Confirm tab fit and the fab slot rule in #20/#37."
+        ],
+        [
+          "lib_footprint_mismatch|113190000|122180185|4a50591a-28b3-4de0-8916-c956b1a827b1|00000000-0000-0000-0000-000000000000",
+          "Q1: Keep panel-specific outline, pin-1 or polarity markings and Fab readability. Pad, drill, mask and paste geometry match."
+        ],
+        [
+          "lib_footprint_mismatch|130170000|122344960|240edf7e-1d4d-4bc4-b602-cb632a7e8273|00000000-0000-0000-0000-000000000000",
+          "Q1100: Keep panel-specific outline, pin-1 or polarity markings and Fab readability. Pad, drill, mask and paste geometry match."
+        ],
+        [
+          "lib_footprint_mismatch|128332500|127460000|d0a4e308-5818-4016-a808-988c504de557|00000000-0000-0000-0000-000000000000",
+          "Q1101: Keep panel-specific outline, pin-1 or polarity markings and Fab readability. Pad, drill, mask and paste geometry match."
+        ],
+        [
+          "lib_footprint_mismatch|111030000|127001115|b6f7eb6c-8ce9-4432-9db5-1d4798c8c902|00000000-0000-0000-0000-000000000000",
+          "Q1200: Keep panel-specific outline, pin-1 or polarity markings and Fab readability. Pad, drill, mask and paste geometry match."
+        ],
+        [
+          "lib_footprint_mismatch|101315000|53565000|dc615a08-363b-4c85-8c9b-c21cd1f080d8|00000000-0000-0000-0000-000000000000",
+          "RV701: Retain the product Alpha pot tab slots (1.80 x 1.10 mm) and body artwork. Confirm tab fit and the fab slot rule in #20/#37. The lower mounting/tab land is locally reduced for clearance; the center is unchanged."
+        ],
+        [
+          "lib_footprint_mismatch|114000000|53565000|5fe57927-28fb-4870-aed8-5f631255aab5|00000000-0000-0000-0000-000000000000",
+          "RV702: Retain the product Alpha pot tab slots (1.80 x 1.10 mm) and body artwork. Confirm tab fit and the fab slot rule in #20/#37."
+        ],
+        [
+          "lib_footprint_mismatch|126820000|53565000|d0ec4dbd-dff5-486c-84b8-d6f09a19fa9c|00000000-0000-0000-0000-000000000000",
+          "RV703: Retain the product Alpha pot tab slots (1.80 x 1.10 mm) and body artwork. Confirm tab fit and the fab slot rule in #20/#37."
+        ],
+        [
+          "lib_footprint_mismatch|101180000|69565000|6b949856-c643-4f32-a2c5-c785a0fd7299|00000000-0000-0000-0000-000000000000",
+          "RV704: Retain the product Alpha pot tab slots (1.80 x 1.10 mm) and body artwork. Confirm tab fit and the fab slot rule in #20/#37."
+        ],
+        [
+          "lib_footprint_mismatch|114000000|69565000|06be0561-3941-494f-aabe-e555aab6a614|00000000-0000-0000-0000-000000000000",
+          "RV705: Retain the product Alpha pot tab slots (1.80 x 1.10 mm) and body artwork. Confirm tab fit and the fab slot rule in #20/#37."
+        ],
+        [
+          "lib_footprint_mismatch|126820000|69565000|a733fcf0-ce85-4f34-950c-a724c87afbca|00000000-0000-0000-0000-000000000000",
+          "RV706: Retain the product Alpha pot tab slots (1.80 x 1.10 mm) and body artwork. Confirm tab fit and the fab slot rule in #20/#37."
+        ],
+        [
+          "lib_footprint_mismatch|124080000|36450000|e3b3c621-c76d-430d-944c-d0556dc8ba51|00000000-0000-0000-0000-000000000000",
+          "SW31: Retain the 3.10 x 2.20 mm product encoder tab slots and panel-specific graphics. Confirm tab fit and the fab slot rule in #20/#37. The 3D model is raised 1.12 mm for the current panel stack."
+        ],
+        [
+          "lib_footprint_mismatch|104366810|134545575|317d5122-8884-40ca-9525-66648269248f|00000000-0000-0000-0000-000000000000",
+          "U1100: Retain the body-following TO-92 courtyard and external pin-1 mark for the tight SEL.CV placement. Pads/drills match; check assembly clearance in #20."
+        ],
+        [
+          "lib_footprint_mismatch|107490000|105472140|0be507e6-8295-4f5c-a078-f0cc02474a87|00000000-0000-0000-0000-000000000000",
+          "U1101: Keep panel-specific outline, pin-1 or polarity markings and Fab readability. Pad, drill, mask and paste geometry match."
+        ],
+        [
+          "lib_footprint_mismatch|109685000|112100000|635dfcee-1820-4f12-bf88-2a91357e5cea|00000000-0000-0000-0000-000000000000",
+          "U1102: Keep panel-specific outline, pin-1 or polarity markings and Fab readability. Pad, drill, mask and paste geometry match."
+        ],
+        [
+          "lib_footprint_mismatch|120390000|107830000|dd8e2273-0b85-4155-a683-1cd2229211a2|00000000-0000-0000-0000-000000000000",
+          "U1106: Keep panel-specific outline, pin-1 or polarity markings and Fab readability. Pad, drill, mask and paste geometry match."
+        ],
+        [
+          "lib_footprint_mismatch|107870745|76700000|6a7e1592-ae3c-53a0-8b6c-aeccb0623f96|00000000-0000-0000-0000-000000000000",
+          "U1230: Keep panel-specific outline, pin-1 or polarity markings and Fab readability. Pad, drill, mask and paste geometry match."
+        ],
+        [
+          "lib_footprint_mismatch|114100255|69200000|a67e5742-fc50-4567-b075-01b406c2e935|00000000-0000-0000-0000-000000000000",
+          "U701: Keep panel-specific outline, pin-1 or polarity markings and Fab readability. Pad, drill, mask and paste geometry match."
+        ],
+        [
+          "lib_footprint_mismatch|126660000|73452915|f1196c02-81ba-452c-a628-f5304b88b512|00000000-0000-0000-0000-000000000000",
+          "U702: Keep panel-specific outline, pin-1 or polarity markings and Fab readability. Pad, drill, mask and paste geometry match."
+        ],
+        [
+          "lib_footprint_mismatch|120035200|46090000|cf7d67f3-4939-4ecd-9ee0-a1b90564146e|00000000-0000-0000-0000-000000000000",
+          "U703: Keep panel-specific outline, pin-1 or polarity markings and Fab readability. Pad, drill, mask and paste geometry match."
+        ]
+      ],
       "rules": {},
       "track_widths": [],
       "via_dimensions": []

@@ -8175,8 +8175,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start -3.2 -5.01)
-			(end 3.2 -5.01)
+			(start -3.2 -5.05)
+			(end 3.2 -5.05)
 			(stroke
 				(width 0.12)
 				(type default)
@@ -8185,8 +8185,8 @@
 			(uuid "04bdc6b8-22d7-5d92-8a7e-ae66a2bb009e")
 		)
 		(fp_line
-			(start -3.2 5.01)
-			(end 3.2 5.01)
+			(start -3.2 5.05)
+			(end 3.2 5.05)
 			(stroke
 				(width 0.12)
 				(type default)
@@ -8195,8 +8195,8 @@
 			(uuid "84ca495a-3283-5667-8a7f-a5e543f26465")
 		)
 		(fp_circle
-			(center -3.72 -5.16)
-			(end -3.56 -5.16)
+			(center -2 -5.54)
+			(end -1.84 -5.54)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -8206,8 +8206,8 @@
 			(uuid "36df762d-71c4-56e5-82ec-b5721e71ea6c")
 		)
 		(fp_rect
-			(start -4.4 -5.34)
-			(end 4.4 5.34)
+			(start -4.4 -5.38)
+			(end 4.4 5.38)
 			(stroke
 				(width 0.05)
 				(type default)
@@ -8217,8 +8217,8 @@
 			(uuid "bc1e9bd8-7b72-5c67-8448-171ca9db334b")
 		)
 		(fp_rect
-			(start -3.2 -4.89)
-			(end 3.2 4.89)
+			(start -3.2 -4.93)
+			(end 3.2 4.93)
 			(stroke
 				(width 0.1)
 				(type default)
@@ -16972,7 +16972,7 @@
 			(uuid "aacaaa38-c39a-56b1-b745-e490e8549be1")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 270)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(uuid "a09dba06-0a42-5f81-b141-6c67da65ddb3")
 			(effects
@@ -16983,7 +16983,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -2.475 -1.905 180)
+			(at -2.475 -1.905)
 			(size 1.95 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -16992,7 +16992,7 @@
 			(uuid "1b376d78-1475-5ef9-9f4d-2699c059f480")
 		)
 		(pad "2" smd roundrect
-			(at -2.475 -0.635 180)
+			(at -2.475 -0.635)
 			(size 1.95 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -17002,7 +17002,7 @@
 			(uuid "f6899d31-2229-53ae-9588-22a89674da7e")
 		)
 		(pad "3" smd roundrect
-			(at -2.475 0.635 180)
+			(at -2.475 0.635)
 			(size 1.95 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -17012,7 +17012,7 @@
 			(uuid "8fd26277-a6ea-5861-b5a5-2f6c7d42b8a8")
 		)
 		(pad "4" smd roundrect
-			(at -2.475 1.905 180)
+			(at -2.475 1.905)
 			(size 1.95 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -17022,7 +17022,7 @@
 			(uuid "2381362e-c49a-568b-9ca4-1052b1b7e465")
 		)
 		(pad "5" smd roundrect
-			(at 2.475 1.905 180)
+			(at 2.475 1.905)
 			(size 1.95 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -17032,7 +17032,7 @@
 			(uuid "26d6ab93-70f8-5f81-bf1b-dca389ae3d2b")
 		)
 		(pad "6" smd roundrect
-			(at 2.475 0.635 180)
+			(at 2.475 0.635)
 			(size 1.95 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -17042,7 +17042,7 @@
 			(uuid "9f981aea-f085-57b5-8628-77d345061b93")
 		)
 		(pad "7" smd roundrect
-			(at 2.475 -0.635 180)
+			(at 2.475 -0.635)
 			(size 1.95 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -17051,7 +17051,7 @@
 			(uuid "8e7c8ad4-f744-540f-aa39-85712907c741")
 		)
 		(pad "8" smd roundrect
-			(at 2.475 -1.905 180)
+			(at 2.475 -1.905)
 			(size 1.95 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -21572,8 +21572,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start -3.2 -5.01)
-			(end 3.2 -5.01)
+			(start -3.2 -5.05)
+			(end 3.2 -5.05)
 			(stroke
 				(width 0.12)
 				(type default)
@@ -21582,8 +21582,8 @@
 			(uuid "ca1d63c3-597b-5d2b-bba6-4d89e23f3628")
 		)
 		(fp_line
-			(start -3.2 5.01)
-			(end 3.2 5.01)
+			(start -3.2 5.05)
+			(end 3.2 5.05)
 			(stroke
 				(width 0.12)
 				(type default)
@@ -21592,8 +21592,8 @@
 			(uuid "3e221b32-1be1-590c-8831-371ea9e2877f")
 		)
 		(fp_circle
-			(center -4.68 -4.05)
-			(end -4.52 -4.05)
+			(center -2 -5.54)
+			(end -1.84 -5.54)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -21603,8 +21603,8 @@
 			(uuid "a530a326-1553-5a4f-894a-71bba02b2c8c")
 		)
 		(fp_rect
-			(start -4.4 -5.34)
-			(end 4.4 5.34)
+			(start -4.4 -5.38)
+			(end 4.4 5.38)
 			(stroke
 				(width 0.05)
 				(type default)
@@ -21614,8 +21614,8 @@
 			(uuid "61bea2e8-7f81-5bd2-86c5-3c5dc5990083")
 		)
 		(fp_rect
-			(start -3.2 -4.89)
-			(end 3.2 4.89)
+			(start -3.2 -4.93)
+			(end 3.2 4.93)
 			(stroke
 				(width 0.1)
 				(type default)
@@ -23946,8 +23946,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start -3.2 -5.01)
-			(end 3.2 -5.01)
+			(start -3.2 -5.05)
+			(end 3.2 -5.05)
 			(stroke
 				(width 0.12)
 				(type default)
@@ -23956,8 +23956,8 @@
 			(uuid "c3b3cca3-d692-53b9-9979-746436bbe6b1")
 		)
 		(fp_line
-			(start -3.2 5.01)
-			(end 3.2 5.01)
+			(start -3.2 5.05)
+			(end 3.2 5.05)
 			(stroke
 				(width 0.12)
 				(type default)
@@ -23966,8 +23966,8 @@
 			(uuid "04e23757-52e5-5dd4-86e3-e90d79e8f2f4")
 		)
 		(fp_circle
-			(center -3.72 -5.16)
-			(end -3.56 -5.16)
+			(center -2 -5.54)
+			(end -1.84 -5.54)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -23977,8 +23977,8 @@
 			(uuid "4dd01847-e822-5652-a609-5fc29aca7a6f")
 		)
 		(fp_rect
-			(start -4.4 -5.34)
-			(end 4.4 5.34)
+			(start -4.4 -5.38)
+			(end 4.4 5.38)
 			(stroke
 				(width 0.05)
 				(type default)
@@ -23988,8 +23988,8 @@
 			(uuid "ac604894-13cd-55b6-99f9-554cd1392838")
 		)
 		(fp_rect
-			(start -3.2 -4.89)
-			(end 3.2 4.89)
+			(start -3.2 -4.93)
+			(end 3.2 4.93)
 			(stroke
 				(width 0.1)
 				(type default)
@@ -25734,8 +25734,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start -3.2 -5.01)
-			(end 3.2 -5.01)
+			(start -3.2 -5.05)
+			(end 3.2 -5.05)
 			(stroke
 				(width 0.12)
 				(type default)
@@ -25744,8 +25744,8 @@
 			(uuid "9368450a-1e95-5e9a-9adc-f99a89b92cbb")
 		)
 		(fp_line
-			(start -3.2 5.01)
-			(end 3.2 5.01)
+			(start -3.2 5.05)
+			(end 3.2 5.05)
 			(stroke
 				(width 0.12)
 				(type default)
@@ -25754,8 +25754,8 @@
 			(uuid "12984ad2-8d5a-504f-8280-06b9f010ca23")
 		)
 		(fp_circle
-			(center -3.72 -5.16)
-			(end -3.56 -5.16)
+			(center -2 -5.54)
+			(end -1.84 -5.54)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -25765,8 +25765,8 @@
 			(uuid "16839b6e-3eb4-50e3-b0dc-435832f5b7d2")
 		)
 		(fp_rect
-			(start -4.4 -5.34)
-			(end 4.4 5.34)
+			(start -4.4 -5.38)
+			(end 4.4 5.38)
 			(stroke
 				(width 0.05)
 				(type default)
@@ -25776,8 +25776,8 @@
 			(uuid "43a77a9a-dade-52fd-b6d2-21dc9ce59173")
 		)
 		(fp_rect
-			(start -3.2 -4.89)
-			(end 3.2 4.89)
+			(start -3.2 -4.93)
+			(end 3.2 4.93)
 			(stroke
 				(width 0.1)
 				(type default)
@@ -31316,8 +31316,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start -3.2 -5.01)
-			(end 3.2 -5.01)
+			(start -3.2 -5.05)
+			(end 3.2 -5.05)
 			(stroke
 				(width 0.12)
 				(type default)
@@ -31326,8 +31326,8 @@
 			(uuid "4f4d1d6c-89e5-5685-b9f9-cd1471ff4dca")
 		)
 		(fp_line
-			(start -3.2 5.01)
-			(end 3.2 5.01)
+			(start -3.2 5.05)
+			(end 3.2 5.05)
 			(stroke
 				(width 0.12)
 				(type default)
@@ -31336,8 +31336,8 @@
 			(uuid "859e5c08-5e36-5968-baa2-3ea098adc84d")
 		)
 		(fp_circle
-			(center -3.72 -5.16)
-			(end -3.56 -5.16)
+			(center -2 -5.54)
+			(end -1.84 -5.54)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -31347,8 +31347,8 @@
 			(uuid "9a3653e8-75d6-5943-bcc8-85ad286b6154")
 		)
 		(fp_rect
-			(start -4.4 -5.34)
-			(end 4.4 5.34)
+			(start -4.4 -5.38)
+			(end 4.4 5.38)
 			(stroke
 				(width 0.05)
 				(type default)
@@ -31358,8 +31358,8 @@
 			(uuid "322ce16d-24f7-5d07-9e92-d7b9e7f85691")
 		)
 		(fp_rect
-			(start -3.2 -4.89)
-			(end 3.2 4.89)
+			(start -3.2 -4.93)
+			(end 3.2 4.93)
 			(stroke
 				(width 0.1)
 				(type default)

@@ -29568,20 +29568,19 @@
 			(uuid "f6f1e98a-a61d-4198-9838-6c7e8457348f")
 		)
 		(fp_circle
-			(center -3.69749 2.47104)
-			(end -3.46749 2.47104)
+			(center -2 3)
+			(end -1.84 3)
 			(stroke
-				(width 0)
+				(width 0.12)
 				(type solid)
 			)
 			(fill yes)
 			(layer "B.SilkS")
 			(uuid "80d48d38-0f3e-57c3-8b5d-12e56da5d2fc")
 		)
-		(fp_poly
-			(pts
-				(xy 4.4 2.84) (xy -4.4 2.84) (xy -4.4 -2.84) (xy 4.4 -2.84)
-			)
+		(fp_rect
+			(start -4.4 -2.84)
+			(end 4.4 2.84)
 			(stroke
 				(width 0.05)
 				(type default)
@@ -29590,10 +29589,9 @@
 			(layer "B.CrtYd")
 			(uuid "ee7d6019-4c4b-41c9-805a-3b7779548c17")
 		)
-		(fp_poly
-			(pts
-				(xy 3.2 2.39) (xy -3.2 2.39) (xy -3.2 -2.39) (xy 3.2 -2.39)
-			)
+		(fp_rect
+			(start -3.2 -2.39)
+			(end 3.2 2.39)
 			(stroke
 				(width 0.1)
 				(type default)

@@ -107,8 +107,8 @@ LEDs, display and encoder. The pot outlines detour around the mounting tabs
 and the display outline identifies pin 1. The silkscreen plots clear the
 solder-mask openings. Use the fabrication layers for reference designators
 where a readable printed location would cover installed hardware or a
-solder joint. Board-local artwork and other footprint differences still
-produce library comparison warnings. [Updated native views](board-mockups.md#bare-and-assembled-board-faces)
+solder joint. See the [footprint-library audit](#footprint-library-audit) for
+the reviewed board-local artwork and mechanical differences. [Updated native views](board-mockups.md#bare-and-assembled-board-faces)
 
 The I/O boards' fixed passives fit on their rear SMT faces. Mono moves D21,
 C21, C22, R25 and R26, and Stereo moves D22. The Schottky diodes use the
@@ -156,3 +156,43 @@ The new centers are J1 (125.600, 41.000), J2 (130.475, 137.850), J3 (97.525,
 same-number pads with the three-mate checker. The new J3 envelope intersects
 the R1122, C1101, R1101 and C1103 courtyards. Move those SEL.CV parts as a group
 and give nearby C1100 clearance. Use the bench-accessible Seed3 USB port.
+
+## Footprint-library audit
+
+The #174 routing checkpoint compared each flagged footprint with its
+library copy in KiCad 10.0.8. Pad geometry, routed copper, outline and
+component poses stayed the same. Processing restored the library
+PhotoMOS graphics at U2800, U2802, U2804, U2806 and U2808. At U20 it
+matched the library fabrication text angle and equivalent orientation
+of the symmetric pads. Mono restored the library PhotoMOS graphics at
+U1105. All seven now pass the library comparison.
+
+| Board      | Original warnings | Restored matches | Reviewed exceptions |
+| ---------- | ----------------: | ---------------: | ------------------: |
+| Processing |                10 |                6 |                   4 |
+| Mono       |                38 |                1 |                  37 |
+| Stereo     |                40 |                0 |                  40 |
+
+The three native KiCad projects record the remaining library-parity
+exceptions by footprint UUID and marker location, with a reason on
+each entry. Other DRC checks remain enabled. Include
+`--severity-exclusions` in a DRC report to show the reviewed exceptions
+and their comments. A moved footprint can need a fresh review when the
+marker moves. Check changes to the footprint itself before carrying any
+exception forward.
+
+- Processing H101 keeps its 5.90 mm copper keepout around the 2.20 mm M2
+  hole. J5 and J30 keep their board-specific fabrication graphics. U2810
+  keeps the exterior pin-1 dot that clears D2900's silkscreen.
+- Mono and Stereo keep their panel-specific reference, outline, pin-1
+  and polarity markings. Mono H101 uses a reduced courtyard at the
+  retainer and U1100 uses a courtyard that follows the TO-92 body. Check
+  the fitted hardware envelopes in [#20](https://github.com/tahoma/t3k-diy-euro/issues/20).
+- The product jack sleeves use 1.60 × 0.90 mm slots, the Alpha pot tabs
+  use 1.80 × 1.10 mm slots, and the encoder tabs use 3.10 × 2.20 mm slots.
+  Mono J1101 also narrows its tip land and Mono RV701 has a smaller tab
+  land. Keep those layout differences visible through the fit review in
+  [#20](https://github.com/tahoma/t3k-diy-euro/issues/20) and confirm
+  the final slot geometry with the chosen board shop in
+  [#37](https://github.com/tahoma/t3k-diy-euro/issues/37). If the shop
+  requires aspect ratio ≥2:1, the nominal dimensions above need revision.

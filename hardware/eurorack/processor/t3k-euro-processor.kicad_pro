@@ -3,7 +3,24 @@
     "design_settings": {
       "defaults": {},
       "diff_pair_dimensions": [],
-      "drc_exclusions": [],
+      "drc_exclusions": [
+        [
+          "lib_footprint_mismatch|120350000|62900000|85ac46d7-9cc3-4159-b72b-62a29040c58b|00000000-0000-0000-0000-000000000000",
+          "H101: Retain the local 5.90 mm copper keepout for the stock M2 retainer. The 2.20 mm NPTH matches the library."
+        ],
+        [
+          "lib_footprint_mismatch|114045000|110321000|bf42934e-0d52-5158-af3c-c26016b69854|00000000-0000-0000-0000-000000000000",
+          "J30: The outer socket end line is Fab-only to keep it clear of the nearby front assembly area. The two single-row stock sockets, pad centers and drills match."
+        ],
+        [
+          "lib_footprint_mismatch|125982500|43420000|53cfb30c-7913-54c0-89a6-24340a5ed52a|00000000-0000-0000-0000-000000000000",
+          "J5: Installed as the keyed rack inlet on the rear face. The extra pin-1 graphic lines are on Fab to clear nearby solder-mask openings. Pads and drill positions match."
+        ],
+        [
+          "lib_footprint_mismatch|110400000|58092500|0448dde6-8a38-531d-883d-069991ea26a8|00000000-0000-0000-0000-000000000000",
+          "U2810: Preserve an exterior board-local pin-1 dot because the library dot overlaps D2900 silkscreen. Pad and paste geometry match."
+        ]
+      ],
       "rules": {},
       "track_widths": [],
       "via_dimensions": []
