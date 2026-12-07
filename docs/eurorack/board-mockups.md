@@ -438,12 +438,7 @@ crossing. Include this area in powered audio checks.
 
 The MID relay’s U2808.6 contact reaches the relocated C2808 in
 2.27 mm on F.Cu. C2808 returns to In1 AGND, and R2856 remains
-open upstream. The optional 10 nF encoder A filter C60 now sits
-near its Seed input on B.Cu. Its 0603 hand-solder lands have no
-paste aperture. C60 is DNP in standard builds, which still use a
-single SMT assembly face. The shorter connection removes the
-long encoder A spur from the qualification and selector fanout.
-The replacement
+open upstream. The replacement
 3.3 V feed keeps its 0.35 mm width except for a 3.13 mm
 In2 crossing at 0.225 mm between nearby ground vias. Include
 this supply crossing and MID.CV settling in powered checks.
@@ -500,9 +495,7 @@ between R1112’s pads on F.Cu. U1106 moves closer to its local logic
 load. Its panel-presence input branches from an existing via, leaving
 the paste aperture clear. A 0.16 mm same-layer jog clears the
 presence route at the right codec output, which retains In1 analog
-ground throughout the jog. The optional encoder push filter C62
-moves to the rear near its existing push trace. It uses the same
-0603 no-paste land as C60 and stays DNP in standard builds.
+ground throughout the jog.
 
 The THLD relay’s U2802.5 output now reaches R2821.1 across
 43.98 mm of outer-layer copper and four vias. Local reroutes keep
@@ -543,9 +536,7 @@ intact.
 The HIGH relay output U2810.7 now reaches R2861.1 and R2862.1.
 The 100.25 mm path includes 16.09 mm on In2 and nineteen vias.
 All of its In2 copper lies within 0.65 mm of AGND. About 10.75 mm
-on the outer layers falls outside that envelope. C61 moves beside
-the encoder B trace on the rear, using the same optional 0603
-no-paste footprint as C60 and C62. D25 moves to F.Cu.
+on the outer layers falls outside that envelope. D25 uses F.Cu.
 
 The other HIGH relay output, U2810.5, now reaches R2869.1.
 The 86.60 mm path uses 38.92 mm of In2. About 24.41 mm of
@@ -759,6 +750,15 @@ nodes, then check probe clearance with the Seed3 and PROG ribbon fitted.
 | Shared Processing v1    | [Front](figures/native-assemblies/processor-mating.webp) | [Back](figures/native-assemblies/processor-seed.webp) |
 | 8 HP euT3K Mono I/O     | [Front](figures/native-assemblies/mono-io.webp)          | [Back](figures/native-assemblies/mono-io-back.webp)   |
 | 10 HP euT3Ks Stereo I/O | [Front](figures/native-assemblies/stereo-io.webp)        | [Back](figures/native-assemblies/stereo-io-back.webp) |
+
+The fine-pitch parts in the Processing back view are mounted on the
+stock Seed3 daughterboard. All Processing SMT footprints are on the
+front (mating) side. The optional 10 nF encoder B and push filters
+(C61 and C62) use 0603 hand-solder lands on that face. The stencil
+omits those lands and the standard assembly leaves them open. The
+encoder A filter is available on Dev v1 for timing and detent
+qualification in [#95](https://github.com/tahoma/t3k-diy-euro/issues/95).
+Revisit a Processing A filter land if bench results call for it.
 
 The product renders include the four- and eight-lead PhotoMOS packages. The
 plotted pin-1 marks sit beside the mounted bodies.
