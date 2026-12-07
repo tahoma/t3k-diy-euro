@@ -20,15 +20,15 @@
 
 ## Preserve the agreed UX
 
-- Use **GAIN, THRSH, VOL** and **LOW, MID, HIGH** as the Eurorack panel legends and preserve the
-  pedal's control order. Matching jacks append `.CV`. `THRSH` controls the noise-gate threshold. `LOW` and
+- Use **GAIN, THLD, VOL** and **LOW, MID, HIGH** as the Eurorack panel legends and preserve the
+  pedal's control order. Matching jacks append `.CV`. `THLD` controls the noise-gate threshold. `LOW` and
   `HIGH` are UI aliases of BASS and TREBLE. Preserve the inherited ADC order, GPIO allocation,
   firmware mappings, and gain laws.
 - Label the USB-C port `PROG`. Review the horizontal placement below the jack bank in the
   [working bottom-PROG sketch](docs/eurorack/front-panel-sketch.md#working-bottom-prog-layout).
   The top row puts SEL beside the display on Mono and SEL.CV/SEL beside the display on Stereo.
   Use the sketch for exact centers. Mono keeps SEL.CV between IN and OUT in the audio row.
-  Both panels use two rows of three pots, with GAIN/THRSH/VOL above LOW/MID/HIGH.
+  Both panels use two rows of three pots, with GAIN/THLD/VOL above LOW/MID/HIGH.
   Use the shared vertical row centers and legend baselines in
   [bottom-prog.json](hardware/panel/concept/wide-placement/bottom-prog.json) on both widths.
   Apply vertical balancing or fit adjustments to both panels and check the two stacks together.
@@ -314,10 +314,13 @@
   common supply rails, and the occasional long connection that would otherwise obscure the circuit.
   Keep useful test-point and interface net names on the drawn network. For redraws, compare the
   project netlist and run ERC to verify the pin connections and named interfaces.
-- Place component reference designators on silkscreen outside the courtyards of parts on that
-  face, including their own part and either approved stuffing option. Check fitted bodies that
-  extend past their footprints, such as the Seed3 over its sockets. Verify the printed glyphs
-  against the assembly geometry as well as the solder-mask and silkscreen DRC checks.
+- Put a silkscreen reference next to every through-hole component on the DIY assembly faces.
+  On the SMT assembly faces, prioritize IC and test-point references. Add other SMT references
+  where their printed labels fit. Identify any reference that needs to use the assembly drawing.
+  Keep the printed glyphs outside the courtyards of all parts on that face, including their own
+  part and either approved stuffing option. Check fitted bodies that extend past their footprints,
+  such as the Seed3 over its sockets. Verify the plotted glyphs against the assembly geometry,
+  solder-mask openings and silkscreen clearance rules.
   Place a dot, triangle or bold asymmetric corner beside the IC's actual pin-1 corner where it
   remains visible with the part installed. Place a silkscreen bar beyond the end of the land
   corresponding to the band or polarity mark on the part. Give each stuffing option a clear cue.

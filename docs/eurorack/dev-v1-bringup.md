@@ -77,7 +77,7 @@ for analog-input tests. Use the ADC limit and its analog reference.
 | 3      | LOW.CV presence     | H9 / D8       |
 | 4      | MID.CV presence     | H10 / D9      |
 | 5      | HIGH.CV presence    | H11 / D10     |
-| 6      | THRSH.CV presence   | H14 / D13     |
+| 6      | THLD.CV presence    | H14 / D13     |
 | 7      | Left gate presence  | H36 / D29     |
 | 8      | Right gate presence | H37 / D30     |
 | 9      | DGND                | H40           |
@@ -213,7 +213,7 @@ voltages and, where available, reported samples on the received hardware.
 | LOW           | A2 / H24                | JP972     | 0.5 full scale gives nominally flat bass EQ.                                                                |
 | MID           | A3 / H25                | JP1002    | 0.5 full scale gives nominally flat mid EQ.                                                                 |
 | HIGH          | A4 / H26                | JP1032    | 0.5 full scale gives nominally flat treble EQ.                                                              |
-| THRSH         | A5 / H27                | JP930     | 0 V to AGND disables the gate. Stock uses a gate-off threshold of at most 0.02 full scale.                  |
+| THLD          | A5 / H27                | JP930     | 0 V to AGND disables the gate. Stock uses a gate-off threshold of at most 0.02 full scale.                  |
 
 Fit one shunt on 2–3 to park an ADC at ground through 47 kΩ. Start the
 stock audio smoke with a deliberate bounded stimulus on GAIN, VOL and the

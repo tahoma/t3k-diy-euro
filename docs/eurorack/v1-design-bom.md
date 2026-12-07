@@ -252,25 +252,26 @@ The price totals still use the existing part-group allowances. Check
 cut-tape availability and the actual package prices before purchasing.
 Keep the Dev v1 bench options in its separate purchasing BOM.
 
-| Board      | References         | Package candidate                                 |
-| ---------- | ------------------ | ------------------------------------------------- |
-| Processing | D80–D83            | Nexperia PMEG4010ER,115, SOD-123W                 |
-| Processing | D2900–D2902        | Vishay BAT54W-E3-18, SOD-123                      |
-| Mono       | R20                | Yageo RC0805FR-0710KL, 10 kΩ 1%, 0805             |
-| Mono       | R24                | Yageo AC1206FR-0722KL, 22 kΩ 1%, 1206             |
-| Mono       | D21, D22           | Vishay BAT46W-G3-08, SOD-123                      |
-| Mono       | C21                | KEMET C0603C102J5GACTU, 1 nF 50 V C0G, 0603       |
-| Mono       | C22                | KEMET C0603C104K5RACTU, 100 nF 50 V X7R, 0603     |
-| Mono       | R25                | Yageo RC0603FR-07100KL, 100 kΩ 1%, 0603           |
-| Mono       | R26                | Yageo RC0603FR-074K02L, 4.02 kΩ 1%, 0603          |
-| Stereo     | D21, D22, D50, D51 | Vishay BAT46W-G3-08, SOD-123                      |
-| Stereo     | R26                | Yageo RC0603FR-074K02L, 4.02 kΩ 1%, 0603          |
-| Stereo     | D20, D52           | ST BAT46JFILM, SOD-323                            |
-| Stereo     | C20                | KEMET C0805C105K5RACTU, 1 µF 50 V X7R, 0805       |
-| Stereo     | C211               | KEMET C0805X104K5RACTU, 100 nF 50 V X7R, 0805     |
-| Stereo     | C50                | TDK C1608X7R1E105KT000N, 1 µF 25 V X7R, 0603      |
-| Stereo     | C212               | Murata GRM188R72A104KA35D, 100 nF 100 V X7R, 0603 |
-| Mono       | C20                | TDK C1608X7R1V105K080AC, 1 µF 35 V X7R, 0603      |
+| Board      | References         | Package candidate                                   |
+| ---------- | ------------------ | --------------------------------------------------- |
+| Processing | D80–D83            | Nexperia PMEG4010ER,115, SOD-123W                   |
+| Processing | D2900–D2902        | Vishay BAT54W-E3-18, SOD-123                        |
+| Mono       | R20                | Yageo RC0805FR-0710KL, 10 kΩ 1%, 0805               |
+| Mono       | R33                | Panasonic ERJ-P06F4701V, 4.7 kΩ 1%, 0805 anti-surge |
+| Mono       | R24                | Yageo AC1206FR-0722KL, 22 kΩ 1%, 1206               |
+| Mono       | D21, D22           | Vishay BAT46W-G3-08, SOD-123                        |
+| Mono       | C21                | KEMET C0603C102J5GACTU, 1 nF 50 V C0G, 0603         |
+| Mono       | C22                | KEMET C0603C104K5RACTU, 100 nF 50 V X7R, 0603       |
+| Mono       | R25                | Yageo RC0603FR-07100KL, 100 kΩ 1%, 0603             |
+| Mono       | R26                | Yageo RC0603FR-074K02L, 4.02 kΩ 1%, 0603            |
+| Stereo     | D21, D22, D50, D51 | Vishay BAT46W-G3-08, SOD-123                        |
+| Stereo     | R26                | Yageo RC0603FR-074K02L, 4.02 kΩ 1%, 0603            |
+| Stereo     | D20, D52           | ST BAT46JFILM, SOD-323                              |
+| Stereo     | C20                | KEMET C0805C105K5RACTU, 1 µF 50 V X7R, 0805         |
+| Stereo     | C211               | KEMET C0805X104K5RACTU, 100 nF 50 V X7R, 0805       |
+| Stereo     | C50                | TDK C1608X7R1E105KT000N, 1 µF 25 V X7R, 0603        |
+| Stereo     | C212               | Murata GRM188R72A104KA35D, 100 nF 100 V X7R, 0603   |
+| Mono       | C20                | TDK C1608X7R1V105K080AC, 1 µF 35 V X7R, 0603        |
 
 Check effective capacitance at operating bias and toggle debounce on C20
 and C50. Check rail-drop, surge, heating and USB backfeed for D80–D83.

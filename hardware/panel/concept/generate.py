@@ -4,9 +4,7 @@
 Python standard library only. These are packing illustrations, not fabrication files.
 """
 
-import argparse
 import collections
-import hashlib
 import html
 import itertools
 import json
@@ -429,87 +427,3 @@ def panel_svg(model, layout, diag, x=0, y=0):
         out.append(f'<path d="M{cx-.6},{cy-.6} l1.2,1.2 M{cx-.6},{cy+.6} l1.2,-1.2"/>')
     out += ['</g>','</g>']
     return ''.join(out)
-
-
-def document(model, layout, diag):
-    pw=diag['panel_width_mm']
-    width=max(116,pw+81)
-    out=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}mm" height="153mm" viewBox="0 0 {width} 153">',
-         '<title>'+html.escape(layout['title'])+'</title>',
-         '<desc>Provisional front-panel packing study in millimetres; not fabrication artwork.</desc>',
-         SVG_DEFS, SVG_STYLE,
-         f'<rect width="{width}" height="153" fill="#f6f8fa"/>',
-         text(8,6.6,layout['title'],3.2,'start','font-weight="700"'),
-         panel_svg(model,layout,diag,8,13)]
-    nx=pw+16
-    out.append(text(nx,17,f'{layout["hp"]} HP / {pw:.2f} x 128.5 mm',2.45,'start','font-weight="700"'))
-    notes=layout.get('document_notes', model.get('document_notes', ['HISTORICAL PRESSURE STUDY / UNVERIFIED','All controls retained; all parts provisional.','8.5 mm knob; illustrated range 8-10 mm.','12 mm pot washer; rear tab span 12.5 mm.','Jack nut 8.7 mm assumed; rear 9 x 10.5 mm.','Body offset: 6 mm above / 4.5 below axis.','Numeric display size/digits unselected.','USB-C extender and cable routing unselected.','SD deferred; no v1 socket or cutout.','No front REC control is reserved.','Green L/R lenses: lit=PROCESS, off=dry.']))
-    yy=23
-    for line in notes:
-        out.append(text(nx,yy,line,1.7,'start','font-weight="600"' if line==notes[0] else ''))
-        yy+=4.15
-    yy+=2
-    out.append(text(nx,yy,'AUTOMATED REQUIRED-ITEM CHECKS',1.85,'start','font-weight="700"'));yy+=5
-    for key,label in [('front','Visible faces'),('mounting','Faces + mounting washers'),('rear','Projected rear bodies'),('access','Hand / plug envelopes')]:
-        d=diag['layers'][key]
-        out.append(text(nx,yy,f'{label}: {d["required_overlap_count"]} overlaps, {d["required_out_of_panel_count"]} outside',1.7,'start'));yy+=4.3
-    kinds=diag['required_inventory']
-    out.append(text(nx,yy,f'Inventory: {kinds.get("pot",0)} pots / {kinds.get("encoder",0)} encoder / {diag["required_signal_jacks"]} jacks / {kinds.get("toggle",0)} toggles / {kinds.get("led",0)} LEDs',1.7,'start'));yy+=7
-    for line in layout['notes']:
-        # Notes are authored in compact lines so native SVG remains independently readable.
-        out.append(text(nx,yy,line,1.7,'start','fill="#8f413c"' if 'FAIL' in line else ''));yy+=4.1
-    out.append(text(nx,140,'Separate layers: rear / access / cable.',1.55,'start'))
-    out.append(text(nx,144,'HP pitch 5.08 mm; width deduction 0.30 mm is illustrative.',1.45,'start'))
-    out.append(text(nx,148,model.get('footer', 'Issue #44 sketch; final fit / parts / depth belong to #20.'),1.45,'start'))
-    out.append('</svg>')
-    return '\n'.join(out)+'\n'
-
-
-def current_layouts_overview(stereo_model, mono_model):
-    """Use the canonical panel geometry at the same physical scale, without diagnostic columns."""
-    pairs = [(mono_model, '6hp-mono', 7, '6 HP Mono'),
-             (stereo_model, '8hp-compact', 46, '8 HP Stereo')]
-    out = ['<svg xmlns="http://www.w3.org/2000/svg" width="95mm" height="148mm" viewBox="0 0 95 148">',
-           '<title>Current T3K and ST3K front-panel studies</title>',
-           '<desc>Same-scale current layouts with screw-mounted vertical PROG and two-digit PRESET displays. '
-           'Cable fit and production cutouts are open.</desc>',
-           SVG_DEFS, SVG_STYLE, '<rect width="95" height="148" fill="#f6f8fa"/>']
-    for model, layout_id, x, variant in pairs:
-        layout = next(item for item in model['layouts'] if item['id'] == layout_id)
-        diag = diagnostic(model, layout)
-        name = layout['panel_mark']['name']
-        out.append(text(x + diag['panel_width_mm'] / 2, 7, f'{name} · {variant}', 2.5, extra='font-weight="700"'))
-        out.append(panel_svg(model, layout, diag, x=x, y=13))
-    out.append(text(47.5, 146, 'Screw-mounted PROG · Cable depth and unplugging pending.', 1.6))
-    out.append('</svg>')
-    return '\n'.join(out) + '\n'
-
-
-def main():
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--model',type=Path,default=HERE/'layout.json')
-    parser.add_argument('--output-dir',type=Path,default=HERE)
-    args=parser.parse_args()
-    raw=args.model.read_bytes()
-    model=load_model(args.model)
-    args.output_dir.mkdir(parents=True,exist_ok=True)
-    output={'schema_version':1,'units':'mm','model_sha256':hashlib.sha256(raw).hexdigest(),
-            'method':'2D envelope intersection; zero-clearance touching is not overlap; no z/depth fit proof.',
-            'assumptions':model['assumptions'],'layouts':[]}
-    if 'base_model' in json.loads(raw):
-        base_path=args.model.parent/json.loads(raw)['base_model']
-        output['base_model_sha256']=hashlib.sha256(base_path.read_bytes()).hexdigest()
-    for layout in model['layouts']:
-        d=diagnostic(model,layout)
-        output['layouts'].append(d)
-        (args.output_dir/(layout['id']+'.svg')).write_text(document(model,layout,d))
-    (args.output_dir/'diagnostics.json').write_text(json.dumps(output,indent=2,sort_keys=True)+'\n')
-    if args.model.resolve() == (HERE/'layout.json').resolve():
-        mono_model = load_model(HERE/'mono-layout.json')
-        (args.output_dir/'current-layouts.svg').write_text(current_layouts_overview(model, mono_model))
-    for d in output['layouts']:
-        print(f'{d["id"]}: {d["panel_width_mm"]:.2f} mm, {d["required_signal_jacks"]} jacks; front+hardware overlaps={d["layers"]["mounting"]["required_overlap_count"]}, rear overlaps={d["layers"]["rear"]["required_overlap_count"]}')
-
-
-if __name__=='__main__':
-    main()

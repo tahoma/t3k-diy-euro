@@ -66,10 +66,12 @@ The I/O encoder's A, B and push contacts close to DGND, following the
 [Daisy Pod contact circuit](hardware-compatibility.md#daisy-pod-push-encoder-reference).
 J1.9–11 carry the three contact signals. The processor's **Front-end connectors**
 sheet biases them from Seed H38 through 10 kΩ per line and uses 1 kΩ in series
-with each GPIO. C60–C62 allow optional 10 nF edge filtering at the GPIO ends.
-Start with those capacitors unpopulated and qualify bias, reset and fast turns
-with the selected encoder and #95 firmware. Leave JP31–JP33 open during stock
-pedal bring-up on Dev v1.
+with each GPIO. Processing provides optional 10 nF edge filters at the
+encoder B and push inputs (C61 and C62). Dev v1 provides filter lands on
+all three inputs (C60–C62). Start with the capacitors unpopulated and
+qualify bias, reset and fast turns with the selected encoder in #95.
+Revisit a Processing encoder A filter if bench timing calls for it.
+Leave JP31–JP33 open during stock pedal bring-up on Dev v1.
 [Processor connector and encoder sheet](../../hardware/eurorack/processor/t3k-euro-processor-interboard.kicad_sch) ·
 [Standalone Dev v1 encoder filter sheet](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-encoder-filter.kicad_sch)
 
@@ -272,7 +274,7 @@ channel isolation, connector faults, preset CV acquisition and ID margins with t
 |  13 | CONTROL_MID_ATT        | I/O → core, attenuated MID         | Processing receiver → H25 / D18 / A3 / index 3  |
 |  14 | CONTROL_TREBLE_ATT     | I/O → core, attenuated HIGH        | Processing receiver → H26 / D19 / A4 / index 4  |
 |  15 | AGND                   | ADC return                         | H20                                             |
-|  16 | CONTROL_NOISE_GATE_ATT | I/O → core, attenuated THRSH       | Processing receiver → H27 / D20 / A5 / index 5  |
+|  16 | CONTROL_NOISE_GATE_ATT | I/O → core, attenuated THLD        | Processing receiver → H27 / D20 / A5 / index 5  |
 |  17 | SEL_CV_BUFFERED        | I/O → core, buffered SEL.CV        | Processing ADC guard → H28 / D21 / A6 / index 6 |
 |  18 | AGND                   | PRESET ADC return                  | H20                                             |
 |  19 | FRONTEND_ID_ADC        | Core-biased sense, resistor on I/O | H29 / D22 / A7 / index 7                        |

@@ -17,7 +17,7 @@ four-slot encoder milestone. [Dev v1 design](https://github.com/tahoma/t3k-diy-e
 | Section           | Bench superset                                                                  | Current scope and owner                                                                     |
 | ----------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | Audio             | IN.L, IN.R, OUT.L and OUT.R. Mono uses IN and OUT on the left path.             | Both stages and rack-jack isolation are onboard. #17 owns product audio and normaling.      |
-| Parameters        | GAIN, THRSH, VOL, LOW, MID and HIGH pots and their six matching CV jacks.       | All six protected paths, split shunts and ADC links are onboard. #24 qualifies acquisition. |
+| Parameters        | GAIN, THLD, VOL, LOW, MID and HIGH pots and their six matching CV jacks.        | All six protected paths, split shunts and ADC links are onboard. #24 qualifies acquisition. |
 | Manual preset     | One preset encoder with phase A, phase B and a push, labeled SEL.               | Reuse the mated contact circuit. #95 owns the four-slot test. #28 owns final behavior.      |
 | Preset CV         | One SEL.CV jack and separate insertion detection.                               | The buffered CV path and D26 presence receiver are onboard. #24/#28 qualify patched 0 V.    |
 | Bypass and FX     | BYP.L and BYP.R maintained toggles and held-gate jacks, plus two FX LEDs.       | Both command and FX paths are onboard. #18 owns bypass and #29 owns FX behavior.            |
@@ -35,7 +35,7 @@ document separate characterization fixtures.
 ## Standalone parameter input draft
 
 The [Dev v1 schematic](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1.kicad_pro)
-uses one repeated sheet for GAIN/LOW, THRSH/MID and VOL/HIGH. Each section
+uses one repeated sheet for GAIN/LOW, THLD/MID and VOL/HIGH. Each section
 buffers an Alpha 10 kΩ linear pot with a through-hole AD823ANZ candidate.
 The Same Sky jack's tip normal selects the buffered wiper with the jack empty
 and the external CV when patched. A 2.20 kΩ series resistor limits current
@@ -63,7 +63,7 @@ voltage.
 | Parameter | Raw signal post | Conditioned return post | ADC shunt |
 | --------- | --------------- | ----------------------- | --------- |
 | GAIN      | TP900           | TP901                   | JP900     |
-| THRSH     | TP930           | TP931                   | JP930     |
+| THLD      | TP930           | TP931                   | JP930     |
 | VOL       | TP960           | TP961                   | JP960     |
 | LOW       | TP972           | TP973                   | JP972     |
 | MID       | TP1002          | TP1003                  | JP1002    |
@@ -82,7 +82,7 @@ analog return connected. Change shunts with power removed.
 | Control | Product contact | Split shunt | I/O probe (pin 1) | Processing probe (pin 2) | Nearby AGND |
 | ------- | --------------- | ----------- | ----------------- | ------------------------ | ----------- |
 | GAIN    | J2.9            | JP2701      | TP2711            | TP2721                   | TP2700      |
-| THRSH   | J2.16           | JP2706      | TP2716            | TP2726                   | TP2700      |
+| THLD    | J2.16           | JP2706      | TP2716            | TP2726                   | TP2700      |
 | VOL     | J2.10           | JP2702      | TP2712            | TP2722                   | TP2708      |
 | LOW     | J2.12           | JP2703      | TP2713            | TP2723                   | TP1107      |
 | MID     | J2.13           | JP2704      | TP2714            | TP2724                   | TP1107      |
@@ -190,7 +190,7 @@ shunts. On each circuit, the Seed ADC is downstream of the protected receiver.
 | Panel control | Proposed J2 attenuated net    | Seed3 / scan index | Reserved presence route |
 | ------------- | ----------------------------- | ------------------ | ----------------------- |
 | GAIN / CV     | CONTROL_INPUT_GAIN_ATT, J2.9  | H22 / D15 / A0 / 0 | J1.18, D0 / H1          |
-| THRSH / CV    | CONTROL_NOISE_GATE_ATT, J2.16 | H27 / D20 / A5 / 5 | J1.23, D13 / H14        |
+| THLD / CV     | CONTROL_NOISE_GATE_ATT, J2.16 | H27 / D20 / A5 / 5 | J1.23, D13 / H14        |
 | VOL / CV      | CONTROL_OUTPUT_ATT, J2.10     | H23 / D16 / A1 / 1 | J1.19, D7 / H8          |
 | LOW / CV      | CONTROL_BASS_ATT, J2.12       | H24 / D17 / A2 / 2 | J1.20, D8 / H9          |
 | MID / CV      | CONTROL_MID_ATT, J2.13        | H25 / D18 / A3 / 3 | J1.21, D9 / H10         |
@@ -259,7 +259,7 @@ held fixed.
 | Input    | Ref   | Best rotation | Clearance | Nearest obstacle |
 | -------- | ----- | ------------- | --------- | ---------------- |
 | GAIN.CV  | J900  | 90°           | 0.68 mm   | TP2711           |
-| THRSH.CV | J930  | 90°           | 1.52 mm   | TP255            |
+| THLD.CV  | J930  | 90°           | 1.52 mm   | TP255            |
 | VOL.CV   | J960  | 0°            | 6.69 mm   | RV960            |
 | LOW.CV   | J972  | 90°           | 1.28 mm   | R2734            |
 | MID.CV   | J1002 | 90°           | 1.52 mm   | TP252            |
@@ -287,7 +287,7 @@ D26 through JP1102. The SEL encoder supplies the manual setting, so that
 jack can dedicate its tip-normal contact to insertion detection.
 [SEL.CV circuit and leakage checks](protected-cv-prototypes.md#bench-verification)
 
-[GAIN, THRSH, VOL and LOW detectors](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-plug-detection-a.kicad_sch) ·
+[GAIN, THLD, VOL and LOW detectors](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-plug-detection-a.kicad_sch) ·
 [MID, HIGH and bypass detectors](../../hardware/eurorack/dev-v1/t3k-euro-dev-v1-plug-detection-b.kicad_sch) ·
 [Isolated TRS MIDI plug detect](dev-v1-midi-select-bus.md#trs-midi-plug-presence)
 

@@ -88,7 +88,7 @@ For the parameter cell, sweep the patched tip through the musical range at
 with the jack empty. Repeat at the pot extremes with the jack patched to
 prove the CV owns the input. Record insertion and removal transients,
 conditioner settling and ADC acquisition separately. The full control path
-must meet the 10 ms GAIN/VOL and 20 ms EQ/THRSH targets from
+must meet the 10 ms GAIN/VOL and 20 ms EQ/THLD targets from
 [ADR 0002](decisions/0002-electrical-interface-contract.md).
 
 For SEL.CV, measure total jack current across the powered supply and

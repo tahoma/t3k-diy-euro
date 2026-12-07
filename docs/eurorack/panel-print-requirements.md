@@ -78,7 +78,7 @@ and the slash is approximately 0.20 mm.
 
 Both panels place legends below their associated hardware. Both variants center the parameter-pot legends below their shafts. Mono
 uses 12.82 mm column pitch with nominal Ø12 mm washers.
-The parameter jacks read `GAIN.CV`, `THRSH.CV` and `VOL.CV`. Periods join two-part labels,
+The parameter jacks read `GAIN.CV`, `THLD.CV` and `VOL.CV`. Periods join two-part labels,
 including `SEL.CV` and the Stereo channel suffixes.
 
 The Stereo parameter CV row, Mono EQ CV row, audio jack labels and Mono `SEL.CV` use glyph
@@ -87,8 +87,10 @@ outline stroke. Its `A` retains full width for the counter. Both styles keep a 2
 height and 0.30 mm between glyphs. The compact row passes a 0.20 mm connected-ink check.
 Its tightest closed counter admits a 0.31 mm round probe.
 
-The adjacent parameter CV legends have at least 0.63 mm clearance on Mono and 2.16 mm
-on Stereo. The EQ CV rows have at least 1.35 mm on Mono and 4.37 mm on Stereo.
+The finished bottom-PROG vector ink leaves at least 4.64 mm between adjacent
+parameter CV legends on Mono and 5.90 mm on Stereo. The EQ CV rows have at
+least 4.19 mm on Mono and 6.45 mm on Stereo. The THLD and THLD.CV glyphs
+retain 0.30 mm internal separation and pass the 0.20 mm connected-ink check.
 
 Check at least 0.30 mm between labels and 1.0 mm to the outside edge in the
 [current artwork](front-panel-sketch.md#working-bottom-prog-layout).

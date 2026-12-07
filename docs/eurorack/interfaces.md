@@ -13,14 +13,14 @@ includes the pin-by-pin numbering rule for the native 22/14/14 product mates.
 
 ## Panel names and parameter order
 
-The Eurorack panel labels are **GAIN, THRSH, VOL** and **LOW, MID, HIGH**, in the pedal's order.
-Matching CV legends append `.CV`. `THRSH` controls the noise-gate threshold. The following panel
+The Eurorack panel labels are **GAIN, THLD, VOL** and **LOW, MID, HIGH**, in the pedal's order.
+Matching CV legends append `.CV`. `THLD` controls the noise-gate threshold. The following panel
 labels preserve the inherited firmware names, net names, and ADC scan order:
 
 | UI order | Panel label | Existing firmware / ADC net alias                 | ADC index | Daisy GPIO / ADC alias |
 | ---      | ---         | ---                                               | ---       | ---                    |
 | 1        | GAIN        | `INPUT_GAIN` / `CONTROL_INPUT_GAIN_ADC`           | 0         | D15 / A0               |
-| 2        | THRSH       | `NOISE_GATE_THRESHOLD` / `CONTROL_NOISE_GATE_ADC` | 5         | D20 / A5               |
+| 2        | THLD        | `NOISE_GATE_THRESHOLD` / `CONTROL_NOISE_GATE_ADC` | 5         | D20 / A5               |
 | 3        | VOL         | `OUTPUT_VOLUME` / `CONTROL_OUTPUT_ADC`            | 1         | D16 / A1               |
 | 4        | LOW         | `BASS` / `CONTROL_BASS_ADC`                       | 2         | D17 / A2               |
 | 5        | MID         | `MID` / `CONTROL_MID_ADC`                         | 3         | D18 / A3               |
@@ -29,7 +29,7 @@ labels preserve the inherited firmware names, net names, and ADC scan order:
 On the working panels, Mono puts `SEL` beside the `PRESET` display and `SEL.CV` between `IN`
 and `OUT` in the audio row. Stereo puts `SEL.CV` and `SEL` beside the display and
 `IN.L`, `OUT.L`, `IN.R`, `OUT.R` in its audio row. Both layouts use two rows of
-three pots, with GAIN/THRSH/VOL above LOW/MID/HIGH, and put `PROG` horizontally below
+three pots, with GAIN/THLD/VOL above LOW/MID/HIGH, and put `PROG` horizontally below
 the jack bank.
 
 The lower rows put parameter CV nearest the knobs, followed by EQ CV, audio, and bypass with FX.
@@ -522,7 +522,7 @@ generates the two 3.3 V logic signals below. The input current loop stays on tha
 
 R4 is 1 kΩ in series with RX and R5 is a 100 kΩ idle-HIGH pull-up to digital 3.3 V.
 R6 is a 100 kΩ pull-down on MIDI plug detect. Use 31,250 baud, 8N1 for the future decoder.
-Reserve USART1 RX only. PB6/D13 stays assigned to THRSH.CV presence. Adapt libDaisy before
+Reserve USART1 RX only. PB6/D13 stays assigned to THLD.CV presence. Adapt libDaisy before
 initializing MIDI because its default is TX_RX.
 
 V1 has no MIDI jack or receiver. Leave the corresponding I/O contacts undriven. #55 verifies

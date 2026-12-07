@@ -477,7 +477,7 @@
             73.75
           ],
           "package": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
-          "group": "wiper_thrsh_mid",
+          "group": "wiper_thld_mid",
           "rotation": 90
         },
         {
@@ -971,7 +971,7 @@
             77.75
           ],
           "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
-          "group": "wiper_thrsh_mid",
+          "group": "wiper_thld_mid",
           "rotation": 0
         },
         {
@@ -1127,7 +1127,7 @@
             75.75
           ],
           "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
-          "group": "wiper_thrsh_mid",
+          "group": "wiper_thld_mid",
           "rotation": 0
         },
         {
@@ -1322,7 +1322,7 @@
             103
           ],
           "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
-          "group": "thrsh",
+          "group": "thld",
           "rotation": 0
         },
         {
@@ -1361,7 +1361,7 @@
             101.25
           ],
           "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
-          "group": "thrsh",
+          "group": "thld",
           "rotation": 0
         },
         {
@@ -1426,7 +1426,7 @@
             107
           ],
           "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
-          "group": "thrsh",
+          "group": "thld",
           "rotation": 90
         },
         {
@@ -3190,7 +3190,7 @@
             99.75
           ],
           "package": "Panasonic:AQW212EHAX-courtyard-proxy",
-          "group": "thrsh",
+          "group": "thld",
           "rotation": 90
         },
         {
@@ -3307,7 +3307,7 @@
             91.25
           ],
           "package": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
-          "group": "thrsh",
+          "group": "thld",
           "rotation": 0
         },
         {
@@ -3489,7 +3489,7 @@
             128.5
           ],
           "package": "Package_TO_SOT_SMD:SOT-23",
-          "group": "thrsh",
+          "group": "thld",
           "rotation": 0
         },
         {
@@ -3710,7 +3710,7 @@
             103.75
           ],
           "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
-          "group": "thrsh",
+          "group": "thld",
           "rotation": 90
         },
         {
@@ -4022,7 +4022,7 @@
             107.25
           ],
           "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
-          "group": "thrsh",
+          "group": "thld",
           "rotation": 90
         },
         {
@@ -4126,7 +4126,7 @@
             75
           ],
           "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
-          "group": "thrsh",
+          "group": "thld",
           "rotation": 90
         },
         {
@@ -4139,7 +4139,7 @@
             111
           ],
           "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
-          "group": "thrsh",
+          "group": "thld",
           "rotation": 90
         },
         {
@@ -4204,7 +4204,7 @@
             67.5
           ],
           "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
-          "group": "thrsh",
+          "group": "thld",
           "rotation": 0
         },
         {
@@ -4360,7 +4360,7 @@
             53.5
           ],
           "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
-          "group": "thrsh",
+          "group": "thld",
           "rotation": 90
         },
         {
@@ -4711,7 +4711,7 @@
             69.25
           ],
           "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
-          "group": "thrsh",
+          "group": "thld",
           "rotation": 0
         },
         {
@@ -4737,7 +4737,7 @@
             92.75
           ],
           "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
-          "group": "thrsh",
+          "group": "thld",
           "rotation": 90
         },
         {
@@ -4789,7 +4789,7 @@
             69.25
           ],
           "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
-          "group": "thrsh",
+          "group": "thld",
           "rotation": 0
         },
         {
@@ -4867,7 +4867,7 @@
             34.5
           ],
           "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
-          "group": "thrsh",
+          "group": "thld",
           "rotation": 90
         },
         {
@@ -5049,7 +5049,7 @@
             114.5
           ],
           "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
-          "group": "thrsh",
+          "group": "thld",
           "rotation": 90
         },
         {
@@ -5075,7 +5075,7 @@
             62.25
           ],
           "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
-          "group": "thrsh",
+          "group": "thld",
           "rotation": 0
         },
         {
@@ -5179,7 +5179,7 @@
             78.5
           ],
           "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
-          "group": "thrsh",
+          "group": "thld",
           "rotation": 90
         },
         {
@@ -5595,7 +5595,7 @@
             64.75
           ],
           "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
-          "group": "thrsh",
+          "group": "thld",
           "rotation": 0
         },
         {
@@ -5751,7 +5751,7 @@
             89
           ],
           "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
-          "group": "thrsh",
+          "group": "thld",
           "rotation": 90
         },
         {
@@ -7085,7 +7085,7 @@
           "ref": "CVW2U1",
           "face": "B",
           "package": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
-          "group": "wiper_thrsh_mid",
+          "group": "wiper_thld_mid",
           "rotation": 90,
           "box": [
             92.75,
@@ -7685,7 +7685,7 @@
           "ref": "CVW2C1",
           "face": "B",
           "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
-          "group": "wiper_thrsh_mid",
+          "group": "wiper_thld_mid",
           "rotation": 90,
           "box": [
             127.75,
@@ -7698,7 +7698,7 @@
           "ref": "CVW2C2",
           "face": "B",
           "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
-          "group": "wiper_thrsh_mid",
+          "group": "wiper_thld_mid",
           "rotation": 90,
           "box": [
             105.5,
@@ -8504,7 +8504,7 @@
           "ref": "CV02R01",
           "face": "B",
           "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
-          "group": "thrsh",
+          "group": "thld",
           "rotation": 0,
           "box": [
             99.75,
@@ -8517,7 +8517,7 @@
           "ref": "CV02R02",
           "face": "B",
           "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
-          "group": "thrsh",
+          "group": "thld",
           "rotation": 90,
           "box": [
             97.25,
@@ -8530,7 +8530,7 @@
           "ref": "CV02R03",
           "face": "B",
           "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
-          "group": "thrsh",
+          "group": "thld",
           "rotation": 0,
           "box": [
             99,

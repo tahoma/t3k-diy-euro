@@ -145,36 +145,22 @@ through-hole controls are part of the native fixture.
 [Dev v2 assembly and routing](dev-v2-mated-fixture.md#passive-assembly-choices) ·
 [Native board views](board-mockups.md#bare-and-assembled-board-faces)
 
-## Processor-heavy two-board views
+## Native product footprint map
 
-This comparison keeps direct J1/J2 mating on both products. The I/O
-boards retain the physical pot and jack selection, jack-side fault
-components, and the guarded SEL.CV buffer. The proposed move puts
-the six ordinary gain and offset stages on the I/O-facing side of the
-shared Processor. Low-profile parts can be tried on its rack face
-beside Seed3 and in the screened pocket between its socket rows.
+![Current KiCad footprint placement on both faces of the Mono, Processing, and Stereo boards](figures/processor-cv-face-map.png)
 
-![KiCad renders of both faces of Mono I/O, Stereo I/O, and the Processor](figures/processor-cv-board-faces.png)
+The same-scale map uses the fabrication and courtyard layers from the three
+native PCBs. It shows both faces in the same unmirrored orientation for stack
+comparison. Use the native board models to inspect fitted heights and rear
+clearance around the local PROG reliefs.
 
-The renders use the saved SMT placement bases, including modeled panel
-controls. They omit the parts still in the Stereo tray and remove Seed3
-to reveal its socket area. The placement maps use the same top-up panel
-projection on both faces to align coordinates across the stack.
-[Annotated face maps](figures/processor-cv-face-map.png) ·
-[Editable face-map fragment](figures/processor-cv-face-map.html)
+[Editable vector placement map](figures/processor-cv-face-map.svg) ·
+[Native KiCad board gallery](board-mockups.md#native-product-placement) ·
+[Working PROG and Seed3 assembly](usb-c-adapter.md#shared-mechanical-placement-and-seating)
 
-![Assembled and exploded two-board compact mockups for Mono and Stereo](figures/processor-cv-stack-mockup.png)
-
-The stack mockups use two carrier PCBs and the removable Seed3 module.
-The assembled depth uses the FR-4 faceplate trial, 10 mm between the
-inward PCB faces and the 7.11 mm Seed3 seating trial. Proposed CV
-regions represent spaces to investigate. Their outlines do not imply
-placed, routed, or mechanically qualified circuit blocks. Check
-component heights, solder tails, and the actual PROG sweep before using
-the under-Seed pocket.
-[Editable 3D mockup fragment](figures/processor-cv-stack-mockup.html) ·
-[Front-panel Z stack](front-panel-z-stackup.md#usb-c-and-j1-3d-stack-trial) ·
-[PROG and Seed3 motion](usb-c-adapter.md#moving-the-seed3-toward-the-face)
+Regenerate the map from the repository root with
+`python3 docs/eurorack/figures/render-native-footprints.py`. The renderer
+requires KiCad CLI and `rsvg-convert`.
 
 ## Optional Params daughterboard
 

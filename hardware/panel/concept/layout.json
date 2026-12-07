@@ -37,7 +37,7 @@
     "Green LED lens glyphs identify processing indications; their color is not a simulated runtime state.",
     "No pin allocation, control-count reduction, final display digit count or manufactured panel size is adopted here.",
     "Current 8 HP stereo uses six parameter pots plus one SEL encoder. Encoder rear projection is an illustrative 13 x 14 mm.",
-    "Active parameter labels are GAIN, THRSH, VOL and LOW, MID, HIGH. Stable component IDs and control pair keys preserve ADC and net assignments.",
+    "Active parameter labels are GAIN, THLD, VOL and LOW, MID, HIGH. Stable component IDs and control pair keys preserve ADC and net assignments.",
     "The obsolete REC placeholder is omitted from all current source studies. ADR 0003 permits forced recovery using the Seed buttons after module removal."
   ],
   "envelopes": {
@@ -399,7 +399,7 @@
           "y_mm": 43.0,
           "label_y_mm": 51.40,
           "label_size_mm": 1.45,
-          "label": "THRSH"
+          "label": "THLD"
         },
         {
           "id": "pot_bass",
@@ -482,7 +482,7 @@
           "label_y_mm": 100.35,
           "label_size_mm": 1.2,
           "label_x_mm": 20.17,
-          "label": "THRSH.CV",
+          "label": "THLD.CV",
           "label_condensed": true
         },
         {

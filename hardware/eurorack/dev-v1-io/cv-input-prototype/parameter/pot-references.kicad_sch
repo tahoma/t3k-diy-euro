@@ -585,7 +585,7 @@
 (label "N12" (at 231.1400 219.7100 0) (effects (font (size 1.1 1.1)) (justify left bottom)) (uuid "a949b869-7f6a-5d8a-a4c9-7ee64ee3cec3"))
 (wire (pts (xy 231.1400 229.8700) (xy 231.1400 232.4100)) (stroke (width 0) (type default)) (uuid "7f15288c-1d27-513b-b58a-47e853da0e6a"))
 (label "AGND" (at 231.1400 232.4100 0) (effects (font (size 1.1 1.1)) (justify left bottom)) (uuid "9907f403-5c0a-57ea-9cbc-1d32fd6054d5"))
-(text "Shunt JP1.1–2 for GAIN/THRSH/VOL.\nShunt JP1.2–3 for LOW/MID/HIGH.\nMove the shunt with supplies off." (at 292.1000 147.3200 0) (effects (font (size 1.4 1.4)) (justify left top)) (uuid "65a7a19b-aba8-5628-bfd3-05b0cee54825"))
+(text "Shunt JP1.1–2 for GAIN/THLD/VOL.\nShunt JP1.2–3 for LOW/MID/HIGH.\nMove the shunt with supplies off." (at 292.1000 147.3200 0) (effects (font (size 1.4 1.4)) (justify left top)) (uuid "65a7a19b-aba8-5628-bfd3-05b0cee54825"))
 (text "0.1% resistors for the compensation ratios." (at 165.1000 210.8200 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "f22dceec-0792-5507-8af4-4e1366a292fd"))
 (embedded_fonts no)
 )

@@ -28,8 +28,8 @@
       ]
     },
     {
-      "id": "thrsh",
-      "name": "THRSH unipolar conditioner",
+      "id": "thld",
+      "name": "THLD unipolar conditioner",
       "parts": [
         {"ref": "CV02R01", "value": "2.20 kΩ", "tht": "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P5.08mm_Horizontal", "smt": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder", "note": "Pot wiper overlap limiter. Standalone Dev v1 already uses R930."},
         {"ref": "CV02R02", "value": "86.6 kΩ", "tht": "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P5.08mm_Horizontal", "smt": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder", "note": "Rack tip input series resistor. Confirm voltage and fault energy in each package."},
@@ -172,8 +172,8 @@
       ]
     },
     {
-      "id": "wiper_thrsh_mid",
-      "name": "THRSH/MID pot-wiper buffers",
+      "id": "wiper_thld_mid",
+      "name": "THLD/MID pot-wiper buffers",
       "parts": [
         {"ref": "CVW2U1", "value": "AD823ANZ / AD823ARZ-R7", "tht": "Package_DIP:DIP-8_W7.62mm", "smt": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm", "note": "Dual wiper followers on protected bipolar rails. Existing Dev v1 U930."},
         {"ref": "CVW2C1", "value": "100 nF", "tht": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm", "smt": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder", "note": "Positive local rail decoupling. Existing Dev v1 C930."},
