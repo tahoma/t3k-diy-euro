@@ -281,6 +281,11 @@ Preserve through-hole connectors, pots, encoder, switches and jacks.
 
 ### Through-hole circuit baseline and candidates
 
+Vishay `K103K15X7RF5TL2` was screened for the optional Processing encoder
+filters. It is a 10 nF, 50 V X7R radial capacitor with 2.50 mm lead pitch.
+The routed board had no suitable local plated-hole pair for it.
+[Manufacturer drawing](https://www.vishay.com/docs/45163/geninfmlleadedgenpurp.pdf) · [DigiKey](https://www.digikey.com/en/products/detail/vishay-beyschlag-draloric-bc-components/K103K15X7RF5TL2/286532) · [Routing review](https://github.com/tahoma/t3k-diy-euro/pull/174#discussion_r4819516416)
+
 | Part                      | Manufacturer reference                                                                                                                                                                                   | Candidate use                                                                                                                                        |
 | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Vishay `K104K15X7RF5TL2`  | [Radial MLCC family](https://www.vishay.com/docs/45163/geninfmlleadedgenpurp.pdf) · [DigiKey](https://www.digikey.com/en/products/detail/vishay-beyschlag-draloric-bc-components/K104K15X7RF5TL2/286538) | 2.50 mm lead pitch, 100 nF, 50 V X7R. Candidate C1/C2 on the processor and C83 on both product I/O boards.                                           |
