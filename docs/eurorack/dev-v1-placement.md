@@ -196,6 +196,13 @@ finished tolerance, and the 0.30 mm via drill on a 0.60 mm pad (0.150 mm
 nominal annular ring).
 [JLCPCB capabilities](https://jlcpcb.com/capabilities/Capabilities?type=1)
 
+The native stackup and Gerber job record 35 µm outer copper and 17.5 µm
+nominal inner copper. The CAD model uses 0.480 mm prepreg on either
+side of a 0.515 mm core to keep the nominal 1.60 mm overall thickness.
+Quote the shop's standard 1.60 mm construction with the specified
+copper weights. Confirm its actual dielectric construction during CAM
+review. The board has no controlled-impedance requirement.
+
 Use plated slots at least twice as long as they are wide for JLCPCB. Keep the
 250 × 190 mm outline and the pot, Qingpu jack and encoder centers. The eight
 Same Sky `SJ3-35053D` CV and bypass jacks already meet the ratio. The right-angle
