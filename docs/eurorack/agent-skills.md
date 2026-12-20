@@ -191,6 +191,24 @@ head obscure 0.05 of the marking.
 
 ## Jack behavior
 
+### Mono and Stereo product inputs
+
+> Use $eurorack-jack-behavior on the Mono and Stereo product I/O boards
+> with Processing. Start with LEFT alone, then patch a silent RIGHT, add a
+> different tone and unplug in both orders. Compare VOL.CV and SEL.CV at
+> zero, with the manual control moved, with a driven voltage and with only
+> the far end disconnected. Unplug during a pending preset change. What
+> can each receiver tell, and which observation first contradicts the UX?
+
+Use the [product projects](product-io-draft.md), [physical pin map](two-board-cv-feasibility.md)
+and [accepted selector behavior](decisions/0008-61-preset-push-encoder.md).
+Compare with the [review at `a1d59eb`](jack-behavior-review.md). Stereo
+J211 has an unused normal pad. Check the two codec inputs before DSP.
+VOL.CV replaces its pot even at zero. SEL.CV needs qualified presence
+and must reject a late load after unplug. Test both with and without an
+active preset. On both inputs a floating cable can look like a driven
+nonzero voltage. Account for probe loading before interpreting the result.
+
 ### T3K bypass gate
 
 > Use $eurorack-jack-behavior to trace the left bypass command with the toggle
@@ -207,17 +225,29 @@ Unplugging restores the current toggle. The command returns low, D23 goes high
 and the route returns to dry with FX off. The stock pedal firmware interprets
 the input differently. Use the [bench plan](dev-v1-bypass-controls.md#bench-verification)
 to distinguish these predictions from measured behavior.
+Repeat on the [three product gate paths](jack-behavior-review.md#bypass-gates-and-fx)
+with 1 ms highs and lows during loading. Compare both conditioned pulse
+widths with the longest interval between samples.
 
 ### Portability check on an analog dual VCA
 
 > Use $eurorack-jack-behavior to review two independent VCAs. Each audio input
 > has 100 kΩ to ground. A is normalled to ground and B to A's tip. Each CV
 > tip drives a high-impedance gain input with 100 kΩ to ground. Its normal
-> connects to a buffered 0–5 V pot. We want pot plus CV clipped to 0–5 V.
-> What happens for each audio patch combination and when patching CV?
+> connects to a buffered 0–5 V pot. Inserting a TS plug breaks its normal.
+> We want pot plus CV clipped to 0–5 V. What happens for each audio patch
+> combination and when patching CV? Include movement and removal.
 
 With A alone patched, both VCAs receive A and the source sees 50 kΩ.
 Patching B breaks the normal. B alone leaves A grounded. With both empty,
-both inputs are grounded. A driven 0 V CV with a 3 V pot exposes the fault.
-The jack disconnects the pot and delivers 0 V where the sum should be 3 V.
-An independent summing path must keep the pot live while patched.
+both inputs are grounded. With A playing, insert driven silence at B and
+probe both audio inputs before gain. Only A should still carry the signal.
+
+On either CV input, start with the pot at 2 V and insert driven zero.
+The pot buffer stays at 2 V but the gain input drops to 0 V. This single
+insertion exposes the missing sum. Move the pot to 3 V and drive +1 V,
+then +3 V. Expect 4 V then 5 V, while the circuit delivers 1 V then 3 V.
+Disconnect only the far end. The 100 kΩ path pulls the input toward zero.
+Remove the module plug and 3 V returns. An independent pot contribution
+must survive insertion. Verify actual contact order, loading, clipping
+and gain on hardware. The open-cable policy still needs a specification.
