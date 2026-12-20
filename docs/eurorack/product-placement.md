@@ -189,6 +189,8 @@ because only the printed outlines changed.
   the fitted hardware envelopes in [#20](https://github.com/tahoma/t3k-diy-euro/issues/20).
 - The product jack sleeves use 1.60 × 0.90 mm slots, the Alpha pot tabs
   use 1.80 × 1.10 mm slots, and the encoder tabs use 3.10 × 2.20 mm slots.
+  The [drill export review](panel-fit-review.md#pot-retention-slots) found
+  the wrong slot direction on Mono RV702–706 and Stereo RV701–706.
   Mono J1101 also narrows its tip land and Mono RV701 has a smaller tab
   land. Keep those layout differences visible through the fit review in
   [#20](https://github.com/tahoma/t3k-diy-euro/issues/20) and confirm

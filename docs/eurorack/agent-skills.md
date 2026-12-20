@@ -1,0 +1,134 @@
+# Reusable Eurorack design skills
+
+Use [`$eurorack-panel-fit`](../../.agents/skills/eurorack-panel-fit/SKILL.md) to lay out a
+front panel or check the fit of an assembly. Use
+[`$eurorack-jack-behavior`](../../.agents/skills/eurorack-jack-behavior/SKILL.md) to follow
+audio, CV and gate inputs through patch changes. A jack can need both reviews.
+
+Each folder in [`.agents/skills/`](../../.agents/skills/) can be copied as a unit to another
+project. An agent can also read its `SKILL.md` directly. Supply the receiving project's drawings,
+requirements and part choices. For example, a front USB-C socket calls for checking plug access
+and any internal cable sweep. The [PROG placement and assembly order](usb-c-adapter.md#shared-mechanical-placement-and-seating)
+apply to this particular stack.
+
+## Developing a skill here
+
+When a review uncovers a repeatable problem, record the smallest case that exposes it.
+Keep project data and CAD readers here. Put the general decision or calculation in the
+skill. Try the changed skill on the project and on a module with a different constraint.
+Give a fresh agent the prompt and inputs without the expected result. Compare its findings
+with the checks below. Revise the skill if it misses a failure or assumes a T3K choice.
+Keep calculated results separate from physical qualification.
+
+## Front-panel fit
+
+### T3K manufactured openings and installed heights
+
+> Use $eurorack-panel-fit on the current Mono and Stereo stacks. Do all
+> the panel and board openings match the fitted parts? Check rack entry,
+> seating, printed markings and access with the panel populated.
+
+Use the [working layout](front-panel-sketch.md), [native boards](product-placement.md)
+and [faceplate projects](../../hardware/eurorack/front-panels/README.md).
+Compare the results with the [review at `5772e7a`](panel-fit-review.md).
+At that revision all 45 centers register. The plated drill exports still
+show 22 transverse pot slots, and the same encoder has two different seat
+heights. Check those independently and identify which findings depend on
+the actual rack, component tolerances or a hands-on trial.
+
+### T3K bypass toggle
+
+> Use $eurorack-panel-fit to review the bypass toggle on both panels. Do the centers
+> agree with the layout, and can the shortest leads reach the solder side with and
+> without the proposed shim?
+
+Use the [panel layout](front-panel-sketch.md#working-bottom-prog-layout),
+[placed boards](product-placement.md#mating-and-panel-registration) and
+[toggle stack](front-panel-z-stackup.md#compact-bypass-fit-on-both-bottom-prog-stacks).
+From the repository root, use a Python 3 environment with KiCad's `pcbnew`
+module for the registration check. The calculator uses only the standard library.
+
+```sh
+python3 tools/check_eurorack_panel_registration.py
+for spacer in 0,0,0 0.75,0.80,0.85
+do
+  python3 .agents/skills/eurorack-panel-fit/scripts/control_stack.py \
+    --spacing 9.90,10,10.10 --body 8.39,8.64,8.89 --lead 3.05,3.30,3.55 \
+    --pcb 1.44,1.60,1.76 --spacer "$spacer"
+done
+```
+
+The checker compares 20 Mono and 25 Stereo component centers with the layout.
+It leaves the [actual panel cutouts](../../hardware/eurorack/front-panels/README.md)
+and assembled fit to separate checks. Without a shim the nominal lead projection is
++0.34 mm and the minimum is −0.42 mm. The shim raises the minimum to +0.33 mm
+while leaving at least 0.16 mm body clearance. Verify the fillet, nut engagement
+and tool access with the actual hardware.
+
+### Portability check on a passive attenuator
+
+> Use $eurorack-panel-fit to check a 4 HP attenuator's panel-clamped switch.
+> All dimensions are in mm. The panel back to PCB front gap is 11 ± 0.15.
+> Shoulder to body bottom is 9 ± 0.1, straight leads below the body 4 ± 0.2,
+> PCB thickness 1.6 ± 0.1, bushing length from the shoulder 4.5 ± 0.1 and panel
+> thickness 2 ± 0.1. Compare no spacer with a 0.60 ± 0.05 rear spacer. Require
+> body clearance ≥ 0.2, untrimmed lead projection 0.3–1.4 and gross bushing
+> exposure ≥ 1.8. The finished hole is Ø6.4 ± 0.1, the inserted cylinder
+> Ø6.0 ± 0.05 and worst radial misalignment 0.15. Does either option fit?
+
+Both nominal stacks work. Without a spacer the shortest projection is −0.15 mm.
+With it the longest projection reaches 1.60 mm and minimum exposure drops to
+1.65 mm. Both options share a worst-case radial margin of −0.025 mm.
+
+### Portability check on an oscillator
+
+> Use $eurorack-panel-fit on two oscillator variants. All dimensions are in
+> mm. A panel-clamped switch has sharp 1.6 × 0.8 tabs, long side along X.
+> Each tab is centered on a round-ended slot of finished width 1.0. One
+> cutter travels from (−0.5, 0) to (+0.5, 0), the other from (0, −0.5) to
+> (0, +0.5). The shoulder stands 8 above the base with no spacer. Panel
+> back to PCB front is 9. The two models lift the base by 1 and 0.
+> Facing connector housings total 7.9. Insertion is 10.6 minus the board
+> gap and must be 2.3–2.8. Standoffs are 8.1 ± 0.25. A 111 board passes
+> through a centered 110 opening into a space 114 high. A Ø3 shank with
+> a Ø7 head fits a horizontal 5.6 × 3.4 slot. The nearest printed edge
+> runs horizontally 3.65 above the slot center. Is this ready to build?
+
+The X slot just touches the tab corners. The Y slot has −0.30 clearance.
+The second model sits 1 low. The housing and contact limits together allow
+7.90–8.30, while the standoffs span 7.85–8.35. Entry fails by 0.50 per
+side despite clearance at rest. Transverse play of 0.20 lets the screw
+head obscure 0.05 of the marking.
+
+## Jack behavior
+
+### T3K bypass gate
+
+> Use $eurorack-jack-behavior to trace the left bypass command with the toggle
+> set to bypass. Patch 0 V before the first preset is ready, let it become ready,
+> then unplug. What changes at the receiver, in the audio and on the FX LED?
+
+Use the [source and route tables](decisions/0001-stereo-ux-contract.md),
+[gate requirements](decisions/0002-electrical-interface-contract.md#accepted-gate-voltage-compatibility)
+and [Dev v1 command circuit](dev-v1-bypass-controls.md#left-seed3-command).
+With audio I/O running and the intended Eurorack firmware, patched zero requests
+processing. `PROCESS_CMD_L` goes high and D23 goes low. Audio stays dry with FX off
+until the preset is ready, then processing starts and FX lights without a new edge.
+Unplugging restores the current toggle. The command returns low, D23 goes high
+and the route returns to dry with FX off. The stock pedal firmware interprets
+the input differently. Use the [bench plan](dev-v1-bypass-controls.md#bench-verification)
+to distinguish these predictions from measured behavior.
+
+### Portability check on an analog dual VCA
+
+> Use $eurorack-jack-behavior to review two independent VCAs. Each audio input
+> has 100 kΩ to ground. A is normalled to ground and B to A's tip. Each CV
+> tip drives a high-impedance gain input with 100 kΩ to ground. Its normal
+> connects to a buffered 0–5 V pot. We want pot plus CV clipped to 0–5 V.
+> What happens for each audio patch combination and when patching CV?
+
+With A alone patched, both VCAs receive A and the source sees 50 kΩ.
+Patching B breaks the normal. B alone leaves A grounded. With both empty,
+both inputs are grounded. A driven 0 V CV with a 3 V pot exposes the fault.
+The jack disconnects the pot and delivers 0 V where the sum should be 3 V.
+An independent summing path must keep the pot live while patched.

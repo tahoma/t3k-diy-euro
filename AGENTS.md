@@ -18,6 +18,15 @@
   in place. Use Git for superseded drafts. Maintain parallel design variants only at the project
   owner's request. Start tracking hardware revisions and compatibility when boards are sent to fab.
 
+## Develop reusable Eurorack skills
+
+- Use [panel fit](.agents/skills/eurorack-panel-fit/SKILL.md) for mechanical layout and
+  [jack behavior](.agents/skills/eurorack-jack-behavior/SKILL.md) for input normaling and control
+  priority. Keep module decisions, dimensions, part choices and CAD adapters in the project.
+- When design work reveals a repeatable check, capture the method in the relevant skill and
+  test it on this design and a contrasting module. Keep the [review cases](docs/eurorack/agent-skills.md)
+  outside the skills so each skill can travel independently.
+
 ## Preserve the agreed UX
 
 - Use **GAIN, THLD, VOL** and **LOW, MID, HIGH** as the Eurorack panel legends and preserve the

@@ -4,6 +4,8 @@ Use these panel centers with the [native boards](product-placement.md) for
 [#20](https://github.com/tahoma/t3k-diy-euro/issues/20). **The display and PROG cutouts
 are provisional.** The [sourcing audit](retail-sourcing-audit.md#design-and-supply-findings)
 identifies the component and fit decisions that still prevent fabrication.
+See the [Mono and Stereo fit review](panel-fit-review.md) for the pot slot
+conflicts, rack entry limits and checks on the exported faceplates.
 
 ## Working bottom-PROG layout
 
