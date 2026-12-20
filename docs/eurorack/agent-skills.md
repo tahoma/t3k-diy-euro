@@ -36,6 +36,38 @@ show 22 transverse pot slots, and the same encoder has two different seat
 heights. Check those independently and identify which findings depend on
 the actual rack, component tolerances or a hands-on trial.
 
+#### Repeat the slot and connector checks
+
+Run the [regression tests](../../tools/test_panel_fit.py) with Python 3,
+then run the [product check](../../tools/check_eurorack_panel_fit.py) with
+KiCad 10's `kicad-cli` on the path, from the repository root.
+
+```sh
+python3 -B tools/test_panel_fit.py
+python3 -B tools/check_eurorack_panel_fit.py
+```
+
+The product check exports plated drills from temporary copies of both I/O
+boards. To reuse a matching pair of KiCad absolute metric decimal G85 exports,
+pass `--drills DIRECTORY` containing the original `*-PTH.drl` files generated
+with `--excellon-separate-th`. Keep the drill origin at the board file origin.
+The checker matches each expected tab center within 0.01 mm, preserves the
+actual cutter direction and offset, and checks the shared J1/J2/J3 gap.
+
+At `5772e7a`, the tests pass and the product check **exits 1**. It reports
+10 conflicting Mono slots and 12 Stereo slots. The gap interval is
+9.904–10.920 mm. The shortest standoff misses the housing and insertion
+limits by 0.104 and 0.10 mm respectively. Exit 2 means the inputs or drill
+export need attention. Exit 0 means the supplied geometry clears these checks.
+
+The adapter reads the [placement and nominal standoff](../../hardware/panel/concept/wide-placement/bottom-prog.json).
+It uses the [review's candidate tab and connector dimensions](panel-fit-review.md),
+including the assumed standoff tolerance. Revisit those inputs when parts
+change. The drill widths are nominal. Check plating, actual tab shape,
+annular rings and edge clearance separately. For another design, use
+[the portable calculators](../../.agents/skills/eurorack-panel-fit/SKILL.md)
+with that design's dimensions.
+
 ### T3K bypass toggle
 
 > Use $eurorack-panel-fit to review the bypass toggle on both panels. Do the centers
