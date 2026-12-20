@@ -23,7 +23,9 @@
 - Use [panel fit](.agents/skills/eurorack-panel-fit/SKILL.md) for mechanical layout,
   [jack behavior](.agents/skills/eurorack-jack-behavior/SKILL.md) for input normaling and control
   priority, and [parts sourcing](.agents/skills/eurorack-parts-sourcing/SKILL.md) for BOM counts,
-  order costs and alternate qualification. Keep module decisions, dimensions, part choices,
+  order costs and alternate qualification. Use
+  [KiCad verification](.agents/skills/eurorack-kicad-verification/SKILL.md) for layout,
+  mating, rule checks and fabrication output. Keep module decisions, dimensions, part choices,
   purchasing rules and CAD adapters in the project.
 - When design work reveals a repeatable check, capture the method in the relevant skill and
   test it on this design and a contrasting module. Keep the [review cases](docs/eurorack/agent-skills.md)
