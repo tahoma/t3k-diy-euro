@@ -71,6 +71,10 @@ the cursive joins and K tip flats on the production-intent printed proof in
 
 ## Current artwork check
 
+The [plotted ink review](panel-fit-review.md#printed-face-and-patched-access)
+finds one stroke below target in the Mono MID.CV legend. Include the SEL arc
+when checking upper screw clearance on both panels.
+
 Mono and Stereo use regular Arial Narrow contours with a nominal 2.02 mm printed cap
 height and a small 0.05 mm outline stroke. The additional print spacing is based on the
 edges of the individual expanded glyphs. The representative straight stem is 0.26 mm
