@@ -160,6 +160,10 @@ Read [AGENTS.md](AGENTS.md), the assigned issue and its blockers before making c
 contracts separate from proposals, update the owning documentation with interface changes, and
 report the source/hardware revision and checks actually performed.
 
+We also use these designs to develop [reusable Eurorack design skills](docs/eurorack/agent-skills.md).
+Start with front-panel fit or jack behavior. Each skill includes instructions for reviewing another
+module, and the guide pairs a T3K example with a different design to test the method.
+
 Use the [development procedures](docs/development.md) for builds. Existing build/flash instructions
 in the [pedal README](README-pedal.md) describe that implementation; they do not turn the original
 pedal PCB or firmware into a Eurorack-compatible design. Hardware source changes belong in KiCad
