@@ -203,7 +203,7 @@ def encoder():
             blade = blade.union(strap)
         model.add(blade, name=f"terminal {pin}", color=TERMINAL)
 
-    # The fit-coupon slot centers are known. Blade size and length are visual
+    # Use the encoder footprint slot centers. Blade size and length are visual
     # approximations inside those slots and should be checked on a sample.
     for label, x in (("left", -4.70), ("right", 4.70)):
         model.add(box(0.60, 1.80, 3.60, x=x, z=-2.70),

@@ -5,7 +5,14 @@
   "preset_label_y_mm": 23.15,
   "preset_display_y_mm": 13.05,
   "preset_control_y_mm": 14.45,
-  "mono_parameter_columns_mm": [7.35, 20.17, 32.99],
+  "parameter_columns_mm": {
+    "mono": [7.35, 20.17, 32.99],
+    "stereo": [10.00, 25.25, 40.50]
+  },
+  "cv_columns_mm": {
+    "mono": [7.50, 20.42, 32.84],
+    "stereo": [10.00, 25.25, 40.50]
+  },
   "parameter_rows_mm": [33.25, 49.25],
   "signal_jack_rows_mm": {
     "parameter_cv": 63.00,

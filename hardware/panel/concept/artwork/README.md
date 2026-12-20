@@ -3,19 +3,16 @@
 These assets reuse the original pedal's artwork and typeface. They contain ordinary outlined panel
 artwork, with no external font, font binary, image or browser-font dependency at viewing time.
 
-| File                                                         | Purpose                                                                                                                                        |
-| ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| [arial-narrow-labels.json](arial-narrow-labels.json)         | Complete-label outlines for the two active panel studies. Each label has its source outline plus a tracked print path and width in font units. |
-| [label-texts.json](label-texts.json)                         | Readable list of the active component/placement labels, annotations, variant labels and display dashes represented in the outline asset.       |
-| [t3k-pedal-wordmark.svg](t3k-pedal-wordmark.svg)             | Exact original face wordmark, normalized to a horizontal viewBox, with white faces and transparent cutouts.                                    |
-| [eu-prefix.svg](eu-prefix.svg)                               | The shared cursive prefix at its actual printed size.                                                                                          |
-| [eut3k-panel-wordmark.svg](eut3k-panel-wordmark.svg)         | 15.00 mm Mono product mark with the cursive u tucked under the crossbar and joined to the T stem.                                              |
-| [eut3ks-panel-wordmark.svg](eut3ks-panel-wordmark.svg)       | 17.01 mm Stereo product mark with the Mono lettering and a joined cursive s.                                                                   |
-| [t3k-panel-wordmark.svg](t3k-panel-wordmark.svg)             | Solid T3K donor at 16.5 mm, with printable K tips and a compact 3/K gap.                                                                       |
-| [st3k-panel-wordmark.svg](st3k-panel-wordmark.svg)           | Solid ST3K donor at 20.45 mm, with the S joined to the T at its upper terminal.                                                                |
-| [t3k-panel-outlined-study.svg](t3k-panel-outlined-study.svg) | Earlier 16.5 mm outlined study with the restored under-T relief.                                                                               |
-| [t3k-wordmark-comparison.svg](t3k-wordmark-comparison.svg)   | Same-scale comparison of the original, outlined study, and both solid wordmarks.                                                               |
-| [generate_assets.py](generate_assets.py)                     | Reproducible authoring helper; reads the installed source font and tracked pedal artwork without changing them.                                |
+| File                                                   | Purpose                                                                                                                                        |
+| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| [arial-narrow-labels.json](arial-narrow-labels.json)   | Complete-label outlines for the two active panel studies. Each label has its source outline plus a tracked print path and width in font units. |
+| [label-texts.json](label-texts.json)                   | Printed control legends shared by the two active panels.                                                                                       |
+| [t3k-pedal-wordmark.svg](t3k-pedal-wordmark.svg)       | Exact original face wordmark, normalized to a horizontal viewBox, with white faces and transparent cutouts.                                    |
+| [eu-prefix.svg](eu-prefix.svg)                         | The shared cursive prefix at its actual printed size.                                                                                          |
+| [eut3k-panel-wordmark.svg](eut3k-panel-wordmark.svg)   | 15.00 mm Mono product mark with the cursive u tucked under the crossbar and joined to the T stem.                                              |
+| [eut3ks-panel-wordmark.svg](eut3ks-panel-wordmark.svg) | 17.01 mm Stereo product mark with the Mono lettering and a joined cursive s.                                                                   |
+| [t3k-panel-wordmark.svg](t3k-panel-wordmark.svg)       | Solid T3K donor at 16.5 mm, with printable K tips and a compact 3/K gap.                                                                       |
+| [generate_assets.py](generate_assets.py)               | The authoring helper reads the installed source font and tracked pedal artwork without changing them.                                          |
 
 ## Original font evidence
 
@@ -50,10 +47,10 @@ capital-letter height instead, scale by `height_mm / cap_height`. `advance` supp
 `bounds` is `[xmin, ymin, xmax, ymax]` for the original ink. The print data uses the
 original vertical bounds, shifts the glyphs apart horizontally, and includes stroke width in
 `ink_width`. The preview adds that centered stroke explicitly. Expand it to ink regions when
-converting to the fabrication layer and check the resulting spaces at 1:1. Placements with
-`label_condensed` use `condensed_print` outlines. They narrow each glyph to 92% of its original
+converting to the fabrication layer and check the resulting spaces at 1:1. Controls marked `condensed_print` in the
+[control inventory](../controls.json) use narrower outlines. They narrow each glyph to 92% of its original
 width, then apply the same cap height, outline stroke and inter-glyph gap as the regular artwork.
-The three Mono gain, threshold, and volume CV legends use `label_style: "compact_print"` to
+The three Mono gain, threshold, and volume CV legends use `compact_print` to
 fit their shared row. This style uses 74% glyph widths and a 0.085 mm outline stroke while
 keeping the 2.02 mm cap height and 0.30 mm spacing between glyphs. The A keeps its original
 width so its counter admits a 0.30 mm probe.
@@ -81,31 +78,15 @@ mark measures 17.01 × 3.98 mm.
 [Wide layout source](../wide-placement/layout-centers.json)
 [Panel print checks](../../../../docs/eurorack/panel-print-requirements.md)
 
-The T3K donor uses the pedal's solid letter faces at 16.5 × 3.984 mm. The compact ST3K reference adds a
-matching S with a small, sharp join at the upper terminal. The Stereo vector is 20.45 ×
-3.984 mm, with the T3K letters at their original panel scale. The S and T share one ink
-outline at the join, which retains a connected path under a 0.25 mm diameter probe.
-
-Both marks have a compact angular 3/K cutout, an enclosed lower opening of the 3, and
-small flats on the K tips. The solid T3K faces use 1.50 mm less vertical space than the
-outlined study at the same width.
-
-From the SVG, the narrowest ink web around the three enclosed cutouts is 0.342 mm.
-Each cutout passes a 0.30 mm clearance probe, the 3/K gap is 0.329 mm at its flat tip,
-and the K tip flats measure 0.249 and 0.264 mm. Both panels place the mark 1.10 mm
-from the top edge and 1.50 mm from the right edge. Review a 1:1 printed sample
+The [T3K donor](t3k-panel-wordmark.svg) supplies the solid 16.5 × 3.984 mm pedal
+letter faces with a compact angular 3/K cutout, enclosed lower opening and
+small flats on the K tips. The finished marks sit 1.20 mm below the top edge
+at the horizontal center of each panel. Inspect the printed marks at 1:1
 under [#20](https://github.com/tahoma/t3k-diy-euro/issues/20).
-
-Uniformly scaling the source to meet the 0.20 mm outline target takes about 19.4 mm
-of width. The gap beneath the T reaches 0.30 mm at about 21.6 mm wide, and the
-hairline into the lower opening of the 3 takes about 630 mm. The outlined
-study remains available as a comparison.
-
-![Original pedal mark, outlined study, and solid T3K and ST3K panel wordmarks](t3k-wordmark-comparison.png)
 
 ## Regeneration
 
-From the repository root:
+Run these commands at the repository root.
 
 ```sh
 uv run hardware/panel/concept/artwork/generate_assets.py
@@ -118,14 +99,15 @@ regular face on another machine. It rejects a different PostScript family rather
 The font is an authoring input only and is never copied into this directory. Viewing/rendering the
 checked-in outputs needs neither fontTools nor an installed font.
 
-The label list is derived from the Mono and Stereo control templates merged with
-placement overrides, plus annotations, MONO/STEREO and display dashes. Model label changes require
-regeneration. `--check` compares all three derived outputs without writing. `--face-svg` can accept
-an existing `pdftocairo -svg` conversion of the original face PDF; the default converts it in memory.
-The helper verifies the original logo bounds before extracting it. The panel wordmarks
-are editable SVG inputs. Regenerate the current panel previews using the commands in the
-[source guide](../README.md#edit-and-regenerate). Render the wordmark comparison from its
-editable SVG with `rsvg-convert -z 3`.
+The helper reads the same [panel model](../wide-placement/generate-bottom-prog.py)
+as the sketches and KiCad front plates. Regenerate the labels after editing
+their text or style in the [control inventory](../controls.json). The
+`--check` option compares all three derived outputs without writing. Use
+`--face-svg` to supply an existing `pdftocairo -svg` conversion of the
+original face PDF. By default the helper converts the PDF in memory and
+checks the original logo bounds before extracting it. The panel wordmarks
+are editable SVG inputs. Regenerate the panel previews using the
+[source guide](../README.md#edit-and-regenerate).
 
 ## Provenance and notices
 

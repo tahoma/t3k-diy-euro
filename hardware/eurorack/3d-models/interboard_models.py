@@ -4,10 +4,10 @@
 Run with CadQuery 2.8 or later. The origin is the centered footprint anchor,
 X is local KiCad X, and Y is minus local KiCad Y. Z=0 is the connector seating
 plane, +Z points into the mating gap, and solder tails project to -Z. KiCad
-turns the Dev v2 socket models to the back face at placement.
+handles the socket orientation on each I/O board.
 
-The trial uses DWM-style stackers on Processing and SLM-style sockets on
-Dev v2. Use the actual order codes, bore/contact geometry, PCB thickness,
+Use DWM-style stackers on Processing and SLM-style sockets on Mono, Stereo
+and Dev v2. Use the actual order codes, bore/contact geometry, PCB thickness,
 tolerances, solder-joint envelope, stand-offs and withdrawal clearance for
 manufacturing review. The illustrated pin-1 dots mark the PCB logical pin 1.
 The bodies are simplified and the dots do not represent physical keying.
@@ -18,8 +18,6 @@ DWM body width, solder-tail datum and -01 terminal length
 https://suddendocs.samtec.com/catalog_english/dwm.pdf
 DWM spacer and terminal section
 https://suddendocs.samtec.com/prints/dwm-xx-xx-xx-x-xxx-xxx-mkt.pdf
-The 220 / -01 SLM example is a single-row reference at 10.16 mm
-https://www.samtec.com/products/dwm
 """
 
 import argparse
@@ -41,9 +39,8 @@ SLM_TAIL_SIZE = (0.41, 0.51)
 SLM_MOUTH_SIZE = 0.76  # simplified clearance pockets for the fit envelope
 SLM_POCKET_DEPTH = 3.10  # trial, not a rated insertion depth
 
-TRIAL_BOARD_GAP = 10.0
-DWM_BODY_HEIGHT = TRIAL_BOARD_GAP - SLM_BODY_HEIGHT  # 5.43 mm original trial
-DWM_PRODUCT_BODY_HEIGHT = 5.334  # -210 specified shoulder
+BOARD_GAP = 10.0
+DWM_BODY_HEIGHT = 5.334  # -210 specified shoulder
 DWM_SPACER_HEIGHT = 2.54  # two insulators with exposed pins between them
 DWM_TAIL_LENGTH = 3.05
 DWM_TAIL_DIAMETER = 0.51
@@ -62,10 +59,8 @@ MARK = cq.Color(0.93, 0.93, 0.88)
 
 @dataclass(frozen=True)
 class Envelope:
-    reference: str
     columns: int
     socket: bool
-    product: bool = False
 
     @property
     def family(self):
@@ -74,25 +69,22 @@ class Envelope:
     @property
     def board(self):
         if self.socket:
-            return "Product_IO" if self.product else "Dev_v2"
+            return "Product_IO"
         return "Processing"
 
     @property
     def name(self):
-        if self.product:
-            return f"Product_2x{self.columns:02d}_{self.family}"
-        return f"Trial_{self.reference}_{self.family}"
+        return f"Product_2x{self.columns:02d}_{self.family}"
 
     @property
     def housing_length(self):
-        allowance = SLM_LENGTH_ALLOWANCE if self.socket or self.product else 0
-        return self.columns * PITCH_X + allowance
+        return self.columns * PITCH_X + SLM_LENGTH_ALLOWANCE
 
     @property
     def housing_height(self):
         if self.socket:
             return SLM_BODY_HEIGHT
-        return DWM_PRODUCT_BODY_HEIGHT if self.product else DWM_BODY_HEIGHT
+        return DWM_BODY_HEIGHT
 
     @property
     def tail_depth(self):
@@ -103,7 +95,7 @@ class Envelope:
         return SLM_BODY_HEIGHT if self.socket else DWM_CONTACT_HEIGHT
 
     def pins(self):
-        # The Dev v2 library land swaps the rows in its local XY frame.
+        # The socket land swaps the rows in its local XY frame.
         first_row = -PITCH_Y / 2 if self.socket else PITCH_Y / 2
         for column in range(self.columns):
             x = (column - (self.columns - 1) / 2) * PITCH_X
@@ -125,7 +117,7 @@ def cylinder(radius, zmin, zmax, x, y):
 def make_envelope(spec):
     assembly = cq.Assembly(name=f"{spec.name}_{spec.board}_FIT_ENVELOPE")
     pins = tuple(spec.pins())
-    upper_z = 0 if spec.socket else DWM_BODY_HEIGHT - DWM_SPACER_HEIGHT
+    upper_z = 0 if spec.socket else BOARD_GAP - SLM_BODY_HEIGHT - DWM_SPACER_HEIGHT
     plastic = box(spec.housing_length, BODY_WIDTH, upper_z, spec.housing_height)
     if spec.socket:
         mouths = [
@@ -203,20 +195,18 @@ def verify_step(spec, path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--product", action="store_true", help="Generate the 22/14/14 product models")
     parser.add_argument("--output-dir", type=Path, default=Path(__file__).resolve().parent)
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
 
-    socket_mouth = TRIAL_BOARD_GAP - SLM_BODY_HEIGHT
+    socket_mouth = BOARD_GAP - SLM_BODY_HEIGHT
     trial_overlap = DWM_CONTACT_HEIGHT - socket_mouth
-    if not 0 < trial_overlap < SLM_POCKET_DEPTH or not isclose(DWM_BODY_HEIGHT, socket_mouth, abs_tol=TOL):
-        raise ValueError("The illustrated connector geometry does not fit the trial board gap")
-    print(f"Nominal facing-board gap {TRIAL_BOARD_GAP:.2f} mm, illustrative overlap {trial_overlap:.2f} mm")
-    layouts = (("J1", 11), ("J2", 7)) if args.product else (("J1", 15), ("J2", 10))
-    for reference, columns in layouts:
+    if not 0 < trial_overlap < SLM_POCKET_DEPTH or DWM_BODY_HEIGHT > socket_mouth:
+        raise ValueError("The illustrated connector geometry does not fit the board gap")
+    print(f"Nominal facing-board gap {BOARD_GAP:.2f} mm, illustrative overlap {trial_overlap:.2f} mm")
+    for columns in (11, 7):  # J1 and the common J2/J3 body
         for socket in (False, True):
-            spec = Envelope(reference, columns, socket, product=args.product)
+            spec = Envelope(columns, socket)
             path = args.output_dir / f"{spec.name}.step"
             make_envelope(spec).export(str(path))
             path.write_bytes(b"\n".join(line.rstrip() for line in path.read_bytes().splitlines()) + b"\n")

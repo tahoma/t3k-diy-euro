@@ -13,7 +13,6 @@ import pcbnew
 ROOT = Path(__file__).resolve().parents[1]
 HARDWARE = ROOT / "hardware" / "eurorack"
 PANEL = ROOT / "hardware/panel/concept/wide-placement"
-PLACEMENT = HARDWARE / "cv-placement/two-board/wide-placement.json"
 
 COMMON = {
     "display": ("DS1230", None),
@@ -144,7 +143,7 @@ def main():
     parser.add_argument("--rear-geometry", type=Path, help="Write the registered rear-projection source")
     args = parser.parse_args()
     panel = panel_specs()
-    datum = json.loads(PLACEMENT.read_text())["panelDatum"]
+    datum = json.loads((PANEL / "layout-centers.json").read_text())["pcb_datum_mm"]
     failed = False
     projections = {}
     for variant, controls in (("mono", COMMON), ("stereo", COMMON | STEREO)):

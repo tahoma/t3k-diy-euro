@@ -281,7 +281,7 @@ def apertures(variant, common, model, layout, width, height):
             add_cutout(identifier, rounded_rect(x, y, *common["PRESET_window_mm"],
                                                 CUTOUT_RADIUS_MM, name))
         elif kind == "usb":
-            width_mm, height_mm = reversed(common["PROG_aperture_mm"])
+            width_mm, height_mm = common["PROG_aperture_mm"]
             add_cutout(identifier, rounded_rect(x, y, width_mm, height_mm, CUTOUT_RADIUS_MM, name))
             half_pitch = layout["prog_mount"]["screw_pitch_mm"] / 2
             for suffix, offset in (("left", -half_pitch), ("right", half_pitch)):

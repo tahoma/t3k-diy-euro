@@ -10,17 +10,22 @@ and the [native FR-4 faceplates](../../eurorack/front-panels/README.md).
 
 ## Source dimensions
 
-[Bottom-PROG datums](wide-placement/bottom-prog.json) set the shared vertical
-spacing, horizontal PROG, top PRESET group and jack rows.
-[Shared dimensions and artwork](wide-placement/layout-centers.json) supply
-panel widths, rack slots, wordmarks and the starting centers for the layout
-generator. The [Mono](mono-layout.json) and [Stereo](layout.json) templates
-supply the control inventory and modeled hardware envelopes.
+[Bottom-PROG datums](wide-placement/bottom-prog.json) set the control rows,
+columns, horizontal PROG mounting pitch and provisional stack dimensions.
+[Panel dimensions](wide-placement/layout-centers.json) supply the panel widths,
+rack slots, wordmarks, window sizes and the KiCad datum. The datum is the
+center of the panel's top edge in board coordinates. Apertures use width
+then height in millimetres.
+
+The [control inventory](controls.json) supplies the hardware envelopes, legends
+and drawing order. Mono omits the right channel and uses its own audio and
+bypass labels. The [layout generator](wide-placement/generate-bottom-prog.py)
+computes the centers for the sketches, mechanical checks and native faceplates.
 [Artwork sources](artwork/README.md) explain the label and wordmark geometry.
 
 ## Edit and regenerate
 
-From the repository root:
+Run these commands at the repository root.
 
 ```sh
 panel_artwork_dir=hardware/panel/concept/wide-placement

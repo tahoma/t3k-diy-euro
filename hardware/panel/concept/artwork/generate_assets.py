@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+from runpy import run_path
 import subprocess
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -46,38 +47,25 @@ def font_name(font: TTFont, name_id: int) -> str:
     return entries[0].toUnicode() if entries else ''
 
 
-def load_panel_model(path: Path) -> dict:
-    source = json.loads(path.read_text())
-    if 'base_model' not in source:
-        return source
-    model = load_panel_model(path.parent / source['base_model'])
-    excluded = set(source.get('inventory_exclude', []))
-    overrides = source.get('inventory_overrides', {})
-    model['inventory'] = [{**item, **overrides.get(item['id'], {})}
-                          for item in model['inventory'] if item['id'] not in excluded]
-    model.update({key: value for key, value in source.items()
-                  if key not in ('base_model', 'inventory_exclude', 'inventory_overrides')})
-    return model
-
-
 def active_panel_labels() -> tuple[list[str], set[str], set[str]]:
-    labels = {'MONO', 'STEREO', '- - -'}
+    """Derive only the printed legends from the same model as the faceplates."""
+    source = run_path(str(HERE.parent / 'wide-placement/generate-bottom-prog.py'))
+    baseline = source['read']('layout-centers.json')
+    study = source['read']('bottom-prog.json')
+    labels = set()
     condensed = set()
     compact = set()
-    for filename, layout_id in [('mono-layout.json', '6hp-mono'), ('layout.json', '8hp-compact')]:
-        model = load_panel_model(HERE.parent / filename)
-        inventory = {item['id']: item for item in model['inventory']}
-        layout = next(item for item in model['layouts'] if item['id'] == layout_id)
-        for placement in layout['placements']:
-            item = {**inventory[placement['id']], **placement}
-            label = item.get('label')
-            if label:
-                labels.add(label)
-                if item.get('label_style') == 'compact_print':
-                    compact.add(label)
-                if item.get('label_condensed', False):
-                    condensed.add(label)
-        labels.update(item['text'] for item in layout.get('annotations', []))
+    for variant in ('mono', 'stereo'):
+        model = source['panel_model'](variant, baseline, study)
+        for item in model['inventory']:
+            label = item['label']
+            if not label:
+                continue
+            labels.add(label)
+            if item['label_style'] == 'compact_print':
+                compact.add(label)
+            if item['label_style'] == 'condensed_print':
+                condensed.add(label)
     return sorted(labels), condensed, compact
 
 
@@ -191,7 +179,7 @@ def typeset_labels(font_path: Path, labels: list[str], condensed: set[str], comp
 def original_wordmark(svg_path: Path | None) -> bytes:
     face_pdf = ROOT / 'hardware/enclosure/face-artwork.pdf'
     converted = svg_path.read_bytes() if svg_path else subprocess.run(
-        ['pdftocairo', '-svg', str(face_pdf), '/dev/stdout'],
+        ['pdftocairo', '-svg', str(face_pdf), '-'],
         check=True, capture_output=True).stdout
     converted_root = ET.fromstring(converted)
     candidates = [element for element in list(converted_root)

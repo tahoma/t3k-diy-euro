@@ -8,7 +8,7 @@ toward the plug matches a top-mounted KiCad footprint at zero model transform.
 
 Qingpu WQP-WQP518MA manufacturer drawing, hosted by Tayda
 https://www.taydaelectronics.com/datasheets/files/w-qp-518ma_drawings.pdf
-Qingpu W-QP-NUT-H fit-coupon accessory dimensions, Tayda A-7899
+Qingpu W-QP-NUT-H nut dimensions, Tayda A-7899
 https://www.taydaelectronics.com/hex-nut-for-3-5mm-phone-jack.html
 Same Sky SJ3-350103A manufacturer drawing, page 2
 https://www.sameskydevices.com/product/resource/sj3-350103a.pdf#page=2

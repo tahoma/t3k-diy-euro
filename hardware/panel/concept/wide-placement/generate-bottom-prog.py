@@ -18,100 +18,92 @@ def read(name):
 
 
 def panel_model(variant, baseline, study):
+    """Use one set of working centers for the sketches, stack, KiCad and artwork."""
     wide = baseline[variant]
-    model = panel.load_model(HERE.parent / ("mono-layout.json" if variant == "mono" else "layout.json"))
-    (layout,) = model["layouts"]
-    rack = baseline["common"]["rack_mount"]
+    common = baseline["common"]
+    mono = variant == "mono"
+    model = json.loads((HERE.parent / "controls.json").read_text())
+    model["panel"]["height_mm"] = baseline["height_mm"]
+    for kind, window in (("usb", "PROG_aperture_mm"), ("display", "PRESET_window_mm")):
+        w, h = common[window]
+        model["envelopes"][kind]["front"].update(width_mm=w, height_mm=h)
+
+    inventory = {}
+    for item in model["inventory"]:
+        if mono and item.get("channel") == "r":
+            continue
+        if mono and "mono_label" in item:
+            item["label"] = item["mono_label"]
+        item["label_style"] = item.get(f"{variant}_style", "print")
+        inventory[item["id"]] = item
+    model["inventory"] = list(inventory.values())
+
+    rack = common["rack_mount"]
     assert len(rack["row_y_mm"]) == len(wide["rack_slot_width_mm"])
-    layout.update(id=variant, hp=wide["hp"])
-    layout["panel_mark"].update(wide["panel_mark"])
-    layout["rack_mount"] = {
-        **rack,
-        "slots": [(x, y, span) for y, span in zip(rack["row_y_mm"], wide["rack_slot_width_mm"])
-                  for x in wide["rack_slot_x_mm"]],
+    slots = [(x, y, span) for y, span in zip(rack["row_y_mm"], wide["rack_slot_width_mm"])
+             for x in wide["rack_slot_x_mm"]]
+    layout = {
+        "id": variant, "hp": wide["hp"],
+        "panel_mark": wide["panel_mark"],
+        "rack_mount": {**rack, "slots": slots},
+        "prog_mount": {
+            "screw_pitch_mm": study["prog_screw_pitch_mm"],
+            "illustrative_head_diameter_mm": common["PROG_head_diameter_mm"],
+        },
     }
-    layout["prog_mount"].update(horizontal=True, screw_pitch_mm=study["prog_screw_pitch_mm"])
-    indicator = model["envelopes"]["led"]
-    indicator["front"].update(width_mm=2.00, height_mm=2.00)
-    indicator["mounting"] = {"shape": "circle", "width_mm": 2.70, "height_mm": 2.70}
-    parameters = (
-        ("pot_drive", "pot_noise_gate", "pot_level"),
-        ("pot_bass", "pot_mid", "pot_treble"),
-    )
-    assert len(parameters) == len(study["parameter_rows_mm"])
-    pot_y = {
-        name: y
-        for row, y in zip(parameters, study["parameter_rows_mm"])
-        for name in row
-    }
-    jack_rows = study["signal_jack_rows_mm"]
-    jack_row_labels = (("parameter_cv", 6.50), ("eq_cv", 6.25))
-    assert len(parameters) == len(jack_row_labels)
-    cv_y = {
-        "cv_" + name.removeprefix("pot_"): (jack_rows[row], legend_offset)
-        for names, (row, legend_offset) in zip(parameters, jack_row_labels)
-        for name in names
-    }
-    assert all(len(row) == len(study["mono_parameter_columns_mm"]) for row in parameters)
-    mono_pot_x = {
-        name: x
-        for row in parameters
-        for name, x in zip(row, study["mono_parameter_columns_mm"])
-    }
-    preset_columns = study["preset_columns_mm"][variant]
-    jack_ids = {item["id"] for item in model["inventory"] if item["kind"] in panel.JACK_KINDS}
+    placements = {}
 
-    for part in layout["placements"]:
-        name = part["id"]
-        x, y = wide["centers"][name]
-        if "label_x_mm" in part:
-            part["label_x_mm"] = wide["label_centers"].get(name, x)
-        if name in jack_ids:
+    def place(name, x, y, label_y=None, label_x=None, **extra):
+        if name in placements:
+            raise ValueError(f"Duplicate {variant} placement for {name}")
+        part = {"id": name, "x_mm": x, "y_mm": y, **extra}
+        if inventory[name]["label"]:
+            assert label_y is not None
+            part.update(label_x_mm=x if label_x is None else label_x, label_y_mm=label_y)
+        if inventory[name]["kind"] in panel.JACK_KINDS:
             part["rotation_deg"] = -study["signal_jack_angle_deg"]
+        placements[name] = part
 
-        if name == "usb":
-            x, y = wide["width_mm"] / 2, study["prog_y_mm"]
-            part.update(rotation_deg=0, label_x_mm=x, label_y_mm=study["prog_label_y_mm"])
-        elif name in preset_columns:
-            x = preset_columns[name]
-            y = study["preset_display_y_mm"] if name == "display" else study["preset_control_y_mm"]
-            part.update(label_x_mm=x, label_y_mm=study["preset_label_y_mm"])
-        elif name in pot_y:
-            y = pot_y[name]
-            if variant == "mono":
-                x = mono_pot_x[name]
-            part.update(label_x_mm=x, label_y_mm=y + 8.40)
-        elif name in cv_y:
-            y, legend_offset = cv_y[name]
-            part["label_y_mm"] = y + legend_offset
-        elif name.startswith("audio_") or name == "cv_preset":
-            y = jack_rows["audio"]
-            if variant == "stereo":
-                x = study["stereo_audio_columns_mm"][name]
-                part["label_x_mm"] = x
-            part["label_y_mm"] = y + 6.55
-        elif name.startswith(("toggle_", "gate_", "led_")):
-            side = name[-1]
-            toggle_x = wide["centers"][f"toggle_{side}"][0]
-            gate_x = wide["centers"][f"gate_{side}"][0]
-            if variant == "mono":
-                center_x = wide["centers"]["cv_noise_gate"][0]
-                toggle_x = (wide["centers"]["cv_drive"][0] + center_x) / 2
-                gate_x = (center_x + wide["centers"]["cv_level"][0]) / 2
-            else:
-                center_x = (toggle_x + gate_x) / 2
-            y = study["bypass_row_y_mm"]
-            if name.startswith("gate_"):
-                x = gate_x
-            elif name.startswith("led_"):
-                x = center_x - study["bypass_led_toward_toggle_mm"]
-                part["label"] = ""
-            else:
-                x = toggle_x
-                part.update(rotation_deg=study["bypass_toggle_angle_deg"],
-                            label_x_mm=center_x, label_y_mm=study["bypass_legend_y_mm"])
+    for name, x in study["preset_columns_mm"][variant].items():
+        y = study["preset_display_y_mm"] if name == "display" else study["preset_control_y_mm"]
+        place(name, x, y, study["preset_label_y_mm"])
 
-        part.update(x_mm=x, y_mm=y)
+    rows = (("drive", "noise_gate", "level"), ("bass", "mid", "treble"))
+    jacks = study["signal_jack_rows_mm"]
+    pot_x = study["parameter_columns_mm"][variant]
+    cv_x = study["cv_columns_mm"][variant]
+    jack_rows = (("parameter_cv", 6.50), ("eq_cv", 6.25))
+    assert len(rows) == len(study["parameter_rows_mm"]) == len(jack_rows)
+    assert all(len(row) == len(pot_x) == len(cv_x) for row in rows)
+    for names, pot_y, (row, offset) in zip(rows, study["parameter_rows_mm"], jack_rows):
+        for key, x, jack_x in zip(names, pot_x, cv_x):
+            place(f"pot_{key}", x, pot_y, pot_y + 8.40)
+            place(f"cv_{key}", jack_x, jacks[row], jacks[row] + offset)
+
+    if mono:
+        audio = dict(zip(("audio_in_l", "cv_preset", "audio_out_l"), cv_x))
+        # Center the toggle and jack between adjacent signal columns.
+        pairs = {"l": ((cv_x[0] + cv_x[1]) / 2, cv_x[1], (cv_x[1] + cv_x[2]) / 2)}
+    else:
+        audio = study["stereo_audio_columns_mm"]
+        pairs = {}
+        for side in ("l", "r"):
+            left, right = audio[f"audio_in_{side}"], audio[f"audio_out_{side}"]
+            pairs[side] = (left, (left + right) / 2, right)
+    for name, x in audio.items():
+        place(name, x, jacks["audio"], jacks["audio"] + 6.55)
+    for side, (toggle, center, gate) in pairs.items():
+        y = study["bypass_row_y_mm"]
+        place(f"toggle_{side}", toggle, y, study["bypass_legend_y_mm"], center,
+              rotation_deg=study["bypass_toggle_angle_deg"])
+        place(f"led_{side}", center - study["bypass_led_toward_toggle_mm"], y)
+        place(f"gate_{side}", gate, y)
+
+    place("usb", wide["width_mm"] / 2, study["prog_y_mm"], study["prog_label_y_mm"])
+    order = model["draw_order"][variant]
+    assert placements.keys() == inventory.keys() == set(order) and len(order) == len(placements)
+    layout["placements"] = [placements[name] for name in order]
+    model["layouts"] = [layout]
     return model
 
 
@@ -121,6 +113,7 @@ def render_variant(variant, baseline, study, x_offset):
     wide = baseline[variant]
 
     report = panel.diagnostic(model, layout)
+    assert report["panel_width_mm"] == wide["width_mm"]
     assert not report["inventory_errors"]
     for face in ("front", "mounting"):
         result = report["layers"][face]

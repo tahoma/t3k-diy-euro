@@ -28,22 +28,6 @@ SVG_DEFS = '<defs><linearGradient id="metal" x1="0" x2="1" y1="0" y2="0"><stop s
 SVG_STYLE = '<style>text{font-family:Arial,Helvetica,sans-serif;fill:#273b4a}.rear-envelopes,.access-envelopes,.cable-envelopes{pointer-events:none}</style>'
 
 
-def load_model(path):
-    """Allow comparison studies to reuse the original component envelopes."""
-    source = json.loads(path.read_bytes())
-    if "base_model" not in source:
-        return source
-    model = load_model(path.parent / source["base_model"])
-    model.update({k: v for k, v in source.items()
-                  if k not in ("base_model", "inventory_exclude", "inventory_overrides", "additional_assumptions")})
-    excluded = set(source.get("inventory_exclude", []))
-    overrides = source.get("inventory_overrides", {})
-    model["inventory"] = [{**item, **overrides.get(item["id"], {})}
-                          for item in model["inventory"] if item["id"] not in excluded]
-    model["assumptions"] = model["assumptions"] + source.get("additional_assumptions", [])
-    return model
-
-
 def shape(item, envelope, layer):
     spec = envelope.get(layer)
     if spec is None:
@@ -57,9 +41,6 @@ def shape(item, envelope, layer):
     cx = item["x_mm"] + dx * math.cos(angle) - dy * math.sin(angle)
     cy = item["y_mm"] + dx * math.sin(angle) + dy * math.cos(angle)
     w, h = spec["width_mm"], spec["height_mm"]
-    if layer == "front":
-        w = item.get("front_width_mm", w)
-        h = item.get("front_height_mm", h)
     if item.get("rotation_deg", 0) % 180 == 90:
         w, h = h, w
     return {"shape": spec["shape"], "x": cx, "y": cy, "w": w, "h": h}
@@ -148,10 +129,8 @@ def diagnostic(model, layout):
     return {"id": layout["id"], "hp": layout["hp"], "panel_width_mm": width, "panel_height_mm": height,
             "inventory_errors": errors, "required_inventory": dict(sorted(required_kinds.items())), "optional_inventory": dict(sorted(optional_kinds.items())),
             "required_signal_jacks": sum(required_kinds[k] for k in ("cv", "audio", "gate")), "layers": results,
-            "minimum_jack_row_pitch_mm": layout.get("jack_row_pitch_mm"),
             "knob_diameter_sensitivity_mm": [8.0, 8.5, 10.0],
-            "manufacturing_fit_verified": False, "depth_cable_routing_verified": False,
-            "notes": layout["notes"]}
+            "manufacturing_fit_verified": False, "depth_cable_routing_verified": False}
 
 
 def xml_shape(s, attrs):
@@ -177,9 +156,7 @@ def label_artwork():
     return json.loads((HERE / 'artwork' / 'arial-narrow-labels.json').read_text())
 
 
-def panel_text(layout, x, y, value, size=1.5, anchor='middle', extra='', *, style='print'):
-    if layout.get('artwork_style') != 'pedal':
-        return text(x, y, value, size, anchor, extra)
+def panel_text(x, y, value, *, extra='', style='print'):
     artwork = label_artwork()
     if value not in artwork['labels']:
         raise ValueError(f'Missing outlined label {value!r}; regenerate the panel label artwork')
@@ -189,7 +166,7 @@ def panel_text(layout, x, y, value, size=1.5, anchor='middle', extra='', *, styl
     scale = (print_metrics['cap_height_mm'] - stroke_mm) / artwork['cap_height']
     stroke = stroke_mm / scale
     width = label['ink_width']
-    offset = stroke / 2 + {'middle': -width / 2, 'end': -width, 'start': 0}[anchor]
+    offset = (stroke - width) / 2
     return (f'<g class="panel-label" aria-label="{html.escape(value, quote=True)}" {extra}>'
             f'<title>{html.escape(value)}</title>'
             f'<g transform="translate({x:.3f} {y:.3f}) scale({scale:.9f} {-scale:.9f})">'
@@ -225,12 +202,12 @@ def rack_mount_mask(mask_id, width, height, rack):
 
 
 def panel_wordmark(anchor_x, mark):
-    artwork_file = mark.get('wordmark_svg', 't3k-panel-wordmark.svg')
+    artwork_file = mark['wordmark_svg']
     viewbox, source_width, source_height, inner = wordmark_artwork(artwork_file)
     name = html.escape(mark['name'], quote=True)
     width = mark['wordmark_width_mm']
     height = width * source_height / source_width
-    left_x = anchor_x - (width / 2 if mark.get('align') == 'center' else width)
+    left_x = anchor_x - width / 2
     top_y = mark['name_y_mm'] - height
     return (f'<svg class="pedal-wordmark" aria-label="{name}" x="{left_x:.3f}" '
             f'y="{top_y:.3f}" width="{width:.3f}" height="{height:.3f}" '
@@ -239,101 +216,74 @@ def panel_wordmark(anchor_x, mark):
 
 def panel_svg(model, layout, diag, x=0, y=0):
     width, height = diag["panel_width_mm"], diag["panel_height_mm"]
-    pedal = layout.get("artwork_style") == "pedal"
-    panel_fill = "#231f20" if pedal else "url(#metal)"
-    encoder_ink = PANEL_INK if pedal else "#b9d9d5"
-    panel_class = "panel-study pedal-art" if pedal else "panel-study"
+    panel_fill = "#231f20"
+    encoder_ink = PANEL_INK
+    panel_class = "panel-study pedal-art"
     inv = {i["id"]: i for i in model["inventory"]}
     ps = [{**inv[p["id"]], **p} for p in layout["placements"]]
     out = [f'<g id="{layout["id"]}" transform="translate({x},{y})" class="{panel_class}">']
-    rack_mount = layout.get('rack_mount')
-    mask = ''
-    if rack_mount:
-        mask_id = f'rack-front-{layout["id"]}'
-        out.append(rack_mount_mask(mask_id, width, height, rack_mount))
-        mask = f' mask="url(#{mask_id})"'
+    mask_id = f'rack-front-{layout["id"]}'
+    out.append(rack_mount_mask(mask_id, width, height, layout["rack_mount"]))
     out.append(f'<rect width="{width}" height="{height}" rx="0.65" fill="{panel_fill}" '
-               f'stroke="#82919c" stroke-width="0.25"{mask}/>')
-    if not rack_mount:
-        out.append('<g class="mounting-reference" fill="#d3dbe1" stroke="#7d8b96" stroke-width="0.18">')
-        for my in (3, height - 3):
-            out.append(f'<rect x="4.8" y="{my-1.5}" width="5.4" height="3" rx="1.5"/>')
-        out.append('</g>')
-    if mount := layout.get('prog_mount'):
-        port = next(p for p in ps if p['id'] == 'usb')
-        px, py = port['x_mm'], port['y_mm']
-        pitch = mount['screw_pitch_mm']
-        head_radius = mount['illustrative_head_diameter_mm'] / 2
-        out.append(f'<g class="prog-screw-heads" aria-label="Screw heads at {pitch:g} mm pitch">')
-        for offset in (-pitch / 2, pitch / 2):
-            sx, sy = (px + offset, py) if mount.get('horizontal') else (px, py + offset)
-            out.append(f'<circle cx="{sx}" cy="{sy}" r="{head_radius}" fill="#9b9896"/>'
-                       f'<path d="M {sx-0.85} {sy} h1.7 M {sx} {sy-0.85} v1.7" '
-                       'fill="none" stroke="#3d3a39" stroke-width="0.25"/>')
-        out.append('</g>')
-    mark = layout.get('panel_mark')
-    if mark:
-        centered = mark.get('align') == 'center'
-        mx = width / 2 if centered else width - mark['right_inset_mm']
-        anchor = 'middle' if centered else 'end'
-        out.append('<g class="panel-mark">')
-        if pedal:
-            out.append(panel_wordmark(mx, mark))
-        else:
-            out.append(text(mx, mark['name_y_mm'], mark['name'], mark['name_size_mm'],
-                            anchor, 'font-weight="700" letter-spacing="0.2"'))
-        if 'variant' in mark:
-            out.append(panel_text(layout, mx, mark['variant_y_mm'], mark['variant'], mark['variant_size_mm'],
-                                  anchor, 'font-weight="650" letter-spacing="0.2"'))
-        out.append('</g>')
-    else:
-        out.append(text(width / 2, 7.7, model.get('panel_legend', 'T3K  /  STEREO'), 1.65,
-                        extra='font-weight="700" letter-spacing="0.25"'))
-    if pedal:
-        # Place the stroke centerline half a stroke outside the nut circle.
-        # The half-step angle keeps the top and bottom sides horizontal.
-        inradius = (TRIAL_JACK_NUT_DIAMETER_MM + JACK_OUTLINE_WIDTH_MM) / 2
-        for kind, sides in (('audio', 4), ('gate', 8)):
-            step = math.tau / sides
-            radius = inradius / math.cos(step / 2)
-            vertices = [(radius * math.cos((i + 0.5) * step),
-                         radius * math.sin((i + 0.5) * step)) for i in range(sides)]
-            out.append(f'<g class="{kind}-jack-art" fill="none" stroke="{PANEL_INK}" '
-                       f'stroke-width="{JACK_OUTLINE_WIDTH_MM}">')
-            for p in ps:
-                if p['kind'] != kind or p.get('optional', False):
-                    continue
-                x, y = p['x_mm'], p['y_mm']
-                jack_id = p['id']
-                if jack_id.startswith('audio_out_'):
-                    # Keep the outlined square's outer footprint and leave the nut area unprinted.
-                    edge = inradius + JACK_OUTLINE_WIDTH_MM / 2
-                    nut_radius = TRIAL_JACK_NUT_DIAMETER_MM / 2
-                    square = (f'M {x-edge:.4f} {y-edge:.4f} h {2*edge:.4f} '
-                              f'v {2*edge:.4f} h {-2*edge:.4f} Z')
-                    relief_arc = f'a {nut_radius:.4f} {nut_radius:.4f} 0 1 0'
-                    relief = (f'M {x-nut_radius:.4f} {y:.4f} {relief_arc} {2*nut_radius:.4f} 0 '
-                              f'{relief_arc} {-2*nut_radius:.4f} 0 Z')
-                    out.append(f'<path data-component="{jack_id}" d="{square} {relief}" '
-                               f'fill="{PANEL_INK}" fill-rule="evenodd" stroke="none"/>')
-                else:
-                    points = ' '.join(f'{x+dx:.4f},{y+dy:.4f}' for dx, dy in vertices)
-                    out.append(f'<polygon data-component="{jack_id}" points="{points}"/>')
-            out.append('</g>')
+               f'stroke="#82919c" stroke-width="0.25" mask="url(#{mask_id})"/>')
+    mount = layout["prog_mount"]
+    port = next(p for p in ps if p["id"] == "usb")
+    px, py = port["x_mm"], port["y_mm"]
+    pitch = mount["screw_pitch_mm"]
+    head_radius = mount["illustrative_head_diameter_mm"] / 2
+    out.append(f'<g class="prog-screw-heads" aria-label="Screw heads at {pitch:g} mm pitch">')
+    for sx in (px - pitch / 2, px + pitch / 2):
+        out.append(f'<circle cx="{sx}" cy="{py}" r="{head_radius}" fill="#9b9896"/>'
+                   f'<path d="M {sx-0.85} {py} h1.7 M {sx} {py-0.85} v1.7" '
+                   'fill="none" stroke="#3d3a39" stroke-width="0.25"/>')
+    out.append('</g>')
+    out.append('<g class="panel-mark">')
+    out.append(panel_wordmark(width / 2, layout["panel_mark"]))
+    out.append('</g>')
+    # Place the stroke centerline half a stroke outside the nut circle.
+    # The half-step angle keeps the top and bottom sides horizontal.
+    inradius = (TRIAL_JACK_NUT_DIAMETER_MM + JACK_OUTLINE_WIDTH_MM) / 2
+    for kind, sides in (('audio', 4), ('gate', 8)):
+        step = math.tau / sides
+        radius = inradius / math.cos(step / 2)
+        vertices = [(radius * math.cos((i + 0.5) * step),
+                     radius * math.sin((i + 0.5) * step)) for i in range(sides)]
+        out.append(f'<g class="{kind}-jack-art" fill="none" stroke="{PANEL_INK}" '
+                   f'stroke-width="{JACK_OUTLINE_WIDTH_MM}">')
         for p in ps:
-            if p['kind'] != 'encoder' or p.get('optional', False):
+            if p['kind'] != kind or p.get('optional', False):
                 continue
-            washer = shape(p, model['envelopes'][p['kind']], 'mounting')
-            x, y = washer['x'], washer['y']
-            inner_radius = washer['w'] / 2 + 0.40
-            outer_radius = inner_radius + 0.85
-            # A solid upper half-annulus with flat ends on the shaft centerline.
-            out.append(f'<path class="encoder-upper-outline" data-component="{p["id"]}" '
-                       f'd="M {x-outer_radius:.4f} {y:.4f} '
-                       f'A {outer_radius:.4f} {outer_radius:.4f} 0 0 1 {x+outer_radius:.4f} {y:.4f} '
-                       f'L {x+inner_radius:.4f} {y:.4f} '
-                       f'A {inner_radius:.4f} {inner_radius:.4f} 0 0 0 {x-inner_radius:.4f} {y:.4f} Z" '
-                       f'fill="{PANEL_INK}"/>')
+            x, y = p['x_mm'], p['y_mm']
+            jack_id = p['id']
+            if jack_id.startswith('audio_out_'):
+                # Keep the outlined square's outer footprint and leave the nut area unprinted.
+                edge = inradius + JACK_OUTLINE_WIDTH_MM / 2
+                nut_radius = TRIAL_JACK_NUT_DIAMETER_MM / 2
+                square = (f'M {x-edge:.4f} {y-edge:.4f} h {2*edge:.4f} '
+                          f'v {2*edge:.4f} h {-2*edge:.4f} Z')
+                relief_arc = f'a {nut_radius:.4f} {nut_radius:.4f} 0 1 0'
+                relief = (f'M {x-nut_radius:.4f} {y:.4f} {relief_arc} {2*nut_radius:.4f} 0 '
+                          f'{relief_arc} {-2*nut_radius:.4f} 0 Z')
+                out.append(f'<path data-component="{jack_id}" d="{square} {relief}" '
+                           f'fill="{PANEL_INK}" fill-rule="evenodd" stroke="none"/>')
+            else:
+                points = ' '.join(f'{x+dx:.4f},{y+dy:.4f}' for dx, dy in vertices)
+                out.append(f'<polygon data-component="{jack_id}" points="{points}"/>')
+        out.append('</g>')
+    for p in ps:
+        if p['kind'] != 'encoder' or p.get('optional', False):
+            continue
+        washer = shape(p, model['envelopes'][p['kind']], 'mounting')
+        x, y = washer['x'], washer['y']
+        inner_radius = washer['w'] / 2 + 0.40
+        outer_radius = inner_radius + 0.85
+        # A solid upper half-annulus with flat ends on the shaft centerline.
+        out.append(f'<path class="encoder-upper-outline" data-component="{p["id"]}" '
+                   f'd="M {x-outer_radius:.4f} {y:.4f} '
+                   f'A {outer_radius:.4f} {outer_radius:.4f} 0 0 1 {x+outer_radius:.4f} {y:.4f} '
+                   f'L {x+inner_radius:.4f} {y:.4f} '
+                   f'A {inner_radius:.4f} {inner_radius:.4f} 0 0 0 {x-inner_radius:.4f} {y:.4f} Z" '
+                   f'fill="{PANEL_INK}"/>')
     for layer, cls in LAYERS.items():
         display = ' style="display:none"' if layer in ("rear", "access", "cable") else ""
         out.append(f'<g class="{cls}"{display}>')
@@ -345,24 +295,17 @@ def panel_svg(model, layout, diag, x=0, y=0):
                 continue
             if layer == "front":
                 kind = p["kind"]
-                if pedal and kind in JACK_KINDS:
+                if kind in JACK_KINDS:
                     # Include the visible edge stroke in the trial nut diameter.
                     s['w'] = s['h'] = TRIAL_JACK_NUT_DIAMETER_MM - FRONT_CONTROL_EDGE_MM
-                color = '#202d38' if kind in ('pot', 'encoder') else '#eef1f3'
-                if kind == 'display': color = '#182b31'
-                if kind == 'usb': color = '#344552'
-                if kind == 'led': color = '#4a9f93'
-                if kind == 'recovery': color = '#4b5d68'
-                if pedal:
-                    color = {'pot': '#111112', 'encoder': '#111112', 'display': '#080e0b',
-                             'usb': '#090909', 'cv': '#bcbab8', 'audio': '#bcbab8',
-                             'gate': '#bcbab8'}.get(kind, color)
-                edge = '#94908e' if pedal else '#344653'
+                color = {"pot": "#111112", "encoder": "#111112", "display": "#080e0b",
+                         "usb": "#090909", "cv": "#bcbab8", "audio": "#bcbab8",
+                         "gate": "#bcbab8", "led": "#4a9f93", "toggle": "#eef1f3"}[kind]
+                edge = "#94908e"
                 attrs = f'fill="{color}" stroke="{edge}" stroke-width="{FRONT_CONTROL_EDGE_MM}"'
             elif layer == 'mounting':
                 if p['kind'] not in ('pot', 'encoder'): continue
-                attrs = ('fill="#302d2e" stroke="#777173" stroke-width="0.18"' if pedal else
-                         'fill="#c7d0d7" stroke="#768793" stroke-width="0.18"')
+                attrs = 'fill="#302d2e" stroke="#777173" stroke-width="0.18"'
             else:
                 color = {'rear':'#da6b35','access':'#4582a4','cable':'#a765a6'}[layer]
                 attrs = f'fill="{color}" fill-opacity="0.08" stroke="{color}" stroke-width="0.22" stroke-dasharray="0.8 0.55"'
@@ -382,16 +325,13 @@ def panel_svg(model, layout, diag, x=0, y=0):
         elif kind in JACK_KINDS:
             out.append(f'<circle cx="{px}" cy="{py}" r="2.2" fill="#1d2b35" stroke="#91a1ac" stroke-width="0.35"/><circle cx="{px}" cy="{py}" r="1.43" fill="#080f16"/>')
         elif kind == 'display':
-            if p.get('display_digits') == 2:
-                # Illustrate preset 42 with two 6 mm seven-segment digits.
-                out.append(f'<g class="preset-readout" aria-label="42" transform="translate({px} {py})" '
-                           'fill="none" stroke="#a4d0c2" stroke-width="0.64">')
-                out.append('<path d="M-4.65,-2.35 V-0.33 M-1.04,-2.35 V-0.33 '
-                           'M-4.32,0 H-1.36 M-1.04,0.33 V2.35"/>')
-                out.append('<path d="M1.36,-2.68 H4.32 M4.65,-2.35 V-0.33 '
-                           'M1.36,0 H4.32 M1.04,0.33 V2.35 M1.36,2.68 H4.32"/></g>')
-            else:
-                out.append(text(px,py+1.2,'- - -',2.8,extra='style="fill:#a4d0c2" font-family="monospace" letter-spacing="0.5"'))
+            # Illustrate preset 42 with two 6 mm seven-segment digits.
+            out.append(f'<g class="preset-readout" aria-label="42" transform="translate({px} {py})" '
+                       'fill="none" stroke="#a4d0c2" stroke-width="0.64">')
+            out.append('<path d="M-4.65,-2.35 V-0.33 M-1.04,-2.35 V-0.33 '
+                       'M-4.32,0 H-1.36 M-1.04,0.33 V2.35"/>')
+            out.append('<path d="M1.36,-2.68 H4.32 M4.65,-2.35 V-0.33 '
+                       'M1.36,0 H4.32 M1.04,0.33 V2.35 M1.36,2.68 H4.32"/></g>')
         elif kind == 'toggle':
             angle = p.get('rotation_deg', 0)
             out.append(f'<circle cx="{px}" cy="{py}" r="1.7" fill="#a8b5bf" stroke="#506571" stroke-width="0.2"/>'
@@ -399,18 +339,9 @@ def panel_svg(model, layout, diag, x=0, y=0):
                        'stroke="#324650" stroke-width="1.1" stroke-linecap="round"/>')
         label = p.get('label', '')
         if label:
-            ly = p.get('label_y_mm', py-6.2)
-            lx=p.get('label_x_mm',px)
-            rotation=p.get('label_rotation_deg',0)
-            extra=f'font-weight="650" transform="rotate({rotation} {lx} {ly})"'
-            if kind=='led' and p.get('label_inside_lens',False): extra+=' style="fill:#f4fcf8"'
-            out.append(panel_text(
-                layout, lx, ly, label, p.get('label_size_mm', 1.35), extra=extra,
-                style=p.get('label_style', 'condensed_print' if p.get('label_condensed') else 'print'),
-            ))
-    for annotation in layout.get('annotations',[]):
-        ax,ay=annotation['x_mm'],annotation['y_mm']
-        out.append(panel_text(layout,ax,ay,annotation['text'],annotation.get('size_mm',1.2),extra=f'transform="rotate({annotation.get("rotation_deg",0)} {ax} {ay})"'))
+            lx, ly = p["label_x_mm"], p["label_y_mm"]
+            extra = f'font-weight="650" transform="rotate(0 {lx} {ly})"'
+            out.append(panel_text(lx, ly, label, extra=extra, style=p["label_style"]))
     out.append('</g>')
     out.append('<g class="optional-reservations">')
     for p in ps:

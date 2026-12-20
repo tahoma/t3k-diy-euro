@@ -1,0 +1,128 @@
+{
+  "units": "mm",
+  "panel": {
+    "hp_pitch_mm": 5.08,
+    "width_clearance_mm": 0.3,
+    "illustrative_rail_band_mm": 6
+  },
+  "sources": [
+    {
+      "url": "https://doepfer.de/a100_man/a100m_e.htm",
+      "use": "HP pitch and 128.5 mm panel height."
+    },
+    {
+      "url": "https://www.thonk.co.uk/shop/micro-knobs/",
+      "use": "A real 7.7 mm Micro T18 knob supports the illustrated 8-10 mm micro-knob range; no part is selected."
+    },
+    {
+      "url": "https://www.thonk.co.uk/wp-content/uploads/2018/07/Thonkiconn_Jack_Datasheet-new.jpg",
+      "use": "Candidate jack rear projection: 9 x 10.5 mm, extending 6 mm above and 4.5 mm below the axis. The 8.7 mm nut is an assumption."
+    },
+    {
+      "url": "https://www.thonk.co.uk/wp-content/uploads/2017/12/Alpha-9mm-Vertical-T18-RD901F-40-15K-B50K-0057.pdf",
+      "use": "Candidate pot body: 9.5 x 11.35 mm; tab span: 12 +/-0.5 mm; washer: 12 mm diameter. No part is selected."
+    }
+  ],
+  "assumptions": [
+    "The pot and jack envelopes screen access and hardware in plan. The visible jack nut is 7.8 mm. Check rack hardware and patch clearance with real parts.",
+    "The rear USB projection is illustrative. The under-Seed sizing path in bottom-prog.json needs an exact stocked cable under #21.",
+    "The display window and PROG opening share their dimensions with the native FR-4 plate generator."
+  ],
+  "envelopes": {
+    "pot": {
+      "front": {"shape": "circle", "width_mm": 8.5, "height_mm": 8.5},
+      "mounting": {"shape": "circle", "width_mm": 12, "height_mm": 12},
+      "rear": {"shape": "rect", "width_mm": 12.5, "height_mm": 11.35},
+      "access": {"shape": "circle", "width_mm": 16, "height_mm": 16},
+      "assumption": "8.5 mm knob and 12 mm candidate washer. The rear uses a conservative 12.5 mm maximum tab-span bounding box over the full 11.35 mm body height; the body itself is 9.5 x 11.35 mm."
+    },
+    "cv": {
+      "front": {"shape": "circle", "width_mm": 8.7, "height_mm": 8.7},
+      "rear": {"shape": "rect", "width_mm": 9, "height_mm": 10.5, "dy_mm": -0.75},
+      "access": {"shape": "circle", "width_mm": 12, "height_mm": 12}
+    },
+    "audio": {
+      "front": {"shape": "circle", "width_mm": 8.7, "height_mm": 8.7},
+      "rear": {"shape": "rect", "width_mm": 9, "height_mm": 10.5, "dy_mm": -0.75},
+      "access": {"shape": "circle", "width_mm": 12, "height_mm": 12}
+    },
+    "gate": {
+      "front": {"shape": "circle", "width_mm": 8.7, "height_mm": 8.7},
+      "rear": {"shape": "rect", "width_mm": 9, "height_mm": 10.5, "dy_mm": -0.75},
+      "access": {"shape": "circle", "width_mm": 12, "height_mm": 12}
+    },
+    "toggle": {
+      "front": {"shape": "rect", "width_mm": 6, "height_mm": 7},
+      "rear": {"shape": "rect", "width_mm": 7, "height_mm": 10},
+      "access": {"shape": "circle", "width_mm": 10, "height_mm": 10}
+    },
+    "led": {
+      "front": {"shape": "circle", "width_mm": 2.0, "height_mm": 2.0},
+      "rear": {"shape": "rect", "width_mm": 3, "height_mm": 3},
+      "mounting": {"shape": "circle", "width_mm": 2.7, "height_mm": 2.7}
+    },
+    "display": {
+      "front": {"shape": "rect"},
+      "rear": {"shape": "rect", "width_mm": 20, "height_mm": 10},
+      "access": {"shape": "rect", "width_mm": 20, "height_mm": 10}
+    },
+    "usb": {
+      "front": {"shape": "rect"},
+      "rear": {"shape": "rect", "width_mm": 12, "height_mm": 16},
+      "access": {"shape": "rect", "width_mm": 12, "height_mm": 10},
+      "cable": {"shape": "rect", "width_mm": 16, "height_mm": 26, "dy_mm": 9}
+    },
+    "encoder": {
+      "front": {"shape": "circle", "width_mm": 8.5, "height_mm": 8.5},
+      "mounting": {"shape": "circle", "width_mm": 12, "height_mm": 12},
+      "rear": {"shape": "rect", "width_mm": 13, "height_mm": 14},
+      "access": {"shape": "circle", "width_mm": 16, "height_mm": 16},
+      "assumption": "Illustrative rear projection and mounting circle. Check the fitted encoder, washer, shaft, push travel and assembly in #20 and #107."
+    }
+  },
+  "inventory": [
+    {"id": "pot_drive", "kind": "pot", "label": "GAIN", "pair": "drive"},
+    {"id": "cv_drive", "kind": "cv", "label": "GAIN.CV", "pair": "drive", "mono_style": "compact_print", "stereo_style": "condensed_print"},
+    {"id": "pot_level", "kind": "pot", "label": "VOL", "pair": "level"},
+    {"id": "cv_level", "kind": "cv", "label": "VOL.CV", "pair": "level", "mono_style": "compact_print", "stereo_style": "condensed_print"},
+    {"id": "pot_bass", "kind": "pot", "label": "LOW", "pair": "bass"},
+    {"id": "cv_bass", "kind": "cv", "label": "LOW.CV", "pair": "bass", "mono_style": "condensed_print"},
+    {"id": "pot_mid", "kind": "pot", "label": "MID", "pair": "mid"},
+    {"id": "cv_mid", "kind": "cv", "label": "MID.CV", "pair": "mid", "mono_style": "condensed_print"},
+    {"id": "pot_treble", "kind": "pot", "label": "HIGH", "pair": "treble"},
+    {"id": "cv_treble", "kind": "cv", "label": "HIGH.CV", "pair": "treble", "mono_style": "condensed_print"},
+    {"id": "pot_noise_gate", "kind": "pot", "label": "THLD", "pair": "noise_gate"},
+    {"id": "cv_noise_gate", "kind": "cv", "label": "THLD.CV", "pair": "noise_gate", "mono_style": "compact_print", "stereo_style": "condensed_print"},
+    {"id": "pot_preset", "kind": "encoder", "label": "SEL", "pair": "preset"},
+    {"id": "cv_preset", "kind": "cv", "label": "SEL.CV", "pair": "preset", "mono_style": "condensed_print"},
+    {"id": "audio_in_l", "kind": "audio", "label": "IN.L", "channel": "l", "mono_label": "IN", "mono_style": "condensed_print", "stereo_style": "condensed_print"},
+    {"id": "audio_in_r", "kind": "audio", "label": "IN.R", "channel": "r", "stereo_style": "condensed_print"},
+    {"id": "audio_out_l", "kind": "audio", "label": "OUT.L", "channel": "l", "mono_label": "OUT", "mono_style": "condensed_print", "stereo_style": "condensed_print"},
+    {"id": "audio_out_r", "kind": "audio", "label": "OUT.R", "channel": "r", "stereo_style": "condensed_print"},
+    {"id": "gate_l", "kind": "gate", "label": "", "channel": "l"},
+    {"id": "toggle_l", "kind": "toggle", "label": "BYP.L", "channel": "l", "mono_label": "BYP"},
+    {"id": "led_l", "kind": "led", "label": "", "channel": "l"},
+    {"id": "gate_r", "kind": "gate", "label": "", "channel": "r"},
+    {"id": "toggle_r", "kind": "toggle", "label": "BYP.R", "channel": "r"},
+    {"id": "led_r", "kind": "led", "label": "", "channel": "r"},
+    {"id": "display", "kind": "display", "label": "PRESET"},
+    {"id": "usb", "kind": "usb", "label": "PROG"}
+  ],
+  "draw_order": {
+    "mono": [
+      "pot_drive", "pot_level", "pot_bass", "pot_mid", "pot_treble",
+      "pot_noise_gate", "pot_preset", "display", "usb", "cv_drive",
+      "cv_level", "cv_noise_gate", "cv_bass", "cv_mid", "cv_treble",
+      "cv_preset", "audio_in_l", "audio_out_l", "toggle_l", "gate_l",
+      "led_l"
+    ],
+    "stereo": [
+      "pot_drive", "pot_level", "pot_noise_gate", "pot_bass", "pot_mid",
+      "pot_treble", "pot_preset", "cv_preset", "display", "usb",
+      "cv_drive", "cv_level", "cv_noise_gate", "cv_bass", "cv_mid",
+      "cv_treble", "audio_in_l", "audio_in_r", "audio_out_l", "audio_out_r",
+      "toggle_l", "gate_l", "led_l", "toggle_r", "gate_r",
+      "led_r"
+    ]
+  }
+}

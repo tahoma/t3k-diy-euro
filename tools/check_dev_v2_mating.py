@@ -18,10 +18,6 @@ THREE_MATE_CONTACTS = {
     'J2': tuple(f'J1.{pin}' for pin in (1, 2, 3, 4, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16)),
     'J3': tuple(f'J1.{pin}' for pin in range(17, 31)),
 }
-TWO_MATE_CONTACTS = {
-    'J1': tuple(f'J1.{pin}' for pin in range(1, 31)),
-    'J2': tuple(f'J2.{pin}' for pin in range(1, 21)),
-}
 PRODUCT_RESERVED = {
     f'J1.{pin}': None for pin in (*range(18, 26), 28, 30)
 }
@@ -29,16 +25,6 @@ MONO_CONTACTS = {
     **PRODUCT_RESERVED, 'J1.15': None, 'J1.17': None,
     'J2.3': 'AGND', 'J2.7': None,
 }
-
-
-def contacts_for(board):
-    j1 = board.FindFootprintByReference('J1')
-    count = len(list(j1.Pads())) if j1 is not None else 0
-    if count == 22:
-        return THREE_MATE_CONTACTS
-    if count == 30:
-        return TWO_MATE_CONTACTS
-    raise ValueError('Expected a 22-contact product or 30-contact trial J1')
 
 
 def pads_for(board, reference, layer, count):
@@ -68,12 +54,8 @@ def mating_position(position, top_mount):
 def check(processor, fixture, exceptions=None, *, top_mount=False):
     exceptions = exceptions or {}
     fixture_face = pcbnew.F_Cu if top_mount else pcbnew.B_Cu
-    contacts = contacts_for(fixture)
-    if contacts != contacts_for(processor):
-        raise ValueError('Processor and I/O board must use the same physical connector layout. '
-                         'Use --processor with the current #35 Processing board.')
     connected = 0
-    for reference, logical_pins in contacts.items():
+    for reference, logical_pins in THREE_MATE_CONTACTS.items():
         core = pads_for(processor, reference, pcbnew.F_Cu, len(logical_pins))
         io = pads_for(fixture, reference, fixture_face, len(logical_pins))
         for pin, logical_pin in enumerate(logical_pins, 1):
@@ -108,7 +90,7 @@ def check_support(processor, fixture, reference, *, top_mount=False):
             raise ValueError(f'{reference} must have one 2.2 mm non-plated support hole')
         return pads[0]
 
-    processor_reference = 'H101' if contacts_for(processor) == THREE_MATE_CONTACTS else reference
+    processor_reference = 'H101'
     expected = mating_position(support_pad(processor, processor_reference).GetPosition(), top_mount)
     if support_pad(fixture, reference).GetPosition() != expected:
         raise ValueError(f'{reference} support hole should align at {expected}')
