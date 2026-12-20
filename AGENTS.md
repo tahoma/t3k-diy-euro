@@ -20,9 +20,11 @@
 
 ## Develop reusable Eurorack skills
 
-- Use [panel fit](.agents/skills/eurorack-panel-fit/SKILL.md) for mechanical layout and
+- Use [panel fit](.agents/skills/eurorack-panel-fit/SKILL.md) for mechanical layout,
   [jack behavior](.agents/skills/eurorack-jack-behavior/SKILL.md) for input normaling and control
-  priority. Keep module decisions, dimensions, part choices and CAD adapters in the project.
+  priority, and [parts sourcing](.agents/skills/eurorack-parts-sourcing/SKILL.md) for BOM counts,
+  order costs and alternate qualification. Keep module decisions, dimensions, part choices,
+  purchasing rules and CAD adapters in the project.
 - When design work reveals a repeatable check, capture the method in the relevant skill and
   test it on this design and a contrasting module. Keep the [review cases](docs/eurorack/agent-skills.md)
   outside the skills so each skill can travel independently.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Eurorack Parts Sourcing"
+  short_description: "Check fitted quantities, order costs and alternate parts"
+  default_prompt: "Use $eurorack-parts-sourcing to audit this BOM for the intended builds, identify supply gaps and check which alternatives still need qualification."
