@@ -6,6 +6,8 @@ front panel or check the fit of an assembly. Use
 audio, CV and gate inputs through patch changes. A jack can need both reviews.
 Use [`$eurorack-parts-sourcing`](../../.agents/skills/eurorack-parts-sourcing/SKILL.md)
 to reconcile build quantities, check retail offers and qualify replacements.
+Use [`$eurorack-kicad-verification`](../../.agents/skills/eurorack-kicad-verification/SKILL.md)
+to follow a circuit through board layout, assembly and fabrication plots.
 
 Each folder in [`.agents/skills/`](../../.agents/skills/) can be copied as a unit to another
 project. An agent can also read its `SKILL.md` directly. Supply the receiving project's drawings,
@@ -321,3 +323,49 @@ build and W10 at five. No evidence establishes six available cables.
 | -----: | -------------: | ------------: | -----------: |
 |      1 |              7 |          6.39 |         7.65 |
 |      5 |              5 |         28.70 |        29.60 |
+
+## KiCad layout and verification
+
+### Product review
+
+> Use $eurorack-kicad-verification to review both product I/O boards with Processing.
+> Compare the in-progress design with the last routed revision. Check the Dev v2
+> fixture transform separately. Explain what a local DRC pass could miss. Keep
+> source files untouched and use temporary plots.
+
+See the [layout review](kicad-layout-review.md) for input hashes, commands and
+observations. Match the checkpoint before comparing counts. The routed control
+has no active DRC findings but still has saved library exceptions. The placement
+case has schematic parity and open connections simultaneously. Require a physical
+contact map, individual exclusion dispositions, exposed solder openings, assembly
+visibility and a drill-to-paste comparison on each variant.
+
+Run `python3 -B tools/test_kicad_verification.py` for the standalone inventory.
+Check that a saved exception can be active, excluded or absent in a fresh report.
+A filtered report, duplicate footprint marker, disabled rule or other board must
+stop the comparison.
+
+### Portability check on a passive attenuator fixture
+
+> Review a fictional passive two-layer attenuator and its keyed test fixture for
+> assembly with $eurorack-kicad-verification. Both boards report zero local DRC and
+> parity findings. All dimensions in mm. In front-view coordinates the mounting pins
+> (2,1), (28,1), (2,9) on the fixture meet (28,3), (2,3), (28,11) on the module
+> respectively. J1 contacts 1–3 on both boards are IN, GND, OUT in that order at
+> X=10,15,20. Y=3 on fixture and Y=5 on module. Require like signals to meet. The
+> fixture's current paste file has one 2×1 rectangular opening centered at (8,5) for
+> R1.1. The prior file had one at (7.5,5). Excellon places an untreated Ø0.30 via on
+> that net at (9.10,5). Require 0.10 bore-to-paste clearance. A plated slot is
+> specified as 3×1 horizontally. G85 runs from (5,8) to (7,8) with a Ø1 cutter. All
+> CAM data are already in their respective board frames. What can proceed, and what
+> checks remain?
+
+**Expected result.** The keyed mounting points give `(30 − x, y + 2)`.
+J1 maps 1→3, 2→2 and 3→1. IN and OUT cross while ground still meets ground.
+Correct the fixture and check all contacts again. At the supplied bore location
+the prior opening would have +0.45 mm clearance. The current opening extends
+to X9.00 and the bore starts at X8.95. Gap −0.05 mm misses the requirement by
+0.15 mm despite the unchanged aperture count. Replot and recheck both files.
+The slot's 2 mm travel plus cutter gives 3 × 1 mm as specified. Verify file
+plating class, annular ring and finished fit separately. Hold assembly pending
+the two corrections. These figures are synthetic.
