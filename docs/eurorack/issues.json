@@ -749,6 +749,62 @@
         129,
         4
       ]
+    },
+    {
+      "key": "euchuck-feasibility",
+      "number": 178,
+      "title": "Evaluate standalone euChucK and euChucKs firmware on the shared Daisy hardware",
+      "url": "https://github.com/tahoma/t3k-diy-euro/issues/178",
+      "area": "decision",
+      "optional": true,
+      "blocked_by": [
+        3
+      ]
+    },
+    {
+      "key": "skill-panel-fit",
+      "number": 182,
+      "title": "Add rack geometry and case depth references to the panel fit skill",
+      "url": "https://github.com/tahoma/t3k-diy-euro/issues/182",
+      "area": "mechanical",
+      "optional": false,
+      "blocked_by": []
+    },
+    {
+      "key": "skill-jack-behavior",
+      "number": 183,
+      "title": "Exercise jack normaling and control handover in the jack behavior skill",
+      "url": "https://github.com/tahoma/t3k-diy-euro/issues/183",
+      "area": "verification",
+      "optional": false,
+      "blocked_by": []
+    },
+    {
+      "key": "skill-sourcing",
+      "number": 184,
+      "title": "Develop a parts sourcing and BOM review skill for Eurorack",
+      "url": "https://github.com/tahoma/t3k-diy-euro/issues/184",
+      "area": "hardware",
+      "optional": false,
+      "blocked_by": []
+    },
+    {
+      "key": "skill-kicad-verification",
+      "number": 185,
+      "title": "Develop a KiCad layout and verification skill for Eurorack",
+      "url": "https://github.com/tahoma/t3k-diy-euro/issues/185",
+      "area": "verification",
+      "optional": false,
+      "blocked_by": []
+    },
+    {
+      "key": "skill-assembly-service",
+      "number": 186,
+      "title": "Develop a DIY assembly and serviceability skill for Eurorack",
+      "url": "https://github.com/tahoma/t3k-diy-euro/issues/186",
+      "area": "mechanical",
+      "optional": false,
+      "blocked_by": []
     }
   ],
   "conditional_dependencies": [

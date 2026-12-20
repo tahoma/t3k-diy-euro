@@ -1,6 +1,6 @@
 ---
 name: eurorack-panel-fit
-description: Lay out or review a Eurorack front panel against the rack, fitted controls and PCB stack. Use for HP tradeoffs, aperture registration, mounting depth, tolerance stacks, assembly or access while patched.
+description: Lay out or review a Eurorack front panel against the rack, fitted controls and PCB stack. Use for 3U or 1U dimensions, HP tradeoffs, rail clearance, case depth, aperture registration, tolerance stacks, assembly or access while patched.
 ---
 
 # Eurorack panel fit
@@ -9,6 +9,17 @@ Answer the mechanical question at the fidelity the evidence permits. For an
 early layout, propose dimensioned centers and name the assumed envelopes.
 For a fit review, start with the tightest conflict or missing dimension.
 Follow the project's approved controls, spacing constraints and release criteria.
+
+## Choose the rack interface
+
+- Use [rack dimensions and drawings](references/rack-dimensions.md) for
+  the IEC framework, Doepfer 3U, Intellijel 1U and Pulp Logic 1U Tiles.
+  Identify the row before sizing a panel. If only “1U” is known, compare
+  both mounting patterns or obtain the screw-row spacing.
+- Use [commercial case depths](references/case-depths.md) for published
+  limits by model, row and location. Report both rigid and fully cabled
+  depths from the rail seating plane. Check local obstructions under the
+  actual occupied area, including at the edges of a case.
 
 ## Establish a common frame
 

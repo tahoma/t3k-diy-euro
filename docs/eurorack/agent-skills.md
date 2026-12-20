@@ -11,6 +11,10 @@ requirements and part choices. For example, a front USB-C socket calls for check
 and any internal cable sweep. The [PROG placement and assembly order](usb-c-adapter.md#shared-mechanical-placement-and-seating)
 apply to this particular stack.
 
+The [skills roadmap](roadmap.md#reusable-eurorack-design-skills) tracks
+panel fit, jack behavior, parts sourcing and BOM review, KiCad layout and
+verification, and DIY assembly and serviceability.
+
 ## Developing a skill here
 
 When a review uncovers a repeatable problem, record the smallest case that exposes it.
@@ -21,6 +25,40 @@ with the checks below. Revise the skill if it misses a failure or assumes a T3K 
 Keep calculated results separate from physical qualification.
 
 ## Front-panel fit
+
+### Rack geometry and usable depth
+
+> Use $eurorack-panel-fit to review the 8 and 10 HP panels at the
+> [fit review revision](panel-fit-review.md). Does the board clear the
+> reference 3U opening? Compare the modeled plug at Z42.13 from the front
+> of a 1.60 mm panel to the middle and outer HP of an Intellijel Palette.
+
+Use the skill's [rack drawings](../../.agents/skills/eurorack-panel-fit/references/rack-dimensions.md)
+and [case depth study](../../.agents/skills/eurorack-panel-fit/references/case-depths.md).
+Both panels leave 0.30 mm total width under their HP allocations. The
+115.50 mm I/O boards exceed the 110.00 mm comparison opening by 5.50 mm.
+At the plug, depth behind the rails is 42.13 − 1.60 = 40.53 mm. That
+leaves +4.97 mm in the middle and −3.11 mm if the plug overlaps the
+outer HP. This local comparison says nothing about cable clearance
+or passage through the actual rails.
+
+In an earlier cable study, two socket arrangements put the rigid plug
+at 35.52 and 40.73 mm behind the plate. Both modeled cable paths reached
+56.40 mm. With a 55 mm cavity both miss by 1.40 mm, and with 60 mm both
+leave 3.60 mm before allowances. Use these as worked inputs for checking
+which part sets the depth. Actual cable fit still needs a sample.
+
+### Portability check on a 1U utility
+
+> A 6 HP utility has a 43.18 mm panel with horizontal mounting slots
+> 37.186 mm apart vertically and a 22.50 mm board. Can it be fitted
+> unchanged in an Intellijel 1U row?
+
+The panel matches Pulp Logic Tiles. It is 3.53 mm taller than the
+Intellijel panel, and its mounting span exceeds the Intellijel span by
+about 3.54 mm. Horizontal travel cannot fix the vertical mismatch. The
+board exceeds the EIS comparison opening by 1.35 mm. Check the actual
+extrusion, strip, fasteners and power connection separately.
 
 ### T3K manufactured openings and installed heights
 
