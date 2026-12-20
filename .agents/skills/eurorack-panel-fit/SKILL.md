@@ -49,6 +49,18 @@ distance from a corner to that **finite segment**. A round hole has zero
 travel. Include relative offsets and rotation. Use finished sizes and
 recheck pad rings, edge clearance and routes before changing a drill.
 
+Use [slot_fit.py](scripts/slot_fit.py) for a sharp rectangular tab. Supply
+the tab's local X and Y sizes, center and rotation in degrees from +X toward
++Y. Supply both cutter **centers** in that same frame, coincident for a
+round hole. Width is the finished diameter. Check the largest tab against
+the smallest opening and adverse alignment. Reserve any additional radial
+clearance with `--allowance`. Count each tolerance once.
+
+```sh
+python3 scripts/slot_fit.py --tab 1.4 0.6 --center 0 0 --angle 0 \
+  --start -0.4 0 --end 0.4 0 --width 1.2 --allowance 0.1
+```
+
 ## Find the limiting fit
 
 1. For new layouts, reserve rail and rack fastener space. Group controls by
@@ -82,6 +94,31 @@ recheck pad rings, edge clearance and routes before changing a drill.
    and match the visible labels to the required controls and indicators.
    Separate rigid interference, touching envelopes, obscured markings
    and assumed finger space in the findings.
+
+## Board-to-board connectors
+
+Use [connector_fit.py](scripts/connector_fit.py) when several mates share
+one gap between facing board surfaces. For each `--mate` give its name,
+total opposing housing height, contact reach at zero gap, and minimum and
+maximum permitted insertion. Reach is the sum of pin tip height and socket
+entry height from the respective boards. Insertion is reach minus gap.
+Use the manufacturer's engagement limits, independent of the modeled pocket.
+
+```sh
+python3 scripts/connector_fit.py --gap 8.9,9,9.1 \
+  --mate A 8.5,8.6,8.7 11.4,11.5,11.6 2.2 2.8 \
+  --mate B 8.3 11.0 1.8 2.2
+```
+
+Gap, housing height and reach accept `min,nominal,max` or a single nominal
+value with unknown limits. Check the entire standoff range against the
+intersection. A zero margin meets an inclusive limit but leaves no reserve.
+Treat the result as conditional on the supplied dimensions.
+
+Both scripts use Python 3 and mm. Run them from the skill directory. Exit
+1 means a slot touches, interferes or misses its allowance, or a connector
+limit is violated. Exit 2 indicates invalid input. Exit 0 covers only the
+geometry and limits tested.
 
 ## Optional calculation for panel-clamped through-hole controls
 
