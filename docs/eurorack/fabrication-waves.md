@@ -4,7 +4,22 @@ Build the standalone Dev v1 first, then the processor-mated Dev v2 and shared Pr
 
 Keep schematics, layout, mechanical checks, and fabrication-package preparation moving in parallel. Complete design tasks when their drawings, analyses, checks, and test plans are reviewable. Keep powered and assembled-hardware checks in their own issues. The sequence applies to fabrication and assembly decisions. Each purchase requires separate authorization. [Roadmap](roadmap.md) · [Architecture](architecture.md)
 
-Review the [native product floorplan](board-mockups.md#native-product-placement) with the [working bottom-PROG panels and stack](usb-c-adapter.md#shared-mechanical-placement-and-seating). Review placement, escape and clearances in #35 before beginning [routing in #36](https://github.com/tahoma/t3k-diy-euro/issues/36). Feed Dev v1 measurements into those layouts as they arrive.
+## Before the first fabrication wave
+
+Before fabricating Dev v1, verify that Processing, Mono and Stereo can be
+assembled in prototype quantities. Reconcile all fitted references and loose
+hardware to exact order codes and small-quantity sources. Give the display,
+PROG assembly, Seed socket, board mates, controls and fasteners a documented
+mechanical fit and assembly sequence. Review the selected product circuit and
+part mapping into Dev v1 and regenerate its fabrication and purchasing files
+from that version. This is a design and procurement check ahead of the first
+build. The later waves still use Dev v1 measurements to refine the product.
+[Sourcing audit](retail-sourcing-audit.md) · [Dev v1 design #108](https://github.com/tahoma/t3k-diy-euro/issues/108)
+
+Review changes against the [native product floorplan](board-mockups.md#native-product-placement)
+and [bottom-PROG stack](usb-c-adapter.md#shared-mechanical-placement-and-seating).
+Recheck placement and clearances in #35 and update [routing in #36](https://github.com/tahoma/t3k-diy-euro/issues/36)
+when a part or mounting change affects the stack.
 
 ## 1. Standalone Dev v1
 
@@ -22,7 +37,8 @@ audio headroom, noise and loaded stability checks and the bypass thresholds,
 1 ms gate capture and transition timing. When protected CV is populated,
 repeat ADC acquisition, leakage and power-off checks with the mated PCB and
 rails. These measurements qualify the package and layout used for the
-product. Dev v1's through-hole results establish the circuit baseline.
+product. Use the shared product part and circuit on Dev v1 where the package
+fits, with justified package exceptions recorded before fabrication.
 [Two-board placement and service clearances](two-board-cv-feasibility.md)
 
 ## 3. euT3K Mono v1

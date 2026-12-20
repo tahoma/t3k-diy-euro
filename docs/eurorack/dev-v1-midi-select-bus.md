@@ -97,7 +97,8 @@ development firmware build that reads D6.
 ## Standalone plug-in fixtures
 
 The separate fixtures below were designed for an earlier bench connector. For testing
-with the current shared Processor, use a reviewed Dev v2 breakout to J1.27 and J1.29.
+with the current shared Processor, use the physical Dev v2 contacts J3.11 and J3.13
+(logical J1.27 and J1.29).
 The standalone Dev v1 tests above use its onboard H11L1M and LM2903P circuits.
 
 - [Receiver KiCad project](../../hardware/eurorack/dev-v1-io/optional-midi-receiver/t3k-euro-dev-v1-midi-receiver.kicad_pro)

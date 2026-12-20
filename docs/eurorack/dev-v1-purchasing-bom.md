@@ -1,5 +1,13 @@
 # Standalone Dev v1 purchasing BOM
 
+This purchasing BOM describes the quoted layout. Dev v1 may use the later boards'
+hand-solderable SMT parts where the circuit matches. Revise the native footprint,
+pin map and routing before moving a purchase line to the SMT package.
+
+Dev v1 fabrication waits for the product buildability review and shared-part
+mapping in the [fabrication sequence](fabrication-waves.md). The first-power
+population list below is a bench procedure for the reviewed design.
+
 Use the [one-board purchasing CSV](dev-v1-purchasing-bom.csv) for [#108](https://github.com/tahoma/t3k-diy-euro/issues/108).
 It lists all 626 component references that can receive a purchased part
 and both assembly choices for every resistor, capacitor and axial diode. NT1
@@ -131,8 +139,8 @@ and 51 axial diode sites. A
 **Verify exact listing** entry calls for confirmation of the exact suffix, package,
 stock and minimum at order. Family codes for commodity passives and SMT alternatives
 are starting points. Stock and price can change. **Hold selection** calls for review
-before ordering that item. **Vendor inquiry only** identifies a part that still
-needs a written confirmation and sample order. **CAD clearance passed, bench checks pending**
+before ordering that item. **Hold** excludes a line from purchasing until a retail
+part and its fit have been verified. **CAD clearance passed, bench checks pending**
 identifies a candidate with verified layout clearance and outstanding checks on
 the assembled hardware.
 
@@ -143,13 +151,12 @@ the assembled hardware.
   for bench comparisons once suitable parts are sourced.
   [2.20 MΩ cut tape](https://www.digikey.com/en/products/detail/susumu/RG2012P-225-B-T5/7035371) ·
   [1.10 MΩ cut tape](https://www.digikey.com/en/products/detail/susumu/RGV3216P-1104-B-T1/13180841)
-- For DS1230, ask Houkem to quote HOUKEM-2521-BSR. That suffix is inferred from
-  the manufacturer's 3021 red common-anode version. The 2521 family page offers
-  samples and combines both polarities. Get written confirmation of the exact
-  red common-anode suffix, PCB pin map for the nine leads, and small-quantity
-  sample terms before placing an order.
-  [Houkem 2521 family](https://www.dghongke.com/product/red-green-yellow-white-025-inch-mini-7-segment-led-display-2-digits) ·
-  [Houkem 3021 suffix reference](https://www.houkem.com.cn/electronic-led-digital-display-0-3-inch-two-digit-7-segment-led-display-red-common-anode-15-5-15mm-s)
+- DS1230 is on purchasing hold. The fitted Houkem 2521 family has no verified
+  small-quantity retail SKU. Lite-On `LTD-2601WC` matches the segment and digit
+  anode pins with pin 5 open. It needs a new footprint, a J1 move and a taller
+  product window. Verify the replacement on Dev v1 and both product stacks
+  before changing the purchase list.
+  [Display alternatives](bom-alternates.md#preset-displays)
 - The 2.2 µF leaded TDK FG14X7R1H225KRT00 cleared the CAD screen at C2601,
   C2900 and C2901. The test enlarged the front courtyards in a temporary KiCad
   copy to cover the 4.5 × 3.0 mm maximum board-plane body plus 0.25 mm per

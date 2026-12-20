@@ -76,11 +76,10 @@ X+6.35/Y40.90 mm. The bottom PROG ribbon runs between the Seed3 sockets. Mate an
 I/O and Processing boards, seat the connected Seed3 with the PROG flange loose, then fit the
 faceplate and secure the flange.
 The [v1 inter-board draft](dev-v1-board-interface.md) defines the electrical grouping and
-the earlier native routing proof. A [passive coupon](https://github.com/tahoma/t3k-diy-euro/issues/110)
+its physical pin mapping. A [passive coupon](https://github.com/tahoma/t3k-diy-euro/issues/110)
 checks the shared mated interface geometry, orientation, continuity, and access.
-The [control placement screen](dev-v1-board-interface.md#common-control-circuitry-on-the-processor)
-records the #16 trial for common CV conditioning and the area recovered by moving
-right-channel circuitry to the mated Stereo I/O board.
+The [routed control split](two-board-cv-feasibility.md) places the shared CV receivers on
+Processing. Dev v2 and Stereo carry the right-channel circuitry on their I/O boards.
 Develop Dev v2, Processor, Mono and Stereo in parallel with Dev v1. Follow the
 [fabrication waves](fabrication-waves.md) for physical builds and feedback between them.
 Develop one Processing v1, one Mono v1 I/O board and one Stereo v1 I/O
@@ -149,7 +148,7 @@ release order or unused-channel analog termination. See
 ## Future MIDI expansion boundary
 
 [ADR 0004](decisions/0004-midi-expansion-reservation.md) reserves two dedicated internal
-signals on the shared J1. J1.27 carries conditioned MIDI RX to USART1/D14/H15. J1.29
+signals on the logical J1 group. J1.27 (physical J3.11) carries conditioned MIDI RX to USART1/D14/H15. J1.29 (physical J3.13)
 carries independent plug detect to D6/H7, so arbitration can react to actual unplugging
 without polling the display bus. The future I/O board owns the isolated TRS receiver,
 jack and external protection. It uses the existing switched CTRL_5V and DGND.

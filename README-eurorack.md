@@ -47,12 +47,14 @@ The main interface goals are:
 
 Design work advances in parallel. Build standalone Dev v1 first and check stock four-slot pedal
 audio and the Seed's onboard USB-C. Follow it with Dev v2 and Processor v1, then Mono v1 and
-Stereo v1. Keep the passive J1/J2 mating coupon as a separate check.
-[Fabrication waves](docs/eurorack/fabrication-waves.md) · [Early 3D views](docs/eurorack/board-mockups.md)
+Stereo v1. Keep the passive J1/J2/J3 mating coupon as a separate check.
+[Fabrication waves](docs/eurorack/fabrication-waves.md) · [Board and stack views](docs/eurorack/board-mockups.md)
 
 Develop one v1 each for the shared Processing PCB, Mono I/O and Stereo I/O.
-The wider placement trial targets one SMT face per PCB with through-hole mechanical
-parts. Native placement and routing still need review.
+These routed boards use one SMT face per PCB and through-hole mechanical
+parts. [Product sourcing and fit](docs/eurorack/retail-sourcing-audit.md)
+must be verified before ordering Dev v1. The display and bottom PROG assembly
+remain open.
 [Product layout decision](docs/eurorack/decisions/0011-single-product-v1-layouts.md)
 
 The active panel art uses a joined lowercase cursive `eu` prefix, the pedal's solid T3K
@@ -140,7 +142,8 @@ See the [MIDI evaluation](docs/eurorack/midi-evaluation.md) and
 | [Inter-board interface draft](docs/eurorack/dev-v1-board-interface.md)    | Shared processor, I/O board responsibilities, pinout and trial connector spacing.                                      |
 | [KiCad projects](hardware/eurorack/README.md)                             | Standalone Dev v1, processor-mated Dev v2, shared Processor, Mono v1 and Stereo v1.                                    |
 | [Dev v1 layout and fabrication review](docs/eurorack/dev-v1-placement.md) | Current standalone board, assembly and routing views, fab checks, BOM and bring-up links.                              |
-| [V1 design BOM and cost model](docs/eurorack/v1-design-bom.md)            | Component allowances and PCB fabrication budgets from one to 1,000 units.                                              |
+| [Sourcing audit](docs/eurorack/retail-sourcing-audit.md)                  | Fitted parts, alternatives and purchasing holds across all five boards.                                                |
+| [V1 design BOM and cost model](docs/eurorack/v1-design-bom.md)            | Fitted counts, selected unit prices and bare PCB quote inputs.                                                         |
 | [Decisions](docs/eurorack/decisions/README.md)                            | Accepted choices, proposals, evidence and consequences.                                                                |
 | [Roadmap](docs/eurorack/roadmap.md)                                       | Issue scopes, status snapshots and dependencies; coordinated in [#1](https://github.com/tahoma/t3k-diy-euro/issues/1). |
 | [Front-panel studies](docs/eurorack/front-panel-sketch.md)                | Editable concepts, assumed envelopes and unresolved fit/access questions.                                              |

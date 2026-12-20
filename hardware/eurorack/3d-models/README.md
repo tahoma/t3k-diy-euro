@@ -4,7 +4,6 @@ The STEP files are dimensioned mechanical previews. The drawings define the
 body, mounting axis and terminal layout where specified. The CadQuery sources
 record the assumptions used for undimensioned geometry. For the panel fit
 trials, apply the documented spacer, faceplate, nut and washer stack separately.
-[10 mm fit coupon](../fit-coupon/README.md) ·
 [Panel stack #20](../../../docs/eurorack/front-panel-z-stackup.md)
 
 | Component                            | STEP                                                                                                                          | Editable source                                       | Mechanical drawing                                                                                                     |
@@ -17,17 +16,16 @@ trials, apply the documented spacer, faceplate, nut and washer stack separately.
 | Same Sky `SJ3-350103A`               | [TRS jack](Same-Sky_SJ3-350103A.step)                                                                                         | [Jack source](jack_models.py)                         | [Same Sky drawing](https://www.sameskydevices.com/product/resource/sj3-350103a.pdf)                                    |
 | Same Sky `SJ3-35053D`                | [Top-entry TRS jack](Same-Sky_SJ3-35053D.step)                                                                                | [Jack source](jack_models.py)                         | [Same Sky drawing](https://www.sameskydevices.com/product/resource/sj3-3505x.pdf)                                      |
 | Same Sky `SJ3-35063BG`               | [Side-entry MIDI jack](Same-Sky_SJ3-35063BG.step)                                                                             | [Jack source](jack_models.py)                         | [Same Sky drawing](https://www.sameskydevices.com/product/resource/sj3-3506x.pdf#page=2)                               |
-| J1/J2 trial mating pair              | [J1 male](Trial_J1_DWM.step) · [J2 male](Trial_J2_DWM.step) · [J1 socket](Trial_J1_SLM.step) · [J2 socket](Trial_J2_SLM.step) | [Connector source](interboard_models.py)              | [DWM](https://suddendocs.samtec.com/catalog_english/dwm.pdf) and [SLM](https://suddendocs.samtec.com/prints/slm-d.pdf) |
 | Samtec 22-contact product J1         | [DWM](Product_2x11_DWM.step) · [SLM](Product_2x11_SLM.step)                                                                   | [Connector source](interboard_models.py)              | [DWM](https://suddendocs.samtec.com/prints/dwm-th.pdf) · [SLM](https://suddendocs.samtec.com/prints/slm-d.pdf)         |
 | Samtec 14-contact product J2/J3      | [DWM](Product_2x07_DWM.step) · [SLM](Product_2x07_SLM.step)                                                                   | [Connector source](interboard_models.py)              | [DWM](https://suddendocs.samtec.com/prints/dwm-th.pdf) · [SLM](https://suddendocs.samtec.com/prints/slm-d.pdf)         |
 
 Model X follows footprint X. Model Y is the negative of KiCad footprint Y.
 Model Z is zero at the PCB seating plane and increases toward the part
 body. With a zero-offset model assignment, KiCad handles footprint
-rotation and the back-side placement of the Dev v2 sockets.
+rotation, including the I/O rear sockets and Dev v2 front sockets.
 
 The Qingpu TS and normalled footprints use the same mechanical jack,
-including the normal lug and the separate coupon hex nut. The modeled
+including the normal lug and the separate hex nut. The modeled
 housing reaches 0.75 mm past the provisional fabrication outline
 toward the tip terminal, inside the footprint courtyard at nominal
 dimensions. The two jack models include simplified terminal sections.
@@ -39,12 +37,12 @@ bushing and a 15 mm shaft above the shoulder. The D-flat length and
 retention tab projection need sample measurements.
 
 The display model has a 12 × 7 × 6.5 mm body and all nine lead centers on
-the documented pitch. The 2.2 mm lead projection is a trial value. Measure
-actual samples before deciding whether product panel mounting needs a socket.
+the documented pitch. The 2.2 mm lead projection is a trial value. DS1230 is on
+[purchasing hold](../../../docs/eurorack/bom-alternates.md#preset-displays).
 
 The encoder model shows the released shaft. The toggle shows one detent,
 with a simplified actuator pivot. Use a sweep over both toggle positions
-when checking close panel clearance. The J1/J2 models are family-based envelopes
+when checking close panel clearance. The J1/J2/J3 models are family-based envelopes
 drawn for the current pad patterns. Final connector order codes, mechanical
 keying, standoffs and measured seating still belong to the
 [mating coupon](https://github.com/tahoma/t3k-diy-euro/issues/111).

@@ -6,29 +6,29 @@ The KiCad hierarchy follows the mated Dev sheet order for equivalent circuits. O
 a child sheet from **Board overview** or the schematic hierarchy. See the
 [inter-board interface](dev-v1-board-interface.md).
 
-The schematic scope applies to the 8 HP euT3K Mono and 10 HP euT3Ks Stereo targets. The native
-board outlines must be updated from the compact placement drafts.
+The schematic scope applies to the 8 HP euT3K Mono and 10 HP euT3Ks Stereo targets. Use the physical pad numbers in the
+[three-mate map](dev-v1-board-interface.md#draft-numbered-pinout).
 
-| Sheet                      | euT3K Mono                            | euT3Ks Stereo                     |
-| -------------------------- | ------------------------------------- | --------------------------------- |
-| Board overview             | Project entry and sheet links         | Project entry and sheet links     |
-| Processing board interface | Panel power, J2.3 grounded, J2.7 open | Panel power and both rack paths   |
-| Left audio jacks           | IN and OUT                            | IN.L and OUT.L                    |
-| Left bypass controls       | One maintained toggle and gate input  | BYP.L toggle and gate             |
-| Right audio jacks          | —                                     | IN.R and OUT.R                    |
-| Right bypass controls      | —                                     | BYP.R toggle and gate             |
-| Panel ID                   | J2.19 to AGND through 1 kΩ, code 0x1  | 1.8 kΩ, code 0x2                  |
-| SEL encoder                | A, B and push contacts to J1.9–11     | A, B and push contacts to J1.9–11 |
+| Sheet                      | euT3K Mono                            | euT3Ks Stereo                    |
+| -------------------------- | ------------------------------------- | -------------------------------- |
+| Board overview             | Project entry and sheet links         | Project entry and sheet links    |
+| Processing board interface | Panel power, J1.3 grounded, J1.7 open | Panel power and both rack paths  |
+| Left audio jacks           | IN and OUT                            | IN.L and OUT.L                   |
+| Left bypass controls       | One maintained toggle and gate input  | BYP.L toggle and gate            |
+| Right audio jacks          | —                                     | IN.R and OUT.R                   |
+| Right bypass controls      | —                                     | BYP.R toggle and gate            |
+| Panel ID                   | J1.19 to AGND through 1 kΩ, code 0x1  | 1.8 kΩ, code 0x2                 |
+| SEL encoder                | A, B and push contacts to J2.7–9      | A, B and push contacts to J2.7–9 |
 
-- **Mono** [KiCad project](../../hardware/eurorack/mono-v1-io/t3k-euro-mono-v1-io.kicad_pro) · [Connector preview](figures/mono-v1-io-draft.png) · [Left audio preview](figures/product-mono-left-audio-draft.png) · [Bypass preview](figures/product-mono-bypass-draft.png)
-- **Stereo** [KiCad project](../../hardware/eurorack/stereo-v1-io/t3k-euro-stereo-v1-io.kicad_pro) · [Connector preview](figures/stereo-v1-io-draft.png) · [Left audio preview](figures/product-stereo-left-audio-draft.png) · [Right audio preview](figures/product-stereo-right-audio-draft.png)
+- **Mono** [KiCad project](../../hardware/eurorack/mono-v1-io/t3k-euro-mono-v1-io.kicad_pro) · [Processor interface](../../hardware/eurorack/mono-v1-io/t3k-euro-mono-v1-processor-interface.kicad_sch) · [Left audio](../../hardware/eurorack/mono-v1-io/t3k-euro-mono-v1-audio-left.kicad_sch) · [Bypass](../../hardware/eurorack/mono-v1-io/t3k-euro-mono-v1-bypass-left.kicad_sch)
+- **Stereo** [KiCad project](../../hardware/eurorack/stereo-v1-io/t3k-euro-stereo-v1-io.kicad_pro) · [Processor interface](../../hardware/eurorack/stereo-v1-io/t3k-euro-stereo-v1-processor-interface.kicad_sch) · [Left audio](../../hardware/eurorack/stereo-v1-io/t3k-euro-stereo-v1-audio-left.kicad_sch) · [Right audio](../../hardware/eurorack/stereo-v1-io/t3k-euro-stereo-v1-audio-right.kicad_sch)
 
 The left audio jacks connect to the AD823 stage on the common processor. Stereo
 uses a separate AD823 on its I/O board for the right jacks. Gate/toggle qualifiers
 stay on the I/O boards. Stereo adds the right bypass receiver and sends its
-open-drain signal back to the processor through J1.15. The processor supplies the bipolar rails and regulated +5 V.
+open-drain signal back to the processor through J2.13. The processor supplies the bipolar rails and regulated +5 V.
 The bench designs add raw audio shunts, Berg posts and independent bypass command links.
-[Audio layout](left-audio-path.md) · [Stereo active stage preview](figures/product-stereo-right-audio-stage-draft.png) · [Dev v1 bypass](dev-v1-bypass-controls.md)
+[Audio layout](left-audio-path.md) · [Stereo active stage](../../hardware/eurorack/stereo-v1-io/t3k-euro-stereo-v1-audio-right-stage.kicad_sch) · [Dev v1 bypass](dev-v1-bypass-controls.md)
 
 ## Package review
 
@@ -38,29 +38,18 @@ carry forward the matching circuit and pin numbers from the reviewed
 through-hole and Dev v2 package trials. The left amplifier sits on the
 Processor. Dev v2 and Stereo add the right amplifier on their I/O board.
 Each gate channel uses one comparator on its I/O board. The left
-2N7000 receiver stays on the Processor. Dev v2 and Stereo carry the
+2N7002 receiver stays on the Processor. Dev v2 and Stereo carry the
 right receiver on their I/O boards.
 [Product layout decision](decisions/0011-single-product-v1-layouts.md)
 
 Keep the rack converter, fitted connectors, controls and jacks through-hole.
-The captured ID, power and logic passives still use axial or radial footprints.
-Processing and Mono have the reviewed SOIC candidates in the PCB drafts.
-Stereo has the candidates in the schematic and needs native placement.
-The package replay keeps every schematic pin-to-net assignment across
-84 Processing nets, 49 Mono nets and 69 Stereo nets. KiCad 10.0.8 reported
-zero configured ERC and no added physical DRC or parity findings. The
-Processor and Mono layouts still have 123 and 69 unrouted connections.
-Stereo retains its outline and 76 missing-footprint findings.
+Processing carries SMT on F.Cu and the product I/O boards carry SMT on B.Cu.
+The [routed layouts](board-mockups.md#native-product-placement) have zero opens.
+Recheck the display, exact stock cable and mechanical access before fabrication.
 
-Place the VIN bypass close to the Seed3 supply and return and qualify its rail
-response under #14. The optional Panel ID capacitor is DNP. Compare compact
-passives and check routing and hand-solder access under #35. Review the CV
-circuits and packages under #15/#16/#34 before integrating them.
-[Assembly requirements](requirements.md) · [Component drawings](component-datasheets.md)
-
-J1 carries dedicated future MIDI RX and plug-detect logic. V1 leaves the panel receiver unpopulated.
-J1/J2 use the [common through-hole mating plan](dev-v1-board-interface.md#numbering-and-mating).
-Their footprints remain open pending part selection and stack verification.
+J3.11 and J3.13 carry dedicated future MIDI RX and plug-detect logic.
+V1 leaves the panel receiver unpopulated. Verify all three through-hole
+[connector pairs](dev-v1-board-interface.md#numbering-and-mating) on the mating coupon.
 
 ### Audio headroom and loading
 
@@ -97,7 +86,7 @@ return placement.
 ### Bypass thresholds and timing
 
 The LM2903 senses the divided and clamped panel gate. The panel inverter
-sends a bounded 0–5 V PROCESS command over J1. The common processor receiver
+sends a bounded 0–5 V PROCESS command over J2.12. The common processor receiver
 sinks the Seed3 bypass pin locally. Use 4.02 kΩ ±1% at R26/R56 for the gate reference.
 Moving the 4.7 kΩ to R33/R63 limits current into the grounded input of the
 unused half. The second input retains the reference and the output is open.
@@ -124,28 +113,23 @@ protection and RECOM 5 V stage. Its rack-derived feed reaches Seed3 H39 through
 D83. Seed3 H18 connects directly to the left output stage. Use standalone Dev v1
 for selectable supply and isolated left-driver tests. Measure both rails with the
 fitted panel, analog headroom, dissipation, inrush and USB backfeed. The processor's
-28 mm width, rack ribbon access and through-hole stack need #20/#35 clearance.
+39 mm width, rack ribbon and through-hole stack need an assembled fit check.
 [Product rack-power checkout](dev-v1-board-interface.md#product-rack-power-checkout)
 
-The drafts still need Stereo LEFT/MONO normaling, the individual CV cells
-and protected SEL.CV/presence, the encoder footprint and the FX/display electronics.
-The product boards carry only the encoder contacts. See the
-[Mono](figures/mono-v1-sel-encoder-draft.png) and
-[Stereo](figures/stereo-v1-sel-encoder-draft.png) contact sheets.
-Connector footprints, board placement and routing remain open. ERC and
-netlist checks cover these draft connections. They leave electrical
-qualification and physical DRC to the assembled boards and routed layouts.
-[Bench control sections](dev-v1-control-sections.md)
+The [routed CV and display circuits](two-board-cv-feasibility.md) share the
+same connector map. The SEL encoder contacts on
+[Mono](../../hardware/eurorack/mono-v1-io/t3k-euro-mono-v1-sel-encoder.kicad_sch) and
+[Stereo](../../hardware/eurorack/stereo-v1-io/t3k-euro-stereo-v1-sel-encoder.kicad_sch)
+connect to the shared Processing board.
 
 ## Processor identity provision
 
 The [Seed3 carrier sheet](../../hardware/eurorack/processor/t3k-euro-processor-carrier.kicad_sch)
-connects physical H32 (D25/A10) to J1.30 on `EXP_GPIO_D25`. Populate R7 with
+connects physical H32 (D25/A10) to J3.14 on `EXP_GPIO_D25`. Populate R7 with
 10 kΩ ±1% from Seed3 H21/3V3A. Leave the R8 coding position open to select
 baseline Processor ID `0x0`. R8 returns to local AGND when a later coding
 resistor is fitted. Both use hand-solderable 0603 lands on the F.Cu assembly
-face. The lands are near H32 in the unrouted compact KiCad draft. Preserve the
-same placement intent when moving to the wider outline in #35.
+face.
 
 With R8 open and D25 driven LOW by the stock pedal LED output, the added
 pull-up current is 0.33 mA nominal and at most 0.364 mA using a 3.6 V

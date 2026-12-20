@@ -8,8 +8,10 @@ and 10 HP euT3Ks Stereo layout into the three product KiCad projects. Check the
 [Mono](../../hardware/eurorack/mono-v1-io/t3k-euro-mono-v1-io.kicad_pcb), and
 [Stereo](../../hardware/eurorack/stereo-v1-io/t3k-euro-stereo-v1-io.kicad_pcb) boards.
 The four-layer layouts place SMT on Processing F.Cu and the two I/O boards’ B.Cu.
-Jacks, panel controls and mating connectors are through-hole. This is a draft
-placement for review. Copper routing starts in [#36](https://github.com/tahoma/t3k-diy-euro/issues/36) after placement acceptance.
+Jacks, panel controls and mating connectors are through-hole.
+[#36](https://github.com/tahoma/t3k-diy-euro/issues/36) completed copper routing for
+these footprints. The [sourcing audit](retail-sourcing-audit.md#design-and-supply-findings)
+keeps the display, PROG and other fit-sensitive components open before fabrication.
 
 ## Mating and panel registration
 
@@ -38,8 +40,8 @@ The panel registration check matches all 20 Mono and 25 Stereo board-mounted
 parts to the panel centers. The six pots share one orientation per board, the
 jack bodies share a squared orientation and the bypass toggles move vertically.
 The Processing PCB is 39 × 113 mm with an 8 × 4.36 mm local PROG relief. The Mono
-and Stereo I/O PCBs are 39.34 and 49.50 mm wide and 115.50 mm long. Their two
-local PROG reliefs each measure 13.50 × 8.50 mm. The working ribbon runs above
+and Stereo I/O PCBs are 39.34 and 49.50 mm wide and 115.50 mm long. Each has one
+local PROG relief measuring 13.50 × 8.50 mm. The working ribbon runs above
 Processing between the Seed3 socket rows. The [dimensioned stack and assembly order](usb-c-adapter.md#shared-mechanical-placement-and-seating)
 show the support, connector and Seed3 seating clearances.
 
@@ -47,21 +49,14 @@ show the support, connector and Seed3 seating clearances.
 
 The I/O placement groups support parts by circuit around the controls and the
 display. Processing groups the left audio circuits near J1 and the rack supply
-near J5. The median distance from a passive to the nearest active part in its
-own Processing CV group fell from 16.1 to 6.7 mm for GAIN, from 16.3 to 6.2 mm for
-LOW, from 17.7 to 7.7 mm for HIGH and from 16.9 to 12.6 mm for MID. These are
-placement distances. Review decoupling and feedback directly against their IC
-pins, then check mate and Seed3 escape, ADC/audio return continuity, power
-distribution, display-switching separation and soldering and probe access.
+near J5. The six protected receivers share the remaining space around the
+Seed3 socket strips. After any placement change check IC decoupling and feedback,
+mate and Seed3 escape, ADC and audio return continuity, power distribution,
+display-switching separation, soldering and probe access.
 
-Native KiCad DRC reports zero schematic-parity findings and zero pad shorts
-or drill separation errors. The open items reflect the unrouted floorplan.
-
-| Board      | Unrouted connections | Physical geometry errors |
-| ---------- | -------------------: | -----------------------: |
-| Processing |                  444 |                        0 |
-| Mono       |                  330 |                        0 |
-| Stereo     |                  419 |                        0 |
+The [routed boards](board-mockups.md#native-product-placement) have zero
+unconnected items, physical errors or schematic mismatches in KiCad. Repeat
+the clearance checks below before rerouting any replacement parts.
 
 The Mono GAIN pot’s isolated RV701 tab has a 2.72 × 2.70 mm land around its
 existing 1.10 × 1.80 mm plated slot. The land has 0.70 mm nominal edge clearance
@@ -84,15 +79,17 @@ clearance from the courtyard to the standoff drill. Both stacks use the stock
 nominal at any clocking, or about 0.39 mm after a 0.25 mm allowance for
 mounting-hole play, registration, spacer variation and solder fillet. The
 button head has 0.70 mm nominal clearance to the Stereo pot. Install with a
-straight 1.3 mm hex key before fitting the faceplate. Route RV705.1 to the
-west, away from the Ø5.90 mm keepout. Verify the hardware and solder-tail fit
+straight 1.3 mm hex key before fitting the faceplate. Keep RV705.1 clear of the
+Ø5.90 mm keepout. Verify the hardware and solder-tail fit
 in [#111](https://github.com/tahoma/t3k-diy-euro/issues/111) and
 [#107](https://github.com/tahoma/t3k-diy-euro/issues/107).
 [Standoff hardware](usb-c-adapter.md#shared-mechanical-placement-and-seating)
 
-The rear projection puts the display lands 1.365 mm from J1 on both boards
-and the Stereo right gate land 0.570 mm from J3. These are native XY
-clearances. Verify the terminal and solder-tail clearances in the mated stack.
+The routed DS1230 footprint has 1.365 mm from its lands to J1 on both boards.
+That dimension applies only to the unsourced Houkem footprint. Recheck J1,
+the window and the mating sweep for the [replacement display](front-panel-z-stackup.md#stocked-display-placement-trial).
+The Stereo right gate land sits 0.570 mm from J3 in XY. Verify terminal and
+solder-tail clearances in the mated stack.
 The 2.40 mm Mono name uses the strip below the upper controls. Its
 9.20 × 3.00 mm writable serial field sits lower on the board beside SW1.
 The 2.20 mm Processing name is high on its rear, beside the rack inlet.
@@ -119,12 +116,10 @@ same SOD-123 BAT46 already used in the bypass circuits. The capacitors and
 divider keep their values and use hand-solderable 0603 lands. Check clamp
 leakage and gate timing on the assembled boards. [Substitutions and order codes](v1-design-bom.md#current-product-assembly-substitutions)
 
-The Processing bulk filter C80–C82 stays on the rack face at this placement
-checkpoint. The stock 5 × 5.8 mm SMT can has a 7.90 × 5.80 mm maximum courtyard
-extent. A quarter-millimetre screen around the three power neighborhoods
-found no legal seat within 24 mm of the existing body centers with neighboring
-parts and the mated hardware pinned. Revisit the power cluster together if
-moving the bulk capacitors. Include the C83 local return in that review.
+Processing C80–C82 are leaded capacitors on the rack face. C83 uses a
+front 0603 land. Check C80 against the actual ribbon and power harness
+when changing the Seed3 seat. Recheck the C83 return whenever the power
+cluster moves.
 [Processing soldering faces](dev-v1-board-interface.md#product-soldering-faces)
 
 ## Mechanical qualification
@@ -154,11 +149,10 @@ schematic checks use `kicad-cli sch erc` and
 
 [#112](https://github.com/tahoma/t3k-diy-euro/issues/112) reflects the product
 connector and support geometry onto the upward-facing fixture across X114.00.
-The new centers are J1 (125.600, 41.000), J2 (130.475, 137.850), J3 (97.525,
+The fixture centers are J1 (125.600, 41.000), J2 (130.475, 137.850), J3 (97.525,
 137.850) and M2 (107.650, 62.900). Preserve Dev v2’s bench probes and retest
-same-number pads with the three-mate checker. The new J3 envelope intersects
-the R1122, C1101, R1101 and C1103 courtyards. Move those SEL.CV parts as a group
-and give nearby C1100 clearance. Use the bench-accessible Seed3 USB port.
+same-number pads with the three-mate checker. Use the bench-accessible
+Seed3 USB port. See the [routed fixture and probe positions](dev-v2-mated-fixture.md#upward-processor-mount).
 
 ## Footprint-library audit
 

@@ -35,12 +35,10 @@ Retain [ADR 0010](0010-dual-land-passives-and-four-layer-routing.md)'s
 four copper layers. Populate SMT at verified dual-land resistor sites
 in the normal product build. Use single-land SMT where
 required for fit, routing or rework and one package per product
-capacitor. Keep the leaded comparison and separate SMT experiments as
-placement evidence. Their package styles do not define another set of
-product PCB releases.
+capacitor. Keep the native boards and their assembly views synchronized.
 
-Dev v1 remains the standalone through-hole bench board with alternate
-passive lands. Dev v2 remains the separate mated I/O fixture and mates
+Dev v1 is the standalone bench board with alternate passive lands and
+shared hand-solderable SMT parts under [UX-27](../requirements.md). Dev v2 remains the separate mated I/O fixture and mates
 to Processing v1 in the second fabrication wave. The product IDs
 are `0x1` Mono and `0x2` Stereo. Dev v1 is `0x0` and Dev v2 is `0x3`.
 Codes `0x4`–`0xF` remain unassigned.
@@ -49,18 +47,11 @@ Codes `0x4`–`0xF` remain unassigned.
 
 ## Evidence and release gates
 
-The fixed all-through-hole compact trial provides about 4,244 mm²
-for 6,381 mm² of CV footprint courtyards. The one-SMT-face-per-board
-trial places 135 of 247 candidate sites. Using both Processing faces
-puts 73 sites on the I/O face and 93 on the rack face, with 81 sites
-on either panel PCB. The full installed PROG service reserve reduces
-the Mono trial to 216 of 247. In the widened study, all 208 movable
-Processing sites fit on one side with the withdrawal reserve, and both
-I/O boards fit on one SMT assembly face each. These results support the
-wider target. Recheck the native product layouts using the working
-three-body mating datums and lower edge relief before detailed routing.
-[Two-board placement and service-sweep evidence](../two-board-cv-feasibility.md) ·
-[Placement review #148](https://github.com/tahoma/t3k-diy-euro/pull/148)
+The [routed boards](../two-board-cv-feasibility.md) show that the shared
+Processing PCB and each front end can fit the required control circuits
+on one SMT face each. Use the [physical pad and support map](../product-placement.md#mating-and-panel-registration)
+for the three common mates. Recheck placement and routing whenever a
+sourcing or mechanical change alters these interfaces.
 
 Resolve the stock PROG bend, bench seating order and assembled 39.8 mm
 depth in #20/#21. The working sequence seats the connected Seed3 with its

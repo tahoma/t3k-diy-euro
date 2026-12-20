@@ -1,13 +1,11 @@
-# J1/J2 review for the two-board CV layout
+# CV links across the three board mates
 
-The compact layout can keep the existing **30-contact J1 and 20-contact
-J2**, with one selected analog signal per parameter. Use the contact
-assignments below as the next schematic trial for Processing, Mono,
-Stereo and Dev v2. The trial changes the electrical domain of the
-six ordinary CV contacts and puts the final SEL.CV protection on
-Processing. It needs a capture and placement pass before the
-[numbered interface](dev-v1-board-interface.md#draft-numbered-pinout)
-can be frozen. [#16 CV integration](https://github.com/tahoma/t3k-diy-euro/issues/16) ·
+The contact numbers here use the **logical** J1 and J2 groups. The
+[numbered interface](dev-v1-board-interface.md#draft-numbered-pinout) maps
+them to the **physical** J1/J2/J3 pads on Processing, both product I/O
+boards and Dev v2. For example, logical J2.9 is physical J1.9, and
+logical J1.12 is physical J2.10.
+[#16 CV integration](https://github.com/tahoma/t3k-diy-euro/issues/16) ·
 [#34 schematic review](https://github.com/tahoma/t3k-diy-euro/issues/34) ·
 [#35 placement](https://github.com/tahoma/t3k-diy-euro/issues/35)
 
@@ -21,7 +19,7 @@ Retain every CV and bypass presence route, J1.27 MIDI receive, J1.29 MIDI plug d
 and J1.30/D25 continuity for Processor ID. J1.28/D2 remains generic GPIO and J1.6/.7 I²C
 serve the display and future expansion. [MIDI reservation](decisions/0004-midi-expansion-reservation.md)
 
-| Contact | Trial net across the mate | Supply and receiver boundary                               | Seed endpoint           |
+| Contact | Net across the mate       | Supply and receiver boundary                               | Seed endpoint           |
 | ------- | ------------------------- | ---------------------------------------------------------- | ----------------------- |
 | J2.9    | `CONTROL_INPUT_GAIN_ATT`  | Selected attenuated GAIN to Processing receiver            | H22 / A0 / ADC 0        |
 | J2.10   | `CONTROL_OUTPUT_ATT`      | Selected attenuated VOL to Processing receiver             | H23 / A1 / ADC 1        |
@@ -37,7 +35,7 @@ The two product I/O boards leave the optional MIDI contacts locally open.
 Keep each ADC pin's net name separate from the connector net. Dev v1 can
 exercise the corresponding circuits with its local isolation links. See the
 [native routing proof](two-board-cv-feasibility.md#native-kicad-proof-of-concept)
-for the remaining layout connections.
+for the layout and its verification.
 
 ## Six ordinary CV links
 
@@ -146,42 +144,17 @@ repurposed pedal LED pins when using the stock pedal firmware.
 [Selector fixture](protected-cv-prototypes.md#bench-verification) ·
 [TI receiver datasheet](https://www.ti.com/lit/ds/symlink/sn74lvc1g17.pdf)
 
-The 247-site packing trial assumed all 42 SEL.CV sites on I/O and all
-58 shared support sites on Processing. Move eight reserved SEL output
-guard sites (`CVSK01`, `CVSQ01`, `CVSR05`/`06`/`15`/`16`/`17`, `CVSC02`)
-toward A6 in the next placement. Move the 3.0 V regulator and decoupling
-to I/O and cost the separate local 2.5 V reference, bias, and D26 receiver.
-Run placement with the resulting footprints, returns and routing, the
-overlap-resistor sizing, and the PROG service envelope. [Placement screen](two-board-cv-feasibility.md)
-
 ## Mating and qualification
 
-The 50 same-number pad centers match across each native Processor
-mate: Dev v2, Mono and Stereo. In the common frame J1 is at
-(106.00, 39.65) mm at 0° and J2 is at (97.25, 49.50) mm at −90°.
-An offset can connect +12 V to −12 V or DGND. A 180° J2 reversal can
-put rack audio on the ID contact. The through-hole strips and silk
-marks offer no positive key by themselves. Check stock asymmetric
-guides or standoffs that constrain rotation and tilt before pins touch.
-The connector's optional missing pin would consume an assigned contact.
-
-The SLM/DWM STEP files are family envelopes. For the modeled `-01`
-DWM lead and a 10.00 mm PCB gap, nominal insertion into the 4.57 mm
-SLM body is 2.95 mm, only 0.10 mm below its 3.05 mm published maximum
-before stack tolerances. The family catalog specifies lead wave only
-for SLM. A DWM `-52` lead and `-205` shoulder has about 2.32 mm
-nominal insertion and 0.22 mm of body clearance in that 10 mm gap.
-Confirm exact order codes, stock and the solder process before using
-that combination. The lead-free SMS double-row socket has the same row
-pitch but needs at least 13.59 mm with the minimum 5.08 mm DWM shoulder.
-Amphenol Minitek127 lists a through-hole stacking family that spans 10 mm
-with 1.27 mm row spacing, which requires new footprints and a new fit
-check. Exact small-quantity stacker supply remains open. Evaluate
-contact wipe, simultaneous insertion force, plated tails, contact drop
-and sample availability before choosing a pair. [Samtec socket catalog](https://suddendocs.samtec.com/catalog_english/slm_th.pdf) ·
-[SMS drawing](https://suddendocs.samtec.com/prints/sms-1xx-xx-xx-d-mkt.pdf) ·
-[Minitek127 stacking matrix](https://cdn.amphenol-cs.com/media/wysiwyg/files/documentation/customerpresentation/minitek127_productpresentation.pdf#page=16) ·
-[Samtec stacker catalog](https://suddendocs.samtec.com/catalog_english/dwm.pdf)
+Use the [three-mate placement](product-placement.md#mating-and-panel-registration)
+for all 50 pad centers and the M2 support. The Dev v2 fixture mirrors the
+Processor for upward mounting. Confirm alignment with
+[the mating check](../../tools/check_dev_v2_mating.py) and verify the
+[exact header and socket pairs](retail-sourcing-audit.md#j1j2j3-mating-set)
+on the unpowered coupon. Verify contact wipe, insertion force, solder-tail
+clearance and resistance. The strips are unkeyed. An offset can connect
+opposing supply rails or a supply to ground. Check orientation, alignment
+and guidance before applying power.
 
 | Owner  | Evidence before moving on                                                                                                               |
 | ------ | --------------------------------------------------------------------------------------------------------------------------------------- |

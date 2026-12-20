@@ -21,11 +21,11 @@ Gerbers and aperture review.
 [Fabrication waves](../../docs/eurorack/fabrication-waves.md) ·
 [Dev v2 fixture](../../docs/eurorack/dev-v2-mated-fixture.md)
 
-## Placement alongside schematic capture
+## Product layout and stack
 
-Open the [processor placement draft](processor/t3k-euro-processor.kicad_pcb) in KiCad.
-The 39 × 113 mm placement draft includes the Seed3 sockets, J1/J2/J3, power,
-audio, CV and control circuitry. Routing follows the placement review. Reconcile edits with the schematic
+Open the [routed Processing board](processor/t3k-euro-processor.kicad_pcb) in KiCad.
+The 39 × 113 mm PCB includes the Seed3 sockets, J1/J2/J3, power,
+audio, CV and control circuitry. Reconcile edits with the schematic
 using **Update PCB from Schematic**. Review additions and removals before applying
 them so existing footprints keep their placement and schematic identity.
 
@@ -34,22 +34,19 @@ connector bodies, cable paths and other mechanical reservations on drawing or
 mechanical layers. Fit the fixed hardware and access volumes first, then place
 enough audio, power and CV components to see whether the return paths and routing
 channels are credible. Use the 8 HP Mono stack to size the shared processor.
-Continue the existing Processing v1, Mono v1 and Stereo v1 projects as the
-three product layouts. Apply the widened placement, targeting one SMT assembly
-face per PCB. [Two-board study](../../docs/eurorack/two-board-cv-feasibility.md)
-Keep fitted connectors and panel mechanics through-hole. Review routing, rework
-access and assembly cost before selecting the exact parts and freezing the layout.
-Use the [earlier full CV study](../../docs/eurorack/full-cv-placement.md) to compare
-the archived trials. [Product layout decision](../../docs/eurorack/decisions/0011-single-product-v1-layouts.md)
+Keep one SMT assembly face per PCB and through-hole mechanically loaded parts.
+Review [placement and pad mapping](../../docs/eurorack/product-placement.md),
+[the routed CV split](../../docs/eurorack/two-board-cv-feasibility.md) and
+[the product layout decision](../../docs/eurorack/decisions/0011-single-product-v1-layouts.md)
+when a component or fit change affects routing.
 
 Use KiCad's **3D Viewer** for individual boards and STEP exports for the mechanical
 assembly. KiCad's **Physical Stackup** describes the layers within one PCB. The
 faceplate, board spacing, mating and withdrawal volumes are reviewed in the
 separate [assembly model](../../docs/eurorack/dev-v1-board-interface.md#kicad-placement-and-assembly-preview).
 
-The [10 mm fit coupon](fit-coupon/README.md) has small unpowered Mono and Stereo layouts,
-1:1 drill sheets, fabrication exports and bench checks. The separate passive J1/J2 coupon
-will check the product mating interface before the powered Dev v2 fixture.
+Use the passive J1/J2/J3 coupon to check the product mating interface before
+powering the Dev v2 fixture.
 [#110 coupon design](https://github.com/tahoma/t3k-diy-euro/issues/110) ·
 [#111 physical checks](https://github.com/tahoma/t3k-diy-euro/issues/111) ·
 [#112 Dev v2](https://github.com/tahoma/t3k-diy-euro/issues/112)
@@ -70,9 +67,10 @@ the left codec output to its driver. Power-source selection, VIN isolation and t
 left codec output bridge are on standalone Dev v1 for the
 [bench checks](../../docs/eurorack/dev-v1-board-interface.md#dev-v1-bench-power-draft-14).
 
-Overview previews for [Mono v1](../../docs/eurorack/figures/mono-v1-io-overview.png),
-[Stereo v1](../../docs/eurorack/figures/stereo-v1-io-overview.png) and
-[the shared processor](../../docs/eurorack/figures/processor-overview.png).
+Open the current board overviews for
+[Mono v1](mono-v1-io/t3k-euro-mono-v1-io.kicad_sch),
+[Stereo v1](stereo-v1-io/t3k-euro-stereo-v1-io.kicad_sch) and
+[shared Processing](processor/t3k-euro-processor.kicad_sch).
 
 ## Dev v1 bench board
 
@@ -113,4 +111,4 @@ The [PROG assembly](../../docs/eurorack/usb-c-adapter.md) uses a stock
 factory-terminated extender with a direct faceplate mount. Selection and
 physical fit remain open. The [V1 design BOM](../../docs/eurorack/v1-design-bom.md)
 budgets the circuit boards and front art. The PROG extender and screws are
-unpriced until fit is verified. Product I/O outlines, placement and routing are open.
+unpriced until fit is verified. Both product reliefs remain provisional under #21.

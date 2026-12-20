@@ -72,7 +72,7 @@ separate construction.
 
 ## Applying the choice
 
-- Use the [bench alternate footprint library](../../hardware/eurorack/dev-v1-io/T3K_Dev_Tuning.pretty)
+- Use the [bench alternate footprint library](../../../hardware/eurorack/dev-v1-io/T3K_Dev_Tuning.pretty)
   where it matches. Tie both pad pairs directly to the same two
   schematic nets. Keep SMT lands independent of the drilled holes
   for controllable soldering, and retain one installed part per reference.
@@ -124,7 +124,7 @@ still require a Dev test.
 Use the current Dev v1 PCB drawings to review the assembly options and
 every capacitor land pair at a common scale. The standalone experiment
 above records the geometry that led to the centered ceramic pattern.
-[Native assembly views](../dev-v1-placement.md#current-assembly-and-copper-views) ·
+[Native assembly views](../dev-v1-placement.md#assembly-and-copper-views) ·
 [Capacitor footprint review](../figures/dev-v1-capacitor-lands.svg)
 
 The five KiCad circuit drafts declare four copper layers. KiCad

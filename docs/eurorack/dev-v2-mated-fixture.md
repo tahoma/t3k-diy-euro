@@ -37,7 +37,6 @@ Probe TP301 (ID) relative to TP302 (AGND). With the Processor’s 10 kΩ pull-up
 the nominal ratio is 21.26% of the ADC reference, or 0.702 V at 3.3 V. The
 accepted code window is `[101/512, 117/512)` of the ADC reference. Use the Dev v1
 selector or replace R305 for alternate-ID experiments.
-[Fixed ID schematic preview](figures/dev-v2-fixed-frontend-id.png) ·
 [Front-end ID map](frontend-identification.md) ·
 [Bench qualification #128](https://github.com/tahoma/t3k-diy-euro/issues/128)
 

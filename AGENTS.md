@@ -149,8 +149,8 @@
   Use the [shared under-Seed placement and seating study](docs/eurorack/usb-c-adapter.md#shared-mechanical-placement-and-seating)
   for the working Mono and Stereo floorplan.
 - Follow [ADR 0004](docs/eurorack/decisions/0004-midi-expansion-reservation.md) for future MIDI.
-  Numbered J1/J2 contacts in these signal allocations refer to the logical pinout in
-  [the inter-board draft](docs/eurorack/dev-v1-board-interface.md#draft-numbered-pinout).
+  These allocations use logical J1/J2 contacts. Cross-check them against
+  [the logical pinout and physical J1/J2/J3 map](docs/eurorack/dev-v1-board-interface.md#draft-numbered-pinout).
   Route the conditioned receive signal on J1.27 to USART1 RX / PB7 / D14 / Seed H15.
   Route independent active-HIGH plug detect on J1.29 to PC12 / D6 / Seed H7, with core default LOW.
   Keep all existing CV and bypass presence routes. V1 reserves these two internal signals. A future
@@ -171,14 +171,25 @@
   defines Processor ID `0x0`. Future decoding is startup-only and leaves the A0–A7 scan and
   front-end code table intact. Qualify startup loading and partial-power behavior before using J1.30.
 - Follow UX-27/UX-28 in [requirements](docs/eurorack/requirements.md) for hobbyist hardware.
-  Verify exact parts can be purchased in small quantities before BOM selection. Keep all fitted
-  connectors, jacks, knobs and other mechanically loaded parts through-hole. Use the shared
-  PCA9531D display driver U1230, AO3400A digit-select MOSFET Q1232, and SN74LVC1G98DBVR
-  SEL.CV rail-qualification gate U1107 on the Dev v1 front face. Keep the remaining
-  Dev v1 ICs through-hole, including optional and DNP sections. Specify a socket at each DIP
-  site in the purchasing BOM and assembly views. Show empty sockets where the ICs are DNP.
-  Put through-hole and hand-solderable SMT lands
-  on every fixed resistor and capacitor on Dev v1, including DNP positions. Place all assembled
+  Verify and record the exact stocked retail SKU, minimum order and price before designing a
+  fitted part into the board or panel. Check stock at the selected size and configuration,
+  quantity-one ordering and the delivery region for assemblies such as PROG. Verify stack-setting
+  parts in prototype quantities at a major authorized parts distributor or the manufacturer's
+  regular direct store. A specialty reseller or marketplace listing alone does not establish
+  supply. Use drawings or measured samples to establish installed and assembly envelopes
+  before fixing the stack geometry. Compare cash outlay for 1–100 builds and assess supply
+  for 1–1,000 builds using actual part counts. Screen out parts that require
+  contacting the manufacturer to confirm availability, pricing, minimum order or the drawing,
+  unless the project owner approves an exception. Keep all fitted connectors, jacks, knobs and
+  other mechanically loaded parts through-hole. Dev v1 may use the same hand-solderable SMT
+  components as Dev v2 and the product boards in any matching circuit. Prefer common parts
+  where they improve supply, and preserve device characteristics, pin functions and the test
+  configuration. Fit the shared PCA9531D display driver U1230, AO3400A digit-select MOSFET
+  Q1232 and SN74LVC1G98DBVR SEL.CV rail-qualification gate U1107 on the front face.
+  Specify sockets for retained DIP sites in the purchasing BOM and assembly views. Show
+  retained DNP DIP sites as empty sockets. Keep dual lands at bench tuning sites and where they provide
+  useful assembly options. A shared product SMT footprint can be used on Dev v1 at other
+  positions after placement and sourcing review. Place all assembled
   components and alternate lands on the front face. Resolve both options during
   placement, with room for the component bodies and separate solder-mask openings. Use centered 1206 lands
   across the Dev v1 Panel ID resistor bank and as the default on the other axial resistors.
@@ -189,7 +200,7 @@
   Stereo v1 SMT-only circuit positions. Keep the circuit values, bench isolation and probe
   access. Preserve through-hole at mechanical and product through-hole positions. Fit one
   part per reference.
-  Give Dev v1 axial diodes both leaded and front SMT lands. Keep the plated holes and independent
+  Keep both lands for dual-land Dev v1 diodes. Keep the plated holes and independent
   mask openings. Tie each cathode and anode to its matching schematic pin and mark polarity
   for either assembly choice. Select the alternate by circuit function, including leakage for
   SEL.CV and thermal and reverse-current behavior for power rectifiers.
@@ -197,7 +208,7 @@
   default electrically suitable nonmechanical parts to hand-solderable SMT on F.Cu for Processing
   and B.Cu for Mono and Stereo. Insert retained through-hole parts from the opposite face where
   the footprint and mechanical envelope allow it so the solder joints are accessible from the SMT
-  face. Keep connectors and mechanically loaded parts through-hole. Track J1/J2 solder access
+  face. Keep connectors and mechanically loaded parts through-hole. Track J1/J2/J3 solder access
   against the mated stack and document remaining placement, electrical or assembly exceptions.
   Use 0603 or larger passives and verify IC package and rework access individually. Use SMT
   population at verified dual-land product resistor sites and give each product capacitor one
@@ -222,6 +233,9 @@
 - Add each Eurorack component considered for the design to the [component datasheet index](docs/eurorack/component-datasheets.md)
   with its exact part number when known, datasheet or drawing link, and intended use. Move the
   entry to Finalized parts at the top when the part is selected and link the recorded decision.
+- Record each sourcing substitute by component class in the [BOM alternates register](docs/eurorack/bom-alternates.md).
+  Include both exact manufacturer part numbers, applicable boards or reference designators,
+  evidence and qualification status. Record another supplier for the same part as a source option.
 - Keep diagrams, renders, and photos created for Eurorack design documentation in the repo.
   Preserve editable drawing sources and a rendered preview when available. Link figures and
   fit-test photos from the document that records the design or measurements.
@@ -343,14 +357,19 @@
   CV and bypass with individual isolation. Keep design verification in #108 and fabrication,
   assembly and powered bench qualification in #109.
 - Keep Dev v1, Dev v2, Processor v1, Mono v1 and Stereo v1 design work moving in parallel.
+  Before ordering Dev v1 boards, verify that the intended Processing, Mono and Stereo designs
+  can be built in prototype quantities. Review a reference-complete product BOM with exact retail
+  order codes, available small quantities and documented mechanical fit. Carry the selected
+  product circuitry and active devices into Dev v1 so its bench results qualify those choices.
   The [fabrication waves](docs/eurorack/fabrication-waves.md) start with Dev v1 and continue
   through Dev v2 + Processor v1, euT3K Mono and euT3Ks Stereo. Apply earlier build findings
   before releasing the next package. Keep physical milestones and purchase authorization
   separate from design acceptance.
 - Develop one v1 product layout in each existing Processing, Mono and Stereo project.
-  Use the [two-board placement study](docs/eurorack/two-board-cv-feasibility.md) and preserve
-  the through-hole and SMT trial overlays as reference evidence. In Dev v2, account for the
-  common parts on Processing v1 and populate only the fixture's sections on the I/O board.
+  Use the [routed two-board layout](docs/eurorack/two-board-cv-feasibility.md). Keep only
+  the current layout in this tree. Use Git for superseded drawings, generators and fit
+  studies. In Dev v2, account for the common parts on Processing v1 and populate only the
+  fixture's sections on the I/O board.
   Show unplaced parts and clearance conflicts before choosing final parts and circuit domains.
 - Use the same active devices, values and electrical topology in each bench circuit intended
   to validate a product circuit. Keep bench shunts, probes and alternate sources outside the

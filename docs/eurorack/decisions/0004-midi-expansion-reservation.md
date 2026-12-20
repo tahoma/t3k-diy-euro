@@ -21,7 +21,9 @@ T3K/Daisy path in ADR 0003.
 
 ## Decision and rationale
 
-Reserve two independent logic paths on the existing 30-position J1. This gives future front
+Use the [logical J1 signal group](../dev-v1-board-interface.md#draft-numbered-pinout)
+in this record. In KiCad, RX is physical J3.11, plug detect is J3.13 and switched
+power is J1.21. This gives future front
 ends conditioned MIDI receive and plug detection while retaining dedicated CV and bypass sensing
 for control arbitration. The shared board can support later MIDI-capable panels with the common
 board-to-board mate. No SPI target is identified for that interface. Use the existing panel I²C
