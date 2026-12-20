@@ -4,6 +4,8 @@ Use [`$eurorack-panel-fit`](../../.agents/skills/eurorack-panel-fit/SKILL.md) to
 front panel or check the fit of an assembly. Use
 [`$eurorack-jack-behavior`](../../.agents/skills/eurorack-jack-behavior/SKILL.md) to follow
 audio, CV and gate inputs through patch changes. A jack can need both reviews.
+Use [`$eurorack-parts-sourcing`](../../.agents/skills/eurorack-parts-sourcing/SKILL.md)
+to reconcile build quantities, check retail offers and qualify replacements.
 
 Each folder in [`.agents/skills/`](../../.agents/skills/) can be copied as a unit to another
 project. An agent can also read its `SKILL.md` directly. Supply the receiving project's drawings,
@@ -251,3 +253,71 @@ Disconnect only the far end. The 100 kΩ path pulls the input toward zero.
 Remove the module plug and 3 V returns. An independent pot contribution
 must survive insertion. Verify actual contact order, loading, clipping
 and gain on hardware. The open-cable policy still needs a specification.
+
+## Parts sourcing and BOM review
+
+### T3K mating hardware and jack nuts
+
+> Use $eurorack-parts-sourcing to audit J1/J2/J3 for one Mono plus one Stereo
+> and for independent batches of 5, 100 and 1,000 modules. Compare Dev v1
+> and Dev v2. Which parts limit a complete set? Evaluate the $7.92 connector
+> option. Check loose nuts against the actual jack families on each board.
+
+Start with the [native inventory](retail-sourcing-native-scope.csv),
+[purchase groups](retail-sourcing-inventory.csv), [drawings](component-datasheets.md)
+and [alternates register](bom-alternates.md). Use the US scenario and
+December 19–20, 2026 [retail evidence](retail-sourcing-audit.md). Keep
+unverified terms visible. Compare with the [worked review](parts-sourcing-review.md).
+
+Run the [calculator tests](../../tools/test_parts_sourcing.py) from the
+repository root. For the short header try 77 then 78 stacks at two per
+stack, assuming sales by the piece and flat single-unit pricing.
+
+```sh
+python3 -B tools/test_parts_sourcing.py
+python3 -B .agents/skills/eurorack-parts-sourcing/scripts/order_line.py \
+  --need 154 --pack 1 --moq 1 --multiple 1 --stock 155 --price 1=3.147
+```
+
+The first case exits 0. Change 154 to 156 and expect exit 1 with one
+sale unit short. There is no buyer surplus in either requested quantity.
+
+### Portability check on a dual attenuverter
+
+> Use $eurorack-parts-sourcing on this fictional two-channel attenuverter.
+> Compare separate orders for one and five builds. Which choices fit,
+> which can ship and what do the parts cost installed and at checkout?
+>
+> Per board, fit R1–R3 on either the approved axial or SMT lands. Leave
+> R4 empty. Socket U1 and U2 in DIP-8 and fit only the U1 IC. Fit J1 and
+> one complete factory-terminated rack ribbon W1. Both ends come with
+> the ribbon. The board header is separate. Price just these lines.
+
+All offers below are **fictional**, dated 2026-12-20, US delivery and USD.
+Stock, breaks, minimums and increments count sale units. No inventory on
+hand, spares, fees, freight or tax. Both sellers of LOOM10 might share
+stock. SHORT10 has the same wiring, ratings, length and mating face. Its
+boot is 12 ± 0.5 mm deep in 11 ± 0.5 mm available space. Require 0.5 mm
+clearance. All other choices fit.
+
+| Item           | Lab MPN | Seller code | Sale unit  | Stock | MOQ / step | USD per sale unit |
+| -------------- | ------- | ----------- | ---------- | ----: | ---------: | ----------------- |
+| Axial resistor | R-A     | A01         | 10 pieces  |     8 |      1 / 1 | 1.80              |
+| SMT resistor   | R-S     | S01         | 1 piece    |    95 |  100 / 100 | 0.09              |
+| DIP socket     | SOCKET8 | S08         | 2 pieces   |     8 |      1 / 1 | 0.70              |
+| IC             | AMP8    | U08         | 1 piece    |     9 |      1 / 1 | 2.00, 1.50 from 5 |
+| Board header   | KEY10   | J10         | 1 piece    |     9 |      1 / 1 | 0.80              |
+| Ribbon         | LOOM10  | W10         | 1 assembly |     5 |      1 / 1 | 2.50, 2.20 from 5 |
+| Second seller  | LOOM10  | W10-B       | 1 assembly |     5 |      1 / 1 | 2.35              |
+| Alternate      | SHORT10 | W11         | 1 assembly |    20 |      1 / 1 | 1.00              |
+
+**Expected result.** Buy one or two axial packs for 3 or 15 resistors.
+The cheaper SMT piece requires $9.00 up front and stock misses the minimum
+by five pieces. Count one socket pair, one IC, one header and one ribbon
+per module. W11 misses worst-case clearance by 2.5 mm. W10-B wins at one
+build and W10 at five. No evidence establishes six available cables.
+
+| Builds | Resistors left | Installed USD | Checkout USD |
+| -----: | -------------: | ------------: | -----------: |
+|      1 |              7 |          6.39 |         7.65 |
+|      5 |              5 |         28.70 |        29.60 |
