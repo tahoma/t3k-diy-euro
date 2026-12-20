@@ -60,6 +60,25 @@ about 3.54 mm. Horizontal travel cannot fix the vertical mismatch. The
 board exceeds the EIS comparison opening by 1.35 mm. Check the actual
 extrusion, strip, fasteners and power connection separately.
 
+### Faceplate swap on a 4 HP utility
+
+> Use $eurorack-panel-fit on a 4 HP 3U utility with a centered 19 × 108 mm
+> PCB. What Intellijel 1U width would you try with just a faceplate swap?
+> Check both orientations with the PCB centered. What changes if a fixed
+> connector extends 1.50 mm past the top end of the portrait board at rail
+> depth?
+
+The [shared assembly target](../../.agents/skills/eurorack-panel-fit/references/rack-dimensions.md#one-assembly-two-faceplates)
+pairs 4 HP with 22 HP. With the reference widths and openings, the board
+alone leaves 0.50 mm per side and 1.00 mm at each rail in 3U. Rotated 90°
+in 1U, it leaves 1.70 mm per side and 1.075 mm at each rail. The connector
+misses the 3U entry clearance by 0.50 mm and leaves just 0.20 mm at the
+corresponding side in 1U. These are nominal gaps before tolerances.
+
+For a real example of the panel pair, the [Bela Trails manual](https://learn.bela.io/trails-manual/)
+shows how to transfer the output board between faceplates. The dimensions
+and connector in this exercise are hypothetical.
+
 ### T3K manufactured openings and installed heights
 
 > Use $eurorack-panel-fit on the current Mono and Stereo stacks. Do all

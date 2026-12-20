@@ -62,3 +62,27 @@ Use the actual rail profile before committing to the board height. For Tiles,
 check the [Pulp Logic Vector rail section](https://pulplogic.com/wp-content/uploads/2015/12/Rail2PCB.png)
 instead. Check [usable case depth](case-depths.md) separately once the
 panel and board can pass the rails.
+
+## One assembly, two faceplates
+
+For a narrow module, consider **4 HP in 3U** (portrait) and **22 HP in
+Intellijel 1U** (landscape). Start with a **19 × 108 mm** target for the
+populated assembly behind the panel. Rotate it a quarter turn for 1U.
+Pulp Logic Tiles have a different mounting pattern and width increment.
+
+To size the shared rectangle, take the smaller limit on each axis.
+Using [Doepfer's finished widths](https://doepfer.de/a100_man/a100m_e.htm)
+and the [comparison openings](#check-the-opening-behind-the-panel) above
+gives these nominal limits before tolerances and assembly clearance.
+
+- The 4 HP width (20.00 mm) limits the short side. The 1U opening is 21.15 mm.
+- The 3U opening (110.00 mm) limits the long side. The 22 HP width is 111.40 mm.
+
+Include overhanging parts in the target. Check each edge from the actual
+mounting centers, since an offset part can hit one rail even when the
+total length fits. Rotate the control and support centers together,
+keeping the same board stack and mounting hardware.
+Give each faceplate its own rack holes and upright legends. Check knob
+pointer travel, switch directions, display readability and patched access
+in both orientations. Verify entry through the actual rails and the
+installed cable paths in both rows before claiming a faceplate-only swap.

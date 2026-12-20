@@ -16,6 +16,10 @@ Follow the project's approved controls, spacing constraints and release criteria
   the IEC framework, Doepfer 3U, Intellijel 1U and Pulp Logic 1U Tiles.
   Identify the row before sizing a panel. If only “1U” is known, compare
   both mounting patterns or obtain the screw-row spacing.
+- For a module that could change formats with just a faceplate swap,
+  consider [4 HP in 3U and 22 HP in Intellijel 1U](references/rack-dimensions.md#one-assembly-two-faceplates).
+  Check the same populated assembly upright and rotated 90° before
+  committing to the control layout.
 - Use [commercial case depths](references/case-depths.md) for published
   limits by model, row and location. Report both rigid and fully cabled
   depths from the rail seating plane. Check local obstructions under the
