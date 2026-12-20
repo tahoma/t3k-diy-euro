@@ -317,7 +317,7 @@ pot/CV, preset and bypass contracts until a separately accepted change says othe
 Explore a standalone ChucK runtime on the same boards, with six pot/CV controls and 61 program positions.
 The euT3K Mono MVP, euT3Ks Stereo, fabrication and release plans remain independent of this optional study.
 Prefer Dev v1 ([#109](https://github.com/tahoma/t3k-diy-euro/issues/109)) for integrated tests. Start engine trials earlier on the existing Daisy Patch
-after [#3](https://github.com/tahoma/t3k-diy-euro/issues/3) qualifies its hardware. Document simulated inputs separately. [Host tests and ARM link results](https://github.com/tahoma/t3k-diy-euro/blob/75c4aa35a296bd4d5260d8cc352c9db40f141514/experiments/euchuck/README.md).
+after [#3](https://github.com/tahoma/t3k-diy-euro/issues/3) qualifies its hardware. Document simulated inputs separately. [Host tests and ARM link results](../../experiments/euchuck/README.md).
 
 | Issue                                                                | Status                                                       | Outcome                                                                                                                                                                                                                      | Blocked by                                            |
 | -------------------------------------------------------------------- | ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |

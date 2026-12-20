@@ -1,0 +1,32 @@
+0 => int id;
+adc => LPF filtL => DelayL echoL => Gain levelL => dac;
+32::ms => echoL.max;
+(2+(id%11))::ms => echoL.delay;
+while (Panel.active) {
+(700+1800*Panel.a+200*Panel.d) => filtL.freq;
+(0.9+0.2*Panel.b+0.1*Panel.e) => filtL.Q;
+(0.2+0.4*Panel.c+0.1*Panel.f) => levelL.gain;
+1::ms => now;
+}
+
+pass=0 visits=61 peak=0.0473481 leakage=0 heap_in_use=7105792
+pass=1 visits=122 peak=0.0473481 leakage=0 heap_in_use=7105792
+pass=2 visits=183 peak=0.0473481 leakage=0 heap_in_use=7105792
+pass=3 visits=244 peak=0.0500335 leakage=0 heap_in_use=7105792
+pass=4 visits=305 peak=0.0500335 leakage=0 heap_in_use=7105792
+pass=5 visits=366 peak=0.0500335 leakage=0 heap_in_use=7105792
+pass=6 visits=427 peak=0.0500335 leakage=0 heap_in_use=7105792
+pass=7 visits=488 peak=0.0500335 leakage=0 heap_in_use=7105792
+pass=8 visits=549 peak=0.0500335 leakage=0 heap_in_use=7105792
+pass=9 visits=610 peak=0.0500335 leakage=0 heap_in_use=7105792
+pass=10 visits=671 peak=0.0500335 leakage=0 heap_in_use=7105792
+pass=11 visits=732 peak=0.0500335 leakage=0 heap_in_use=7105792
+pass=12 visits=793 peak=0.0500335 leakage=0 heap_in_use=7105792
+pass=13 visits=854 peak=0.0500335 leakage=0 heap_in_use=7105792
+pass=14 visits=915 peak=0.0500335 leakage=0 heap_in_use=7105792
+pass=15 visits=976 peak=0.0500335 leakage=0 heap_in_use=7105792
+pass=16 visits=1037 peak=0.0500335 leakage=0 heap_in_use=7105792
+pass=17 visits=1098 peak=0.0500335 leakage=0 heap_in_use=7105792
+pass=18 visits=1159 peak=0.0500335 leakage=0 heap_in_use=7105792
+pass=19 visits=1220 peak=0.0500335 leakage=0 heap_in_use=7105792
+pass=20 visits=1281 peak=0.0500335 leakage=0 heap_in_use=7105792

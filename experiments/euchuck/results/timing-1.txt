@@ -1,0 +1,18 @@
+adc => dac; while(true) 1::second => now;
+Adaptive  0  median 982.8 ns/block  rms 0.1414214 sum 19.81759701
+Adaptive 48  median 242.3 ns/block  rms 0.1414214 sum 19.81759701
+adc => LPF f => dac; 1200 => f.freq; while(true) 1::second => now;
+Adaptive  0  median 1435.1 ns/block  rms 0.1585019 sum -6.31013316
+Adaptive 48  median 883.3 ns/block  rms 0.1585019 sum -6.31013316
+adc => DelayL d => dac; 20::ms => d.delay; while(true) 1::second => now;
+Adaptive  0  median 1455.2 ns/block  rms 0.1414214 sum 19.81759701
+Adaptive 48  median 525.0 ns/block  rms 0.1414214 sum 19.81759701
+adc => JCRev r => dac; 0.25 => r.mix; while(true) 1::second => now;
+Adaptive  0  median 3391.8 ns/block  rms 0.05056045 sum 7.70218034
+Adaptive 48  median 1886.6 ns/block  rms 0.05056045 sum 7.70218034
+adc => LPF f => dac; while(true) { 1200 => f.freq; 1::ms => now; }
+Adaptive  0  median 1532.0 ns/block  rms 0.1585019 sum -6.31013316
+Adaptive 48  median 966.0 ns/block  rms 0.1585019 sum -6.31013316
+adc => LPF f => dac; while(true) { 1200 => f.freq; 1::samp => now; }
+Adaptive  0  median 7052.6 ns/block  rms 0.1585019 sum -6.31013316
+Adaptive 48  median 7747.9 ns/block  rms 0.1585019 sum -6.31013316

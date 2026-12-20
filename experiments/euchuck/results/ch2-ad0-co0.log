@@ -1,0 +1,23 @@
+adaptive=0 cooperative=0
+channels=2 after-init=5139616
+pass=0 visits=61 checked-blocks=976 MAXabs=3.7e-09 opposite=0 heap_in_use=7042752
+pass=1 visits=122 checked-blocks=1952 MAXabs=3.7e-09 opposite=0 heap_in_use=7134496
+pass=2 visits=183 checked-blocks=2928 MAXabs=3.7e-09 opposite=0 heap_in_use=7226240
+pass=3 visits=244 checked-blocks=3904 MAXabs=3.7e-09 opposite=0 heap_in_use=7317984
+pass=4 visits=305 checked-blocks=4880 MAXabs=3.7e-09 opposite=0 heap_in_use=7409728
+pass=5 visits=366 checked-blocks=5856 MAXabs=3.7e-09 opposite=0 heap_in_use=7501472
+pass=6 visits=427 checked-blocks=6832 MAXabs=3.7e-09 opposite=0 heap_in_use=7593216
+pass=7 visits=488 checked-blocks=7808 MAXabs=3.7e-09 opposite=0 heap_in_use=7684960
+pass=8 visits=549 checked-blocks=8784 MAXabs=3.7e-09 opposite=0 heap_in_use=7776704
+pass=9 visits=610 checked-blocks=9760 MAXabs=3.7e-09 opposite=0 heap_in_use=7868448
+pass=10 visits=671 checked-blocks=10736 MAXabs=3.7e-09 opposite=0 heap_in_use=7960192
+pass=11 visits=732 checked-blocks=11712 MAXabs=3.7e-09 opposite=0 heap_in_use=8051936
+pass=12 visits=793 checked-blocks=12688 MAXabs=3.7e-09 opposite=0 heap_in_use=8143680
+pass=13 visits=854 checked-blocks=13664 MAXabs=3.7e-09 opposite=0 heap_in_use=8235424
+pass=14 visits=915 checked-blocks=14640 MAXabs=3.7e-09 opposite=0 heap_in_use=8327168
+pass=15 visits=976 checked-blocks=15616 MAXabs=3.7e-09 opposite=0 heap_in_use=8418912
+pass=16 visits=1037 checked-blocks=16592 MAXabs=3.7e-09 opposite=0 heap_in_use=8510656
+pass=17 visits=1098 checked-blocks=17568 MAXabs=3.7e-09 opposite=0 heap_in_use=8602400
+pass=18 visits=1159 checked-blocks=18544 MAXabs=3.7e-09 opposite=0 heap_in_use=8694144
+pass=19 visits=1220 checked-blocks=19520 MAXabs=3.7e-09 opposite=0 heap_in_use=8785888
+pass=20 visits=1281 checked-blocks=20496 MAXabs=3.7e-09 opposite=0 heap_in_use=8877632
