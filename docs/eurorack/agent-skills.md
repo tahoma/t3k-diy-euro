@@ -79,6 +79,38 @@ For a real example of the panel pair, the [Bela Trails manual](https://learn.bel
 shows how to transfer the output board between faceplates. The dimensions
 and connector in this exercise are hypothetical.
 
+### Choosing a layout for a 4 HP sketch
+
+Start with the [portable pattern and spacing reference](../../.agents/skills/eurorack-panel-fit/references/4hp-layouts.md).
+The following project studies include the hardware, editable drawings and calculated
+lettering fields. Each pattern uses one board for both orientations.
+
+- [Four staggered or six aligned knob/jack pairs](../../hardware/panel/concept/dual-format/README.md)
+  · [Print the panels, legend details and side views](../../output/pdf/dual-format-panels.pdf).
+- [All-jack and all-knob layouts](../../hardware/panel/concept/dual-format/banks.md)
+  · [Print the panels, hand spacing and PCB details](../../output/pdf/dual-format-banks.pdf).
+
+> Use $eurorack-panel-fit on a 4 HP utility with five pairs of switched
+> jacks. Use the example hardware and keep the first channel on the left
+> in Intellijel 1U. Would two columns work? Locate the first input on
+> both plates and check the closest plug and PCB gaps.
+
+Two unmodified courtyards need 21 mm of width. Stagger ten jacks with
+the sleeve pins inward. For a first input at board (12.50, 5.625), check
+(13.00, 15.875) on 4 HP and (7.325, 16.825) after a counterclockwise
+turn on 22 HP. Expect 4.31 mm between Ø8 plugs, 0.25 mm between
+courtyards and 0.30 mm to the nearest board edge.
+
+> A different 4 HP design has eight pots with shaft-centered courtyards
+> 14 mm wide by 13 mm tall, Ø14 washers and 2.09 mm high labels. Can
+> the offset eight-knob column be reused with 0.50 mm ink clearance?
+
+The 13.25 mm pitch leaves 0.25 mm between courtyards but overlaps washers
+by 0.75 mm. At U6.50, each courtyard also overhangs the PCB by 0.50 mm.
+Side labels alone cannot fix the interference. Centered labels between
+washers would need at least 17.09 mm pitch. Six centered controls at
+18 mm pitch leave 3 mm for lettering.
+
 ### T3K manufactured openings and installed heights
 
 > Use $eurorack-panel-fit on the current Mono and Stereo stacks. Do all

@@ -1,0 +1,297 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="279.4mm" height="215.9mm" viewBox="0 0 279.4 215.9" font-family="Helvetica Neue, Arial, sans-serif">
+<title>What sets the spacing?</title>
+<defs>
+<linearGradient id="steel" x2="95%" y2="55%">
+<stop stop-color="#8d9ca6"/><stop offset=".27" stop-color="#f9faf9"/>
+<stop offset=".55" stop-color="#aab6bd"/><stop offset=".83" stop-color="#e8eded"/>
+<stop offset="1" stop-color="#8d9ca6"/></linearGradient>
+<linearGradient id="sleeve" x2="25%" y2="100%">
+<stop stop-color="#d1dadc"/><stop offset="1" stop-color="#687985"/></linearGradient>
+<linearGradient id="teal" x2="65%" y2="100%">
+<stop stop-color="#7eebd6"/><stop offset="1" stop-color="#12a793"/></linearGradient>
+<linearGradient id="orange" x2="45%" y2="100%">
+<stop stop-color="#ffc78b"/><stop offset="1" stop-color="#ee7842"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="279.4" height="215.9" rx="0" fill="#ffffff" />
+<text x="14" y="14" font-size="3.05" text-anchor="start" font-weight="700" fill="#007569" letter-spacing="0.38">EURORACK    /    FACEPLATE STUDY</text>
+<text x="265.4" y="14" font-size="3.05" text-anchor="end" font-weight="700" fill="#455e6b" letter-spacing="0.25">DETAILS  2×     /     MM      •      04   OF   04</text>
+<text x="13.6" y="26" font-size="8.4" text-anchor="start" font-weight="700" fill="#132837" letter-spacing="0">What sets the spacing?</text>
+<path d="M14 195 L265.4 195" stroke="#b5c4c9" stroke-width="0.25" />
+<text x="14" y="201.5" font-size="3.4" text-anchor="start" font-weight="400" fill="#455e6b" letter-spacing="0">Nominal geometry only. Check the nut driver, plug boots, collar screws and finger access with real hardware before committing to a board.</text>
+<text x="265.4" y="25" font-size="3.65" text-anchor="end" font-weight="400" fill="#455e6b" letter-spacing="0">Matching front and rear details, viewed from the front</text>
+<path d="M14 31 L265.4 31" stroke="#b5c4c9" stroke-width="0.25" />
+<text x="55" y="40" font-size="4.5" text-anchor="middle" font-weight="700" fill="#007569" letter-spacing="0">10 staggered jacks</text>
+<text x="35" y="47" font-size="3" text-anchor="middle" font-weight="700" fill="#455e6b" letter-spacing="0.2">PATCHED FACE</text>
+<text x="76" y="47" font-size="3" text-anchor="middle" font-weight="700" fill="#455e6b" letter-spacing="0.2">PCB THROUGH PANEL</text>
+<g transform="translate(15 52.75) scale(2)" >
+<rect x="0" y="0" width="20" height="32.25" rx="0" fill="#151b22" />
+<g transform="translate(0 -10.5) scale(1)" >
+<circle cx="13" cy="15.875" r="4" fill="#b8c9ce" stroke="none" stroke-width="0.1" />
+<circle cx="13" cy="15.875" r="3.68" fill="#3b505d" stroke="none" stroke-width="0.1" />
+<circle cx="13" cy="15.875" r="3.2" fill="none" stroke="#879ca5" stroke-width="0.28" stroke-dasharray=".22 .4"/>
+<circle cx="13" cy="15.875" r="2.64" fill="#1d2f39" stroke="none" stroke-width="0.1" />
+<circle cx="13" cy="15.875" r="1.55" fill="#718893" stroke="none" stroke-width="0.1" />
+<path aria-label="IN 1" transform="translate(3.045457 16.864031) scale(0.0013437926 -0.0013437926)" fill="white" stroke="white" stroke-width="37.208122" stroke-linejoin="round" d="M0 0V1466H159V0ZM419.456853 0V1466H582.456853L1214.456853 315V1466H1366.456853V0H1203.456853L572.456853 1152V0ZM2536.913706 0H2388.913706V1147Q2337.913706 1087 2251.913706 1024.5Q2165.913706 962 2093.913706 930V1104Q2215.913706 1174 2309.413706 1275Q2402.913706 1376 2440.913706 1472H2536.913706Z"/>
+</g>
+<g transform="translate(0 -10.5) scale(1)" >
+<circle cx="7" cy="26.625" r="4" fill="#b8c9ce" stroke="none" stroke-width="0.1" />
+<circle cx="7" cy="26.625" r="3.68" fill="#3b505d" stroke="none" stroke-width="0.1" />
+<circle cx="7" cy="26.625" r="3.2" fill="none" stroke="#879ca5" stroke-width="0.28" stroke-dasharray=".22 .4"/>
+<circle cx="7" cy="26.625" r="2.64" fill="#1d2f39" stroke="none" stroke-width="0.1" />
+<circle cx="7" cy="26.625" r="1.55" fill="#718893" stroke="none" stroke-width="0.1" />
+<path aria-label="OUT 1" transform="translate(12.064962 27.610672) scale(0.0013437926 -0.0013437926)" fill="white" stroke="white" stroke-width="37.208122" stroke-linejoin="round" d="M0 714Q0 1089 165 1290.5Q330 1492 576 1492Q735 1492 866 1402Q997 1312 1073.5 1140.5Q1150 969 1150 732Q1150 406 1002 201Q839 -25 575 -25Q309 -25 147 207Q0 417 0 714ZM164 711Q164 440 283.5 290.5Q403 141 574 141Q749 141 867.5 292Q986 443 986 736Q986 925 925 1074Q878 1188 783.5 1256.5Q689 1325 577 1325Q397 1325 280.5 1175Q164 1025 164 711ZM2196.456853 1466H2356.456853V619Q2356.456853 406 2314.956853 269.5Q2273.456853 133 2163.956853 54Q2054.456853 -25 1885.456853 -25Q1647.456853 -25 1528.956853 117Q1410.456853 259 1410.456853 619V1466H1569.456853V620Q1569.456853 421 1600.456853 332Q1631.456853 243 1701.956853 196.5Q1772.456853 150 1873.456853 150Q2043.456853 150 2119.956853 246Q2196.456853 342 2196.456853 620ZM3012.913706 0V1293H2616.913706V1466H3569.913706V1293H3171.913706V0ZM4740.370558 0H4592.370558V1147Q4541.370558 1087 4455.370558 1024.5Q4369.370558 962 4297.370558 930V1104Q4419.370558 1174 4512.870558 1275Q4606.370558 1376 4644.370558 1472H4740.370558Z"/>
+</g>
+<g transform="translate(0 -10.5) scale(1)" >
+<circle cx="13" cy="37.375" r="4" fill="#b8c9ce" stroke="none" stroke-width="0.1" />
+<circle cx="13" cy="37.375" r="3.68" fill="#3b505d" stroke="none" stroke-width="0.1" />
+<circle cx="13" cy="37.375" r="3.2" fill="none" stroke="#879ca5" stroke-width="0.28" stroke-dasharray=".22 .4"/>
+<circle cx="13" cy="37.375" r="2.64" fill="#1d2f39" stroke="none" stroke-width="0.1" />
+<circle cx="13" cy="37.375" r="1.55" fill="#718893" stroke="none" stroke-width="0.1" />
+<path aria-label="IN 2" transform="translate(2.808863 38.364031) scale(0.0013437926 -0.0013437926)" fill="white" stroke="white" stroke-width="37.208122" stroke-linejoin="round" d="M0 0V1466H159V0ZM419.456853 0V1466H582.456853L1214.456853 315V1466H1366.456853V0H1203.456853L572.456853 1152V0ZM2889.043202 173V0H2094.043202Q2091.043202 105 2157.543202 235Q2224.043202 365 2401.043202 542Q2608.043202 748 2672.043202 860.5Q2736.043202 973 2736.043202 1070Q2736.043202 1182 2670.543202 1252.5Q2605.043202 1323 2509.043202 1323Q2406.043202 1323 2340.043202 1247Q2274.043202 1171 2274.043202 1029L2122.043202 1048Q2138.043202 1259 2241.543202 1365.5Q2345.043202 1472 2514.043202 1472Q2698.043202 1472 2792.543202 1348Q2887.043202 1224 2887.043202 1066Q2887.043202 926 2813.043202 797.5Q2739.043202 669 2532.043202 455Q2400.043202 320 2361.543202 271Q2323.043202 222 2299.043202 173Z"/>
+</g>
+</g>
+<g transform="translate(57 52.75) scale(2)" >
+<rect x="0" y="0" width="19" height="32.25" rx="0" fill="#10373c" />
+<rect x="8" y="0.875" width="10.5" height="9" rx="0.22" fill="#24635e" />
+<circle cx="12.5" cy="5.375" r="1.8" fill="#eef5f5" stroke="none" stroke-width="0.1" />
+<rect x="16.67" y="4.175" width="1.5" height="2.4" rx="0.75" fill="#ffcf79" />
+<rect x="16.97" y="4.475" width="0.9" height="1.8" rx="0.45" fill="#0e323a" />
+<rect x="8.37" y="4.175" width="1.5" height="2.4" rx="0.75" fill="#ffcf79" />
+<rect x="8.67" y="4.475" width="0.9" height="1.8" rx="0.45" fill="#0e323a" />
+<rect x="5.27" y="4.275" width="1.5" height="2.2" rx="0.75" fill="#ffcf79" />
+<rect x="5.57" y="4.475" width="0.9" height="1.8" rx="0.45" fill="#0e323a" />
+<rect x="4.75" y="0.125" width="13.95" height="10.5" rx="0" fill="none" stroke="#91f3da" stroke-width=".14" stroke-dasharray=".7 .38"/>
+<rect x="0.5" y="11.625" width="10.5" height="9" rx="0.22" fill="#24635e" />
+<circle cx="6.5" cy="16.125" r="1.8" fill="#eef5f5" stroke="none" stroke-width="0.1" />
+<rect x="0.83" y="14.925" width="1.5" height="2.4" rx="0.75" fill="#ffcf79" />
+<rect x="1.13" y="15.225" width="0.9" height="1.8" rx="0.45" fill="#0e323a" />
+<rect x="9.13" y="14.925" width="1.5" height="2.4" rx="0.75" fill="#ffcf79" />
+<rect x="9.43" y="15.225" width="0.9" height="1.8" rx="0.45" fill="#0e323a" />
+<rect x="12.23" y="15.025" width="1.5" height="2.2" rx="0.75" fill="#ffcf79" />
+<rect x="12.53" y="15.225" width="0.9" height="1.8" rx="0.45" fill="#0e323a" />
+<rect x="0.3" y="10.875" width="13.95" height="10.5" rx="0" fill="none" stroke="#91f3da" stroke-width=".14" stroke-dasharray=".7 .38"/>
+<rect x="8" y="22.375" width="10.5" height="9" rx="0.22" fill="#24635e" />
+<circle cx="12.5" cy="26.875" r="1.8" fill="#eef5f5" stroke="none" stroke-width="0.1" />
+<rect x="16.67" y="25.675" width="1.5" height="2.4" rx="0.75" fill="#ffcf79" />
+<rect x="16.97" y="25.975" width="0.9" height="1.8" rx="0.45" fill="#0e323a" />
+<rect x="8.37" y="25.675" width="1.5" height="2.4" rx="0.75" fill="#ffcf79" />
+<rect x="8.67" y="25.975" width="0.9" height="1.8" rx="0.45" fill="#0e323a" />
+<rect x="5.27" y="25.775" width="1.5" height="2.2" rx="0.75" fill="#ffcf79" />
+<rect x="5.57" y="25.975" width="0.9" height="1.8" rx="0.45" fill="#0e323a" />
+<rect x="4.75" y="21.625" width="13.95" height="10.5" rx="0" fill="none" stroke="#91f3da" stroke-width=".14" stroke-dasharray=".7 .38"/>
+</g>
+<text x="15" y="128" font-size="4.45" text-anchor="start" font-weight="700" fill="#007569" letter-spacing="0">4.31 mm between Ø8 plugs</text>
+<text x="15" y="137" font-size="3.47" text-anchor="start" font-weight="400" fill="#455e6b" letter-spacing="0">Turn alternate jacks 180° so the sleeve pins</text>
+<text x="15" y="142.8" font-size="3.47" text-anchor="start" font-weight="400" fill="#455e6b" letter-spacing="0">point inward. The 6 mm sideways offset raises</text>
+<text x="15" y="148.6" font-size="3.47" text-anchor="start" font-weight="400" fill="#455e6b" letter-spacing="0">the diagonal pitch to 12.31 mm.</text>
+<text x="15" y="157.4" font-size="3.47" text-anchor="start" font-weight="400" fill="#455e6b" letter-spacing="0">Dashed outlines show the PCB courtyards.</text>
+<text x="15" y="163.2" font-size="3.47" text-anchor="start" font-weight="400" fill="#455e6b" letter-spacing="0">They clear each other by 0.25 mm and the</text>
+<text x="15" y="169" font-size="3.47" text-anchor="start" font-weight="400" fill="#455e6b" letter-spacing="0">nearest board edge by 0.30 mm.</text>
+<path d="M15 174 L93.5 174" stroke="#b5c4c9" stroke-width="0.25" />
+<text x="15" y="180" font-size="3.47" text-anchor="start" font-weight="700" fill="#132837" letter-spacing="0">4 HP lettering</text>
+<text x="92.8" y="180" font-size="3.47" text-anchor="end" font-weight="400" fill="#132837" letter-spacing="0">7.50 × 10.45 mm</text>
+<text x="15" y="187" font-size="3.47" text-anchor="start" font-weight="700" fill="#132837" letter-spacing="0">22 HP lettering</text>
+<text x="92.8" y="187" font-size="3.47" text-anchor="end" font-weight="400" fill="#132837" letter-spacing="0">10.45 × 5.07 mm</text>
+<path d="M97 36 L97 189" stroke="#b5c4c9" stroke-width="0.25" />
+<text x="140.2" y="40" font-size="4.5" text-anchor="middle" font-weight="700" fill="#ac431b" letter-spacing="0">14 jacks in two columns</text>
+<text x="120.2" y="47" font-size="3" text-anchor="middle" font-weight="700" fill="#455e6b" letter-spacing="0.2">PATCHED FACE</text>
+<text x="161.2" y="47" font-size="3" text-anchor="middle" font-weight="700" fill="#455e6b" letter-spacing="0.2">PCB THROUGH PANEL</text>
+<g transform="translate(100.2 54) scale(2)" >
+<rect x="0" y="0" width="20" height="31" rx="0" fill="#151b22" />
+<g transform="translate(0 -11.75) scale(1)" >
+<circle cx="5.25" cy="19.25" r="4" fill="#b8c9ce" stroke="none" stroke-width="0.1" />
+<circle cx="5.25" cy="19.25" r="3.68" fill="#3b505d" stroke="none" stroke-width="0.1" />
+<circle cx="5.25" cy="19.25" r="3.2" fill="none" stroke="#879ca5" stroke-width="0.28" stroke-dasharray=".22 .4"/>
+<circle cx="5.25" cy="19.25" r="2.64" fill="#1d2f39" stroke="none" stroke-width="0.1" />
+<circle cx="5.25" cy="19.25" r="1.55" fill="#718893" stroke="none" stroke-width="0.1" />
+<path aria-label="OUT 1" transform="translate(2.064962 27.735672) scale(0.0013437926 -0.0013437926)" fill="white" stroke="white" stroke-width="37.208122" stroke-linejoin="round" d="M0 714Q0 1089 165 1290.5Q330 1492 576 1492Q735 1492 866 1402Q997 1312 1073.5 1140.5Q1150 969 1150 732Q1150 406 1002 201Q839 -25 575 -25Q309 -25 147 207Q0 417 0 714ZM164 711Q164 440 283.5 290.5Q403 141 574 141Q749 141 867.5 292Q986 443 986 736Q986 925 925 1074Q878 1188 783.5 1256.5Q689 1325 577 1325Q397 1325 280.5 1175Q164 1025 164 711ZM2196.456853 1466H2356.456853V619Q2356.456853 406 2314.956853 269.5Q2273.456853 133 2163.956853 54Q2054.456853 -25 1885.456853 -25Q1647.456853 -25 1528.956853 117Q1410.456853 259 1410.456853 619V1466H1569.456853V620Q1569.456853 421 1600.456853 332Q1631.456853 243 1701.956853 196.5Q1772.456853 150 1873.456853 150Q2043.456853 150 2119.956853 246Q2196.456853 342 2196.456853 620ZM3012.913706 0V1293H2616.913706V1466H3569.913706V1293H3171.913706V0ZM4740.370558 0H4592.370558V1147Q4541.370558 1087 4455.370558 1024.5Q4369.370558 962 4297.370558 930V1104Q4419.370558 1174 4512.870558 1275Q4606.370558 1376 4644.370558 1472H4740.370558Z"/>
+</g>
+<g transform="translate(0 -11.75) scale(1)" >
+<circle cx="14.75" cy="19.25" r="4" fill="#b8c9ce" stroke="none" stroke-width="0.1" />
+<circle cx="14.75" cy="19.25" r="3.68" fill="#3b505d" stroke="none" stroke-width="0.1" />
+<circle cx="14.75" cy="19.25" r="3.2" fill="none" stroke="#879ca5" stroke-width="0.28" stroke-dasharray=".22 .4"/>
+<circle cx="14.75" cy="19.25" r="2.64" fill="#1d2f39" stroke="none" stroke-width="0.1" />
+<circle cx="14.75" cy="19.25" r="1.55" fill="#718893" stroke="none" stroke-width="0.1" />
+<path aria-label="IN 1" transform="translate(13.045457 27.739031) scale(0.0013437926 -0.0013437926)" fill="white" stroke="white" stroke-width="37.208122" stroke-linejoin="round" d="M0 0V1466H159V0ZM419.456853 0V1466H582.456853L1214.456853 315V1466H1366.456853V0H1203.456853L572.456853 1152V0ZM2536.913706 0H2388.913706V1147Q2337.913706 1087 2251.913706 1024.5Q2165.913706 962 2093.913706 930V1104Q2215.913706 1174 2309.413706 1275Q2402.913706 1376 2440.913706 1472H2536.913706Z"/>
+</g>
+<g transform="translate(0 -11.75) scale(1)" >
+<circle cx="5.25" cy="34.25" r="4" fill="#b8c9ce" stroke="none" stroke-width="0.1" />
+<circle cx="5.25" cy="34.25" r="3.68" fill="#3b505d" stroke="none" stroke-width="0.1" />
+<circle cx="5.25" cy="34.25" r="3.2" fill="none" stroke="#879ca5" stroke-width="0.28" stroke-dasharray=".22 .4"/>
+<circle cx="5.25" cy="34.25" r="2.64" fill="#1d2f39" stroke="none" stroke-width="0.1" />
+<circle cx="5.25" cy="34.25" r="1.55" fill="#718893" stroke="none" stroke-width="0.1" />
+</g>
+<g transform="translate(0 -11.75) scale(1)" >
+<circle cx="14.75" cy="34.25" r="4" fill="#b8c9ce" stroke="none" stroke-width="0.1" />
+<circle cx="14.75" cy="34.25" r="3.68" fill="#3b505d" stroke="none" stroke-width="0.1" />
+<circle cx="14.75" cy="34.25" r="3.2" fill="none" stroke="#879ca5" stroke-width="0.28" stroke-dasharray=".22 .4"/>
+<circle cx="14.75" cy="34.25" r="2.64" fill="#1d2f39" stroke="none" stroke-width="0.1" />
+<circle cx="14.75" cy="34.25" r="1.55" fill="#718893" stroke="none" stroke-width="0.1" />
+</g>
+</g>
+<g transform="translate(142.2 54) scale(2)" >
+<rect x="0" y="0" width="19" height="31" rx="0" fill="#10373c" />
+<rect x="0.25" y="1.5" width="9" height="10.5" rx="0.22" fill="#24635e" />
+<circle cx="4.75" cy="7.5" r="1.8" fill="#eef5f5" stroke="none" stroke-width="0.1" />
+<rect x="3.55" y="1.83" width="2.4" height="1.5" rx="0.75" fill="#ffcf79" />
+<rect x="3.85" y="2.13" width="1.8" height="0.9" rx="0.45" fill="#0e323a" />
+<rect x="3.55" y="10.13" width="2.4" height="1.5" rx="0.75" fill="#ffcf79" />
+<rect x="3.85" y="10.43" width="1.8" height="0.9" rx="0.45" fill="#0e323a" />
+<rect x="3.65" y="13.23" width="2.2" height="1.5" rx="0.75" fill="#ffcf79" />
+<rect x="3.85" y="13.53" width="1.8" height="0.9" rx="0.45" fill="#0e323a" />
+<rect x="-0.5" y="1.3" width="10.5" height="13.95" rx="0" fill="none" stroke="#91f3da" stroke-width=".14" stroke-dasharray=".7 .38"/>
+<rect x="9.75" y="1.5" width="9" height="10.5" rx="0.22" fill="#24635e" />
+<circle cx="14.25" cy="7.5" r="1.8" fill="#eef5f5" stroke="none" stroke-width="0.1" />
+<rect x="13.05" y="1.83" width="2.4" height="1.5" rx="0.75" fill="#ffcf79" />
+<rect x="13.35" y="2.13" width="1.8" height="0.9" rx="0.45" fill="#0e323a" />
+<rect x="13.05" y="10.13" width="2.4" height="1.5" rx="0.75" fill="#ffcf79" />
+<rect x="13.35" y="10.43" width="1.8" height="0.9" rx="0.45" fill="#0e323a" />
+<rect x="13.15" y="13.23" width="2.2" height="1.5" rx="0.75" fill="#ffcf79" />
+<rect x="13.35" y="13.53" width="1.8" height="0.9" rx="0.45" fill="#0e323a" />
+<rect x="9" y="1.3" width="10.5" height="13.95" rx="0" fill="none" stroke="#91f3da" stroke-width=".14" stroke-dasharray=".7 .38"/>
+<rect x="0.25" y="16.5" width="9" height="10.5" rx="0.22" fill="#24635e" />
+<circle cx="4.75" cy="22.5" r="1.8" fill="#eef5f5" stroke="none" stroke-width="0.1" />
+<rect x="3.55" y="16.83" width="2.4" height="1.5" rx="0.75" fill="#ffcf79" />
+<rect x="3.85" y="17.13" width="1.8" height="0.9" rx="0.45" fill="#0e323a" />
+<rect x="3.55" y="25.13" width="2.4" height="1.5" rx="0.75" fill="#ffcf79" />
+<rect x="3.85" y="25.43" width="1.8" height="0.9" rx="0.45" fill="#0e323a" />
+<rect x="3.65" y="28.23" width="2.2" height="1.5" rx="0.75" fill="#ffcf79" />
+<rect x="3.85" y="28.53" width="1.8" height="0.9" rx="0.45" fill="#0e323a" />
+<rect x="-0.5" y="16.3" width="10.5" height="13.95" rx="0" fill="none" stroke="#91f3da" stroke-width=".14" stroke-dasharray=".7 .38"/>
+<rect x="9.75" y="16.5" width="9" height="10.5" rx="0.22" fill="#24635e" />
+<circle cx="14.25" cy="22.5" r="1.8" fill="#eef5f5" stroke="none" stroke-width="0.1" />
+<rect x="13.05" y="16.83" width="2.4" height="1.5" rx="0.75" fill="#ffcf79" />
+<rect x="13.35" y="17.13" width="1.8" height="0.9" rx="0.45" fill="#0e323a" />
+<rect x="13.05" y="25.13" width="2.4" height="1.5" rx="0.75" fill="#ffcf79" />
+<rect x="13.35" y="25.43" width="1.8" height="0.9" rx="0.45" fill="#0e323a" />
+<rect x="13.15" y="28.23" width="2.2" height="1.5" rx="0.75" fill="#ffcf79" />
+<rect x="13.35" y="28.53" width="1.8" height="0.9" rx="0.45" fill="#0e323a" />
+<rect x="9" y="16.3" width="10.5" height="13.95" rx="0" fill="none" stroke="#91f3da" stroke-width=".14" stroke-dasharray=".7 .38"/>
+<rect x="-0.5" y="1.3" width="0.5" height="13.95" rx="0" fill="#fc743f" fill-opacity=".85"/>
+<rect x="9" y="1.3" width="1" height="13.95" rx="0" fill="#fc743f" fill-opacity=".85"/>
+<rect x="19" y="1.3" width="0.5" height="13.95" rx="0" fill="#fc743f" fill-opacity=".85"/>
+<rect x="-0.5" y="16.3" width="0.5" height="13.95" rx="0" fill="#fc743f" fill-opacity=".85"/>
+<rect x="9" y="16.3" width="1" height="13.95" rx="0" fill="#fc743f" fill-opacity=".85"/>
+<rect x="19" y="16.3" width="0.5" height="13.95" rx="0" fill="#fc743f" fill-opacity=".85"/>
+</g>
+<text x="100.2" y="128" font-size="4.45" text-anchor="start" font-weight="700" fill="#ac431b" letter-spacing="0">1.50 mm between Ø8 plugs</text>
+<text x="100.2" y="137" font-size="3.47" text-anchor="start" font-weight="400" fill="#455e6b" letter-spacing="0">Two 9 mm housings fit with a 0.50 mm gap</text>
+<text x="100.2" y="142.8" font-size="3.47" text-anchor="start" font-weight="400" fill="#455e6b" letter-spacing="0">and 0.25 mm at each board edge. Their PCB</text>
+<text x="100.2" y="148.6" font-size="3.47" text-anchor="start" font-weight="400" fill="#455e6b" letter-spacing="0">courtyards require 21 mm across a 19 mm board.</text>
+<text x="100.2" y="157.4" font-size="3.47" text-anchor="start" font-weight="400" fill="#455e6b" letter-spacing="0">Orange shows 1.00 mm of overlap and 0.50 mm</text>
+<text x="100.2" y="163.2" font-size="3.47" text-anchor="start" font-weight="400" fill="#455e6b" letter-spacing="0">beyond each edge. This needs a measured trial</text>
+<text x="100.2" y="169" font-size="3.47" text-anchor="start" font-weight="400" fill="#455e6b" letter-spacing="0">and a different footprint before layout.</text>
+<path d="M100.2 174 L178.7 174" stroke="#b5c4c9" stroke-width="0.25" />
+<text x="100.2" y="180" font-size="3.47" text-anchor="start" font-weight="700" fill="#132837" letter-spacing="0">4 HP lettering</text>
+<text x="178" y="180" font-size="3.47" text-anchor="end" font-weight="400" fill="#132837" letter-spacing="0">8.50 × 6.00 mm</text>
+<text x="100.2" y="187" font-size="3.47" text-anchor="start" font-weight="700" fill="#132837" letter-spacing="0">22 HP lettering</text>
+<text x="178" y="187" font-size="3.47" text-anchor="end" font-weight="400" fill="#132837" letter-spacing="0">14.70 × 3.32 mm</text>
+<path d="M182.2 36 L182.2 189" stroke="#b5c4c9" stroke-width="0.25" />
+<text x="225.4" y="40" font-size="4.5" text-anchor="middle" font-weight="700" fill="#ac431b" letter-spacing="0">16 compact trims</text>
+<text x="205.4" y="47" font-size="3" text-anchor="middle" font-weight="700" fill="#455e6b" letter-spacing="0.2">FACE</text>
+<text x="246.4" y="47" font-size="3" text-anchor="middle" font-weight="700" fill="#455e6b" letter-spacing="0.2">PCB THROUGH PANEL</text>
+<g transform="translate(185.4 58) scale(2)" >
+<rect x="0" y="0" width="20" height="27" rx="0" fill="#151b22" />
+<g transform="translate(0 -10.25) scale(1)" >
+<g transform="translate(5.25 17) scale(1)" >
+<polygon points="4.5827,0.0000 2.2914,3.9687 -2.2914,3.9688 -4.5827,0.0000 -2.2914,-3.9687 2.2914,-3.9687" fill="url(#steel)" transform="rotate(0)"/>
+<g transform="rotate(-38)">
+<circle cx="0" cy="0" r="3.5" fill="#a74f2d" stroke="none" stroke-width="0.1" />
+<circle cx="0" cy="0" r="3.32" fill="url(#orange)" stroke="none" stroke-width="0.1" />
+<circle cx="0" cy="0" r="1.25" fill="#573926" stroke="none" stroke-width="0.1" />
+<circle cx="0" cy="0" r="1.18" fill="#ebe6d8" stroke="none" stroke-width="0.1" />
+<rect x="-0.32" y="-1.13" width="0.64" height="2.26" rx="0" fill="#303640" />
+<path d="M0 -1.62 L0 -3.31" stroke="#402416" stroke-width="0.45" />
+</g>
+</g>
+<circle cx="5.25" cy="17" r="4.58272" fill="none" stroke="#ffffff" stroke-width="0.11" stroke-dasharray=".52 .34"/>
+<path aria-label="B1" transform="translate(4.167268 24.739031) scale(0.0013437926 -0.0013437926)" fill="white" stroke="white" stroke-width="37.208122" stroke-linejoin="round" d="M0 0V1466H451Q588 1466 668 1423.5Q748 1381 799 1291Q850 1201 850 1092Q850 991 806 910Q762 829 682 780Q787 742 847.5 650.5Q908 559 908 425Q908 292 853.5 191.5Q799 91 708 45.5Q617 0 458 0ZM159 850H419Q521 850 564 864Q626 885 659.5 934.5Q693 984 693 1069Q693 1148 662.5 1200.5Q632 1253 581.5 1273Q531 1293 400 1293H159ZM159 173H458Q557 173 604 191Q672 217 707.5 276.5Q743 336 743 426Q743 509 709 566.5Q675 624 617.5 650.5Q560 677 437 677H159ZM1611.456853 0H1463.456853V1147Q1412.456853 1087 1326.456853 1024.5Q1240.456853 962 1168.456853 930V1104Q1290.456853 1174 1383.956853 1275Q1477.456853 1376 1515.456853 1472H1611.456853Z"/>
+</g>
+<g transform="translate(0 -10.25) scale(1)" >
+<g transform="translate(14.75 17) scale(1)" >
+<polygon points="4.5827,0.0000 2.2914,3.9687 -2.2914,3.9688 -4.5827,0.0000 -2.2914,-3.9687 2.2914,-3.9687" fill="url(#steel)" transform="rotate(0)"/>
+<g transform="rotate(30)">
+<circle cx="0" cy="0" r="3.5" fill="#a74f2d" stroke="none" stroke-width="0.1" />
+<circle cx="0" cy="0" r="3.32" fill="url(#orange)" stroke="none" stroke-width="0.1" />
+<circle cx="0" cy="0" r="1.25" fill="#573926" stroke="none" stroke-width="0.1" />
+<circle cx="0" cy="0" r="1.18" fill="#ebe6d8" stroke="none" stroke-width="0.1" />
+<rect x="-0.32" y="-1.13" width="0.64" height="2.26" rx="0" fill="#303640" />
+<path d="M0 -1.62 L0 -3.31" stroke="#402416" stroke-width="0.45" />
+</g>
+</g>
+<circle cx="14.75" cy="17" r="4.58272" fill="none" stroke="#ffffff" stroke-width="0.11" stroke-dasharray=".52 .34"/>
+<path aria-label="A1" transform="translate(13.521467 24.739031) scale(0.0013437926 -0.0013437926)" fill="white" stroke="white" stroke-width="37.208122" stroke-linejoin="round" d="M0 0 462 1466H633L1125 0H943L803 444H301L169 0ZM347 602H754L629 1008Q571 1195 544 1312Q521 1171 479 1032ZM1828.456853 0H1680.456853V1147Q1629.456853 1087 1543.456853 1024.5Q1457.456853 962 1385.456853 930V1104Q1507.456853 1174 1600.956853 1275Q1694.456853 1376 1732.456853 1472H1828.456853Z"/>
+</g>
+<g transform="translate(0 -10.25) scale(1)" >
+<g transform="translate(5.25 30.5) scale(1)" >
+<polygon points="4.5827,0.0000 2.2914,3.9687 -2.2914,3.9688 -4.5827,0.0000 -2.2914,-3.9687 2.2914,-3.9687" fill="url(#steel)" transform="rotate(0)"/>
+<g transform="rotate(-12)">
+<circle cx="0" cy="0" r="3.5" fill="#a74f2d" stroke="none" stroke-width="0.1" />
+<circle cx="0" cy="0" r="3.32" fill="url(#orange)" stroke="none" stroke-width="0.1" />
+<circle cx="0" cy="0" r="1.25" fill="#573926" stroke="none" stroke-width="0.1" />
+<circle cx="0" cy="0" r="1.18" fill="#ebe6d8" stroke="none" stroke-width="0.1" />
+<rect x="-0.32" y="-1.13" width="0.64" height="2.26" rx="0" fill="#303640" />
+<path d="M0 -1.62 L0 -3.31" stroke="#402416" stroke-width="0.45" />
+</g>
+</g>
+<circle cx="5.25" cy="30.5" r="4.58272" fill="none" stroke="#ffffff" stroke-width="0.11" stroke-dasharray=".52 .34"/>
+</g>
+<g transform="translate(0 -10.25) scale(1)" >
+<g transform="translate(14.75 30.5) scale(1)" >
+<polygon points="4.5827,0.0000 2.2914,3.9687 -2.2914,3.9688 -4.5827,0.0000 -2.2914,-3.9687 2.2914,-3.9687" fill="url(#steel)" transform="rotate(0)"/>
+<g transform="rotate(58)">
+<circle cx="0" cy="0" r="3.5" fill="#a74f2d" stroke="none" stroke-width="0.1" />
+<circle cx="0" cy="0" r="3.32" fill="url(#orange)" stroke="none" stroke-width="0.1" />
+<circle cx="0" cy="0" r="1.25" fill="#573926" stroke="none" stroke-width="0.1" />
+<circle cx="0" cy="0" r="1.18" fill="#ebe6d8" stroke="none" stroke-width="0.1" />
+<rect x="-0.32" y="-1.13" width="0.64" height="2.26" rx="0" fill="#303640" />
+<path d="M0 -1.62 L0 -3.31" stroke="#402416" stroke-width="0.45" />
+</g>
+</g>
+<circle cx="14.75" cy="30.5" r="4.58272" fill="none" stroke="#ffffff" stroke-width="0.11" stroke-dasharray=".52 .34"/>
+</g>
+</g>
+<g transform="translate(227.4 58) scale(2)" >
+<rect x="0" y="0" width="19" height="27" rx="0" fill="#10373c" />
+<rect x="1.395" y="3.36" width="6.71" height="6.78" rx="0.22" fill="#24635e" />
+<path d="M4.75 2.1672822383073456 l3.9687499999999996 2.291358880846327 v4.582717761692654 l-3.9687499999999996 2.291358880846327 l-3.9687499999999996 -2.291358880846327 v-4.582717761692654 Z" fill="#c2d2d2" fill-opacity=".55"/>
+<circle cx="4.75" cy="6.75" r="3.175" fill="#234b50" stroke="none" stroke-width="0.1" />
+<circle cx="4.75" cy="6.75" r="4.58272" fill="none" stroke="#a4f9ed" stroke-width="0.14" stroke-dasharray=".63 .3"/>
+<circle cx="2.21" cy="6.75" r="0.4" fill="#ffcf79" stroke="none" stroke-width="0.1" />
+<circle cx="7.29" cy="6.75" r="0.4" fill="#ffcf79" stroke="none" stroke-width="0.1" />
+<circle cx="4.75" cy="4.21" r="0.4" fill="#ffcf79" stroke="none" stroke-width="0.1" />
+<rect x="10.895" y="3.36" width="6.71" height="6.78" rx="0.22" fill="#24635e" />
+<path d="M14.25 2.1672822383073456 l3.9687499999999996 2.291358880846327 v4.582717761692654 l-3.9687499999999996 2.291358880846327 l-3.9687499999999996 -2.291358880846327 v-4.582717761692654 Z" fill="#c2d2d2" fill-opacity=".55"/>
+<circle cx="14.25" cy="6.75" r="3.175" fill="#234b50" stroke="none" stroke-width="0.1" />
+<circle cx="14.25" cy="6.75" r="4.58272" fill="none" stroke="#a4f9ed" stroke-width="0.14" stroke-dasharray=".63 .3"/>
+<circle cx="11.71" cy="6.75" r="0.4" fill="#ffcf79" stroke="none" stroke-width="0.1" />
+<circle cx="16.79" cy="6.75" r="0.4" fill="#ffcf79" stroke="none" stroke-width="0.1" />
+<circle cx="14.25" cy="4.21" r="0.4" fill="#ffcf79" stroke="none" stroke-width="0.1" />
+<rect x="1.395" y="16.86" width="6.71" height="6.78" rx="0.22" fill="#24635e" />
+<path d="M4.75 15.667282238307346 l3.9687499999999996 2.291358880846327 v4.582717761692654 l-3.9687499999999996 2.291358880846327 l-3.9687499999999996 -2.291358880846327 v-4.582717761692654 Z" fill="#c2d2d2" fill-opacity=".55"/>
+<circle cx="4.75" cy="20.25" r="3.175" fill="#234b50" stroke="none" stroke-width="0.1" />
+<circle cx="4.75" cy="20.25" r="4.58272" fill="none" stroke="#a4f9ed" stroke-width="0.14" stroke-dasharray=".63 .3"/>
+<circle cx="2.21" cy="20.25" r="0.4" fill="#ffcf79" stroke="none" stroke-width="0.1" />
+<circle cx="7.29" cy="20.25" r="0.4" fill="#ffcf79" stroke="none" stroke-width="0.1" />
+<circle cx="4.75" cy="17.71" r="0.4" fill="#ffcf79" stroke="none" stroke-width="0.1" />
+<rect x="10.895" y="16.86" width="6.71" height="6.78" rx="0.22" fill="#24635e" />
+<path d="M14.25 15.667282238307346 l3.9687499999999996 2.291358880846327 v4.582717761692654 l-3.9687499999999996 2.291358880846327 l-3.9687499999999996 -2.291358880846327 v-4.582717761692654 Z" fill="#c2d2d2" fill-opacity=".55"/>
+<circle cx="14.25" cy="20.25" r="3.175" fill="#234b50" stroke="none" stroke-width="0.1" />
+<circle cx="14.25" cy="20.25" r="4.58272" fill="none" stroke="#a4f9ed" stroke-width="0.14" stroke-dasharray=".63 .3"/>
+<circle cx="11.71" cy="20.25" r="0.4" fill="#ffcf79" stroke="none" stroke-width="0.1" />
+<circle cx="16.79" cy="20.25" r="0.4" fill="#ffcf79" stroke="none" stroke-width="0.1" />
+<circle cx="14.25" cy="17.71" r="0.4" fill="#ffcf79" stroke="none" stroke-width="0.1" />
+</g>
+<text x="185.4" y="128" font-size="4.45" text-anchor="start" font-weight="700" fill="#ac431b" letter-spacing="0">2.31 mm between grip sweeps</text>
+<text x="185.4" y="137" font-size="3.47" text-anchor="start" font-weight="400" fill="#455e6b" letter-spacing="0">Each Ø7 collar has an estimated Ø7.19 sweep</text>
+<text x="185.4" y="142.8" font-size="3.47" text-anchor="start" font-weight="400" fill="#455e6b" letter-spacing="0">on its shaft. The metal nuts take more space.</text>
+<text x="185.4" y="148.6" font-size="3.47" text-anchor="start" font-weight="400" fill="#455e6b" letter-spacing="0">Dashed circles show their Ø9.17 corner sweep.</text>
+<text x="185.4" y="157.4" font-size="3.47" text-anchor="start" font-weight="400" fill="#455e6b" letter-spacing="0">The nuts clear each other by 0.33 mm at worst</text>
+<text x="185.4" y="163.2" font-size="3.47" text-anchor="start" font-weight="400" fill="#455e6b" letter-spacing="0">clocking. Turn rear flats toward the PCB edges.</text>
+<text x="185.4" y="169" font-size="3.47" text-anchor="start" font-weight="400" fill="#455e6b" letter-spacing="0">Reserve this grid for occasional adjustment.</text>
+<path d="M185.4 174 L263.9 174" stroke="#b5c4c9" stroke-width="0.25" />
+<text x="185.4" y="180" font-size="3.47" text-anchor="start" font-weight="700" fill="#132837" letter-spacing="0">4 HP lettering</text>
+<text x="263.2" y="180" font-size="3.47" text-anchor="end" font-weight="400" fill="#132837" letter-spacing="0">8.50 × 3.33 mm</text>
+<text x="185.4" y="187" font-size="3.47" text-anchor="start" font-weight="700" fill="#132837" letter-spacing="0">22 HP lettering</text>
+<text x="263.2" y="187" font-size="3.47" text-anchor="end" font-weight="400" fill="#132837" letter-spacing="0">13.20 × 2.74 mm</text>
+</svg>

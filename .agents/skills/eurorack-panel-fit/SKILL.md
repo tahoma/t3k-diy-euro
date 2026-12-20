@@ -1,6 +1,6 @@
 ---
 name: eurorack-panel-fit
-description: Lay out or review a Eurorack front panel against the rack, fitted controls and PCB stack. Use for 3U or 1U dimensions, HP tradeoffs, rail clearance, case depth, aperture registration, tolerance stacks, assembly or access while patched.
+description: Lay out or review a Eurorack front panel against the rack, fitted controls and PCB stack. Use for 3U or 1U dimensions, 4 HP control layouts, HP tradeoffs, rail clearance, case depth, aperture registration, tolerance stacks, assembly or access while patched.
 ---
 
 # Eurorack panel fit
@@ -20,6 +20,10 @@ Follow the project's approved controls, spacing constraints and release criteria
   consider [4 HP in 3U and 22 HP in Intellijel 1U](references/rack-dimensions.md#one-assembly-two-faceplates).
   Check the same populated assembly upright and rotated 90° before
   committing to the control layout.
+- For a 4 HP sketch, compare the [knob and jack layout studies](references/4hp-layouts.md).
+  Match the inventory, frequency of adjustment and longest legend to a
+  starting pattern. Recheck both the front hardware and the PCB courtyards
+  with the proposed parts. Use the 1U comparison when a swap is useful.
 - Use [commercial case depths](references/case-depths.md) for published
   limits by model, row and location. Report both rigid and fully cabled
   depths from the rail seating plane. Check local obstructions under the

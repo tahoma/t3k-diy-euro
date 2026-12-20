@@ -340,6 +340,21 @@ for [#20](https://github.com/tahoma/t3k-diy-euro/issues/20).
 | Qingpu `WQP-WQP518MA`                                    | [Exact jack drawing](https://www.taydaelectronics.com/datasheets/files/w-qp-518ma_drawings.pdf)                                                                                                                                                       | Switched TS jack for both stack trials. [Tayda](https://www.taydaelectronics.com/wqp-wqp518ma-3-5mm-mono-phone-jack-without-nut.html)                                                                            |
 | `PJ398SM` and `PJ301M-12` Thonkiconn references          | [PJ398SM drawing](https://www.thonk.co.uk/wp-content/uploads/2018/07/Thonkiconn_Jack_Datasheet-new.jpg), [PJ301M-12 drawing and PCB relief](https://www.thonk.co.uk/wp-content/uploads/2014/02/Thonkiconn_Jack_Datasheet.pdf)                         | Switched jack comparisons. Check the footprint and plug-tip relief for the exact ordered variant.                                                                                                                |
 
+### Separate 4 HP and 22 HP faceplate study
+
+The [dual-format sketches](../../hardware/panel/concept/dual-format/README.md)
+explore a future utility module. They leave the euT3K and euT3Ks parts unchanged.
+The Alpha pot and switched Qingpu jack are in the preceding table.
+
+- [Bourns `3360P-1-103LF`, 3360P outline on page 2](https://www.bourns.com/docs/Product-Datasheets/3360.pdf#page=2)
+  for the six-pair board. The 10 kΩ pot has a slotted shaft and a threaded plastic bushing.
+- [Switchcraft `P1975`, dimensions on page 2](https://datasheet.octopart.com/S3997-Switchcraft-datasheet-154799431.pdf#page=2)
+  for the front and rear 1/4-32 nuts on the 3360P.
+- [MP Jet `MPJ 2808 AL`, manufacturer dimensions](https://mpjet.com/shop/gb/690-wheel-collars)
+  for a trial Ø7 × 4 mm grip. Test the M3 set screw on the plastic shaft.
+- [Qingpu `W-QP-NUT-K`, listed dimensions](https://www.taydaelectronics.com/knurled-nut-for-3-5mm-phone-jack.html)
+  for the Ø7.8 × 1.25 mm round nut on the switched jack in both arrangements.
+
 ### Dev v1 insertion-detect jack candidates
 
 | Part                       | Datasheet and availability                                                                                                                                                                 | Intended use                                                                                              |

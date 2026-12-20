@@ -86,3 +86,6 @@ Give each faceplate its own rack holes and upright legends. Check knob
 pointer travel, switch directions, display readability and patched access
 in both orientations. Verify entry through the actual rails and the
 installed cable paths in both rows before claiming a faceplate-only swap.
+
+The [4 HP layout studies](4hp-layouts.md) give starting centers for mixed
+pairs, jack banks and knob banks, with both quarter-turn directions.
