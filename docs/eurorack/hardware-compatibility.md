@@ -5,11 +5,15 @@ hardware can support early DSP and control experiments. Results must name the bo
 carrier, clock, codec and firmware profile that produced them; an older development platform
 cannot establish final Seed3 electrical or mechanical acceptance.
 
-At planning time on 2026-11-28, no Seed is on hand. The user may retrieve an original Kickstarter
-Seed or an existing Seed-based Eurorack module. `dfu-util` 0.11 is now installed and verified,
-superseding the missing-tool state recorded in the historical [build baseline](baseline.md).
-No device has been flashed or measured during planning. Identify available hardware before
-deciding that an additional development board is needed.
+As of 2026-12-20 an existing [Daisy Patch](https://docs.daisy.audio/product/Daisy-Patch/)
+is available for early [euChucK engine trials](../../experiments/euchuck/README.md#bench-plan).
+Confirm the unit and qualify its Seed, carrier, installed firmware and restoration path in
+[#3](https://github.com/tahoma/t3k-diy-euro/issues/3) before use. Dev v1 remains the preferred
+fixture for exercising all six controls and the integrated selector and bypass paths.
+No device was flashed or measured in the feasibility study.
+
+`dfu-util` 0.11 is installed and verified, superseding the missing-tool state recorded in the
+historical [build baseline](baseline.md).
 
 ## Useful development targets
 

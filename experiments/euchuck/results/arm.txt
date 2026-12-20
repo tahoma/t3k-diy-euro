@@ -1,0 +1,69 @@
+Inherited pedal
+t3k_pedal.bin 147564 bytes SHA256 6a9d05ee4c470e419f70b5d4665d2be9e98076f46f9c75bcaae500a0d9f0b9a3
+Memory region         Used Size  Region Size  %age Used
+           FLASH:           0 B       128 KB      0.00%
+         DTCMRAM:       30008 B       128 KB     22.89%
+            SRAM:      295592 B       512 KB     56.38%
+      RAM_D2_DMA:       16704 B        32 KB     50.98%
+          RAM_D2:           0 B       256 KB      0.00%
+          RAM_D3:           0 B        64 KB      0.00%
+     BACKUP_SRAM:          12 B         4 KB      0.29%
+         ITCMRAM:       23448 B        64 KB     35.78%
+           SDRAM:           0 B        64 MB      0.00%
+       QSPIFLASH:      147564 B      7936 KB      1.82%
+
+Before relocation
+region `SRAM' overflowed by 160436 bytes
+Memory region         Used Size  Region Size  %age Used
+           FLASH:           0 B       128 KB      0.00%
+         DTCMRAM:       30008 B       128 KB     22.89%
+            SRAM:      684724 B       512 KB    130.60%
+      RAM_D2_DMA:       16704 B        32 KB     50.98%
+          RAM_D2:           0 B       256 KB      0.00%
+          RAM_D3:           0 B        64 KB      0.00%
+     BACKUP_SRAM:          12 B         4 KB      0.29%
+         ITCMRAM:       23448 B        64 KB     35.78%
+           SDRAM:         40 MB        64 MB     62.50%
+       QSPIFLASH:     1366768 B      7936 KB     16.82%
+
+Combined link
+combined.bin 1366796 bytes SHA256 ffb56736977f8f0fb2c80164c4bc7434468d9023a0a934ca939d59435feaa47e
+Memory region         Used Size  Region Size  %age Used
+           FLASH:           0 B       128 KB      0.00%
+         DTCMRAM:       30008 B       128 KB     22.89%
+            SRAM:      423332 B       512 KB     80.74%
+      RAM_D2_DMA:       16704 B        32 KB     50.98%
+          RAM_D2:           0 B       256 KB      0.00%
+          RAM_D3:           0 B        64 KB      0.00%
+     BACKUP_SRAM:          12 B         4 KB      0.29%
+         ITCMRAM:       23448 B        64 KB     35.78%
+           SDRAM:    42204432 B        64 MB     62.89%
+       QSPIFLASH:     1366796 B      5888 KB     22.67%
+
+Standalone mono
+ck1.bin 1333448 bytes SHA256 5011237de5b7bf451cebc88290c937fb0a0bff4bb4a55f52e4fe3a457bbdcf75
+Memory region         Used Size  Region Size  %age Used
+           FLASH:           0 B       128 KB      0.00%
+         DTCMRAM:           0 B       128 KB      0.00%
+            SRAM:      155588 B       512 KB     29.68%
+      RAM_D2_DMA:       16704 B        32 KB     50.98%
+          RAM_D2:           0 B       256 KB      0.00%
+          RAM_D3:           0 B        64 KB      0.00%
+     BACKUP_SRAM:          12 B         4 KB      0.29%
+         ITCMRAM:           0 B        64 KB      0.00%
+           SDRAM:    42204432 B        64 MB     62.89%
+       QSPIFLASH:     1333448 B      5888 KB     22.12%
+
+Standalone stereo
+ck2.bin 1333512 bytes SHA256 fe1784b0d7108808f584379015515427eeb4f9a591878d816e614cc6ce5ba866
+Memory region         Used Size  Region Size  %age Used
+           FLASH:           0 B       128 KB      0.00%
+         DTCMRAM:           0 B       128 KB      0.00%
+            SRAM:      155972 B       512 KB     29.75%
+      RAM_D2_DMA:       16704 B        32 KB     50.98%
+          RAM_D2:           0 B       256 KB      0.00%
+          RAM_D3:           0 B        64 KB      0.00%
+     BACKUP_SRAM:          12 B         4 KB      0.29%
+         ITCMRAM:           0 B        64 KB      0.00%
+           SDRAM:    42204432 B        64 MB     62.89%
+       QSPIFLASH:     1333512 B      5888 KB     22.12%

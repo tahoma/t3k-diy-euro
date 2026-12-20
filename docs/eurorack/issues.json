@@ -749,6 +749,17 @@
         129,
         4
       ]
+    },
+    {
+      "key": "euchuck-feasibility",
+      "number": 178,
+      "title": "Evaluate standalone euChucK and euChucKs firmware on the shared Daisy hardware",
+      "url": "https://github.com/tahoma/t3k-diy-euro/issues/178",
+      "area": "decision",
+      "optional": true,
+      "blocked_by": [
+        3
+      ]
     }
   ],
   "conditional_dependencies": [
