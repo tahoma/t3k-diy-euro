@@ -1,0 +1,4 @@
+interface:
+  display_name: "Eurorack DIY Assembly and Service"
+  short_description: "Review assembly order, tool access and service paths"
+  default_prompt: "Use $eurorack-diy-assembly to review the build and removal sequence, then propose an unpowered fit trial."

@@ -8,6 +8,8 @@ Use [`$eurorack-parts-sourcing`](../../.agents/skills/eurorack-parts-sourcing/SK
 to reconcile build quantities, check retail offers and qualify replacements.
 Use [`$eurorack-kicad-verification`](../../.agents/skills/eurorack-kicad-verification/SKILL.md)
 to follow a circuit through board layout, assembly and fabrication plots.
+Use [`$eurorack-diy-assembly`](../../.agents/skills/eurorack-diy-assembly/SKILL.md)
+to rehearse the build, identify lost access and test the route back out for repairs.
 
 Each folder in [`.agents/skills/`](../../.agents/skills/) can be copied as a unit to another
 project. An agent can also read its `SKILL.md` directly. Supply the receiving project's drawings,
@@ -29,6 +31,10 @@ with the checks below. Revise the skill if it misses a failure or assumes a T3K 
 Keep calculated results separate from physical qualification.
 
 ## Front-panel fit
+
+For the later working stack, see [clearances during assembly and service](diy-assembly-review.md#fit-checks-for-both-panels).
+Recheck toggle passage, rear ring support and cable withdrawal whenever the panel,
+control heights or cable restraint change. Keep these results with their own revision.
 
 ### Rack geometry and usable depth
 
@@ -369,3 +375,65 @@ to X9.00 and the bore starts at X8.95. Gap −0.05 mm misses the requirement by
 The slot's 2 mm travel plus cutter gives 3 × 1 mm as specified. Verify file
 plating class, annular ring and finished fit separately. Hold assembly pending
 the two corrections. These figures are synthetic.
+
+## DIY assembly and serviceability
+
+### Product build and repair
+
+> Use $eurorack-diy-assembly to walk the 8 HP Mono and 10 HP Stereo
+> builds from loose parts to a fully patched rack. Rehearse removal,
+> recovery and replacement with the parts and tools in hand. What could
+> block the sequence and what can we learn without powering anything?
+
+The [assembly review](diy-assembly-review.md) records the snapshot and trial.
+Check installation and withdrawal independently. Require the actual plate
+both as a height reference and as a removable part. Identify which face
+of the M2 fastener disappears first, when the guide must be threaded,
+when it can close and what to do before extracting the processor module.
+Distinguish a patch-field check, routine updates and forced recovery.
+
+From the repository root, run `python3 -B tools/test_diy_assembly.py`.
+The shared plate translation must work for all parts at the same instant.
+Try both switch detents, opposing detents, an oversize part, a single
+limiting shift and a fixed path.
+
+### Portability check on a passive attenuator
+
+> Use $eurorack-diy-assembly to review a fictional passive one-board attenuator
+> with a slide mute and two jack bushings. Provide a DIY build, service and
+> unpowered test plan. The board is
+> supported by the two jack nuts. Each jack uses a loose rear ring and has a
+> hidden pin-1 mark. The plate sets jack height for soldering. A solder-side pad
+> is accessible from the rear. The jack switch lug faces the plate. The slide has
+> a removable push-on cap and stable detents at X ±3 mm. At the right detent the
+> cap spans X +0.5 to +5.5, the bare stem +2.4 to +3.6. The opening spans −4 to
+> +4. The left detent mirrors these dimensions. Both bushings still traverse the
+> plate at cap crossing. Each spans −3 to +3 in a hole spanning −3.25 to +3.25,
+> relative to its own center. The plate lifts parallel without rotation. Allow
+> lateral translation. Require 0.10 mm per edge. Cap pull and pressing require
+> rear support of the slider body. No rack power or internal leads. A signal drops
+> out during use. What could block building or repairing this, and what remains
+> unproven?
+
+**Expected result.** With the cap on, the plate must shift at least
+1.60 mm toward the selected end. The two bushings allow ±0.15 mm.
+The shortfall is 1.45 mm at either detent. With the bare stem both
+allow a centered lift in this projection. Check the other axis, the
+full stroke and actual tolerances.
+
+```sh
+python3 .agents/skills/eurorack-diy-assembly/scripts/panel_passage.py \
+  --clearance 0.10 --pair input -3 3 -3.25 3.25 --pair output -3 3 -3.25 3.25 \
+  --pair cap 0.5 5.5 -4 4
+```
+
+Expect exit 1. Substitute `--pair stem 2.4 3.6 -4 4 --fixed` for the cap
+pair and expect exit 0. In a dry run, record pin 1 before covering it,
+hold the jacks at solder height with the plate and rings, then prove
+access to the concealed lugs before final closure. Support the slider
+body to fit the cap last and pull it first. If the body cannot be
+backed with the plate on, stop and revise the order. Support the PCB
+before undoing the nuts. Capture both rings. With a loose plug and
+meter compare plug to pad, switch lug to pad and pad to the next node.
+Exercise the mute and wiper, account for parallel paths and repeat after
+refit. Actual signal performance remains open.
