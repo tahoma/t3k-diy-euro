@@ -2,8 +2,9 @@
 
 This fork owns the firmware, companion app, preset tools and software experiments.
 The private hardware project owns the boards, panels, T3K design checks and interface contracts.
-It uses the [original pedal at `f11d98a`](https://github.com/tone-3000/t3k-diy-pedal/tree/f11d98a394d652addf27da0475e19d5ae410d32e)
-as its reference. Changes here leave that reference unchanged.
+It pins a reviewed commit of this fork for firmware and inherited pedal assets.
+The [original pedal at `f11d98a`](https://github.com/tone-3000/t3k-diy-pedal/tree/f11d98a394d652addf27da0475e19d5ae410d32e)
+remains the baseline for comparison.
 
 Use [fork issues](https://github.com/tahoma/t3k-diy-euro/issues) for software work.
 The [original roadmap link](https://github.com/tahoma/t3k-diy-euro/issues/1) redirects

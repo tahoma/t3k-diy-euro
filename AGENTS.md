@@ -5,8 +5,8 @@
 This fork owns firmware, the companion app, conversion and transfer tools, software experiments
 and inherited pedal sources. Keep firmware builds independent of the private hardware checkout.
 That project owns T3K boards, panels, BOMs, design checks and contracts. It pins
-[the upstream pedal](https://github.com/tone-3000/t3k-diy-pedal/tree/f11d98a394d652addf27da0475e19d5ae410d32e)
-directly. Shared design skills live separately in the private notebook.
+a reviewed commit of this fork. Keep that pin independent of branch movement and
+upstream syncs. Shared design skills live separately in the private notebook.
 
 - Read the assigned issue, blockers and linked decisions. Preserve existing public issue URLs.
   Resolve obsolete paths in the [public snapshot at 3106393](https://github.com/tahoma/t3k-diy-euro/tree/3106393123fa042a359615cf1bb4a3c25a9af50b).
