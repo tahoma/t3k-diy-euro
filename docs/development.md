@@ -1,9 +1,21 @@
 # Development and verification
 
 Run commands from the repository root unless a block changes directory. Read the assigned issue's
-acceptance criteria and the [initial baseline](eurorack/baseline.md) before selecting checks.
-The [Eurorack interfaces](eurorack/interfaces.md) and accepted decisions define new hardware behavior;
-the [pedal README](../README-pedal.md) documents the inherited implementation.
+acceptance criteria and the [initial baseline](https://github.com/tahoma/t3k-diy-euro/blob/3106393123fa042a359615cf1bb4a3c25a9af50b/docs/eurorack/baseline.md) before selecting checks.
+The [pedal README](../README-pedal.md) documents the inherited implementation.
+Build firmware using this fork and its pinned dependencies.
+
+Current Eurorack designs and checks are private. For board work, follow `docs/development.md`
+and `hardware/eurorack/README.md` in the hardware checkout. Use `docs/eurorack/interfaces.md`
+there for current contracts. Record the tested software and hardware revisions together in
+the private review. The hardware project pins the [original pedal](https://github.com/tone-3000/t3k-diy-pedal/tree/f11d98a394d652addf27da0475e19d5ae410d32e)
+directly. Fork changes and upstream syncs leave that reference alone.
+
+The last public combined revision,
+[`3106393`](https://github.com/tahoma/t3k-diy-euro/tree/3106393123fa042a359615cf1bb4a3c25a9af50b),
+preserves historical design sources and the initial build evidence.
+For an old issue that links to a removed path, open that path at this revision. For example,
+`git show 3106393:docs/eurorack/interfaces.md` shows the interface contract at the split.
 
 ## Prepare the checkout
 
@@ -22,7 +34,7 @@ needed for their corresponding flashing workflows, not for compiling a firmware 
 ## Eurorack integration branch
 
 Use [`tahoma/diy-t3k-euro`](https://github.com/tahoma/t3k-diy-euro/tree/tahoma/diy-t3k-euro)
-as the base for new Eurorack topics and pull requests. The curated commits start from the
+as the base for new software branches and pull requests in this fork. The curated commits start from the
 last integrated upstream intake. The
 [pre-curation archive](https://github.com/tahoma/t3k-diy-euro/tree/archive/eurorack-pre-curation-2026-12-02)
 preserves the original commit history at `f27019206b4a`. The curated snapshot has
@@ -59,7 +71,7 @@ pointing to `f11d98a394d652addf27da0475e19d5ae410d32e`.
 The first fork-owned commit in the original stream, `6aaf48394b77b9a7256f93b7abd2f0f91b2628e2`, has that upstream
 commit as its immediate parent (`6aaf483^ = f11d98a`). The tag annotation's phrase "directly parents"
 reverses that relationship; the recorded source SHA and tag target are correct. Preserve the published
-tag. Its target is also the source revision in the [initial build baseline](eurorack/baseline.md).
+tag. Its target is also the source revision in the [initial build baseline](https://github.com/tahoma/t3k-diy-euro/blob/3106393123fa042a359615cf1bb4a3c25a9af50b/docs/eurorack/baseline.md).
 
 For a future sync:
 
@@ -259,6 +271,8 @@ Verify that the four expected model fixtures exist before interpreting the test 
 Compatibility of this pair does not correct the inherited native/browser metadata disagreement.
 
 ## KiCad and mechanical output
+
+The following commands check the inherited pedal design.
 
 Use KiCad 10 or later with the project libraries registered by `hardware/pcb/{sym,fp}-lib-table`.
 Supply the installed standard symbol/footprint libraries and `${KICAD10_3DMODEL_DIR}` model directory.

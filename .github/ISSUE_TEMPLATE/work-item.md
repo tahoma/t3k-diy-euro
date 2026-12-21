@@ -3,6 +3,13 @@ name: Work item
 about: One bounded investigation, decision, implementation, or verification task
 ---
 
+<!-- Track both firmware and hardware issues in tahoma/t3k-diy-euro. Add the issue to
+     https://github.com/tahoma/t3k-diy-euro/issues/1 as a sub-issue and in the description.
+     In the private hardware checkout, update docs/eurorack/roadmap.md and docs/eurorack/issues.json.
+     Mirror native status changes in the roadmap and #1.
+     Keep private material out of public issues. Resolve legacy paths against the public archive
+     at https://github.com/tahoma/t3k-diy-euro/tree/3106393123fa042a359615cf1bb4a3c25a9af50b. -->
+
 ## Outcome
 
 <!-- Describe the concrete problem and resulting behavior or decision. -->
@@ -13,7 +20,8 @@ about: One bounded investigation, decision, implementation, or verification task
 
 ## Starting points
 
-<!-- Link relevant source paths, requirements, interfaces, decisions, and evidence. -->
+<!-- Link public source paths, decisions and evidence. For interface changes, record the
+     matching hardware and firmware revisions together in the private review. -->
 
 ## Dependencies
 

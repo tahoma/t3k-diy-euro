@@ -1,21 +1,19 @@
-# T3K DIY: pedal and Eurorack
+# T3K DIY firmware and companion app
 
-T3K is an open source Daisy Seed3 effects project built around Neural Amp Modeler A2-Lite captures
-and cabinet impulse responses. This repository is the personal
-[t3k-diy-euro fork](https://github.com/tahoma/t3k-diy-euro) of
-[TONE3000's DIY pedal](https://github.com/tone-3000/t3k-diy-pedal), retaining the pedal implementation
-while developing a Eurorack variant.
+This [fork](https://github.com/tahoma/t3k-diy-euro) of
+[TONE3000's DIY pedal](https://github.com/tone-3000/t3k-diy-pedal) maintains the firmware,
+companion app and preset tools for the pedal and future Eurorack variants. The current
+`make` target builds the original four-slot pedal firmware.
 
-## Choose a variant
+- **Pedal** — Start with the [pedal guide](README-pedal.md) for assembly, flashing, controls
+  and presets. The [original pedal hardware](hardware/README.md) stays here with its software.
+- **Eurorack** — See the [software bring-up plan](README-eurorack.md) for euT3K Mono and
+  euT3Ks Stereo. Current boards, panels, design checks and interface specifications live in
+  a separate private hardware project. You can build the firmware independently.
 
-| Variant                                   | Start here                            | Current status                                                                                                                                        |
-| ----------------------------------------- | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| TONE3000 × Daisy DIY Pedal                | [Pedal README](README-pedal.md)       | Existing firmware, companion app and pedal hardware, with build, flashing, controls and preset instructions.                                          |
-| euT3K (Mono) and euT3Ks (Stereo) Eurorack | [Eurorack README](README-eurorack.md) | Design and R&D planning for mono/stereo front ends, CV control and rack power. The Eurorack carrier and firmware adaptations are not implemented yet. |
-
-The pedal README is the previous root README, moved unchanged within the repository root so its
-relative links keep working. Pedal-specific instructions and upstream README updates belong there;
-this page contains the shared overview and navigation.
+The [public design snapshot](https://github.com/tahoma/t3k-diy-euro/tree/3106393123fa042a359615cf1bb4a3c25a9af50b)
+preserves the boards, documentation and tools from before the split. Use that revision for
+older issue links that still refer to paths in this fork.
 
 ## Shared components
 
@@ -26,7 +24,7 @@ and Python command-line tools convert captures, build preset banks and transfer 
 
 Preset payloads use converted `.namb` model containers and float32 IR data. The current pedal
 supports a NAM followed by either a second NAM or a cabinet IR. Hardware calibration, channel
-routing, controls, preset limits and qualified performance depend on the variant; use its README
+routing, controls, preset limits and qualified performance depend on the variant. See its guide
 and linked specifications for those details.
 
 ## Repository layout
@@ -40,16 +38,16 @@ and linked specifications for those details.
 | `app/`                                                  | Companion web app; see [app documentation](app/README.md).                                                         |
 | `pack_models.py`, `convert_ir.py`, `pydfu.py`           | Preset conversion, bank construction and USB transfer tools.                                                       |
 | `hardware/`                                             | Pedal KiCad design, enclosure, manufacturing assets and renders; see [hardware documentation](hardware/README.md). |
-| `docs/eurorack/`                                        | Eurorack requirements, decisions, interfaces, studies and roadmap.                                                 |
+| `experiments/euchuck/`                                  | [Optional ChucK investigation](experiments/euchuck/README.md) and archived results.                                |
 | `docs/development.md`                                   | Shared checkout, component-build, verification and upstream-sync procedures.                                       |
 | `AGENTS.md`                                             | Project instructions for coding agents and issue coordination.                                                     |
 
 ## Get the sources and develop
 
-Clone the fork with its pinned dependencies:
+Clone the integration branch with its pinned dependencies.
 
 ```bash
-git clone --recurse-submodules https://github.com/tahoma/t3k-diy-euro.git
+git clone --branch tahoma/diy-t3k-euro --recurse-submodules https://github.com/tahoma/t3k-diy-euro.git
 cd t3k-diy-euro
 ```
 
@@ -59,8 +57,8 @@ Keep dependency revisions pinned unless a task explicitly changes them.
 Read [development and verification procedures](docs/development.md) for local tooling, firmware,
 DSP tests, the web app, preset tools and hardware verification. The
 [pedal firmware build instructions](README-pedal.md#building-the-firmware) describe the current
-`make` target; it still produces pedal firmware. The
-[initial build baseline](docs/eurorack/baseline.md) records what was checked and which results
+`make` target. The
+[initial build baseline](https://github.com/tahoma/t3k-diy-euro/blob/3106393123fa042a359615cf1bb4a3c25a9af50b/docs/eurorack/baseline.md) records what was checked and which results
 require physical hardware.
 
 For Eurorack work, start with its [variant README](README-eurorack.md),

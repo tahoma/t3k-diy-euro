@@ -1,4 +1,0 @@
-interface:
-  display_name: "Eurorack KiCad Verification"
-  short_description: "Review PCB layout, rule checks and fabrication files"
-  default_prompt: "Use $eurorack-kicad-verification to review the board, its mates and temporary fabrication plots, then report evidence and remaining checks."

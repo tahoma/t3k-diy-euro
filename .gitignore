@@ -6,6 +6,3 @@ hardware/enclosure/cad/enclosure.glb
 hardware/3d/board-full.glb
 hardware/renders/out/
 __pycache__/
-
-# KiCad per-user project settings
-/hardware/eurorack/**/*.kicad_prl

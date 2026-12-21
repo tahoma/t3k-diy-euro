@@ -1,4 +1,0 @@
-interface:
-  display_name: "Eurorack Jack Behavior"
-  short_description: "Trace audio, CV and gate normaling through patch changes"
-  default_prompt: "Use $eurorack-jack-behavior to review the input jacks and turn their patch states and transitions into test cases."

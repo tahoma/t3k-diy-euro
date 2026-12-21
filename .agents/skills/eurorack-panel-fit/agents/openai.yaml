@@ -1,4 +1,0 @@
-interface:
-  display_name: "Eurorack Panel Fit"
-  short_description: "Review panel openings, PCB stacks and patched access"
-  default_prompt: "Use $eurorack-panel-fit to check the panel against the placed parts and report limiting clearances and remaining physical tests."

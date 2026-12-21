@@ -1,8 +1,11 @@
 # euChucK and euChucKs feasibility experiments
 
 [Optional study #178](https://github.com/tahoma/t3k-diy-euro/issues/178) ·
-[Roadmap](../../docs/eurorack/roadmap.md#independent-euchuck-and-euchucks-investigation) ·
+[Roadmap](https://github.com/tahoma/t3k-diy-euro/blob/3106393123fa042a359615cf1bb4a3c25a9af50b/docs/eurorack/roadmap.md#independent-euchuck-and-euchucks-investigation) ·
 [Bench plan](#bench-plan)
+
+The design links below refer to the [public snapshot](https://github.com/tahoma/t3k-diy-euro/tree/3106393123fa042a359615cf1bb4a3c25a9af50b/docs/eurorack)
+from before the split. Check current board compatibility in the hardware checkout before testing.
 
 The proposal replaces the entire NAM/IR chain with one programmable ChucK runtime on the
 proposed 8 HP Mono or 10 HP Stereo hardware. Both target the Seed3 65 MB variant.
@@ -17,7 +20,7 @@ Callback headroom, peak memory use and recovery from a faulty program remain ope
 
 Use the available [Daisy Patch](https://docs.daisy.audio/product/Daisy-Patch/) for an early engine
 prototype once [#3](https://github.com/tahoma/t3k-diy-euro/issues/3) identifies and qualifies that
-unit. Follow the [hardware checklist](../../docs/eurorack/hardware-compatibility.md#board-qualification-checklist)
+unit. Follow the [hardware checklist](https://github.com/tahoma/t3k-diy-euro/blob/3106393123fa042a359615cf1bb4a3c25a9af50b/docs/eurorack/hardware-compatibility.md#board-qualification-checklist)
 and establish how to restore the installed firmware and data first. Confirm the full Patch model,
 Seed revision, codec paths, bootloader, clock, QSPI layout and SDRAM before choosing a build.
 
@@ -72,7 +75,7 @@ The firmware limit below stops at the preset bank even where the stock linker al
   loader, persistence and production recovery. Its bare Seed configuration cannot drive a Patch.
   The size difference from the combined probe also reflects the change in application code.
   Both standalone links leave 23.75 MiB of SDRAM beyond the reservation and static data.
-- The [preset window](../../docs/eurorack/preset-catalog-contract.md) remains 1,835,008 bytes.
+- The [preset window](https://github.com/tahoma/t3k-diy-euro/blob/3106393123fa042a359615cf1bb4a3c25a9af50b/docs/eurorack/preset-catalog-contract.md) remains 1,835,008 bytes.
   A 64-byte header plus 61 records of 64 bytes and 16 KiB of source each would take 1,003,392
   bytes. This is a sizing example. V2 has no script type. Define firmware and bank identities,
   pre-erase checks and restoration of the user's other bank before switching families.
@@ -85,7 +88,7 @@ tests each compile 61 parameterizations of one patch structure, then visit the b
 20 times in permuted order. That gives 1,281 activations, including 1,220 cached recalls.
 The examples for [Mono](host/example1.ck) and [Stereo](host/example2.ck) require the host's
 read-only `Panel` fields. A–C span 0 to 1 and D–F span −1 to 1. These proposed bindings
-leave the [physical ADC order and voltage families](../../docs/eurorack/interfaces.md) intact.
+leave the [physical ADC order and voltage families](https://github.com/tahoma/t3k-diy-euro/blob/3106393123fa042a359615cf1bb4a3c25a9af50b/docs/eurorack/interfaces.md) intact.
 
 The gain runs checked 20,496 blocks each. Maximum absolute sample error was 3.7e-9.
 Each delay run checked 30,744 blocks with changing controls. Impulses appeared after the
