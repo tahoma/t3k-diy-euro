@@ -3,10 +3,12 @@ name: Work item
 about: One bounded investigation, decision, implementation, or verification task
 ---
 
-<!-- Track both firmware and hardware issues in tahoma/t3k-diy-euro. Add the issue to
-     https://github.com/tahoma/t3k-diy-euro/issues/1 as a sub-issue and in the description.
+<!-- Use this tracker for firmware, companion app and preset tools.
+     Board work belongs in the hardware tracker and reusable design skills in the notebook.
+     Maintainers should add roadmap work to the private parent and its description.
+     The old roadmap URL redirects for readers with access.
      In the private hardware checkout, update docs/eurorack/roadmap.md and docs/eurorack/issues.json.
-     Mirror native status changes in the roadmap and #1.
+     Mirror native status changes in the index, roadmap and parent description.
      Keep private material out of public issues. Resolve legacy paths against the public archive
      at https://github.com/tahoma/t3k-diy-euro/tree/3106393123fa042a359615cf1bb4a3c25a9af50b. -->
 

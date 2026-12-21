@@ -5,7 +5,9 @@ The private hardware project owns the boards, panels, T3K design checks and inte
 It uses the [original pedal at `f11d98a`](https://github.com/tone-3000/t3k-diy-pedal/tree/f11d98a394d652addf27da0475e19d5ae410d32e)
 as its reference. Changes here leave that reference unchanged.
 
-Track both projects in [roadmap issue #1](https://github.com/tahoma/t3k-diy-euro/issues/1).
+Use [fork issues](https://github.com/tahoma/t3k-diy-euro/issues) for software work.
+The [original roadmap link](https://github.com/tahoma/t3k-diy-euro/issues/1) redirects
+to the private notebook for maintainers with access. Hardware work has its own tracker.
 The public [design documents](https://github.com/tahoma/t3k-diy-euro/tree/3106393123fa042a359615cf1bb4a3c25a9af50b/docs/eurorack)
 and [KiCad projects](https://github.com/tahoma/t3k-diy-euro/tree/3106393123fa042a359615cf1bb4a3c25a9af50b/hardware/eurorack)
 preserve the state at the split. The design links below refer to that snapshot.
@@ -31,7 +33,7 @@ Seed3 remains the target.
 
 For current contracts, consult `requirements.md`, `architecture.md`, `interfaces.md` and
 `decisions/` under `docs/eurorack/` in the hardware checkout. Coordinate firmware and design
-reviews through the public issue. Record both tested revisions in the private review.
+reviews through the shared roadmap. Keep public issues focused on software. Record both tested revisions in the private review.
 
 [Development procedures](docs/development.md) ·
 [Project overview](README.md) · [Agent guidance](AGENTS.md)

@@ -14,8 +14,8 @@ directly. Shared design skills live separately in the private notebook.
   `docs/eurorack/` there, including `requirements.md`, `architecture.md`, `interfaces.md` and
   `decisions/`. Read `hardware-compatibility.md` before selecting or flashing a development
   board. Seed3 remains the product target.
-- Coordinate interface changes through the public issue. Record both tested revisions in the
-  private review. Keep private names, links and materials out of public commits, issues and PRs.
+- Coordinate the public software contract through the fork issue. Record both tested
+  revisions in the private review. Keep private names, links and materials out of public commits, issues and PRs.
 - Use [development procedures](docs/development.md) and the [original baseline](https://github.com/tahoma/t3k-diy-euro/blob/3106393123fa042a359615cf1bb4a3c25a9af50b/docs/eurorack/baseline.md)
   to choose verification and distinguish inherited findings from regressions.
 - Separate accepted requirements from proposals and unresolved decisions. Record a decision's
@@ -25,10 +25,14 @@ directly. Shared design skills live separately in the private notebook.
 
 ## Issue tracking
 
-- Track software and hardware in [this fork's issues](https://github.com/tahoma/t3k-diy-euro/issues).
-  Maintain `docs/eurorack/roadmap.md` and `docs/eurorack/issues.json` in the hardware checkout.
+- Track firmware, preset tools and the companion app in [this fork's issues](https://github.com/tahoma/t3k-diy-euro/issues).
+  Use the hardware tracker for board work and the notebook for shared skills and
+  coordination. The former roadmap URL redirects for authorized readers.
+  Keep the roadmap description and the hardware checkout's `docs/eurorack/roadmap.md`
+  and `docs/eurorack/issues.json` synchronized. Look up old issue numbers by
+  `legacy_number` in that index. Issue numbers are local to their repository.
 - Immediately after creating a GitHub issue in this repository, add its number, linked title, bounded
-  outcome and dependencies to [roadmap issue #1](https://github.com/tahoma/t3k-diy-euro/issues/1)'s
+  outcome and dependencies to the [private roadmap](https://github.com/tahoma/t3k-diy-euro/issues/1)
   **description as part of the same task**. A native sub-issue relationship does not replace that
   description entry. Keep the roadmap and issue index synchronized and add the
   appropriate native sub-issue and blocked-by relationships.
@@ -41,8 +45,8 @@ directly. Shared design skills live separately in the private notebook.
   state alone does not distinguish these values. Use In progress when work starts, In review when
   its PR is ready for review, and Done only when its acceptance criteria are satisfied and the issue
   is closed as completed. Todo means deliberately queued; dependencies alone do not select work.
-- Immediately mirror native status changes in the Status columns of roadmap issue #1's description
-  and the hardware repository's roadmap as part of the same task. Check the affected rows at
+- Immediately mirror native status changes in the private roadmap description and both
+  hardware indexes as part of the same task. Check the affected rows at
   issue creation, work start, PR opening/readiness, handoff, completion/merge, reopening, deferral
   or duplicate disposition, including GitHub's automatic status changes. Preserve concurrent edits,
   distinguish Not planned from Done, and identify the original issue when marking Duplicate.

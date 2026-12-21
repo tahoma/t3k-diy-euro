@@ -62,7 +62,7 @@ DSP tests, the web app, preset tools and hardware verification. The
 require physical hardware.
 
 For Eurorack work, start with its [variant README](README-eurorack.md),
-[roadmap issue #1](https://github.com/tahoma/t3k-diy-euro/issues/1) and [agent guidance](AGENTS.md).
+[the roadmap for maintainers](https://github.com/tahoma/t3k-diy-euro/issues/1) and [agent guidance](AGENTS.md).
 Upstream provenance and intake tags are documented in the
 [sync procedures](docs/development.md#upstream-baselines-and-syncs).
 
@@ -71,7 +71,7 @@ Upstream provenance and intake tags are documented in the
 The original pedal's firmware, app and hardware come from
 [TONE3000 × Daisy](https://github.com/tone-3000/t3k-diy-pedal). See the
 [pedal README](README-pedal.md#about) for the kit's build guide, contributors and support resources.
-Use [this fork's issues](https://github.com/tahoma/t3k-diy-euro/issues) for Eurorack planning and
-fork-specific changes.
+Use [this fork's issues](https://github.com/tahoma/t3k-diy-euro/issues) for firmware, the companion app and
+preset tools. Hardware and reusable design work have separate private trackers.
 
 This repository uses the [MIT license](LICENSE). Dependencies retain their own license notices.
