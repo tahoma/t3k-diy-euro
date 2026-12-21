@@ -163,8 +163,9 @@ report the source/hardware revision and checks actually performed.
 We also use these designs to develop [reusable Eurorack design skills](docs/eurorack/agent-skills.md).
 Start with front-panel fit, jack behavior, parts sourcing and BOM review,
 [KiCad layout verification](docs/eurorack/agent-skills.md#kicad-layout-and-verification),
-[DIY assembly and serviceability](docs/eurorack/agent-skills.md#diy-assembly-and-serviceability)
-or [power architecture and protection](docs/eurorack/agent-skills.md#power-architecture-and-protection). The guide pairs
+[DIY assembly and serviceability](docs/eurorack/agent-skills.md#diy-assembly-and-serviceability),
+[power architecture and protection](docs/eurorack/agent-skills.md#power-architecture-and-protection)
+or [analog audio interfaces](docs/eurorack/agent-skills.md#analog-audio-interfaces). The guide pairs
 each T3K example with a different design to test the method.
 
 Use the [development procedures](docs/development.md) for builds. Existing build/flash instructions

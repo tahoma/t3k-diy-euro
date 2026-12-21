@@ -1,0 +1,4 @@
+interface:
+  display_name: "Eurorack Analog Audio Interfaces"
+  short_description: "Check audio levels, loading, headroom and dry paths"
+  default_prompt: "Use $eurorack-audio-interfaces to review the signal paths, loading, clipping margins and calibration of this module."

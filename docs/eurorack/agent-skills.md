@@ -12,6 +12,8 @@ Use [`$eurorack-diy-assembly`](../../.agents/skills/eurorack-diy-assembly/SKILL.
 to rehearse the build, identify lost access and test the route back out for repairs.
 Use [`$eurorack-power`](../../.agents/skills/eurorack-power/SKILL.md) to trace
 power sources, budget rails and check startup, protection and partial power.
+Use [`$eurorack-audio-interfaces`](../../.agents/skills/eurorack-audio-interfaces/SKILL.md)
+to budget audio levels, loading, headroom, gain errors and dry-path performance.
 
 Each folder in [`.agents/skills/`](../../.agents/skills/) can be copied as a unit to another
 project. An agent can also read its `SKILL.md` directly. Supply the receiving project's drawings,
@@ -491,3 +493,51 @@ a current rating and the difference between requested and achievable
 output swing. For a separate expander with a second USB socket, add each
 port and the inter-board link to the source map. Determine which sockets
 can source or accept power before assigning any load to either host.
+
+## Analog audio interfaces
+
+### Mono and Stereo gain and clean swing
+
+> Use $eurorack-audio-interfaces on Processing with Mono and Stereo in turn.
+> Check the level at both ends of each signal path, dry accuracy and the
+> calibration plan. Try ±10.95 V at the amplifiers with 250 mV rail reserve.
+> What can we establish before hardware exists?
+
+The [audio review](audio-interface-review.md) records the snapshot and
+reproduction commands. Expect an input divider sensitive to receiver loading,
+the normal buffer remaining active when RIGHT is patched, and tight output
+swing at the upper dry gain limit. Identify the board behind each probe and
+check the test image's pin directions and channel routing. The independent
+trial returned incomplete converter evidence even though known stages fit.
+
+### Portability check on a single-supply line mixer
+
+> Two 1 kHz sine generators each supply 1 V RMS open circuit through 1 kΩ.
+> Each AC-coupled jack feeds 9 kΩ to one ideal inverting summing node biased
+> at 2.5 V with 7.5 kΩ feedback. The driver is linear from 0.35 to 4.50 V.
+> An ideal DC block and 100 Ω outside feedback feed 10 kΩ. Coupling loss
+> at 1 kHz is negligible. Bypass disconnects the mixer from both source
+> and load and connects input 1 directly to the output. Check each source,
+> simultaneous inputs and bypass. What can be accepted and what remains?
+
+This is a fictional test circuit. A blind trial found 0.900 V RMS at each
+driven tip in mix mode. Each source contributes −0.750 V/V at the driver,
+giving 0.743 V RMS loaded alone. In phase the pair demands 0.379–4.621 V.
+The upper limit is exceeded by **121 mV**, even though either alone fits.
+The zero-reserve limit is 0.943 V RMS per generator. Opposing inputs cancel
+ideally. Check mismatch and the remaining DC bias. Bypass gives 0.909 V RMS
+at both connected tips, with unity tip-to-tip gain and reversed polarity
+relative to the mix. Check switching transients, current, bandwidth,
+distortion and real rail limits. No converters or bipolar rails are assumed.
+
+```sh
+python3 -B .agents/skills/eurorack-audio-interfaces/scripts/headroom.py \
+  --wave sine --rms 1 --node sum -1.5 2.5 0.35 4.50
+python3 -B tools/test_audio_interfaces.py
+```
+
+Expect exit 1 for the in-phase sum. Repeat with `-0.75` or zero gain for
+exit 0. The cancellation trial exposed a calculator gap. Zero AC gain now
+keeps the DC check, and the tests include a DC violation with no AC output.
+The product trial also added a check for conflicts between a test image
+and its fixture, and separate reporting for an overloaded parallel branch.
