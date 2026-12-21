@@ -1,0 +1,4 @@
+interface:
+  display_name: "Eurorack Power Architecture"
+  short_description: "Review power paths, rail budgets and fault states"
+  default_prompt: "Use $eurorack-power to review this module’s supply paths, load margins and partial-power states."

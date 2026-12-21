@@ -10,6 +10,8 @@ Use [`$eurorack-kicad-verification`](../../.agents/skills/eurorack-kicad-verific
 to follow a circuit through board layout, assembly and fabrication plots.
 Use [`$eurorack-diy-assembly`](../../.agents/skills/eurorack-diy-assembly/SKILL.md)
 to rehearse the build, identify lost access and test the route back out for repairs.
+Use [`$eurorack-power`](../../.agents/skills/eurorack-power/SKILL.md) to trace
+power sources, budget rails and check startup, protection and partial power.
 
 Each folder in [`.agents/skills/`](../../.agents/skills/) can be copied as a unit to another
 project. An agent can also read its `SKILL.md` directly. Supply the receiving project's drawings,
@@ -18,8 +20,7 @@ and any internal cable sweep. The [PROG placement and assembly order](usb-c-adap
 apply to this particular stack.
 
 The [skills roadmap](roadmap.md#reusable-eurorack-design-skills) tracks
-panel fit, jack behavior, parts sourcing and BOM review, KiCad layout and
-verification, and DIY assembly and serviceability.
+the original five skills, eight additional methods and five extensions.
 
 ## Developing a skill here
 
@@ -437,3 +438,56 @@ before undoing the nuts. Capture both rings. With a loose plug and
 meter compare plug to pad, switch lug to pad and pad to the next node.
 Exercise the mute and wiper, account for parallel paths and repeat after
 refit. Actual signal performance remains open.
+
+## Power architecture and protection
+
+### Shared processor and two different panels
+
+> Use $eurorack-power to review the shared Processing board with Mono and
+> Stereo in turn. Can each reliably start, accept CV and deliver the required
+> audio level across all supported power states? What evidence is still needed?
+
+See the [power review](power-review.md) for the exact working copy, voltage
+and current screens, partial-power matrix and handoff. Expect a negative
+rail qualification constraint distinct from output swing, concurrent relay
+drive, a USB-only path through a logic input, and a plotted polarity discrepancy.
+Carry unknown load terms into the rack totals. Recheck changed populations
+and routing before using any of these results on another revision.
+
+### Portability check on a bipolar summing module
+
+> Review a 4 HP module with four inputs and eight simultaneous sum outputs.
+> Assume rack ±12 V, a low corner of ±11.4 V and a 0.4 V drop per rail.
+> Amplifiers consume 6 mA per rail excluding output loads. Each output
+> should deliver 10 V peak into 10 kΩ to ground and needs 1.2 V rail reserve.
+> The allocation is 12 mA per rail. Cable, bypass and fault limits are open.
+
+These are invented test inputs. An independent run of the skill identified
+two constraints. At the low corner 11.0 − 1.2 leaves only 9.8 V peak.
+At the requested level, all eight sourcing together would demand 14 mA on
+positive and 6 mA on negative. All sinking reverses those demands. Compare
+14 mA with a 12 mA **peak** limit only if that is what the allocation means.
+Check whether the actual transfer matrix and allowed inputs can reach the
+simultaneous peak. A clipped waveform is a poor basis for sizing the supply.
+
+Run [the calculator](../../.agents/skills/eurorack-power/scripts/rail_budget.py)
+on the following sourcing case. Expect exit 1, −2 mA positive margin and
++6 mA negative margin. Exchange the two output loads for sinking, then use
+zero for both at idle. The two idle margins are +6 mA. Treat reverse ribbon,
+one missing rail, powered neighbors and shorts as unresolved until the
+protection circuit and limits exist. No digital supply or USB is assumed.
+
+```json
+{
+  "positive": {"v": 11.4, "loads_ma": {}, "limit_ma": 12},
+  "negative": {"v": -11.4, "loads_ma": {}, "limit_ma": 12},
+  "plus": {"v": 11, "parent": "positive", "iq_ma": 0, "loads_ma": {"bias": 6, "outputs": 8}},
+  "minus": {"v": -11, "parent": "negative", "iq_ma": 0, "loads_ma": {"bias": 6, "outputs": 0}}
+}
+```
+
+The trial led to explicit checks for load direction, the time window of
+a current rating and the difference between requested and achievable
+output swing. For a separate expander with a second USB socket, add each
+port and the inter-board link to the source map. Determine which sockets
+can source or accept power before assigning any load to either host.

@@ -805,6 +805,133 @@
       "area": "mechanical",
       "optional": false,
       "blocked_by": []
+    },
+    {
+      "key": "skill-power",
+      "number": 193,
+      "title": "Develop a power architecture and protection skill for Eurorack",
+      "url": "https://github.com/tahoma/t3k-diy-euro/issues/193",
+      "area": "hardware",
+      "optional": false,
+      "blocked_by": []
+    },
+    {
+      "key": "skill-audio-interfaces",
+      "number": 194,
+      "title": "Develop an analog audio interfacing skill for Eurorack",
+      "url": "https://github.com/tahoma/t3k-diy-euro/issues/194",
+      "area": "hardware",
+      "optional": false,
+      "blocked_by": []
+    },
+    {
+      "key": "skill-cv-conditioning",
+      "number": 195,
+      "title": "Develop a CV, gate and trigger conditioning skill for Eurorack",
+      "url": "https://github.com/tahoma/t3k-diy-euro/issues/195",
+      "area": "hardware",
+      "optional": false,
+      "blocked_by": []
+    },
+    {
+      "key": "skill-mixed-layout",
+      "number": 196,
+      "title": "Develop a mixed-signal layout and grounding skill for Eurorack",
+      "url": "https://github.com/tahoma/t3k-diy-euro/issues/196",
+      "area": "verification",
+      "optional": false,
+      "blocked_by": []
+    },
+    {
+      "key": "skill-resource-map",
+      "number": 197,
+      "title": "Develop a hardware and firmware resource allocation skill for Eurorack",
+      "url": "https://github.com/tahoma/t3k-diy-euro/issues/197",
+      "area": "firmware",
+      "optional": false,
+      "blocked_by": []
+    },
+    {
+      "key": "skill-prototype-equivalence",
+      "number": 198,
+      "title": "Develop a prototype-to-product equivalence skill for Eurorack",
+      "url": "https://github.com/tahoma/t3k-diy-euro/issues/198",
+      "area": "verification",
+      "optional": false,
+      "blocked_by": []
+    },
+    {
+      "key": "skill-bringup",
+      "number": 199,
+      "title": "Develop a bring-up, calibration and qualification skill for Eurorack",
+      "url": "https://github.com/tahoma/t3k-diy-euro/issues/199",
+      "area": "verification",
+      "optional": false,
+      "blocked_by": []
+    },
+    {
+      "key": "skill-fab-release",
+      "number": 200,
+      "title": "Develop a fabrication release and revision management skill for Eurorack",
+      "url": "https://github.com/tahoma/t3k-diy-euro/issues/200",
+      "area": "verification",
+      "optional": false,
+      "blocked_by": []
+    },
+    {
+      "key": "skill-panel-print",
+      "number": 201,
+      "title": "Extend panel fit to production artwork and legibility",
+      "url": "https://github.com/tahoma/t3k-diy-euro/issues/201",
+      "area": "mechanical",
+      "optional": false,
+      "blocked_by": [
+        182
+      ]
+    },
+    {
+      "key": "skill-jack-timing",
+      "number": 202,
+      "title": "Extend jack behavior with end-to-end timing budgets",
+      "url": "https://github.com/tahoma/t3k-diy-euro/issues/202",
+      "area": "verification",
+      "optional": false,
+      "blocked_by": [
+        183
+      ]
+    },
+    {
+      "key": "skill-supply-feasibility",
+      "number": 203,
+      "title": "Extend parts sourcing with early design feasibility checks",
+      "url": "https://github.com/tahoma/t3k-diy-euro/issues/203",
+      "area": "hardware",
+      "optional": false,
+      "blocked_by": [
+        184
+      ]
+    },
+    {
+      "key": "skill-kicad-readability",
+      "number": 204,
+      "title": "Extend KiCad verification to schematic readability and stencil freshness",
+      "url": "https://github.com/tahoma/t3k-diy-euro/issues/204",
+      "area": "verification",
+      "optional": false,
+      "blocked_by": [
+        185
+      ]
+    },
+    {
+      "key": "skill-builder-guide",
+      "number": 205,
+      "title": "Extend DIY assembly with builder documentation and troubleshooting",
+      "url": "https://github.com/tahoma/t3k-diy-euro/issues/205",
+      "area": "mechanical",
+      "optional": false,
+      "blocked_by": [
+        186
+      ]
     }
   ],
   "conditional_dependencies": [
