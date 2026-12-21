@@ -8,8 +8,10 @@ Build firmware using this fork and its pinned dependencies.
 Current Eurorack designs and checks are private. For board work, follow `docs/development.md`
 and `hardware/eurorack/README.md` in the hardware checkout. Use `docs/eurorack/interfaces.md`
 there for current contracts. Record the tested software and hardware revisions together in
-the private review. The hardware project pins the [original pedal](https://github.com/tone-3000/t3k-diy-pedal/tree/f11d98a394d652addf27da0475e19d5ae410d32e)
-directly. Fork changes and upstream syncs leave that reference alone.
+the private review. The hardware project pins a reviewed commit from `tahoma/diy-t3k-euro`.
+Merging here or syncing upstream leaves that pin unchanged. Review changes to the pin
+separately against the [original pedal](https://github.com/tone-3000/t3k-diy-pedal/tree/f11d98a394d652addf27da0475e19d5ae410d32e)
+and the last tested revision.
 
 The last public combined revision,
 [`3106393`](https://github.com/tahoma/t3k-diy-euro/tree/3106393123fa042a359615cf1bb4a3c25a9af50b),
