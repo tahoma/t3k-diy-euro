@@ -68,8 +68,10 @@ Use exactly one of `--vpp`, `--peak`, `--rms` (positive AC volts) and a
 **total signed AC gain from the same source**, local DC center and low/high
 linear limits in volts. Supply the solved DC center at every node. Use
 `'?' '?'` if its limits are unknown. Run separate cases for different loads,
-sources and corners. For coherent inputs sum their signed gains from a common
-source at each node. Check each branch before the sum. Equal opposing gains
+sources and corners. Add signed gains for copies of a common waveform that
+are in phase or inverted. For same-frequency sines with other phase shifts,
+use the magnitude of the phasor sum relative to the reference input.
+Check each branch before the sum. Equal opposing gains
 give zero AC, so the script still checks DC but reports null dBu and no source
 ceiling there. Check residuals from gain and phase mismatch separately.
 
