@@ -213,7 +213,7 @@ open and CTRL_5V held at zero, the reduced path gives
 `3.30 × 51.7 / (47 + 51.7) = 1.73 V` and about 33 µA. The actual off rail can float.
 Include Q2901, leakage and diode drops. At a **3.0 V** supply the same ideal calculation
 gives 1.57 V, inside the 1.50–1.87 V rising threshold spread in
-[TI SN74LVC1G98 `5.5](https://www.ti.com/lit/ds/symlink/sn74lvc1g98.pdf#page=5).
+[TI SN74LVC1G98 section 5.5](https://www.ti.com/lit/ds/symlink/sn74lvc1g98.pdf#page=5).
 Do not extrapolate that table row into a guaranteed 3.3 V threshold. Check both ramp
 directions and the actual truth table. The pull on pin 6 is a different input.
 Observe D26 together with A6 before inferring a false selection. Panel U1106 is a
