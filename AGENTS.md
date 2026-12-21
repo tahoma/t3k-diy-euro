@@ -27,7 +27,9 @@
   [KiCad verification](.agents/skills/eurorack-kicad-verification/SKILL.md) for layout,
   mating, rule checks and fabrication output. Use
   [DIY assembly](.agents/skills/eurorack-diy-assembly/SKILL.md) to check installation order,
-  access and service before committing to a build. Keep module decisions, dimensions, part choices,
+  access and service before committing to a build. Use
+  [power architecture and protection](.agents/skills/eurorack-power/SKILL.md) for supply paths,
+  rail budgets, sequencing and backfeed. Keep module decisions, dimensions, part choices,
   purchasing rules and CAD adapters in the project.
 - When design work reveals a repeatable check, capture the method in the relevant skill and
   test it on this design and a contrasting module. Keep the [review cases](docs/eurorack/agent-skills.md)
