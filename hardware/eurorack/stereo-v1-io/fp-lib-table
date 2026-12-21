@@ -1,7 +1,0 @@
-(fp_lib_table
- (version 7)
-	(lib (name "T3K_Dev_Tuning")(type "KiCad")(uri "${KIPRJMOD}/../dev-v1-io/T3K_Dev_Tuning.pretty")(options "")(descr "Shared control circuit library"))
-	(lib (name "T3K_Dev_Controls")(type "KiCad")(uri "${KIPRJMOD}/../dev-v1/T3K_Dev_Controls.pretty")(options "")(descr "Shared control circuit library"))
-	(lib (name "T3K_PhotoMOS")(type "KiCad")(uri "${KIPRJMOD}/../T3K_PhotoMOS.pretty")(options "")(descr "Panasonic PhotoMOS surface-mount land patterns"))
-	(lib (name "T3K_Product_Mates")(type "KiCad")(uri "${KIPRJMOD}/../T3K_Product_Mates.pretty")(options "")(descr "Product direct-mate placement candidates"))
-)
