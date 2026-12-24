@@ -461,3 +461,7 @@ h1, h2, h3, p { margin: 0; }
   animation: spin 0.8s linear infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+.tile-fallback{display:flex;flex-direction:column;justify-content:center;gap:7px;padding:35px 15px 15px;background:linear-gradient(150deg,#20473e,#161e22)}
+.tile-fallback strong,.tile-fallback span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile-fallback span{color:var(--mint, var(--text));font:12px var(--mono)}

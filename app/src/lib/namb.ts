@@ -42,7 +42,7 @@ function crc32Byte(byte: number): number {
   return crc >>> 0;
 }
 
-function computeFileCrc32(data: Uint8Array): number {
+export function computeFileCrc32(data: Uint8Array): number {
   let crc = 0xffffffff;
   for (let i = 0; i < data.length; i++) {
     if (i >= 24 && i < 28) continue; // skip checksum field

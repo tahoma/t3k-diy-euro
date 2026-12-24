@@ -53,7 +53,7 @@ interface FaceProps {
   onSelect: (i: number) => void;
 }
 
-function Face({ selected, onSelect }: FaceProps) {
+export function Face({ selected, onSelect }: FaceProps) {
   const svg = useRef<SVGSVGElement>(null);
   const [drag, setDrag] = useState<number | null>(null);
   const angle = drag ?? ANGLES[selected];

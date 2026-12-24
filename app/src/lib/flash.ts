@@ -45,8 +45,8 @@ export const isReady = (p: Preset) => namReady(p.nam) && (p.nam2 === null || nam
 // Firmware treats a zero-size entry as "no model" and passes audio through.
 const EMPTY_PRESET_NAME = '(empty)';
 
-export const isNamFile = (m: Model) => m.model_url.toLowerCase().endsWith('.nam');
-export const isIrFile = (m: Model) => m.model_url.toLowerCase().endsWith('.wav');
+export const isNamFile = (m: Model) => m.model_url.split(/[?#]/)[0].toLowerCase().endsWith('.nam');
+export const isIrFile = (m: Model) => m.model_url.split(/[?#]/)[0].toLowerCase().endsWith('.wav');
 
 /** Parse and convert a .nam so incompatible models are rejected before staging. */
 export function analyzeNamFile(text: string): { namJson: unknown; numWeights: number; architecture: string } {

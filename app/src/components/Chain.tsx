@@ -37,7 +37,7 @@ function Tile({ slot, kind, block, active, dim, onOpen, onSwap, onRemove }: Tile
       onClick={onOpen}
       onKeyDown={(e) => e.key === 'Enter' && onOpen()}
     >
-      {image ? <CrossOriginImage src={image} alt={block.tone.title} className="tile-image" /> : <div className="tile-image" />}
+      {image ? <CrossOriginImage src={image} alt={block.tone.title} className="tile-image" /> : <div className="tile-image tile-fallback"><strong>{block.tone.title}</strong><span>{block.model.name}</span></div>}
       <div className="tile-chrome" onClick={(e) => e.stopPropagation()}>
         <span className="badge">{LABEL[kind]}</span>
         <span className="tile-chrome-right">

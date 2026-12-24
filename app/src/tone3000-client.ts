@@ -140,19 +140,19 @@ const STORAGE_KEY = 't3k_tokens';
 export class T3KClient {
   private refreshing: Promise<T3KTokens> | null = null;
 
-  constructor(private readonly publishableKey: string) {}
+  constructor(private readonly publishableKey: string, private readonly storageKey = STORAGE_KEY) {}
 
   setTokens(tokens: T3KTokens): void {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(tokens));
+    localStorage.setItem(this.storageKey, JSON.stringify(tokens));
   }
 
   getTokens(): T3KTokens | null {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(this.storageKey);
     return raw ? (JSON.parse(raw) as T3KTokens) : null;
   }
 
   clearTokens(): void {
-    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(this.storageKey);
   }
 
   isConnected(): boolean {

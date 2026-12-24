@@ -3,3 +3,8 @@ dist
 public/firmware
 .env
 *.tsbuildinfo
+.env.*
+!.env.example
+dist-rack/
+*.eut3k
+*.vcv

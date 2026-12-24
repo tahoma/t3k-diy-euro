@@ -16,22 +16,22 @@ interface Stored {
 
 const stripNam = (b: NamBlock | null): NamBlock | null => (b ? { ...b, namJson: null } : null);
 
-export function savePresets(presets: Preset[], selected: number, previewInput: string | null): void {
+export function savePresets(presets: Preset[], selected: number, previewInput: string | null, key = KEY): void {
   try {
     const stored: Stored = {
       presets: presets.map((p) => ({ ...p, nam: stripNam(p.nam), nam2: stripNam(p.nam2) })),
       selected,
       previewInput,
     };
-    localStorage.setItem(KEY, JSON.stringify(stored));
+    localStorage.setItem(key, JSON.stringify(stored));
   } catch {
     // Storage full or disabled: the session still works, it just isn't remembered.
   }
 }
 
-export function loadPresets(): Stored | null {
+export function loadPresets(key = KEY): Stored | null {
   try {
-    const raw = localStorage.getItem(KEY);
+    const raw = localStorage.getItem(key);
     if (!raw) return null;
     const stored = JSON.parse(raw) as Partial<Stored>;
     if (!Array.isArray(stored.presets)) return null;
