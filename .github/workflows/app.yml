@@ -6,7 +6,7 @@ name: App
 #
 # The build is made for that URL (Vite base /diy-pedal/app/), so the Pages
 # site is not meant to be browsed directly: its root redirects to the live
-# page. Pull requests only build, to catch type and bundling errors.
+# page. Pull requests build both apps and test the local programmer.
 #
 # The build also ships the prebuilt firmware for the app's "Install firmware"
 # dialog: `npm run firmware` copies t3k_pedal.bin from the latest GitHub release
@@ -41,8 +41,42 @@ env:
   APP_URL: https://www.tone3000.com/diy-pedal/app
 
 jobs:
+  # A source check needs neither a published firmware image nor a Pages key.
   build:
     name: Build
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - name: Check out the pinned Rack reference
+        working-directory: ${{ github.workspace }}
+        run: git submodule update --init --depth 1 embedded
+      - name: Build the pedal app
+        run: npm run build
+      - name: Build and test the Rack programmer
+        run: |
+          npm run build:rack
+          npm run test:rack
+          test -s dist/index.html
+          test ! -e dist/PROG.html
+          test -s dist-rack/PROG.html
+          test ! -e dist-rack/firmware
+          cmp ../embedded/weights/a2lite.namb dist-rack/Reference.namb
+
+  package:
+    name: Package Pages site
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment: Pages
     defaults:
@@ -100,7 +134,7 @@ jobs:
   deploy:
     name: Deploy to GitHub Pages
     if: github.event_name != 'pull_request'
-    needs: build
+    needs: package
     runs-on: ubuntu-latest
     environment:
       name: github-pages
