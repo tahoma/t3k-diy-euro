@@ -23,6 +23,7 @@ const pending = (p: Preset) => [p.nam, p.nam2].some((b) => b && b.namJson == nul
 const defaultInput = (DEFAULT_INPUTS.find((i) => i.default) ?? DEFAULT_INPUTS[0]).url;
 
 interface Props {
+  client?: typeof t3kClient;
   index: number;
   preset: Preset;
   checking: boolean;
@@ -31,7 +32,7 @@ interface Props {
   onInput: (url: string) => void;
 }
 
-export function PresetPreview({ index, preset, checking, input, onInput }: Props) {
+export function PresetPreview({ client = t3kClient, index, preset, checking, input, onInput }: Props) {
   const inputUrl = DEFAULT_INPUTS.some((i) => i.url === input) ? input! : defaultInput;
 
   // Blob URLs handed to the player; revoked when the chain changes (remount).
@@ -65,7 +66,7 @@ export function PresetPreview({ index, preset, checking, input, onInput }: Props
       if (isPending) return { models: [NO_MODEL] as NonEmptyArray<PlayerModel>, irs: [NO_IR] as NonEmptyArray<IR> };
       let irs: NonEmptyArray<IR> = [NO_IR];
       if (ir) {
-        const res = await t3kClient.fetchFile(ir.model.model_url);
+        const res = await client.fetchFile(ir.model.model_url);
         if (!res.ok) throw new Error(`IR download failed: ${res.status}`);
         irs = [{ name: ir.model.name, url: blob([await res.blob()], 'audio/wav'), mix: 1, default: true }];
       }

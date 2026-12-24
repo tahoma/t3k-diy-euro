@@ -5,6 +5,8 @@ captures and cab IRs from [TONE3000](https://www.tone3000.com) onto the pedal's
 four presets over USB. It also installs the prebuilt firmware, so building a pedal
 needs no toolchain.
 
+For the local simulator, see the [VCV Rack programmer](rack/README.md). It has a separate build and does not flash hardware.
+
 ## Flow
 
 1. **Log in.** TONE3000 OAuth (PKCE) in a popup. The session is stored, so returning

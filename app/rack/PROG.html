@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"
+    />
+    <title>euT3K · PROG</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #111317;
+        --card: #1b2026;
+        --rule: #373e45;
+        --faint: #a6b3bd;
+        --text: #fbf9f1;
+        --mint: #6cf6ba;
+        --ice: #8ad3fa;
+        --amber: #ffbe5d;
+        --mono: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0 auto;
+        width: min(1140px, 94%);
+        background: var(--bg);
+        font:
+          15px/1.45 -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          sans-serif;
+        color: var(--text);
+        padding: 26px 0 32px;
+      }
+      header,
+      .bar,
+      .strip,
+      .title,
+      .switches,
+      .block,
+      .bottom,
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .bar,
+      .bottom,
+      header,
+      .title {
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      header {
+        padding: 0 0 20px;
+        border-bottom: 1px solid var(--rule);
+      }
+      header svg {
+        display: block;
+        width: 104px;
+        height: 38px;
+      }
+      .tag,
+      .kicker,
+      .micro,
+      .status {
+        font: 600 11px/1.3 var(--mono);
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+      }
+      .tag {
+        color: var(--mint);
+        border-left: 1px solid var(--rule);
+        padding-left: 20px;
+        margin-left: 8px;
+        font-size: 15px;
+        letter-spacing: 0.15em;
+      }
+      .kicker,
+      .micro,
+      .status {
+        color: var(--faint);
+      }
+      .status:before {
+        content: '';
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: currentColor;
+        margin-right: 9px;
+      }
+      h1 {
+        font-size: 28px;
+        line-height: 1.2;
+        letter-spacing: -0.025em;
+        font-weight: 600;
+        margin: 0;
+      }
+      h2 {
+        margin: 0;
+        font-size: 16px;
+      }
+      .bar {
+        margin: 22px 0 15px;
+      }
+      button,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        appearance: none;
+        border: 1px solid #444e57;
+        border-radius: 6px;
+        background: #252b31;
+        padding: 9px 14px;
+        font-weight: 550;
+        font-size: 14px;
+        line-height: 1.35;
+        cursor: pointer;
+      }
+      button:enabled:hover {
+        border-color: var(--ice);
+        color: var(--ice);
+        background: #26333b;
+      }
+      button:disabled {
+        opacity: 0.38;
+        cursor: default;
+      }
+      button.primary {
+        background: var(--mint);
+        color: #091f18;
+        border-color: transparent;
+      }
+      button.primary:enabled:hover {
+        background: #a0ffd2;
+        color: #091f18;
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--ice);
+        outline-offset: 3px;
+      }
+      p {
+        color: var(--faint);
+        margin: 7px 0;
+        font-size: 14px;
+      }
+      strong {
+        font-weight: 600;
+        color: var(--text);
+      }
+      .actions {
+        flex-wrap: wrap;
+      }
+      #warn {
+        color: var(--amber);
+      }
+      .guide {
+        background: #171b20;
+        border: 1px solid var(--rule);
+        border-radius: 9px;
+        padding: 18px;
+        margin-bottom: 18px;
+      }
+      .guide p {
+        margin-bottom: 0;
+      }
+      .guide b {
+        color: var(--text);
+      }
+      .strip {
+        gap: 0;
+        background: var(--card);
+        border: 1px solid var(--rule);
+        border-radius: 9px;
+        margin: 9px 0;
+        padding: 14px;
+        display: grid;
+        grid-template-columns: 80px minmax(135px, 1.15fr) minmax(144px, 1fr) minmax(165px, 1.25fr) auto;
+        gap: 16px;
+      }
+      .num {
+        font: 500 32px/1 var(--mono);
+        color: var(--mint);
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.04em;
+      }
+      .empty .num {
+        color: #78838c;
+      }
+      .slot {
+        text-align: center;
+        border-right: 1px solid var(--rule);
+        padding-right: 12px;
+      }
+      .slot small {
+        display: block;
+        margin-top: 6px;
+        color: var(--faint);
+        font: 11px var(--mono);
+      }
+      input {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        border: 0;
+        background: transparent;
+        border-bottom: 1px solid #53606b;
+        border-radius: 0;
+        font-size: 17px;
+        font-weight: 600;
+        padding: 4px 0 6px;
+      }
+      label,
+      .block {
+        min-width: 0;
+      }
+      .block {
+        align-items: stretch;
+        gap: 4px;
+        flex-direction: column;
+      }
+      .block button {
+        font: 12px var(--mono);
+        text-align: left;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        overflow: hidden;
+        padding: 9px 10px;
+        min-width: 0;
+        flex: 1;
+      }
+      .block .loaded {
+        background: #19282f;
+        border-color: #355469;
+        color: var(--ice);
+      }
+      .section {
+        display: flex;
+        gap: 5px;
+        min-width: 0;
+      }
+      .section button.remove {
+        flex: none;
+        text-align: center;
+        font-size: 14px;
+        line-height: 1;
+        padding: 6px 10px;
+      }
+      .switches {
+        gap: 5px;
+      }
+      .switches button {
+        padding: 8px 10px;
+      }
+      .clear:enabled:hover,
+      .remove:enabled:hover {
+        color: #ff8b75;
+        border-color: #ff8b75;
+      }
+      .bottom {
+        border-bottom: 1px solid var(--rule);
+        padding: 14px 0 21px;
+      }
+      #message {
+        flex: 1;
+        min-width: 200px;
+        font-size: 14px;
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+      #message.error {
+        color: #ff9789;
+      }
+      #link {
+        overflow-wrap: anywhere;
+        font-weight: 500;
+        color: var(--ice);
+      }
+      #size {
+        font: 12px var(--mono);
+        color: var(--faint);
+      }
+      details {
+        margin-top: 18px;
+        color: var(--faint);
+        font-size: 14px;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--text);
+      }
+      footer {
+        margin-top: 22px;
+        color: #93a0ac;
+        font-size: 12px;
+      }
+      @media (max-width: 910px) {
+        .strip {
+          grid-template-columns: 70px 1fr 1fr auto;
+          gap: 10px;
+        }
+        .slot {
+          grid-row: 1/3;
+        }
+        .strip label {
+          grid-column: 2/4;
+          grid-row: 1;
+        }
+        .switches {
+          grid-column: 4;
+          grid-row: 1/3;
+        }
+        .bar {
+          gap: 16px;
+        }
+      }
+      @media (max-width: 600px) {
+        body {
+          padding-top: 14px;
+        }
+        .strip {
+          grid-template-columns: 56px 1fr;
+          gap: 12px;
+        }
+        .slot {
+          grid-row: 1;
+        }
+        .strip label {
+          grid-column: 2;
+        }
+        .switches {
+          grid-column: 1/3;
+          grid-row: 4;
+        }
+        .block {
+          grid-column: 1/3;
+        }
+        .status {
+          font-size: 10px;
+        }
+        .actions {
+          gap: 5px;
+        }
+        .actions button {
+          padding: 9px;
+        }
+        h1 {
+          font-size: 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="title"><strong>euT3K</strong><span class="tag">PROG</span></div>
+      <span class="status" id="state">Local editor</span>
+    </header>
+    <main>
+      <div class="bar">
+        <div>
+          <h1 id="title">Preset bank</h1>
+          <p id="link">Four slots · Mono and Stereo</p>
+        </div>
+        <div class="actions">
+          <button id="open" class="primary">Open Rack link</button><button id="import">Import .bin</button
+          ><button id="export">Export .bin</button>
+        </div>
+      </div>
+      <section class="guide" id="guide">
+        <h2>Connect to your module</h2>
+        <p>
+          In Rack, choose <b>PROG → Link slots 1–4 to browser</b> and save a new <b>.eut3k</b> file. Choose
+          <b>Open Rack link</b> here and select that same file. Edit the four slots, then choose
+          <b>Send to Rack</b>. Keep the module linked while editing.
+        </p>
+        <p id="warn" hidden>
+          Direct file updates need Chrome or Edge on desktop. You can still edit and export a .bin file for manual
+          import in Rack.
+        </p>
+      </section>
+      <div id="slots"></div>
+      <div class="bottom">
+        <p id="message" role="status" aria-live="polite"></p>
+        <span id="size"></span><button id="revert">Revert</button
+        ><button id="send" class="primary">Send to Rack</button>
+      </div>
+      <details>
+        <summary>Models, cabinet files and slot addresses</summary>
+        <p>
+          Choose a 48 kHz A2-Lite WaveNet <strong>.nam</strong> or <strong>.namb</strong> for block 1. For a
+          SlimmableContainer, the converter selects the model at slim factor zero. Block 2 accepts another capture
+          or a 48 kHz PCM or float <strong>.wav</strong> cabinet impulse up to two seconds. The loader converts
+          channel one to minimum phase, tapers long impulses to 4,096 samples and normalizes the peak.
+        </p>
+        <p>
+          The link sends changes in one direction, from this editor to Rack. Edits made directly in Rack will not
+          appear here. Disconnect the browser bank in Rack before editing the same slots there. Reconnect after
+          reopening a patch.
+        </p>
+        <p>
+          Each voltage stays with its slot. Moving a chain changes its SEL.CV address. An empty slot remains empty.
+          Names use up to 31 printable ASCII characters. Model IDs survive bank import and move with their blocks.
+          Replacing a file clears its ID.
+        </p>
+        <p>
+          <strong>Import .bin</strong> replaces this four-slot view. <strong>Export .bin</strong> downloads a
+          pedal-format V2 bank with four local positions. Gain, threshold, volume and EQ stay with the Rack patch.
+          This editor writes only to the selected link file after confirmation. It never flashes hardware.
+        </p>
+      </details>
+      <footer>
+        Tahoma Toelkes · euT3K / euT3Ks &nbsp;·&nbsp; A2-Lite at 48 kHz &nbsp;·&nbsp; All files stay on this
+        computer.
+      </footer>
+    </main>
+    <script type="module" src="./editor.js"></script>
+  </body>
+</html>
